@@ -21054,10 +21054,10 @@ html, html a, html .discussion-post-box .post-content-box .text-description-post
     color: #7c7c7c; }
 
 /* line 385, ../../resources/assets/sass/material/base/_fonts.scss */
-.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > *:hover, .wrap-publishied-entries .text-description-entry > h1 > *:focus, .wrap-publishied-entries .text-description-entry h2 > *:hover, .wrap-publishied-entries .text-description-entry h2 > *:focus, .wrap-publishied-entries .text-description-entry h3 > *:hover, .wrap-publishied-entries .text-description-entry h3 > *:focus, .wrap-publishied-entries .text-description-entry h4 > *:hover, .wrap-publishied-entries .text-description-entry h4 > *:focus, .wrap-publishied-entries .text-description-entry h5 > *:hover, .wrap-publishied-entries .text-description-entry h5 > *:focus, .wrap-publishied-entries .text-description-entry h6 > *:hover, .wrap-publishied-entries .text-description-entry h6 > *:focus {
+.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > :hover, .wrap-publishied-entries .text-description-entry > h1 > :focus, .wrap-publishied-entries .text-description-entry h2 > :hover, .wrap-publishied-entries .text-description-entry h2 > :focus, .wrap-publishied-entries .text-description-entry h3 > :hover, .wrap-publishied-entries .text-description-entry h3 > :focus, .wrap-publishied-entries .text-description-entry h4 > :hover, .wrap-publishied-entries .text-description-entry h4 > :focus, .wrap-publishied-entries .text-description-entry h5 > :hover, .wrap-publishied-entries .text-description-entry h5 > :focus, .wrap-publishied-entries .text-description-entry h6 > :hover, .wrap-publishied-entries .text-description-entry h6 > :focus {
   color: #2c2c2c !important; }
   /* line 388, ../../resources/assets/sass/material/base/_fonts.scss */
-  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:focus *:not(a) {
+  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > :focus *:not(a) {
     color: #2c2c2c; }
 
 /* line 393, ../../resources/assets/sass/material/base/_fonts.scss */
@@ -40820,7 +40820,26 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
+<<<<<<< HEAD
   /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b7476718c6a42b4e97aa592e6f7a495f01565910
+>>>>>>> 97f39be73af00a341b2daffd2d15f07dbb6cb47d
+=======
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 92f779ffd28f7b0f90fda0b5aa762bd9bc66e3ce
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+>>>>>>> 7e2afc3b0d0e988b96280e4ad4a751d9695e3398
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -40830,7 +40849,26 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b7476718c6a42b4e97aa592e6f7a495f01565910
+>>>>>>> 97f39be73af00a341b2daffd2d15f07dbb6cb47d
+=======
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 92f779ffd28f7b0f90fda0b5aa762bd9bc66e3ce
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+>>>>>>> 7e2afc3b0d0e988b96280e4ad4a751d9695e3398
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -40840,7 +40878,26 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b7476718c6a42b4e97aa592e6f7a495f01565910
+>>>>>>> 97f39be73af00a341b2daffd2d15f07dbb6cb47d
+=======
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 92f779ffd28f7b0f90fda0b5aa762bd9bc66e3ce
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+>>>>>>> 7e2afc3b0d0e988b96280e4ad4a751d9695e3398
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -40850,7 +40907,26 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+<<<<<<< HEAD
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b7476718c6a42b4e97aa592e6f7a495f01565910
+>>>>>>> 97f39be73af00a341b2daffd2d15f07dbb6cb47d
+=======
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 92f779ffd28f7b0f90fda0b5aa762bd9bc66e3ce
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+>>>>>>> 7e2afc3b0d0e988b96280e4ad4a751d9695e3398
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -43812,10 +43888,43 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
+<<<<<<< HEAD
       /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #3199D3; }
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+<<<<<<< HEAD
+=======
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #3199D3; }
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #000000; }
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+<<<<<<< HEAD
+=======
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #3199D3; }
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> b7476718c6a42b4e97aa592e6f7a495f01565910
+>>>>>>> 97f39be73af00a341b2daffd2d15f07dbb6cb47d
+=======
+>>>>>>> 92f779ffd28f7b0f90fda0b5aa762bd9bc66e3ce
+>>>>>>> 21a6564d5d6f27c695e0188e9376369d9466121a
+>>>>>>> 7e2afc3b0d0e988b96280e4ad4a751d9695e3398
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 218, ../../resources/assets/sass/material/module/_editors.scss */
