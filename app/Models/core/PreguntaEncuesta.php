@@ -28,6 +28,13 @@ class PreguntaEncuesta extends Model
         endswitch;
     }
 
+    public static function getTypeField($type) {
+        switch ($type) :
+            case 'select': return 15;
+            default: return 'Not field type identified';
+        endswitch;
+    }
+
 	public static function getClass($class) {
     	switch ($class) :
 		    case 'question': return 1;

@@ -13,13 +13,7 @@
 							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop">
 								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 								<% if(owner){ %>
-									<button id="change-photo-user" class="edit-photo change-photo small">
-										<div class="edit-photo-content">
-											<i class="mdi mdi-camera"></i>
-											<span>Añadir una foto</span>
-											<span class="editing-photo-message">Cambiar foto</span>
-										</div>
-									</button>
+									<button id="change-photo-user" class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 								<% } %>
 							</div>
 						</div>
@@ -27,9 +21,9 @@
 						<div class="tablet-10 columns">
 							<div class="profile-info-detail">
 								<div class="row col-equal-height">
-									<div class="mobile-9 columns">
+									<div class="mobile-12 columns">
 										<div id="user-name-container" class="editable-item">
-											<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+											<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
 												<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
 												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 											</h4>
@@ -39,10 +33,11 @@
 											<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
 												<a href="#" class="nickname-user-profile"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 
-												<span>&frasl;</span>
+												<span class="user-location-middot">&bull;</span>
 
 												<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-													<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+												<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
+													<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
 												<% } %>
 												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 											</span>
@@ -72,16 +67,48 @@
 												{{-- Render template edit form--}}
 											</div>
 										</div>
-									</div>
-									<div class="mobile-3 columns">
-										@if (Auth::check())
-											<% if(!owner && mentor){ %>
-												<a href="#" title="" id="request-mentoring" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow"  area-title="¡Solicitar Mentoría!">
-													<i class="mdi mdi-presentation icon-btn"></i>
-													Solicitar una mentoría
+
+										<div class="user-buttons-contact-mentoring clearfix">
+
+											<ul id="buttons-connect-user" class="no-bullet left">
+												{{-- Render buttons follows --}}
+											</ul>
+
+											@if (Auth::check())
+												<% if(!owner && mentor){ %>
+
+												<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc left"  area-title="¡Solicitar Mentoría!">
+													<i class="mdi mdi-presentation mdi-16 vcenter"></i>
+													Solicitar mentoría
 												</a>
-											<% } %>
-										@endif
+
+												<% } %>
+											@endif
+										</div>
+
+
+										<div id="user-socials-container" class="text-left">
+											<ul class="socials-user-profile">
+												<li>
+													<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
+														<i class="mdi mdi-twitter mdi-16 icon-circle circle-outline tiny <%- twitter_usuario ? 'icon-active' : '' %>"></i>
+													</a>
+												</li>
+												<li>
+													<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'active' : 'disabled' %>" target="_blank">
+														<i class="mdi mdi-facebook mdi-16 icon-circle circle-outline tiny <%- facebook_usuario ? 'icon-active' : '' %>"></i>
+													</a>
+												</li>
+												<li>
+													<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'active' : 'disabled' %>" target="_blank">
+														<i class="mdi mdi-linkedin mdi-16 icon-circle circle-outline tiny <%- linkedin_usuario ? 'icon-active' : '' %>" ></i>
+													</a>
+												</li>
+											</ul>
+											<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+										</div>
+
+
 									</div>
 								</div>
 							</div>
@@ -95,12 +122,7 @@
 	{{-- submenu tabs profile--}}
 	<div id="profile-submenu-nav">
 		<div class="row">
-			<div class="small-2 columns">
-				<ul id="buttons-connect-user" class="stages-friendship-user left">
-					{{-- Render buttoms follows --}}
-				</ul>
-			</div>
-			<div class="small-10 columns">
+			<div class="small-10 small-offset-2 columns">
 				<div id="user-submenu-filter">
 					<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 						@if (Auth::check())
@@ -147,7 +169,7 @@
 	{{-- content profile --}}
 	<div id="user-profile-content">
 		<div class="row">
-			<div class="small-2 columns">
+			{{-- <div class="small-2 columns">
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info radius with-title <%- owner ? 'editable' : '' %>">
 						<h6 class="title-panel"><%- window.Misc.strToNickname(nickname_usuario) %></h6>
@@ -179,8 +201,8 @@
 						</ul>
 					</div>
 				</aside>
-			</div>
-			<div class="small-10 columns">
+			</div> --}}
+			<div class="small-12 columns">
 				<div class="tabs-content">
 					{{-- content data basic profile--}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="user-data">
@@ -444,7 +466,7 @@
 										<div class="panel-info radius with-title content-requests-contacts">
 											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
 											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
-												{{-- Render contacs list --}}
+												{{-- Render contact list --}}
 											</ul>
 										</div>
 									</div>
@@ -777,7 +799,7 @@
 <script type="text/template" id="pending-friendship-item-tpl">
 	@if (Auth::check())
 		<div class="row valign-middle">
-			<div class="small-9 columns">
+			<div class="small-8 columns">
 				<ul class="inline-list-grid pending-user-card align-top no-bullet">
 					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -804,8 +826,8 @@
 					</li>
 				</ul>
 			</div>
-			<div class="small-3 columns">
-				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right">
+			<div class="small-4 columns">
+				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right no-bullet">
 					{{-- Render buttoms follows --}}
 				</ul>
 			</div>
@@ -851,7 +873,7 @@
 					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
-						{{-- Render contacs list --}}
+						{{-- Render contacts list --}}
 					</ul>
 				</div>
 			</div>
@@ -893,7 +915,7 @@
 				</ul>
 			</div>
 			<div class="small-3 columns">
-				<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+				<ul id="buttons-connect-friendship" class="stages-friendship-user right no-bullet">
 					{{-- Render buttoms follows --}}
 				</ul>
 			</div>

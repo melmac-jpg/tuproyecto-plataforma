@@ -77,7 +77,7 @@ class TerminosController extends Controller
             DB::commit();
             
             session(['_acceptance_terms' => true]);
-            return redirect('muro');
+            return redirect('comunidad');
 
         }catch(\Exception $e){
             DB::rollback();

@@ -4,17 +4,8 @@
 
 	<section id="user-wrapper">
 
-		<div class="row">
-			<div class="small-10 columns">
-				<div class="navegation-bc"></div>
-			</div>
-			<div class="small-2 columns">
-				@include('public/social')
-			</div>
-		</div>
-
 		<section id="user-content" class="user-content">
-			{{-- User dinamic content  --}}
+			{{-- User dynamic content  --}}
 			@yield('user.content')
 		</section>
 

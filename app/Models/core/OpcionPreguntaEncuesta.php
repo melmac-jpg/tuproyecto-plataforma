@@ -25,4 +25,13 @@ class OpcionPreguntaEncuesta extends Model
 			default: return 'Not axis identified';
 		endswitch;
     }
+
+    /**
+     * Defining Relations
+    */
+
+    public function choices()
+    {
+        return $this->hasMany('App\ItemOpcionEncuesta', 'codigo_opcion_encuesta', 'codigo_opcion_encuesta');
+    }
 }

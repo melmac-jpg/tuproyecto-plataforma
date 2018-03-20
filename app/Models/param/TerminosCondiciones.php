@@ -22,6 +22,7 @@ class TerminosCondiciones extends Model {
 		    case 'privacy': return 2;
 		    case 'sales': return 3;
 		    case 'mentoring': return 4;
+		    case 'evaluators': return 5;
 			default: return 'Not event identified';
 		endswitch;
     }

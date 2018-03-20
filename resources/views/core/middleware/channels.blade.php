@@ -9,7 +9,7 @@
 					<div class="reg-process-info-box">
 						<small class="reg-process-info-steps">PASO 4 DE 4</small>
 						<h5 class="reg-process-info-title">Elige los círculos de tu interés</h5>
-						<p class="reg-process-info-text">Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.</p>
+						<p class="reg-process-info-text">{{ transtp('steps.channels.description') }}</p>
 					</div>
 				</div>
 			</div>

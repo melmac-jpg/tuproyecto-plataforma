@@ -23,15 +23,15 @@ var PATHS = {
   	landing: [
 			libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
-			libsPath +'/fontawesome/scss/',
+			libsPath +'/font-awesome/scss/',
 			libsPath +'/slick.js/slick/',
 			libsPath +'/'
   	],
   	app: [
-  	modulesPath + '/bootstrap-sass/assets/stylesheets/',
+  		modulesPath + '/bootstrap-sass/assets/stylesheets/',
   		libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
-			libsPath +'/fontawesome/scss/',
+			libsPath +'/font-awesome/scss/',
 			libsPath +'/slick.js/slick/',
 			libsPath +'/'
   	]
@@ -57,7 +57,16 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/dropdown.js',
 		 	libsPath +'/Materialize/js/character_counter.js',
 		 	libsPath +'/Materialize/js/forms.js',
-			libsPath +'/foundation/js/foundation.js',
+			libsPath +'/foundation/js/foundation/foundation.js',
+		 	libsPath +'/foundation/js/foundation/foundation.abide.js',
+		 	libsPath +'/foundation/js/foundation/foundation.accordion.js',
+		 	libsPath +'/foundation/js/foundation/foundation.alert.js',
+		 	libsPath +'/foundation/js/foundation/foundation.dropdown.js',
+		 	libsPath +'/foundation/js/foundation/foundation.offcanvas.js',
+		 	libsPath +'/foundation/js/foundation/foundation.reveal.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tab.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tooltip.js',
+		 	libsPath +'/foundation/js/foundation/foundation.topbar.js',
 		 	libsPath +'/underscore/underscore.js',
 		 	libsPath +'/backbone/backbone.js',
 		 	libsPath +'/backbone.paginator/lib/backbone.paginator.js',
@@ -132,7 +141,16 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/slider.js',
 		 	libsPath +'/Materialize/js/collapsible.js',
 		 	libsPath +'/Materialize/js/sideNav.js',
-  		libsPath +'/foundation/js/foundation.js',
+  		libsPath +'/foundation/js/foundation/foundation.js',
+		 	libsPath +'/foundation/js/foundation/foundation.abide.js',
+		 	libsPath +'/foundation/js/foundation/foundation.accordion.js',
+		 	libsPath +'/foundation/js/foundation/foundation.alert.js',
+		 	libsPath +'/foundation/js/foundation/foundation.dropdown.js',
+		 	libsPath +'/foundation/js/foundation/foundation.offcanvas.js',
+		 	libsPath +'/foundation/js/foundation/foundation.reveal.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tab.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tooltip.js',
+		 	libsPath +'/foundation/js/foundation/foundation.topbar.js',
 		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js',
 		 	elixir.config.assetsPath +'/js/helpers/entryShapeAnimator.js'
@@ -171,7 +189,16 @@ var PATHS = {
 		 	// libsPath +'/wnumb/wNumb.js',
 		 	// libsPath +'/nouislider/distribute/nouislider.js',
 		 	libsPath +'/Materialize/extras/noUiSlider/nouislider.js',
-		 	libsPath +'/foundation/js/foundation.js',
+		 	libsPath +'/foundation/js/foundation/foundation.js',
+		 	libsPath +'/foundation/js/foundation/foundation.abide.js',
+		 	libsPath +'/foundation/js/foundation/foundation.accordion.js',
+		 	libsPath +'/foundation/js/foundation/foundation.alert.js',
+		 	libsPath +'/foundation/js/foundation/foundation.dropdown.js',
+		 	libsPath +'/foundation/js/foundation/foundation.offcanvas.js',
+		 	libsPath +'/foundation/js/foundation/foundation.reveal.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tab.js',
+		 	libsPath +'/foundation/js/foundation/foundation.tooltip.js',
+		 	libsPath +'/foundation/js/foundation/foundation.topbar.js',
 		 	libsPath +'/underscore/underscore.js',
 		 	libsPath +'/backbone/backbone.js',
 		 	libsPath +'/backbone.paginator/lib/backbone.paginator.js',
@@ -181,7 +208,6 @@ var PATHS = {
 		 	libsPath +'/wysiwyg.js/src/wysiwyg-editor.js',
 		 	libsPath +'/jqcloud2/dist/jqcloud.js',
 		 	libsPath +'/swfobject/swfobject/src/swfobject.js',
-		 	libsPath +'/foundation-datepicker/js/foundation-datepicker.js',
 		 	libsPath +'/slick.js/slick/slick.js',
 		 	libsPath +'/fineuploader-dist/dist/all.fine-uploader.js',
 		 	libsPath +'/fineuploader-dist/dist/jquery.fine-uploader.js',
@@ -223,7 +249,7 @@ var PATHS = {
   		// Helpers application
   		'helpers/events-priority.js',
 			'helpers/laroute.js',
-  		'helpers/states.js',
+  			'helpers/states.js',
 			'helpers/misc.js',
 			'helpers/wysiwyg-config.js',
 			'helpers/mep-woopranalytics.js',
@@ -628,6 +654,7 @@ var PATHS = {
 			'views/group/groupclusterlist.js',
 			'views/group/form/editgroup.js',
 			'views/survey/survey.js',
+			'views/survey/imageuploaderquestion.js',
 			'views/survey/surveyquestion.js',
 			'views/survey/surveyreview.js',
 			'views/confirmwindow.js',
@@ -705,7 +732,6 @@ var PATHS = {
 			libsPath +'/chosen/chosen.css',
 			libsPath +'/wysiwyg.js/src/wysiwyg-editor.css',
 			libsPath +'/jqcloud2/dist/jqcloud.css',
-			libsPath +'/foundation-datepicker/stylesheets/foundation-datepicker.css',
 			libsPath +'/fineuploader-dist/dist/fine-uploader-new.css',
 			libsPath +'/jcrop/css/jquery.Jcrop.css',
 			libsPath +'/fullcalendar/dist/fullcalendar.css',
@@ -729,7 +755,7 @@ var PATHS = {
 // fonts
 // -----
 // move awesome fonts to public/css/ directory
-PATHS.copy[libsPath +'/fontawesome/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
+PATHS.copy[libsPath +'/font-awesome/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move slick fonts to public/css/ directory
 PATHS.copy[libsPath +'/slick.js/slick/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move material design icons fonts to public/css/ directory
@@ -862,6 +888,7 @@ elixir(function (mix) {
 
 	// Compile with browserify
 	// ------------------------
+	// browserify config to production
 	if(elixir.config.production) {
 		elixir.config.js.browserify.transformers.push({
 			name: 'envify',

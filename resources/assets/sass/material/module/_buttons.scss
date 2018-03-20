@@ -126,6 +126,16 @@ $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 			}
 		}
 
+		&.button-outline {
+			@include button-style($bg: transparent, $bg-hover: transparent, $border-color: $monsoon);
+			color: $monsoon;
+
+			&:hover, &:focus {
+				border-color: $secondary-color;
+				color: $secondary-color;
+			}
+		}
+
 	  &.btn-view-more {
 	  	background: transparent;
 	  	color: $base;
