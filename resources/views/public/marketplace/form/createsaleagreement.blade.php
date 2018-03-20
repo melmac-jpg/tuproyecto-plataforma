@@ -33,8 +33,13 @@
 					<p class="gray-dark-text text-md">Selecciona el número de sesiones del trabajo presencial requeridos.</p>
 
 					<div class="row">
-						<div class="mobile-4 small-3 medium-2 columns">
-							<input type="text" name="sesiones_presencial" value="" class="spinner-quantity" pattern="integer" data-abide-ignore required="false">
+						<div class="tablet-6 small-3 medium-3 columns">
+							<label for="sesiones_presencial" class="active">No. sesiones</label>
+							<input type="text" name="sesiones_presencial" id="sesiones_presencial" value="" class="spinner-quantity" pattern="integer" data-abide-ignore required="false">
+						</div>
+						<div class="tablet-6 small-3 medium-3 columns left">
+							<label for="sesiones_presencial_horas">No. horas</label>
+							<input type="text" name="sesiones_presencial_horas" id="sesiones_presencial_horas" value="" pattern="integer" class="spinner-quantity" data-abide-ignore required="false">
 						</div>
 					</div>
 				</div>
@@ -61,8 +66,13 @@
 					<p class="gray-dark-text text-md">Selecciona el número de sesiones del trabajo virtual requeridos.</p>
 
 					<div class="row">
-						<div class="mobile-4 small-3 medium-2 columns input-field">
+						<div class="tablet-3 small-3 medium-3 columns">
+							<label for="sesiones_virtual_horas" class="active">No. sesiones</label>
 							<input type="text" name="sesiones_virtual" value="" class="spinner-quantity" pattern="integer">
+						</div>
+						<div class="tablet-3 small-3 medium-3 columns left">
+							<label for="sesiones_virtual_horas" class="active">No. horas</label>
+							<input type="text" name="sesiones_virtual_horas" id="sesiones_virtual_horas" value="" pattern="integer" class="spinner-quantity" data-abide-ignore required="false">
 						</div>
 					</div>
 				</div>
@@ -94,12 +104,14 @@
 						<thead>
 							<tr>
 								<th style="width:30%" class="dark-text">Actividades a desarrollar</th>
-								<th style="width:13%" class="dark-text">Responsable</th>
-								<th style="width:13%" class="dark-text">Fecha inicio</th>
-								<th style="width:13%" class="dark-text">Fecha fin</th>
-								<th style="width:13%" class="dark-text">No. sesiones trabajo presencial</th>
-								<th style="width:13%" class="dark-text">No. sesiones trabajo virtual</th>
-								<th style="width:5%" class="dark-text">&nbsp;</th>
+								<th style="width:11%" class="dark-text">Responsable</th>
+								<th style="width:10%" class="dark-text">Fecha inicio</th>
+								<th style="width:10%" class="dark-text">Fecha fin</th>
+								<th style="width:9%" class="dark-text">No. sesiones trabajo presencial</th>
+								<th style="width:9%" class="dark-text">No. horas por sesión presencial</th>
+								<th style="width:9%" class="dark-text">No. sesiones trabajo virtual</th>
+								<th style="width:9%" class="dark-text">No. horas por sesión virtual</th>
+								<th style="width:3%" class="dark-text">&nbsp;</th>
 							</tr>
 						</thead>
 						<tbody>

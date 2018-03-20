@@ -89,7 +89,9 @@ class AcuerdoController extends Controller
 						$activityAgreement->codigo_estado = Estado::getState('active');
 						$activityAgreement->desc_actividad_acuerdo = $act_agreement['desc_actividad_acuerdo'];
 						$activityAgreement->sesiones_presencial = $act_agreement['sesiones_presencial'];
+						$activityAgreement->sesiones_presencial_horas = $act_agreement['sesiones_presencial_horas'];
 						$activityAgreement->sesiones_virtual = $act_agreement['sesiones_virtual'];
+						$activityAgreement->sesiones_virtual_horas = $act_agreement['sesiones_virtual_horas'];
 						$activityAgreement->resp_comprador_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_comprador_actividad' ? true : false;
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
@@ -250,7 +252,9 @@ class AcuerdoController extends Controller
 						$activityAgreement->codigo_estado = Estado::getState('active');
 						$activityAgreement->desc_actividad_acuerdo = $act_agreement['desc_actividad_acuerdo'];
 						$activityAgreement->sesiones_presencial = $act_agreement['sesiones_presencial'];
+						$activityAgreement->sesiones_presencial_horas = $act_agreement['sesiones_presencial_horas'];
 						$activityAgreement->sesiones_virtual = $act_agreement['sesiones_virtual'];
+						$activityAgreement->sesiones_virtual_horas = $act_agreement['sesiones_virtual_horas'];
 						$activityAgreement->resp_comprador_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_comprador_actividad' ? true : false;
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];

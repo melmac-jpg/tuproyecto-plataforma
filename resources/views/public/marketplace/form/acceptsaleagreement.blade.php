@@ -11,12 +11,14 @@
 			<table id="sale-agreement-activities" class="table-content no-border striped align-top responsive-table">
 				<thead>
 					<tr>
-						<th style="width:40%" class="sky-blue-text">Actividades a desarrollar</th>
-						<th style="width:20%" class="sky-blue-text">Responsable</th>
+						<th style="width:30%" class="sky-blue-text">Actividades a desarrollar</th>
+						<th style="width:12%" class="sky-blue-text">Responsable</th>
 						<th style="width:10%" class="sky-blue-text">Fecha inicio</th>
 						<th style="width:10%" class="sky-blue-text">Fecha fin</th>
 						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo presencial</th>
+						<th style="width:9%" class="sky-blue-text">No. horas por sesión presencial</th>
 						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo virtual</th>
+						<th style="width:9%" class="sky-blue-text">No. horas por sesión virtual</th>
 					</tr>
 				</thead>
 				<tbody class="gray-light-alt-bg">
