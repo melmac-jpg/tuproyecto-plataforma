@@ -300,14 +300,8 @@
 		</div>
 		{{-- Footer modal --}}
 		<div class="footer-modal">
-			<div class="row">
-				<div class="tablet-3 tablet-offset-6 columns end">
-					<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
-				</div>
-				<div class="tablet-3 columns">
-					<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
-				</div>
-			</div>
+			<a href="#" class="close-reveal-modal">Cancelar</a>
+			<button type="submit" class="button small sky-blue radius">Guardar</button>
 		</div>
 	{!! Form::close() !!}
 	<a class="close close-reveal-modal">&#215;</a>
