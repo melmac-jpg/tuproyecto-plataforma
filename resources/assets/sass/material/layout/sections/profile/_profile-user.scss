@@ -5,9 +5,32 @@
 	#profile-header-content {
 		background-color: $white;
 		margin-top: -15px;
+		position: relative;
+
+		@media #{$tablet-only} {
+			margin-top: -35px;
+		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			margin-top: -20px;
+		}
+
+		.profile-header-image-background {
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+				background-color: $smoke;
+		    width: 100%;
+		    height: 110px;
+		    position: absolute;
+		    top: 0;
+			}
+		}
 
 		.profile-basic-info {
-			padding: rem-calc(30 0);
+			padding: rem-calc(44 0 30 0);
+
+			@media #{$medium-up} {
+				padding: rem-calc(30 0);
+			}
 		}
 
 		.profile-info-detail {
@@ -61,30 +84,25 @@
 				}
 			}
 
-			#buttons-connect-user {
-				margin-right: rem-calc(20);
-			}
+			.user-buttons-contact-mentoring {
 
-			.socials-user-profile {
-				margin-bottom: rem-calc(7);
-				margin-right: rem-calc(5);
+				#buttons-connect-user {
+					display: inline-block;
 
-				.circle-outline {
-					@include icon-circle(
-						$bgcolor: transparent,
-						$sizes-custom: true
-					);
-
-					color: $gainsboro;
-					border-color: $gainsboro;
+					@media #{$medium-up} {
+						float: left;
+					}
 				}
 
-				.icon-active {
-					&.circle-outline {
-						border-color: $iron;
+				#request-mentoring {
+					margin-left: rem-calc(10);
+
+					@media #{$medium-up} {
+						margin-left: rem-calc(15);
 					}
 				}
 			}
+
 
 			.user-contact-button-container {
 				// margin-bottom: rem-calc(20);
@@ -119,7 +137,7 @@
 		    &:hover, &.active {
 		      > a {
 		        color: $white !important;
-		        border-bottom: 3px solid $white;
+		        border-bottom: 3px solid $white !important;
 		      }
 		    }
 		  }

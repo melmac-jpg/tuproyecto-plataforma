@@ -873,9 +873,9 @@
 				<% if(state_friendship == 'friend'){ %>
 					<li>
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-16"></i></a>
+							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-16"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
 								Ya es tu contacto
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
@@ -896,7 +896,7 @@
 							<i class="mdi mdi-clock mdi-24 gray-light tip-bottom radius" title="Esperando aceptación" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius right" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-clock mdi-16 vcenter"></i>
 								Esperando aceptación
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
@@ -911,9 +911,9 @@
 				<% }else if(state_friendship == 'pending_confirm'){ %>
 					<li>
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
 								Responder solicitud de contacto
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
@@ -924,7 +924,7 @@
 								<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
 							</li>
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Rechazar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 							</li>
 						</ul>
 					</li>
@@ -934,14 +934,14 @@
 							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a href="#" class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius network-user right">
+							<a href="#" class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius network-user">
 								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
 								Agregar contacto
 							</a>
 						<% } %>
 						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user right" area-title="Eliminar Solicitud">Agregar contacto<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar contacto<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 							</li>
 						</ul>
 					</li>

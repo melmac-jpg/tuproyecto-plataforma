@@ -34,7 +34,7 @@ $material-transition-icon-delay: 0s !default;
 // @param $sizes-custom
 // @param $has-transition
 //
-@mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
+@mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$vapor, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
 	min-width: 1em;
 	min-height: 1em;

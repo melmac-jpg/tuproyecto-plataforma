@@ -5,110 +5,121 @@
 <script type="text/template" id="user-profile-tpl">
 	{{-- header profile --}}
 	<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
+		<div id="profile-header-background" class="profile-header-image-background"></div>
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="profile-basic-info">
 					<div class="row">
-						<div class="tablet-2 columns">
-							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop">
+						<div class="tablet-12 medium-2 columns">
+							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop mobile-only-text-center small-only-text-center tablet-only-text-center">
+
 								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 								<% if(owner){ %>
 									<button id="change-photo-user" class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 								<% } %>
+
 							</div>
 						</div>
 
-						<div class="tablet-10 columns">
+						<div class="tablet-12 medium-10 columns">
 							<div class="profile-info-detail">
 								<div class="row col-equal-height">
 									<div class="mobile-12 columns">
-										<div id="user-name-container" class="editable-item">
-											<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
-												<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-											</h4>
-										</div>
+										<div class="profile-info-container mobile-only-text-center small-only-text-center tablet-only-text-center">
+											<div id="user-name-container" class="editable-item">
+												<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+													<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
+													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+												</h4>
+											</div>
 
-										<div id="user-location-container" class="editable-item clearfix">
-											<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
-												<a href="#" class="nickname-user-profile"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+											<div id="user-location-container" class="editable-item clearfix">
+												<span class="location-user-profile edit-field " data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
+													<a href="#" class="nickname-user-profile"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 
-												<span class="user-location-middot">&bull;</span>
+													<span class="user-location-middot">&bull;</span>
 
-												<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-												<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
-													<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-												<% } %>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-											</span>
-										</div>
-
-										<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
-											<div id="user-sector-container" class="editable-item">
-												<span class="sector-user-profile edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
-													<span class="field-text inst-color-secondary"><%- profesion_usuario %></span>
+													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+													<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
+														<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+													<% } %>
 													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 												</span>
 											</div>
-										<% } %>
 
-										<div id="user-biography-container" class="editable-item">
-											<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="biography">
-												<ul class="inline-list-grid align-top">
-													<li>
-														<p class="block-text-medium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
-													</li>
-													<li class="has-image">
+											<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
+												<div id="user-sector-container" class="editable-item">
+													<span class="sector-user-profile edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
+														<span class="field-text inst-color-secondary"><%- profesion_usuario %></span>
 														<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+													</span>
+												</div>
+											<% } %>
+
+											<div id="user-biography-container" class="editable-item">
+												<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="biography">
+													<ul class="inline-list-grid align-top">
+														<% if(biografia_usuario) { %>
+															<li>
+																<p class="block-text-medium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
+															</li>
+														<% } %>
+														<li class="has-image">
+															<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+														</li>
+													</ul>
+												</div>
+												<div class="field-editing">
+													{{-- Render template edit form--}}
+												</div>
+											</div>
+
+											@if (Auth::check())
+												<% if(!owner) { %>
+													<div class="user-buttons-contact-mentoring clearfix">
+														<ul id="buttons-connect-user" class="no-bullet">
+															{{-- Render buttons follows --}}
+														</ul>
+
+														<% if(mentor){ %>
+															<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc"  area-title="¡Solicitar Mentoría!">
+																<i class="mdi mdi-presentation mdi-16 vcenter"></i>
+																Solicitar mentoría
+															</a>
+														<% } %>
+													</div>
+												<% } %>
+											@endif
+
+											<div id="user-socials-container" class="">
+												<ul class="socials-user-profile">
+													<li>
+														<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
+															<i class="mdi mdi-twitter mdi-16 icon-circle circle-outline tiny <%- twitter_usuario ? 'icon-active' : '' %>"></i>
+														</a>
+													</li>
+													<li>
+														<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'active' : 'disabled' %>" target="_blank">
+															<i class="mdi mdi-facebook mdi-16 icon-circle circle-outline tiny <%- facebook_usuario ? 'icon-active' : '' %>"></i>
+														</a>
+													</li>
+													<li>
+														<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'active' : 'disabled' %>" target="_blank">
+															<i class="mdi mdi-linkedin mdi-16 icon-circle circle-outline tiny <%- linkedin_usuario ? 'icon-active' : '' %>" ></i>
+														</a>
+													</li>
+													<li>
+														<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+													</li>
+													<li>
+														<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
+															<i class="mdi mdi-settings mdi-16 icon-circle vcenter"></i>
+															Ajustes
+														</a>
 													</li>
 												</ul>
 											</div>
-											<div class="field-editing">
-												{{-- Render template edit form--}}
-											</div>
 										</div>
-
-										<div class="user-buttons-contact-mentoring clearfix">
-
-											<ul id="buttons-connect-user" class="no-bullet left">
-												{{-- Render buttons follows --}}
-											</ul>
-
-											@if (Auth::check())
-												<% if(!owner && mentor){ %>
-
-												<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc left"  area-title="¡Solicitar Mentoría!">
-													<i class="mdi mdi-presentation mdi-16 vcenter"></i>
-													Solicitar mentoría
-												</a>
-
-												<% } %>
-											@endif
-										</div>
-
-
-										<div id="user-socials-container" class="text-left">
-											<ul class="socials-user-profile">
-												<li>
-													<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
-														<i class="mdi mdi-twitter mdi-16 icon-circle circle-outline tiny <%- twitter_usuario ? 'icon-active' : '' %>"></i>
-													</a>
-												</li>
-												<li>
-													<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'active' : 'disabled' %>" target="_blank">
-														<i class="mdi mdi-facebook mdi-16 icon-circle circle-outline tiny <%- facebook_usuario ? 'icon-active' : '' %>"></i>
-													</a>
-												</li>
-												<li>
-													<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'active' : 'disabled' %>" target="_blank">
-														<i class="mdi mdi-linkedin mdi-16 icon-circle circle-outline tiny <%- linkedin_usuario ? 'icon-active' : '' %>" ></i>
-													</a>
-												</li>
-											</ul>
-											<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-										</div>
-
-
 									</div>
 								</div>
 							</div>

@@ -41,6 +41,12 @@
     position: relative;
     margin: auto;
 
+    @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			margin-bottom: rem-calc(20);
+			border: 7px solid white;
+    	background-color: white;
+    }
+
     .image-user-profile {
       width: 100%;
       height: auto;
@@ -64,9 +70,8 @@
 
   // socials icons for user
   ul.socials-user-profile {
-    list-style: outside none none;
+    // list-style: outside none none;
     margin: 0;
-    display: inline-block;
     vertical-align: middle;
 
     > li {
@@ -82,8 +87,30 @@
       a {
         color: $iron;
         font-size: rem-calc(26);
+        vertical-align: middle;
+    		line-height: 1px;
       }
     }
+
+    .circle-outline {
+			@include icon-circle(
+				$bgcolor: transparent,
+				$sizes-custom: true
+			);
+
+			color: $gainsboro;
+			border-color: $gainsboro;
+		}
+
+		.icon-active {
+			&.circle-outline {
+				border-color: $iron;
+			}
+		}
+
+		.edit-field-button {
+			margin-top: rem-calc(2);
+		}
   }
 
   // browse project
