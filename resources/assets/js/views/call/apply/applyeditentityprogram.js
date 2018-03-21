@@ -20,7 +20,7 @@ app || (app = {});
 			'submit #form-edit-entity-program': 'onEditEntity',
 			'click #change-img-entity-program': 'onChangeImage',
 			'click .change-video-entity-program': 'onChangeVideo',
-            'change #codigo_tipo_id_institucion': 'onChangeTypeID'
+            'change #codigo_tipo_identificacion': 'onChangeTypeID'
 		},
 		parameters: {
 			url_convocatoria: '',

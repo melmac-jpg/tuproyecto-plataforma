@@ -24206,7 +24206,7 @@ app || (app = {});
 		events: {
 			'change #codigo_clase_empre_insti': 'onChangeClass',
 			'submit #form-create-entity': 'onStore',
-            'change #codigo_tipo_id_institucion': 'onChangeTypeID'
+            'change #codigo_tipo_identificacion': 'onChangeTypeID'
 		},
         parameters: {
             'redirect': null
@@ -24519,7 +24519,6 @@ app || (app = {});
         },
 
         validateInputIdentity: function (data) {
-console.log('data: ', data);
             var attributes = this.model.toJSON(),
                 classInput = '',
                 limit = '';
@@ -29614,7 +29613,7 @@ app || (app = {});
 			'submit #form-edit-entity-program': 'onEditEntity',
 			'click #change-img-entity-program': 'onChangeImage',
 			'click .change-video-entity-program': 'onChangeVideo',
-            'change #codigo_tipo_id_institucion': 'onChangeTypeID'
+            'change #codigo_tipo_identificacion': 'onChangeTypeID'
 		},
 		parameters: {
 			url_convocatoria: '',

@@ -118,11 +118,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		);
 
 		$validator = Validator::make($data, $rules);
-		if ($validator->passes()) 
+		if ($validator->passes())
 		{
 			// Valid unique identification
 			$institution = RegistroSesion::institution();
-			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario'])) 
+			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario']))
 			{
 				$query = self::query();
 				$query->join('core.usuario_institucion', function($join) use ($institution) {
@@ -140,7 +140,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				}
 			}
 			return true;
-		
+
 		}
 		$this->errors = $validator->errors();
 		return false;
