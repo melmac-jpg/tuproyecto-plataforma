@@ -18,7 +18,10 @@ return [
 	'steps' => [	
 		'entity' => [
 			'title' => 'Crear un proyecto',
-			'description' => 'Si ya tienes un proyecto puedes crearlo ahora, de lo contrario omite este paso.'
+			'description' => 'Si ya tienes el proyecto que representará a tu institución educativa en nuestra convocatoria Diseña el Cambio, puedes crearlo ahora.'
+		],
+		'channels' => [
+			'description' => 'Selecciona los canales de tu interés para participar activamente en nuestra comunidad Diseña el Cambio'
 		]
 	],
 

@@ -7,7 +7,7 @@
 //Global App Backbone
 app || (app = {});
 
-(function  ($, window, document, undefined) {
+(function ($, window, document, undefined) {
 
     app.SurveyQuestionView = Backbone.View.extend({
         className: 'item-question-survey panel-item',
@@ -16,9 +16,9 @@ app || (app = {});
         templateMultipleQuestion: _.template( ($('#surver-multiple-answer-tpl').html() || '') ),
         templateUploadQuestion: _.template( ($('#survey-upload-question-tpl').html() || '') ),
         templateMatrizQuestion: _.template( ($('#survey-matriz-question-tpl').html() || '') ),
-        events: {
-            //
-        },
+        // events: {
+        //     //
+        // },
         parameters: {
             codigo_encuesta: '',
             renderTemplate: 'templateOpenQuestion',

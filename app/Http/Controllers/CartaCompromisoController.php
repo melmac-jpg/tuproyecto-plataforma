@@ -87,6 +87,11 @@ class CartaCompromisoController extends Controller
 			$llave_deacceso->codigo_estado = Estado::getState('active');
 			$llave_deacceso->save();
 
+			// Enable term marketplace user
+			$userInstitution = Auth::user()->institucion;
+			$userInstitution->validacion_terminos_marketplace = true;
+			$userInstitution->save();
+
 			// Commit Transaction
             DB::commit();
 			return redirect()->route('marketplace.index');

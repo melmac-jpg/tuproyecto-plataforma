@@ -304,7 +304,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson(this.$formCreate),
-				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo', 'fecha_inicial_actividad_acuerdo', 'fecha_final_actividad_acuerdo');
+				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo', 'fecha_inicial_actividad_acuerdo', 'fecha_final_actividad_acuerdo', 'sesiones_presencial_horas', 'sesiones_virtual_horas');
 
             if(data.sesiones_presencial == 0 && data.sesiones_virtual == 0){
                 var config = {
@@ -314,6 +314,26 @@ app || (app = {});
                 _.extend( this.configAlert, config );
                 window.Misc.showAlertBox( config );
             }else {
+
+                if(data.sesiones_presencial > 0 && data.sesiones_presencial_horas == 0 ){
+                    var config = {
+                        'text': 'Debes seleccionar al menos una hora para la sesión presencial',
+                        'type': 'alert'
+                    };
+                    _.extend( this.configAlert, config );
+                    window.Misc.showAlertBox( config );
+                    return ;
+                }
+
+                if(data.sesiones_virtual > 0 && data.sesiones_virtual_horas == 0 ){
+                    var config = {
+                        'text': 'Debes seleccionar al menos una hora para la sesión virtual',
+                        'type': 'alert'
+                    };
+                    _.extend( this.configAlert, config );
+                    window.Misc.showAlertBox( config );
+                    return ;
+                }
 
                 // add responsible
                 newData[data['resp_actividad_acuerdo']] = true;

@@ -1781,7 +1781,9 @@
 			<td><%- window.moment(fecha_inicial_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
 			<td><%- window.moment(fecha_final_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
 			<td><%- sesiones_presencial %></td>
+			<td><%- sesiones_presencial_horas %></td>
 			<td><%- sesiones_virtual %></td>
+			<td><%- sesiones_virtual_horas %></td>
 			<% if(tab.toLowerCase() == 'ventas') { %>
 				<td class="text-right">
 					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>

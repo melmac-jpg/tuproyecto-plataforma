@@ -10,10 +10,10 @@
 	<% if(texto_opcional_pregunta) { %>
 		<p class="text-xmd gray-dark-text thin-text"><%- texto_opcional_pregunta %></p>
 	<% } %>
-	<table class="grid-matriz-survey responsive-table layout-fixed <%- review ? 'bordered' : ''%>">
+	<table class="grid-matriz-survey responsive-table <%- review ? 'bordered' : ''%>">
 		<thead>
 			<tr>
-				<th></th>
+				<th><%- titulo_opciones_pregunta ? titulo_opciones_pregunta : '' %></th>
 				<% _.each(campos_opciones, function (fieldOption) { %>
 					<th data-field="head_<%- fieldOption.codigo_opcion_encuesta %>"><%- fieldOption.texto_opcion_encuesta %></th>
 				<% }); %>
@@ -25,10 +25,12 @@
 			<% if(review) { %>
 				<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
 					<% _.each(opciones, function (option) { %>
-						<% var typeField = option.tipo_campo_opcion || tipo_campo_pregunta; %>
 						<tr>
 							<th id="matriz-option-<%- option.codigo_opcion_encuesta %>" class="<%- option.calculado_opcion_encuesta ? 'dark-text bold-text' : ''%>"><%- option.texto_opcion_encuesta %></th>
-							<% _.each(campos_opciones, function (fieldOption) { %>
+							<% _.each(campos_opciones, function (fieldOption) {
+								var typeField = option.tipo_campo_opcion || tipo_campo_pregunta;
+								fieldOption.tipo_campo_opcion && (typeField = fieldOption.tipo_campo_opcion);
+							%>
 								<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
 
 									<td><%- window.moment(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]).format('YYYY-MM-DD') %></td>
@@ -44,6 +46,28 @@
 								<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
 
 									<td class="text-right"><%- Globalize.formatNumber(parseFloat(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), { style: "percent", round: 'round' }) %></td>
+
+								<% } else if(typeField == window._tp.typeQuestionField['cities']) { %>
+
+									@foreach( App\Ciudad::getCities() as $city)
+										<% if(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == '{{ $city->key }}') { %>
+											<p class="text-md">{{ $city->value }}</p>
+										<% } %>
+									@endforeach
+
+								<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
+
+									<ul class="disc">
+										<% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
+											<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
+										<% }) %>
+									</ul>
+
+								<% } else if( typeField == window._tp.typeQuestionField['image'] ) { %>
+
+									<div class="field-with-image">
+										<img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+									</div>
 
 								<% } else { %>
 
@@ -126,7 +150,7 @@
 									<select name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="choice-select browser-default" >
 										<option value=""></option>
 										<% _.each(fieldOption.opciones, function (fieldOpt) { %>
-											<option value="<%- fieldOpt.codigo_item_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[fieldOption.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] === fieldOpt.codigo_item_opcion_encuesta ? 'selected' : '') : '' %> ><%- fieldOpt.nombre_item_opcion_encuesta %></option>
+											<option value="<%- fieldOpt.codigo_item_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta ? 'selected' : '') : '' %> ><%- fieldOpt.nombre_item_opcion_encuesta %></option>
 										<% }) %>
 									</select>
 								</div>
@@ -137,14 +161,14 @@
 									<select name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Selecciona una ubicación" placeholder="Selecciona una ubicación" data-abide-validator="<%- pregunta_padre ? 'requiredOf' : ''%>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %>>
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
-											<option value="{{ $city->key }}" <%- _.isObject(respuesta) && respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+											<option value="{{ $city->key }}" <%- _.isObject(respuesta) ? (respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == '{{ $city->key }}' ? 'selected': '') : ''%> >{{ $city->value }}</option>
 										@endforeach
 									</select>
 								</div>
 
 							<% } else if( typeField == window._tp.typeQuestionField['image'] ) { %>
 
-								<div class="wrapper-image-survey">
+								<div class="wrapper-image-survey field-with-image">
 									<div class="item-gallery-image image-area-drop">
 										<a class="upload-image-survey-question" title="Cargar imagen">
 											<img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- _.isObject(respuesta) ? respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : '{{ config('tuproyecto.no_image') }}' %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}'" class="thumbnail-image-survey item-thumb">

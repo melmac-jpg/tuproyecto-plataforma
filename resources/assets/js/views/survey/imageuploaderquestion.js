@@ -31,7 +31,7 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
             }
 
-            //Init Attributes
+            // //Init Attributes
             this.$modalImageCrop = $('#modal-image-survey');
 
             this.configAlert = {
@@ -65,7 +65,6 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
             // var attributes = this.model.toJSON();
             // attributes['editable'] = false; // !!$('.edit-gallery-images:checked').length;
 
@@ -105,7 +104,7 @@ app || (app = {});
         /**
         * set image uploader crop
         */
-        setImgUploaderCrop: function () {
+        setImgUploaderCrop: function (context) {
 
             var _this = this,
                 configImg = this.model.get('upload_config');
@@ -202,10 +201,7 @@ app || (app = {});
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
-                                // _this.model.save({'imagen_usuario': resp.file_path}, {
-                                //     patch: true,
-                                //     wait: true
-                                // });
+                                console.log( 'elemento to assign it::', _this, _this.$el, _this.$('.thumbnail-image-survey') );
                                 _this.$('.thumbnail-image-survey').attr('src', resp.file_path);
                                 _this.$(':input').val(resp.file_path);
 
@@ -246,12 +242,11 @@ app || (app = {});
         * change survey question image main
         */
         onChangeImage: function (e) {
-
             if( e !== undefined ) {
                 e.preventDefault();
             }
 
-            this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
             $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
             this.$modalImageCrop.foundation('reveal', 'open');
@@ -264,6 +259,8 @@ app || (app = {});
 
             var _this = this;
 
+            console.log( 'opened Modal::', this.$el.data('imageUploaderCrop'));
+
             if( this.$el.data('imageUploaderCrop') !== undefined ) {
                 this.$el.imageUploaderCrop('changeImage', this.parameters['respuesta']);
             }
@@ -274,7 +271,7 @@ app || (app = {});
         */
         closeModalImg: function (e) {
 
-            if(e.namespace != 'fndtn.reveal') return;
+            if(e && e.namespace != 'fndtn.reveal') return;
 
             var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
                 $imgPreview = this.$el.imageUploaderCrop('getPreviewImg'),
@@ -290,6 +287,7 @@ app || (app = {});
 
             // detach events
             this.$modalImageCrop.off('opened.fndtn.reveal');
+            $(document).off('closed.fndtn.reveal', this.$modalImageCrop);
             $(document).off('closed.fndtn.reveal', this.$modalImageCrop);
         }
     });

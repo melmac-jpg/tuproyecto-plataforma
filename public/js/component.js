@@ -48238,10 +48238,10 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://localhost",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "172.31.44.90",
+		"host": "localhost",
 		"username": "tuproyecto",
 		"password": "mongoTupr0y3ct0"
 	},

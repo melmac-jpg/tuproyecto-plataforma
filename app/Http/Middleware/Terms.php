@@ -23,8 +23,10 @@ class Terms
         'logout',
         'auth/identityswitch',
         'terminos',
+        'politicaventas',
         'privacidad',
-        'step/terminos'
+        'step/terminos',
+        'step/politicaventas'
     ];
 
     /**
@@ -47,8 +49,11 @@ class Terms
      */
     public function handle($request, Closure $next)
     {
+
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            if (!session('_acceptance_terms')) {
+            if ($this->auth->user()->institucion->validacion_terminos_marketplace) {
+                return redirect()->route('step.politicaventas.index');
+            }else if(!session('_acceptance_terms')) {
                 return redirect()->route('step.terminos.index');
             }
         }

@@ -100,7 +100,7 @@
 			{{-- Footer modal --}}
 			<div class="footer-modal">
 				<a href="#" class="close-reveal-modal">Cancelar</a>
-				<button type="submit" class="button small sky-blue radius">Confirmar</button>
+				<button type="submit" class="button small sky-blue radius btn-clean-margin">Confirmar</button>
 			</div>
 		{!! Form::close() !!}
 		<a class="close close-reveal-modal">&#215;</a>
