@@ -111,12 +111,16 @@
 													<li>
 														<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 													</li>
-													<li>
-														<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
-															<i class="mdi mdi-settings mdi-16 icon-circle vcenter"></i>
-															Ajustes
-														</a>
-													</li>
+													@if (Auth::check())
+														<% if(!owner) { %>
+															<li>
+																<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
+																	<i class="mdi mdi-settings mdi-16 icon-circle vcenter"></i>
+																	Ajustes
+																</a>
+															</li>
+														<% } %>
+													@endif
 												</ul>
 											</div>
 										</div>
