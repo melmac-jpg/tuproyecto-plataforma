@@ -64,7 +64,7 @@ Route::group(['middleware' => 'auth'], function()
 
 		Route::get('{canal}/create', ['as' => 'comunidad.create', 'uses' => 'MuroController@index']);
 	});
-	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy', 'show']]);
+	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy','update','show']]);
 
 	/*
 	| Prefix Mentoring

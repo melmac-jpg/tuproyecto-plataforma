@@ -27,8 +27,14 @@ class FormPost extends Component {
         }
     }
 
-    handleSubmit(e) {
-        return this.props.storeEntry(this.nodeForm.id, {
+    handleSubmit(e, edit, itemId) {
+        const { storeEntry, updateEntry } = this.props;
+
+        if( edit && itemId ) {
+            return updateEntry(this.nodeForm.id, { itemId })
+        }
+
+        return storeEntry(this.nodeForm.id, {
             [this.nodeTxt.name]: this.parsedContent
         });
     }
@@ -78,6 +84,7 @@ class FormPost extends Component {
                                     ref={node => { this.nodeTxt = node; }}
                                     required
                                     autoFocus
+                                    defaultValue={props.record ? props.record.textoMuro : ''}
                                 />
                             </div>
                         </div>
@@ -90,17 +97,20 @@ class FormPost extends Component {
 
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
+    updateEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     history: PropTypes.object.isRequired,
     channels: PropTypes.arrayOf(
         PropTypes.object
     ),
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    edit: PropTypes.bool
 };
 
 FormPost.defaultProps = {
     channelUrl: '',
-    channels: []
+    channels: [],
+    edit: false
 };
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
