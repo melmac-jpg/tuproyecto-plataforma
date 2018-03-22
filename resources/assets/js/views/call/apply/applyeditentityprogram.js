@@ -15,10 +15,12 @@ app || (app = {});
 		templateFormCompany: _.template( ($('#form-create-company-tpl').html() || '') ),
 		templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
 		templateFormGroup: _.template( ($('#form-create-group-tpl').html() || '') ),
+        templateIdentifications: _.template( ($('#identification-type-tpl').html() || '') ),
 		events: {
 			'submit #form-edit-entity-program': 'onEditEntity',
 			'click #change-img-entity-program': 'onChangeImage',
-			'click .change-video-entity-program': 'onChangeVideo'
+			'click .change-video-entity-program': 'onChangeVideo',
+            'change #codigo_tipo_identificacion': 'onChangeTypeID'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -222,6 +224,11 @@ app || (app = {});
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
 						this.$wrapEditEntity.html( this.templateFormCompany(this.model.toJSON()) );
+                        if( !_.isUndefined(this.model.get('codigo_tipo_identificacion')) && !_.isNull(this.model.get('codigo_tipo_identificacion')) && this.model.get('codigo_tipo_identificacion') != 0 ){
+                            this.validateInputIdentity( this.model.get('codigo_tipo_identificacion') );
+                        }else{
+                            this.validateInputIdentity();
+                        }
 					break;
 
 				case window._tp.getClassEntrepreneurship['entrepreneurship']:
@@ -463,7 +470,35 @@ app || (app = {});
 			});
 
 			$('#drop-edit-form-lg').html( this.projectEditVideo.render().el );
-		}
+		},
+
+        /**
+        * Change type ID
+        */
+        onChangeTypeID: function (e) {
+            e.preventDefault();
+            var typeIdentity = $(e.currentTarget).val();
+            this.validateInputIdentity( typeIdentity );
+        },
+
+        validateInputIdentity: function (data) {
+
+            var attributes = this.model.toJSON(),
+                classInput = '',
+                limit = '';
+
+            if( data == window._tp.getTypeID['cc'] || data == window._tp.getTypeID['nit'] || data == window._tp.getTypeID['ti'] ){
+                attributes.classInput = 'indetification-mask';
+                if( data == window._tp.getTypeID['nit'] ){
+                    attributes.limit = '9';
+                }else{
+                    attributes.limit = '10';
+                }
+            }
+
+            this.$('#identification-type').html( this.templateIdentifications( attributes ) );
+            this.ready();
+        }
 	});
 
 })(jQuery, this, this.document);

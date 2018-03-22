@@ -2435,7 +2435,8 @@ app || (app = {});
 			'ciudad_founder': '',
 			'pais_founder': '',
 			'descripcion_adicional_usuario': '',
-            'modelo_negocio_institucion': false
+            'modelo_negocio_institucion': false,
+			'codigo_tipo_id_institucion': 0
 		},
 
 		/**
@@ -2998,9 +2999,11 @@ app || (app = {});
 		templateFormCompany: _.template( ($('#form-create-company-tpl').html() || '') ),
 		templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
 		templateFormGroup: _.template( ($('#form-create-group-tpl').html() || '') ),
+        templateIdentifications: _.template( ($('#identification-type-tpl').html() || '') ),
 		events: {
 			'change #codigo_clase_empre_insti': 'onChangeClass',
-			'submit #form-create-entity': 'onStore'
+			'submit #form-create-entity': 'onStore',
+            'change #codigo_tipo_identificacion': 'onChangeTypeID'
 		},
         parameters: {
             'redirect': null
@@ -3145,6 +3148,11 @@ app || (app = {});
 					switch( parseInt(resp.codigo_clase_emprendimiento) ) {
 						case window._tp.getClassEntrepreneurship['company']:
 								_this.$('#class-complementary-container').html( _this.templateFormCompany(projectEmpty.toJSON()) );
+                                if( !_.isUndefined(_this.model.get('codigo_tipo_identificacion')) && !_.isNull(_this.model.get('codigo_tipo_identificacion')) && _this.model.get('codigo_tipo_identificacion') != 0 ){
+                                    _this.validateInputIdentity( _this.model.get('codigo_tipo_identificacion') );
+                                }else{
+                                    _this.validateInputIdentity();
+                                }
 							break;
 						case window._tp.getClassEntrepreneurship['entrepreneurship']:
 								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship(projectEmpty.toJSON()) );
@@ -3267,7 +3275,6 @@ app || (app = {});
 									// Trigger saved event
 									$formReset.trigger('saved', _this.model);
 								}else{
-                                    console.log( 'respuesta::', this.parameters );
                                     // Redirect
                                     if( !_.isUndefined(_this.parameters.redirect) && !_.isNull(_this.parameters.redirect) ) {
                                         window.location = _this.parameters.redirect;
@@ -3297,7 +3304,34 @@ app || (app = {});
 			}else{
 				this.$modalLogin.foundation('reveal','open');
 			}
-		}
+		},
+
+        /**
+        * Change type ID
+        */
+        onChangeTypeID: function (e) {
+            e.preventDefault();
+            var typeIdentity = $(e.currentTarget).val();
+            this.validateInputIdentity( typeIdentity );
+        },
+
+        validateInputIdentity: function (data) {
+            var attributes = this.model.toJSON(),
+                classInput = '',
+                limit = '';
+
+            if( data == window._tp.getTypeID['cc'] || data == window._tp.getTypeID['nit'] || data == window._tp.getTypeID['ti'] ){
+                attributes.classInput = 'indetification-mask';
+                if( data == window._tp.getTypeID['nit'] ){
+                    attributes.limit = '9';
+                }else{
+                    attributes.limit = '10';
+                }
+            }
+
+            this.$('#identification-type').html( this.templateIdentifications( attributes ) );
+            this.ready();
+        }
 	});
 
 })(jQuery, this, this.document);

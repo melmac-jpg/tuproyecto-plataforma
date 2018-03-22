@@ -60,7 +60,8 @@ app || (app = {});
 			'ciudad_founder': '',
 			'pais_founder': '',
 			'descripcion_adicional_usuario': '',
-            'modelo_negocio_institucion': false
+            'modelo_negocio_institucion': false,
+			'codigo_tipo_id_institucion': 0
 		},
 
 		/**

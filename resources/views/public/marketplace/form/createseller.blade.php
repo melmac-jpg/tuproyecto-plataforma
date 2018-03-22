@@ -70,7 +70,7 @@
 								{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
 								<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
 									Acepto los
-									{!! link_to_route('politica-ventas', ' Términos y Políticas de Ventas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
+									{!! link_to_route('politicaventas', 'Términos y políticas de ventas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
 									<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
 								</label>
 							</div>

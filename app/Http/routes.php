@@ -472,7 +472,7 @@ Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['ind
 Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb']);
 Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']);
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
-Route::get('politica-ventas', ['as' => 'politica-ventas', 'uses' => 'HomeController@politicaventas']);
+Route::get('politicaventas', ['as' => 'politicaventas', 'uses' => 'HomeController@politicaventas']);
 Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeController@terminosmentoria']);
 
 /*
@@ -486,6 +486,7 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 	Route::get('entidad', ['as' => 'step.entidad', 'uses' => 'UsuarioController@createentity']);
 
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
+	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });
 

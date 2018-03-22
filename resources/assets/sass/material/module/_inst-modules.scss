@@ -272,14 +272,19 @@ button, .button {
 .content-tabs-choice {
 	background-color: #{$secondary-bg-color};
 }
+
 .tabs-choice {
 	background-color: #{$secondary-bg-color};
 }
-// tabs sub navegation
+
+// tabs sub navigation
 .tabs-sub-nav {
 	dd, .tab-title {
-    > a {
-      border-bottom: 3px solid #{$secondary-bg-color};
+    &:hover, &.active {
+      > a {
+        color: #{$secondary-bg-color} !important;
+        border-bottom: 3px solid #{$secondary-bg-color} !important;
+      }
     }
   }
 }
@@ -672,6 +677,7 @@ textarea.materialize-textarea {
 #profile-submenu-nav {
 	background-color: #{$secondary-color};
 
+
 }
 
 // range
@@ -679,6 +685,7 @@ textarea.materialize-textarea {
 .noUi-connect {
 	background-color: #{$secondary-bg-color};
 }
+
 .noUi-target {
 	.noUi-handle {
 		background-color: #{$secondary-bg-color};

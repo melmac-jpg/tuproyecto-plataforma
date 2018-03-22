@@ -24,6 +24,9 @@ return [
 		'entity' => [
 			'title' => 'Crea una entidad',
 			'description' => 'Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. Si no, puedes omitir este paso y crearlo después.'
+		],
+		'channels' => [
+			'description' => 'Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.'
 		]
 	],
 	
