@@ -718,26 +718,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		$query->leftJoin('seguridad.rol_usuario', function($join) {
-			$join->on('rol_usuario.user_id', '=', 'usuario.codigo_usuario')
-				->where('rol_usuario.role_id', '=', Input::get('data') )
-				->where('rol_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
-
-		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$query->leftJoin('seguridad.usuario as seller', 'entidad.seg_codigo_usuario', '=', 'seller.codigo_usuario');
-		$query->leftJoin('seguridad.rol_usuario as rol_seller', function($join) {
-			$join->on('rol_seller.user_id', '=', 'seller.codigo_usuario')
-				->where('rol_seller.role_id', '=', Input::get('data') )
-				->where('rol_seller.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
 			$query->whereIn('usuario.codigo_usuario', function($query)
 		    {
-		        $query->select(DB::raw(" codigo_usuario
+		        $query->select(DB::raw(" seg_codigo_usuario
 			 		from core.producto"
 				));
 				$query->join('core.categoria_producto_insti', 'producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti');
@@ -756,8 +744,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$query->where("usuario.codigo_usuario", '=', Input::get('dataId'));
 		}
 
-		$query->where('contador_productos', '>', 0);
-		$query->orderby('usuario.nombre_usuario', 'asc');
+		$query->distinct();
+		$query->orderby('text', 'asc');
 		return $query->take(50)->get();
 	}
 
