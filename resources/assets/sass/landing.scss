@@ -357,6 +357,11 @@
 	@import "landing/layout/sections/copo/copo-contact";
 	@import "landing/layout/sections/copo/copo-footer-land";
 
+
+	// sena
+	@import "landing/layout/sections/sena/sena-header";
+	@import "landing/layout/sections/sena/sena-banner";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -422,3 +427,6 @@
 
 	// copo
 	@import "landing/themes/copo/copo-main";
+
+	// sena
+	@import "landing/themes/sena/sena-main";

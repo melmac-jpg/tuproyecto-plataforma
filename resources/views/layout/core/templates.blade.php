@@ -881,12 +881,26 @@
 							</a>
 						<% } %>
 						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
+							{{-- <li>
+								<ul class="inline-list-grid align-center friendship-dropdown-list">
+									<li class="text-left">
+										<a  class="text-xsm" href="#" class="message-friendship-user">Enviar un Mensaje</a>
+									</li>
+									<li class="text-right">
+										<i class="mdi mdi-email mdi-18 vcenter gutter-left"></i>
+									</li>
+								</ul>
+							</li> --}}
 							<li>
-								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+								<ul class="inline-list-grid align-center friendship-dropdown-list">
+									<li class="text-left">
+										<a  class="text-xsm" href="#" class="hide-friendship-user">Eliminar Contacto</a>
+									</li>
+									<li class="text-right">
+										<i class="mdi mdi-account-remove mdi-18 vcenter gutter-left"></i>
+									</li>
+								</ul>
 							</li>
-							<!--<li>
-								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-							</li>-->
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
@@ -902,7 +916,15 @@
 						<% } %>
 						<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<ul class="inline-list-grid align-center friendship-dropdown-list">
+									<li class="text-left">
+										<a class="text-xsm" ef="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud</a>
+									</li>
+
+									<li class="text-right">
+										<i class="mdi mdi-account-off mdi-24 vcenter gutter-left"></i>
+									</li>
+								</ul>
 							</li>
 						</ul>
 					</li>
@@ -919,10 +941,25 @@
 						<% } %>
 						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
+								<ul class="inline-list-grid align-center friendship-dropdown-list">
+									<li class="text-left">
+										<a class="text-xsm" href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto</a>
+									</li>
+									<li class="text-right">
+										<i class="mdi mdi-account-check mdi-24 vcenter gutter-left"></i>
+									</li>
+								</ul>
 							</li>
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Rechazar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<ul class="inline-list-grid align-center friendship-dropdown-list">
+									<li class="text-left">
+										<a class="text-xsm" href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Rechazar solicitud</a>
+									</li>
+
+									<li class="text-right">
+										<i class="mdi mdi-account-off mdi-24 vcenter gutter-left"></i>
+									</li>
+								</ul>
 							</li>
 						</ul>
 					</li>
@@ -939,7 +976,7 @@
 						<% } %>
 						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar contacto<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user" area-title="Cancelar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter gutter-left"></i></a>
 							</li>
 						</ul>
 					</li>

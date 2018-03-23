@@ -708,7 +708,6 @@ textarea.materialize-textarea {
 // 08. Dropdowns
 // -------------
 .dropdown-content {
-
 	li {
 
 		& > a, & > span {
@@ -718,13 +717,20 @@ textarea.materialize-textarea {
 }
 
 .friendship-dropdown, .opts-action-dropdown {
-	> li {
-
+	li {
 		&:hover, &.active {
-			> a {
-				color: #{$secondary-color} !important;
-				* {
-					color: inherit;
+			.friendship-dropdown-list {
+				li {
+					> a {
+						color: #{$secondary-color} !important;
+						* {
+							color: inherit;
+						}
+					}
+
+					> i {
+						color: #{$secondary-color} !important;
+					}
 				}
 			}
 		}

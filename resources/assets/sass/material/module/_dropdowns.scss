@@ -6,7 +6,7 @@
 //
 // Variables
 //
-$drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
+$drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 
 // Styles for dropdown base
 // ------------------------
@@ -27,6 +27,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   &.drop-top {
     @include dropdown-container(content, top);
   }
+
   width: auto !important;
 
   @include box-shadow($drop-box-shadow);
@@ -68,6 +69,14 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 	  		top: auto;
 		  	bottom: $f-dropdown-triangle-side-offset - 1 !important;
 	  	}
+  	}
+  }
+
+  // arrow after
+
+  &.drop-right, &.drop-left {
+  	&:after {
+  		border-color: transparent $white transparent transparent;
   	}
   }
 
@@ -300,6 +309,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 		}
 	}
 }
+
 .has-dropdown {
 	.notification-layer-dropdown {
 		top: auto !important;
@@ -415,6 +425,8 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 // ---------------------------
 .friendship-dropdown, .opts-action-dropdown {
 
+	margin-top: rem-calc(4);
+
 	@include dropdown-container (
     $content: list,
     $triangle: false
@@ -423,7 +435,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 	&:not(.no-arrow) {
 		@include dropdown-container (
 	    $content: list,
-	    $triangle: bottom
+	    $triangle: false
 	  );
 	}
 
@@ -488,26 +500,28 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   	}
   }
 
-	> li {
-		@include dropdown-style;
+	.friendship-dropdown-list {
+  	margin-left: 0;
+  	padding: rem-calc(0 16);
+  	@include dropdown-style;
 
-		&:hover, &.active {
-			> a {
-				@extend %color-sky-blue;
-			}
-		}
+  	> li {
+  		a {
+				white-space: nowrap;
+				padding-left: 0;
+				padding-right: 0;
 
-		> a {
-			color: $jumbo;
-			padding: rem-calc(10 20);
+  			&:hover, &:focus {
+					@extend %color-sky-blue;
+					text-decoration: none;
+				}
+  		}
 
-			&:hover, &:focus {
-				@extend %color-sky-blue;
-				text-decoration: none;
-			}
-			white-space: nowrap;
-		}
-	}
+  		i {
+  			color: $aluminum;
+  		}
+  	}
+  }
 
 	&.items-checked {
 		> li {

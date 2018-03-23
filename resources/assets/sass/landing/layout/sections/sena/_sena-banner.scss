@@ -1,0 +1,44 @@
+%sena-banner {
+	#sena-banner {
+		padding-bottom: 0;
+
+		// banner background image
+		.content-image-banner {
+			margin: 0;
+			position: relative;
+			height: rem-calc(800);
+			background: transparent url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-banner-img.jpg') 50% 30%/cover no-repeat;
+			padding-top: rem-calc(126);
+
+			.banner-intro-text {
+				color: $white;
+				font-size: rem-calc(22);
+				font-weight: 300;
+				margin-bottom: rem-calc(20);
+
+			}
+
+			@media #{$mobile-only}, #{$small-only} {
+				.banner-intro-text {
+					font-size: rem-calc(18);
+				}
+			}
+		}
+
+		@media #{$mobile-only} {
+			.content-image-banner {
+				padding-top: rem-calc(120);
+			}
+		}
+
+		// banner central content
+		.content-banner {
+			margin-top: rem-calc(-102);
+		}
+	}
+}
+
+
+
+
+
