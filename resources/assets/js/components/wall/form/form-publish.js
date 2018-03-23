@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
+import { getItem, isUpdating } from '@orange-marmalade/paginate-this';
 import $ from 'jquery';
 import {
     select2Trigger,
@@ -21,6 +22,12 @@ class FormPublish extends Component {
     constructor(props, context) {
         super(props, context);
 
+        // initial state
+        this.state = {
+            edit: false,
+            record: null
+        };
+
         // initial attributes
         this.store = context.store;
 
@@ -31,12 +38,22 @@ class FormPublish extends Component {
         this.availableChannel = this.availableChannel.bind(this);
     }
 
+    componentWillMount() {
+        this.validateEditing(this.props.location);
+    }
+
     componentDidMount() {
         this.assignPlugins();
     }
 
     componentWillUnmount() {
         this.unassignPlugins();
+    }
+
+    componentWillReceiveProps(nextProps) {
+        if( this.props.location !== nextProps.location ) {
+            this.validateEditing(nextProps.location);
+        }
     }
 
     handleClose(e) {
@@ -60,7 +77,13 @@ class FormPublish extends Component {
         const nextCodChannel = optChannel.data('codigo-canal');
         const nextChannelUrl = optChannel.val();
 
-        const response = Promise.resolve(this.props.onSubmit && this.props.onSubmit(e));
+        const response = Promise.resolve(
+            this.props.onSubmit &&
+            this.props.onSubmit(e,
+                this.state.edit,
+                (this.state.record instanceof Object) && this.state.record.cod
+            )
+        );
 
         response.then(resp => {
             if( !(resp instanceof Error) ) {
@@ -125,12 +148,32 @@ class FormPublish extends Component {
         );
     }
 
+    validateEditing(location) {
+        if(
+            location.state &&
+            location.state.edit &&
+            location.state.itemId &&
+            location.state.listId
+        ) {
+            this.setState({
+                edit: location.state.edit,
+                record: getItem(
+                    this.store.getState(),
+                    location.state.listId,
+                    location.state.itemId
+                ).toJS()
+            })
+        }
+    }
+
     render() {
-        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, ...props } = this.props;
+        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, editing, ...props } = this.props;
 
         const passProps = {
             ...props,
-            availableChannel: this.availableChannel
+            availableChannel: this.availableChannel,
+            edit: this.state.edit,
+            record: this.state.record
         };
 
         return(
@@ -167,12 +210,18 @@ class FormPublish extends Component {
                                 <a href="#" className="dark-text normal-text" onClick={this.handleClose}>{formatMessage('community/publish_cancel_button')}</a>
                             </li>
                             <li className="short-col">
-                                <button type="submit" className={`waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ${isAdding ? 'disabled' : ''}`}>{formatMessage('community/publish_create_button')}</button>
+                                <button type="submit" className={`waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ${isAdding ? 'disabled' : ''}`}>
+                                    { !this.state.edit ?
+                                        formatMessage('community/publish_create_button')
+                                        :
+                                        formatMessage('community/publish_edit_button')
+                                    }
+                                </button>
                             </li>
                         </ul>
                     </div>
                 </div>
-                { isAdding && <SpinnerLoader /> }
+                { (isAdding || editing) && <SpinnerLoader /> }
             </Form>
         );
     }
@@ -191,12 +240,14 @@ FormPublish.propTypes = {
     channelUrl: PropTypes.string.isRequired,
     ownerData: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
+    location: PropTypes.object.isRequired,
     channels: PropTypes.arrayOf(
         PropTypes.object
     ),
     onClose: PropTypes.func,
     type: PropTypes.string,
-    isAdding: PropTypes.bool
+    isAdding: PropTypes.bool,
+    editing: PropTypes.bool
 };
 
 FormPublish.defaultProps = {
@@ -205,17 +256,22 @@ FormPublish.defaultProps = {
     channelUrl: '',
     channels: [],
     type: '',
-    isAdding: false
+    isAdding: false,
+    editing: false
 };
 
 FormPublish.contextTypes = {
     store: PropTypes.object.isRequired
-}
+};
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state, ownProps) => ({
     ownerData: state.session.user,
     channels: state.channel.channels,
-    isAdding: state.recipeEntries.get('isAdding')
+    isAdding: state.recipeEntries.get('isAdding'),
+    editing: (ownProps.location.state &&
+        ownProps.location.state.itemId &&
+        ownProps.location.state.listId) ?
+        isUpdating(state, ownProps.location.state.listId, ownProps.location.state.itemId) : false
 });
 
 export default connect(mapStateToProps)(FormPublish)

@@ -14,10 +14,21 @@ export function defaultLocator(listId) {
 /**
  * @param {String} action type
  * @param {String} id
- * @return {String} action type built
+ * @return {String} built action type
  */
 export function buildActionType(t, id) {
     return `${t}_${id}`;
+}
+
+export function fromJSIterable(js) {
+    return typeof js !== 'object' || js === null ? js :
+        (Array.isArray(js) && js.every(v => typeof v !== 'object' && !Array.isArray(v)) ?
+            Immutable.Seq(js).map(fromJSIterable).toSet() :
+            (Array.isArray(js) ?
+                Immutable.Seq(js).map(fromJSIterable).toList() :
+                Immutable.Seq(js).map(fromJSIterable).toMap()
+            )
+        );
 }
 
 /**
@@ -27,7 +38,7 @@ export function buildActionType(t, id) {
 export function recipesToImmutable(preState) {
     return mapValues(preState, (obj, key) => {
         if( key.indexOf('recipe') === 0 ) {
-            return Immutable.fromJS(obj);
+            return fromJSIterable(obj);
         }
         return obj;
     });
@@ -59,6 +70,22 @@ export function namedContent(modType, isResource) {
     }
 
 };
+
+/**
+ * get content type
+ * @param {Number} modType
+ * @return {String} type
+ */
+export function typeContent(modType) {
+    const mod = {
+        [getModule('blog')]: 'article',
+        [getModule('wall')]: 'post',
+        [getModule('forum')]: 'forum',
+        [getModule('calendar')]: 'event'
+    }
+
+    return mod[modType]
+}
 
 function versioningLocation(location) {
     if( ({}).hasOwnProperty.call(locationMap, location) && locationMap[location] > 0 ) {

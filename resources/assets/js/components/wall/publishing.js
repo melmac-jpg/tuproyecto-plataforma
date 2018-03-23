@@ -12,16 +12,16 @@ import FormEvent from './form/form-event';
 import FormForum from './form/form-forum';
 import FormSubscribeChannel from './form/form-subscribe-channel';
 
-const SwitchForm = ({ match, history, location, ...props }) => {
+const SwitchForm = ({ match, ...props }) => {
     const { params } = match;
 
     switch(params.formPublish) {
         case 'post':
-            return (<FormPost history={history} {...props} />);
+            return (<FormPost {...props} />);
         case 'event':
-            return (<FormEvent history={history} {...props} />);
+            return (<FormEvent {...props} />);
         case 'forum':
-            return (<FormForum history={history} {...props} />);
+            return (<FormForum {...props} />);
         default:
             return null;
     }
@@ -55,15 +55,23 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
     return(
         <section className="content-chosen-publishing">
             <Switch>
-                {/*<Route path={`/comunidad/general`} exact render={() => (
+                <Redirect from={`/comunidad/general`} exact to={{
+                    pathname: `/comunidad`,
+                    state: {
+                        channel: '',
+                        codChannel: ''
+                    }
+                }} />
+
+                {/* history.action === 'POP'&&
                     <Redirect to={{
-                        pathname: `/comunidad`,
+                        pathname: `${match.url}`,
                         state: {
-                            channel: '',
-                            codChannel: ''
+                            channel: currentChannel ? currentChannel.urlCanal : '',
+                            codChannel: currentChannel ? currentChannel.codigoCanal : ''
                         }
                     }} />
-                )} />*/}
+                */}
 
                 { !availablePublish ?
                     <Redirect from={`${match.url}/create`} to={{
@@ -85,22 +93,8 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                 }
                 { isModal ?
                     <Route path={`${match.url}/create`} render={props => (
-                        props.history.action === 'PUSH' ?
-                            <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
-                            :
-                            <Redirect to={{
-                                pathname: `${match.url}`,
-                                state: {
-                                    channel: currentChannel ? currentChannel.urlCanal : '',
-                                    codChannel: currentChannel ? currentChannel.codigoCanal : ''
-                                }
-                            }} />
+                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
                     )} />
-                    :
-                    null
-                }
-                { !passPrivacity ?
-                    <Route path={`${match.url}`} component={FormSubscribeChannel} />
                     :
                     null
                 }
@@ -109,7 +103,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                         <ButtonPublishing hasChannel={hasChannel} channelUrl={match.params.channel} {...props} />
                     )} />
                     :
-                    null
+                    <Route path={`${match.url}`} component={FormSubscribeChannel} />
                 }
             </Switch>
 

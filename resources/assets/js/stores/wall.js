@@ -1,12 +1,13 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, fetchCreator, storeCreator, deleteCreator } from '../middleware/api';
+import { CALL_API, fetchCreator, storeCreator, deleteCreator, updateCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { TypedError, actionCreators as errorActions } from './error-message';
 import { namedContent } from '../helpers/redux-utils';
 import { dynamicRecipes as dynamicDiscussions } from './discussion';
 import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import { getItem } from '@orange-marmalade/paginate-this';
+import { camelizeKeys } from 'humps';
 
 const initialState = {
     discussion: {},
@@ -36,6 +37,9 @@ export const actionTypes = {
     REMOVE_ENTRY_REQUEST: '@@wall/REMOVE_ENTRY_REQUEST',
     REMOVE_ENTRY_SUCCESS: '@@wall/REMOVE_ENTRY_SUCCESS',
     REMOVE_ENTRY_FAILURE: '@@wall/REMOVE_ENTRY_FAILURE',
+    UPDATE_ENTRY_REQUEST: '@@wall/UPDATE_ENTRY_REQUEST',
+    UPDATE_ENTRY_SUCCESS: '@@wall/UPDATE_ENTRY_SUCCESS',
+    UPDATE_ENTRY_FAILURE: '@@wall/UPDATE_ENTRY_FAILURE',
     SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
     SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE',
@@ -87,7 +91,7 @@ export const actionCreators = {
                 location: 'wall.like'
             });
 
-            // // create the like paginator recipes reducer
+            // create the like paginator recipes reducer
             dynamicRecipeLikes(resp.data.items, {
                 dynamicName,
                 location: 'wall.like.recipes'
@@ -147,7 +151,7 @@ export const actionCreators = {
                 location: 'wall.like'
             });
 
-            // // create the like paginator recipes reducer
+            // create the like paginator recipes reducer
             dynamicRecipeLikes(data, {
                 dynamicName,
                 location: 'wall.like.recipes'
@@ -170,6 +174,48 @@ export const actionCreators = {
             dispatch(deleteData({comunidad: itemId}, {_token: session.csrftoken})),
             false
         ));
+    },
+    updateEntry: (nameForm, { type='', itemId, ...restData }) => (dispatch, getState) => {
+        const { form, session, recipeEntries } = getState();
+
+        const sendData = { ...restData, ...form[nameForm] };
+        let endpoint = '';
+
+        switch(type) {
+            case 'post':
+                endpoint = 'comunidad.update';
+                break;
+            default: endpoint = 'comunidad.update';
+        }
+
+        const updateData = updateCreator([
+            actionTypes.UPDATE_ENTRY_REQUEST,
+            actionTypes.UPDATE_ENTRY_SUCCESS,
+            actionTypes.UPDATE_ENTRY_FAILURE
+        ], params => laroute.route(endpoint, params), true);
+
+        const promise = dispatch(pageActions.updateAsync(
+            itemId,
+            camelizeKeys(sendData),
+            dispatch(updateData({
+                ...sendData,
+                _token: session.csrftoken
+            },
+            { comunidad: itemId }
+            ))
+        ));
+
+        return promise.then(({ data }) => {
+            if(typeof data.success !== 'undefined' && !data.success) {
+                // set error message
+                const error = new TypedError(data.errors, { type: 'alert' });
+                dispatch(errorActions.errorMessage(error));
+
+                return error;
+            }
+
+            return data;
+        });
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();

@@ -3,10 +3,12 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { Link } from 'react-router-dom';
-import { isRemoving } from '@orange-marmalade/paginate-this';
+import { withRouter, Link } from 'react-router-dom';
+import { decorators } from '@orange-marmalade/paginate-this';
 import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
 import { formatMessage } from '../../init-app';
+import { typeContent } from '../../helpers/redux-utils';
+import { getModule } from '../../helpers/states';
 import $ from 'jquery';
 
 // app components
@@ -56,7 +58,9 @@ class EntryActions extends Component {
     }
 
     render() {
-        const { isRemoving, itemId, deleteEntry, ...props } = this.props;
+        const { record, removing, updating, itemId, listId, deleteEntry, match, history, location, ...props } = this.props;
+
+        const currentChannel = (location.state && location.state.channel) || 'general';
 
         return (
             <ul
@@ -66,17 +70,29 @@ class EntryActions extends Component {
                 ref={node => { this.nodeDrop = node; }}
                 {...props}
             >
-                {/*<li>
-                    <a href="#" className="text-left">
-                        <ul className="inline-list-grid align-center">
-                            <li>{formatMessage('community/entry_actions/edit_entry')}</li>
-                            <li className="short-col">
-                                <i className="mdi mdi-pencil mdi-24 vcenter"></i>
-                            </li>
-                        </ul>
-                    </a>
-                    <Link to={`comunidad/edit/`} />
-                </li>*/}
+                { typeContent(record.codigoModulo) && getModule('wall') === record.codigoModulo &&
+                    (<li>
+                        <Link
+                            className="text-left"
+                            to={{
+                                pathname: `${match.url}/${currentChannel}/edit/${typeContent(record.codigoModulo)}`,
+                                state: {
+                                    modal: true,
+                                    edit: true,
+                                    itemId,
+                                    listId
+                                }
+                            }}
+                        >
+                            <ul className="inline-list-grid align-center">
+                                <li>{formatMessage('community/entry_actions/edit_entry')}</li>
+                                <li className="short-col">
+                                    <i className="mdi mdi-pencil mdi-24 vcenter"></i>
+                                </li>
+                            </ul>
+                        </Link>
+                    </li>)
+                }
                 <li>
                     <a href="#" className="text-left" onClick={this.handleDelete}>
                         <ul className="inline-list-grid align-center">
@@ -103,18 +119,27 @@ class EntryActions extends Component {
 
 EntryActions.propTypes = {
     id: PropTypes.string.isRequired,
+    listId: PropTypes.string.isRequired,
     itemId: PropTypes.oneOfType([
         PropTypes.number,
         PropTypes.string
     ]).isRequired,
-    isRemoving: PropTypes.bool,
-    deleteEntry: PropTypes.func.isRequired
-}
+    deleteEntry: PropTypes.func.isRequired,
+    removing: PropTypes.bool,
+    updating: PropTypes.bool,
+    record: PropTypes.shape({
+        codigoModulo: PropTypes.number
+    }),
+    match: PropTypes.shape({
+        url: PropTypes.string
+    }).isRequired
+};
 
-const mapStateToProps = (state, ownProps) => ({
-    isRemoving: isRemoving(state, listIdWall, ownProps.itemId)
-});
+EntryActions.defaultProps = {
+    removing: false,
+    updating: false
+};
 
 const mapDispatchToProps = dispatch => bindActionCreators({ deleteEntry: actionCreators.deleteEntry }, dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(EntryActions)
+export default withRouter(connect(null, mapDispatchToProps)(decorators.withRecordProps(EntryActions)))

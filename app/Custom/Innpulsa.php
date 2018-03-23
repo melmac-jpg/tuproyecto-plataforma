@@ -1649,7 +1649,7 @@ class Innpulsa
 		SendEmail::notification($data);
 	}
 
-	public static function sendEmailDeliverables(Usuario $purchaser, Usuario $seller, Compra $purchase, Producto $product, $institution)
+	public static function sendEmailDeliverables(Usuario $purchaser, Usuario $seller, Usuario $adviser, Compra $purchase, Producto $product, $institution)
 	{
 		// Send notification
 		$data = [];
@@ -1658,7 +1658,8 @@ class Innpulsa
 		$data['_subject'] = 'Entregables acuerdo';
 		$data['_to'] = $purchaser->correo_electronico;
 		$data['_to_name'] = $purchaser->nombre_usuario;
-		$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+		// $data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+		$data['_adviser'] = ucwords(strtolower($adviser->nombre_usuario));
 		$data['_project'] = ucwords(strtolower($product->nombre_producto));
 		$data['_url_action'] = $institution->url_institucion.'/marketplace/compras/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
 		SendEmail::notification($data);
