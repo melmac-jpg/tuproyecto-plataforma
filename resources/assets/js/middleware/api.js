@@ -62,7 +62,7 @@ export function fetchCreator(types, endpoint, cancelFecth) {
         return {
             [CALL_API]: {
                 types,
-                endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+                endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
                 data: restData,
                 meta: {
                     csrftoken,
@@ -75,7 +75,7 @@ export function fetchCreator(types, endpoint, cancelFecth) {
     }
 }
 /**
- * creator to store new entry to the server
+ * creator to store a new entry to the server
  * @param types { Array }
  * @param endpoint { Function|String }
  * @return bound action creator
@@ -87,7 +87,7 @@ export function storeCreator(types, endpoint) {
         return {
             [CALL_API]: {
                 types,
-                endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+                endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
                 data: restData,
                 meta: {
                     method: 'post',
@@ -98,7 +98,31 @@ export function storeCreator(types, endpoint) {
     }
 }
 /**
- * creator to delete item to the server
+ * creator to update a new entry to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @param patch {Boolean}
+ * @return bound action creator
+ */
+export function updateCreator(types, endpoint, patch) {
+    return (data = {}, params = {}) => {
+        const { csrftoken, ...restData } = data;
+
+        return {
+            [CALL_API]: {
+                types,
+                endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
+                data: restData,
+                meta: {
+                    method: !!patch ? 'patch' : 'put',
+                    csrftoken
+                }
+            }
+        }
+    }
+}
+/**
+ * creator to delete an item to the server
  * @param types { Array }
  * @param endpoint { Function|String }
  * @return bound action creator

@@ -63,14 +63,14 @@ class MuroController extends Controller {
 	   			if(Input::has('url_canal')) {
 	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
-	   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+	   					throw new \Exception("No existe él canal ".Input::get('url_canal'));
 	   				}
 					$data['codigo_canal'] = $channel->codigo_canal;
 	   			}
 
 				$data['codigo_modulo'] = Modulo::getModule('wall');
 	   			if(Input::has('srcparams-user')) {
-						// Decrypt src-params
+					// Decrypt src-params
 					list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						App::abort(403);
@@ -146,9 +146,56 @@ class MuroController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
+	public function update(Request $request, $id)
 	{
-		//
+		if($request->ajax()) {
+			$data = $request->all();
+			$data['codigo_modulo'] = Modulo::getModule('wall');
+
+			$muro = Muro::find($id);
+			if(!$muro instanceof Muro) {
+				abort(404);
+			}
+
+			if(Auth::user()->codigo_usuario != $muro->codigo_usuario) {
+				abort(403);
+			}
+
+			if(!$muro->isValidUpdate($data)) {
+				return response()->json(['success' => false, 'errors' => $muro->errors]);
+			}
+
+			DB::beginTransaction();
+			try {
+				// Channel
+				$data['codigo_canal'] = null;
+	   			if($request->has('url_canal')) {
+	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   				if(!$channel instanceof Canal) {
+	   					throw new \Exception("No existe él canal ".$request->url_canal);
+	   				}
+					$data['codigo_canal'] = $channel->codigo_canal;
+	   			}
+
+				$muro->fill($data);
+				$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
+				$muro->save();
+
+				$response = new \stdClass();
+				$response->success = true;
+				$response->texto_muro = $muro->texto_muro;
+				$response->codigo_canal = $muro->codigo_canal;
+
+				// Commit Transaction
+				DB::commit();
+				return response()->json($response);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		abort(404);
 	}
 
 

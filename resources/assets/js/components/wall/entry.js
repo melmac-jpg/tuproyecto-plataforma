@@ -92,7 +92,7 @@ class Entry extends Component {
                             <a className="action-hover-circle icon-21" data-dropdown={`drop-entry-actions-${record.cod}`} aria-controls={`drop-entry-actions-${record.cod}`} aria-expanded={false} data-options="is_hover:false" style={styles.actionActions}>
                                 <i className="mdi mdi-dots-vertical"></i>
                             </a>
-                            <EntryActions id={`drop-entry-actions-${record.cod}`} itemId={itemId} />
+                            <EntryActions id={`drop-entry-actions-${record.cod}`} itemId={itemId} listId={this.props.listId} />
                         </div>)
                         :
                         null

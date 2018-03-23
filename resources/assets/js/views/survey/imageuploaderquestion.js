@@ -201,7 +201,6 @@ app || (app = {});
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
-                                console.log( 'elemento to assign it::', _this, _this.$el, _this.$('.thumbnail-image-survey') );
                                 _this.$('.thumbnail-image-survey').attr('src', resp.file_path);
                                 _this.$(':input').val(resp.file_path);
 
@@ -256,10 +255,7 @@ app || (app = {});
         * handler event with avatar modal is opened
         */
         openModalImg: function (e) {
-
             var _this = this;
-
-            console.log( 'opened Modal::', this.$el.data('imageUploaderCrop'));
 
             if( this.$el.data('imageUploaderCrop') !== undefined ) {
                 this.$el.imageUploaderCrop('changeImage', this.parameters['respuesta']);

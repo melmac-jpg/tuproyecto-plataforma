@@ -26,14 +26,12 @@
             <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
             	<li></li>
             </ul>
-
 	        <dialog class="qq-alert-dialog-selector">
 	            <div class="qq-dialog-message-selector"></div>
 	            <div class="qq-dialog-buttons">
 	                <button class="qq-cancel-button-selector">Cerrar</button>
 	            </div>
 	        </dialog>
-
 	        <dialog class="qq-confirm-dialog-selector">
 	            <div class="qq-dialog-message-selector"></div>
 	            <div class="qq-dialog-buttons">
@@ -41,7 +39,6 @@
 	                <button class="qq-ok-button-selector">Si</button>
 	            </div>
 	        </dialog>
-
 	        <dialog class="qq-prompt-dialog-selector">
 	            <div class="qq-dialog-message-selector"></div>
 	            <input type="text">

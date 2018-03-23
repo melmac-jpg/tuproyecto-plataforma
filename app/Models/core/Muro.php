@@ -48,6 +48,20 @@ class Muro extends Model {
 		return false;
 	}
 
+	public function isValidUpdate($data)
+	{
+		$rules = array(
+			'texto_muro' => 'required'
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
 	public static function store($data)
 	{
 		try

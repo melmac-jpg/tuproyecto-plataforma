@@ -15,7 +15,7 @@ $roles: () !default;
 $color-roles: () !default;
 $color-function-factor: -15% !default;
 
-// Table of Content
+// Table of Contents
 //
 // a. list global styles
 // 01. Header - topbar
@@ -657,6 +657,10 @@ ul.list-circles-entrepreneurship {
 	#user-wrapper {
 		#user-content {
 			#profile-header-content {
+				#profile-header-background {
+					background-color: #{$secondary-color};
+				}
+
 				#user-socials-container {
 					.active {
 						.icon-active {

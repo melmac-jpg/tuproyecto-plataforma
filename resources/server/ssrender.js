@@ -57,13 +57,13 @@ const handleRequest = (req, res) => {
 			</Provider>
 		);
 
-		if (context.url) {
-			res.writeHead(301, {
-				Location: context.url
-			});
+        if (context.url) {
+            res.writeHead(301, {
+                Location: context.url
+            });
 
-			return res.end();
-		}
+            return res.end();
+        }
 
 		return res.status(context.statusCode || 200).send({
 			content: markup,

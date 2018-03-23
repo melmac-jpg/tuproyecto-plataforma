@@ -7,6 +7,7 @@ import {
     getPaginator
 } from '@orange-marmalade/paginate-this';
 import { listConfig } from '@orange-marmalade/paginate-this/dist/lib/stateManagement';
+import semaphore from '@orange-marmalade/paginate-this/dist/lib/updateSemaphore';
 import { fetchCreator, storeCreator } from '../middleware/api';
 import { TypedError, actionCreators as errorActions } from './error-message';
 
