@@ -92,9 +92,6 @@
 							</div>
 						</div>
 					</div>
-
-
-
 					<div class="row">
 						<div class="small-12 tablet-12 medium-4 medium-4 columns">
 							<div class="coomeva-support-box">
