@@ -14,52 +14,19 @@
 	* =========================
 	*/
 
-	// #main-land {
-	// 	#partners-land {
-	// 		padding-bottom: 0;
-	// 	}
-	// }
-
-	// #footer-land {
-
-	// 	.footer-legal {
-	// 		border-top-color: #596a96;
-	// 	}
-
-	// 	.footer-sitemap-legal {
-	// 		background-color: $innpulsa-dark-blue-color;
-
-	// 		.footer-site-map {
-	// 			.footer-site-map-nav {
-	// 			>	li:first-child {
-	// 					border-bottom-color: #596a96;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-
-	// 	.copyright-social-footer {
-	// 		.list-social-footer {
-	// 			> li {
-	// 				padding-right: 0 !important;
-	// 			}
-	// 		}
-	// 	}
-	// }
-
+	.section-land {
+		.title-section-land {
+			font-weight: 300;
+		}
+	}
 
 	@extend %sena-header !optional;
 	@extend %sena-banner !optional;
 
 	#{$main-land} {
-		// @extend %sena-partners-land !optional;
-		// @extend %sena-about-subscribe !optional;
-		// @extend %sena-aldea-benefits !optional;
-		// @extend %sena-stages !optional;
-		// @extend %sena-successful-projects !optional;
-		// @extend %sena-stats !optional;
-		// @extend %sena-achievements !optional;
-		// @extend %sena-blog !optional;
+		@extend %sena-about !optional;
+		@extend %sena-news !optional;
+		@extend %sena-programs !optional;
 
 		/**
 		* =========================
@@ -67,6 +34,4 @@
 		* =========================
 		*/
 	}
-
-
 }
