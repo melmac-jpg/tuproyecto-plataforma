@@ -4,12 +4,6 @@
 %remind-form {
 
 	&#remind-account {
-		.inner-signin {
-			margin: {
-				top: rem-calc(70);
-			}
-		}
-
 		.wrap-icon-remind-account {
 			margin: {
 				bottom: rem-calc(35);
@@ -18,7 +12,7 @@
 
 		.description-info {
 			margin: {
-				bottom: rem-calc(50);
+				bottom: rem-calc(30);
 			}
 		}
 
@@ -31,9 +25,15 @@
 			);
 		}
 
+		.notice-box-tp {
+			margin: {
+				top: rem-calc(15);
+			}
+		}
+
 		[type="submit"] {
 			margin: {
-				top: rem-calc(60);
+				top: rem-calc(15);
 			}
 		}
 	}

@@ -894,7 +894,7 @@
 							<li>
 								<ul class="inline-list-grid align-center friendship-dropdown-list">
 									<li class="text-left">
-										<a  class="text-xsm" href="#" class="hide-friendship-user">Eliminar Contacto</a>
+										<a href="#" class="hide-friendship-user text-xsm">Eliminar Contacto</a>
 									</li>
 									<li class="text-right">
 										<i class="mdi mdi-account-remove mdi-18 vcenter gutter-left"></i>
@@ -918,7 +918,7 @@
 							<li>
 								<ul class="inline-list-grid align-center friendship-dropdown-list">
 									<li class="text-left">
-										<a class="text-xsm" ef="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud</a>
+										<a href="#" class="cancel-network-user text-xsm" area-title="Eliminar Solicitud">Cancelar solicitud</a>
 									</li>
 
 									<li class="text-right">
@@ -943,7 +943,7 @@
 							<li>
 								<ul class="inline-list-grid align-center friendship-dropdown-list">
 									<li class="text-left">
-										<a class="text-xsm" href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto</a>
+										<a href="#" class="network-user text-xsm" area-title="Aceptar Contacto">Aceptar contacto</a>
 									</li>
 									<li class="text-right">
 										<i class="mdi mdi-account-check mdi-24 vcenter gutter-left"></i>
@@ -953,7 +953,7 @@
 							<li>
 								<ul class="inline-list-grid align-center friendship-dropdown-list">
 									<li class="text-left">
-										<a class="text-xsm" href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Rechazar solicitud</a>
+										<a href="#" class="cancel-network-user text-xsm" area-title="Eliminar Solicitud">Rechazar solicitud</a>
 									</li>
 
 									<li class="text-right">
@@ -976,7 +976,7 @@
 						<% } %>
 						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Cancelar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter gutter-left"></i></a>
+								<a href="#" class="cancel-network-user text-xsm" area-title="Cancelar Solicitud">Cancelar solicituwwwwd<i class="mdi mdi-account-off mdi-24 vcenter gutter-left"></i></a>
 							</li>
 						</ul>
 					</li>
@@ -1428,7 +1428,7 @@
 		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
-					<option value="" disabled selected>Tipo de identificación</option>
+					<option value="" disabled selected>Selecciona tipo de identificación</option>
 					@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
 						<option value="{{ $key }}" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
 					@endforeach
@@ -1499,8 +1499,9 @@
 			<div class="tablet-6 columns input-field">
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
 					<option value=""></option>
+					{{--*/ asort(App\Entidad::$cover); /*--}}
 					@foreach( App\Entidad::$cover as $key => $value)
-					<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
+						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
 					@endforeach
 				</select>
 				<label for="cubrimiento_entidad">Cubrimiento</label>

@@ -62,13 +62,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 *
 	 * @var array
 	 */
- 	public static $typesDocument = [1 => 'Cedula Ciudadanía', 2 => 'Cedula Extranjería', 3 => 'NIT', 4 => 'Tarjeta de Identidad', 5 => 'Pasaporte', 6 => 'Registro Civil', 8 => 'Numero único de identificación'];
-
- 	/**
-	 * Marital status
-	 *
-	 * @var array
-	 */
  	public static $gender = [1 => 'Hombre', 2  => 'Mujer', 3 => 'Prefiero no decirlo'];
 
 	public function isValid($data)
@@ -982,4 +975,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$this->roles()->detach($role, ['codigo_institucion' => RegistroSesion::getInstitution()]);
 	}
+
+    /**
+     * Get the e-mail address where password reset links are sent.
+     *
+     * @return string
+     */
+    public function getEmailForPasswordReset()
+    {
+        return $this->correo_electronico;
+    }
 }

@@ -2,11 +2,10 @@
 
 @section('content')
 
-	<p>{{{ Lang::get('passwords.mail.body') }}}</p>
+	<p>{{{ trans('passwords.mail.body') }}}</p>
 	
-	@include('emails.calltoaction', ['label' => Lang::get('passwords.mail.view'), 'action' => "$_inst_url/password/reset/$token", 'color' => $_inst_color])                
-	
-	<p>{!! Lang::get('passwords.mail.alert') !!}</p>
+	@include('emails.calltoaction', ['label' => trans('passwords.mail.view'), 'action' => "$_inst_url/password/reset/$token", 'color' => $_inst_color])                
+	<p>{!! trans('passwords.mail.alert') !!}</p>
 
 @stop
 

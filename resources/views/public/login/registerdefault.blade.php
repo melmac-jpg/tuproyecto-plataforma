@@ -57,7 +57,7 @@
 							'required' => 'required',
 							'pattern' => 'password_valid'
 						]) !!}
-						<span class="error">La contraseña debe contener al menos una mayúscula (A - Z), una minúscula (a - z), un dígito (0 - 9) y un carácter como: exclamación, (¡!), peso ($) o de almohadilla (#).</span>
+						<span class="error">{{ trans('passwords.password') }}</span>
 						<label for="password">Contraseña</label>
 					</div>
 				</div>

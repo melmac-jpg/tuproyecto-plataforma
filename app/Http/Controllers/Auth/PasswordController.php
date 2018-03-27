@@ -5,8 +5,11 @@ namespace App\Http\Controllers\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 use App\Http\Controllers\Controller;
+
+use App\PasswordResets;
 
 use Auth;
 
@@ -25,7 +28,7 @@ class PasswordController extends Controller
 
     use ResetsPasswords;
 
-    protected $redirectTo = '/muro';
+    protected $redirectTo = '/comunidad';
 
     /**
      * Create a new password controller instance.
@@ -38,16 +41,6 @@ class PasswordController extends Controller
     }
 
     /**
-     * Display the form to request a password reset link.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function getEmail()
-    {
-        return view('public.password.remind');
-    }
-
-    /**
      * Send a reset link to the given user.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -57,7 +50,7 @@ class PasswordController extends Controller
     {
         $this->validate($request, ['correo_electronico' => 'required|email']);
 
-        $response = Password::sendResetLink($request->only('correo_electronico'), function (Message $message) {
+        $response = Password::sendResetLink(['correo_electronico' => strtolower(trim($request->correo_electronico))], function (Message $message) {
             $message->subject($this->getEmailSubject());
         });
 
@@ -65,8 +58,9 @@ class PasswordController extends Controller
             case Password::RESET_LINK_SENT:
                 return redirect()->back()->with('status', trans($response));
 
+
             case Password::INVALID_USER:
-                return redirect()->back()->withErrors(['correo_electronico' => trans($response)]);
+                return redirect()->back()->withErrors(['correo_electronico' => trans($response)])->withInput($request->only('correo_electronico'));
         }
     }
 
@@ -82,7 +76,12 @@ class PasswordController extends Controller
             throw new NotFoundHttpException;
         }
 
-        return view('public.password.reset')->with('token', $token);
+        $email = PasswordResets::where('token', $token)->pluck('email');
+        if (is_null($email)) {
+            throw new NotFoundHttpException;
+        }
+
+        return view('auth.reset')->with(compact('token','email'));
     }
 
     /**
@@ -96,7 +95,7 @@ class PasswordController extends Controller
         $this->validate($request, [
             'token' => 'required',
             'correo_electronico' => 'required|email',
-            'password' => 'required|confirmed|min:6',
+            'password' => 'required|min:4|confirmed|regex:[^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$]'
         ]);
 
         $credentials = $request->only(
@@ -112,9 +111,7 @@ class PasswordController extends Controller
                 return redirect($this->redirectPath())->with('status', trans($response));
 
             default:
-                return redirect()->back()
-                            ->withInput($request->only('correo_electronico'))
-                            ->withErrors(['correo_electronico' => trans($response)]);
+                return redirect()->back()->withErrors(['correo_electronico' => trans($response)]);
         }
     }
 

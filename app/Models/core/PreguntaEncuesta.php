@@ -31,6 +31,7 @@ class PreguntaEncuesta extends Model
     public static function getTypeField($type) {
         switch ($type) :
             case 'select': return 15;
+            case 'currency': return 19;
             default: return 'Not field type identified';
         endswitch;
     }
