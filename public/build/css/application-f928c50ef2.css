@@ -21054,10 +21054,10 @@ html, html a, html .discussion-post-box .post-content-box .text-description-post
     color: #7c7c7c; }
 
 /* line 385, ../../resources/assets/sass/material/base/_fonts.scss */
-.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > :hover, .wrap-publishied-entries .text-description-entry > h1 > :focus, .wrap-publishied-entries .text-description-entry h2 > :hover, .wrap-publishied-entries .text-description-entry h2 > :focus, .wrap-publishied-entries .text-description-entry h3 > :hover, .wrap-publishied-entries .text-description-entry h3 > :focus, .wrap-publishied-entries .text-description-entry h4 > :hover, .wrap-publishied-entries .text-description-entry h4 > :focus, .wrap-publishied-entries .text-description-entry h5 > :hover, .wrap-publishied-entries .text-description-entry h5 > :focus, .wrap-publishied-entries .text-description-entry h6 > :hover, .wrap-publishied-entries .text-description-entry h6 > :focus {
+.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > *:hover, .wrap-publishied-entries .text-description-entry > h1 > *:focus, .wrap-publishied-entries .text-description-entry h2 > *:hover, .wrap-publishied-entries .text-description-entry h2 > *:focus, .wrap-publishied-entries .text-description-entry h3 > *:hover, .wrap-publishied-entries .text-description-entry h3 > *:focus, .wrap-publishied-entries .text-description-entry h4 > *:hover, .wrap-publishied-entries .text-description-entry h4 > *:focus, .wrap-publishied-entries .text-description-entry h5 > *:hover, .wrap-publishied-entries .text-description-entry h5 > *:focus, .wrap-publishied-entries .text-description-entry h6 > *:hover, .wrap-publishied-entries .text-description-entry h6 > *:focus {
   color: #2c2c2c !important; }
   /* line 388, ../../resources/assets/sass/material/base/_fonts.scss */
-  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > :focus *:not(a) {
+  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:focus *:not(a) {
     color: #2c2c2c; }
 
 /* line 393, ../../resources/assets/sass/material/base/_fonts.scss */
@@ -21406,10 +21406,10 @@ span.linear-span {
     color: #15B7FF; }
 
 /* line 140, ../../resources/assets/sass/material/base/_vselectors.scss */
-.sky-blue-text, .friendship-dropdown .friendship-dropdown-list > li a:hover, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:hover, .friendship-dropdown .friendship-dropdown-list > li a:focus, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:focus, .opts-action-dropdown .friendship-dropdown-list > li a:hover, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:hover, .opts-action-dropdown .friendship-dropdown-list > li a:focus, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:focus {
+.sky-blue-text, .friendship-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li:hover > a, .friendship-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li.active > a, .opts-action-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li:hover > a, .opts-action-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li.active > a, .friendship-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover, .friendship-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus, .opts-action-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover, .opts-action-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus {
   color: #000000 !important; }
   /* line 142, ../../resources/assets/sass/material/base/_vselectors.scss */
-  .sky-blue-text *, .friendship-dropdown .friendship-dropdown-list > li a:hover *, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:hover *, .friendship-dropdown .friendship-dropdown-list > li a:focus *, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:focus *, .opts-action-dropdown .friendship-dropdown-list > li a:hover *, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:hover *, .opts-action-dropdown .friendship-dropdown-list > li a:focus *, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:focus * {
+  .sky-blue-text *, .friendship-dropdown > li:hover > a *, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li:hover > a *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li:hover > a *, .friendship-dropdown > li.active > a *, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li.active > a *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li.active > a *, .opts-action-dropdown > li:hover > a *, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li:hover > a *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li:hover > a *, .opts-action-dropdown > li.active > a *, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li.active > a *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li.active > a *, .friendship-dropdown > li > a:hover *, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover *, .friendship-dropdown > li > a:focus *, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus *, .opts-action-dropdown > li > a:hover *, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover *, .opts-action-dropdown > li > a:focus *, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus * {
     color: #000000; }
 
 /* line 146, ../../resources/assets/sass/material/base/_vselectors.scss */
@@ -40818,7 +40818,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -40828,7 +40828,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -40838,7 +40838,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -40848,7 +40848,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -43810,10 +43810,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 218, ../../resources/assets/sass/material/module/_editors.scss */
@@ -44088,11 +44088,12 @@ ul.list-info-editing:not(:last-of-type) {
   padding: 1.25rem;
   width: 100%;
   z-index: 89;
+  margin-top: 10px;
   max-width: 500px;
   width: auto !important;
-  -moz-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
-  -webkit-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
-  box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28); }
+  -moz-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
+  -webkit-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
+  box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5); }
   /* line 73, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .md-dropdown.open {
     display: block; }
@@ -44102,6 +44103,40 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .md-dropdown > *:last-child {
     margin-bottom: 0; }
+  /* line 105, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+  .md-dropdown:before {
+    border: inset 8px;
+    content: "";
+    display: block;
+    height: 0;
+    width: 0;
+    border-color: transparent transparent #FFFFFF transparent;
+    border-bottom-style: solid;
+    position: absolute;
+    top: -16px;
+    left: 8px;
+    z-index: 89; }
+  /* line 112, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+  .md-dropdown:after {
+    border: inset 9px;
+    content: "";
+    display: block;
+    height: 0;
+    width: 0;
+    border-color: transparent transparent #cccccc transparent;
+    border-bottom-style: solid;
+    position: absolute;
+    top: -18px;
+    left: 7px;
+    z-index: 88; }
+  /* line 120, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+  .md-dropdown.right:before {
+    left: auto;
+    right: 8px; }
+  /* line 124, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+  .md-dropdown.right:after {
+    left: auto;
+    right: 7px; }
   /* line 19, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.drop-right {
     display: none;
@@ -44267,77 +44302,74 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 35, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 34, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.radius {
     border-radius: 4px; }
-  /* line 39, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 38, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.round {
     border-radius: 1000px; }
-  /* line 48, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 47, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before {
     left: auto !important;
     right: 8px !important; }
-  /* line 52, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 51, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):after {
     left: auto !important;
     right: 7px !important; }
-  /* line 64, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 63, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-top.drop-right:before, .md-dropdown.arrow-inverted-top.drop-left:before {
     top: auto;
     bottom: 8px !important; }
-  /* line 68, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 67, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-top.drop-right:after, .md-dropdown.arrow-inverted-top.drop-left:after {
     top: auto;
     bottom: 7px !important; }
-  /* line 78, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.drop-right:after, .md-dropdown.drop-left:after {
-    border-color: transparent #FFFFFF transparent transparent; }
-  /* line 84, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 75, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.tiny, .buttons-sub-nav > li button.md-dropdown.tiny, .buttons-sub-nav > li .md-dropdown.button.tiny, .buttons-sub-nav > dd button.md-dropdown.tiny, .buttons-sub-nav > dd .md-dropdown.button.tiny, .views-sub-nav > li button.md-dropdown.tiny, .views-sub-nav > li .md-dropdown.button.tiny, .views-sub-nav > dd button.md-dropdown.tiny, .views-sub-nav > dd .md-dropdown.button.tiny, .views-filter-nav > li button.md-dropdown.tiny, .views-filter-nav > li .md-dropdown.button.tiny, .views-filter-nav > dd button.md-dropdown.tiny, .views-filter-nav > dd .md-dropdown.button.tiny, .anchors-sub-nav > li button.md-dropdown.tiny, .anchors-sub-nav > li .md-dropdown.button.tiny, .anchors-sub-nav > dd button.md-dropdown.tiny, .anchors-sub-nav > dd .md-dropdown.button.tiny {
     max-width: 200px; }
-  /* line 85, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 76, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.small, .buttons-sub-nav > li button.md-dropdown.small, .buttons-sub-nav > li .md-dropdown.button.small, .buttons-sub-nav > dd button.md-dropdown.small, .buttons-sub-nav > dd .md-dropdown.button.small, .views-sub-nav > li button.md-dropdown.small, .views-sub-nav > li .md-dropdown.button.small, .views-sub-nav > dd button.md-dropdown.small, .views-sub-nav > dd .md-dropdown.button.small, .views-filter-nav > li button.md-dropdown.small, .views-filter-nav > li .md-dropdown.button.small, .views-filter-nav > dd button.md-dropdown.small, .views-filter-nav > dd .md-dropdown.button.small, .anchors-sub-nav > li button.md-dropdown.small, .anchors-sub-nav > li .md-dropdown.button.small, .anchors-sub-nav > dd button.md-dropdown.small, .anchors-sub-nav > dd .md-dropdown.button.small {
     max-width: 300px; }
-  /* line 86, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 77, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.medium, .buttons-sub-nav > li button.md-dropdown.medium, .buttons-sub-nav > li .md-dropdown.button.medium, .buttons-sub-nav > dd button.md-dropdown.medium, .buttons-sub-nav > dd .md-dropdown.button.medium, .views-sub-nav > li button.md-dropdown.medium, .views-sub-nav > li .md-dropdown.button.medium, .views-sub-nav > dd button.md-dropdown.medium, .views-sub-nav > dd .md-dropdown.button.medium, .views-filter-nav > li button.md-dropdown.medium, .views-filter-nav > li .md-dropdown.button.medium, .views-filter-nav > dd button.md-dropdown.medium, .views-filter-nav > dd .md-dropdown.button.medium, .anchors-sub-nav > li button.md-dropdown.medium, .anchors-sub-nav > li .md-dropdown.button.medium, .anchors-sub-nav > dd button.md-dropdown.medium, .anchors-sub-nav > dd .md-dropdown.button.medium {
     max-width: 500px; }
-  /* line 87, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 78, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.large, .buttons-sub-nav > li button.md-dropdown.large, .buttons-sub-nav > li .md-dropdown.button.large, .buttons-sub-nav > dd button.md-dropdown.large, .buttons-sub-nav > dd .md-dropdown.button.large, .views-sub-nav > li button.md-dropdown.large, .views-sub-nav > li .md-dropdown.button.large, .views-sub-nav > dd button.md-dropdown.large, .views-sub-nav > dd .md-dropdown.button.large, .views-filter-nav > li button.md-dropdown.large, .views-filter-nav > li .md-dropdown.button.large, .views-filter-nav > dd button.md-dropdown.large, .views-filter-nav > dd .md-dropdown.button.large, .anchors-sub-nav > li button.md-dropdown.large, .anchors-sub-nav > li .md-dropdown.button.large, .anchors-sub-nav > dd button.md-dropdown.large, .anchors-sub-nav > dd .md-dropdown.button.large {
     max-width: 800px; }
-  /* line 88, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 79, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 92, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 83, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.mega.open {
       left: 0 !important; }
-  /* line 97, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 88, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.drop-card {
     padding: 0.625rem !important; }
-  /* line 101, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 92, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.drop-strip {
     padding: 0.3125rem 0.625rem !important; }
-    /* line 105, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 96, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.drop-strip > li > * {
       white-space: nowrap; }
-  /* line 111, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 102, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.drop-editing {
     width: 100% !important; }
-  /* line 115, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 106, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.drop-account {
     padding: 0.625rem 1.5625rem 1.5625rem; }
-    /* line 118, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 109, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.drop-account .card-user-info {
       margin-left: -1.5625rem;
       margin-right: -1.5625rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 125, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 116, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.open {
       width: 100% !important;
       max-width: 100% !important;
       left: 0 !important; } }
 
-/* line 135, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 126, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .notification-layer-dropdown {
   display: none;
   left: -9999px;
@@ -44370,7 +44402,7 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .notification-layer-dropdown > *:last-child {
     margin-bottom: 0; }
-  /* line 142, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 133, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-right {
     display: none;
     left: -9999px;
@@ -44422,7 +44454,7 @@ ul.list-info-editing:not(:last-of-type) {
       top: 7px;
       left: -18px;
       z-index: 88; }
-  /* line 146, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 137, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-left {
     display: none;
     left: -9999px;
@@ -44476,7 +44508,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: -18px;
       left: auto;
       z-index: 88; }
-  /* line 150, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 141, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-top {
     display: none;
     left: -9999px;
@@ -44532,7 +44564,7 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 154, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 145, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-bottom {
     display: none;
     left: -9999px;
@@ -44591,24 +44623,24 @@ ul.list-info-editing:not(:last-of-type) {
     .notification-layer-dropdown.drop-bottom.right:after {
       left: auto;
       right: 7px; }
-    /* line 157, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 148, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.drop-bottom:before {
       left: auto;
       right: 1.3125rem; }
-    /* line 161, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 152, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.drop-bottom:after {
       left: auto;
       right: 1.25rem; }
-  /* line 167, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 158, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.open {
     left: auto !important; }
-  /* line 171, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 162, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.radius {
     border-radius: 4px; }
-  /* line 175, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 166, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.round {
     border-radius: 1000px; }
-  /* line 189, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown > li:not(.has-form) {
     cursor: pointer;
     font-size: 0.875rem;
@@ -44624,27 +44656,27 @@ ul.list-info-editing:not(:last-of-type) {
       display: block;
       padding: 0.5rem;
       color: #555555; }
-    /* line 194, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 185, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form):hover, .notification-layer-dropdown > li:not(.has-form):focus {
       color: #000000; }
-      /* line 197, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 188, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button), .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button), .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button), .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) {
         color: #000000;
         background: transparent;
         border-bottom: none !important; }
-        /* line 203, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 194, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) ul li {
           font: inherit;
           color: inherit;
           background: inherit; }
-      /* line 211, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 202, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form):hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form):hover > a, .notification-layer-dropdown > li:not(.has-form):focus > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form):focus > a {
         background-color: inherit !important; }
-    /* line 216, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 207, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form) .title-category-opts {
       display: block;
       padding: 0.9375rem 1.25rem 0; }
-    /* line 221, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 212, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form) > a, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a, .notification-layer-dropdown > li:not(.has-form) > a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) {
       color: #777777;
       padding: 0.9375rem 1.25rem;
@@ -44654,43 +44686,43 @@ ul.list-info-editing:not(:last-of-type) {
       font-size: 0.875rem;
       white-space: nowrap;
       background: transparent; }
-      /* line 233, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 224, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form) > a i, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a i, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) i {
         margin-left: 0.3125rem; }
-      /* line 240, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 231, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form) > a ul, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a ul, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a ul, .notification-layer-dropdown > li:not(.has-form) > a ul li, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a ul li, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a ul li, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul li, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul li {
         font: inherit;
         color: inherit;
         background: inherit; }
-  /* line 251, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 242, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.gutter-side > li {
     padding: 0 1.25rem !important; }
-    /* line 254, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 245, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li:hover, .notification-layer-dropdown.gutter-side > li :focus {
       cursor: default; }
-    /* line 258, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 249, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li > a, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown.gutter-side > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown.gutter-side > li > a {
       padding-left: 0 !important;
       padding-right: 0 !important; }
-    /* line 265, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 256, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li .title-category-opts {
       padding-left: 0 !important;
       padding-right: 0 !important; }
-  /* line 276, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 267, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover, .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus {
     color: initial; }
-    /* line 279, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 270, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover a:hover:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover a:focus:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus a:hover:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus a:focus:not(.button) {
       color: initial;
       background: transparent;
       border-bottom: none !important; }
-  /* line 286, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 277, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) a:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) a:not(.button) {
     line-height: initial !important;
     padding: 0px !important;
     height: auto !important;
     text-transform: none !important; }
-  /* line 296, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 287, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.content {
     display: none;
     left: -9999px;
@@ -44715,47 +44747,47 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .notification-layer-dropdown.content > *:last-child {
       margin-bottom: 0; }
-  /* line 299, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 290, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.tiny, .buttons-sub-nav > li button.notification-layer-dropdown.tiny, .buttons-sub-nav > li .notification-layer-dropdown.button.tiny, .buttons-sub-nav > dd button.notification-layer-dropdown.tiny, .buttons-sub-nav > dd .notification-layer-dropdown.button.tiny, .views-sub-nav > li button.notification-layer-dropdown.tiny, .views-sub-nav > li .notification-layer-dropdown.button.tiny, .views-sub-nav > dd button.notification-layer-dropdown.tiny, .views-sub-nav > dd .notification-layer-dropdown.button.tiny, .views-filter-nav > li button.notification-layer-dropdown.tiny, .views-filter-nav > li .notification-layer-dropdown.button.tiny, .views-filter-nav > dd button.notification-layer-dropdown.tiny, .views-filter-nav > dd .notification-layer-dropdown.button.tiny, .anchors-sub-nav > li button.notification-layer-dropdown.tiny, .anchors-sub-nav > li .notification-layer-dropdown.button.tiny, .anchors-sub-nav > dd button.notification-layer-dropdown.tiny, .anchors-sub-nav > dd .notification-layer-dropdown.button.tiny {
     max-width: 200px !important; }
-  /* line 300, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 291, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.small, .buttons-sub-nav > li button.notification-layer-dropdown.small, .buttons-sub-nav > li .notification-layer-dropdown.button.small, .buttons-sub-nav > dd button.notification-layer-dropdown.small, .buttons-sub-nav > dd .notification-layer-dropdown.button.small, .views-sub-nav > li button.notification-layer-dropdown.small, .views-sub-nav > li .notification-layer-dropdown.button.small, .views-sub-nav > dd button.notification-layer-dropdown.small, .views-sub-nav > dd .notification-layer-dropdown.button.small, .views-filter-nav > li button.notification-layer-dropdown.small, .views-filter-nav > li .notification-layer-dropdown.button.small, .views-filter-nav > dd button.notification-layer-dropdown.small, .views-filter-nav > dd .notification-layer-dropdown.button.small, .anchors-sub-nav > li button.notification-layer-dropdown.small, .anchors-sub-nav > li .notification-layer-dropdown.button.small, .anchors-sub-nav > dd button.notification-layer-dropdown.small, .anchors-sub-nav > dd .notification-layer-dropdown.button.small {
     max-width: 300px !important; }
-  /* line 301, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 292, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.medium, .buttons-sub-nav > li button.notification-layer-dropdown.medium, .buttons-sub-nav > li .notification-layer-dropdown.button.medium, .buttons-sub-nav > dd button.notification-layer-dropdown.medium, .buttons-sub-nav > dd .notification-layer-dropdown.button.medium, .views-sub-nav > li button.notification-layer-dropdown.medium, .views-sub-nav > li .notification-layer-dropdown.button.medium, .views-sub-nav > dd button.notification-layer-dropdown.medium, .views-sub-nav > dd .notification-layer-dropdown.button.medium, .views-filter-nav > li button.notification-layer-dropdown.medium, .views-filter-nav > li .notification-layer-dropdown.button.medium, .views-filter-nav > dd button.notification-layer-dropdown.medium, .views-filter-nav > dd .notification-layer-dropdown.button.medium, .anchors-sub-nav > li button.notification-layer-dropdown.medium, .anchors-sub-nav > li .notification-layer-dropdown.button.medium, .anchors-sub-nav > dd button.notification-layer-dropdown.medium, .anchors-sub-nav > dd .notification-layer-dropdown.button.medium {
     max-width: 500px !important; }
-  /* line 302, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 293, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.large, .buttons-sub-nav > li button.notification-layer-dropdown.large, .buttons-sub-nav > li .notification-layer-dropdown.button.large, .buttons-sub-nav > dd button.notification-layer-dropdown.large, .buttons-sub-nav > dd .notification-layer-dropdown.button.large, .views-sub-nav > li button.notification-layer-dropdown.large, .views-sub-nav > li .notification-layer-dropdown.button.large, .views-sub-nav > dd button.notification-layer-dropdown.large, .views-sub-nav > dd .notification-layer-dropdown.button.large, .views-filter-nav > li button.notification-layer-dropdown.large, .views-filter-nav > li .notification-layer-dropdown.button.large, .views-filter-nav > dd button.notification-layer-dropdown.large, .views-filter-nav > dd .notification-layer-dropdown.button.large, .anchors-sub-nav > li button.notification-layer-dropdown.large, .anchors-sub-nav > li .notification-layer-dropdown.button.large, .anchors-sub-nav > dd button.notification-layer-dropdown.large, .anchors-sub-nav > dd .notification-layer-dropdown.button.large {
     max-width: 800px !important; }
-  /* line 303, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 294, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 307, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 298, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.mega.open {
       left: 0 !important; }
 
-/* line 314, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 304, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .has-dropdown .notification-layer-dropdown {
   top: auto !important;
   min-width: 100%;
   margin-top: 0 !important; }
-  /* line 322, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 312, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .has-dropdown .notification-layer-dropdown > li a, .has-dropdown .notification-layer-dropdown > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .has-dropdown .notification-layer-dropdown > li a, .has-dropdown .notification-layer-dropdown > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .has-dropdown .notification-layer-dropdown > li a {
     display: block;
     white-space: nowrap; }
 
-/* line 332, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 322, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .drop-plus-create, .drop-options-md {
   position: absolute;
   right: 0px;
   top: -1.5625rem;
   width: auto;
   margin-right: 0.9375rem; }
-  /* line 342, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 332, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .drop-plus-create .btn-plus-create, .drop-options-md .btn-plus-create {
     font-size: 0.9375rem; }
-  /* line 346, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 336, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
     list-style: outside none none;
     margin: 0;
@@ -44777,60 +44809,59 @@ ul.list-info-editing:not(:last-of-type) {
     .drop-plus-create ul.drop-opt-create > *:last-child, .drop-plus-create ul.drop-opt-md > *:last-child, .drop-options-md ul.drop-opt-create > *:last-child, .drop-options-md ul.drop-opt-md > *:last-child {
       margin-bottom: 0; }
     @media only screen and (min-width: 40.0625em) {
-      /* line 346, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 336, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
         width: 18.75rem !important; } }
-    /* line 357, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 347, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create ul.drop-opt-create.open, .drop-plus-create ul.drop-opt-md.open, .drop-options-md ul.drop-opt-create.open, .drop-options-md ul.drop-opt-md.open {
       left: auto !important;
       right: 0px; }
-    /* line 362, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 352, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create ul.drop-opt-create > li, .drop-plus-create ul.drop-opt-md > li, .drop-options-md ul.drop-opt-create > li, .drop-options-md ul.drop-opt-md > li {
       text-align: right; }
-      /* line 365, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 355, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li:not(:last-child), .drop-plus-create ul.drop-opt-md > li:not(:last-child), .drop-options-md ul.drop-opt-create > li:not(:last-child), .drop-options-md ul.drop-opt-md > li:not(:last-child) {
         margin-bottom: 0.75rem; }
-      /* line 371, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 361, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li label, .drop-plus-create ul.drop-opt-md > li label, .drop-options-md ul.drop-opt-create > li label, .drop-options-md ul.drop-opt-md > li label {
         background-color: #555555;
         font-size: 0.75rem;
         cursor: pointer; }
-      /* line 378, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 368, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li .icon-drop, .drop-plus-create ul.drop-opt-md > li .icon-drop, .drop-options-md ul.drop-opt-create > li .icon-drop, .drop-options-md ul.drop-opt-md > li .icon-drop {
         vertical-align: middle;
         margin-left: 0.375rem;
         font-size: 1.25rem; }
-      /* line 385, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 375, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-md > li a, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-plus-create ul.drop-opt-md > li a, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-options-md ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-md > li a {
         text-align: right; }
-        /* line 388, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 378, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li a:hover, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-create > li a:hover, .drop-plus-create ul.drop-opt-md > li a:hover, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-md > li a:hover, .drop-options-md ul.drop-opt-create > li a:hover, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-create > li a:hover, .drop-options-md ul.drop-opt-md > li a:hover, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-md > li a:hover {
           text-decoration: none; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 332, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 322, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create, .drop-options-md {
       position: fixed;
       top: auto;
       right: 0.9375rem;
       bottom: 1.5625rem; }
-      /* line 401, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 391, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create .btn-plus-create, .drop-options-md .btn-plus-create {
         font-size: 1.25rem; }
-      /* line 405, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 395, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
         top: auto !important;
         bottom: 100%;
         width: 18.75rem !important; }
-        /* line 411, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 401, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li label, .drop-plus-create ul.drop-opt-md > li label, .drop-options-md ul.drop-opt-create > li label, .drop-options-md ul.drop-opt-md > li label {
           font-size: 0.875rem; }
-        /* line 416, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 406, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li .icon-drop, .drop-plus-create ul.drop-opt-md > li .icon-drop, .drop-options-md ul.drop-opt-create > li .icon-drop, .drop-options-md ul.drop-opt-md > li .icon-drop {
           font-size: 1.5625rem; } }
 
-/* line 426, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 416, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .friendship-dropdown, .opts-action-dropdown {
-  margin-top: 0.25rem;
   display: none;
   left: -9999px;
   list-style: none;
@@ -44847,9 +44878,9 @@ ul.list-info-editing:not(:last-of-type) {
   width: auto !important;
   padding-top: 0.625rem;
   padding-bottom: 0.625rem;
-  -moz-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
-  -webkit-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
-  box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28); }
+  -moz-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
+  -webkit-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
+  box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5); }
   /* line 73, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .friendship-dropdown.open, .opts-action-dropdown.open {
     display: block; }
@@ -44859,7 +44890,7 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .friendship-dropdown > *:last-child, .opts-action-dropdown > *:last-child {
     margin-bottom: 0; }
-  /* line 435, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 423, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown:not(.no-arrow), .opts-action-dropdown:not(.no-arrow) {
     display: none;
     left: -9999px;
@@ -44873,6 +44904,7 @@ ul.list-info-editing:not(:last-of-type) {
     max-height: none;
     width: 100%;
     z-index: 89;
+    margin-top: 10px;
     max-width: 500px; }
     /* line 73, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .friendship-dropdown:not(.no-arrow).open, .opts-action-dropdown:not(.no-arrow).open {
@@ -44883,7 +44915,41 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .friendship-dropdown:not(.no-arrow) > *:last-child, .opts-action-dropdown:not(.no-arrow) > *:last-child {
       margin-bottom: 0; }
-  /* line 442, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 105, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+    .friendship-dropdown:not(.no-arrow):before, .opts-action-dropdown:not(.no-arrow):before {
+      border: inset 8px;
+      content: "";
+      display: block;
+      height: 0;
+      width: 0;
+      border-color: transparent transparent #FFFFFF transparent;
+      border-bottom-style: solid;
+      position: absolute;
+      top: -16px;
+      left: 8px;
+      z-index: 89; }
+    /* line 112, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+    .friendship-dropdown:not(.no-arrow):after, .opts-action-dropdown:not(.no-arrow):after {
+      border: inset 9px;
+      content: "";
+      display: block;
+      height: 0;
+      width: 0;
+      border-color: transparent transparent #cccccc transparent;
+      border-bottom-style: solid;
+      position: absolute;
+      top: -18px;
+      left: 7px;
+      z-index: 88; }
+    /* line 120, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+    .friendship-dropdown:not(.no-arrow).right:before, .opts-action-dropdown:not(.no-arrow).right:before {
+      left: auto;
+      right: 8px; }
+    /* line 124, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
+    .friendship-dropdown:not(.no-arrow).right:after, .opts-action-dropdown:not(.no-arrow).right:after {
+      left: auto;
+      right: 7px; }
+  /* line 430, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-right, .opts-action-dropdown.drop-right {
     display: none;
     left: -9999px;
@@ -44935,7 +45001,7 @@ ul.list-info-editing:not(:last-of-type) {
       top: 7px;
       left: -18px;
       z-index: 88; }
-  /* line 446, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 434, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-left, .opts-action-dropdown.drop-left {
     display: none;
     left: -9999px;
@@ -44989,7 +45055,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: -18px;
       left: auto;
       z-index: 88; }
-  /* line 450, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 438, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-top, .opts-action-dropdown.drop-top {
     display: none;
     left: -9999px;
@@ -45045,59 +45111,54 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 463, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 451, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.radius, .opts-action-dropdown.radius {
     border-radius: 4px; }
-  /* line 467, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 455, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.round, .opts-action-dropdown.round {
     border-radius: 1000px; }
-  /* line 476, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 464, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before, .opts-action-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before {
     left: auto !important;
     right: 8px !important; }
-  /* line 480, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 468, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):after, .opts-action-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):after {
     left: auto !important;
     right: 7px !important; }
-  /* line 492, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 480, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-top.drop-right:before, .friendship-dropdown.arrow-inverted-top.drop-left:before, .opts-action-dropdown.arrow-inverted-top.drop-right:before, .opts-action-dropdown.arrow-inverted-top.drop-left:before {
     top: auto;
     bottom: 8px !important; }
-  /* line 496, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 484, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-top.drop-right:after, .friendship-dropdown.arrow-inverted-top.drop-left:after, .opts-action-dropdown.arrow-inverted-top.drop-right:after, .opts-action-dropdown.arrow-inverted-top.drop-left:after {
     top: auto;
     bottom: 7px !important; }
-  /* line 503, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .friendship-dropdown .friendship-dropdown-list, .opts-action-dropdown .friendship-dropdown-list {
-    margin-left: 0;
-    padding: 0 1rem;
+  /* line 491, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .friendship-dropdown > li, .opts-action-dropdown > li {
     cursor: pointer;
     font-size: 0.875rem;
     line-height: 1.125rem;
     margin: 0; }
     /* line 215, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
-    .friendship-dropdown .friendship-dropdown-list:hover, .friendship-dropdown .friendship-dropdown-list:focus, .opts-action-dropdown .friendship-dropdown-list:hover, .opts-action-dropdown .friendship-dropdown-list:focus {
+    .friendship-dropdown > li:hover, .friendship-dropdown > li:focus, .opts-action-dropdown > li:hover, .opts-action-dropdown > li:focus {
       background: #F7F7F7; }
     /* line 218, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
-    .friendship-dropdown .friendship-dropdown-list a, .friendship-dropdown .friendship-dropdown-list .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown .friendship-dropdown-list a, .friendship-dropdown .friendship-dropdown-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list a, .opts-action-dropdown .friendship-dropdown-list a, .opts-action-dropdown .friendship-dropdown-list .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown .friendship-dropdown-list a, .opts-action-dropdown .friendship-dropdown-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list a {
+    .friendship-dropdown > li a, .friendship-dropdown > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li a, .friendship-dropdown > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li a, .opts-action-dropdown > li a, .opts-action-dropdown > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li a, .opts-action-dropdown > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li a {
       display: block;
       padding: 0.5rem;
       color: #555555; }
-    /* line 509, ../../resources/assets/sass/material/module/_dropdowns.scss */
-    .friendship-dropdown .friendship-dropdown-list > li a, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown .friendship-dropdown-list > li a, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a, .opts-action-dropdown .friendship-dropdown-list > li a, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown .friendship-dropdown-list > li a, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a {
-      white-space: nowrap;
-      padding-left: 0;
-      padding-right: 0; }
-      /* line 514, ../../resources/assets/sass/material/module/_dropdowns.scss */
-      .friendship-dropdown .friendship-dropdown-list > li a:hover, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:hover, .friendship-dropdown .friendship-dropdown-list > li a:focus, .friendship-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown .friendship-dropdown-list > li a:focus, .opts-action-dropdown .friendship-dropdown-list > li a:hover, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:hover, .opts-action-dropdown .friendship-dropdown-list > li a:focus, .opts-action-dropdown .friendship-dropdown-list > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown .friendship-dropdown-list > li a:focus {
+    /* line 500, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    .friendship-dropdown > li > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a, .opts-action-dropdown > li > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a {
+      color: #888888;
+      padding: 0.625rem 1.25rem;
+      white-space: nowrap; }
+      /* line 504, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      .friendship-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover, .friendship-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus, .opts-action-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover, .opts-action-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus {
         text-decoration: none; }
-    /* line 520, ../../resources/assets/sass/material/module/_dropdowns.scss */
-    .friendship-dropdown .friendship-dropdown-list > li i, .opts-action-dropdown .friendship-dropdown-list > li i {
-      color: #999999; }
-  /* line 529, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 515, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-checked > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a, .opts-action-dropdown.items-checked > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a {
     position: relative; }
-    /* line 532, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 518, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .friendship-dropdown.items-checked > li.active > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a:before, .opts-action-dropdown.items-checked > li.active > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a:before {
       content: "\F12C";
       position: absolute;
@@ -45105,16 +45166,16 @@ ul.list-info-editing:not(:last-of-type) {
       left: 4px;
       font-size: 0.875rem;
       color: #888888; }
-  /* line 548, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 534, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-wrap > li a, .friendship-dropdown.items-wrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown.items-wrap > li a, .friendship-dropdown.items-wrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-wrap > li a {
     white-space: normal; }
-  /* line 555, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 541, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-nowrap > li a, .friendship-dropdown.items-nowrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown.items-nowrap > li a, .friendship-dropdown.items-nowrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-nowrap > li a {
     white-space: nowrap; }
-  /* line 562, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 548, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-shared-social > li, .opts-action-dropdown.drop-shared-social > li {
     padding: 0 1.25rem; }
-  /* line 568, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 554, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.content, .opts-action-dropdown.content {
     display: none;
     left: -9999px;
@@ -45139,49 +45200,49 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .friendship-dropdown.content > *:last-child, .opts-action-dropdown.content > *:last-child {
       margin-bottom: 0; }
-  /* line 571, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 557, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.tiny, .buttons-sub-nav > li button.friendship-dropdown.tiny, .buttons-sub-nav > li .friendship-dropdown.button.tiny, .buttons-sub-nav > dd button.friendship-dropdown.tiny, .buttons-sub-nav > dd .friendship-dropdown.button.tiny, .views-sub-nav > li button.friendship-dropdown.tiny, .views-sub-nav > li .friendship-dropdown.button.tiny, .views-sub-nav > dd button.friendship-dropdown.tiny, .views-sub-nav > dd .friendship-dropdown.button.tiny, .views-filter-nav > li button.friendship-dropdown.tiny, .views-filter-nav > li .friendship-dropdown.button.tiny, .views-filter-nav > dd button.friendship-dropdown.tiny, .views-filter-nav > dd .friendship-dropdown.button.tiny, .anchors-sub-nav > li button.friendship-dropdown.tiny, .anchors-sub-nav > li .friendship-dropdown.button.tiny, .anchors-sub-nav > dd button.friendship-dropdown.tiny, .anchors-sub-nav > dd .friendship-dropdown.button.tiny, .opts-action-dropdown.tiny, .buttons-sub-nav > li button.opts-action-dropdown.tiny, .buttons-sub-nav > li .opts-action-dropdown.button.tiny, .buttons-sub-nav > dd button.opts-action-dropdown.tiny, .buttons-sub-nav > dd .opts-action-dropdown.button.tiny, .views-sub-nav > li button.opts-action-dropdown.tiny, .views-sub-nav > li .opts-action-dropdown.button.tiny, .views-sub-nav > dd button.opts-action-dropdown.tiny, .views-sub-nav > dd .opts-action-dropdown.button.tiny, .views-filter-nav > li button.opts-action-dropdown.tiny, .views-filter-nav > li .opts-action-dropdown.button.tiny, .views-filter-nav > dd button.opts-action-dropdown.tiny, .views-filter-nav > dd .opts-action-dropdown.button.tiny, .anchors-sub-nav > li button.opts-action-dropdown.tiny, .anchors-sub-nav > li .opts-action-dropdown.button.tiny, .anchors-sub-nav > dd button.opts-action-dropdown.tiny, .anchors-sub-nav > dd .opts-action-dropdown.button.tiny {
     max-width: 200px; }
-  /* line 572, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 558, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.small, .buttons-sub-nav > li button.friendship-dropdown.small, .buttons-sub-nav > li .friendship-dropdown.button.small, .buttons-sub-nav > dd button.friendship-dropdown.small, .buttons-sub-nav > dd .friendship-dropdown.button.small, .views-sub-nav > li button.friendship-dropdown.small, .views-sub-nav > li .friendship-dropdown.button.small, .views-sub-nav > dd button.friendship-dropdown.small, .views-sub-nav > dd .friendship-dropdown.button.small, .views-filter-nav > li button.friendship-dropdown.small, .views-filter-nav > li .friendship-dropdown.button.small, .views-filter-nav > dd button.friendship-dropdown.small, .views-filter-nav > dd .friendship-dropdown.button.small, .anchors-sub-nav > li button.friendship-dropdown.small, .anchors-sub-nav > li .friendship-dropdown.button.small, .anchors-sub-nav > dd button.friendship-dropdown.small, .anchors-sub-nav > dd .friendship-dropdown.button.small, .opts-action-dropdown.small, .buttons-sub-nav > li button.opts-action-dropdown.small, .buttons-sub-nav > li .opts-action-dropdown.button.small, .buttons-sub-nav > dd button.opts-action-dropdown.small, .buttons-sub-nav > dd .opts-action-dropdown.button.small, .views-sub-nav > li button.opts-action-dropdown.small, .views-sub-nav > li .opts-action-dropdown.button.small, .views-sub-nav > dd button.opts-action-dropdown.small, .views-sub-nav > dd .opts-action-dropdown.button.small, .views-filter-nav > li button.opts-action-dropdown.small, .views-filter-nav > li .opts-action-dropdown.button.small, .views-filter-nav > dd button.opts-action-dropdown.small, .views-filter-nav > dd .opts-action-dropdown.button.small, .anchors-sub-nav > li button.opts-action-dropdown.small, .anchors-sub-nav > li .opts-action-dropdown.button.small, .anchors-sub-nav > dd button.opts-action-dropdown.small, .anchors-sub-nav > dd .opts-action-dropdown.button.small {
     max-width: 300px; }
-  /* line 573, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 559, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.medium, .buttons-sub-nav > li button.friendship-dropdown.medium, .buttons-sub-nav > li .friendship-dropdown.button.medium, .buttons-sub-nav > dd button.friendship-dropdown.medium, .buttons-sub-nav > dd .friendship-dropdown.button.medium, .views-sub-nav > li button.friendship-dropdown.medium, .views-sub-nav > li .friendship-dropdown.button.medium, .views-sub-nav > dd button.friendship-dropdown.medium, .views-sub-nav > dd .friendship-dropdown.button.medium, .views-filter-nav > li button.friendship-dropdown.medium, .views-filter-nav > li .friendship-dropdown.button.medium, .views-filter-nav > dd button.friendship-dropdown.medium, .views-filter-nav > dd .friendship-dropdown.button.medium, .anchors-sub-nav > li button.friendship-dropdown.medium, .anchors-sub-nav > li .friendship-dropdown.button.medium, .anchors-sub-nav > dd button.friendship-dropdown.medium, .anchors-sub-nav > dd .friendship-dropdown.button.medium, .opts-action-dropdown.medium, .buttons-sub-nav > li button.opts-action-dropdown.medium, .buttons-sub-nav > li .opts-action-dropdown.button.medium, .buttons-sub-nav > dd button.opts-action-dropdown.medium, .buttons-sub-nav > dd .opts-action-dropdown.button.medium, .views-sub-nav > li button.opts-action-dropdown.medium, .views-sub-nav > li .opts-action-dropdown.button.medium, .views-sub-nav > dd button.opts-action-dropdown.medium, .views-sub-nav > dd .opts-action-dropdown.button.medium, .views-filter-nav > li button.opts-action-dropdown.medium, .views-filter-nav > li .opts-action-dropdown.button.medium, .views-filter-nav > dd button.opts-action-dropdown.medium, .views-filter-nav > dd .opts-action-dropdown.button.medium, .anchors-sub-nav > li button.opts-action-dropdown.medium, .anchors-sub-nav > li .opts-action-dropdown.button.medium, .anchors-sub-nav > dd button.opts-action-dropdown.medium, .anchors-sub-nav > dd .opts-action-dropdown.button.medium {
     max-width: 500px; }
-  /* line 574, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 560, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.large, .buttons-sub-nav > li button.friendship-dropdown.large, .buttons-sub-nav > li .friendship-dropdown.button.large, .buttons-sub-nav > dd button.friendship-dropdown.large, .buttons-sub-nav > dd .friendship-dropdown.button.large, .views-sub-nav > li button.friendship-dropdown.large, .views-sub-nav > li .friendship-dropdown.button.large, .views-sub-nav > dd button.friendship-dropdown.large, .views-sub-nav > dd .friendship-dropdown.button.large, .views-filter-nav > li button.friendship-dropdown.large, .views-filter-nav > li .friendship-dropdown.button.large, .views-filter-nav > dd button.friendship-dropdown.large, .views-filter-nav > dd .friendship-dropdown.button.large, .anchors-sub-nav > li button.friendship-dropdown.large, .anchors-sub-nav > li .friendship-dropdown.button.large, .anchors-sub-nav > dd button.friendship-dropdown.large, .anchors-sub-nav > dd .friendship-dropdown.button.large, .opts-action-dropdown.large, .buttons-sub-nav > li button.opts-action-dropdown.large, .buttons-sub-nav > li .opts-action-dropdown.button.large, .buttons-sub-nav > dd button.opts-action-dropdown.large, .buttons-sub-nav > dd .opts-action-dropdown.button.large, .views-sub-nav > li button.opts-action-dropdown.large, .views-sub-nav > li .opts-action-dropdown.button.large, .views-sub-nav > dd button.opts-action-dropdown.large, .views-sub-nav > dd .opts-action-dropdown.button.large, .views-filter-nav > li button.opts-action-dropdown.large, .views-filter-nav > li .opts-action-dropdown.button.large, .views-filter-nav > dd button.opts-action-dropdown.large, .views-filter-nav > dd .opts-action-dropdown.button.large, .anchors-sub-nav > li button.opts-action-dropdown.large, .anchors-sub-nav > li .opts-action-dropdown.button.large, .anchors-sub-nav > dd button.opts-action-dropdown.large, .anchors-sub-nav > dd .opts-action-dropdown.button.large {
     max-width: 800px; }
-  /* line 575, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 561, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.mega, .opts-action-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 579, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 565, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .friendship-dropdown.mega.open, .opts-action-dropdown.mega.open {
       left: 0 !important; }
 
-/* line 586, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 572, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .action-state-drop {
   text-decoration: none;
   color: #555555;
   display: inline-block;
   line-height: 1; }
-  /* line 592, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 578, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop:hover {
     text-decoration: none; }
-    /* line 595, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 581, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop:hover > span {
       color: #000000; }
-  /* line 600, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 586, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop .icon-drop {
     color: inherit;
     vertical-align: middle; }
-    /* line 604, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 590, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop .icon-drop.icon-left {
       margin-right: 0.125rem; }
-    /* line 607, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 593, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop .icon-drop.icon-right {
       margin-left: 0.125rem; }
-  /* line 612, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 598, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop > span {
     color: inherit; }
 
