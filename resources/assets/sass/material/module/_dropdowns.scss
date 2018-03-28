@@ -561,7 +561,16 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
   &.content { @include dropdown-container(content, $triangle:false); }
 
   // Sizes
-  &.tiny    { max-width: 200px; }
+  &.tiny    {
+  	max-width: 200px;
+
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			max-width: 200px !important;
+			left: 50% !important;
+			margin-left: -100px !important;
+		}
+	}
+
   &.small   { max-width: 300px; }
   &.medium  { max-width: 500px; }
   &.large   { max-width: 800px; }
