@@ -36,7 +36,6 @@ class Muro extends Model {
 	public function isValid($data)
 	{
 		$rules = array(
-			'texto_muro' => 'required',
 			'codigo_modulo' => 'required'
 		);
 
@@ -110,7 +109,8 @@ class Muro extends Model {
 			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
 			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
 			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento) as codigo_tipo_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -166,6 +166,8 @@ class Muro extends Model {
 			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->on('evento_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
 		});
+		$query->leftjoin('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+		$query->leftjoin('core.tipo_evento', 'tipo_evento_calendario.codigo_tipo_evento', '=', 'tipo_evento.codigo_tipo_evento');
 		// Forum wall
 		$query->leftjoin('core.foro as foro', function($join) {
 			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
@@ -267,7 +269,8 @@ class Muro extends Model {
 			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
 			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
 			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento) as codigo_tipo_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -323,6 +326,8 @@ class Muro extends Model {
 			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->on('evento_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
 		});
+		$query->leftjoin('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+		$query->leftjoin('core.tipo_evento', 'tipo_evento_calendario.codigo_tipo_evento', '=', 'tipo_evento.codigo_tipo_evento');
 		// Forum wall
 		$query->leftjoin('core.foro as foro', function($join) {
 			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
@@ -361,7 +366,7 @@ class Muro extends Model {
 		$object->cod = $post->codigo_muro;
 		$object->codigo_muro = $post->codigo_muro;
 		$object->codigo_modulo = $post->codigo_modulo;
-		$object->codigo_recurso_modulo = $post->codigo_recurso_modulo;
+		$object->codigo_recurso_modulo = TuProyecto::encryptSrcParams([$post->codigo_recurso_modulo]);
 		$object->texto_muro = $post->texto_muro;
 		$object->metadatos_muro = $post->metadatos_muro;
 		$object->time_ago = TuProyecto::timeAgo($post->fecha_muro, $post->hora_muro);
@@ -374,6 +379,7 @@ class Muro extends Model {
 		$object->imagen_contenido = $post->imagen_contenido;
 		$object->url_tipo_contenido = $post->url_tipo_contenido;
 		$object->nombre_tipo_contenido = $post->nombre_tipo_contenido;
+		$object->codigo_tipo_contenido = $post->codigo_tipo_contenido;
 		$object->tags_contenido = $post->tags_contenido;
 
 		$object->puntos_usuario = $post->contador_gamification;

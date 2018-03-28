@@ -1775,20 +1775,20 @@ var app = app || {};
 
                         // set default option
                         if(selector == '.choice-select-autocomplete') {
-
                             var initialId = $el.data('initial-value');
                             var $option = null;
+                            var $loadOption = null;
 
                             if(initialId) {
                                 var ajaxOptions = $el.data('select2').dataAdapter.ajaxOptions;
 
-                                $option = $('<option selected>Loading...</option>').val(initialId);
-                                $el.append($option).trigger('change.select2');
+                                $loadOption = $('<option selected>Loading...</option>').val(initialId);
+                                $el.append($loadOption).trigger('change.select2');
 
                                 $.get( ajaxOptions.url, {dataId:initialId}, function(data) {
-                                    $option.text(data[0].text).val(data[0].id);
-                                    $option.removeData();
-                                    $el.trigger('change.select2');
+                                    $loadOption.remove();
+                                    $option = $('<option selected>'+ data[0].text +'</option>').val(data[0].id);
+                                    $el.append($option).trigger('change.select2');
                                 });
                             }
 
