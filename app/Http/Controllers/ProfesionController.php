@@ -25,10 +25,10 @@ class ProfesionController extends Controller
 			if(!empty($request->q)) {
 				$query->whereRaw("nombnre_profesion_persona ilike '%".$request->q."%'");
 			}elseif ($request->dataId) {
-				$query->where("codigo_profesion_persona", $request->dataId);
-			}else{
-				$query->where('codigo_estado', Estado::getState('active'));
+				$query->where("codigo_profesion_persona", '=', $request->dataId);
 			}
+
+			$query->where('codigo_estado', '=', Estado::getState('active'));
 			$query->orderby('nombnre_profesion_persona','asc');
 
         	$data = $query->get();
