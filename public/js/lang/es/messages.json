@@ -3,6 +3,7 @@
 		"community": {
 			"publish_button_msg": "Crea una publicación aquí",
 			"publish_create_button": "Publicar",
+			"publish_edit_button": "Editar",
 			"publish_cancel_button": "Cancelar",
 			"leave_channel": "Abandonar canal",
 			"no_results": "No hay entradas para el canal",

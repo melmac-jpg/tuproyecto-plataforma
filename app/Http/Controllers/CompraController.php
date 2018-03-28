@@ -240,6 +240,11 @@ class CompraController extends Controller
 				abort(404);
 			}
 
+			$adviser = Usuario::find($product->seg_codigo_usuario);
+			if(!$adviser instanceof Usuario){
+				abort(404);
+			}
+
 			DB::beginTransaction();
 			try {
 				$state_purchase = $message = null;
@@ -271,7 +276,7 @@ class CompraController extends Controller
 							switch (RegistroSesion::getInstitution()) {
 								case Institucion::getInstitution('innpulsa'):
 								$message = transtp('marketplace.agreement.deriverable');
-								Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $purchase, $product, $institution);
+								Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $adviser, $purchase, $product, $institution);
 
 								break;
 							}

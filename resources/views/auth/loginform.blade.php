@@ -63,7 +63,7 @@
 					</div>
 					
 
-					@if (count($errors) > 0)
+					@if($errors->any())
 						<br>
 						<div class="row">
 							<div class="small-12 columns">

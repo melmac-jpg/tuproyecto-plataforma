@@ -1,0 +1,37 @@
+#{$wrapper-land}.wrapper-sena {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+
+
+	/**
+	* =========================
+	* Structure styles
+	* =========================
+	*/
+
+	.section-land {
+		.title-section-land {
+			font-weight: 300;
+		}
+	}
+
+	@extend %sena-header !optional;
+	@extend %sena-banner !optional;
+
+	#{$main-land} {
+		@extend %sena-about !optional;
+		@extend %sena-news !optional;
+		@extend %sena-programs !optional;
+
+		/**
+		* =========================
+		* Sections styles
+		* =========================
+		*/
+	}
+}

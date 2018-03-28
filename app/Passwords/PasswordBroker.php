@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\PasswordBroker as PasswordBrokerContract;
 
-use SendEmail;
+use SendEmail, TuProyecto;
 
 class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 {
@@ -39,10 +39,11 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 
 		// Send Mail 
 		$data['_subject'] = trans('passwords.mail.subject'); 
-		$data['_to'] = $user->correo_electronico;
+		$data['_to'] = strtolower(trim($user->correo_electronico));
 		$data['_to_name'] = $user->nombre_usuario;
 
-		$data['token'] = $token;
+        $data['token'] = $token;
+		$data['email'] = TuProyecto::encryptSrcParams([strtolower(trim($user->correo_electronico))]);
 		SendEmail::notification($data);
 
 		return PasswordBrokerContract::RESET_LINK_SENT;

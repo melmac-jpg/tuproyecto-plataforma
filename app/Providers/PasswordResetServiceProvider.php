@@ -26,9 +26,20 @@ class PasswordResetServiceProvider extends \Illuminate\Auth\Passwords\PasswordRe
             // The password broker uses a token repository to validate tokens and send user
             // password e-mails, as well as validating that password reset process as an
             // aggregate service of sorts providing a convenient interface for resets.
-            return new PasswordBroker(
+            $passwordBroker = new PasswordBroker(
                 $tokens, $users, $app['mailer'], $view
             );
+
+            $passwordBroker->validator(function(array $credentials) {
+                list($password, $confirm) = [
+                    $credentials['password'],
+                    $credentials['password_confirmation'],
+                ];
+
+                return $password === $confirm && mb_strlen($password) >= 4;
+            });
+
+            return $passwordBroker;
         });
     }
 }

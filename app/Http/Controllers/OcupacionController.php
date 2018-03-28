@@ -27,6 +27,8 @@ class OcupacionController extends Controller
             }elseif ($request->dataId) {
                 $query->where("codigo_ocupacion_persona", $request->dataId);
             }
+
+			$query->where('codigo_estado', '=', Estado::getState('active'));
             $query->orderby('nombre_ocupacion_persona','asc');
 
             $data = $query->get();

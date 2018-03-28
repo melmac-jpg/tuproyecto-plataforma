@@ -2159,6 +2159,7 @@ input.wysiwyg-input {
 		border-left-style: solid;
 		@include skewX(20deg);
 	}
+
 	&:after{
 		border: none;
 	}
@@ -2204,11 +2205,13 @@ input.wysiwyg-input {
 
 	.drop-content-main{
 		padding: rem-calc(10);
+
 		.drop-content-image{
 			padding: {
 				right: rem-calc(10);
 			}
 		}
+
 		.drop-content-text{
 			color: $white;
 			text-align: left;
@@ -2217,7 +2220,8 @@ input.wysiwyg-input {
 				size: rem-calc(13);
 				weight: 300;
 			}
-			p{
+
+			p {
 				font: inherit {
 					size: rem-calc(14) !important;
 					weight: 300 !important;

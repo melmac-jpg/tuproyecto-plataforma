@@ -270,7 +270,7 @@ class Institucion extends Model {
 		return DB::table('param.institucion')
 			->leftjoin('param.parametro_institucion', function($join) {
 	            $join->on('param.institucion.codigo_institucion', '=', 'param.parametro_institucion.codigo_institucion')
-	        		->where('param.parametro_institucion.codigo_parametro', '=', Parametro::getParameter('background_body'))
+	        		->where('param.parametro_institucion.codigo_parametro', '=', Parametro::getParameter('secondary_color'))
 					->where('param.parametro_institucion.codigo_estado', '=', Estado::getState('active'));
 	        })
 			->select(DB::raw("COALESCE(valor_parametro, '".Config::get('tuproyecto.color')."') AS color_institucion"))

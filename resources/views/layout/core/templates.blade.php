@@ -873,16 +873,22 @@
 				<% if(state_friendship == 'friend'){ %>
 					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-16"></i></a>
+							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
 							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
+							<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
 								Ya es tu contacto
+							<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
+						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius text-sm no-bullet no-arrow" aria-hidden="true">
 							<li>
-								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+								<a href="#" class="hide-friendship-user text-left" area-title="Eliminar Contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Eliminar Contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-remove mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 							<!--<li>
 								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
@@ -898,13 +904,19 @@
 							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-clock mdi-16 vcenter"></i>
 								Esperando aceptación
+								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
-							</li>
-						</ul>
+							<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
+								<li>
+									<a href="#" class="cancel-network-user text-left" area-title="Eliminar Solicitud">
+										<ul class="inline-list-grid align-center no-bullet">
+											<li>Cancelar solicitud</li>
+											<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+										</ul>
+									</a>
+								</li>
+							</ul>
 					</li>
 				<% }else if(state_friendship == 'pending_confirm'){ %>
 					<li class="text-right">
@@ -917,12 +929,22 @@
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
 							<li>
-								<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
+								<a href="#" class="network-user text-left" area-title="Aceptar Contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Aceptar contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-check mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Rechazar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user text-left" area-title="Rechazar solicitud">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Rechazar solicitud</li>
+										<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 						</ul>
 					</li>
@@ -937,9 +959,14 @@
 								Agregar contacto
 							</a>
 						<% } %>
-						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar contacto<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user text-left" area-title="Agregar contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Agregar contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 						</ul>
 					</li>
@@ -1309,7 +1336,7 @@
 				<%- nombre_privacidad_contenido %>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap no-arrow no-bullet items-checked small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
@@ -1390,106 +1417,93 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
-					<option value="" disabled selected>Tipo de identificación</option>
-					@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
-						<option value="{{ $key }}" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-				<label for="codigo_tipo_identificacion">Tipo de identificación</label>
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive" maxLength="15">
+				<label for="identificacion_usuario" data-error="Ingrese únicamente caracteres numéricos">Nit (Sin dígito de verificación)</label>
 			</div>
-			<div class="tablet-6 columns input-field">
-				<div id="identification-type">
-					{{-- Render template id=identification-type-tpl --}}
-				</div>
-			</div>
-		</div>
-
-		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
+		</div>
+
+		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
 					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
-					<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
+						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>{{ transtp('entities.company.industry') }}</label>
 			</div>
-		</div>
-
-		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
 					<option value="" disabled selected>Selecciona etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-					<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
 				<label>Etapa</label>
 			</div>
+		</div>
+
+		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<label for="fecha_nacimiento_usuario">Fecha inicio de operación</label>
 				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" required>
 			</div>
-		</div>
-
-		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
 					<option value=""></option>
 					@foreach( App\SectorInteres::getInterests() as $interest)
-					<option value="{{ $interest->codigo_sector_interes }}" <%- typeof(codigo_sector_interes) !== 'undefined' ? codigo_sector_interes == {{ $interest->codigo_sector_interes }} ? 'selected' : '' : '' %>>{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
+						<option value="{{ $interest->codigo_sector_interes }}" <%- typeof(codigo_sector_interes) !== 'undefined' ? codigo_sector_interes == {{ $interest->codigo_sector_interes }} ? 'selected' : '' : '' %>>{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
 					@endforeach
 				</select>
 				<label for="codigo_sector_interes">Actividad económica (CIIU)</label>
 			</div>
+		</div>
+
+		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
 					<option value=""></option>
 					@foreach( App\TipoSociedad::typeSociety() as $typesocie)
-					<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
+						<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
 					@endforeach
 				</select>
 				<label for="codigo_tipo_sociedad">Tipo sociedad</label>
 			</div>
-		</div>
-
-		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
 					<option value=""></option>
 					@foreach( App\Entidad::$cover as $key => $value)
-					<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
+						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
 					@endforeach
 				</select>
 				<label for="cubrimiento_entidad">Cubrimiento</label>
 			</div>
+		</div>
+
+		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<label for="start-event">Página web</label>
 				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns input-field">
+			<div class="tablet-6 columns input-field">
 				<div>
 					<input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>" class="phone-mask-co validate">
 				</div>
 				<label class="active" for="telefono_usuario">Teléfono empresa</label>
 			</div>
+		</div>
+
+		<div class="row col-equal-height align-bottom">
 			<div class="small-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
 				<label>{{ transtp('entities.project.city') }}:</label>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns input-field">
+			<div class="small-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
@@ -1644,11 +1658,5 @@
 				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
 			</div>
 		<% } %>
-	</script>
-
-	{{-- Identification template --}}
-	<script type="text/template" id="identification-type-tpl">
-		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
-		<label for="identificacion_usuario">Número de identificación</label>
 	</script>
 @endif
