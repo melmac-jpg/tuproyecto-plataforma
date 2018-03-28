@@ -716,36 +716,61 @@ textarea.materialize-textarea {
 	}
 }
 
-.friendship-dropdown, .opts-action-dropdown {
-	li {
-		&:hover, &.active {
-			.friendship-dropdown-list {
-				li {
-					> a {
-						color: #{$secondary-color} !important;
-						* {
-							color: inherit;
+.friendship-dropdown {
+	&.items-checked {
+		> li {
+			&.active {
+				> a {
+					&:before {
+						color: #{$secondary-color};
+					}
+
+					> ul {
+						> li {
+							> span {
+								color: #{$secondary-color};
+							}
+							> i {
+								color: #{$secondary-color};
+							}
 						}
 					}
-
-					> i {
-						color: #{$secondary-color} !important;
-					}
-				}
-			}
-		}
-
-		> a {
-			&:hover, &:focus {
-				color: #{$secondary-color} !important;
-
-				* {
-					color: inherit;
 				}
 			}
 		}
 	}
 }
+
+// .friendship-dropdown, .opts-action-dropdown {
+// 	li {
+// 		&:hover, &.active {
+// 			.friendship-dropdown-list {
+// 				li {
+// 					> a {
+// 						color: #{$secondary-color} !important;
+// 						* {
+// 							color: inherit;
+// 						}
+// 					}
+
+// 					> i {
+// 						color: #{$secondary-color} !important;
+// 					}
+// 				}
+// 			}
+// 		}
+
+// 		> a {
+// 			&:hover, &:focus {
+// 				color: #{$secondary-color} !important;
+
+// 				* {
+// 					color: inherit;
+// 				}
+// 			}
+// 		}
+// 	}
+// }
 
 // 09. Sub navegation
 // ------------------

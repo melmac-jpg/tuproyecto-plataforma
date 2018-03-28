@@ -875,14 +875,20 @@
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button xsmall sky-blue radius btn-lowerc btn-shadow btn-clean-margin" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
+							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
 								Ya es tu contacto
+							<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
+						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius text-sm no-bullet no-arrow" aria-hidden="true">
 							<li>
-								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+								<a href="#" class="hide-friendship-user text-left" area-title="Eliminar Contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Eliminar Contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-remove mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 							<!--<li>
 								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
@@ -895,33 +901,50 @@
 							<i class="mdi mdi-clock mdi-24 gray-light tip-bottom radius" title="Esperando aceptación" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button white xsmall btn-lowerc radius btn-shadow btn-clean-margin" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
+							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-clock mdi-16 vcenter"></i>
 								Esperando aceptación
+								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
-							</li>
-						</ul>
+							<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
+								<li>
+									<a href="#" class="cancel-network-user text-left" area-title="Eliminar Solicitud">
+										<ul class="inline-list-grid align-center no-bullet">
+											<li>Cancelar solicitud</li>
+											<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+										</ul>
+									</a>
+								</li>
+							</ul>
 					</li>
 				<% }else if(state_friendship == 'pending_confirm'){ %>
 					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button xsmall sky-blue radius btn-lowerc btn-shadow btn-clean-margin" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
 								Responder solicitud
+								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
 						<% } %>
-						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
 							<li>
-								<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
+								<a href="#" class="network-user text-left" area-title="Aceptar Contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Aceptar contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-check mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user text-left" area-title="Rechazar solicitud">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Rechazar solicitud</li>
+										<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 						</ul>
 					</li>
@@ -931,14 +954,19 @@
 							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a href="#" class="action-friendship btn-friendship button sky-blue xsmall btn-lowerc radius btn-shadow btn-clean-margin network-user">
-								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
-								Agregar a contactos
+							<a href="#" class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius network-user">
+								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
+								Agregar contacto
 							</a>
 						<% } %>
-						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown tiny radius no-arrow text-sm no-bullet" aria-hidden="true">
 							<li>
-								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a contactos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user text-left" area-title="Agregar contacto">
+									<ul class="inline-list-grid align-center no-bullet">
+										<li>Agregar contacto</li>
+										<li class="short-col"><i class="mdi mdi-account-off mdi-21 vcenter gutter-left"></i></li>
+									</ul>
+								</a>
 							</li>
 						</ul>
 					</li>
@@ -1308,7 +1336,7 @@
 				<%- nombre_privacidad_contenido %>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap no-arrow no-bullet items-checked small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
