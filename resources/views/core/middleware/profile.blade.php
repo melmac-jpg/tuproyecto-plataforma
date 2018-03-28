@@ -91,8 +91,8 @@
 								<div class="tablet-6 columns input-field">
 									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
 										<option value="" disabled selected>Seleccione</option>
-										@foreach( App\Usuario::$typesDocument as $key => $value)
-											<option value="{{ $key }}" <%- tipo_identificacion_usuario == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
+											<option value="{{ $key }}" <%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
 										@endforeach
 									</select>
 									<label for="tipo_identificacion_usuario">Tipo de identificación</label>

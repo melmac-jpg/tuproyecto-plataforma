@@ -12,8 +12,8 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 // ------------------------
 .md-dropdown {
   @include dropdown-container (
-    $content: content
-    // $triangle: bottom
+    $content: content,
+    $triangle: bottom
   );
 
   &.drop-#{$opposite-direction} {

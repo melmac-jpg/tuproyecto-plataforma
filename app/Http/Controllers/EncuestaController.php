@@ -368,11 +368,14 @@ class EncuestaController extends Controller
 
 									if(in_array($question->tipo_campo_pregunta, [Encuesta::getFieldType('file')])) {
 
+										// Prepare filename
+										$filename = explode('/', $request->input("pregunta_$question->codigo_pregunta_encuesta"));
 										$attachedAnswer = AdjuntoRespuestaEncuesta::where('codigo_respuesta_encuesta', $answer->codigo_respuesta_encuesta)->first();
 										if(!$attachedAnswer instanceof AdjuntoRespuestaEncuesta) {
 											// Adjunto
 								   			$attached = new Adjunto();
 											$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
+											$attached->nombre_adjunto = urldecode(end($filename));
 								   			$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
 								   			$attached->save();
 
@@ -386,6 +389,7 @@ class EncuestaController extends Controller
 
 								   			$attached = Adjunto::find($attachedAnswer->codigo_adjunto);
 								   			if($attached instanceof Adjunto){
+												$attached->nombre_adjunto = urldecode(end($filename));
 								   				$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
 								   				$attached->save();
 								   			}

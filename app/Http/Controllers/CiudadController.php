@@ -45,7 +45,8 @@ class CiudadController extends Controller
 					$query->whereNotNull('distrito_ciudad');
 					$query->whereRaw("distrito_ciudad != ''");
 					$query->where('ciudad.codigo_estado', Estado::getState('active'));
-					$query->orderby('distrito_ciudad','asc');
+                    $query->orderby('nombre_ciudad','asc');
+                    $query->orderby('distrito_ciudad','asc');
 					$data = $query->limit( 50 )->get();
 					return response()->json($data);
 				}
@@ -85,8 +86,8 @@ class CiudadController extends Controller
 				$query->whereRaw("distrito_ciudad != ''");
 				$query->where('ciudad.codigo_estado', Estado::getState('active'));
 
+                $query->orderby('nombre_ciudad','asc');
 				$query->orderby('distrito_ciudad','asc');
-				$query->orderby('nombre_ciudad','asc');
 				$data = $query->limit( 50 )->get();
 				$data = $query->get();
 			}

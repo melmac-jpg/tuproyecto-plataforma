@@ -9,21 +9,8 @@
 
 <div id="reset-account" class="recovery-pass wrapper-signin">
 	<div class="row">
-		<div class="small-12 tablet-4 tablet-centered columns">
+		<div class="small-12 tablet-7 medium-5 tablet-centered columns">
 			<div id="reset-account-content" class="inner-signin panel-content radius">
-				@if($errors->any())
-			        <div data-alert class="alert-box-tp alert" style="display:block">
-						<i class="icon-alert"></i>
-						<span>
-							<ul>
-							@foreach ($errors->all() as $error)
-								<li>{{ $error }}</li>
-							@endforeach
-							</ul>
-						</span>
-						<a href="#" class="close">&times;</a>
-					</div>
-			    @endif
 				{!! Form::open(['url' => 'password/reset', 'data-abide' => '', 'class' => '']) !!}
 					<div class="row">
 						<div class="small-12 columns">
@@ -39,11 +26,12 @@
 					<div class="row">
 						<div class="small-12 columns input-field">
 					    	<i class="prefix mdi mdi-email"></i>
-							{!! Form::text('correo_electronico', old('email'), [
+							{!! Form::text('correo_electronico', $email ?: old('correo_electronico'), [
 								'id' => 'correo_electronico',
-								'required' => '',
+								'required' => 'required',
 								'pattern' => 'email',
-								'class' => 'validate'
+								'class' => 'validate',
+								'readonly' => 'readonly'
 							]) !!}
 							<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 						</div>
@@ -53,10 +41,12 @@
 							<i class="prefix mdi mdi-lock"></i>
 							{!! Form::password('password', [
 								'id' => 'password',
+								'class' => 'validate',
 								'required' => 'required',
-								'class' => 'validate'
+								'pattern' => 'password_valid'
 							]) !!}
-							<label for="password" data-error="Campo obligatorio.">Contraseña</label>
+							<span class="error">{{ trans('passwords.password') }}</span>
+							<label for="password">Contraseña</label>
 						</div>
 					</div>
 					<div class="row">
@@ -71,6 +61,24 @@
 							<label for="password_confirmation" data-error="Las contraseñas no coincide.">Confirmar contraseña</label>
 						</div>
 					</div>
+
+					@if($errors->any())
+						<div class="row">
+							<div class="small-12 columns">
+								<div data-alert class="notice-box-tp alert" style="display:block;">
+									<i class="icon-alert"></i>
+									<span>
+										<ul>
+											@foreach($errors->all() as $error)
+												<li>{!! $error !!}</li>
+											@endforeach
+										</ul>
+									</span>
+								</div>
+							</div>
+						</div>
+					@endif
+
 					<div class="row">
 						<div class="small-12 columns">
 							{!! Form::submit('Confirmar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}

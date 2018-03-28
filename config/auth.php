@@ -59,9 +59,8 @@ return [
     */
 
     'password' => [
-        'email' => 'emails.auth.password',
-        'table' => 'seguridad.password_reminders',
+        'email'  => 'emails.auth.password',
+        'table'  => 'seguridad.password_resets',
         'expire' => 60,
-    ],
-
+    ]
 ];
