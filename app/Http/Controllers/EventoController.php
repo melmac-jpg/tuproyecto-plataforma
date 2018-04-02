@@ -226,6 +226,25 @@ class EventoController extends Controller {
 			$message = '';
 			DB::beginTransaction();
 			try {
+				// Channel
+	   			$channel = null;
+	   			if(Input::has('url_canal')) {
+	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   				if(!$channel instanceof Canal) {
+	   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+	   				}
+
+	   				$cchannel = ContenidoCanal::where('codigo_modulo', Modulo::getModule('calendar'))->where('codigo_recurso_modulo', $event->codigo_evento)->first();
+	   				if(!$cchannel instanceof ContenidoCanal) {
+		   				$cchannel->codigo_estado = Estado::getState('inactive');
+	   					// throw new \Exception("No se puede asociar el canal con el contenido");
+	   				}else {
+		   				$cchannel->codigo_canal = $channel->codigo_canal;
+		   				$cchannel->codigo_estado = Estado::getState('active');
+	   				}
+	   				$cchannel->save();
+	   			}
+
 				switch (Input::get('action')) {
 					case 'schedule-mentoring':
 						$message = Evento::scheduleMentoring($event);
@@ -253,6 +272,28 @@ class EventoController extends Controller {
 						$response = Evento::buildEvent($event);
 						$response->success = true;
 						$response->message = 'Datos editados correctamente';
+
+						// Commit Transaction
+						DB::commit();
+						return Response::json($response);
+						break;
+					case 'wall':
+						// get reference to wall entry
+						$muro = Muro::find(Input::get('codigo_muro'));
+						if(!$muro instanceof Muro) {
+							throw new \Exception("Error actualizando post muro");
+						}
+
+						// update the event
+						$message = Evento::updateEvent($event);
+
+						// Prepare data wall
+						$muro->codigo_canal = $channel instanceof Canal ?  $channel->codigo_canal : null;
+						$muro->texto_muro = sprintf('%s <a href="%s">Ver más</a>', $event->nombre_evento, route('calendario.evento.show', ['evento' => $event->url_evento]));
+						$muro->save();
+
+						$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+						$response->success = true;
 
 						// Commit Transaction
 						DB::commit();

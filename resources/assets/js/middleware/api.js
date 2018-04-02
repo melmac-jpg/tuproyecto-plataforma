@@ -34,6 +34,7 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
     let setConfig = {
         cancelToken: (meta && meta.cancelToken) || source.token,
         method: (meta && meta.method) || 'get',
+        params: data,
         data
     };
     // meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);

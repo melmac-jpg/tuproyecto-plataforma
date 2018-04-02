@@ -1,4 +1,4 @@
-// resources/assets/js/helpers/utils.js
+// resources/assets/js/helpers/redux-utils.js
 import Immutable from 'immutable';
 import { mapValues } from 'lodash';
 import { getModule, getResource } from './states';

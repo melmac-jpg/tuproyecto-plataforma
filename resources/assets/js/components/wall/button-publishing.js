@@ -54,9 +54,9 @@ class ButtonPublishing extends Component {
                                 <a data-dropdown={`drop-opts-community-user`} aria-controls={`drop-opts-community-user`} data-options="is_hover:true" className="is-hovered">
                                     <i className="mdi mdi-settings mdi-18"></i>
                                 </a>
-                                <ul id="drop-opts-community-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-md" aria-hidden="true">
+                                <ul id="drop-opts-community-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-sm" aria-hidden="true">
                                     <li>
-                                        <a href="#" onClick={this.handleUnsubscribe}>{formatMessage('community/leave_channel')} <i className="mdi mdi-account-off mdi-24 vcenter"></i></a>
+                                        <a href="#" onClick={this.handleUnsubscribe}>{formatMessage('community/leave_channel')} <i className="mdi mdi-account-off mdi-21 vcenter"></i></a>
                                     </li>
                                 </ul>
                             </li>

@@ -75,7 +75,7 @@ class TagsAutosuggest extends Component {
         this.lastRequestId = null;
 
         this.state = {
-            tags: [],
+            tags: typeof props.defaultValue === 'string' && props.defaultValue.length ? props.defaultValue.split(',') : props.defaultValue || [],
             suggestions: [],
             isLoading: false
         };
@@ -100,6 +100,14 @@ class TagsAutosuggest extends Component {
 
     handleChange(tags) {
         this.setState({ tags });
+    }
+
+    handleInputChange(value) {
+        if (value.length) {
+            return this.refs.tagsinput.accept()
+        }
+
+        this.setState({tag: value})
     }
 
     handleClick(e) {
@@ -178,7 +186,7 @@ class TagsAutosuggest extends Component {
     }
 
     render() {
-        const { placeholder, ...props } = this.props;
+        const { placeholder, value, ...props } = this.props;
         const inputProps = this.buildInputProps;
         const tagProps = this.buildTagProps;
 
@@ -207,7 +215,11 @@ TagsAutosuggest.propTypes = {
     onlyUnique: PropTypes.bool,
     disabled: PropTypes.bool,
     maxTags: PropTypes.number,
-    reqEndpoint: PropTypes.string
+    reqEndpoint: PropTypes.string,
+    defaultValue: PropTypes.oneOfType([
+        PropTypes.array,
+        PropTypes.string
+    ])
 }
 
 TagsAutosuggest.defaultProps = {
@@ -218,7 +230,8 @@ TagsAutosuggest.defaultProps = {
     onlyUnique: true,
     disabled: false,
     maxTags: -1,
-    reqEndpoint: ''
+    reqEndpoint: '',
+    defaultValue: []
 }
 
 export default TagsAutosuggest

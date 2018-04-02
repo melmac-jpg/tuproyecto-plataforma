@@ -9,6 +9,8 @@ import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
 import { formatMessage } from '../../init-app';
 import { typeContent } from '../../helpers/redux-utils';
 import { getModule } from '../../helpers/states';
+import Misc from '../../helpers/misc';
+import laroute from '../../helpers/laroute';
 import $ from 'jquery';
 
 // app components
@@ -65,12 +67,13 @@ class EntryActions extends Component {
         return (
             <ul
                 data-dropdown-content
-                className="opts-action-dropdown radius no-arrow text-md"
+                className="opts-action-dropdown radius no-arrow text-sm"
                 aria-hidden="true"
                 ref={node => { this.nodeDrop = node; }}
                 {...props}
             >
-                { typeContent(record.codigoModulo) && getModule('wall') === record.codigoModulo &&
+                { typeContent(record.codigoModulo) &&
+                    [getModule('wall'), getModule('forum'), getModule('calendar')].indexOf(record.codigoModulo) !== -1 &&
                     (<li>
                         <Link
                             className="text-left"
@@ -87,10 +90,26 @@ class EntryActions extends Component {
                             <ul className="inline-list-grid align-center">
                                 <li>{formatMessage('community/entry_actions/edit_entry')}</li>
                                 <li className="short-col">
-                                    <i className="mdi mdi-pencil mdi-24 vcenter"></i>
+                                    <i className="mdi mdi-pencil mdi-21 vcenter"></i>
                                 </li>
                             </ul>
                         </Link>
+                    </li>)
+                }
+                { typeContent(record.codigoModulo) &&
+                    [getModule('blog')].indexOf(record.codigoModulo) !== -1 &&
+                    (<li>
+                        <a className="text-left" href={Misc.urlFull(laroute.route('blog.categoria.articulo', {
+                            category: record.urlTipoContenido,
+                            article: record.urlContenidoMuro
+                        }))}>
+                            <ul className="inline-list-grid align-center">
+                                <li>{formatMessage('community/entry_actions/edit_entry')}</li>
+                                <li className="short-col">
+                                    <i className="mdi mdi-pencil mdi-21 vcenter"></i>
+                                </li>
+                            </ul>
+                        </a>
                     </li>)
                 }
                 <li>
@@ -98,7 +117,7 @@ class EntryActions extends Component {
                         <ul className="inline-list-grid align-center">
                             <li>{formatMessage('community/entry_actions/delete_entry')}</li>
                             <li className="short-col">
-                                <i className="mdi mdi-delete-forever mdi-24 vcenter"></i>
+                                <i className="mdi mdi-delete-forever mdi-21 vcenter"></i>
                             </li>
                         </ul>
                     </a>

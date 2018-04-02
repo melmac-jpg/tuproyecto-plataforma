@@ -198,6 +198,7 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
+Route::resource('foro', 'ForoController', ['only' => ['index','store','update','show']]);
 Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
@@ -207,8 +208,6 @@ Route::group(['prefix' => 'foro'], function()
 	Route::get('{category}', array('as' => 'foro.categoria', 'uses' => 'CategoriaForoController@showUrl'));
 	Route::get('{category}/{theme}', array('as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl'));
 });
-Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
-
 
 /*
 | Prefix Project
