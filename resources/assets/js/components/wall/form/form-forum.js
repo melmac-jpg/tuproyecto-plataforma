@@ -6,6 +6,8 @@ import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
 import laroute from '../../../helpers/laroute';
 import Misc, { strToNickname } from '../../../helpers/misc';
+import { getModule } from '../../../helpers/states';
+import { typeContent } from '../../../helpers/redux-utils';
 import NoSSR from 'react-no-ssr';
 
 // app components
@@ -21,9 +23,21 @@ class FormForum extends Component {
         this.handleSubmit = this.handleSubmit.bind(this);
     }
 
-    handleSubmit(e) {
-        return this.props.storeEntry(this.nodeForm.id, {
-            type: 'forum',
+    handleSubmit(e, edit, record) {
+        const { storeEntry, updateEntry } = this.props;
+
+        if( edit && record ) {
+            return updateEntry(this.nodeForm.id, {
+                itemId: record.cod,
+                type: typeContent(getModule('forum')),
+                codigo_foro: record.codigoRecursoModulo,
+                codigo_muro: record.codigoMuro,
+                action: 'wall'
+            });
+        }
+
+        return storeEntry(this.nodeForm.id, {
+            type: typeContent(getModule('forum')),
             action: 'wall'
         });
     }
@@ -32,11 +46,11 @@ class FormForum extends Component {
         const { ...rest } = this.props;
 
         return(
-            <FormPublish id="form_publish_forum" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} type="forum" {...rest} render={props => (
+            <FormPublish id="form_publish_forum" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} type={typeContent(getModule('forum'))} {...rest} render={props => (
                 <div>
                     <div className="row">
                         <div className="small-12 columns input-field">
-                            <input type="text" name="titulo_foro" id="titulo_foro" data-abide-validator="maxLength" data-maxlen="80" required />
+                            <input type="text" name="titulo_foro" id="titulo_foro" data-abide-validator="maxLength" data-maxlen="80" required defaultValue={props.record ? props.record.tituloForo : ''} autoFocus />
                             <label htmlFor="titulo_foro">Título del tema</label>
                         </div>
                     </div>
@@ -44,7 +58,14 @@ class FormForum extends Component {
                     <div className="row">
                         <div className="small-12 columns">
                             <NoSSR onSSR={<p>Cargando editor...</p>}>
-                                <SimpleEditor name="descripcion_foro" formCreate="#form_publish_forum" placeholder="Contenido del tema" required />
+                                <SimpleEditor
+                                    name="descripcion_foro"
+                                    formCreate="#form_publish_forum"
+                                    placeholder="Contenido del tema"
+                                    options={{ focus: false }}
+                                    required
+                                    defaultValue={props.record ? props.record.descripcionForo : ''}
+                                />
                             </NoSSR>
                         </div>
                     </div>
@@ -76,7 +97,7 @@ class FormForum extends Component {
                     <fieldset className="panel-section-form">
                         <div className="row">
                             <div className="small-12 columns input-field">
-                                <select name="codigo_categoria_foro" defaultValue="" required>
+                                <select name="codigo_categoria_foro" defaultValue={props.record ? props.record.codigoCategoriaForo : ''} required>
                                     <option value="" disabled>Categoría</option>
                                     {props.forumCategories.map(c => (
                                         <option key={c.codigoCategoriaForo} value={c.codigoCategoriaForo}>
@@ -91,7 +112,7 @@ class FormForum extends Component {
 
                     <div className="row">
                         <div className="small-12 columns">
-                            <TagsAutosuggest name="tags_foro" />
+                            <TagsAutosuggest name="tags_foro" defaultValue={props.record ? props.record.tags : ''} />
                         </div>
                     </div>
                 </div>
@@ -102,11 +123,9 @@ class FormForum extends Component {
 
 FormForum.propTypes = {
     storeEntry: PropTypes.func.isRequired,
+    updateEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     history: PropTypes.object.isRequired,
-    channels: PropTypes.arrayOf(
-        PropTypes.object
-    ),
     forumCategories: PropTypes.arrayOf(
         PropTypes.object
     ),
@@ -115,7 +134,6 @@ FormForum.propTypes = {
 
 FormForum.defaultProps = {
     channelUrl: '',
-    channels: [],
     forumCategories: []
 };
 

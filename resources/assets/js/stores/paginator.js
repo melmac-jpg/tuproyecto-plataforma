@@ -68,7 +68,6 @@ function actionCreators(config) {
         // bound action creators
         // ---------------------
         loadByState: (state, value, time = 0) => (dispatch) => {
-
             dispatch(pageActions.resetResults([]));
 
             if(time) {

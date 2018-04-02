@@ -22,7 +22,6 @@ import Like from '../like/like';
 
 // render entry type
 const renderEntry = (props) => {
-
     switch(props.codigoModulo) {
         case getModule('calendar'):
             return <EventEntry {...props} />;

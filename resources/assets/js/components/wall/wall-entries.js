@@ -55,21 +55,15 @@ class WallEntries extends Component {
 
         // bind event handlers
         this.passChannelPrivacity = this.passChannelPrivacity.bind(this);
-    }
 
-    componentWillMount() {
-        const { location, listActions } = this.props;
-        const stateChannel = location.state && location.state.channel;
-
-        // evaluate if the user on session is susbcribe in the channel
-        if( this.passChannelPrivacity(location) ){
-            listActions.showByState('url_canal', stateChannel);
+        // initial results fetch
+        if( this.passChannelPrivacity(props.location) ) {
+            this.refreshResults(props.location);
         }
     }
 
     componentWillReceiveProps(nextProps) {
         const { location:locationNext, history:historyNext } = nextProps;
-        const { location, listActions } = this.props;
 
         if(this.props.results !== nextProps.results) {
             this.setState({
@@ -77,26 +71,32 @@ class WallEntries extends Component {
             });
         }
 
-        if(
-            location !== locationNext &&
-            historyNext.action !== 'POP' &&
-            locationNext.state &&
-            ({}).hasOwnProperty.call(locationNext.state, 'channel')
-        ) {
-            this.setState({ channelLocation: locationNext }, () => {
-                if( this.passChannelPrivacity() ) {
-                    listActions.showByState('url_canal', locationNext.state && locationNext.state.channel, 100);
-                }
-            });
+        if(this.props.location !== locationNext && historyNext.action !== 'POP') {
+            this.refreshResults(locationNext, 100);
         }
     }
 
     shouldComponentUpdate(nextProps) {
         const { results, isLoading, isAdding, shouldUpdate } = this.props;
 
-        return (results !== nextProps.results ||
+        return !!(results !== nextProps.results ||
             isLoading !== nextProps.isLoading ||
             isAdding !== nextProps.isAdding);
+    }
+
+    refreshResults(location, timeout = 0) {
+        const { listActions } = this.props;
+
+        if(
+            location.state &&
+            ({}).hasOwnProperty.call(location.state, 'channel')
+        ) {
+            this.setState({ channelLocation: location }, () => {
+                if( this.passChannelPrivacity() ) {
+                    listActions.showByState('url_canal', location.state && location.state.channel, timeout);
+                }
+            });
+        }
     }
 
     passChannelPrivacity() {

@@ -5,6 +5,8 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
 import { strToNickname, stripTags, urlWrapLink } from '../../../helpers/misc';
+import { getModule } from '../../../helpers/states';
+import { typeContent } from '../../../helpers/redux-utils';
 
 // app components
 import FormPublish from './form-publish';
@@ -27,11 +29,11 @@ class FormPost extends Component {
         }
     }
 
-    handleSubmit(e, edit, itemId) {
+    handleSubmit(e, edit, record) {
         const { storeEntry, updateEntry } = this.props;
 
-        if( edit && itemId ) {
-            return updateEntry(this.nodeForm.id, { itemId })
+        if( edit && record ) {
+            return updateEntry(this.nodeForm.id, { itemId: record.cod })
         }
 
         return storeEntry(this.nodeForm.id, {
@@ -51,7 +53,7 @@ class FormPost extends Component {
         const { ...rest } = this.props;
 
         return(
-            <FormPublish id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} type="post" {...rest} render={props => (
+            <FormPublish id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} type={typeContent(getModule('wall'))} {...rest} render={props => (
                 <div>
                     <div className="row">
                         <div className="small-12 columns input-field">
@@ -100,17 +102,11 @@ FormPost.propTypes = {
     updateEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     history: PropTypes.object.isRequired,
-    channels: PropTypes.arrayOf(
-        PropTypes.object
-    ),
-    onClose: PropTypes.func,
-    edit: PropTypes.bool
+    onClose: PropTypes.func
 };
 
 FormPost.defaultProps = {
-    channelUrl: '',
-    channels: [],
-    edit: false
+    channelUrl: ''
 };
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
