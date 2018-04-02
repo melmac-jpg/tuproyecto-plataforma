@@ -17,7 +17,7 @@ app || (app = {});
            //
         },
         parameters: {
-            // 
+            'orientacion': ''
         },
 
         /**
@@ -56,9 +56,8 @@ app || (app = {});
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) )
             
-            if( window.Misc.checkSession(false)) {
-                
-                if(!this.model.get('owner')){
+            if( window.Misc.checkSession(false)) {    
+                if(!this.model.get('owner') && this.parameters['orientacion'] == window._tp.orientationProgram.user){
                     this.buttonsConnect = this.$('#buttons-connect-friendship');
                     this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
                     this.buttonsFriendly = new app.UserButtonsFriendlyView({
