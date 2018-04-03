@@ -28,6 +28,9 @@ class Subscription
 		    			case Institucion::getInstitution('redcoo'):
 		    				$response = RedCoomeva::subscription($request, $request->user());
 		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
 								return redirect()->route('precios');
 		    				}
 	    				break;

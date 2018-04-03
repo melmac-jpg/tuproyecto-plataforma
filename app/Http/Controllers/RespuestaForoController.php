@@ -10,7 +10,15 @@ use DB, Request, Response, Input, Lang, Log, App, Queue, Auth;
 
 use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario, App\RegistroSesion;
 
-class RespuestaForoController extends Controller {
+class RespuestaForoController extends Controller 
+{
+	/**
+	 * Instantiate a new CompradorController instance.
+	 */
+	public function __construct()
+	{
+        $this->middleware('subscription');
+	}
 
 	/**
 	 * Display a listing of the resource.
