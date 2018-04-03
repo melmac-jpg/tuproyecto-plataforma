@@ -11022,14 +11022,14 @@ meta.foundation-mq-topbar {
       z-index: 99; }
     /* line 149, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .fixed.expanded:not(.top-bar) .top-bar-section {
-      margin-top: 4.6875rem;
+      margin-top: 3.75rem;
       z-index: 98; }
 
 /* line 156, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
 .top-bar {
   background: #FFFFFF;
-  height: 4.6875rem;
-  line-height: 4.6875rem;
+  height: 3.75rem;
+  line-height: 3.75rem;
   margin-bottom: 0;
   overflow: hidden;
   position: relative; }
@@ -11070,12 +11070,12 @@ meta.foundation-mq-topbar {
   /* line 209, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
   .top-bar .name {
     font-size: 16px;
-    height: 4.6875rem;
+    height: 3.75rem;
     margin: 0; }
     /* line 214, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar .name h1, .top-bar .name h2, .top-bar .name h3, .top-bar .name h4, .top-bar .name p, .top-bar .name span {
       font-size: 1.0625rem;
-      line-height: 4.6875rem;
+      line-height: 3.75rem;
       margin: 0; }
       /* line 219, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar .name h1 a, .top-bar .name h1 .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name h1 a, .top-bar .name h1 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name h1 a, .top-bar .name h2 a, .top-bar .name h2 .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name h2 a, .top-bar .name h2 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name h2 a, .top-bar .name h3 a, .top-bar .name h3 .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name h3 a, .top-bar .name h3 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name h3 a, .top-bar .name h4 a, .top-bar .name h4 .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name h4 a, .top-bar .name h4 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name h4 a, .top-bar .name p a, .top-bar .name p .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name p a, .top-bar .name p .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name p a, .top-bar .name span a, .top-bar .name span .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar .name span a, .top-bar .name span .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar .name span a {
@@ -11095,8 +11095,8 @@ meta.foundation-mq-topbar {
       display: block;
       font-size: 0.8125rem;
       font-weight: 600;
-      height: 4.6875rem;
-      line-height: 4.6875rem;
+      height: 3.75rem;
+      line-height: 3.75rem;
       padding: 0 1.25rem;
       position: relative;
       text-transform: uppercase; }
@@ -11472,14 +11472,14 @@ meta.foundation-mq-topbar {
       font-size: 0.875rem;
       height: initial;
       position: relative;
-      top: 4.6875rem-initial/2; }
+      top: 3.75rem-initial/2; }
     /* line 517, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar .has-form > .button,
     .top-bar .has-form > button {
       font-size: 0.875rem;
       height: initial;
       position: relative;
-      top: 4.6875rem-initial/2; }
+      top: 3.75rem-initial/2; }
     /* line 525, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar.expanded {
       background: #FFFFFF; }
@@ -11513,7 +11513,7 @@ meta.foundation-mq-topbar {
     /* line 563, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section li:not(.has-form) a:not(.button), .top-bar-section li:not(.has-form) .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section li:not(.has-form) a:not(.button) {
       background: #FFFFFF;
-      line-height: 4.6875rem;
+      line-height: 3.75rem;
       padding: 0 1.25rem; }
       /* line 567, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section li:not(.has-form) a:not(.button):hover, .top-bar-section li:not(.has-form) .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button):hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section li:not(.has-form) a:not(.button):hover {
@@ -11523,7 +11523,7 @@ meta.foundation-mq-topbar {
     .top-bar-section li.active:not(.has-form) a:not(.button), .top-bar-section li.active:not(.has-form) .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section li.active:not(.has-form) a:not(.button) {
       background: #FFFFFF;
       color: #000000;
-      line-height: 4.6875rem;
+      line-height: 3.75rem;
       padding: 0 1.25rem; }
       /* line 582, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section li.active:not(.has-form) a:not(.button):hover {
@@ -11574,7 +11574,7 @@ meta.foundation-mq-topbar {
       .top-bar-section .dropdown li a, .top-bar-section .dropdown li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .top-bar-section .dropdown li a, .top-bar-section .dropdown li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section .dropdown li a {
         background: #FFFFFF;
         color: #666666;
-        line-height: 4.6875rem;
+        line-height: 3.75rem;
         padding: 12px 1.25rem;
         white-space: nowrap; }
       /* line 649, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
@@ -11601,12 +11601,12 @@ meta.foundation-mq-topbar {
       border-bottom: none;
       border-top: none;
       clear: none;
-      height: 4.6875rem;
+      height: 3.75rem;
       width: 0; }
     /* line 686, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section .has-form {
       background: #FFFFFF;
-      height: 4.6875rem;
+      height: 3.75rem;
       padding: 0 1.25rem; }
     /* line 694, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section .right li .dropdown {
@@ -12301,7 +12301,7 @@ blockquote p {
 
 /* line 424, ../../resources/assets/libs/foundation/scss/foundation/components/_offcanvas.scss */
 .tab-bar .menu-icon {
-  color: #CCCCCC;
+  color: #777777;
   display: block;
   height: 3.4375rem;
   padding: 0;
@@ -12318,11 +12318,11 @@ blockquote p {
     top: 50%;
     margin-top: -0.5rem;
     left: 1.21875rem;
-    box-shadow: 0 0 0 1px #CCCCCC, 0 7px 0 1px #CCCCCC, 0 14px 0 1px #CCCCCC;
+    box-shadow: 0 0 0 1px #777777, 0 7px 0 1px #777777, 0 14px 0 1px #777777;
     width: 1rem; }
   /* line 229, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
   .tab-bar .menu-icon span:hover:after {
-    box-shadow: 0 0 0 1px #8f8f8f, 0 7px 0 1px #8f8f8f, 0 14px 0 1px #8f8f8f; }
+    box-shadow: 0 0 0 1px #535353, 0 7px 0 1px #535353, 0 14px 0 1px #535353; }
 
 /* line 448, ../../resources/assets/libs/foundation/scss/foundation/components/_offcanvas.scss */
 .left-off-canvas-menu {
@@ -27141,11 +27141,11 @@ button::-moz-focus-inner {
 
 /* line 256, ../../resources/assets/sass/material/module/_icons.scss */
 .md-hamburger__icon.bubbleback:before, .md-hamburger-close__icon.bubbleback:before {
-  background-color: #CCCCCC; }
+  background-color: #777777; }
 /* line 261, ../../resources/assets/sass/material/module/_icons.scss */
 .md-hamburger__icon .md-hamburger__layer, .md-hamburger-close__icon .md-hamburger__layer {
   height: .1em;
-  background-color: #CCCCCC;
+  background-color: #777777;
   -moz-border-radius: 3px;
   -webkit-border-radius: 3px;
   border-radius: 3px; }
@@ -30010,7 +30010,7 @@ ul.pagination {
   display: none;
   padding: 1.0625rem;
   position: fixed;
-  top: 6.25rem;
+  top: 5.3125rem;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   z-index: 1010;
   left: 50%;
@@ -30024,7 +30024,7 @@ ul.pagination {
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
     /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp {
-      top: 5rem; } }
+      top: 4.0625rem; } }
   /* line 41, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp .close {
     right: 0.25rem;
@@ -31624,7 +31624,7 @@ ul.pagination {
         box-shadow: none; }
       /* line 237, ../../resources/assets/sass/material/module/_sidenavs.scss */
       .filter-side-nav-left .is-sticky .wrapper-side-nav {
-        top: 4.9375rem !important; }
+        top: 4rem !important; }
       /* line 242, ../../resources/assets/sass/material/module/_sidenavs.scss */
       .filter-side-nav-left .toggle-slide-drop {
         padding-left: 0; }
@@ -41533,7 +41533,7 @@ form .field-search {
   right: auto;
   background-color: transparent;
   display: block;
-  height: 4.6875rem;
+  height: 3.75rem;
   width: 100%; }
   /* line 896, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search .btn-search {
@@ -41573,7 +41573,7 @@ form .field-search {
   /* line 941, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search input[type="text"] {
     position: absolute;
-    top: 0.625rem;
+    top: 0.5rem;
     left: 0px;
     display: inline-block;
     vertical-align: middle;
@@ -42702,7 +42702,7 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 146, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-main.is-fixed {
     position: fixed;
-    top: 5.3125rem !important; }
+    top: 4.375rem !important; }
   /* line 151, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-main.content-scroll {
     display: -moz-box !important;
@@ -42782,7 +42782,7 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 238, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-main#modal-base-tp:not(.no-fixed), .reveal-modal-main#modal-base-tp.is-fixed, .reveal-modal-main#modal-base-material:not(.no-fixed), .reveal-modal-main#modal-base-material.is-fixed, .reveal-modal-main.modal-base-tp:not(.no-fixed), .reveal-modal-main.modal-base-tp.is-fixed, .reveal-modal-main.modal-base-material:not(.no-fixed), .reveal-modal-main.modal-base-material.is-fixed, .reveal-modal-main.dialog-confirm:not(.no-fixed), .reveal-modal-main.dialog-confirm.is-fixed {
       position: fixed;
-      top: 5.9375rem !important;
+      top: 5rem !important;
       height: auto;
       max-height: 80%;
       min-height: 28.125rem; }
@@ -42933,7 +42933,7 @@ ul.list-info-editing:not(:last-of-type) {
       width: 75rem; } }
   /* line 304, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.full {
-    top: 4.6875rem;
+    top: 3.75rem;
     left: 0;
     height: auto;
     min-height: 100vh;
@@ -42982,7 +42982,7 @@ ul.list-info-editing:not(:last-of-type) {
     position: fixed;
     height: 80%;
     overflow: hidden;
-    top: 5.3125rem !important; }
+    top: 4.375rem !important; }
     /* line 378, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity .content-modal {
       position: absolute;
@@ -55359,7 +55359,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 23, ../../resources/assets/sass/material/layout/sections/login/_login.scss */
 #login-section.wrapper-signin #terms-policy-login {
   margin-bottom: 0.9375rem; }
@@ -55378,7 +55378,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 24, ../../resources/assets/sass/material/layout/sections/login/_register.scss */
 .wrapper-signin #register-content {
   padding: 0 0 2.5rem;
@@ -55539,7 +55539,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 23, ../../resources/assets/sass/material/layout/sections/login/_pending-institution.scss */
 #pending-institution-section.wrapper-signin .inner-signin {
   margin-top: 1.25rem; }
@@ -55676,7 +55676,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 23, ../../resources/assets/sass/material/layout/sections/login/_pending-profile.scss */
 #confirm-profile-section.wrapper-signin .inner-signin {
   margin-top: 1.25rem;
@@ -56569,7 +56569,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 23, ../../resources/assets/sass/material/layout/sections/login/_pending-profile-entity.scss */
 #confirm-profile-entity-section.wrapper-signin .inner-signin {
   margin-top: 1.25rem;
@@ -61883,7 +61883,7 @@ ul.format-countdown > li {
   min-width: 100%;
   width: 100%;
   height: 100%;
-  padding-top: 5.625rem; }
+  padding-top: 4.6875rem; }
 /* line 19, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors .app-errors-title {
   font-size: 2.8125rem;
@@ -61954,23 +61954,47 @@ ul.format-countdown > li {
     text-transform: uppercase; }
   /* line 22, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header .avatar, #header-wrap #nav-header-side .avatar, #header-wrap #nav-bottom-bar .avatar {
-    position: relative; }
-    /* line 25, ../../resources/assets/sass/material/layout/_header.scss */
+    position: relative;
+    padding: 0 0.625rem; }
+    /* line 26, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .avatar img, #header-wrap #nav-header-side .avatar img, #header-wrap #nav-bottom-bar .avatar img {
-      min-width: 2.8125rem;
-      width: 2.8125rem;
-      height: 2.8125rem;
+      min-width: 2rem;
+      width: 2rem;
+      height: 2rem;
       -moz-border-radius: 50%;
       -webkit-border-radius: 50%;
       border-radius: 50%; }
-  /* line 35, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 34, ../../resources/assets/sass/material/layout/_header.scss */
+  #header-wrap #nav-header .tab-bar-section, #header-wrap #nav-header-side .tab-bar-section, #header-wrap #nav-bottom-bar .tab-bar-section {
+    right: 99px; }
+  /* line 38, ../../resources/assets/sass/material/layout/_header.scss */
+  #header-wrap #nav-header .right-small, #header-wrap #nav-header-side .right-small, #header-wrap #nav-bottom-bar .right-small {
+    width: auto; }
+    /* line 42, ../../resources/assets/sass/material/layout/_header.scss */
+    #header-wrap #nav-header .right-small .menu-nav-user > li, #header-wrap #nav-header-side .right-small .menu-nav-user > li, #header-wrap #nav-bottom-bar .right-small .menu-nav-user > li {
+      padding-right: 0; }
+    /* line 47, ../../resources/assets/sass/material/layout/_header.scss */
+    #header-wrap #nav-header .right-small .has-icon-help, #header-wrap #nav-header-side .right-small .has-icon-help, #header-wrap #nav-bottom-bar .right-small .has-icon-help {
+      padding: 0 0.625rem; }
+      /* line 52, ../../resources/assets/sass/material/layout/_header.scss */
+      #header-wrap #nav-header .right-small .has-icon-help:hover > span > i, #header-wrap #nav-header-side .right-small .has-icon-help:hover > span > i, #header-wrap #nav-bottom-bar .right-small .has-icon-help:hover > span > i {
+        color: #888888; }
+      /* line 58, ../../resources/assets/sass/material/layout/_header.scss */
+      #header-wrap #nav-header .right-small .has-icon-help > span, #header-wrap #nav-header-side .right-small .has-icon-help > span, #header-wrap #nav-bottom-bar .right-small .has-icon-help > span {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1; }
+        /* line 63, ../../resources/assets/sass/material/layout/_header.scss */
+        #header-wrap #nav-header .right-small .has-icon-help > span > i, #header-wrap #nav-header-side .right-small .has-icon-help > span > i, #header-wrap #nav-bottom-bar .right-small .has-icon-help > span > i {
+          color: #AAAAAA; }
+  /* line 72, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header {
     padding-left: 0.9375rem;
     padding-right: 0.9375rem; }
-    /* line 41, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 78, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .row {
       max-width: 75rem; }
-    /* line 46, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 83, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .inst-logo {
       display: inline-block;
       padding: 0.625rem 0 !important; }
@@ -61981,85 +62005,88 @@ ul.format-countdown > li {
       /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
       #header-wrap #nav-header .inst-logo:after {
         clear: both; }
-      /* line 51, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 88, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .inst-logo img {
         width: auto;
-        height: 3.4375rem;
+        height: 2.5rem;
         float: left; }
-    /* line 59, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 96, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .institution-name {
       font-size: 1.125rem;
-      line-height: 4.6875rem;
+      line-height: 3.75rem;
       margin: 0 0 0 1.25rem; }
-    /* line 68, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 105, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .menu-icon-custom {
-      font-size: 1.625rem; }
-      /* line 71, ../../resources/assets/sass/material/layout/_header.scss */
+      font-size: 1.4375rem; }
+      /* line 108, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .menu-icon-custom .md-animated-icon {
-        font-size: inherit; }
-    /* line 76, ../../resources/assets/sass/material/layout/_header.scss */
+        font-size: inherit;
+        top: -3px;
+        padding-right: 0;
+        padding-left: 0; }
+    /* line 118, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .has-dropdown > a.avatar, #header-wrap #nav-header .discussion-post-box .post-content-box .text-description-post .has-dropdown > a.avatar, #header-wrap #nav-header .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .has-dropdown > a.avatar {
       margin: 0px; }
-    /* line 84, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 126, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section li:not(.has-form) {
       padding: 0; }
-      /* line 87, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 129, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section li:not(.has-form) > a, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a {
         white-space: nowrap; }
-        /* line 90, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 132, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:not(.button), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:not(.button), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:not(.button) {
-          height: 4.6875rem; }
-        /* line 94, ../../resources/assets/sass/material/layout/_header.scss */
+          height: 3.75rem; }
+        /* line 136, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.has-icon-notify {
           color: #AAAAAA;
           font-size: 1.875rem; }
-        /* line 103, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 145, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.active:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.active:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.active:not(.button):not(.inst-logo) {
           color: #000000;
           border-bottom: 3px solid #000000; }
-          /* line 108, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 150, ../../resources/assets/sass/material/layout/_header.scss */
           #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify {
             color: #888888; }
-    /* line 115, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 157, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section .dropdown {
       -moz-box-shadow: 0px 1px 2px #CCCCCC;
       -webkit-box-shadow: 0px 1px 2px #CCCCCC;
       box-shadow: 0px 1px 2px #CCCCCC; }
-      /* line 120, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 162, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo) {
         text-transform: none;
-        line-height: 2.34375rem;
-        height: 2.34375rem;
+        line-height: 1.875rem;
+        height: 1.875rem;
         padding: 0 0.625rem;
         font-size: 0.875rem; }
-        /* line 129, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 171, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo):hover {
           background-color: #EFEFEF;
           border: none; }
-      /* line 134, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 176, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a.active:not(.button):not(.inst-logo) {
         background-color: #EFEFEF;
         border: none; }
-    /* line 142, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 184, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section .left-nav-top-bar {
       width: 100%; }
-    /* line 147, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 189, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.left-top-menu {
       display: block; }
-      /* line 150, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 192, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.left-top-menu .item-field-search {
         width: 100%; }
-    /* line 158, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 200, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.right-top-menu > li:not(.has-form) > a {
       border: none !important;
       padding: 0 0.9375rem !important; }
-    /* line 165, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 207, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.right-top-menu ul.singin-buttons-top-menu > li {
-      height: 4.6875rem; }
-      /* line 168, ../../resources/assets/sass/material/layout/_header.scss */
+      height: 3.75rem; }
+      /* line 210, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.right-top-menu ul.singin-buttons-top-menu > li:not(:first-child) {
         padding-left: 0.9375rem; }
-    /* line 177, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 219, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline {
       background-color: transparent;
       border-color: #000000;
@@ -62071,10 +62098,10 @@ ul.format-countdown > li {
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:focus, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:focus {
         color: #FFFFFF; }
-      /* line 181, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 223, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:focus, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:focus {
         color: #FFFFFF; }
-    /* line 186, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 228, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul li > button.sky-blue, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button {
       background-color: #000000;
       border-color: #000000;
@@ -62085,119 +62112,128 @@ ul.format-countdown > li {
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.sky-blue:hover, #header-wrap #nav-header .top-bar-section ul li > button.sky-blue:focus, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue:hover, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button:hover, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button:hover, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button:hover, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button:hover, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue:focus, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button:focus, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button:focus, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button:focus, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button:focus {
         color: #FFFFFF; }
-  /* line 194, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 236, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .tab-bar-section, #header-wrap #nav-bottom-bar .tab-bar-section {
     text-align: left; }
-  /* line 198, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 240, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .institution-name, #header-wrap #nav-bottom-bar .institution-name {
     font-size: 1.125rem;
     line-height: 3.4375rem; }
-  /* line 205, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 247, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .inst-logo, #header-wrap #nav-bottom-bar .inst-logo {
     display: inline-block;
     position: relative;
     text-align: center;
     z-index: 1; }
-    /* line 211, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 253, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .inst-logo img, #header-wrap #nav-bottom-bar .inst-logo img {
       width: auto;
-      height: 2.8125rem;
+      height: 2.25rem;
       max-width: 9.375rem; }
-  /* line 218, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 260, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .notification-layer-dropdown, #header-wrap #nav-bottom-bar .notification-layer-dropdown {
     margin-top: 0; }
-    /* line 221, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 263, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .notification-layer-dropdown:before, #header-wrap #nav-bottom-bar .notification-layer-dropdown:before {
       left: auto;
       right: 13px; }
-    /* line 225, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 267, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .notification-layer-dropdown:after, #header-wrap #nav-bottom-bar .notification-layer-dropdown:after {
       left: auto;
       right: 12px; }
-  /* line 232, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 274, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.settings-nav-menu, #header-wrap #nav-bottom-bar ul.settings-nav-menu {
     height: 3.4375rem; }
-    /* line 235, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 277, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.settings-nav-menu > li, #header-wrap #nav-bottom-bar ul.settings-nav-menu > li {
       position: relative; }
-      /* line 238, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 280, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side ul.settings-nav-menu > li:first-of-type, #header-wrap #nav-bottom-bar ul.settings-nav-menu > li:first-of-type {
         padding-left: 0.5rem; }
-  /* line 245, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 285, ../../resources/assets/sass/material/layout/_header.scss */
+    #header-wrap #nav-header-side ul.settings-nav-menu .show-strip-signup, #header-wrap #nav-bottom-bar ul.settings-nav-menu .show-strip-signup {
+      padding: 0 10px;
+      display: block;
+      color: #AAAAAA; }
+      /* line 290, ../../resources/assets/sass/material/layout/_header.scss */
+      #header-wrap #nav-header-side ul.settings-nav-menu .show-strip-signup:hover, #header-wrap #nav-bottom-bar ul.settings-nav-menu .show-strip-signup:hover {
+        color: #888888; }
+  /* line 297, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.notifications-items, #header-wrap #nav-bottom-bar ul.notifications-items {
     height: 3.4375rem; }
-    /* line 248, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 300, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.notifications-items > li, #header-wrap #nav-bottom-bar ul.notifications-items > li {
       position: relative;
       margin: 0; }
-      /* line 252, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 304, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side ul.notifications-items > li > a, #header-wrap #nav-bottom-bar ul.notifications-items > li > a {
         display: block;
         padding: 0 0.625rem;
         height: 3.4375rem;
         line-height: 3.4375rem; }
-        /* line 258, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 310, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header-side ul.notifications-items > li > a.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a.has-icon-notify {
           color: #AAAAAA;
           font-size: 1.875rem; }
-        /* line 268, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 320, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header-side ul.notifications-items > li > a:hover.has-icon-notify, #header-wrap #nav-header-side ul.notifications-items > li > a.active.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a:hover.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a.active.has-icon-notify {
           color: #888888; }
-  /* line 277, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 329, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.menu-nav-user, #header-wrap #nav-bottom-bar ul.menu-nav-user {
     list-style: outside none none;
     height: 3.4375rem; }
-    /* line 282, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 334, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user > li:first-child, #header-wrap #nav-bottom-bar ul.menu-nav-user > li:first-child {
       margin-left: 0; }
-    /* line 288, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 340, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user > li > a, #header-wrap #nav-bottom-bar ul.menu-nav-user > li > a {
       display: block;
       height: 3.4375rem;
       line-height: 3.4375rem;
       text-align: center; }
-    /* line 297, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 349, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user .avatar img, #header-wrap #nav-bottom-bar ul.menu-nav-user .avatar img {
       min-width: 2.1875rem;
       width: 2.1875rem;
       height: 2.1875rem; }
-    /* line 304, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 356, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user #user-opt, #header-wrap #nav-bottom-bar ul.menu-nav-user #user-opt {
       height: auto;
       min-height: 100vh;
       overflow: auto; }
-  /* line 311, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 363, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .menu-icon-custom, #header-wrap #nav-bottom-bar .menu-icon-custom {
     padding: 0;
     width: 100%;
     height: auto;
     line-height: 3.4375rem;
     text-align: center;
-    font-size: 1.8125rem; }
-  /* line 323, ../../resources/assets/sass/material/layout/_header.scss */
+    font-size: 1.4375rem;
+    padding: 0 0.625rem; }
+  /* line 376, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .item-field-search, #header-wrap #nav-bottom-bar .item-field-search {
     position: absolute;
     top: 0px;
     left: 8px;
     height: 100%;
     width: 100%; }
-    /* line 330, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 383, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .item-field-search .field-search, #header-wrap #nav-bottom-bar .item-field-search .field-search {
       position: absolute;
       width: 100%;
       height: 100%;
       top: 0px;
       left: 0px; }
-      /* line 337, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 390, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side .item-field-search .field-search .btn-search, #header-wrap #nav-bottom-bar .item-field-search .field-search .btn-search {
         top: 0;
         width: auto;
         height: 100%; }
-      /* line 343, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 396, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side .item-field-search .field-search input[type="text"], #header-wrap #nav-bottom-bar .item-field-search .field-search input[type="text"] {
         top: 0;
         height: auto; }
-  /* line 351, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 404, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-bottom-bar {
     position: fixed;
     z-index: 1002;
@@ -62206,40 +62242,40 @@ ul.format-countdown > li {
     -moz-box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2);
     box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2); }
-  /* line 360, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 413, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap .sticky-wrapper-side-menu {
     position: fixed;
     height: 100% !important;
     width: 100%; }
-  /* line 367, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 420, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #left-side-menu, #header-wrap #bottom-offcanvas-menu {
     -moz-box-shadow: 1px 2px 2px #AAAAAA;
     -webkit-box-shadow: 1px 2px 2px #AAAAAA;
     box-shadow: 1px 2px 2px #AAAAAA; }
-    /* line 370, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 423, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #left-side-menu ul.off-canvas-list, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list {
       border-top: 0px solid #CCCCCC; }
-      /* line 376, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 429, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #left-side-menu ul.off-canvas-list > li label li, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li label li {
         font-size: 0.9375rem; }
-      /* line 381, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 434, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #left-side-menu ul.off-canvas-list > li a, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a {
         font-size: 0.9375rem;
         font-weight: 200; }
-        /* line 386, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 439, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #left-side-menu ul.off-canvas-list > li a:hover, #header-wrap #left-side-menu ul.off-canvas-list > li a a:focus, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a:hover, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a a:focus {
           color: #000000;
           text-decoration: none; }
-        /* line 390, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 443, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #left-side-menu ul.off-canvas-list > li a.active:not(.button):not(.inst-logo), #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a.active:not(.button):not(.inst-logo) {
           color: #000000;
           background-color: #F7F7F7; }
-    /* line 401, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 454, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #left-side-menu.left-off-canvas-menu.show-right-off-canvas, #header-wrap #left-side-menu.left-off-canvas-menu.show-top-off-canvas, #header-wrap #left-side-menu.bottom-off-canvas-menu.show-right-off-canvas, #header-wrap #left-side-menu.bottom-off-canvas-menu.show-top-off-canvas, #header-wrap #bottom-offcanvas-menu.left-off-canvas-menu.show-right-off-canvas, #header-wrap #bottom-offcanvas-menu.left-off-canvas-menu.show-top-off-canvas, #header-wrap #bottom-offcanvas-menu.bottom-off-canvas-menu.show-right-off-canvas, #header-wrap #bottom-offcanvas-menu.bottom-off-canvas-menu.show-top-off-canvas {
       -moz-transform: translate3d(0, 0px, 0px);
       -webkit-transform: translate3d(0, 0px, 0px);
       transform: translate3d(0, 0px, 0px); }
-  /* line 407, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 460, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #bottom-offcanvas-menu {
     position: fixed;
     width: 100%;
@@ -62254,11 +62290,11 @@ ul.format-countdown > li {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-  /* line 419, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 472, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap .content-btn-create {
     position: relative; }
 
-/* line 426, ../../resources/assets/sass/material/layout/_header.scss */
+/* line 479, ../../resources/assets/sass/material/layout/_header.scss */
 #topmenu-main-options {
   position: fixed;
   overflow-y: auto;
@@ -62270,24 +62306,24 @@ ul.format-countdown > li {
   background-color: #FFFFFF;
   padding: 3.125rem 0 6.875rem;
   background-color: rgba(255, 255, 255, 0.95); }
-  /* line 439, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 492, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .top-menu-opts img.welcome-image-menu {
     min-width: 3.4375rem;
     width: auto;
     height: auto;
     margin-right: 1.5625rem; }
-  /* line 449, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 502, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .content {
     padding: 2.1875rem 1.25rem;
     background: #F7F7F7;
     border-radius: 4px; }
-  /* line 454, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 507, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .option-description {
     background: #000000; }
-  /* line 458, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 511, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts * {
     color: #FFFFFF; }
-  /* line 463, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 516, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options ul.wrapper-item-options {
     margin: 1.25rem 0; }
     @media only screen and (min-width: 0em) {
@@ -63075,7 +63111,7 @@ ul.format-countdown > li {
         /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
         #topmenu-main-options ul.wrapper-item-options.large-block-grid-12 > li:nth-of-type(12n+1) {
           padding-left: 1.25rem; } }
-    /* line 468, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 521, ../../resources/assets/sass/material/layout/_header.scss */
     #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts {
       background-color: #FFFFFF;
       padding: 1.25rem;
@@ -63083,39 +63119,39 @@ ul.format-countdown > li {
       -moz-border-radius: 4px;
       -webkit-border-radius: 4px;
       border-radius: 4px; }
-      /* line 474, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 527, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts {
         margin: 0 0 0.9375rem;
         border-bottom: 1px solid #CCCCCC;
         font-weight: 200; }
-        /* line 481, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 534, ../../resources/assets/sass/material/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts li {
           font-size: inherit; }
-      /* line 486, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 539, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts.active {
         background-color: #FFFFFF;
         -moz-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         -webkit-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3); }
-      /* line 491, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 544, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts {
         list-style: none none outside;
         margin: 0; }
-        /* line 495, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 548, ../../resources/assets/sass/material/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li {
           color: #444444; }
-          /* line 498, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 551, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:focus {
             color: #000000;
             text-decoration: none; }
-          /* line 502, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 555, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a {
             color: inherit;
             font-size: 0.9375rem; }
 
 /* line 8, ../../resources/assets/sass/material/layout/_main.scss */
 body {
-  padding-top: 4.9375rem; }
+  padding-top: 4rem; }
 
 /* line 13, ../../resources/assets/sass/material/layout/_main.scss */
 #wrapper-main-all {
@@ -63129,7 +63165,7 @@ body {
 /* line 25, ../../resources/assets/sass/material/layout/_main.scss */
 .strip-sign-up {
   position: fixed;
-  top: 4.9375rem;
+  top: 4rem;
   left: 0px;
   background-color: rgba(255, 255, 255, 0.7);
   width: 100%;

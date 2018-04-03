@@ -43,7 +43,7 @@
 
 			img{
 				width: auto;
-				height: rem-calc(60);
+				height: rem-calc(40);
 				float: left;
 			}
 		}
@@ -64,18 +64,18 @@
 			}
 
 			img {
-				min-width: rem-calc(45);
-				width: rem-calc(45);
-				height: rem-calc(45);
+				min-width: rem-calc(32);
+				width: rem-calc(32);
+				height: rem-calc(32);
 				@include border-radius(50%);
 				@include box-shadow(2px 2px 4px rgba($black,.5));
 			}
 
 			&.avatar-small {
 				img {
-					min-width: rem-calc(45);
-					width: rem-calc(45);
-					height: rem-calc(45);
+					min-width: rem-calc(32);
+					width: rem-calc(32);
+					height: rem-calc(32);
 				}
 			}
 		}
@@ -93,7 +93,12 @@
 		.menu-icon-custom {
 			font-size: rem-calc(26);
 
-			.md-animated-icon { font-size: inherit; }
+			.md-animated-icon {
+				font-size: inherit;
+				top: -3px;
+				padding-right: 0;
+				padding-left: 0;
+			}
 		}
 
 		li {
@@ -127,6 +132,30 @@
 			}
 		}
 
+		// tablet navigation top menu
+		.tablet-navigation-menu {
+			.singin-buttons-top-menu {
+				.icon-login-land {
+					vertical-align: middle;
+				}
+
+				.button {
+					font-size: rem-calc(15);
+				}
+			}
+
+			.icon-bars-menu {
+				> a {
+					vertical-align: middle;
+					line-height: 1;
+
+					> i {
+						vertical-align: middle;
+					}
+				}
+			}
+		}
+
 		// section navigation
 		.top-bar-section {
 
@@ -136,7 +165,6 @@
 				a.button, button {
 					top: 0;
 					margin: 0;
-					padding: rem-calc(10 20);
 				}
 
 				> a {
@@ -238,6 +266,7 @@
 			}
 
 			ul.singin-buttons-top-menu {
+
 				> li {
 					height: $topbar-height;
 

@@ -21,12 +21,49 @@
 
 		.avatar {
 			position: relative;
+			padding: rem-calc(0 10);
 
 			img {
-				min-width: rem-calc(45);
-				width: rem-calc(45);
-				height: rem-calc(45);
+				min-width: rem-calc(32);
+				width: rem-calc(32);
+				height: rem-calc(32);
 				@include border-radius(50%);
+			}
+		}
+
+		.tab-bar-section {
+			right: 99px;
+		}
+
+		.right-small {
+			width: auto;
+
+			.menu-nav-user {
+				> li {
+					padding-right: 0;
+				}
+			}
+
+			.has-icon-help {
+				padding: rem-calc(0 10);
+
+				&:hover {
+					> span {
+						> i {
+							color: $jumbo;
+						}
+					}
+				}
+
+				> span {
+					display: inline-block;
+			    vertical-align: middle;
+			    line-height: 1;
+
+			    > i {
+			    	color: $base;
+			    }
+				}
 			}
 		}
 	}
@@ -50,7 +87,7 @@
 
 			img{
 				width: auto;
-				height: rem-calc(55);
+				height: rem-calc(40);
 				float: left;
 			}
 		}
@@ -66,9 +103,14 @@
 
 		// hamburger icon menu
 		.menu-icon-custom {
-			font-size: rem-calc(26);
+			font-size: rem-calc(23);
 
-			.md-animated-icon { font-size: inherit; }
+			.md-animated-icon {
+				font-size: inherit;
+				top: -3px;
+				padding-right: 0;
+				padding-left: 0;
+			}
 		}
 
 		.has-dropdown {
@@ -210,7 +252,7 @@
 
 			img {
 				width: auto;
-				height: rem-calc(45);
+				height: rem-calc(36);
 				max-width: rem-calc(150);
 			}
 		}
@@ -238,6 +280,16 @@
 				&:first-of-type {
 					padding-left: rem-calc(8);
 				}
+			}
+
+			.show-strip-signup {
+				padding: 0 10px;
+    		display: block;
+    		color: $base;
+
+    		&:hover {
+					color: $jumbo;
+    		}
 			}
 		}
 
@@ -315,8 +367,9 @@
 			line-height: $tabbar-height;
 			text-align: center;
 			font: {
-				size: rem-calc(29);
+				size: rem-calc(23);
 			}
+			padding: rem-calc(0 10);
 		}
 
 		// search
