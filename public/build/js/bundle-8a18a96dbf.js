@@ -113565,15 +113565,190 @@ var renderer = {
     }
 };
 
-var editor = renderer.create('<div class="note-editor note-frame panel"/>');
-var toolbar = renderer.create('<div class="note-toolbar-wrapper panel-default"><div class="note-toolbar panel-heading" role="toolbar"></div></div>');
+var TooltipUI = /** @class */ (function () {
+    function TooltipUI($node, options) {
+        this.$node = $node;
+        this.options = $.extend({}, {
+            title: '',
+            target: options.container,
+            trigger: 'hover focus',
+            placement: 'bottom'
+        }, options);
+        // create tooltip node
+        this.$tooltip = $([
+            '<div class="note-tooltip in">',
+            '  <div class="note-tooltip-arrow"/>',
+            '  <div class="note-tooltip-content"/>',
+            '</div>'
+        ].join(''));
+        // define event
+        if (this.options.trigger !== 'manual') {
+            var showCallback_1 = this.show.bind(this);
+            var hideCallback_1 = this.hide.bind(this);
+            var toggleCallback_1 = this.toggle.bind(this);
+            this.options.trigger.split(' ').forEach(function (eventName) {
+                if (eventName === 'hover') {
+                    $node.off('mouseenter mouseleave');
+                    $node.on('mouseenter', showCallback_1).on('mouseleave', hideCallback_1);
+                }
+                else if (eventName === 'click') {
+                    $node.on('click', toggleCallback_1);
+                }
+                else if (eventName === 'focus') {
+                    $node.on('focus', showCallback_1).on('blur', hideCallback_1);
+                }
+            });
+        }
+    }
+    TooltipUI.prototype.show = function () {
+        var $node = this.$node;
+        var offset = $node.offset();
+        var $tooltip = this.$tooltip;
+        var title = this.options.title || $node.attr('title') || $node.data('title');
+        var placement = this.options.placement || $node.data('placement');
+        $tooltip.addClass(placement);
+        $tooltip.addClass('in');
+        $tooltip.find('.note-tooltip-content').text(title);
+        $tooltip.appendTo(this.options.target);
+        var nodeWidth = $node.outerWidth();
+        var nodeHeight = $node.outerHeight();
+        var tooltipWidth = $tooltip.outerWidth();
+        var tooltipHeight = $tooltip.outerHeight();
+        if (placement === 'bottom') {
+            $tooltip.css({
+                top: offset.top + nodeHeight,
+                left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+            });
+        }
+        else if (placement === 'top') {
+            $tooltip.css({
+                top: offset.top - tooltipHeight,
+                left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+            });
+        }
+        else if (placement === 'left') {
+            $tooltip.css({
+                top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+                left: offset.left - tooltipWidth
+            });
+        }
+        else if (placement === 'right') {
+            $tooltip.css({
+                top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+                left: offset.left + nodeWidth
+            });
+        }
+    };
+    TooltipUI.prototype.hide = function () {
+        this.$tooltip.removeClass('in');
+        this.$tooltip.remove();
+    };
+    TooltipUI.prototype.toggle = function () {
+        if (this.$tooltip.hasClass('in')) {
+            this.hide();
+        }
+        else {
+            this.show();
+        }
+    };
+    return TooltipUI;
+}());
+
+var DropdownUI = /** @class */ (function () {
+    function DropdownUI($node, options) {
+        this.$button = $node;
+        this.options = $.extend({}, {
+            target: options.container
+        }, options);
+        this.setEvent();
+    }
+    DropdownUI.prototype.setEvent = function () {
+        this.$button.on('click', this.toggle.bind(this));
+    };
+    DropdownUI.prototype.clear = function () {
+        var $parent = $('.note-btn-group.open');
+        $parent.find('.note-btn.active').removeClass('active');
+        $parent.removeClass('open');
+    };
+    DropdownUI.prototype.show = function () {
+        this.$button.addClass('active');
+        this.$button.parent().addClass('open');
+        var $dropdown = this.$button.next();
+        var offset = $dropdown.offset();
+        var width = $dropdown.outerWidth();
+        var windowWidth = $(window).width();
+        var targetMarginRight = parseFloat($(this.options.target).css('margin-right'));
+        if (offset.left + width > windowWidth - targetMarginRight) {
+            $dropdown.css('margin-left', windowWidth - targetMarginRight - (offset.left + width));
+        }
+        else {
+            $dropdown.css('margin-left', '');
+        }
+    };
+    DropdownUI.prototype.hide = function () {
+        this.$button.removeClass('active');
+        this.$button.parent().removeClass('open');
+    };
+    DropdownUI.prototype.toggle = function () {
+        var isOpened = this.$button.parent().hasClass('open');
+        this.clear();
+        if (isOpened) {
+            this.hide();
+        }
+        else {
+            this.show();
+        }
+    };
+    return DropdownUI;
+}());
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('.note-btn-group').length) {
+        $('.note-btn-group.open').removeClass('open');
+    }
+});
+$(document).on('click.note-dropdown-menu', function (e) {
+    $(e.target).closest('.note-dropdown-menu').parent().removeClass('open');
+});
+
+var ModalUI = /** @class */ (function () {
+    function ModalUI($node, options) {
+        this.options = $.extend({}, {
+            target: options.container || 'body'
+        }, options);
+        this.$modal = $node;
+        this.$backdrop = $('<div class="note-modal-backdrop" />');
+    }
+    ModalUI.prototype.show = function () {
+        if (this.options.target === 'body') {
+            this.$backdrop.css('position', 'fixed');
+            this.$modal.css('position', 'fixed');
+        }
+        else {
+            this.$backdrop.css('position', 'absolute');
+            this.$modal.css('position', 'absolute');
+        }
+        this.$backdrop.appendTo(this.options.target).show();
+        this.$modal.appendTo(this.options.target).addClass('open').show();
+        this.$modal.trigger('note.modal.show');
+        this.$modal.off('click', '.close').on('click', '.close', this.hide.bind(this));
+    };
+    ModalUI.prototype.hide = function () {
+        this.$modal.removeClass('open').hide();
+        this.$backdrop.hide();
+        this.$modal.trigger('note.modal.hide');
+    };
+    return ModalUI;
+}());
+
+var editor = renderer.create('<div class="note-editor note-frame"/>');
+var toolbar = renderer.create('<div class="note-toolbar" role="toolbar"/>');
 var editingArea = renderer.create('<div class="note-editing-area"/>');
 var codable = renderer.create('<textarea class="note-codable" role="textbox" aria-multiline="true"/>');
 var editable = renderer.create('<div class="note-editable" contentEditable="true" role="textbox" aria-multiline="true"/>');
 var statusbar = renderer.create([
-    '<output class="note-status-output" aria-live="polite"/>',
-    '<div class="note-statusbar" role="status">',
-    '  <div class="note-resizebar" role="seperator" aria-orientation="horizontal" aria-label="Resize">',
+    '<output class="note-status-output" role="status" aria-live="polite"/>',
+    '<div class="note-statusbar" role="resize">',
+    '  <div class="note-resizebar" role="seperator" aria-orientation="horizontal" aria-label="resize">',
     '    <div class="note-icon-bar"/>',
     '    <div class="note-icon-bar"/>',
     '    <div class="note-icon-bar"/>',
@@ -113582,32 +113757,205 @@ var statusbar = renderer.create([
 ].join(''));
 var airEditor = renderer.create('<div class="note-editor"/>');
 var airEditable = renderer.create([
-    '  <output class="note-status-output" aria-live="polite"/>',
+    '<output class="note-status-output" role="status" aria-live="polite"/>',
     '<div class="note-editable" contentEditable="true" role="textbox" aria-multiline="true"/>'
 ].join(''));
-var buttonGroup = renderer.create('<div class="note-btn-group btn-group">');
-var dropdown = renderer.create('<ul class="dropdown-menu" role="list">', function ($node, options) {
-    var markup = $$1.isArray(options.items) ? options.items.map(function (item) {
+var buttonGroup = renderer.create('<div class="note-btn-group">');
+var button = renderer.create('<button type="button" class="note-btn" role="button" tabindex="-1">', function ($node, options) {
+    // set button type
+    if (options && options.tooltip) {
+        $node.attr({
+            'aria-label': options.tooltip
+        });
+        $node.data('_lite_tooltip', new TooltipUI($node, {
+            title: options.tooltip,
+            container: options.container
+        }));
+    }
+    if (options.contents) {
+        $node.html(options.contents);
+    }
+    if (options && options.data && options.data.toggle === 'dropdown') {
+        $node.data('_lite_dropdown', new DropdownUI($node, {
+            container: options.container
+        }));
+    }
+});
+var dropdown = renderer.create('<div class="note-dropdown-menu" role="list">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
         var value = (typeof item === 'string') ? item : (item.value || '');
         var content = options.template ? options.template(item) : item;
-        var option = (typeof item === 'object') ? item.option : undefined;
-        var dataValue = 'data-value="' + value + '"';
-        var dataOption = (option !== undefined) ? ' data-option="' + option + '"' : '';
-        return '<li role="listitem" aria-label="' + item + '"><a href="#" ' + (dataValue + dataOption) + '>' + content + '</a></li>';
-    }).join('') : options.items;
+        var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '" role="listitem" aria-label="' + item + '"></a>');
+        $temp.html(content).data('item', item);
+        return $temp;
+    }) : options.items;
     $node.html(markup).attr({ 'aria-label': options.title });
+    $node.on('click', '> .note-dropdown-item', function (e) {
+        var $a = $(this);
+        var item = $a.data('item');
+        var value = $a.data('value');
+        if (item.click) {
+            item.click($a);
+        }
+        else if (options.itemClick) {
+            options.itemClick(e, item, value);
+        }
+    });
+});
+var dropdownCheck = renderer.create('<div class="note-dropdown-menu note-check" role="list">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
+        var value = (typeof item === 'string') ? item : (item.value || '');
+        var content = options.template ? options.template(item) : item;
+        var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '" role="listitem" aria-label="' + item + '"></a>');
+        $temp.html([icon(options.checkClassName), ' ', content]).data('item', item);
+        return $temp;
+    }) : options.items;
+    $node.html(markup).attr({ 'aria-label': options.title });
+    $node.on('click', '> .note-dropdown-item', function (e) {
+        var $a = $(this);
+        var item = $a.data('item');
+        var value = $a.data('value');
+        if (item.click) {
+            item.click($a);
+        }
+        else if (options.itemClick) {
+            options.itemClick(e, item, value);
+        }
+    });
 });
 var dropdownButtonContents = function (contents, options) {
     return contents + ' ' + icon(options.icons.caret, 'span');
 };
-var dropdownCheck = renderer.create('<ul class="dropdown-menu note-check" role="list">', function ($node, options) {
-    var markup = $$1.isArray(options.items) ? options.items.map(function (item) {
-        var value = (typeof item === 'string') ? item : (item.value || '');
-        var content = options.template ? options.template(item) : item;
-        return '<li role="listitem" aria-label="' + item + '"><a href="#" data-value="' + value + '">' + icon(options.checkClassName) + ' ' + content + '</a></li>';
-    }).join('') : options.items;
-    $node.html(markup).attr({ 'aria-label': options.title });
-});
+var dropdownButton = function (opt, callback) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown({
+            className: opt.className,
+            items: opt.items,
+            template: opt.template,
+            itemClick: opt.itemClick
+        })
+    ], { callback: callback }).render();
+};
+var dropdownCheckButton = function (opt, callback) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdownCheck({
+            className: opt.className,
+            checkClassName: opt.checkClassName,
+            items: opt.items,
+            template: opt.template,
+            itemClick: opt.itemClick
+        })
+    ], { callback: callback }).render();
+};
+var paragraphDropdownButton = function (opt) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown([
+            buttonGroup({
+                className: 'note-align',
+                children: opt.items[0]
+            }),
+            buttonGroup({
+                className: 'note-list',
+                children: opt.items[1]
+            })
+        ])
+    ]).render();
+};
+var tableMoveHandler = function (event, col, row) {
+    var PX_PER_EM = 18;
+    var $picker = $(event.target.parentNode); // target is mousecatcher
+    var $dimensionDisplay = $picker.next();
+    var $catcher = $picker.find('.note-dimension-picker-mousecatcher');
+    var $highlighted = $picker.find('.note-dimension-picker-highlighted');
+    var $unhighlighted = $picker.find('.note-dimension-picker-unhighlighted');
+    var posOffset;
+    // HTML5 with jQuery - e.offsetX is undefined in Firefox
+    if (event.offsetX === undefined) {
+        var posCatcher = $(event.target).offset();
+        posOffset = {
+            x: event.pageX - posCatcher.left,
+            y: event.pageY - posCatcher.top
+        };
+    }
+    else {
+        posOffset = {
+            x: event.offsetX,
+            y: event.offsetY
+        };
+    }
+    var dim = {
+        c: Math.ceil(posOffset.x / PX_PER_EM) || 1,
+        r: Math.ceil(posOffset.y / PX_PER_EM) || 1
+    };
+    $highlighted.css({ width: dim.c + 'em', height: dim.r + 'em' });
+    $catcher.data('value', dim.c + 'x' + dim.r);
+    if (dim.c > 3 && dim.c < col) {
+        $unhighlighted.css({ width: dim.c + 1 + 'em' });
+    }
+    if (dim.r > 3 && dim.r < row) {
+        $unhighlighted.css({ height: dim.r + 1 + 'em' });
+    }
+    $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+};
+var tableDropdownButton = function (opt) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown({
+            className: 'note-table',
+            items: [
+                '<div class="note-dimension-picker">',
+                '  <div class="note-dimension-picker-mousecatcher" data-event="insertTable" data-value="1x1"/>',
+                '  <div class="note-dimension-picker-highlighted"/>',
+                '  <div class="note-dimension-picker-unhighlighted"/>',
+                '</div>',
+                '<div class="note-dimension-display">1 x 1</div>'
+            ].join('')
+        })
+    ], {
+        callback: function ($node) {
+            var $catcher = $node.find('.note-dimension-picker-mousecatcher');
+            $catcher.css({
+                width: opt.col + 'em',
+                height: opt.row + 'em'
+            })
+                .mousedown(opt.itemClick)
+                .mousemove(function (e) {
+                tableMoveHandler(e, opt.col, opt.row);
+            });
+        }
+    }).render();
+};
 var palette = renderer.create('<div class="note-color-palette"/>', function ($node, options) {
     var contents = [];
     for (var row = 0, rowSize = options.colors.length; row < rowSize; row++) {
@@ -113619,7 +113967,7 @@ var palette = renderer.create('<div class="note-color-palette"/>', function ($no
             var color = colors[col];
             var colorName = colorsName[col];
             buttons.push([
-                '<button type="button" class="note-color-btn"',
+                '<button type="button" class="note-btn note-color-btn"',
                 'style="background-color:', color, '" ',
                 'data-event="', eventName, '" ',
                 'data-value="', color, '" ',
@@ -113631,15 +113979,105 @@ var palette = renderer.create('<div class="note-color-palette"/>', function ($no
         contents.push('<div class="note-color-row">' + buttons.join('') + '</div>');
     }
     $node.html(contents.join(''));
-    if (options.tooltip) {
-        $node.find('.note-color-btn').tooltip({
-            container: options.container,
-            trigger: 'hover',
-            placement: 'bottom'
-        });
-    }
+    $node.find('.note-color-btn').each(function () {
+        $(this).data('_lite_tooltip', new TooltipUI($(this), {
+            container: options.container
+        }));
+    });
 });
-var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-1" role="dialog"/>', function ($node, options) {
+var colorDropdownButton = function (opt, type) {
+    return buttonGroup({
+        className: 'note-color',
+        children: [
+            button({
+                className: 'note-current-color-button',
+                contents: opt.title,
+                tooltip: opt.lang.color.recent,
+                click: opt.currentClick,
+                callback: function ($button) {
+                    var $recentColor = $button.find('.note-recent-color');
+                    if (type !== 'foreColor') {
+                        $recentColor.css('background-color', '#FFFF00');
+                        $button.attr('data-backColor', '#FFFF00');
+                    }
+                }
+            }),
+            button({
+                className: 'dropdown-toggle',
+                contents: icon('note-icon-caret'),
+                tooltip: opt.lang.color.more,
+                data: {
+                    toggle: 'dropdown'
+                }
+            }),
+            dropdown({
+                items: [
+                    '<div>',
+                    '<div class="note-btn-group btn-background-color">',
+                    '  <div class="note-palette-title">' + opt.lang.color.background + '</div>',
+                    '  <div>',
+                    '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+                        ' data-event="backColor" data-value="inherit">',
+                    opt.lang.color.transparent,
+                    '    </button>',
+                    '  </div>',
+                    '  <div class="note-holder" data-event="backColor"/>',
+                    '</div>',
+                    '<div class="note-btn-group btn-foreground-color">',
+                    '  <div class="note-palette-title">' + opt.lang.color.foreground + '</div>',
+                    '  <div>',
+                    '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+                        ' data-event="removeFormat" data-value="foreColor">',
+                    opt.lang.color.resetToDefault,
+                    '    </button>',
+                    '  </div>',
+                    '  <div class="note-holder" data-event="foreColor"/>',
+                    '</div>',
+                    '</div>'
+                ].join(''),
+                callback: function ($dropdown) {
+                    $dropdown.find('.note-holder').each(function () {
+                        var $holder = $(this);
+                        $holder.append(palette({
+                            colors: opt.colors,
+                            eventName: $holder.data('event')
+                        }).render());
+                    });
+                    if (type === 'fore') {
+                        $dropdown.find('.btn-background-color').hide();
+                        $dropdown.css({ 'min-width': '210px' });
+                    }
+                    else if (type === 'back') {
+                        $dropdown.find('.btn-foreground-color').hide();
+                        $dropdown.css({ 'min-width': '210px' });
+                    }
+                },
+                click: function (event) {
+                    var $button = $(event.target);
+                    var eventName = $button.data('event');
+                    var value = $button.data('value');
+                    if (eventName && value) {
+                        var key = eventName === 'backColor' ? 'background-color' : 'color';
+                        var $color = $button.closest('.note-color').find('.note-recent-color');
+                        var $currentButton = $button.closest('.note-color').find('.note-current-color-button');
+                        $color.css(key, value);
+                        $currentButton.attr('data-' + eventName, value);
+                        if (type === 'fore') {
+                            opt.itemClick('foreColor', value);
+                        }
+                        else if (type === 'back') {
+                            opt.itemClick('backColor', value);
+                        }
+                        else {
+                            opt.itemClick(eventName, value);
+                        }
+                    }
+                }
+            })
+        ]
+    }).render();
+};
+var dialog = renderer.create('<div class="note-modal" aria-hidden="false" tabindex="-1" role="dialog"/>', function ($node, options) {
     if (options.fade) {
         $node.addClass('fade');
     }
@@ -113647,30 +114085,97 @@ var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-
         'aria-label': options.title
     });
     $node.html([
-        '<div class="modal-dialog">',
-        '  <div class="modal-content">',
+        '  <div class="note-modal-content">',
         (options.title
-            ? '    <div class="modal-header">' +
-                '      <button type="button" class="close" data-dismiss="modal" aria-label="Close" aria-hidden="true">&times;</button>' +
-                '      <h4 class="modal-title">' + options.title + '</h4>' +
+            ? '    <div class="note-modal-header">' +
+                '      <button type="button" class="close" aria-label="Close" aria-hidden="true"><i class="note-icon-close"></i></button>' +
+                '      <h4 class="note-modal-title">' + options.title + '</h4>' +
                 '    </div>' : ''),
-        '    <div class="modal-body">' + options.body + '</div>',
+        '    <div class="note-modal-body">' + options.body + '</div>',
         (options.footer
-            ? '    <div class="modal-footer">' + options.footer + '</div>' : ''),
-        '  </div>',
-        '</div>'
+            ? '    <div class="note-modal-footer">' + options.footer + '</div>' : ''),
+        '  </div>'
     ].join(''));
+    $node.data('modal', new ModalUI($node, options));
 });
+var videoDialog = function (opt) {
+    var body = '<div class="note-form-group">' +
+        '<label class="note-form-label">' +
+        opt.lang.video.url + ' <small class="text-muted">' +
+        opt.lang.video.providers + '</small>' +
+        '</label>' +
+        '<input class="note-video-url note-input" type="text" />' +
+        '</div>';
+    var footer = [
+        '<button type="button" href="#" class="note-btn note-btn-primary note-video-btn disabled" disabled>',
+        opt.lang.video.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        title: opt.lang.video.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
+var imageDialog = function (opt) {
+    var body = '<div class="note-form-group note-group-select-from-files">' +
+        '<label class="note-form-label">' + opt.lang.image.selectFromFiles + '</label>' +
+        '<input class="note-note-image-input note-input" type="file" name="files" accept="image/*" multiple="multiple" />' +
+        opt.imageLimitation +
+        '</div>' +
+        '<div class="note-form-group" style="overflow:auto;">' +
+        '<label class="note-form-label">' + opt.lang.image.url + '</label>' +
+        '<input class="note-image-url note-input" type="text" />' +
+        '</div>';
+    var footer = [
+        '<button href="#" type="button" class="note-btn note-btn-primary note-btn-large note-image-btn disabled" disabled>',
+        opt.lang.image.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        title: opt.lang.image.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
+var linkDialog = function (opt) {
+    var body = '<div class="note-form-group">' +
+        '<label class="note-form-label">' + opt.lang.link.textToDisplay + '</label>' +
+        '<input class="note-link-text note-input" type="text" />' +
+        '</div>' +
+        '<div class="note-form-group">' +
+        '<label class="note-form-label">' + opt.lang.link.url + '</label>' +
+        '<input class="note-link-url note-input" type="text" value="http://" />' +
+        '</div>' +
+        (!opt.disableLinkTarget
+            ? '<div class="checkbox">' +
+                '<label>' + '<input type="checkbox" checked> ' + opt.lang.link.openInNewWindow + '</label>' +
+                '</div>' : '');
+    var footer = [
+        '<button href="#" type="button" class="note-btn note-btn-primary note-link-btn disabled" disabled>',
+        opt.lang.link.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        className: 'link-dialog',
+        title: opt.lang.link.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
 var popover = renderer.create([
-    '<div class="note-popover popover in">',
-    '  <div class="arrow"/>',
-    '  <div class="popover-content note-children-container"/>',
+    '<div class="note-popover bottom">',
+    '  <div class="note-popover-arrow"/>',
+    '  <div class="note-popover-content note-children-container"/>',
     '</div>'
 ].join(''), function ($node, options) {
     var direction = typeof options.direction !== 'undefined' ? options.direction : 'bottom';
-    $node.addClass(direction);
+    $node.addClass(direction).hide();
     if (options.hideArrow) {
-        $node.find('.arrow').hide();
+        $node.find('.note-popover-arrow').hide();
     }
 });
 var checkbox = renderer.create('<div class="checkbox"></div>', function ($node, options) {
@@ -113697,29 +114202,23 @@ var ui = {
     airEditor: airEditor,
     airEditable: airEditable,
     buttonGroup: buttonGroup,
+    button: button,
     dropdown: dropdown,
-    dropdownButtonContents: dropdownButtonContents,
     dropdownCheck: dropdownCheck,
+    dropdownButton: dropdownButton,
+    dropdownButtonContents: dropdownButtonContents,
+    dropdownCheckButton: dropdownCheckButton,
+    paragraphDropdownButton: paragraphDropdownButton,
+    tableDropdownButton: tableDropdownButton,
+    colorDropdownButton: colorDropdownButton,
     palette: palette,
     dialog: dialog,
+    videoDialog: videoDialog,
+    imageDialog: imageDialog,
+    linkDialog: linkDialog,
     popover: popover,
     checkbox: checkbox,
     icon: icon,
-    options: {},
-    button: function ($node, options) {
-        return renderer.create('<button type="button" class="note-btn btn btn-default btn-sm" role="button" tabindex="-1">', function ($node, options) {
-            if (options && options.tooltip) {
-                $node.attr({
-                    title: options.tooltip,
-                    'aria-label': options.tooltip
-                }).tooltip({
-                    container: options.container,
-                    trigger: 'hover',
-                    placement: 'bottom'
-                });
-            }
-        })($node, options);
-    },
     toggleBtn: function ($btn, isEnable) {
         $btn.toggleClass('disabled', !isEnable);
         $btn.attr('disabled', !isEnable);
@@ -113727,17 +114226,39 @@ var ui = {
     toggleBtnActive: function ($btn, isActive) {
         $btn.toggleClass('active', isActive);
     },
+    check: function ($dom, value) {
+        $dom.find('.checked').removeClass('checked');
+        $dom.find('[data-value="' + value + '"]').addClass('checked');
+    },
     onDialogShown: function ($dialog, handler) {
-        $dialog.one('shown.bs.modal', handler);
+        $dialog.one('note.modal.show', handler);
     },
     onDialogHidden: function ($dialog, handler) {
-        $dialog.one('hidden.bs.modal', handler);
+        $dialog.one('note.modal.hide', handler);
     },
     showDialog: function ($dialog) {
-        $dialog.modal('show');
+        $dialog.data('modal').show();
     },
     hideDialog: function ($dialog) {
-        $dialog.modal('hide');
+        $dialog.data('modal').hide();
+    },
+    /**
+     * get popover content area
+     *
+     * @param $popover
+     * @returns {*}
+     */
+    getPopoverContent: function ($popover) {
+        return $popover.find('.note-popover-content');
+    },
+    /**
+     * get dialog's body area
+     *
+     * @param $dialog
+     * @returns {*}
+     */
+    getDialogBody: function ($dialog) {
+        return $dialog.find('.note-modal-body');
     },
     createLayout: function ($note, options) {
         var $editor = (options.airMode ? ui.airEditor([
@@ -113766,8 +114287,266 @@ var ui = {
     removeLayout: function ($note, layoutInfo) {
         $note.html(layoutInfo.editable.html());
         layoutInfo.editor.remove();
+        $note.off('summernote'); // remove summernote custom event
         $note.show();
     }
+};
+
+$$1.summernote = $$1.summernote || {
+    lang: {}
+};
+$$1.extend($$1.summernote.lang, {
+    'en-US': {
+        font: {
+            bold: 'Bold',
+            italic: 'Italic',
+            underline: 'Underline',
+            clear: 'Remove Font Style',
+            height: 'Line Height',
+            name: 'Font Family',
+            strikethrough: 'Strikethrough',
+            subscript: 'Subscript',
+            superscript: 'Superscript',
+            size: 'Font Size'
+        },
+        image: {
+            image: 'Picture',
+            insert: 'Insert Image',
+            resizeFull: 'Resize Full',
+            resizeHalf: 'Resize Half',
+            resizeQuarter: 'Resize Quarter',
+            floatLeft: 'Float Left',
+            floatRight: 'Float Right',
+            floatNone: 'Float None',
+            shapeRounded: 'Shape: Rounded',
+            shapeCircle: 'Shape: Circle',
+            shapeThumbnail: 'Shape: Thumbnail',
+            shapeNone: 'Shape: None',
+            dragImageHere: 'Drag image or text here',
+            dropImage: 'Drop image or Text',
+            selectFromFiles: 'Select from files',
+            maximumFileSize: 'Maximum file size',
+            maximumFileSizeError: 'Maximum file size exceeded.',
+            url: 'Image URL',
+            remove: 'Remove Image',
+            original: 'Original'
+        },
+        video: {
+            video: 'Video',
+            videoLink: 'Video Link',
+            insert: 'Insert Video',
+            url: 'Video URL',
+            providers: '(YouTube, Vimeo, Vine, Instagram, DailyMotion or Youku)'
+        },
+        link: {
+            link: 'Link',
+            insert: 'Insert Link',
+            unlink: 'Unlink',
+            edit: 'Edit',
+            textToDisplay: 'Text to display',
+            url: 'To what URL should this link go?',
+            openInNewWindow: 'Open in new window'
+        },
+        table: {
+            table: 'Table',
+            addRowAbove: 'Add row above',
+            addRowBelow: 'Add row below',
+            addColLeft: 'Add column left',
+            addColRight: 'Add column right',
+            delRow: 'Delete row',
+            delCol: 'Delete column',
+            delTable: 'Delete table'
+        },
+        hr: {
+            insert: 'Insert Horizontal Rule'
+        },
+        style: {
+            style: 'Style',
+            p: 'Normal',
+            blockquote: 'Quote',
+            pre: 'Code',
+            h1: 'Header 1',
+            h2: 'Header 2',
+            h3: 'Header 3',
+            h4: 'Header 4',
+            h5: 'Header 5',
+            h6: 'Header 6'
+        },
+        lists: {
+            unordered: 'Unordered list',
+            ordered: 'Ordered list'
+        },
+        options: {
+            help: 'Help',
+            fullscreen: 'Full Screen',
+            codeview: 'Code View'
+        },
+        paragraph: {
+            paragraph: 'Paragraph',
+            outdent: 'Outdent',
+            indent: 'Indent',
+            left: 'Align left',
+            center: 'Align center',
+            right: 'Align right',
+            justify: 'Justify full'
+        },
+        color: {
+            recent: 'Recent Color',
+            more: 'More Color',
+            background: 'Background Color',
+            foreground: 'Foreground Color',
+            transparent: 'Transparent',
+            setTransparent: 'Set transparent',
+            reset: 'Reset',
+            resetToDefault: 'Reset to default'
+        },
+        shortcut: {
+            shortcuts: 'Keyboard shortcuts',
+            close: 'Close',
+            textFormatting: 'Text formatting',
+            action: 'Action',
+            paragraphFormatting: 'Paragraph formatting',
+            documentStyle: 'Document Style',
+            extraKeys: 'Extra keys'
+        },
+        help: {
+            'insertParagraph': 'Insert Paragraph',
+            'undo': 'Undoes the last command',
+            'redo': 'Redoes the last command',
+            'tab': 'Tab',
+            'untab': 'Untab',
+            'bold': 'Set a bold style',
+            'italic': 'Set a italic style',
+            'underline': 'Set a underline style',
+            'strikethrough': 'Set a strikethrough style',
+            'removeFormat': 'Clean a style',
+            'justifyLeft': 'Set left align',
+            'justifyCenter': 'Set center align',
+            'justifyRight': 'Set right align',
+            'justifyFull': 'Set full align',
+            'insertUnorderedList': 'Toggle unordered list',
+            'insertOrderedList': 'Toggle ordered list',
+            'outdent': 'Outdent on current paragraph',
+            'indent': 'Indent on current paragraph',
+            'formatPara': 'Change current block\'s format as a paragraph(P tag)',
+            'formatH1': 'Change current block\'s format as H1',
+            'formatH2': 'Change current block\'s format as H2',
+            'formatH3': 'Change current block\'s format as H3',
+            'formatH4': 'Change current block\'s format as H4',
+            'formatH5': 'Change current block\'s format as H5',
+            'formatH6': 'Change current block\'s format as H6',
+            'insertHorizontalRule': 'Insert horizontal rule',
+            'linkDialog.show': 'Show Link Dialog'
+        },
+        history: {
+            undo: 'Undo',
+            redo: 'Redo'
+        },
+        specialChar: {
+            specialChar: 'SPECIAL CHARACTERS',
+            select: 'Select Special characters'
+        }
+    }
+});
+
+var isSupportAmd = typeof define === 'function' && define.amd; // eslint-disable-line
+/**
+ * returns whether font is installed or not.
+ *
+ * @param {String} fontName
+ * @return {Boolean}
+ */
+function isFontInstalled(fontName) {
+    var testFontName = fontName === 'Comic Sans MS' ? 'Courier New' : 'Comic Sans MS';
+    var $tester = $$1('<div>').css({
+        position: 'absolute',
+        left: '-9999px',
+        top: '-9999px',
+        fontSize: '200px'
+    }).text('mmmmmmmmmwwwwwww').appendTo(document.body);
+    var originalWidth = $tester.css('fontFamily', testFontName).width();
+    var width = $tester.css('fontFamily', fontName + ',' + testFontName).width();
+    $tester.remove();
+    return originalWidth !== width;
+}
+var userAgent = navigator.userAgent;
+var isMSIE = /MSIE|Trident/i.test(userAgent);
+var browserVersion;
+if (isMSIE) {
+    var matches = /MSIE (\d+[.]\d+)/.exec(userAgent);
+    if (matches) {
+        browserVersion = parseFloat(matches[1]);
+    }
+    matches = /Trident\/.*rv:([0-9]{1,}[.0-9]{0,})/.exec(userAgent);
+    if (matches) {
+        browserVersion = parseFloat(matches[1]);
+    }
+}
+var isEdge = /Edge\/\d+/.test(userAgent);
+var hasCodeMirror = !!window.CodeMirror;
+if (!hasCodeMirror && isSupportAmd) {
+    // Webpack
+    if (typeof __webpack_require__ === 'function') {
+        try {
+            // If CodeMirror can't be resolved, `require.resolve` will throw an
+            // exception and `hasCodeMirror` won't be set to `true`.
+            require.resolve('codemirror');
+            hasCodeMirror = true;
+        }
+        catch (e) {
+            // do nothing
+        }
+    }
+    else if (typeof require !== 'undefined') {
+        // Browserify
+        if (typeof require.resolve !== 'undefined') {
+            try {
+                // If CodeMirror can't be resolved, `require.resolve` will throw an
+                // exception and `hasCodeMirror` won't be set to `true`.
+                require.resolve('codemirror');
+                hasCodeMirror = true;
+            }
+            catch (e) {
+                // do nothing
+            }
+            // Almond/Require
+        }
+        else if (typeof require.specified !== 'undefined') {
+            hasCodeMirror = require.specified('codemirror');
+        }
+    }
+}
+var isSupportTouch = (('ontouchstart' in window) ||
+    (navigator.MaxTouchPoints > 0) ||
+    (navigator.msMaxTouchPoints > 0));
+// [workaround] IE doesn't have input events for contentEditable
+// - see: https://goo.gl/4bfIvA
+var inputEventName = (isMSIE || isEdge) ? 'DOMCharacterDataModified DOMSubtreeModified DOMNodeInserted' : 'input';
+/**
+ * @class core.env
+ *
+ * Object which check platform and agent
+ *
+ * @singleton
+ * @alternateClassName env
+ */
+var env = {
+    isMac: navigator.appVersion.indexOf('Mac') > -1,
+    isMSIE: isMSIE,
+    isEdge: isEdge,
+    isFF: !isEdge && /firefox/i.test(userAgent),
+    isPhantom: /PhantomJS/i.test(userAgent),
+    isWebkit: !isEdge && /webkit/i.test(userAgent),
+    isChrome: !isEdge && /chrome/i.test(userAgent),
+    isSafari: !isEdge && /safari/i.test(userAgent),
+    browserVersion: browserVersion,
+    jqueryVersion: parseFloat($$1.fn.jquery),
+    isSupportAmd: isSupportAmd,
+    isSupportTouch: isSupportTouch,
+    hasCodeMirror: hasCodeMirror,
+    isFontInstalled: isFontInstalled,
+    isW3CRangeSupport: !!document.createRange,
+    inputEventName: inputEventName
 };
 
 /**
@@ -114013,7 +114792,7 @@ function from(collection) {
 /**
  * returns whether list is empty or not
  */
-function isEmpty$1(array) {
+function isEmpty(array) {
     return !array || !array.length;
 }
 /**
@@ -114110,110 +114889,95 @@ var lists = {
     all: all,
     sum: sum,
     from: from,
-    isEmpty: isEmpty$1,
+    isEmpty: isEmpty,
     clusterBy: clusterBy,
     compact: compact,
     unique: unique
 };
 
-var isSupportAmd = typeof define === 'function' && define.amd; // eslint-disable-line
+var KEY_MAP = {
+    'BACKSPACE': 8,
+    'TAB': 9,
+    'ENTER': 13,
+    'SPACE': 32,
+    'DELETE': 46,
+    // Arrow
+    'LEFT': 37,
+    'UP': 38,
+    'RIGHT': 39,
+    'DOWN': 40,
+    // Number: 0-9
+    'NUM0': 48,
+    'NUM1': 49,
+    'NUM2': 50,
+    'NUM3': 51,
+    'NUM4': 52,
+    'NUM5': 53,
+    'NUM6': 54,
+    'NUM7': 55,
+    'NUM8': 56,
+    // Alphabet: a-z
+    'B': 66,
+    'E': 69,
+    'I': 73,
+    'J': 74,
+    'K': 75,
+    'L': 76,
+    'R': 82,
+    'S': 83,
+    'U': 85,
+    'V': 86,
+    'Y': 89,
+    'Z': 90,
+    'SLASH': 191,
+    'LEFTBRACKET': 219,
+    'BACKSLASH': 220,
+    'RIGHTBRACKET': 221
+};
 /**
- * returns whether font is installed or not.
+ * @class core.key
  *
- * @param {String} fontName
- * @return {Boolean}
- */
-function isFontInstalled(fontName) {
-    var testFontName = fontName === 'Comic Sans MS' ? 'Courier New' : 'Comic Sans MS';
-    var $tester = $$1('<div>').css({
-        position: 'absolute',
-        left: '-9999px',
-        top: '-9999px',
-        fontSize: '200px'
-    }).text('mmmmmmmmmwwwwwww').appendTo(document.body);
-    var originalWidth = $tester.css('fontFamily', testFontName).width();
-    var width = $tester.css('fontFamily', fontName + ',' + testFontName).width();
-    $tester.remove();
-    return originalWidth !== width;
-}
-var userAgent = navigator.userAgent;
-var isMSIE = /MSIE|Trident/i.test(userAgent);
-var browserVersion;
-if (isMSIE) {
-    var matches = /MSIE (\d+[.]\d+)/.exec(userAgent);
-    if (matches) {
-        browserVersion = parseFloat(matches[1]);
-    }
-    matches = /Trident\/.*rv:([0-9]{1,}[.0-9]{0,})/.exec(userAgent);
-    if (matches) {
-        browserVersion = parseFloat(matches[1]);
-    }
-}
-var isEdge = /Edge\/\d+/.test(userAgent);
-var hasCodeMirror = !!window.CodeMirror;
-if (!hasCodeMirror && isSupportAmd) {
-    // Webpack
-    if (typeof __webpack_require__ === 'function') {
-        try {
-            // If CodeMirror can't be resolved, `require.resolve` will throw an
-            // exception and `hasCodeMirror` won't be set to `true`.
-            require.resolve('codemirror');
-            hasCodeMirror = true;
-        }
-        catch (e) {
-            // do nothing
-        }
-    }
-    else if (typeof require !== 'undefined') {
-        // Browserify
-        if (typeof require.resolve !== 'undefined') {
-            try {
-                // If CodeMirror can't be resolved, `require.resolve` will throw an
-                // exception and `hasCodeMirror` won't be set to `true`.
-                require.resolve('codemirror');
-                hasCodeMirror = true;
-            }
-            catch (e) {
-                // do nothing
-            }
-            // Almond/Require
-        }
-        else if (typeof require.specified !== 'undefined') {
-            hasCodeMirror = require.specified('codemirror');
-        }
-    }
-}
-var isSupportTouch = (('ontouchstart' in window) ||
-    (navigator.MaxTouchPoints > 0) ||
-    (navigator.msMaxTouchPoints > 0));
-// [workaround] IE doesn't have input events for contentEditable
-// - see: https://goo.gl/4bfIvA
-var inputEventName = (isMSIE || isEdge) ? 'DOMCharacterDataModified DOMSubtreeModified DOMNodeInserted' : 'input';
-/**
- * @class core.env
- *
- * Object which check platform and agent
+ * Object for keycodes.
  *
  * @singleton
- * @alternateClassName env
+ * @alternateClassName key
  */
-var env = {
-    isMac: navigator.appVersion.indexOf('Mac') > -1,
-    isMSIE: isMSIE,
-    isEdge: isEdge,
-    isFF: !isEdge && /firefox/i.test(userAgent),
-    isPhantom: /PhantomJS/i.test(userAgent),
-    isWebkit: !isEdge && /webkit/i.test(userAgent),
-    isChrome: !isEdge && /chrome/i.test(userAgent),
-    isSafari: !isEdge && /safari/i.test(userAgent),
-    browserVersion: browserVersion,
-    jqueryVersion: parseFloat($$1.fn.jquery),
-    isSupportAmd: isSupportAmd,
-    isSupportTouch: isSupportTouch,
-    hasCodeMirror: hasCodeMirror,
-    isFontInstalled: isFontInstalled,
-    isW3CRangeSupport: !!document.createRange,
-    inputEventName: inputEventName
+var key = {
+    /**
+     * @method isEdit
+     *
+     * @param {Number} keyCode
+     * @return {Boolean}
+     */
+    isEdit: function (keyCode) {
+        return lists.contains([
+            KEY_MAP.BACKSPACE,
+            KEY_MAP.TAB,
+            KEY_MAP.ENTER,
+            KEY_MAP.SPACE,
+            KEY_MAP.DELETE
+        ], keyCode);
+    },
+    /**
+     * @method isMove
+     *
+     * @param {Number} keyCode
+     * @return {Boolean}
+     */
+    isMove: function (keyCode) {
+        return lists.contains([
+            KEY_MAP.LEFT,
+            KEY_MAP.UP,
+            KEY_MAP.RIGHT,
+            KEY_MAP.DOWN
+        ], keyCode);
+    },
+    /**
+     * @property {Object} nameFromCode
+     * @property {String} nameFromCode.8 "BACKSPACE"
+     */
+    nameFromCode: func.invertObject(KEY_MAP),
+    code: KEY_MAP
 };
 
 var NBSP_CHAR = String.fromCharCode(160);
@@ -114386,7 +115150,7 @@ function nodeLength(node) {
  * @param {Node} node
  * @return {Boolean}
  */
-function isEmpty(node) {
+function isEmpty$1(node) {
     var len = nodeLength(node);
     if (len === 0) {
         return true;
@@ -114758,7 +115522,7 @@ function isSamePoint(pointA, pointB) {
  * @return {Boolean}
  */
 function isVisiblePoint(point) {
-    if (isText(point.node) || !hasChildren(point.node) || isEmpty(point.node)) {
+    if (isText(point.node) || !hasChildren(point.node) || isEmpty$1(point.node)) {
         return true;
     }
     var leftNode = point.node.childNodes[point.offset - 1];
@@ -115149,8 +115913,8 @@ var dom = {
     isI: makePredByNodeName('I'),
     isImg: makePredByNodeName('IMG'),
     isTextarea: isTextarea,
-    isEmpty: isEmpty,
-    isEmptyAnchor: func.and(isAnchor, isEmpty),
+    isEmpty: isEmpty$1,
+    isEmptyAnchor: func.and(isAnchor, isEmpty$1),
     isClosestSibling: isClosestSibling,
     withClosestSiblings: withClosestSiblings,
     nodeLength: nodeLength,
@@ -115197,248 +115961,6 @@ var dom = {
     attachEvents: attachEvents,
     detachEvents: detachEvents,
     isCustomStyleTag: isCustomStyleTag
-};
-
-$$1.summernote = $$1.summernote || {
-    lang: {}
-};
-$$1.extend($$1.summernote.lang, {
-    'en-US': {
-        font: {
-            bold: 'Bold',
-            italic: 'Italic',
-            underline: 'Underline',
-            clear: 'Remove Font Style',
-            height: 'Line Height',
-            name: 'Font Family',
-            strikethrough: 'Strikethrough',
-            subscript: 'Subscript',
-            superscript: 'Superscript',
-            size: 'Font Size'
-        },
-        image: {
-            image: 'Picture',
-            insert: 'Insert Image',
-            resizeFull: 'Resize Full',
-            resizeHalf: 'Resize Half',
-            resizeQuarter: 'Resize Quarter',
-            floatLeft: 'Float Left',
-            floatRight: 'Float Right',
-            floatNone: 'Float None',
-            shapeRounded: 'Shape: Rounded',
-            shapeCircle: 'Shape: Circle',
-            shapeThumbnail: 'Shape: Thumbnail',
-            shapeNone: 'Shape: None',
-            dragImageHere: 'Drag image or text here',
-            dropImage: 'Drop image or Text',
-            selectFromFiles: 'Select from files',
-            maximumFileSize: 'Maximum file size',
-            maximumFileSizeError: 'Maximum file size exceeded.',
-            url: 'Image URL',
-            remove: 'Remove Image',
-            original: 'Original'
-        },
-        video: {
-            video: 'Video',
-            videoLink: 'Video Link',
-            insert: 'Insert Video',
-            url: 'Video URL',
-            providers: '(YouTube, Vimeo, Vine, Instagram, DailyMotion or Youku)'
-        },
-        link: {
-            link: 'Link',
-            insert: 'Insert Link',
-            unlink: 'Unlink',
-            edit: 'Edit',
-            textToDisplay: 'Text to display',
-            url: 'To what URL should this link go?',
-            openInNewWindow: 'Open in new window'
-        },
-        table: {
-            table: 'Table',
-            addRowAbove: 'Add row above',
-            addRowBelow: 'Add row below',
-            addColLeft: 'Add column left',
-            addColRight: 'Add column right',
-            delRow: 'Delete row',
-            delCol: 'Delete column',
-            delTable: 'Delete table'
-        },
-        hr: {
-            insert: 'Insert Horizontal Rule'
-        },
-        style: {
-            style: 'Style',
-            p: 'Normal',
-            blockquote: 'Quote',
-            pre: 'Code',
-            h1: 'Header 1',
-            h2: 'Header 2',
-            h3: 'Header 3',
-            h4: 'Header 4',
-            h5: 'Header 5',
-            h6: 'Header 6'
-        },
-        lists: {
-            unordered: 'Unordered list',
-            ordered: 'Ordered list'
-        },
-        options: {
-            help: 'Help',
-            fullscreen: 'Full Screen',
-            codeview: 'Code View'
-        },
-        paragraph: {
-            paragraph: 'Paragraph',
-            outdent: 'Outdent',
-            indent: 'Indent',
-            left: 'Align left',
-            center: 'Align center',
-            right: 'Align right',
-            justify: 'Justify full'
-        },
-        color: {
-            recent: 'Recent Color',
-            more: 'More Color',
-            background: 'Background Color',
-            foreground: 'Foreground Color',
-            transparent: 'Transparent',
-            setTransparent: 'Set transparent',
-            reset: 'Reset',
-            resetToDefault: 'Reset to default'
-        },
-        shortcut: {
-            shortcuts: 'Keyboard shortcuts',
-            close: 'Close',
-            textFormatting: 'Text formatting',
-            action: 'Action',
-            paragraphFormatting: 'Paragraph formatting',
-            documentStyle: 'Document Style',
-            extraKeys: 'Extra keys'
-        },
-        help: {
-            'insertParagraph': 'Insert Paragraph',
-            'undo': 'Undoes the last command',
-            'redo': 'Redoes the last command',
-            'tab': 'Tab',
-            'untab': 'Untab',
-            'bold': 'Set a bold style',
-            'italic': 'Set a italic style',
-            'underline': 'Set a underline style',
-            'strikethrough': 'Set a strikethrough style',
-            'removeFormat': 'Clean a style',
-            'justifyLeft': 'Set left align',
-            'justifyCenter': 'Set center align',
-            'justifyRight': 'Set right align',
-            'justifyFull': 'Set full align',
-            'insertUnorderedList': 'Toggle unordered list',
-            'insertOrderedList': 'Toggle ordered list',
-            'outdent': 'Outdent on current paragraph',
-            'indent': 'Indent on current paragraph',
-            'formatPara': 'Change current block\'s format as a paragraph(P tag)',
-            'formatH1': 'Change current block\'s format as H1',
-            'formatH2': 'Change current block\'s format as H2',
-            'formatH3': 'Change current block\'s format as H3',
-            'formatH4': 'Change current block\'s format as H4',
-            'formatH5': 'Change current block\'s format as H5',
-            'formatH6': 'Change current block\'s format as H6',
-            'insertHorizontalRule': 'Insert horizontal rule',
-            'linkDialog.show': 'Show Link Dialog'
-        },
-        history: {
-            undo: 'Undo',
-            redo: 'Redo'
-        },
-        specialChar: {
-            specialChar: 'SPECIAL CHARACTERS',
-            select: 'Select Special characters'
-        }
-    }
-});
-
-var KEY_MAP = {
-    'BACKSPACE': 8,
-    'TAB': 9,
-    'ENTER': 13,
-    'SPACE': 32,
-    'DELETE': 46,
-    // Arrow
-    'LEFT': 37,
-    'UP': 38,
-    'RIGHT': 39,
-    'DOWN': 40,
-    // Number: 0-9
-    'NUM0': 48,
-    'NUM1': 49,
-    'NUM2': 50,
-    'NUM3': 51,
-    'NUM4': 52,
-    'NUM5': 53,
-    'NUM6': 54,
-    'NUM7': 55,
-    'NUM8': 56,
-    // Alphabet: a-z
-    'B': 66,
-    'E': 69,
-    'I': 73,
-    'J': 74,
-    'K': 75,
-    'L': 76,
-    'R': 82,
-    'S': 83,
-    'U': 85,
-    'V': 86,
-    'Y': 89,
-    'Z': 90,
-    'SLASH': 191,
-    'LEFTBRACKET': 219,
-    'BACKSLASH': 220,
-    'RIGHTBRACKET': 221
-};
-/**
- * @class core.key
- *
- * Object for keycodes.
- *
- * @singleton
- * @alternateClassName key
- */
-var key = {
-    /**
-     * @method isEdit
-     *
-     * @param {Number} keyCode
-     * @return {Boolean}
-     */
-    isEdit: function (keyCode) {
-        return lists.contains([
-            KEY_MAP.BACKSPACE,
-            KEY_MAP.TAB,
-            KEY_MAP.ENTER,
-            KEY_MAP.SPACE,
-            KEY_MAP.DELETE
-        ], keyCode);
-    },
-    /**
-     * @method isMove
-     *
-     * @param {Number} keyCode
-     * @return {Boolean}
-     */
-    isMove: function (keyCode) {
-        return lists.contains([
-            KEY_MAP.LEFT,
-            KEY_MAP.UP,
-            KEY_MAP.RIGHT,
-            KEY_MAP.DOWN
-        ], keyCode);
-    },
-    /**
-     * @property {Object} nameFromCode
-     * @property {String} nameFromCode.8 "BACKSPACE"
-     */
-    nameFromCode: func.invertObject(KEY_MAP),
-    code: KEY_MAP
 };
 
 /**
@@ -120563,7 +121085,6 @@ $$1.fn.extend({
 $$1.summernote = $$1.extend($$1.summernote, {
     version: '0.8.10',
     ui: ui,
-    dom: dom,
     plugins: {},
     options: {
         modules: {
@@ -120600,6 +121121,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
             ['style', ['style']],
             ['font', ['bold', 'underline', 'clear']],
             ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
             ['color', ['color']],
             ['para', ['ul', 'ol', 'paragraph']],
             ['table', ['table']],
@@ -120633,7 +121155,6 @@ $$1.summernote = $$1.extend($$1.summernote, {
         airMode: false,
         width: null,
         height: null,
-        linkTargetBlank: true,
         focus: false,
         tabSize: 4,
         styleWithSpan: true,
@@ -120643,7 +121164,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
         tooltip: 'auto',
         container: 'body',
         maxTextLength: 0,
-        styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+        styleTags: ['p', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
         fontNames: [
             'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
             'Helvetica Neue', 'Helvetica', 'Impact', 'Lucida Grande',
@@ -120689,6 +121210,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
             onEnter: null,
             onKeyup: null,
             onKeydown: null,
+            onSubmit: null,
             onImageUpload: null,
             onImageUploadError: null
         },
@@ -123565,8 +124087,8 @@ module.exports={
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "",
-		"password": ""
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -124537,7 +125059,12 @@ var BaseEditor = function (_Component) {
 
             this.setState({ canRender: true }, function () {
                 $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-                $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+                $nodeEditor.find('[data-toggle="dropdown"]').each(function (index, el) {
+                    var $el = (0, _jquery2.default)(el);
+
+                    $el.bsDropdown();
+                    $el.data('_lite_dropdown').setEvent();
+                });
             });
         }
     }, {
@@ -124566,7 +125093,14 @@ var BaseEditor = function (_Component) {
     }, {
         key: 'handleChange',
         value: function handleChange(content) {
-            this.writeValue(content);
+
+            // validate if the editor content is really empty
+            if (this.editor.isEmpty()) {
+                this.editor.replace('');
+                this.writeValue('');
+            } else {
+                this.writeValue(content);
+            }
 
             if (this.props.onChange) this.props.onChange(content);
         }
@@ -128753,7 +129287,7 @@ var defaults = {
         badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
         badAttributes: ['style', 'start'], // Remove attributes from remaining tags
         limitChars: false, // 0/false|# 0/false disables option
-        limitDisplay: 'both', // text|html|both
+        limitDisplay: '', // text|html|both
         limitStop: false // true/false
     }
 };
@@ -130774,6 +131308,8 @@ var _reactRedux = require('react-redux');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
+var _initApp = require('../../init-app');
+
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
@@ -130978,8 +131514,8 @@ var Entry = function (_Component) {
                     listId: listIdDiscussionNamed,
                     filterData: passData
                 }),
-                removing && _react2.default.createElement(_spinnerLoader2.default, { text: 'Eliminando...' }),
-                updating && _react2.default.createElement(_spinnerLoader2.default, { text: 'Actualizando...' })
+                removing && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('deleting_text') }),
+                updating && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('updating_text') })
             );
         }
     }]);
@@ -131017,7 +131553,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
 
-},{"../../helpers/misc":568,"../../helpers/redux-utils":569,"../../helpers/states":570,"../../stores/discussion":584,"../../stores/like":590,"../discussion/discussion-list":525,"../like/like":527,"../spinner-loader":539,"./article-entry":547,"./entry-actions":549,"./event-entry":551,"./forum-entry":560,"./post-entry":561,"./user-entry-top":563,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":465,"react-redux":401}],551:[function(require,module,exports){
+},{"../../helpers/misc":568,"../../helpers/redux-utils":569,"../../helpers/states":570,"../../init-app":571,"../../stores/discussion":584,"../../stores/like":590,"../discussion/discussion-list":525,"../like/like":527,"../spinner-loader":539,"./article-entry":547,"./entry-actions":549,"./event-entry":551,"./forum-entry":560,"./post-entry":561,"./user-entry-top":563,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":465,"react-redux":401}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131421,7 +131957,7 @@ var FormEvent = function (_Component) {
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'nombre_evento' },
-                                    'Titulo del evento'
+                                    'T\xEDtulo del evento'
                                 )
                             )
                         ),
@@ -131572,8 +132108,8 @@ var FormEvent = function (_Component) {
                                         formCreate: '#form_publish_event',
                                         placeholder: 'Descripci\xF3n del evento',
                                         options: { focus: false },
-                                        defaultValue: props.record ? props.record.descripcionEvento : '',
-                                        required: true
+                                        required: true,
+                                        defaultValue: props.record ? props.record.descripcionEvento : ''
                                     })
                                 )
                             )
@@ -132970,6 +133506,15 @@ var Publishing = function Publishing(_ref2) {
         passPrivacity = _ref2.passPrivacity;
 
 
+    // validated attributes
+    var isModal = !!(location.state && location.state.modal);
+
+    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+    var currentChannel = channels.find(function (ch) {
+        return hasChannel && ch.urlCanal === match.params.channel;
+    });
+    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
+
     var handleBack = function handleBack(e) {
         if (e) {
             e.preventDefault;
@@ -132982,15 +133527,6 @@ var Publishing = function Publishing(_ref2) {
             history.replace('' + match.url);
         }
     };
-
-    // validated attributes
-    var isModal = !!(location.state && location.state.modal);
-
-    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
-    var currentChannel = channels.find(function (ch) {
-        return hasChannel && ch.urlCanal === match.params.channel;
-    });
-    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return _react2.default.createElement(
         'section',
@@ -133300,15 +133836,16 @@ var WallEntries = function (_Component) {
 
         // bind event handlers
         _this.passChannelPrivacity = _this.passChannelPrivacity.bind(_this);
-
-        // initial results fetch
-        if (_this.passChannelPrivacity(props.location)) {
-            _this.refreshResults(props.location);
-        }
         return _this;
     }
 
     _createClass(WallEntries, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            // initial results fetch
+            this.refreshResults(this.props.location);
+        }
+    }, {
         key: 'componentWillReceiveProps',
         value: function componentWillReceiveProps(nextProps) {
             var locationNext = nextProps.location,
@@ -133329,15 +133866,15 @@ var WallEntries = function (_Component) {
         }
     }, {
         key: 'shouldComponentUpdate',
-        value: function shouldComponentUpdate(nextProps) {
+        value: function shouldComponentUpdate(nextProps, nextState) {
             var _props = this.props,
-                results = _props.results,
+                location = _props.location,
                 isLoading = _props.isLoading,
                 isAdding = _props.isAdding,
                 shouldUpdate = _props.shouldUpdate;
 
 
-            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
+            return !(0, _lodash.isEqual)(this.state.ids, nextState.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || location !== nextProps.location;
         }
     }, {
         key: 'refreshResults',
@@ -133347,6 +133884,8 @@ var WallEntries = function (_Component) {
             var timeout = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             var listActions = this.props.listActions;
 
+
+            console.log('refreshResults::', location);
 
             if (location.state && {}.hasOwnProperty.call(location.state, 'channel')) {
                 this.setState({ channelLocation: location }, function () {
@@ -136865,10 +137404,10 @@ var callApi = function callApi(_ref) {
  * creator to fetch data to consume the api
  * @param types { Array }
  * @param endpoint { Function|String }
- * @param cancelfecth { Any } variable to assign a request cancel function
+ * @param cancelFetch { Any } variable to assign a request cancel function
  * @return bound action creator
  */
-function fetchCreator(types, endpoint, cancelFecth) {
+function fetchCreator(types, endpoint, cancelFetch) {
     return function () {
         var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
         var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -136883,7 +137422,7 @@ function fetchCreator(types, endpoint, cancelFecth) {
             meta: {
                 csrftoken: csrftoken,
                 cancelToken: new CancelToken(function (c) {
-                    cancelFecth = c;
+                    cancelFetch = c;
                 })
             }
         });
@@ -137828,7 +138367,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -137912,7 +138451,7 @@ function createDiscussionComment() {
             },
             loadTypes: [resolve(actionTypes.COMMENTS_REQUEST), resolve(actionTypes.COMMENTS_SUCCESS), resolve(actionTypes.COMMENTS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_COMMENT_REQUEST), resolve(actionTypes.CREATE_COMMENT_SUCCESS), resolve(actionTypes.CREATE_COMMENT_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
     var config = _extends({}, defaultConfig, pageConfig);
@@ -138034,7 +138573,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -138133,7 +138672,7 @@ function createDiscussion() {
             },
             loadTypes: [resolve(actionTypes.DISCUSSIONS_REQUEST), resolve(actionTypes.DISCUSSIONS_SUCCESS), resolve(actionTypes.DISCUSSIONS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_DISCUSSION_REQUEST), resolve(actionTypes.CREATE_DISCUSSION_SUCCESS), resolve(actionTypes.CREATE_DISCUSSION_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
 
@@ -138277,7 +138816,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
@@ -138328,7 +138867,7 @@ var recipeShallowEvents = exports.recipeShallowEvents = (0, _paginator2.default)
             return _laroute2.default.route('api.evento.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_EVENTS_REQUEST, actionTypes.SHALLOW_EVENTS_SUCCESS, actionTypes.SHALLOW_EVENTS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -138435,7 +138974,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
         var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
@@ -138482,7 +139021,7 @@ var recipeShallowForums = exports.recipeShallowForums = (0, _paginator2.default)
             return _laroute2.default.route('api.foro.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_FORUMS_REQUEST, actionTypes.SHALLOW_FORUMS_SUCCESS, actionTypes.SHALLOW_FORUMS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -139304,10 +139843,10 @@ function actionCreators(config) {
                 var _listConfig3 = (0, _stateManagement.listConfig)(listId),
                     _listConfig3$params = _listConfig3.params,
                     endpoint = _listConfig3$params.endpoint,
-                    loadTypes = _listConfig3$params.loadTypes,
-                    cancelFecth = _listConfig3$params.cancelFecth;
-                // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
+                    loadTypes = _listConfig3$params.loadTypes;
 
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
+                // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
 
                 var _pageInfo$query = pageInfo.query,
                     page = _pageInfo$query.page,
@@ -139317,7 +139856,7 @@ function actionCreators(config) {
                 var _getState = getState(),
                     session = _getState.session;
 
-                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFecth);
+                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFetch);
 
                 return dispatch(_actionCreators.infinityAsync(fetchData({ 'csrftoken': session.csrftoken }, _extends({
                     offset: (page - 1) * pageSize,
@@ -139367,10 +139906,9 @@ function actionCreators(config) {
         showByState: function showByState(state, value) {
             var time = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
             return function (dispatch) {
-                var _listConfig5 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig5.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByState(state, value, time));
             };
@@ -139378,10 +139916,9 @@ function actionCreators(config) {
         showByStates: function showByStates(states) {
             var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             return function (dispatch) {
-                var _listConfig6 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig6.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByStates(states, time));
             };
@@ -139881,7 +140418,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume resources api
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -140104,6 +140641,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
+        // initialized: true,
         pageSize: 20
     },
     pageParams: {
@@ -140111,7 +140649,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
             return _laroute2.default.route('api.comunidad.index', params);
         },
         loadTypes: [actionTypes.ENTRIES_REQUEST, actionTypes.ENTRIES_SUCCESS, actionTypes.ENTRIES_FAILURE],
-        cancelFecth: cancelFecth
+        cancelFetch: cancelFetch
     }
 });
 function reducer() {
@@ -142556,6 +143094,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 },{"./inputmask":601}],605:[function(require,module,exports){
 module.exports={
 	"root": {
+		"deleting_text": "Eliminando...",
+		"updating_text": "Actualizando...",
 		"community": {
 			"publish_button_msg": "Crea una publicación aquí",
 			"publish_create_button": "Publicar",

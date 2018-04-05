@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { decorators } from '@orange-marmalade/paginate-this';
+import { formatMessage } from '../../init-app';
 import Misc from '../../helpers/misc';
 import { getModule } from '../../helpers/states';
 import { namedContent } from '../../helpers/redux-utils';
@@ -134,8 +135,8 @@ class Entry extends Component {
                         filterData={passData}
                     />
                 }
-                { removing && <SpinnerLoader text={`Eliminando...`} /> }
-                { updating && <SpinnerLoader text={`Actualizando...`} /> }
+                { removing && <SpinnerLoader text={formatMessage('deleting_text')} /> }
+                { updating && <SpinnerLoader text={formatMessage('updating_text')} /> }
             </article>
         );
     }

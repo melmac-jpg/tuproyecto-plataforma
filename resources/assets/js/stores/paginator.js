@@ -157,12 +157,13 @@ function actionCreators(config) {
         // dispatcher actions customize for the app
         // ----------------------------------------
         loadEntries: (pageInfo) => (dispatch, getState) => {
-            const { params:{ endpoint, loadTypes, cancelFecth } } = listConfig(listId);
-            // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
+            const { params:{ endpoint, loadTypes } } = listConfig(listId);
+            let cancelFetch = stateMap[listId].pageParams.cancelFetch;
+            // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
             const { page, pageSize, ...restQuery } = pageInfo.query;
             const { session } = getState();
 
-            const fetchData = fetchCreator(loadTypes, endpoint, cancelFecth);
+            const fetchData = fetchCreator(loadTypes, endpoint, cancelFetch);
 
             return dispatch(_actionCreators.infinityAsync(fetchData(
                 { 'csrftoken': session.csrftoken },
@@ -205,8 +206,8 @@ function actionCreators(config) {
             });
         },
         showByState: (state, value, time = 0) => (dispatch) => {
-            const { params:{ cancelFecth } } = listConfig(listId);
-            if(typeof cancelFecth === 'function' && time) cancelFecth(`Operation canceled by the user in filtering: ${listId}.`);
+            const { cancelFetch } = stateMap[listId].pageParams;
+            if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
 
             return dispatch(_actionCreators.loadByState(
                 state,
@@ -215,8 +216,8 @@ function actionCreators(config) {
             ));
         },
         showByStates: (states, time = 0) => (dispatch) => {
-            const { params:{ cancelFecth } } = listConfig(listId);
-            if(typeof cancelFecth === 'function' && time) cancelFecth(`Operation canceled by the user in filtering: ${listId}.`);
+            const { cancelFetch } = stateMap[listId].pageParams;
+            if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
 
             return dispatch(_actionCreators.loadByStates(states, time));
         }

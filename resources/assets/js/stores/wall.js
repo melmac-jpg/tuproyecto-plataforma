@@ -52,7 +52,7 @@ export const actionTypes = {
 // -----------------------------------
 // functions to consume resources api
 // -----------------------------------
-let cancelFecth = null;
+let cancelFetch = null;
 
 // ---------------
 // action creators
@@ -267,6 +267,7 @@ export const recipeEntries = createPaginator({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
+        // initialized: true,
         pageSize: 20
     },
     pageParams: {
@@ -276,7 +277,7 @@ export const recipeEntries = createPaginator({
             actionTypes.ENTRIES_SUCCESS,
             actionTypes.ENTRIES_FAILURE
         ],
-        cancelFecth
+        cancelFetch
     }
 });
 export default function reducer(state = initialState, action) {

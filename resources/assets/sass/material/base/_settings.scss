@@ -659,7 +659,7 @@ $form-label-font-color: scale-color($black, $lightness: 20%);
 $form-label-small-transform: capitalize;
 $form-label-bottom-margin: rem-calc(12); //0;
 $input-font-family: $font-family-sanfrancisco;
-$input-font-color: $oil !important;
+$input-font-color: $oil;
 $input-font-size: rem-calc(14);
 $input-bg-color: $white;
 $input-focus-bg-color: scale-color($white, $lightness: -2%);

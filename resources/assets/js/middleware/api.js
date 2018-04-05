@@ -53,10 +53,10 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
  * creator to fetch data to consume the api
  * @param types { Array }
  * @param endpoint { Function|String }
- * @param cancelfecth { Any } variable to assign a request cancel function
+ * @param cancelFetch { Any } variable to assign a request cancel function
  * @return bound action creator
  */
-export function fetchCreator(types, endpoint, cancelFecth) {
+export function fetchCreator(types, endpoint, cancelFetch) {
     return (data = {}, params = {}) => {
         const { csrftoken, ...restData } = data;
 
@@ -68,7 +68,7 @@ export function fetchCreator(types, endpoint, cancelFecth) {
                 meta: {
                     csrftoken,
                     cancelToken: new CancelToken(c => {
-                        cancelFecth = c;
+                        cancelFetch = c;
                     })
                 }
             }
