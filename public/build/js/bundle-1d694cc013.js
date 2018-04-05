@@ -113565,15 +113565,190 @@ var renderer = {
     }
 };
 
-var editor = renderer.create('<div class="note-editor note-frame panel"/>');
-var toolbar = renderer.create('<div class="note-toolbar-wrapper panel-default"><div class="note-toolbar panel-heading" role="toolbar"></div></div>');
+var TooltipUI = /** @class */ (function () {
+    function TooltipUI($node, options) {
+        this.$node = $node;
+        this.options = $.extend({}, {
+            title: '',
+            target: options.container,
+            trigger: 'hover focus',
+            placement: 'bottom'
+        }, options);
+        // create tooltip node
+        this.$tooltip = $([
+            '<div class="note-tooltip in">',
+            '  <div class="note-tooltip-arrow"/>',
+            '  <div class="note-tooltip-content"/>',
+            '</div>'
+        ].join(''));
+        // define event
+        if (this.options.trigger !== 'manual') {
+            var showCallback_1 = this.show.bind(this);
+            var hideCallback_1 = this.hide.bind(this);
+            var toggleCallback_1 = this.toggle.bind(this);
+            this.options.trigger.split(' ').forEach(function (eventName) {
+                if (eventName === 'hover') {
+                    $node.off('mouseenter mouseleave');
+                    $node.on('mouseenter', showCallback_1).on('mouseleave', hideCallback_1);
+                }
+                else if (eventName === 'click') {
+                    $node.on('click', toggleCallback_1);
+                }
+                else if (eventName === 'focus') {
+                    $node.on('focus', showCallback_1).on('blur', hideCallback_1);
+                }
+            });
+        }
+    }
+    TooltipUI.prototype.show = function () {
+        var $node = this.$node;
+        var offset = $node.offset();
+        var $tooltip = this.$tooltip;
+        var title = this.options.title || $node.attr('title') || $node.data('title');
+        var placement = this.options.placement || $node.data('placement');
+        $tooltip.addClass(placement);
+        $tooltip.addClass('in');
+        $tooltip.find('.note-tooltip-content').text(title);
+        $tooltip.appendTo(this.options.target);
+        var nodeWidth = $node.outerWidth();
+        var nodeHeight = $node.outerHeight();
+        var tooltipWidth = $tooltip.outerWidth();
+        var tooltipHeight = $tooltip.outerHeight();
+        if (placement === 'bottom') {
+            $tooltip.css({
+                top: offset.top + nodeHeight,
+                left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+            });
+        }
+        else if (placement === 'top') {
+            $tooltip.css({
+                top: offset.top - tooltipHeight,
+                left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+            });
+        }
+        else if (placement === 'left') {
+            $tooltip.css({
+                top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+                left: offset.left - tooltipWidth
+            });
+        }
+        else if (placement === 'right') {
+            $tooltip.css({
+                top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+                left: offset.left + nodeWidth
+            });
+        }
+    };
+    TooltipUI.prototype.hide = function () {
+        this.$tooltip.removeClass('in');
+        this.$tooltip.remove();
+    };
+    TooltipUI.prototype.toggle = function () {
+        if (this.$tooltip.hasClass('in')) {
+            this.hide();
+        }
+        else {
+            this.show();
+        }
+    };
+    return TooltipUI;
+}());
+
+var DropdownUI = /** @class */ (function () {
+    function DropdownUI($node, options) {
+        this.$button = $node;
+        this.options = $.extend({}, {
+            target: options.container
+        }, options);
+        this.setEvent();
+    }
+    DropdownUI.prototype.setEvent = function () {
+        this.$button.on('click', this.toggle.bind(this));
+    };
+    DropdownUI.prototype.clear = function () {
+        var $parent = $('.note-btn-group.open');
+        $parent.find('.note-btn.active').removeClass('active');
+        $parent.removeClass('open');
+    };
+    DropdownUI.prototype.show = function () {
+        this.$button.addClass('active');
+        this.$button.parent().addClass('open');
+        var $dropdown = this.$button.next();
+        var offset = $dropdown.offset();
+        var width = $dropdown.outerWidth();
+        var windowWidth = $(window).width();
+        var targetMarginRight = parseFloat($(this.options.target).css('margin-right'));
+        if (offset.left + width > windowWidth - targetMarginRight) {
+            $dropdown.css('margin-left', windowWidth - targetMarginRight - (offset.left + width));
+        }
+        else {
+            $dropdown.css('margin-left', '');
+        }
+    };
+    DropdownUI.prototype.hide = function () {
+        this.$button.removeClass('active');
+        this.$button.parent().removeClass('open');
+    };
+    DropdownUI.prototype.toggle = function () {
+        var isOpened = this.$button.parent().hasClass('open');
+        this.clear();
+        if (isOpened) {
+            this.hide();
+        }
+        else {
+            this.show();
+        }
+    };
+    return DropdownUI;
+}());
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('.note-btn-group').length) {
+        $('.note-btn-group.open').removeClass('open');
+    }
+});
+$(document).on('click.note-dropdown-menu', function (e) {
+    $(e.target).closest('.note-dropdown-menu').parent().removeClass('open');
+});
+
+var ModalUI = /** @class */ (function () {
+    function ModalUI($node, options) {
+        this.options = $.extend({}, {
+            target: options.container || 'body'
+        }, options);
+        this.$modal = $node;
+        this.$backdrop = $('<div class="note-modal-backdrop" />');
+    }
+    ModalUI.prototype.show = function () {
+        if (this.options.target === 'body') {
+            this.$backdrop.css('position', 'fixed');
+            this.$modal.css('position', 'fixed');
+        }
+        else {
+            this.$backdrop.css('position', 'absolute');
+            this.$modal.css('position', 'absolute');
+        }
+        this.$backdrop.appendTo(this.options.target).show();
+        this.$modal.appendTo(this.options.target).addClass('open').show();
+        this.$modal.trigger('note.modal.show');
+        this.$modal.off('click', '.close').on('click', '.close', this.hide.bind(this));
+    };
+    ModalUI.prototype.hide = function () {
+        this.$modal.removeClass('open').hide();
+        this.$backdrop.hide();
+        this.$modal.trigger('note.modal.hide');
+    };
+    return ModalUI;
+}());
+
+var editor = renderer.create('<div class="note-editor note-frame"/>');
+var toolbar = renderer.create('<div class="note-toolbar" role="toolbar"/>');
 var editingArea = renderer.create('<div class="note-editing-area"/>');
 var codable = renderer.create('<textarea class="note-codable" role="textbox" aria-multiline="true"/>');
 var editable = renderer.create('<div class="note-editable" contentEditable="true" role="textbox" aria-multiline="true"/>');
 var statusbar = renderer.create([
-    '<output class="note-status-output" aria-live="polite"/>',
-    '<div class="note-statusbar" role="status">',
-    '  <div class="note-resizebar" role="seperator" aria-orientation="horizontal" aria-label="Resize">',
+    '<output class="note-status-output" role="status" aria-live="polite"/>',
+    '<div class="note-statusbar" role="resize">',
+    '  <div class="note-resizebar" role="seperator" aria-orientation="horizontal" aria-label="resize">',
     '    <div class="note-icon-bar"/>',
     '    <div class="note-icon-bar"/>',
     '    <div class="note-icon-bar"/>',
@@ -113582,32 +113757,205 @@ var statusbar = renderer.create([
 ].join(''));
 var airEditor = renderer.create('<div class="note-editor"/>');
 var airEditable = renderer.create([
-    '  <output class="note-status-output" aria-live="polite"/>',
+    '<output class="note-status-output" role="status" aria-live="polite"/>',
     '<div class="note-editable" contentEditable="true" role="textbox" aria-multiline="true"/>'
 ].join(''));
-var buttonGroup = renderer.create('<div class="note-btn-group btn-group">');
-var dropdown = renderer.create('<ul class="dropdown-menu" role="list">', function ($node, options) {
-    var markup = $$1.isArray(options.items) ? options.items.map(function (item) {
+var buttonGroup = renderer.create('<div class="note-btn-group">');
+var button = renderer.create('<button type="button" class="note-btn" role="button" tabindex="-1">', function ($node, options) {
+    // set button type
+    if (options && options.tooltip) {
+        $node.attr({
+            'aria-label': options.tooltip
+        });
+        $node.data('_lite_tooltip', new TooltipUI($node, {
+            title: options.tooltip,
+            container: options.container
+        }));
+    }
+    if (options.contents) {
+        $node.html(options.contents);
+    }
+    if (options && options.data && options.data.toggle === 'dropdown') {
+        $node.data('_lite_dropdown', new DropdownUI($node, {
+            container: options.container
+        }));
+    }
+});
+var dropdown = renderer.create('<div class="note-dropdown-menu" role="list">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
         var value = (typeof item === 'string') ? item : (item.value || '');
         var content = options.template ? options.template(item) : item;
-        var option = (typeof item === 'object') ? item.option : undefined;
-        var dataValue = 'data-value="' + value + '"';
-        var dataOption = (option !== undefined) ? ' data-option="' + option + '"' : '';
-        return '<li role="listitem" aria-label="' + item + '"><a href="#" ' + (dataValue + dataOption) + '>' + content + '</a></li>';
-    }).join('') : options.items;
+        var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '" role="listitem" aria-label="' + item + '"></a>');
+        $temp.html(content).data('item', item);
+        return $temp;
+    }) : options.items;
     $node.html(markup).attr({ 'aria-label': options.title });
+    $node.on('click', '> .note-dropdown-item', function (e) {
+        var $a = $(this);
+        var item = $a.data('item');
+        var value = $a.data('value');
+        if (item.click) {
+            item.click($a);
+        }
+        else if (options.itemClick) {
+            options.itemClick(e, item, value);
+        }
+    });
+});
+var dropdownCheck = renderer.create('<div class="note-dropdown-menu note-check" role="list">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
+        var value = (typeof item === 'string') ? item : (item.value || '');
+        var content = options.template ? options.template(item) : item;
+        var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '" role="listitem" aria-label="' + item + '"></a>');
+        $temp.html([icon(options.checkClassName), ' ', content]).data('item', item);
+        return $temp;
+    }) : options.items;
+    $node.html(markup).attr({ 'aria-label': options.title });
+    $node.on('click', '> .note-dropdown-item', function (e) {
+        var $a = $(this);
+        var item = $a.data('item');
+        var value = $a.data('value');
+        if (item.click) {
+            item.click($a);
+        }
+        else if (options.itemClick) {
+            options.itemClick(e, item, value);
+        }
+    });
 });
 var dropdownButtonContents = function (contents, options) {
     return contents + ' ' + icon(options.icons.caret, 'span');
 };
-var dropdownCheck = renderer.create('<ul class="dropdown-menu note-check" role="list">', function ($node, options) {
-    var markup = $$1.isArray(options.items) ? options.items.map(function (item) {
-        var value = (typeof item === 'string') ? item : (item.value || '');
-        var content = options.template ? options.template(item) : item;
-        return '<li role="listitem" aria-label="' + item + '"><a href="#" data-value="' + value + '">' + icon(options.checkClassName) + ' ' + content + '</a></li>';
-    }).join('') : options.items;
-    $node.html(markup).attr({ 'aria-label': options.title });
-});
+var dropdownButton = function (opt, callback) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown({
+            className: opt.className,
+            items: opt.items,
+            template: opt.template,
+            itemClick: opt.itemClick
+        })
+    ], { callback: callback }).render();
+};
+var dropdownCheckButton = function (opt, callback) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdownCheck({
+            className: opt.className,
+            checkClassName: opt.checkClassName,
+            items: opt.items,
+            template: opt.template,
+            itemClick: opt.itemClick
+        })
+    ], { callback: callback }).render();
+};
+var paragraphDropdownButton = function (opt) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown([
+            buttonGroup({
+                className: 'note-align',
+                children: opt.items[0]
+            }),
+            buttonGroup({
+                className: 'note-list',
+                children: opt.items[1]
+            })
+        ])
+    ]).render();
+};
+var tableMoveHandler = function (event, col, row) {
+    var PX_PER_EM = 18;
+    var $picker = $(event.target.parentNode); // target is mousecatcher
+    var $dimensionDisplay = $picker.next();
+    var $catcher = $picker.find('.note-dimension-picker-mousecatcher');
+    var $highlighted = $picker.find('.note-dimension-picker-highlighted');
+    var $unhighlighted = $picker.find('.note-dimension-picker-unhighlighted');
+    var posOffset;
+    // HTML5 with jQuery - e.offsetX is undefined in Firefox
+    if (event.offsetX === undefined) {
+        var posCatcher = $(event.target).offset();
+        posOffset = {
+            x: event.pageX - posCatcher.left,
+            y: event.pageY - posCatcher.top
+        };
+    }
+    else {
+        posOffset = {
+            x: event.offsetX,
+            y: event.offsetY
+        };
+    }
+    var dim = {
+        c: Math.ceil(posOffset.x / PX_PER_EM) || 1,
+        r: Math.ceil(posOffset.y / PX_PER_EM) || 1
+    };
+    $highlighted.css({ width: dim.c + 'em', height: dim.r + 'em' });
+    $catcher.data('value', dim.c + 'x' + dim.r);
+    if (dim.c > 3 && dim.c < col) {
+        $unhighlighted.css({ width: dim.c + 1 + 'em' });
+    }
+    if (dim.r > 3 && dim.r < row) {
+        $unhighlighted.css({ height: dim.r + 1 + 'em' });
+    }
+    $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+};
+var tableDropdownButton = function (opt) {
+    return buttonGroup([
+        button({
+            className: 'dropdown-toggle',
+            contents: opt.title + ' ' + icon('note-icon-caret'),
+            tooltip: opt.tooltip,
+            data: {
+                toggle: 'dropdown'
+            }
+        }),
+        dropdown({
+            className: 'note-table',
+            items: [
+                '<div class="note-dimension-picker">',
+                '  <div class="note-dimension-picker-mousecatcher" data-event="insertTable" data-value="1x1"/>',
+                '  <div class="note-dimension-picker-highlighted"/>',
+                '  <div class="note-dimension-picker-unhighlighted"/>',
+                '</div>',
+                '<div class="note-dimension-display">1 x 1</div>'
+            ].join('')
+        })
+    ], {
+        callback: function ($node) {
+            var $catcher = $node.find('.note-dimension-picker-mousecatcher');
+            $catcher.css({
+                width: opt.col + 'em',
+                height: opt.row + 'em'
+            })
+                .mousedown(opt.itemClick)
+                .mousemove(function (e) {
+                tableMoveHandler(e, opt.col, opt.row);
+            });
+        }
+    }).render();
+};
 var palette = renderer.create('<div class="note-color-palette"/>', function ($node, options) {
     var contents = [];
     for (var row = 0, rowSize = options.colors.length; row < rowSize; row++) {
@@ -113619,7 +113967,7 @@ var palette = renderer.create('<div class="note-color-palette"/>', function ($no
             var color = colors[col];
             var colorName = colorsName[col];
             buttons.push([
-                '<button type="button" class="note-color-btn"',
+                '<button type="button" class="note-btn note-color-btn"',
                 'style="background-color:', color, '" ',
                 'data-event="', eventName, '" ',
                 'data-value="', color, '" ',
@@ -113631,15 +113979,105 @@ var palette = renderer.create('<div class="note-color-palette"/>', function ($no
         contents.push('<div class="note-color-row">' + buttons.join('') + '</div>');
     }
     $node.html(contents.join(''));
-    if (options.tooltip) {
-        $node.find('.note-color-btn').tooltip({
-            container: options.container,
-            trigger: 'hover',
-            placement: 'bottom'
-        });
-    }
+    $node.find('.note-color-btn').each(function () {
+        $(this).data('_lite_tooltip', new TooltipUI($(this), {
+            container: options.container
+        }));
+    });
 });
-var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-1" role="dialog"/>', function ($node, options) {
+var colorDropdownButton = function (opt, type) {
+    return buttonGroup({
+        className: 'note-color',
+        children: [
+            button({
+                className: 'note-current-color-button',
+                contents: opt.title,
+                tooltip: opt.lang.color.recent,
+                click: opt.currentClick,
+                callback: function ($button) {
+                    var $recentColor = $button.find('.note-recent-color');
+                    if (type !== 'foreColor') {
+                        $recentColor.css('background-color', '#FFFF00');
+                        $button.attr('data-backColor', '#FFFF00');
+                    }
+                }
+            }),
+            button({
+                className: 'dropdown-toggle',
+                contents: icon('note-icon-caret'),
+                tooltip: opt.lang.color.more,
+                data: {
+                    toggle: 'dropdown'
+                }
+            }),
+            dropdown({
+                items: [
+                    '<div>',
+                    '<div class="note-btn-group btn-background-color">',
+                    '  <div class="note-palette-title">' + opt.lang.color.background + '</div>',
+                    '  <div>',
+                    '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+                        ' data-event="backColor" data-value="inherit">',
+                    opt.lang.color.transparent,
+                    '    </button>',
+                    '  </div>',
+                    '  <div class="note-holder" data-event="backColor"/>',
+                    '</div>',
+                    '<div class="note-btn-group btn-foreground-color">',
+                    '  <div class="note-palette-title">' + opt.lang.color.foreground + '</div>',
+                    '  <div>',
+                    '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+                        ' data-event="removeFormat" data-value="foreColor">',
+                    opt.lang.color.resetToDefault,
+                    '    </button>',
+                    '  </div>',
+                    '  <div class="note-holder" data-event="foreColor"/>',
+                    '</div>',
+                    '</div>'
+                ].join(''),
+                callback: function ($dropdown) {
+                    $dropdown.find('.note-holder').each(function () {
+                        var $holder = $(this);
+                        $holder.append(palette({
+                            colors: opt.colors,
+                            eventName: $holder.data('event')
+                        }).render());
+                    });
+                    if (type === 'fore') {
+                        $dropdown.find('.btn-background-color').hide();
+                        $dropdown.css({ 'min-width': '210px' });
+                    }
+                    else if (type === 'back') {
+                        $dropdown.find('.btn-foreground-color').hide();
+                        $dropdown.css({ 'min-width': '210px' });
+                    }
+                },
+                click: function (event) {
+                    var $button = $(event.target);
+                    var eventName = $button.data('event');
+                    var value = $button.data('value');
+                    if (eventName && value) {
+                        var key = eventName === 'backColor' ? 'background-color' : 'color';
+                        var $color = $button.closest('.note-color').find('.note-recent-color');
+                        var $currentButton = $button.closest('.note-color').find('.note-current-color-button');
+                        $color.css(key, value);
+                        $currentButton.attr('data-' + eventName, value);
+                        if (type === 'fore') {
+                            opt.itemClick('foreColor', value);
+                        }
+                        else if (type === 'back') {
+                            opt.itemClick('backColor', value);
+                        }
+                        else {
+                            opt.itemClick(eventName, value);
+                        }
+                    }
+                }
+            })
+        ]
+    }).render();
+};
+var dialog = renderer.create('<div class="note-modal" aria-hidden="false" tabindex="-1" role="dialog"/>', function ($node, options) {
     if (options.fade) {
         $node.addClass('fade');
     }
@@ -113647,30 +114085,97 @@ var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-
         'aria-label': options.title
     });
     $node.html([
-        '<div class="modal-dialog">',
-        '  <div class="modal-content">',
+        '  <div class="note-modal-content">',
         (options.title
-            ? '    <div class="modal-header">' +
-                '      <button type="button" class="close" data-dismiss="modal" aria-label="Close" aria-hidden="true">&times;</button>' +
-                '      <h4 class="modal-title">' + options.title + '</h4>' +
+            ? '    <div class="note-modal-header">' +
+                '      <button type="button" class="close" aria-label="Close" aria-hidden="true"><i class="note-icon-close"></i></button>' +
+                '      <h4 class="note-modal-title">' + options.title + '</h4>' +
                 '    </div>' : ''),
-        '    <div class="modal-body">' + options.body + '</div>',
+        '    <div class="note-modal-body">' + options.body + '</div>',
         (options.footer
-            ? '    <div class="modal-footer">' + options.footer + '</div>' : ''),
-        '  </div>',
-        '</div>'
+            ? '    <div class="note-modal-footer">' + options.footer + '</div>' : ''),
+        '  </div>'
     ].join(''));
+    $node.data('modal', new ModalUI($node, options));
 });
+var videoDialog = function (opt) {
+    var body = '<div class="note-form-group">' +
+        '<label class="note-form-label">' +
+        opt.lang.video.url + ' <small class="text-muted">' +
+        opt.lang.video.providers + '</small>' +
+        '</label>' +
+        '<input class="note-video-url note-input" type="text" />' +
+        '</div>';
+    var footer = [
+        '<button type="button" href="#" class="note-btn note-btn-primary note-video-btn disabled" disabled>',
+        opt.lang.video.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        title: opt.lang.video.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
+var imageDialog = function (opt) {
+    var body = '<div class="note-form-group note-group-select-from-files">' +
+        '<label class="note-form-label">' + opt.lang.image.selectFromFiles + '</label>' +
+        '<input class="note-note-image-input note-input" type="file" name="files" accept="image/*" multiple="multiple" />' +
+        opt.imageLimitation +
+        '</div>' +
+        '<div class="note-form-group" style="overflow:auto;">' +
+        '<label class="note-form-label">' + opt.lang.image.url + '</label>' +
+        '<input class="note-image-url note-input" type="text" />' +
+        '</div>';
+    var footer = [
+        '<button href="#" type="button" class="note-btn note-btn-primary note-btn-large note-image-btn disabled" disabled>',
+        opt.lang.image.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        title: opt.lang.image.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
+var linkDialog = function (opt) {
+    var body = '<div class="note-form-group">' +
+        '<label class="note-form-label">' + opt.lang.link.textToDisplay + '</label>' +
+        '<input class="note-link-text note-input" type="text" />' +
+        '</div>' +
+        '<div class="note-form-group">' +
+        '<label class="note-form-label">' + opt.lang.link.url + '</label>' +
+        '<input class="note-link-url note-input" type="text" value="http://" />' +
+        '</div>' +
+        (!opt.disableLinkTarget
+            ? '<div class="checkbox">' +
+                '<label>' + '<input type="checkbox" checked> ' + opt.lang.link.openInNewWindow + '</label>' +
+                '</div>' : '');
+    var footer = [
+        '<button href="#" type="button" class="note-btn note-btn-primary note-link-btn disabled" disabled>',
+        opt.lang.link.insert,
+        '</button>'
+    ].join('');
+    return dialog({
+        className: 'link-dialog',
+        title: opt.lang.link.insert,
+        fade: opt.fade,
+        body: body,
+        footer: footer
+    }).render();
+};
 var popover = renderer.create([
-    '<div class="note-popover popover in">',
-    '  <div class="arrow"/>',
-    '  <div class="popover-content note-children-container"/>',
+    '<div class="note-popover bottom">',
+    '  <div class="note-popover-arrow"/>',
+    '  <div class="note-popover-content note-children-container"/>',
     '</div>'
 ].join(''), function ($node, options) {
     var direction = typeof options.direction !== 'undefined' ? options.direction : 'bottom';
-    $node.addClass(direction);
+    $node.addClass(direction).hide();
     if (options.hideArrow) {
-        $node.find('.arrow').hide();
+        $node.find('.note-popover-arrow').hide();
     }
 });
 var checkbox = renderer.create('<div class="checkbox"></div>', function ($node, options) {
@@ -113697,29 +114202,23 @@ var ui = {
     airEditor: airEditor,
     airEditable: airEditable,
     buttonGroup: buttonGroup,
+    button: button,
     dropdown: dropdown,
-    dropdownButtonContents: dropdownButtonContents,
     dropdownCheck: dropdownCheck,
+    dropdownButton: dropdownButton,
+    dropdownButtonContents: dropdownButtonContents,
+    dropdownCheckButton: dropdownCheckButton,
+    paragraphDropdownButton: paragraphDropdownButton,
+    tableDropdownButton: tableDropdownButton,
+    colorDropdownButton: colorDropdownButton,
     palette: palette,
     dialog: dialog,
+    videoDialog: videoDialog,
+    imageDialog: imageDialog,
+    linkDialog: linkDialog,
     popover: popover,
     checkbox: checkbox,
     icon: icon,
-    options: {},
-    button: function ($node, options) {
-        return renderer.create('<button type="button" class="note-btn btn btn-default btn-sm" role="button" tabindex="-1">', function ($node, options) {
-            if (options && options.tooltip) {
-                $node.attr({
-                    title: options.tooltip,
-                    'aria-label': options.tooltip
-                }).tooltip({
-                    container: options.container,
-                    trigger: 'hover',
-                    placement: 'bottom'
-                });
-            }
-        })($node, options);
-    },
     toggleBtn: function ($btn, isEnable) {
         $btn.toggleClass('disabled', !isEnable);
         $btn.attr('disabled', !isEnable);
@@ -113727,17 +114226,39 @@ var ui = {
     toggleBtnActive: function ($btn, isActive) {
         $btn.toggleClass('active', isActive);
     },
+    check: function ($dom, value) {
+        $dom.find('.checked').removeClass('checked');
+        $dom.find('[data-value="' + value + '"]').addClass('checked');
+    },
     onDialogShown: function ($dialog, handler) {
-        $dialog.one('shown.bs.modal', handler);
+        $dialog.one('note.modal.show', handler);
     },
     onDialogHidden: function ($dialog, handler) {
-        $dialog.one('hidden.bs.modal', handler);
+        $dialog.one('note.modal.hide', handler);
     },
     showDialog: function ($dialog) {
-        $dialog.modal('show');
+        $dialog.data('modal').show();
     },
     hideDialog: function ($dialog) {
-        $dialog.modal('hide');
+        $dialog.data('modal').hide();
+    },
+    /**
+     * get popover content area
+     *
+     * @param $popover
+     * @returns {*}
+     */
+    getPopoverContent: function ($popover) {
+        return $popover.find('.note-popover-content');
+    },
+    /**
+     * get dialog's body area
+     *
+     * @param $dialog
+     * @returns {*}
+     */
+    getDialogBody: function ($dialog) {
+        return $dialog.find('.note-modal-body');
     },
     createLayout: function ($note, options) {
         var $editor = (options.airMode ? ui.airEditor([
@@ -113766,8 +114287,266 @@ var ui = {
     removeLayout: function ($note, layoutInfo) {
         $note.html(layoutInfo.editable.html());
         layoutInfo.editor.remove();
+        $note.off('summernote'); // remove summernote custom event
         $note.show();
     }
+};
+
+$$1.summernote = $$1.summernote || {
+    lang: {}
+};
+$$1.extend($$1.summernote.lang, {
+    'en-US': {
+        font: {
+            bold: 'Bold',
+            italic: 'Italic',
+            underline: 'Underline',
+            clear: 'Remove Font Style',
+            height: 'Line Height',
+            name: 'Font Family',
+            strikethrough: 'Strikethrough',
+            subscript: 'Subscript',
+            superscript: 'Superscript',
+            size: 'Font Size'
+        },
+        image: {
+            image: 'Picture',
+            insert: 'Insert Image',
+            resizeFull: 'Resize Full',
+            resizeHalf: 'Resize Half',
+            resizeQuarter: 'Resize Quarter',
+            floatLeft: 'Float Left',
+            floatRight: 'Float Right',
+            floatNone: 'Float None',
+            shapeRounded: 'Shape: Rounded',
+            shapeCircle: 'Shape: Circle',
+            shapeThumbnail: 'Shape: Thumbnail',
+            shapeNone: 'Shape: None',
+            dragImageHere: 'Drag image or text here',
+            dropImage: 'Drop image or Text',
+            selectFromFiles: 'Select from files',
+            maximumFileSize: 'Maximum file size',
+            maximumFileSizeError: 'Maximum file size exceeded.',
+            url: 'Image URL',
+            remove: 'Remove Image',
+            original: 'Original'
+        },
+        video: {
+            video: 'Video',
+            videoLink: 'Video Link',
+            insert: 'Insert Video',
+            url: 'Video URL',
+            providers: '(YouTube, Vimeo, Vine, Instagram, DailyMotion or Youku)'
+        },
+        link: {
+            link: 'Link',
+            insert: 'Insert Link',
+            unlink: 'Unlink',
+            edit: 'Edit',
+            textToDisplay: 'Text to display',
+            url: 'To what URL should this link go?',
+            openInNewWindow: 'Open in new window'
+        },
+        table: {
+            table: 'Table',
+            addRowAbove: 'Add row above',
+            addRowBelow: 'Add row below',
+            addColLeft: 'Add column left',
+            addColRight: 'Add column right',
+            delRow: 'Delete row',
+            delCol: 'Delete column',
+            delTable: 'Delete table'
+        },
+        hr: {
+            insert: 'Insert Horizontal Rule'
+        },
+        style: {
+            style: 'Style',
+            p: 'Normal',
+            blockquote: 'Quote',
+            pre: 'Code',
+            h1: 'Header 1',
+            h2: 'Header 2',
+            h3: 'Header 3',
+            h4: 'Header 4',
+            h5: 'Header 5',
+            h6: 'Header 6'
+        },
+        lists: {
+            unordered: 'Unordered list',
+            ordered: 'Ordered list'
+        },
+        options: {
+            help: 'Help',
+            fullscreen: 'Full Screen',
+            codeview: 'Code View'
+        },
+        paragraph: {
+            paragraph: 'Paragraph',
+            outdent: 'Outdent',
+            indent: 'Indent',
+            left: 'Align left',
+            center: 'Align center',
+            right: 'Align right',
+            justify: 'Justify full'
+        },
+        color: {
+            recent: 'Recent Color',
+            more: 'More Color',
+            background: 'Background Color',
+            foreground: 'Foreground Color',
+            transparent: 'Transparent',
+            setTransparent: 'Set transparent',
+            reset: 'Reset',
+            resetToDefault: 'Reset to default'
+        },
+        shortcut: {
+            shortcuts: 'Keyboard shortcuts',
+            close: 'Close',
+            textFormatting: 'Text formatting',
+            action: 'Action',
+            paragraphFormatting: 'Paragraph formatting',
+            documentStyle: 'Document Style',
+            extraKeys: 'Extra keys'
+        },
+        help: {
+            'insertParagraph': 'Insert Paragraph',
+            'undo': 'Undoes the last command',
+            'redo': 'Redoes the last command',
+            'tab': 'Tab',
+            'untab': 'Untab',
+            'bold': 'Set a bold style',
+            'italic': 'Set a italic style',
+            'underline': 'Set a underline style',
+            'strikethrough': 'Set a strikethrough style',
+            'removeFormat': 'Clean a style',
+            'justifyLeft': 'Set left align',
+            'justifyCenter': 'Set center align',
+            'justifyRight': 'Set right align',
+            'justifyFull': 'Set full align',
+            'insertUnorderedList': 'Toggle unordered list',
+            'insertOrderedList': 'Toggle ordered list',
+            'outdent': 'Outdent on current paragraph',
+            'indent': 'Indent on current paragraph',
+            'formatPara': 'Change current block\'s format as a paragraph(P tag)',
+            'formatH1': 'Change current block\'s format as H1',
+            'formatH2': 'Change current block\'s format as H2',
+            'formatH3': 'Change current block\'s format as H3',
+            'formatH4': 'Change current block\'s format as H4',
+            'formatH5': 'Change current block\'s format as H5',
+            'formatH6': 'Change current block\'s format as H6',
+            'insertHorizontalRule': 'Insert horizontal rule',
+            'linkDialog.show': 'Show Link Dialog'
+        },
+        history: {
+            undo: 'Undo',
+            redo: 'Redo'
+        },
+        specialChar: {
+            specialChar: 'SPECIAL CHARACTERS',
+            select: 'Select Special characters'
+        }
+    }
+});
+
+var isSupportAmd = typeof define === 'function' && define.amd; // eslint-disable-line
+/**
+ * returns whether font is installed or not.
+ *
+ * @param {String} fontName
+ * @return {Boolean}
+ */
+function isFontInstalled(fontName) {
+    var testFontName = fontName === 'Comic Sans MS' ? 'Courier New' : 'Comic Sans MS';
+    var $tester = $$1('<div>').css({
+        position: 'absolute',
+        left: '-9999px',
+        top: '-9999px',
+        fontSize: '200px'
+    }).text('mmmmmmmmmwwwwwww').appendTo(document.body);
+    var originalWidth = $tester.css('fontFamily', testFontName).width();
+    var width = $tester.css('fontFamily', fontName + ',' + testFontName).width();
+    $tester.remove();
+    return originalWidth !== width;
+}
+var userAgent = navigator.userAgent;
+var isMSIE = /MSIE|Trident/i.test(userAgent);
+var browserVersion;
+if (isMSIE) {
+    var matches = /MSIE (\d+[.]\d+)/.exec(userAgent);
+    if (matches) {
+        browserVersion = parseFloat(matches[1]);
+    }
+    matches = /Trident\/.*rv:([0-9]{1,}[.0-9]{0,})/.exec(userAgent);
+    if (matches) {
+        browserVersion = parseFloat(matches[1]);
+    }
+}
+var isEdge = /Edge\/\d+/.test(userAgent);
+var hasCodeMirror = !!window.CodeMirror;
+if (!hasCodeMirror && isSupportAmd) {
+    // Webpack
+    if (typeof __webpack_require__ === 'function') {
+        try {
+            // If CodeMirror can't be resolved, `require.resolve` will throw an
+            // exception and `hasCodeMirror` won't be set to `true`.
+            require.resolve('codemirror');
+            hasCodeMirror = true;
+        }
+        catch (e) {
+            // do nothing
+        }
+    }
+    else if (typeof require !== 'undefined') {
+        // Browserify
+        if (typeof require.resolve !== 'undefined') {
+            try {
+                // If CodeMirror can't be resolved, `require.resolve` will throw an
+                // exception and `hasCodeMirror` won't be set to `true`.
+                require.resolve('codemirror');
+                hasCodeMirror = true;
+            }
+            catch (e) {
+                // do nothing
+            }
+            // Almond/Require
+        }
+        else if (typeof require.specified !== 'undefined') {
+            hasCodeMirror = require.specified('codemirror');
+        }
+    }
+}
+var isSupportTouch = (('ontouchstart' in window) ||
+    (navigator.MaxTouchPoints > 0) ||
+    (navigator.msMaxTouchPoints > 0));
+// [workaround] IE doesn't have input events for contentEditable
+// - see: https://goo.gl/4bfIvA
+var inputEventName = (isMSIE || isEdge) ? 'DOMCharacterDataModified DOMSubtreeModified DOMNodeInserted' : 'input';
+/**
+ * @class core.env
+ *
+ * Object which check platform and agent
+ *
+ * @singleton
+ * @alternateClassName env
+ */
+var env = {
+    isMac: navigator.appVersion.indexOf('Mac') > -1,
+    isMSIE: isMSIE,
+    isEdge: isEdge,
+    isFF: !isEdge && /firefox/i.test(userAgent),
+    isPhantom: /PhantomJS/i.test(userAgent),
+    isWebkit: !isEdge && /webkit/i.test(userAgent),
+    isChrome: !isEdge && /chrome/i.test(userAgent),
+    isSafari: !isEdge && /safari/i.test(userAgent),
+    browserVersion: browserVersion,
+    jqueryVersion: parseFloat($$1.fn.jquery),
+    isSupportAmd: isSupportAmd,
+    isSupportTouch: isSupportTouch,
+    hasCodeMirror: hasCodeMirror,
+    isFontInstalled: isFontInstalled,
+    isW3CRangeSupport: !!document.createRange,
+    inputEventName: inputEventName
 };
 
 /**
@@ -114013,7 +114792,7 @@ function from(collection) {
 /**
  * returns whether list is empty or not
  */
-function isEmpty$1(array) {
+function isEmpty(array) {
     return !array || !array.length;
 }
 /**
@@ -114110,110 +114889,95 @@ var lists = {
     all: all,
     sum: sum,
     from: from,
-    isEmpty: isEmpty$1,
+    isEmpty: isEmpty,
     clusterBy: clusterBy,
     compact: compact,
     unique: unique
 };
 
-var isSupportAmd = typeof define === 'function' && define.amd; // eslint-disable-line
+var KEY_MAP = {
+    'BACKSPACE': 8,
+    'TAB': 9,
+    'ENTER': 13,
+    'SPACE': 32,
+    'DELETE': 46,
+    // Arrow
+    'LEFT': 37,
+    'UP': 38,
+    'RIGHT': 39,
+    'DOWN': 40,
+    // Number: 0-9
+    'NUM0': 48,
+    'NUM1': 49,
+    'NUM2': 50,
+    'NUM3': 51,
+    'NUM4': 52,
+    'NUM5': 53,
+    'NUM6': 54,
+    'NUM7': 55,
+    'NUM8': 56,
+    // Alphabet: a-z
+    'B': 66,
+    'E': 69,
+    'I': 73,
+    'J': 74,
+    'K': 75,
+    'L': 76,
+    'R': 82,
+    'S': 83,
+    'U': 85,
+    'V': 86,
+    'Y': 89,
+    'Z': 90,
+    'SLASH': 191,
+    'LEFTBRACKET': 219,
+    'BACKSLASH': 220,
+    'RIGHTBRACKET': 221
+};
 /**
- * returns whether font is installed or not.
+ * @class core.key
  *
- * @param {String} fontName
- * @return {Boolean}
- */
-function isFontInstalled(fontName) {
-    var testFontName = fontName === 'Comic Sans MS' ? 'Courier New' : 'Comic Sans MS';
-    var $tester = $$1('<div>').css({
-        position: 'absolute',
-        left: '-9999px',
-        top: '-9999px',
-        fontSize: '200px'
-    }).text('mmmmmmmmmwwwwwww').appendTo(document.body);
-    var originalWidth = $tester.css('fontFamily', testFontName).width();
-    var width = $tester.css('fontFamily', fontName + ',' + testFontName).width();
-    $tester.remove();
-    return originalWidth !== width;
-}
-var userAgent = navigator.userAgent;
-var isMSIE = /MSIE|Trident/i.test(userAgent);
-var browserVersion;
-if (isMSIE) {
-    var matches = /MSIE (\d+[.]\d+)/.exec(userAgent);
-    if (matches) {
-        browserVersion = parseFloat(matches[1]);
-    }
-    matches = /Trident\/.*rv:([0-9]{1,}[.0-9]{0,})/.exec(userAgent);
-    if (matches) {
-        browserVersion = parseFloat(matches[1]);
-    }
-}
-var isEdge = /Edge\/\d+/.test(userAgent);
-var hasCodeMirror = !!window.CodeMirror;
-if (!hasCodeMirror && isSupportAmd) {
-    // Webpack
-    if (typeof __webpack_require__ === 'function') {
-        try {
-            // If CodeMirror can't be resolved, `require.resolve` will throw an
-            // exception and `hasCodeMirror` won't be set to `true`.
-            require.resolve('codemirror');
-            hasCodeMirror = true;
-        }
-        catch (e) {
-            // do nothing
-        }
-    }
-    else if (typeof require !== 'undefined') {
-        // Browserify
-        if (typeof require.resolve !== 'undefined') {
-            try {
-                // If CodeMirror can't be resolved, `require.resolve` will throw an
-                // exception and `hasCodeMirror` won't be set to `true`.
-                require.resolve('codemirror');
-                hasCodeMirror = true;
-            }
-            catch (e) {
-                // do nothing
-            }
-            // Almond/Require
-        }
-        else if (typeof require.specified !== 'undefined') {
-            hasCodeMirror = require.specified('codemirror');
-        }
-    }
-}
-var isSupportTouch = (('ontouchstart' in window) ||
-    (navigator.MaxTouchPoints > 0) ||
-    (navigator.msMaxTouchPoints > 0));
-// [workaround] IE doesn't have input events for contentEditable
-// - see: https://goo.gl/4bfIvA
-var inputEventName = (isMSIE || isEdge) ? 'DOMCharacterDataModified DOMSubtreeModified DOMNodeInserted' : 'input';
-/**
- * @class core.env
- *
- * Object which check platform and agent
+ * Object for keycodes.
  *
  * @singleton
- * @alternateClassName env
+ * @alternateClassName key
  */
-var env = {
-    isMac: navigator.appVersion.indexOf('Mac') > -1,
-    isMSIE: isMSIE,
-    isEdge: isEdge,
-    isFF: !isEdge && /firefox/i.test(userAgent),
-    isPhantom: /PhantomJS/i.test(userAgent),
-    isWebkit: !isEdge && /webkit/i.test(userAgent),
-    isChrome: !isEdge && /chrome/i.test(userAgent),
-    isSafari: !isEdge && /safari/i.test(userAgent),
-    browserVersion: browserVersion,
-    jqueryVersion: parseFloat($$1.fn.jquery),
-    isSupportAmd: isSupportAmd,
-    isSupportTouch: isSupportTouch,
-    hasCodeMirror: hasCodeMirror,
-    isFontInstalled: isFontInstalled,
-    isW3CRangeSupport: !!document.createRange,
-    inputEventName: inputEventName
+var key = {
+    /**
+     * @method isEdit
+     *
+     * @param {Number} keyCode
+     * @return {Boolean}
+     */
+    isEdit: function (keyCode) {
+        return lists.contains([
+            KEY_MAP.BACKSPACE,
+            KEY_MAP.TAB,
+            KEY_MAP.ENTER,
+            KEY_MAP.SPACE,
+            KEY_MAP.DELETE
+        ], keyCode);
+    },
+    /**
+     * @method isMove
+     *
+     * @param {Number} keyCode
+     * @return {Boolean}
+     */
+    isMove: function (keyCode) {
+        return lists.contains([
+            KEY_MAP.LEFT,
+            KEY_MAP.UP,
+            KEY_MAP.RIGHT,
+            KEY_MAP.DOWN
+        ], keyCode);
+    },
+    /**
+     * @property {Object} nameFromCode
+     * @property {String} nameFromCode.8 "BACKSPACE"
+     */
+    nameFromCode: func.invertObject(KEY_MAP),
+    code: KEY_MAP
 };
 
 var NBSP_CHAR = String.fromCharCode(160);
@@ -114386,7 +115150,7 @@ function nodeLength(node) {
  * @param {Node} node
  * @return {Boolean}
  */
-function isEmpty(node) {
+function isEmpty$1(node) {
     var len = nodeLength(node);
     if (len === 0) {
         return true;
@@ -114758,7 +115522,7 @@ function isSamePoint(pointA, pointB) {
  * @return {Boolean}
  */
 function isVisiblePoint(point) {
-    if (isText(point.node) || !hasChildren(point.node) || isEmpty(point.node)) {
+    if (isText(point.node) || !hasChildren(point.node) || isEmpty$1(point.node)) {
         return true;
     }
     var leftNode = point.node.childNodes[point.offset - 1];
@@ -115149,8 +115913,8 @@ var dom = {
     isI: makePredByNodeName('I'),
     isImg: makePredByNodeName('IMG'),
     isTextarea: isTextarea,
-    isEmpty: isEmpty,
-    isEmptyAnchor: func.and(isAnchor, isEmpty),
+    isEmpty: isEmpty$1,
+    isEmptyAnchor: func.and(isAnchor, isEmpty$1),
     isClosestSibling: isClosestSibling,
     withClosestSiblings: withClosestSiblings,
     nodeLength: nodeLength,
@@ -115197,248 +115961,6 @@ var dom = {
     attachEvents: attachEvents,
     detachEvents: detachEvents,
     isCustomStyleTag: isCustomStyleTag
-};
-
-$$1.summernote = $$1.summernote || {
-    lang: {}
-};
-$$1.extend($$1.summernote.lang, {
-    'en-US': {
-        font: {
-            bold: 'Bold',
-            italic: 'Italic',
-            underline: 'Underline',
-            clear: 'Remove Font Style',
-            height: 'Line Height',
-            name: 'Font Family',
-            strikethrough: 'Strikethrough',
-            subscript: 'Subscript',
-            superscript: 'Superscript',
-            size: 'Font Size'
-        },
-        image: {
-            image: 'Picture',
-            insert: 'Insert Image',
-            resizeFull: 'Resize Full',
-            resizeHalf: 'Resize Half',
-            resizeQuarter: 'Resize Quarter',
-            floatLeft: 'Float Left',
-            floatRight: 'Float Right',
-            floatNone: 'Float None',
-            shapeRounded: 'Shape: Rounded',
-            shapeCircle: 'Shape: Circle',
-            shapeThumbnail: 'Shape: Thumbnail',
-            shapeNone: 'Shape: None',
-            dragImageHere: 'Drag image or text here',
-            dropImage: 'Drop image or Text',
-            selectFromFiles: 'Select from files',
-            maximumFileSize: 'Maximum file size',
-            maximumFileSizeError: 'Maximum file size exceeded.',
-            url: 'Image URL',
-            remove: 'Remove Image',
-            original: 'Original'
-        },
-        video: {
-            video: 'Video',
-            videoLink: 'Video Link',
-            insert: 'Insert Video',
-            url: 'Video URL',
-            providers: '(YouTube, Vimeo, Vine, Instagram, DailyMotion or Youku)'
-        },
-        link: {
-            link: 'Link',
-            insert: 'Insert Link',
-            unlink: 'Unlink',
-            edit: 'Edit',
-            textToDisplay: 'Text to display',
-            url: 'To what URL should this link go?',
-            openInNewWindow: 'Open in new window'
-        },
-        table: {
-            table: 'Table',
-            addRowAbove: 'Add row above',
-            addRowBelow: 'Add row below',
-            addColLeft: 'Add column left',
-            addColRight: 'Add column right',
-            delRow: 'Delete row',
-            delCol: 'Delete column',
-            delTable: 'Delete table'
-        },
-        hr: {
-            insert: 'Insert Horizontal Rule'
-        },
-        style: {
-            style: 'Style',
-            p: 'Normal',
-            blockquote: 'Quote',
-            pre: 'Code',
-            h1: 'Header 1',
-            h2: 'Header 2',
-            h3: 'Header 3',
-            h4: 'Header 4',
-            h5: 'Header 5',
-            h6: 'Header 6'
-        },
-        lists: {
-            unordered: 'Unordered list',
-            ordered: 'Ordered list'
-        },
-        options: {
-            help: 'Help',
-            fullscreen: 'Full Screen',
-            codeview: 'Code View'
-        },
-        paragraph: {
-            paragraph: 'Paragraph',
-            outdent: 'Outdent',
-            indent: 'Indent',
-            left: 'Align left',
-            center: 'Align center',
-            right: 'Align right',
-            justify: 'Justify full'
-        },
-        color: {
-            recent: 'Recent Color',
-            more: 'More Color',
-            background: 'Background Color',
-            foreground: 'Foreground Color',
-            transparent: 'Transparent',
-            setTransparent: 'Set transparent',
-            reset: 'Reset',
-            resetToDefault: 'Reset to default'
-        },
-        shortcut: {
-            shortcuts: 'Keyboard shortcuts',
-            close: 'Close',
-            textFormatting: 'Text formatting',
-            action: 'Action',
-            paragraphFormatting: 'Paragraph formatting',
-            documentStyle: 'Document Style',
-            extraKeys: 'Extra keys'
-        },
-        help: {
-            'insertParagraph': 'Insert Paragraph',
-            'undo': 'Undoes the last command',
-            'redo': 'Redoes the last command',
-            'tab': 'Tab',
-            'untab': 'Untab',
-            'bold': 'Set a bold style',
-            'italic': 'Set a italic style',
-            'underline': 'Set a underline style',
-            'strikethrough': 'Set a strikethrough style',
-            'removeFormat': 'Clean a style',
-            'justifyLeft': 'Set left align',
-            'justifyCenter': 'Set center align',
-            'justifyRight': 'Set right align',
-            'justifyFull': 'Set full align',
-            'insertUnorderedList': 'Toggle unordered list',
-            'insertOrderedList': 'Toggle ordered list',
-            'outdent': 'Outdent on current paragraph',
-            'indent': 'Indent on current paragraph',
-            'formatPara': 'Change current block\'s format as a paragraph(P tag)',
-            'formatH1': 'Change current block\'s format as H1',
-            'formatH2': 'Change current block\'s format as H2',
-            'formatH3': 'Change current block\'s format as H3',
-            'formatH4': 'Change current block\'s format as H4',
-            'formatH5': 'Change current block\'s format as H5',
-            'formatH6': 'Change current block\'s format as H6',
-            'insertHorizontalRule': 'Insert horizontal rule',
-            'linkDialog.show': 'Show Link Dialog'
-        },
-        history: {
-            undo: 'Undo',
-            redo: 'Redo'
-        },
-        specialChar: {
-            specialChar: 'SPECIAL CHARACTERS',
-            select: 'Select Special characters'
-        }
-    }
-});
-
-var KEY_MAP = {
-    'BACKSPACE': 8,
-    'TAB': 9,
-    'ENTER': 13,
-    'SPACE': 32,
-    'DELETE': 46,
-    // Arrow
-    'LEFT': 37,
-    'UP': 38,
-    'RIGHT': 39,
-    'DOWN': 40,
-    // Number: 0-9
-    'NUM0': 48,
-    'NUM1': 49,
-    'NUM2': 50,
-    'NUM3': 51,
-    'NUM4': 52,
-    'NUM5': 53,
-    'NUM6': 54,
-    'NUM7': 55,
-    'NUM8': 56,
-    // Alphabet: a-z
-    'B': 66,
-    'E': 69,
-    'I': 73,
-    'J': 74,
-    'K': 75,
-    'L': 76,
-    'R': 82,
-    'S': 83,
-    'U': 85,
-    'V': 86,
-    'Y': 89,
-    'Z': 90,
-    'SLASH': 191,
-    'LEFTBRACKET': 219,
-    'BACKSLASH': 220,
-    'RIGHTBRACKET': 221
-};
-/**
- * @class core.key
- *
- * Object for keycodes.
- *
- * @singleton
- * @alternateClassName key
- */
-var key = {
-    /**
-     * @method isEdit
-     *
-     * @param {Number} keyCode
-     * @return {Boolean}
-     */
-    isEdit: function (keyCode) {
-        return lists.contains([
-            KEY_MAP.BACKSPACE,
-            KEY_MAP.TAB,
-            KEY_MAP.ENTER,
-            KEY_MAP.SPACE,
-            KEY_MAP.DELETE
-        ], keyCode);
-    },
-    /**
-     * @method isMove
-     *
-     * @param {Number} keyCode
-     * @return {Boolean}
-     */
-    isMove: function (keyCode) {
-        return lists.contains([
-            KEY_MAP.LEFT,
-            KEY_MAP.UP,
-            KEY_MAP.RIGHT,
-            KEY_MAP.DOWN
-        ], keyCode);
-    },
-    /**
-     * @property {Object} nameFromCode
-     * @property {String} nameFromCode.8 "BACKSPACE"
-     */
-    nameFromCode: func.invertObject(KEY_MAP),
-    code: KEY_MAP
 };
 
 /**
@@ -120563,7 +121085,6 @@ $$1.fn.extend({
 $$1.summernote = $$1.extend($$1.summernote, {
     version: '0.8.10',
     ui: ui,
-    dom: dom,
     plugins: {},
     options: {
         modules: {
@@ -120600,6 +121121,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
             ['style', ['style']],
             ['font', ['bold', 'underline', 'clear']],
             ['fontname', ['fontname']],
+            ['fontsize', ['fontsize']],
             ['color', ['color']],
             ['para', ['ul', 'ol', 'paragraph']],
             ['table', ['table']],
@@ -120633,7 +121155,6 @@ $$1.summernote = $$1.extend($$1.summernote, {
         airMode: false,
         width: null,
         height: null,
-        linkTargetBlank: true,
         focus: false,
         tabSize: 4,
         styleWithSpan: true,
@@ -120643,7 +121164,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
         tooltip: 'auto',
         container: 'body',
         maxTextLength: 0,
-        styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+        styleTags: ['p', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
         fontNames: [
             'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
             'Helvetica Neue', 'Helvetica', 'Impact', 'Lucida Grande',
@@ -120689,6 +121210,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
             onEnter: null,
             onKeyup: null,
             onKeydown: null,
+            onSubmit: null,
             onImageUpload: null,
             onImageUploadError: null
         },
@@ -124537,7 +125059,12 @@ var BaseEditor = function (_Component) {
 
             this.setState({ canRender: true }, function () {
                 $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-                $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+                $nodeEditor.find('[data-toggle="dropdown"]').each(function (index, el) {
+                    var $el = (0, _jquery2.default)(el);
+
+                    $el.bsDropdown();
+                    $el.data('_lite_dropdown').setEvent();
+                });
             });
         }
     }, {
@@ -124566,7 +125093,14 @@ var BaseEditor = function (_Component) {
     }, {
         key: 'handleChange',
         value: function handleChange(content) {
-            this.writeValue(content);
+
+            // validate if the editor content is really empty
+            if (this.editor.isEmpty()) {
+                this.editor.replace('');
+                this.writeValue('');
+            } else {
+                this.writeValue(content);
+            }
 
             if (this.props.onChange) this.props.onChange(content);
         }
@@ -128753,7 +129287,7 @@ var defaults = {
         badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
         badAttributes: ['style', 'start'], // Remove attributes from remaining tags
         limitChars: false, // 0/false|# 0/false disables option
-        limitDisplay: 'both', // text|html|both
+        limitDisplay: '', // text|html|both
         limitStop: false // true/false
     }
 };
@@ -130774,6 +131308,8 @@ var _reactRedux = require('react-redux');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
+var _initApp = require('../../init-app');
+
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
@@ -130978,8 +131514,8 @@ var Entry = function (_Component) {
                     listId: listIdDiscussionNamed,
                     filterData: passData
                 }),
-                removing && _react2.default.createElement(_spinnerLoader2.default, { text: 'Eliminando...' }),
-                updating && _react2.default.createElement(_spinnerLoader2.default, { text: 'Actualizando...' })
+                removing && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('deleting_text') }),
+                updating && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('updating_text') })
             );
         }
     }]);
@@ -131017,7 +131553,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
 
-},{"../../helpers/misc":568,"../../helpers/redux-utils":569,"../../helpers/states":570,"../../stores/discussion":584,"../../stores/like":590,"../discussion/discussion-list":525,"../like/like":527,"../spinner-loader":539,"./article-entry":547,"./entry-actions":549,"./event-entry":551,"./forum-entry":560,"./post-entry":561,"./user-entry-top":563,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":465,"react-redux":401}],551:[function(require,module,exports){
+},{"../../helpers/misc":568,"../../helpers/redux-utils":569,"../../helpers/states":570,"../../init-app":571,"../../stores/discussion":584,"../../stores/like":590,"../discussion/discussion-list":525,"../like/like":527,"../spinner-loader":539,"./article-entry":547,"./entry-actions":549,"./event-entry":551,"./forum-entry":560,"./post-entry":561,"./user-entry-top":563,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":465,"react-redux":401}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131421,7 +131957,7 @@ var FormEvent = function (_Component) {
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'nombre_evento' },
-                                    'Titulo del evento'
+                                    'T\xEDtulo del evento'
                                 )
                             )
                         ),
@@ -131572,8 +132108,8 @@ var FormEvent = function (_Component) {
                                         formCreate: '#form_publish_event',
                                         placeholder: 'Descripci\xF3n del evento',
                                         options: { focus: false },
-                                        defaultValue: props.record ? props.record.descripcionEvento : '',
-                                        required: true
+                                        required: true,
+                                        defaultValue: props.record ? props.record.descripcionEvento : ''
                                     })
                                 )
                             )
@@ -132970,6 +133506,15 @@ var Publishing = function Publishing(_ref2) {
         passPrivacity = _ref2.passPrivacity;
 
 
+    // validated attributes
+    var isModal = !!(location.state && location.state.modal);
+
+    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+    var currentChannel = channels.find(function (ch) {
+        return hasChannel && ch.urlCanal === match.params.channel;
+    });
+    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
+
     var handleBack = function handleBack(e) {
         if (e) {
             e.preventDefault;
@@ -132982,15 +133527,6 @@ var Publishing = function Publishing(_ref2) {
             history.replace('' + match.url);
         }
     };
-
-    // validated attributes
-    var isModal = !!(location.state && location.state.modal);
-
-    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
-    var currentChannel = channels.find(function (ch) {
-        return hasChannel && ch.urlCanal === match.params.channel;
-    });
-    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return _react2.default.createElement(
         'section',
@@ -133300,15 +133836,16 @@ var WallEntries = function (_Component) {
 
         // bind event handlers
         _this.passChannelPrivacity = _this.passChannelPrivacity.bind(_this);
-
-        // initial results fetch
-        if (_this.passChannelPrivacity(props.location)) {
-            _this.refreshResults(props.location);
-        }
         return _this;
     }
 
     _createClass(WallEntries, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            // initial results fetch
+            this.refreshResults(this.props.location);
+        }
+    }, {
         key: 'componentWillReceiveProps',
         value: function componentWillReceiveProps(nextProps) {
             var locationNext = nextProps.location,
@@ -133329,15 +133866,15 @@ var WallEntries = function (_Component) {
         }
     }, {
         key: 'shouldComponentUpdate',
-        value: function shouldComponentUpdate(nextProps) {
+        value: function shouldComponentUpdate(nextProps, nextState) {
             var _props = this.props,
-                results = _props.results,
+                location = _props.location,
                 isLoading = _props.isLoading,
                 isAdding = _props.isAdding,
                 shouldUpdate = _props.shouldUpdate;
 
 
-            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
+            return !(0, _lodash.isEqual)(this.state.ids, nextState.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || location !== nextProps.location;
         }
     }, {
         key: 'refreshResults',
@@ -133347,6 +133884,8 @@ var WallEntries = function (_Component) {
             var timeout = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             var listActions = this.props.listActions;
 
+
+            console.log('refreshResults::', location);
 
             if (location.state && {}.hasOwnProperty.call(location.state, 'channel')) {
                 this.setState({ channelLocation: location }, function () {
@@ -133468,7 +134007,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             absolute: false,
             rootUrl: 'http://localhost',
-            routes: [{ "host": null, "methods": ["GET", "HEAD"], "uri": "language\/{lang}", "name": "language", "action": "App\Http\Controllers\AuthController@language" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getEmail" }, { "host": null, "methods": ["POST"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/reset\/{token}", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getReset" }, { "host": null, "methods": ["POST"], "uri": "password\/reset", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postReset" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/exist", "name": "auth.valid.exist", "action": "App\Http\Controllers\AuthController@validateEmail" }, { "host": null, "methods": ["POST"], "uri": "auth\/login", "name": "auth.login", "action": "App\Http\Controllers\Auth\AuthController@postLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/twitter", "name": "auth.twitter", "action": "App\Http\Controllers\AuthController@loginTwitter" }, { "host": null, "methods": ["POST"], "uri": "auth\/social", "name": "auth.social", "action": "App\Http\Controllers\AuthController@LoginSocial" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "login", "name": "login", "action": "App\Http\Controllers\Auth\AuthController@getLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "register", "name": "register", "action": "App\Http\Controllers\AuthController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "\/", "name": "home", "action": "App\Http\Controllers\HomeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "logout", "name": "logout", "action": "App\Http\Controllers\Auth\AuthController@getLogout" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/comentario", "name": "comunidad.comentario.index", "action": "App\Http\Controllers\ComentarioMuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/comentario", "name": "comunidad.comentario.store", "action": "App\Http\Controllers\ComentarioMuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.index", "action": "App\Http\Controllers\CanalUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.store", "action": "App\Http\Controllers\CanalUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": "comunidad.canalusuario.update", "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": null, "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{canal}\/create", "name": "comunidad.create", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad", "name": "comunidad.index", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad", "name": "comunidad.store", "action": "App\Http\Controllers\MuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{comunidad}", "name": "comunidad.show", "action": "App\Http\Controllers\MuroController@show" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/{comunidad}", "name": "comunidad.update", "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/{comunidad}", "name": null, "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["DELETE"], "uri": "comunidad\/{comunidad}", "name": "comunidad.destroy", "action": "App\Http\Controllers\MuroController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.index", "action": "App\Http\Controllers\DiscusionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.store", "action": "App\Http\Controllers\DiscusionAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "mentoria\/preguntas\/discusion\/{discusion}", "name": "mentoria.preguntas.discusion.destroy", "action": "App\Http\Controllers\DiscusionAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/rechazar\/{asesoria}", "name": "mentoria.preguntas.rechazar", "action": "App\Http\Controllers\AsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/aceptar\/{asesoria}", "name": "mentoria.preguntas.aceptar", "action": "App\Http\Controllers\AsesoriaController@aceptar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.index", "action": "App\Http\Controllers\EvaluacionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.store", "action": "App\Http\Controllers\EvaluacionAsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}", "name": "mentoria.preguntas.evaluacion.mentor.create", "action": "App\Http\Controllers\EvaluacionAsesoriaController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.index", "action": "App\Http\Controllers\AsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.store", "action": "App\Http\Controllers\AsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/{preguntas}", "name": "mentoria.preguntas.show", "action": "App\Http\Controllers\AsesoriaController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.index", "action": "App\Http\Controllers\MentorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/create", "name": "mentoria.mentores.create", "action": "App\Http\Controllers\MentorController@create" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.store", "action": "App\Http\Controllers\MentorController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.show", "action": "App\Http\Controllers\MentorController@show" }, { "host": null, "methods": ["PUT"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.update", "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["PATCH"], "uri": "mentoria\/mentores\/{mentores}", "name": null, "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria", "name": "mentoria.index", "action": "App\Http\Controllers\MentoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "file\/temp", "name": "file.temp", "action": "App\Http\Controllers\FileController@temp" }, { "host": null, "methods": ["POST"], "uri": "file\/crop", "name": "file.crop", "action": "App\Http\Controllers\FileController@crop" }, { "host": null, "methods": ["POST"], "uri": "file\/upload", "name": "file.upload", "action": "App\Http\Controllers\FileController@upload" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/economicos", "name": "usuario.economicos.index", "action": "App\Http\Controllers\SectorEconomicoPersonaController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.update", "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/economicos\/{economicos}", "name": null, "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.destroy", "action": "App\Http\Controllers\SectorEconomicoPersonaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/razones", "name": "usuario.razones.index", "action": "App\Http\Controllers\RazonRegistroUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.update", "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/razones\/{razones}", "name": null, "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.destroy", "action": "App\Http\Controllers\RazonRegistroUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/especialidades", "name": "usuario.especialidades.index", "action": "App\Http\Controllers\EspecialidadUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.update", "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/especialidades\/{especialidades}", "name": null, "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.destroy", "action": "App\Http\Controllers\EspecialidadUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/intereses", "name": "usuario.intereses.index", "action": "App\Http\Controllers\SectorInteresUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.update", "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.destroy", "action": "App\Http\Controllers\SectorInteresUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.index", "action": "App\Http\Controllers\NivelEducacionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.store", "action": "App\Http\Controllers\NivelEducacionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/educaciones\/{educaciones}", "name": "usuario.educaciones.destroy", "action": "App\Http\Controllers\NivelEducacionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.index", "action": "App\Http\Controllers\RedUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.store", "action": "App\Http\Controllers\RedUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.show", "action": "App\Http\Controllers\RedUsuarioController@show" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.update", "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/redusuario\/{redusuario}", "name": null, "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/conceptos", "name": "usuario.conceptos.index", "action": "App\Http\Controllers\ConceptoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/discusion", "name": "usuario.discusion.index", "action": "App\Http\Controllers\DiscusionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/discusion", "name": "usuario.discusion.store", "action": "App\Http\Controllers\DiscusionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/discusion\/{discusion}", "name": "usuario.discusion.destroy", "action": "App\Http\Controllers\DiscusionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/convocatorias", "name": "usuario.convocatorias.index", "action": "App\Http\Controllers\RegistroFaseUsuarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/auth", "name": "usuario.auth", "action": "AppHttpControllersUsuarioController@auth" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmdeactivation", "name": "usuario.confirmdeactivation", "action": "AppHttpControllersUsuarioController@confirmdeactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/usernameavailable", "name": "usuario.usernameavailable", "action": "AppHttpControllersUsuarioController@usernameAvailable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/valid", "name": "usuario.valid.email", "action": "AppHttpControllersUsuarioController@verifyEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/confirmar", "name": "usuario.confirmacion.confirmar", "action": "App\Http\Controllers\RedUsuarioController@confirm" }, { "host": null, "methods": ["POST"], "uri": "usuario\/confirmacion\/correo", "name": "usuario.confirmacion.email", "action": "AppHttpControllersUsuarioController@sendMailConfirmation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/{email}", "name": "usuario.confirmacion", "action": "AppHttpControllersUsuarioController@confirmAccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/confirmar", "name": "usuario.equipo.confirmar", "action": "App\Http\Controllers\GrupoUsuarioController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo", "name": "usuario.equipo.index", "action": "App\Http\Controllers\GrupoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/equipo", "name": "usuario.equipo.store", "action": "App\Http\Controllers\GrupoUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.show", "action": "App\Http\Controllers\GrupoUsuarioController@show" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.destroy", "action": "App\Http\Controllers\GrupoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}", "name": "usuario.nickname", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}\/{tab?}", "name": "usuario.nickname.tab", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario", "name": "usuario.index", "action": "AppHttpControllersUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario", "name": "usuario.store", "action": "AppHttpControllersUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/{usuario}", "name": "usuario.update", "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/{usuario}", "name": null, "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/{usuario}", "name": "usuario.destroy", "action": "AppHttpControllersUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "deactivation", "name": "usuario.deactivation", "action": "AppHttpControllersUsuarioController@deactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount\/{user}", "name": "verify.account.mail", "action": "AppHttpControllersUsuarioController@verifyaccountmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount", "name": "verify.account", "action": "AppHttpControllersUsuarioController@verifyaccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ciudades", "name": "ciudades.index", "action": "App\Http\Controllers\CiudadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "profesiones", "name": "profesiones.index", "action": "App\Http\Controllers\ProfesionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ocupaciones", "name": "ocupaciones.index", "action": "App\Http\Controllers\OcupacionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like", "name": "like.index", "action": "App\Http\Controllers\LikeController@index" }, { "host": null, "methods": ["POST"], "uri": "like", "name": "like.store", "action": "App\Http\Controllers\LikeController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like\/{like}", "name": "like.show", "action": "App\Http\Controllers\LikeController@show" }, { "host": null, "methods": ["DELETE"], "uri": "like\/{like}", "name": "like.destroy", "action": "App\Http\Controllers\LikeController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "fav", "name": "fav.index", "action": "App\Http\Controllers\FavController@index" }, { "host": null, "methods": ["POST"], "uri": "fav", "name": "fav.store", "action": "App\Http\Controllers\FavController@store" }, { "host": null, "methods": ["PUT"], "uri": "fav\/{fav}", "name": "fav.update", "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["PATCH"], "uri": "fav\/{fav}", "name": null, "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "tag", "name": "tag.index", "action": "App\Http\Controllers\TagController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/respuesta", "name": "foro.respuesta.index", "action": "App\Http\Controllers\RespuestaForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro\/respuesta", "name": "foro.respuesta.store", "action": "App\Http\Controllers\RespuestaForoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/respuesta\/{respuesta}", "name": "foro.respuesta.show", "action": "App\Http\Controllers\RespuestaForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/categoria", "name": "foro.categoria.index", "action": "App\Http\Controllers\CategoriaForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/categoria\/{categoria}", "name": "foro.categoria.show", "action": "App\Http\Controllers\CategoriaForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/tag", "name": "foro.tag.index", "action": "App\Http\Controllers\TagForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{category}", "name": "foro.categoria", "action": "App\Http\Controllers\CategoriaForoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{category}\/{theme}", "name": "foro.categoria.tema", "action": "App\Http\Controllers\ForoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro", "name": "foro.index", "action": "App\Http\Controllers\ForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro", "name": "foro.store", "action": "App\Http\Controllers\ForoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{foro}", "name": "foro.show", "action": "App\Http\Controllers\ForoController@show" }, { "host": null, "methods": ["PUT"], "uri": "foro\/{foro}", "name": "foro.update", "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "foro\/{foro}", "name": null, "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto", "name": "proyecto.index", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/create", "name": "proyecto.create", "action": "App\Http\Controllers\ProyectoController@create" }, { "host": null, "methods": ["POST"], "uri": "proyecto", "name": "proyecto.store", "action": "App\Http\Controllers\ProyectoController@store" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/{proyecto}", "name": "proyecto.update", "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/{proyecto}", "name": null, "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/{proyecto}", "name": "proyecto.destroy", "action": "App\Http\Controllers\ProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/intereses", "name": "proyecto.intereses.index", "action": "App\Http\Controllers\SectorInteresProyectoController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.update", "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.destroy", "action": "App\Http\Controllers\SectorInteresProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/patrocinador", "name": "proyecto.patrocinador.index", "action": "App\Http\Controllers\PatrocinadorEntidadController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.update", "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": null, "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.destroy", "action": "App\Http\Controllers\PatrocinadorEntidadController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/categoriaclase\/{categoriaclase}", "name": "proyecto.categoriaclase.show", "action": "App\Http\Controllers\CategoriaClaseEspacioController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/modelodenegocio", "name": "proyecto.modelodenegocio.index", "action": "App\Http\Controllers\ModeloNegocioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento\/confirmar", "name": "proyecto.mentoremprendimiento.confirmar", "action": "App\Http\Controllers\MentorEmprendimientoController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.index", "action": "App\Http\Controllers\MentorEmprendimientoController@index" }, { "host": null, "methods": ["POST"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.store", "action": "App\Http\Controllers\MentorEmprendimientoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{type}", "name": "proyecto.tipo", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}", "name": "proyecto.proyecto", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{tab?}", "name": "proyecto.proyecto.tab", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{privadetab?}", "name": "proyecto.proyecto.privadetab", "action": "App\Http\Controllers\ProyectoController@showPrivadeUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/equipo", "name": "grupo.equipo.index", "action": "App\Http\Controllers\GrupoEquipoController@index" }, { "host": null, "methods": ["POST"], "uri": "grupo\/equipo", "name": "grupo.equipo.store", "action": "App\Http\Controllers\GrupoEquipoController@store" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/equipo\/{equipo}", "name": "grupo.equipo.update", "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/equipo\/{equipo}", "name": null, "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/cluster", "name": "grupo.cluster.index", "action": "App\Http\Controllers\AgrupacionProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}", "name": "grupo.grupo", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}\/{tab?}", "name": "grupo.grupo.tab", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo", "name": "grupo.index", "action": "App\Http\Controllers\GrupoController@index" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/{grupo}", "name": "grupo.update", "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/{grupo}", "name": null, "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.index", "action": "App\Http\Controllers\DiscusionConvocatoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.store", "action": "App\Http\Controllers\DiscusionConvocatoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "convocatoria\/discusion\/{discusion}", "name": "convocatoria.discusion.destroy", "action": "App\Http\Controllers\DiscusionConvocatoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/aplicar\/validacion", "name": "convocatoria.aplicar.validacion", "action": "App\Http\Controllers\ConvocatoriaController@validApply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}\/aplicar\/{step}", "name": "convocatoria.aplicar", "action": "App\Http\Controllers\ConvocatoriaController@apply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/usuario", "name": "convocatoria.usuario.index", "action": "App\Http\Controllers\FaseUsuarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}", "name": "convocatoria.convocatoria", "action": "App\Http\Controllers\ConvocatoriaController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria", "name": "convocatoria.index", "action": "App\Http\Controllers\ConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}", "name": "aprende.curso.tema.clase", "action": "App\Http\Controllers\AprendeController@showCourseThemeClass" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido", "name": "aprende.contenido", "action": "App\Http\Controllers\AprendeController@showContentCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}", "name": "aprende.categoria.curso", "action": "App\Http\Controllers\AprendeController@showCategoryCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}", "name": "aprende.categoria", "action": "App\Http\Controllers\AprendeController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}", "name": "aprende.tipo", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.index", "action": "App\Http\Controllers\InscripcionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.store", "action": "App\Http\Controllers\InscripcionCursoController@store" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.update", "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": null, "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.destroy", "action": "App\Http\Controllers\InscripcionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/adjunto", "name": "aprende.curso.adjunto.index", "action": "App\Http\Controllers\AdjuntoCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.index", "action": "App\Http\Controllers\NotaUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.store", "action": "App\Http\Controllers\NotaUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/notausuario\/{notausuario}", "name": "aprende.curso.notausuario.destroy", "action": "App\Http\Controllers\NotaUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.index", "action": "App\Http\Controllers\DiscusionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.store", "action": "App\Http\Controllers\DiscusionCursoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/discusion\/{discusion}", "name": "aprende.curso.discusion.destroy", "action": "App\Http\Controllers\DiscusionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema\/adjunto", "name": "aprende.curso.tema.adjunto.index", "action": "App\Http\Controllers\AdjuntoTemaController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": "aprende.curso.tema.adjunto.update", "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": null, "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema", "name": "aprende.curso.tema.index", "action": "App\Http\Controllers\TemaCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.curso", "action": "App\Http\Controllers\CursoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso", "name": "aprende.curso.index", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.update", "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/{curso}", "name": null, "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende", "name": "aprende.index", "action": "App\Http\Controllers\AprendeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/participantes", "name": "discusion.participantes.index", "action": "App\Http\Controllers\ParticipanteDiscusionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/comentario", "name": "discusion.comentario.index", "action": "App\Http\Controllers\ComentarioDiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion\/comentario", "name": "discusion.comentario.store", "action": "App\Http\Controllers\ComentarioDiscusionController@store" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/comentario\/{comentario}", "name": "discusion.comentario.destroy", "action": "App\Http\Controllers\ComentarioDiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion", "name": "discusion.index", "action": "App\Http\Controllers\DiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion", "name": "discusion.store", "action": "App\Http\Controllers\DiscusionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/{discusion}", "name": "discusion.show", "action": "App\Http\Controllers\DiscusionController@show" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/{discusion}", "name": "discusion.destroy", "action": "App\Http\Controllers\DiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog", "name": "blog.index", "action": "App\Http\Controllers\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/create", "name": "blog.create", "action": "App\Http\Controllers\BlogController@create" }, { "host": null, "methods": ["POST"], "uri": "blog", "name": "blog.store", "action": "App\Http\Controllers\BlogController@store" }, { "host": null, "methods": ["PUT"], "uri": "blog\/{blog}", "name": "blog.update", "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["PATCH"], "uri": "blog\/{blog}", "name": null, "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/discusion", "name": "blog.discusion.index", "action": "App\Http\Controllers\DiscusionContenidoController@index" }, { "host": null, "methods": ["POST"], "uri": "blog\/discusion", "name": "blog.discusion.store", "action": "App\Http\Controllers\DiscusionContenidoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "blog\/discusion\/{discusion}", "name": "blog.discusion.destroy", "action": "App\Http\Controllers\DiscusionContenidoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}", "name": "blog.categoria", "action": "App\Http\Controllers\BlogController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}\/{article}", "name": "blog.categoria.articulo", "action": "App\Http\Controllers\BlogController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento", "name": "calendario.evento.index", "action": "App\Http\Controllers\EventoController@index" }, { "host": null, "methods": ["POST"], "uri": "calendario\/evento", "name": "calendario.evento.store", "action": "App\Http\Controllers\EventoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.show", "action": "App\Http\Controllers\EventoController@show" }, { "host": null, "methods": ["PUT"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.update", "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "calendario\/evento\/{evento}", "name": null, "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.destroy", "action": "App\Http\Controllers\EventoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario", "name": "calendario.index", "action": "App\Http\Controllers\CalendarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.index", "action": "App\Http\Controllers\DiscusionProductoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.store", "action": "App\Http\Controllers\DiscusionProductoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/discusion\/{discusion}", "name": "marketplace.discusion.destroy", "action": "App\Http\Controllers\DiscusionProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.index", "action": "App\Http\Controllers\EvaluacionCompraController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.store", "action": "App\Http\Controllers\EvaluacionCompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/evaluacion\/{purchase}", "name": "marketplace.evaluacion.purchase", "action": "App\Http\Controllers\EvaluacionCompraController@evaluate" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/entregables\/{purchase}", "name": "marketplace.entregables.purchase", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.index", "action": "App\Http\Controllers\DiscusionAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.store", "action": "App\Http\Controllers\DiscusionAcuerdoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/ventas\/acuerdo\/discusion\/{discusion}", "name": "marketplace.ventas.acuerdo.discusion.destroy", "action": "App\Http\Controllers\DiscusionAcuerdoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/create\/{venta}", "name": "marketplace.ventas.acuerdo.create", "action": "App\Http\Controllers\AcuerdoController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.index", "action": "App\Http\Controllers\AcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.store", "action": "App\Http\Controllers\AcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}\/edit", "name": "marketplace.ventas.acuerdo.edit", "action": "App\Http\Controllers\AcuerdoController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.update", "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": null, "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.index", "action": "App\Http\Controllers\VendedorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/create", "name": "marketplace.ventas.create", "action": "App\Http\Controllers\VendedorController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.store", "action": "App\Http\Controllers\VendedorController@store" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/acuerdo\/confirmar", "name": "marketplace.compras.acuerdo.confirmar", "action": "App\Http\Controllers\AcuerdoController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/acuerdo\/{acuerdo}", "name": "marketplace.compras.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.index", "action": "App\Http\Controllers\OfertaController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.store", "action": "App\Http\Controllers\OfertaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/shipping\/{shipping}\/edit", "name": "marketplace.compras.shipping.edit", "action": "App\Http\Controllers\EnvioCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": "marketplace.compras.shipping.update", "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": null, "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/payment\/{payment}\/edit", "name": "marketplace.compras.payment.edit", "action": "App\Http\Controllers\PagoCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/payment\/{payment}", "name": "marketplace.compras.payment.update", "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/payment\/{payment}", "name": null, "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/confirm\/{confirm}\/edit", "name": "marketplace.compras.confirm.edit", "action": "App\Http\Controllers\ConfirmarCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": "marketplace.compras.confirm.update", "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": null, "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/success\/{purchase}", "name": "marketplace.compras.success", "action": "App\Http\Controllers\ConfirmarCompraController@success" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/validvoucher\/{purchase}", "name": "marketplace.compras.validvoucher", "action": "App\Http\Controllers\CompraController@validVoucher" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras", "name": "marketplace.compras.index", "action": "App\Http\Controllers\CompraController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/create", "name": "marketplace.compras.create", "action": "App\Http\Controllers\CompraController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras", "name": "marketplace.compras.store", "action": "App\Http\Controllers\CompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.show", "action": "App\Http\Controllers\CompraController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.update", "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/{compras}", "name": null, "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}", "name": "marketplace.tab", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace", "name": "marketplace.index", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/create", "name": "marketplace.create", "action": "App\Http\Controllers\ProductoController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace", "name": "marketplace.store", "action": "App\Http\Controllers\ProductoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{marketplace}", "name": "marketplace.show", "action": "App\Http\Controllers\ProductoController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/{marketplace}", "name": "marketplace.update", "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/{marketplace}", "name": null, "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/{marketplace}", "name": "marketplace.destroy", "action": "App\Http\Controllers\ProductoController@destroy" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/categoria\/{entity}", "name": "evaluacion.categoria", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@entity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/terminos\/{assignment}", "name": "evaluacion.terminos", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion", "name": "evaluacion.index", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.show", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@show" }, { "host": null, "methods": ["PUT"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.update", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/{evaluacion}", "name": null, "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.destroy", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/producto", "name": "adjunto.producto.index", "action": "App\Http\Controllers\AdjuntoProductoController@index" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.update", "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/producto\/{producto}", "name": null, "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.destroy", "action": "App\Http\Controllers\AdjuntoProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.index", "action": "App\Http\Controllers\AdjuntoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.store", "action": "App\Http\Controllers\AdjuntoUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.update", "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/usuario\/{usuario}", "name": null, "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.destroy", "action": "App\Http\Controllers\AdjuntoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.index", "action": "App\Http\Controllers\AdjuntoAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.store", "action": "App\Http\Controllers\AdjuntoAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/asesoria\/{asesoria}", "name": "adjunto.asesoria.destroy", "action": "App\Http\Controllers\AdjuntoAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.index", "action": "App\Http\Controllers\AdjuntoEncuestaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.store", "action": "App\Http\Controllers\AdjuntoEncuestaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.index", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.store", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto", "name": "adjunto.index", "action": "App\Http\Controllers\AdjuntoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq\/faqconvocatoria", "name": "faq.faqconvocatoria.index", "action": "App\Http\Controllers\FaqConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq", "name": "faq.index", "action": "App\Http\Controllers\PreguntaFrecuenteController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/register", "name": "encuesta.register", "action": "App\Http\Controllers\EncuestaController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/aplicar\/{encuesta}\/{usuario}", "name": "encuesta.aplicar", "action": "App\Http\Controllers\EncuestaController@aplicar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/revision\/{encuesta}\/{usuario}", "name": "encuesta.revision", "action": "App\Http\Controllers\EncuestaController@revision" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/cancelar\/{encuesta}", "name": "encuesta.cancelar", "action": "App\Http\Controllers\EncuestaController@cancelar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/informe", "name": "encuesta.informe", "action": "App\Http\Controllers\EncuestaController@informe" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta", "name": "encuesta.index", "action": "App\Http\Controllers\EncuestaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/{encuesta}", "name": "encuesta.show", "action": "App\Http\Controllers\EncuestaController@show" }, { "host": null, "methods": ["PUT"], "uri": "encuesta\/{encuesta}", "name": "encuesta.update", "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "encuesta\/{encuesta}", "name": null, "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "messaging", "name": "messaging.index", "action": "App\Http\Controllers\MessagingController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "precios", "name": "precios", "action": "App\Http\Controllers\PaymentsController@pricing" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comprar", "name": "comprar.index", "action": "App\Http\Controllers\PaymentsController@index" }, { "host": null, "methods": ["POST"], "uri": "comprar", "name": "comprar.store", "action": "App\Http\Controllers\PaymentsController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "voto\/confirmar\/{srcparams}\/{user}", "name": "voto.confirmar", "action": "App\Http\Controllers\VotoController@confirmVote" }, { "host": null, "methods": ["POST"], "uri": "voto\/voto", "name": "voto.voto.store", "action": "App\Http\Controllers\VotoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "recomendacion", "name": "recomendacion.index", "action": "App\Http\Controllers\RecomendacionController@index" }, { "host": null, "methods": ["POST"], "uri": "recomendacion", "name": "recomendacion.store", "action": "App\Http\Controllers\RecomendacionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "search", "name": "search.index", "action": "App\Http\Controllers\SearchController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "live", "name": "live.index", "action": "App\Http\Controllers\LiveController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "enlaconversa", "name": "enlaconversa.index", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "laconversa", "name": "laconversa", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "notificaciones", "name": "notificaciones.index", "action": "App\Http\Controllers\NotificacionesController@index" }, { "host": null, "methods": ["PUT"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.update", "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["PATCH"], "uri": "notificaciones\/{notificaciones}", "name": null, "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["DELETE"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.destroy", "action": "App\Http\Controllers\NotificacionesController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas", "name": "caracteristicas.index", "action": "App\Http\Controllers\CaracteristicasController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas\/{caracteristicas}", "name": "caracteristicas.show", "action": "App\Http\Controllers\CaracteristicasController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "breadcrumb", "name": "breadcrumb", "action": "App\Http\Controllers\HomeController@breadcrumb" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos", "name": "terminos", "action": "App\Http\Controllers\HomeController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "privacidad", "name": "privacidad", "action": "App\Http\Controllers\HomeController@privacidad" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "politicaventas", "name": "politicaventas", "action": "App\Http\Controllers\HomeController@politicaventas" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos-mentoria", "name": "terminos-mentoria", "action": "App\Http\Controllers\HomeController@terminosmentoria" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/confirmar", "name": "step.confirmar", "action": "AppHttpControllersUsuarioController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/perfil", "name": "step.perfil", "action": "AppHttpControllersUsuarioController@confirmprofile" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/canales", "name": "step.canales", "action": "AppHttpControllersUsuarioController@channelschoice" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/entidad", "name": "step.entidad", "action": "AppHttpControllersUsuarioController@createentity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/terminos", "name": "step.terminos.index", "action": "App\Http\Controllers\TerminosController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/terminos", "name": "step.terminos.store", "action": "App\Http\Controllers\TerminosController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/politicaventas", "name": "step.politicaventas.index", "action": "App\Http\Controllers\PoliticaVentasController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/politicaventas", "name": "step.politicaventas.store", "action": "App\Http\Controllers\PoliticaVentasController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso", "name": "step.compromiso.index", "action": "App\Http\Controllers\CartaCompromisoController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/compromiso", "name": "step.compromiso.store", "action": "App\Http\Controllers\CartaCompromisoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}", "name": "step.compromiso.show", "action": "App\Http\Controllers\CartaCompromisoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}\/edit", "name": "step.compromiso.edit", "action": "App\Http\Controllers\CartaCompromisoController@edit" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/persona\/{user}", "name": "confirmar.persona", "action": "App\Http\Controllers\AuthController@profilePerson" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/entidad\/{user}", "name": "confirmar.entidad", "action": "App\Http\Controllers\AuthController@profileEntity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/convocatoria\/informe\/{informe}", "name": "api.convocatoria.informe.show", "action": "App\Http\Controllers\Api\Convocatoria\InformeController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/comunidad", "name": "api.comunidad.index", "action": "App\Http\Controllers\Api\ComunidadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/curso", "name": "api.curso.index", "action": "App\Http\Controllers\Api\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/blog", "name": "api.blog.index", "action": "App\Http\Controllers\Api\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/evento", "name": "api.evento.index", "action": "App\Http\Controllers\Api\EventoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro", "name": "api.foro.index", "action": "App\Http\Controllers\Api\ForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "{slug}", "name": "landing", "action": "App\Http\Controllers\AuthController@show" }],
+            routes: [{ "host": null, "methods": ["GET", "HEAD"], "uri": "language\/{lang}", "name": "language", "action": "App\Http\Controllers\AuthController@language" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getEmail" }, { "host": null, "methods": ["POST"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/reset\/{token}", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getReset" }, { "host": null, "methods": ["POST"], "uri": "password\/reset", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postReset" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/exist", "name": "auth.valid.exist", "action": "App\Http\Controllers\AuthController@validateEmail" }, { "host": null, "methods": ["POST"], "uri": "auth\/login", "name": "auth.login", "action": "App\Http\Controllers\Auth\AuthController@postLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/twitter", "name": "auth.twitter", "action": "App\Http\Controllers\AuthController@loginTwitter" }, { "host": null, "methods": ["POST"], "uri": "auth\/social", "name": "auth.social", "action": "App\Http\Controllers\AuthController@LoginSocial" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "login", "name": "login", "action": "App\Http\Controllers\Auth\AuthController@getLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "register", "name": "register", "action": "App\Http\Controllers\AuthController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "\/", "name": "home", "action": "App\Http\Controllers\HomeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "logout", "name": "logout", "action": "App\Http\Controllers\Auth\AuthController@getLogout" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/comentario", "name": "comunidad.comentario.index", "action": "App\Http\Controllers\ComentarioMuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/comentario", "name": "comunidad.comentario.store", "action": "App\Http\Controllers\ComentarioMuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.index", "action": "App\Http\Controllers\CanalUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.store", "action": "App\Http\Controllers\CanalUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": "comunidad.canalusuario.update", "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": null, "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{canal}\/create", "name": "comunidad.create", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad", "name": "comunidad.index", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad", "name": "comunidad.store", "action": "App\Http\Controllers\MuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{comunidad}", "name": "comunidad.show", "action": "App\Http\Controllers\MuroController@show" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/{comunidad}", "name": "comunidad.update", "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/{comunidad}", "name": null, "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["DELETE"], "uri": "comunidad\/{comunidad}", "name": "comunidad.destroy", "action": "App\Http\Controllers\MuroController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.index", "action": "App\Http\Controllers\DiscusionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.store", "action": "App\Http\Controllers\DiscusionAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "mentoria\/preguntas\/discusion\/{discusion}", "name": "mentoria.preguntas.discusion.destroy", "action": "App\Http\Controllers\DiscusionAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/rechazar\/{asesoria}", "name": "mentoria.preguntas.rechazar", "action": "App\Http\Controllers\AsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/aceptar\/{asesoria}", "name": "mentoria.preguntas.aceptar", "action": "App\Http\Controllers\AsesoriaController@aceptar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.index", "action": "App\Http\Controllers\EvaluacionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.store", "action": "App\Http\Controllers\EvaluacionAsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}", "name": "mentoria.preguntas.evaluacion.mentor.create", "action": "App\Http\Controllers\EvaluacionAsesoriaController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.index", "action": "App\Http\Controllers\AsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.store", "action": "App\Http\Controllers\AsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/{preguntas}", "name": "mentoria.preguntas.show", "action": "App\Http\Controllers\AsesoriaController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.index", "action": "App\Http\Controllers\MentorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/create", "name": "mentoria.mentores.create", "action": "App\Http\Controllers\MentorController@create" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.store", "action": "App\Http\Controllers\MentorController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.show", "action": "App\Http\Controllers\MentorController@show" }, { "host": null, "methods": ["PUT"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.update", "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["PATCH"], "uri": "mentoria\/mentores\/{mentores}", "name": null, "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria", "name": "mentoria.index", "action": "App\Http\Controllers\MentoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "file\/temp", "name": "file.temp", "action": "App\Http\Controllers\FileController@temp" }, { "host": null, "methods": ["POST"], "uri": "file\/crop", "name": "file.crop", "action": "App\Http\Controllers\FileController@crop" }, { "host": null, "methods": ["POST"], "uri": "file\/upload", "name": "file.upload", "action": "App\Http\Controllers\FileController@upload" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/economicos", "name": "usuario.economicos.index", "action": "App\Http\Controllers\SectorEconomicoPersonaController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.update", "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/economicos\/{economicos}", "name": null, "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.destroy", "action": "App\Http\Controllers\SectorEconomicoPersonaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/razones", "name": "usuario.razones.index", "action": "App\Http\Controllers\RazonRegistroUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.update", "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/razones\/{razones}", "name": null, "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.destroy", "action": "App\Http\Controllers\RazonRegistroUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/especialidades", "name": "usuario.especialidades.index", "action": "App\Http\Controllers\EspecialidadUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.update", "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/especialidades\/{especialidades}", "name": null, "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.destroy", "action": "App\Http\Controllers\EspecialidadUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/intereses", "name": "usuario.intereses.index", "action": "App\Http\Controllers\SectorInteresUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.update", "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.destroy", "action": "App\Http\Controllers\SectorInteresUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.index", "action": "App\Http\Controllers\NivelEducacionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.store", "action": "App\Http\Controllers\NivelEducacionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/educaciones\/{educaciones}", "name": "usuario.educaciones.destroy", "action": "App\Http\Controllers\NivelEducacionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.index", "action": "App\Http\Controllers\RedUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.store", "action": "App\Http\Controllers\RedUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.show", "action": "App\Http\Controllers\RedUsuarioController@show" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.update", "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/redusuario\/{redusuario}", "name": null, "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/conceptos", "name": "usuario.conceptos.index", "action": "App\Http\Controllers\ConceptoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/discusion", "name": "usuario.discusion.index", "action": "App\Http\Controllers\DiscusionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/discusion", "name": "usuario.discusion.store", "action": "App\Http\Controllers\DiscusionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/discusion\/{discusion}", "name": "usuario.discusion.destroy", "action": "App\Http\Controllers\DiscusionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/convocatorias", "name": "usuario.convocatorias.index", "action": "App\Http\Controllers\RegistroFaseUsuarioController@index" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/socialnetworks\/{usuario}", "name": "usuario.socialnetworks", "action": "AppHttpControllersUsuarioController@socialNetworks" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/auth", "name": "usuario.auth", "action": "AppHttpControllersUsuarioController@auth" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmdeactivation", "name": "usuario.confirmdeactivation", "action": "AppHttpControllersUsuarioController@confirmdeactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/usernameavailable", "name": "usuario.usernameavailable", "action": "AppHttpControllersUsuarioController@usernameAvailable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/valid", "name": "usuario.valid.email", "action": "AppHttpControllersUsuarioController@verifyEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/confirmar", "name": "usuario.confirmacion.confirmar", "action": "App\Http\Controllers\RedUsuarioController@confirm" }, { "host": null, "methods": ["POST"], "uri": "usuario\/confirmacion\/correo", "name": "usuario.confirmacion.email", "action": "AppHttpControllersUsuarioController@sendMailConfirmation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/{email}", "name": "usuario.confirmacion", "action": "AppHttpControllersUsuarioController@confirmAccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/confirmar", "name": "usuario.equipo.confirmar", "action": "App\Http\Controllers\GrupoUsuarioController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo", "name": "usuario.equipo.index", "action": "App\Http\Controllers\GrupoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/equipo", "name": "usuario.equipo.store", "action": "App\Http\Controllers\GrupoUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.show", "action": "App\Http\Controllers\GrupoUsuarioController@show" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.destroy", "action": "App\Http\Controllers\GrupoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}", "name": "usuario.nickname", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}\/{tab?}", "name": "usuario.nickname.tab", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario", "name": "usuario.index", "action": "AppHttpControllersUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario", "name": "usuario.store", "action": "AppHttpControllersUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/{usuario}", "name": "usuario.update", "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/{usuario}", "name": null, "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/{usuario}", "name": "usuario.destroy", "action": "AppHttpControllersUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "deactivation", "name": "usuario.deactivation", "action": "AppHttpControllersUsuarioController@deactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount\/{user}", "name": "verify.account.mail", "action": "AppHttpControllersUsuarioController@verifyaccountmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount", "name": "verify.account", "action": "AppHttpControllersUsuarioController@verifyaccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ciudades", "name": "ciudades.index", "action": "App\Http\Controllers\CiudadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "profesiones", "name": "profesiones.index", "action": "App\Http\Controllers\ProfesionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ocupaciones", "name": "ocupaciones.index", "action": "App\Http\Controllers\OcupacionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like", "name": "like.index", "action": "App\Http\Controllers\LikeController@index" }, { "host": null, "methods": ["POST"], "uri": "like", "name": "like.store", "action": "App\Http\Controllers\LikeController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like\/{like}", "name": "like.show", "action": "App\Http\Controllers\LikeController@show" }, { "host": null, "methods": ["DELETE"], "uri": "like\/{like}", "name": "like.destroy", "action": "App\Http\Controllers\LikeController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "fav", "name": "fav.index", "action": "App\Http\Controllers\FavController@index" }, { "host": null, "methods": ["POST"], "uri": "fav", "name": "fav.store", "action": "App\Http\Controllers\FavController@store" }, { "host": null, "methods": ["PUT"], "uri": "fav\/{fav}", "name": "fav.update", "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["PATCH"], "uri": "fav\/{fav}", "name": null, "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "tag", "name": "tag.index", "action": "App\Http\Controllers\TagController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro", "name": "foro.index", "action": "App\Http\Controllers\ForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro", "name": "foro.store", "action": "App\Http\Controllers\ForoController@store" }, { "host": null, "methods": ["PUT"], "uri": "foro\/{foro}", "name": "foro.update", "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "foro\/{foro}", "name": null, "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/respuesta", "name": "foro.respuesta.index", "action": "App\Http\Controllers\RespuestaForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro\/respuesta", "name": "foro.respuesta.store", "action": "App\Http\Controllers\RespuestaForoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/respuesta\/{respuesta}", "name": "foro.respuesta.show", "action": "App\Http\Controllers\RespuestaForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/categoria", "name": "foro.categoria.index", "action": "App\Http\Controllers\CategoriaForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/categoria\/{categoria}", "name": "foro.categoria.show", "action": "App\Http\Controllers\CategoriaForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/tag", "name": "foro.tag.index", "action": "App\Http\Controllers\TagForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{theme}", "name": "foro.categoria", "action": "App\Http\Controllers\ForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{category}\/{theme}", "name": "foro.categoria.tema", "action": "App\Http\Controllers\ForoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto", "name": "proyecto.index", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/create", "name": "proyecto.create", "action": "App\Http\Controllers\ProyectoController@create" }, { "host": null, "methods": ["POST"], "uri": "proyecto", "name": "proyecto.store", "action": "App\Http\Controllers\ProyectoController@store" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/{proyecto}", "name": "proyecto.update", "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/{proyecto}", "name": null, "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/{proyecto}", "name": "proyecto.destroy", "action": "App\Http\Controllers\ProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/intereses", "name": "proyecto.intereses.index", "action": "App\Http\Controllers\SectorInteresProyectoController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.update", "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.destroy", "action": "App\Http\Controllers\SectorInteresProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/patrocinador", "name": "proyecto.patrocinador.index", "action": "App\Http\Controllers\PatrocinadorEntidadController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.update", "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": null, "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.destroy", "action": "App\Http\Controllers\PatrocinadorEntidadController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/categoriaclase\/{categoriaclase}", "name": "proyecto.categoriaclase.show", "action": "App\Http\Controllers\CategoriaClaseEspacioController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/modelodenegocio", "name": "proyecto.modelodenegocio.index", "action": "App\Http\Controllers\ModeloNegocioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento\/confirmar", "name": "proyecto.mentoremprendimiento.confirmar", "action": "App\Http\Controllers\MentorEmprendimientoController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.index", "action": "App\Http\Controllers\MentorEmprendimientoController@index" }, { "host": null, "methods": ["POST"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.store", "action": "App\Http\Controllers\MentorEmprendimientoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{type}", "name": "proyecto.tipo", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}", "name": "proyecto.proyecto", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{tab?}", "name": "proyecto.proyecto.tab", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{privadetab?}", "name": "proyecto.proyecto.privadetab", "action": "App\Http\Controllers\ProyectoController@showPrivadeUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/equipo", "name": "grupo.equipo.index", "action": "App\Http\Controllers\GrupoEquipoController@index" }, { "host": null, "methods": ["POST"], "uri": "grupo\/equipo", "name": "grupo.equipo.store", "action": "App\Http\Controllers\GrupoEquipoController@store" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/equipo\/{equipo}", "name": "grupo.equipo.update", "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/equipo\/{equipo}", "name": null, "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/cluster", "name": "grupo.cluster.index", "action": "App\Http\Controllers\AgrupacionProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}", "name": "grupo.grupo", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}\/{tab?}", "name": "grupo.grupo.tab", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo", "name": "grupo.index", "action": "App\Http\Controllers\GrupoController@index" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/{grupo}", "name": "grupo.update", "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/{grupo}", "name": null, "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.index", "action": "App\Http\Controllers\DiscusionConvocatoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.store", "action": "App\Http\Controllers\DiscusionConvocatoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "convocatoria\/discusion\/{discusion}", "name": "convocatoria.discusion.destroy", "action": "App\Http\Controllers\DiscusionConvocatoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/aplicar\/validacion", "name": "convocatoria.aplicar.validacion", "action": "App\Http\Controllers\ConvocatoriaController@validApply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}\/aplicar\/{step}", "name": "convocatoria.aplicar", "action": "App\Http\Controllers\ConvocatoriaController@apply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/usuario", "name": "convocatoria.usuario.index", "action": "App\Http\Controllers\FaseUsuarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}", "name": "convocatoria.convocatoria", "action": "App\Http\Controllers\ConvocatoriaController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria", "name": "convocatoria.index", "action": "App\Http\Controllers\ConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}", "name": "aprende.curso.tema.clase", "action": "App\Http\Controllers\AprendeController@showCourseThemeClass" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido", "name": "aprende.contenido", "action": "App\Http\Controllers\AprendeController@showContentCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}", "name": "aprende.categoria.curso", "action": "App\Http\Controllers\AprendeController@showCategoryCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}", "name": "aprende.categoria", "action": "App\Http\Controllers\AprendeController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}", "name": "aprende.tipo", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.index", "action": "App\Http\Controllers\InscripcionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.store", "action": "App\Http\Controllers\InscripcionCursoController@store" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.update", "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": null, "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.destroy", "action": "App\Http\Controllers\InscripcionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/adjunto", "name": "aprende.curso.adjunto.index", "action": "App\Http\Controllers\AdjuntoCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.index", "action": "App\Http\Controllers\NotaUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.store", "action": "App\Http\Controllers\NotaUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/notausuario\/{notausuario}", "name": "aprende.curso.notausuario.destroy", "action": "App\Http\Controllers\NotaUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.index", "action": "App\Http\Controllers\DiscusionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.store", "action": "App\Http\Controllers\DiscusionCursoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/discusion\/{discusion}", "name": "aprende.curso.discusion.destroy", "action": "App\Http\Controllers\DiscusionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema\/adjunto", "name": "aprende.curso.tema.adjunto.index", "action": "App\Http\Controllers\AdjuntoTemaController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": "aprende.curso.tema.adjunto.update", "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": null, "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema", "name": "aprende.curso.tema.index", "action": "App\Http\Controllers\TemaCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.curso", "action": "App\Http\Controllers\CursoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso", "name": "aprende.curso.index", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.update", "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/{curso}", "name": null, "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende", "name": "aprende.index", "action": "App\Http\Controllers\AprendeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/participantes", "name": "discusion.participantes.index", "action": "App\Http\Controllers\ParticipanteDiscusionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/comentario", "name": "discusion.comentario.index", "action": "App\Http\Controllers\ComentarioDiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion\/comentario", "name": "discusion.comentario.store", "action": "App\Http\Controllers\ComentarioDiscusionController@store" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/comentario\/{comentario}", "name": "discusion.comentario.destroy", "action": "App\Http\Controllers\ComentarioDiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion", "name": "discusion.index", "action": "App\Http\Controllers\DiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion", "name": "discusion.store", "action": "App\Http\Controllers\DiscusionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/{discusion}", "name": "discusion.show", "action": "App\Http\Controllers\DiscusionController@show" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/{discusion}", "name": "discusion.destroy", "action": "App\Http\Controllers\DiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog", "name": "blog.index", "action": "App\Http\Controllers\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/create", "name": "blog.create", "action": "App\Http\Controllers\BlogController@create" }, { "host": null, "methods": ["POST"], "uri": "blog", "name": "blog.store", "action": "App\Http\Controllers\BlogController@store" }, { "host": null, "methods": ["PUT"], "uri": "blog\/{blog}", "name": "blog.update", "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["PATCH"], "uri": "blog\/{blog}", "name": null, "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/discusion", "name": "blog.discusion.index", "action": "App\Http\Controllers\DiscusionContenidoController@index" }, { "host": null, "methods": ["POST"], "uri": "blog\/discusion", "name": "blog.discusion.store", "action": "App\Http\Controllers\DiscusionContenidoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "blog\/discusion\/{discusion}", "name": "blog.discusion.destroy", "action": "App\Http\Controllers\DiscusionContenidoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}", "name": "blog.categoria", "action": "App\Http\Controllers\BlogController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}\/{article}", "name": "blog.categoria.articulo", "action": "App\Http\Controllers\BlogController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento", "name": "calendario.evento.index", "action": "App\Http\Controllers\EventoController@index" }, { "host": null, "methods": ["POST"], "uri": "calendario\/evento", "name": "calendario.evento.store", "action": "App\Http\Controllers\EventoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.show", "action": "App\Http\Controllers\EventoController@show" }, { "host": null, "methods": ["PUT"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.update", "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "calendario\/evento\/{evento}", "name": null, "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.destroy", "action": "App\Http\Controllers\EventoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario", "name": "calendario.index", "action": "App\Http\Controllers\CalendarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.index", "action": "App\Http\Controllers\DiscusionProductoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.store", "action": "App\Http\Controllers\DiscusionProductoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/discusion\/{discusion}", "name": "marketplace.discusion.destroy", "action": "App\Http\Controllers\DiscusionProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.index", "action": "App\Http\Controllers\EvaluacionCompraController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.store", "action": "App\Http\Controllers\EvaluacionCompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/evaluacion\/{purchase}", "name": "marketplace.evaluacion.purchase", "action": "App\Http\Controllers\EvaluacionCompraController@evaluate" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/entregables\/{purchase}", "name": "marketplace.entregables.purchase", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.index", "action": "App\Http\Controllers\DiscusionAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.store", "action": "App\Http\Controllers\DiscusionAcuerdoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/ventas\/acuerdo\/discusion\/{discusion}", "name": "marketplace.ventas.acuerdo.discusion.destroy", "action": "App\Http\Controllers\DiscusionAcuerdoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/create\/{venta}", "name": "marketplace.ventas.acuerdo.create", "action": "App\Http\Controllers\AcuerdoController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.index", "action": "App\Http\Controllers\AcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.store", "action": "App\Http\Controllers\AcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}\/edit", "name": "marketplace.ventas.acuerdo.edit", "action": "App\Http\Controllers\AcuerdoController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.update", "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": null, "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.index", "action": "App\Http\Controllers\VendedorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/create", "name": "marketplace.ventas.create", "action": "App\Http\Controllers\VendedorController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.store", "action": "App\Http\Controllers\VendedorController@store" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/acuerdo\/confirmar", "name": "marketplace.compras.acuerdo.confirmar", "action": "App\Http\Controllers\AcuerdoController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/acuerdo\/{acuerdo}", "name": "marketplace.compras.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.index", "action": "App\Http\Controllers\OfertaController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.store", "action": "App\Http\Controllers\OfertaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/shipping\/{shipping}\/edit", "name": "marketplace.compras.shipping.edit", "action": "App\Http\Controllers\EnvioCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": "marketplace.compras.shipping.update", "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": null, "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/payment\/{payment}\/edit", "name": "marketplace.compras.payment.edit", "action": "App\Http\Controllers\PagoCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/payment\/{payment}", "name": "marketplace.compras.payment.update", "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/payment\/{payment}", "name": null, "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/confirm\/{confirm}\/edit", "name": "marketplace.compras.confirm.edit", "action": "App\Http\Controllers\ConfirmarCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": "marketplace.compras.confirm.update", "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": null, "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/success\/{purchase}", "name": "marketplace.compras.success", "action": "App\Http\Controllers\ConfirmarCompraController@success" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/validvoucher\/{purchase}", "name": "marketplace.compras.validvoucher", "action": "App\Http\Controllers\CompraController@validVoucher" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras", "name": "marketplace.compras.index", "action": "App\Http\Controllers\CompraController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/create", "name": "marketplace.compras.create", "action": "App\Http\Controllers\CompraController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras", "name": "marketplace.compras.store", "action": "App\Http\Controllers\CompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.show", "action": "App\Http\Controllers\CompraController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.update", "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/{compras}", "name": null, "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}", "name": "marketplace.tab", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace", "name": "marketplace.index", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/create", "name": "marketplace.create", "action": "App\Http\Controllers\ProductoController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace", "name": "marketplace.store", "action": "App\Http\Controllers\ProductoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{marketplace}", "name": "marketplace.show", "action": "App\Http\Controllers\ProductoController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/{marketplace}", "name": "marketplace.update", "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/{marketplace}", "name": null, "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/{marketplace}", "name": "marketplace.destroy", "action": "App\Http\Controllers\ProductoController@destroy" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/categoria\/{entity}", "name": "evaluacion.categoria", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@entity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/terminos\/{assignment}", "name": "evaluacion.terminos", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion", "name": "evaluacion.index", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.show", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@show" }, { "host": null, "methods": ["PUT"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.update", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/{evaluacion}", "name": null, "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.destroy", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/producto", "name": "adjunto.producto.index", "action": "App\Http\Controllers\AdjuntoProductoController@index" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.update", "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/producto\/{producto}", "name": null, "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.destroy", "action": "App\Http\Controllers\AdjuntoProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.index", "action": "App\Http\Controllers\AdjuntoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.store", "action": "App\Http\Controllers\AdjuntoUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.update", "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/usuario\/{usuario}", "name": null, "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.destroy", "action": "App\Http\Controllers\AdjuntoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.index", "action": "App\Http\Controllers\AdjuntoAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.store", "action": "App\Http\Controllers\AdjuntoAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/asesoria\/{asesoria}", "name": "adjunto.asesoria.destroy", "action": "App\Http\Controllers\AdjuntoAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.index", "action": "App\Http\Controllers\AdjuntoEncuestaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.store", "action": "App\Http\Controllers\AdjuntoEncuestaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.index", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.store", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto", "name": "adjunto.index", "action": "App\Http\Controllers\AdjuntoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq\/faqconvocatoria", "name": "faq.faqconvocatoria.index", "action": "App\Http\Controllers\FaqConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq", "name": "faq.index", "action": "App\Http\Controllers\PreguntaFrecuenteController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/register", "name": "encuesta.register", "action": "App\Http\Controllers\EncuestaController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/aplicar\/{encuesta}\/{usuario}", "name": "encuesta.aplicar", "action": "App\Http\Controllers\EncuestaController@aplicar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/revision\/{encuesta}\/{usuario}", "name": "encuesta.revision", "action": "App\Http\Controllers\EncuestaController@revision" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/cancelar\/{encuesta}", "name": "encuesta.cancelar", "action": "App\Http\Controllers\EncuestaController@cancelar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/informe", "name": "encuesta.informe", "action": "App\Http\Controllers\EncuestaController@informe" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta", "name": "encuesta.index", "action": "App\Http\Controllers\EncuestaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/{encuesta}", "name": "encuesta.show", "action": "App\Http\Controllers\EncuestaController@show" }, { "host": null, "methods": ["PUT"], "uri": "encuesta\/{encuesta}", "name": "encuesta.update", "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "encuesta\/{encuesta}", "name": null, "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "messaging", "name": "messaging.index", "action": "App\Http\Controllers\MessagingController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "precios", "name": "precios", "action": "App\Http\Controllers\PaymentsController@pricing" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comprar", "name": "comprar.index", "action": "App\Http\Controllers\PaymentsController@index" }, { "host": null, "methods": ["POST"], "uri": "comprar", "name": "comprar.store", "action": "App\Http\Controllers\PaymentsController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "voto\/confirmar\/{srcparams}\/{user}", "name": "voto.confirmar", "action": "App\Http\Controllers\VotoController@confirmVote" }, { "host": null, "methods": ["POST"], "uri": "voto\/voto", "name": "voto.voto.store", "action": "App\Http\Controllers\VotoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "recomendacion", "name": "recomendacion.index", "action": "App\Http\Controllers\RecomendacionController@index" }, { "host": null, "methods": ["POST"], "uri": "recomendacion", "name": "recomendacion.store", "action": "App\Http\Controllers\RecomendacionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "search", "name": "search.index", "action": "App\Http\Controllers\SearchController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "live", "name": "live.index", "action": "App\Http\Controllers\LiveController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "enlaconversa", "name": "enlaconversa.index", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "laconversa", "name": "laconversa", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "notificaciones", "name": "notificaciones.index", "action": "App\Http\Controllers\NotificacionesController@index" }, { "host": null, "methods": ["PUT"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.update", "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["PATCH"], "uri": "notificaciones\/{notificaciones}", "name": null, "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["DELETE"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.destroy", "action": "App\Http\Controllers\NotificacionesController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas", "name": "caracteristicas.index", "action": "App\Http\Controllers\CaracteristicasController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas\/{caracteristicas}", "name": "caracteristicas.show", "action": "App\Http\Controllers\CaracteristicasController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "breadcrumb", "name": "breadcrumb", "action": "App\Http\Controllers\HomeController@breadcrumb" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos", "name": "terminos", "action": "App\Http\Controllers\HomeController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "privacidad", "name": "privacidad", "action": "App\Http\Controllers\HomeController@privacidad" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "politicaventas", "name": "politicaventas", "action": "App\Http\Controllers\HomeController@politicaventas" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos-mentoria", "name": "terminos-mentoria", "action": "App\Http\Controllers\HomeController@terminosmentoria" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/confirmar", "name": "step.confirmar", "action": "AppHttpControllersUsuarioController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/perfil", "name": "step.perfil", "action": "AppHttpControllersUsuarioController@confirmprofile" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/canales", "name": "step.canales", "action": "AppHttpControllersUsuarioController@channelschoice" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/entidad", "name": "step.entidad", "action": "AppHttpControllersUsuarioController@createentity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/terminos", "name": "step.terminos.index", "action": "App\Http\Controllers\TerminosController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/terminos", "name": "step.terminos.store", "action": "App\Http\Controllers\TerminosController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/politicaventas", "name": "step.politicaventas.index", "action": "App\Http\Controllers\PoliticaVentasController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/politicaventas", "name": "step.politicaventas.store", "action": "App\Http\Controllers\PoliticaVentasController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso", "name": "step.compromiso.index", "action": "App\Http\Controllers\CartaCompromisoController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/compromiso", "name": "step.compromiso.store", "action": "App\Http\Controllers\CartaCompromisoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}", "name": "step.compromiso.show", "action": "App\Http\Controllers\CartaCompromisoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}\/edit", "name": "step.compromiso.edit", "action": "App\Http\Controllers\CartaCompromisoController@edit" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/persona\/{user}", "name": "confirmar.persona", "action": "App\Http\Controllers\AuthController@profilePerson" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/entidad\/{user}", "name": "confirmar.entidad", "action": "App\Http\Controllers\AuthController@profileEntity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/convocatoria\/informe\/{informe}", "name": "api.convocatoria.informe.show", "action": "App\Http\Controllers\Api\Convocatoria\InformeController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/comunidad", "name": "api.comunidad.index", "action": "App\Http\Controllers\Api\ComunidadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/curso", "name": "api.curso.index", "action": "App\Http\Controllers\Api\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/blog", "name": "api.blog.index", "action": "App\Http\Controllers\Api\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/evento", "name": "api.evento.index", "action": "App\Http\Controllers\Api\EventoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro", "name": "api.foro.index", "action": "App\Http\Controllers\Api\ForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "{slug}", "name": "landing", "action": "App\Http\Controllers\AuthController@show" }],
             prefix: '',
 
             route: function route(name, parameters, _route) {
@@ -136865,10 +137404,10 @@ var callApi = function callApi(_ref) {
  * creator to fetch data to consume the api
  * @param types { Array }
  * @param endpoint { Function|String }
- * @param cancelfecth { Any } variable to assign a request cancel function
+ * @param cancelFetch { Any } variable to assign a request cancel function
  * @return bound action creator
  */
-function fetchCreator(types, endpoint, cancelFecth) {
+function fetchCreator(types, endpoint, cancelFetch) {
     return function () {
         var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
         var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -136883,7 +137422,7 @@ function fetchCreator(types, endpoint, cancelFecth) {
             meta: {
                 csrftoken: csrftoken,
                 cancelToken: new CancelToken(function (c) {
-                    cancelFecth = c;
+                    cancelFetch = c;
                 })
             }
         });
@@ -137828,7 +138367,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -137912,7 +138451,7 @@ function createDiscussionComment() {
             },
             loadTypes: [resolve(actionTypes.COMMENTS_REQUEST), resolve(actionTypes.COMMENTS_SUCCESS), resolve(actionTypes.COMMENTS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_COMMENT_REQUEST), resolve(actionTypes.CREATE_COMMENT_SUCCESS), resolve(actionTypes.CREATE_COMMENT_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
     var config = _extends({}, defaultConfig, pageConfig);
@@ -138034,7 +138573,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -138133,7 +138672,7 @@ function createDiscussion() {
             },
             loadTypes: [resolve(actionTypes.DISCUSSIONS_REQUEST), resolve(actionTypes.DISCUSSIONS_SUCCESS), resolve(actionTypes.DISCUSSIONS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_DISCUSSION_REQUEST), resolve(actionTypes.CREATE_DISCUSSION_SUCCESS), resolve(actionTypes.CREATE_DISCUSSION_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
 
@@ -138277,7 +138816,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
@@ -138328,7 +138867,7 @@ var recipeShallowEvents = exports.recipeShallowEvents = (0, _paginator2.default)
             return _laroute2.default.route('api.evento.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_EVENTS_REQUEST, actionTypes.SHALLOW_EVENTS_SUCCESS, actionTypes.SHALLOW_EVENTS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -138435,7 +138974,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
         var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
@@ -138482,7 +139021,7 @@ var recipeShallowForums = exports.recipeShallowForums = (0, _paginator2.default)
             return _laroute2.default.route('api.foro.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_FORUMS_REQUEST, actionTypes.SHALLOW_FORUMS_SUCCESS, actionTypes.SHALLOW_FORUMS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -139304,10 +139843,10 @@ function actionCreators(config) {
                 var _listConfig3 = (0, _stateManagement.listConfig)(listId),
                     _listConfig3$params = _listConfig3.params,
                     endpoint = _listConfig3$params.endpoint,
-                    loadTypes = _listConfig3$params.loadTypes,
-                    cancelFecth = _listConfig3$params.cancelFecth;
-                // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
+                    loadTypes = _listConfig3$params.loadTypes;
 
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
+                // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
 
                 var _pageInfo$query = pageInfo.query,
                     page = _pageInfo$query.page,
@@ -139317,7 +139856,7 @@ function actionCreators(config) {
                 var _getState = getState(),
                     session = _getState.session;
 
-                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFecth);
+                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFetch);
 
                 return dispatch(_actionCreators.infinityAsync(fetchData({ 'csrftoken': session.csrftoken }, _extends({
                     offset: (page - 1) * pageSize,
@@ -139367,10 +139906,9 @@ function actionCreators(config) {
         showByState: function showByState(state, value) {
             var time = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
             return function (dispatch) {
-                var _listConfig5 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig5.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByState(state, value, time));
             };
@@ -139378,10 +139916,9 @@ function actionCreators(config) {
         showByStates: function showByStates(states) {
             var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             return function (dispatch) {
-                var _listConfig6 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig6.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByStates(states, time));
             };
@@ -139881,7 +140418,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume resources api
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -140104,6 +140641,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
+        // initialized: true,
         pageSize: 20
     },
     pageParams: {
@@ -140111,7 +140649,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
             return _laroute2.default.route('api.comunidad.index', params);
         },
         loadTypes: [actionTypes.ENTRIES_REQUEST, actionTypes.ENTRIES_SUCCESS, actionTypes.ENTRIES_FAILURE],
-        cancelFecth: cancelFecth
+        cancelFetch: cancelFetch
     }
 });
 function reducer() {
@@ -140136,7 +140674,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -140250,12 +140788,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
             }
             return this;
-        },
-        position: function position() {
-            if (isValidElement(this[0])) return {
-                top: this[0].offsetTop,
-                left: this[0].offsetLeft
-            };
         }
     }, DependencyLib.isFunction = function (obj) {
         return "function" === type(obj);
@@ -140298,20 +140830,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.data = function (owner, key, value) {
         if (void 0 === value) return owner.__data ? owner.__data[key] : null;
         owner.__data = owner.__data || {}, owner.__data[key] = value;
-    }, DependencyLib.Event = function CustomEvent(event, params) {
+    }, "function" == typeof window.CustomEvent ? DependencyLib.Event = window.CustomEvent : (DependencyLib.Event = function (event, params) {
         params = params || {
             bubbles: !1,
             cancelable: !1,
             detail: void 0
         };
-        var evnt;
-        if (document.createEvent) try {
-            evnt = new CustomEvent(event, params);
-        } catch (e) {
-            evnt = document.createEvent("CustomEvent"), evnt.initCustomEvent(event, params.bubbles, params.cancelable, params.detail);
-        } else evnt = document.createEventObject(), evnt.eventType = event;
-        return evnt;
-    }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
+        var evt = document.createEvent("CustomEvent");
+        return evt.initCustomEvent(event, params.bubbles, params.cancelable, params.detail), evt;
+    }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
 });
 
 },{"../global/document":598,"../global/window":599}],598:[function(require,module,exports){
@@ -140324,7 +140851,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 "function" == typeof define && define.amd ? define(function () {
@@ -140341,7 +140868,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 "function" == typeof define && define.amd ? define(function () {
@@ -140358,7 +140885,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -140459,7 +140986,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -140514,7 +141041,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 maskTemplate = [],
                 pos = 0,
                 lvp = getLastValidPosition();
-            -1 === (maxLength = el !== undefined ? el.maxLength : undefined) && (maxLength = undefined);
             do {
                 !0 === baseOnInput && getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), maskTemplate.push(!0 === includeMode ? testPos.input : !1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && maskTemplate.push(!1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))), pos++;
             } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || minimalPos > pos);
@@ -140659,7 +141185,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                                 }(altMatch, altMatch2) || function (source, target) {
                                                     return null !== source.match.fn && null !== target.match.fn && target.match.fn.test(source.match.def.replace(/[\[\]]/g, ""), getMaskSet(), pos, !1, opts, !1);
                                                 }(altMatch, altMatch2)) {
-                                                    altMatch.alternation == altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), -1 === altMatch.na.indexOf(altMatch.locator[altMatch.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na + "," + altMatch.locator[altMatch2.alternation].toString().split("")[0]), dropMatch = !0, altMatch.locator[altMatch.alternation] = altMatch2.locator[altMatch2.alternation].toString().split("")[0] + "," + altMatch.locator[altMatch.alternation], malternateMatches.splice(malternateMatches.indexOf(altMatch2), 0, altMatch));
+                                                    altMatch.alternation === altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), -1 === altMatch.na.indexOf(altMatch.locator[altMatch.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na + "," + altMatch.locator[altMatch2.alternation].toString().split("")[0]), dropMatch = !0, altMatch.locator[altMatch.alternation] = altMatch2.locator[altMatch2.alternation].toString().split("")[0] + "," + altMatch.locator[altMatch.alternation], malternateMatches.splice(malternateMatches.indexOf(altMatch2), 0, altMatch));
                                                     break;
                                                 }
                                             }
@@ -140798,7 +141324,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
             }return isMatch;
         }
-        function isValid(pos, c, strict, fromSetValid, fromAlternate) {
+        function isValid(pos, c, strict, fromSetValid, fromAlternate, validateOnly) {
             function isSelection(posObj) {
                 var selection = isRTL ? posObj.begin - posObj.end > 1 || posObj.begin - posObj.end == 1 : posObj.end - posObj.begin > 1 || posObj.end - posObj.begin == 1;
                 return selection && 0 === posObj.begin && posObj.end === getMaskSet().maskLength ? "full" : selection;
@@ -140875,8 +141401,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             pos.begin !== undefined && (maskPos = isRTL && !isSelection(pos) ? pos.end : pos.begin);
             var result = !0,
                 positionsClone = $.extend(!0, {}, getMaskSet().validPositions);
-            if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), !0 === result) {
-                if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0), maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), (!strict || !0 === fromSetValid) && !1 === result)) {
+            if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && !0 !== validateOnly && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), !0 === result) {
+                if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0, !0), maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), (!strict || !0 === fromSetValid) && !1 === result && !0 !== validateOnly)) {
                     var currentPosValid = getMaskSet().validPositions[maskPos];
                     if (!currentPosValid || null !== currentPosValid.match.fn || currentPosValid.match.def !== c && c !== opts.skipOptionalPartCharacter) {
                         if ((opts.insertMode || getMaskSet().validPositions[seekNext(maskPos)] === undefined) && !isMask(maskPos, !0)) for (var nPos = maskPos + 1, snPos = seekNext(maskPos); nPos <= snPos; nPos++) {
@@ -140969,7 +141495,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     pos: maskPos
                 });
             }
-            if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid) {
+            if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid && !0 !== validateOnly) {
                 var postResult = opts.postValidation(getBuffer(!0), result, opts);
                 if (postResult.refreshFromBuffer && postResult.buffer) {
                     var refresh = postResult.refreshFromBuffer;
@@ -140977,7 +141503,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 result = !0 === postResult ? result : postResult;
             }
-            return result && result.pos === undefined && (result.pos = maskPos), !1 === result && (resetMaskSet(!0), getMaskSet().validPositions = $.extend(!0, {}, positionsClone)), result;
+            return result && result.pos === undefined && (result.pos = maskPos), !1 !== result && !0 !== validateOnly || (resetMaskSet(!0), getMaskSet().validPositions = $.extend(!0, {}, positionsClone)), result;
         }
         function isMask(pos, strict) {
             var test = getTestTemplate(pos).match;
@@ -141007,7 +141533,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         }
         function writeBuffer(input, buffer, caretPos, event, triggerInputEvent) {
             if (event && $.isFunction(opts.onBeforeWrite)) {
-                var result = opts.onBeforeWrite(event, buffer, caretPos, opts);
+                var result = opts.onBeforeWrite.call(inputmask, event, buffer, caretPos, opts);
                 if (result) {
                     if (result.refreshFromBuffer) {
                         var refresh = result.refreshFromBuffer;
@@ -141016,7 +141542,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     caretPos !== undefined && (caretPos = result.caret !== undefined ? result.caret : caretPos);
                 }
             }
-            input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, buffer, caretPos) : android && "input" === event.type ? setTimeout(function () {
+            input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, caretPos, 0 === buffer.length) : android && event && "input" === event.type ? setTimeout(function () {
                 caret(input, caretPos);
             }, 0) : caret(input, caretPos), !0 === triggerInputEvent && (skipInputEvent = !0, $(input).trigger("input")));
         }
@@ -141041,15 +141567,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             }
             var inputValue = nptvl.slice(),
                 charCodes = "",
-                initialNdx = 0,
+                initialNdx = -1,
                 result = undefined;
-            if (resetMaskSet(), getMaskSet().p = seekNext(-1), !strict) if (!0 !== opts.autoUnmask) {
+            if (resetMaskSet(), strict || !0 === opts.autoUnmask) initialNdx = seekNext(initialNdx);else {
                 var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(""),
                     matches = inputValue.join("").match(new RegExp("^" + Inputmask.escapeRegex(staticInput), "g"));
                 matches && matches.length > 0 && (inputValue.splice(0, matches.length * staticInput.length), initialNdx = seekNext(initialNdx));
-            } else initialNdx = seekNext(initialNdx);
-            if ($.each(inputValue, function (ndx, charCode) {
-                if (charCode !== undefined) {
+            }
+            if (-1 === initialNdx ? (getMaskSet().p = seekNext(initialNdx), initialNdx = 0) : getMaskSet().p = initialNdx, $.each(inputValue, function (ndx, charCode) {
+                if (charCode !== undefined) if (getMaskSet().validPositions[ndx] === undefined && inputValue[ndx] === getPlaceholder(ndx) && isMask(ndx, !0) && !1 === isValid(ndx, inputValue[ndx], !0, undefined, undefined, !0)) getMaskSet().p++;else {
                     var keypress = new $.Event("_checkval");
                     keypress.which = charCode.charCodeAt(0), charCodes += charCode;
                     var lvp = getLastValidPosition(undefined, !0),
@@ -141060,8 +141586,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         result = EventHandlers.keypressEvent.call(input, keypress, !0, !1, strict, pos), initialNdx = pos + 1, charCodes = "";
                     } else result = EventHandlers.keypressEvent.call(input, keypress, !0, !1, !0, lvp + 1);
                     if (!1 !== result && !strict && $.isFunction(opts.onBeforeWrite)) {
-                        var fp = result.forwardPosition;
-                        if (result = opts.onBeforeWrite(keypress, getBuffer(), result.forwardPosition, opts), result.forwardPosition = fp, result && result.refreshFromBuffer) {
+                        var origResult = result;
+                        if (result = opts.onBeforeWrite.call(inputmask, keypress, getBuffer(), result.forwardPosition, opts), (result = $.extend(origResult, result)) && result.refreshFromBuffer) {
                             var refresh = result.refreshFromBuffer;
                             refreshFromBuffer(!0 === refresh ? refresh : refresh.start, refresh.end, result.buffer), resetMaskSet(!0), result.caret && (getMaskSet().p = result.caret, result.forwardPosition = result.caret);
                         }
@@ -141084,7 +141610,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             }var unmaskedValue = 0 === umValue.length ? "" : (isRTL ? umValue.reverse() : umValue).join("");
             if ($.isFunction(opts.onUnMask)) {
                 var bufferValue = (isRTL ? getBuffer().slice().reverse() : getBuffer()).join("");
-                unmaskedValue = opts.onUnMask(bufferValue, unmaskedValue, opts);
+                unmaskedValue = opts.onUnMask.call(inputmask, bufferValue, unmaskedValue, opts);
             }
             return unmaskedValue;
         }
@@ -141112,7 +141638,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     var sel = window.getSelection();
                     sel.removeAllRanges(), sel.addRange(range);
                 } else input.createTextRange && (range = input.createTextRange(), range.collapse(!0), range.moveEnd("character", end), range.moveStart("character", begin), range.select());
-                renderColorMask(input, undefined, {
+                renderColorMask(input, {
                     begin: begin,
                     end: end
                 });
@@ -141208,46 +141734,43 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 return document.body.removeChild(e), caretPos;
             }
-            function position() {
-                colorMask.style.position = "absolute", colorMask.style.top = offset.top + "px", colorMask.style.left = offset.left + "px", colorMask.style.width = parseInt(input.offsetWidth) - parseInt(computedStyle.paddingLeft) - parseInt(computedStyle.paddingRight) - parseInt(computedStyle.borderLeftWidth) - parseInt(computedStyle.borderRightWidth) + "px", colorMask.style.height = parseInt(input.offsetHeight) - parseInt(computedStyle.paddingTop) - parseInt(computedStyle.paddingBottom) - parseInt(computedStyle.borderTopWidth) - parseInt(computedStyle.borderBottomWidth) + "px", colorMask.style.lineHeight = colorMask.style.height, colorMask.style.zIndex = isNaN(computedStyle.zIndex) ? -1 : computedStyle.zIndex - 1, colorMask.style.webkitAppearance = "textfield", colorMask.style.mozAppearance = "textfield", colorMask.style.Appearance = "textfield";
-            }
-            var offset = $(input).position(),
-                computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null);
-            colorMask = document.createElement("div"), document.body.appendChild(colorMask);
-            for (var style in computedStyle) {
-                computedStyle.hasOwnProperty(style) && isNaN(style) && "cssText" !== style && -1 == style.indexOf("webkit") && (colorMask.style[style] = computedStyle[style]);
-            }input.style.backgroundColor = "transparent", input.style.color = "transparent", input.style.webkitAppearance = "caret", input.style.mozAppearance = "caret", input.style.Appearance = "caret", position(), $(window).on("resize", function (e) {
-                offset = $(input).position(), computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null), position();
-            }), $(input).on("click", function (e) {
-                return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(this, [e]);
+            var computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null),
+                template = document.createElement("div");
+            template.style.width = computedStyle.width, template.style.textAlign = computedStyle.textAlign, colorMask = document.createElement("div"), colorMask.className = "im-colormask", input.parentNode.insertBefore(colorMask, input), input.parentNode.removeChild(input), colorMask.appendChild(template), colorMask.appendChild(input), input.style.left = template.offsetLeft + "px", $(input).on("click", function (e) {
+                return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(input, [e]);
             }), $(input).on("keydown", function (e) {
                 e.shiftKey || !1 === opts.insertMode || setTimeout(function () {
                     renderColorMask(input);
                 }, 0);
             });
         }
-        function renderColorMask(input, buffer, caretPos) {
+        function renderColorMask(input, caretPos, clear) {
             function handleStatic() {
-                isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && null !== test.fn && testPos.input !== undefined && (isStatic = !1, maskTemplate += "</span>") : (isStatic = !0, maskTemplate += "<span class='im-static''>");
+                isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && (null !== test.fn && testPos.input !== undefined || "" === test.def) && (isStatic = !1, maskTemplate += "</span>") : (isStatic = !0, maskTemplate += "<span class='im-static'>");
             }
+            function handleCaret(force) {
+                !0 !== force && pos !== caretPos.begin || document.activeElement !== input || (maskTemplate += "<span class='im-caret' style='border-right-width: 1px;border-right-style: solid;'></span>");
+            }
+            var test,
+                testPos,
+                ndxIntlzr,
+                maskTemplate = "",
+                isStatic = !1,
+                pos = 0;
             if (colorMask !== undefined) {
-                buffer = buffer || getBuffer(), caretPos === undefined ? caretPos = caret(input) : caretPos.begin === undefined && (caretPos = {
+                var buffer = getBuffer();
+                if (caretPos === undefined ? caretPos = caret(input) : caretPos.begin === undefined && (caretPos = {
                     begin: caretPos,
                     end: caretPos
-                });
-                var maskTemplate = "",
-                    isStatic = !1;
-                if ("" != buffer) {
-                    var ndxIntlzr,
-                        test,
-                        testPos,
-                        pos = 0,
-                        lvp = getLastValidPosition();
+                }), !0 !== clear) {
+                    var lvp = getLastValidPosition();
                     do {
-                        pos === caretPos.begin && document.activeElement === input && (maskTemplate += "<span class='im-caret' style='border-right-width: 1px;border-right-style: solid;'></span>"), getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), handleStatic(), maskTemplate += testPos.input) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && (handleStatic(), maskTemplate += getPlaceholder(pos, test))), pos++;
-                    } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || lvp > pos);
+                        handleCaret(), getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), handleStatic(), maskTemplate += buffer[pos]) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && (handleStatic(), maskTemplate += getPlaceholder(pos, test))), pos++;
+                    } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || lvp > pos || isStatic);
+                    -1 === maskTemplate.indexOf("im-caret") && handleCaret(!0), isStatic && handleStatic();
                 }
-                colorMask.innerHTML = maskTemplate;
+                var template = colorMask.getElementsByTagName("div")[0];
+                template.innerHTML = maskTemplate, input.inputmask.positionColorMask(input, template);
             }
         }
         maskset = maskset || this.maskset, opts = opts || this.opts;
@@ -141255,7 +141778,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             $el,
             maxLength,
             colorMask,
-            valueBuffer,
+            inputmask = this,
             el = this.el,
             isRTL = this.isRTL,
             skipKeyPressEvent = !1,
@@ -141299,7 +141822,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         e.preventDefault();
                     }
                 };
-                input.inputmask.events[eventName] = input.inputmask.events[eventName] || [], input.inputmask.events[eventName].push(ev), -1 !== $.inArray(eventName, ["submit", "reset"]) ? null != input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
+                input.inputmask.events[eventName] = input.inputmask.events[eventName] || [], input.inputmask.events[eventName].push(ev), -1 !== $.inArray(eventName, ["submit", "reset"]) ? null !== input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
             },
             off: function off(input, event) {
                 if (input.inputmask && input.inputmask.events) {
@@ -141307,7 +141830,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     event ? (events = [], events[event] = input.inputmask.events[event]) : events = input.inputmask.events, $.each(events, function (eventName, evArr) {
                         for (; evArr.length > 0;) {
                             var ev = evArr.pop();
-                            -1 !== $.inArray(eventName, ["submit", "reset"]) ? null != input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
+                            -1 !== $.inArray(eventName, ["submit", "reset"]) ? null !== input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
                         }
                         delete input.inputmask.events[eventName];
                     });
@@ -141382,7 +141905,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 var pasteValue = inputValue;
                 if ($.isFunction(opts.onBeforePaste)) {
-                    if (!1 === (pasteValue = opts.onBeforePaste(inputValue, opts))) return e.preventDefault();
+                    if (!1 === (pasteValue = opts.onBeforePaste.call(inputmask, inputValue, opts))) return e.preventDefault();
                     pasteValue || (pasteValue = inputValue);
                 }
                 return checkVal(input, !1, !1, isRTL ? pasteValue.split("").reverse() : pasteValue.toString().split("")), writeBuffer(input, getBuffer(), seekNext(getLastValidPosition()), e, undoValue !== getBuffer().join("")), !0 === isComplete(getBuffer()) && $input.trigger("complete"), e.preventDefault();
@@ -141392,51 +141915,52 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     inputValue = input.inputmask._valueGet();
                 if (getBuffer().join("") !== inputValue) {
                     var caretPos = caret(input);
-                    if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
-                        var keypress = new $.Event("keypress");
-                        return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin), !1;
-                    }
-                    if (inputValue = inputValue.replace(new RegExp("(" + Inputmask.escapeRegex(getBufferTemplate().join("")) + ")*"), ""), iemobile) {
-                        var inputChar = inputValue.replace(getBuffer().join(""), "");
-                        if (1 === inputChar.length) {
+                    if (!1 === function (input, inputValue, caretPos) {
+                        if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
                             var keypress = new $.Event("keypress");
-                            return keypress.which = inputChar.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, getMaskSet().validPositions[caretPos.begin - 1] ? caretPos.begin : caretPos.begin - 1), !1;
+                            return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin - 1), !1;
                         }
-                    }
-                    if (caretPos.begin > inputValue.length && (caret(input, inputValue.length), caretPos = caret(input)), getBuffer().length - inputValue.length != 1 || inputValue.charAt(caretPos.begin) === getBuffer()[caretPos.begin] || inputValue.charAt(caretPos.begin + 1) === getBuffer()[caretPos.begin] || isMask(caretPos.begin)) {
-                        var stickyParts = [],
-                            bufferTemplate = getBufferTemplate().join("");
-                        for (stickyParts.push(inputValue.substr(0, caretPos.begin)), stickyParts.push(inputValue.substr(caretPos.begin)); null === inputValue.match(Inputmask.escapeRegex(bufferTemplate) + "$");) {
-                            bufferTemplate = bufferTemplate.slice(1);
-                        }inputValue = inputValue.replace(bufferTemplate, ""), $.isFunction(opts.onBeforeMask) && (inputValue = opts.onBeforeMask(inputValue, opts) || inputValue), checkVal(input, !0, !1, inputValue.split(""), e), function (input, frontPart, backPart) {
-                            var targetPos = caret(input).begin,
-                                currentValue = input.inputmask._valueGet(),
-                                pos = currentValue.indexOf(frontPart),
-                                currentPos = targetPos;
-                            if (0 === pos && targetPos !== frontPart.length) targetPos = frontPart.length;else {
-                                for (; null === currentValue.match(Inputmask.escapeRegex(backPart) + "$");) {
-                                    backPart = backPart.substr(1);
-                                }var pos2 = currentValue.indexOf(backPart);
-                                -1 !== pos2 && "" !== backPart && targetPos > pos2 && pos2 > pos && (targetPos = pos2);
+                    }(input, inputValue, caretPos)) return !1;
+                    if (inputValue = inputValue.replace(new RegExp("(" + Inputmask.escapeRegex(getBufferTemplate().join("")) + ")*"), ""), !1 === function (input, inputValue, caretPos) {
+                        if (iemobile) {
+                            var inputChar = inputValue.replace(getBuffer().join(""), "");
+                            if (1 === inputChar.length) {
+                                var keypress = new $.Event("keypress");
+                                return keypress.which = inputChar.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, getMaskSet().validPositions[caretPos.begin - 1] ? caretPos.begin : caretPos.begin - 1), !1;
                             }
-                            isMask(targetPos) || (targetPos = seekNext(targetPos)), currentPos !== targetPos && (caret(input, targetPos), android && setTimeout(function () {
-                                caret(input, targetPos);
-                            }, 0));
-                        }(input, stickyParts[0], stickyParts[1]), !0 === isComplete(getBuffer()) && $(input).trigger("complete");
-                    } else e.keyCode = Inputmask.keyCode.BACKSPACE, EventHandlers.keydownEvent.call(input, e);
-                    e.preventDefault();
+                        }
+                    }(input, inputValue, caretPos)) return !1;
+                    caretPos.begin > inputValue.length && (caret(input, inputValue.length), caretPos = caret(input));
+                    var buffer = getBuffer().join(""),
+                        frontPart = inputValue.substr(0, caretPos.begin),
+                        backPart = inputValue.substr(caretPos.begin),
+                        frontBufferPart = buffer.substr(0, caretPos.begin),
+                        backBufferPart = buffer.substr(caretPos.begin),
+                        selection = caretPos,
+                        entries = "",
+                        isEntry = !1;
+                    if (frontPart !== frontBufferPart) {
+                        selection.begin = 0;
+                        for (var fpl = (isEntry = frontPart.length >= frontBufferPart.length) ? frontPart.length : frontBufferPart.length, i = 0; frontPart.charAt(i) === frontBufferPart.charAt(i) && i < fpl; i++) {
+                            selection.begin++;
+                        }isEntry && (entries += frontPart.slice(selection.begin, selection.end));
+                    }
+                    backPart !== backBufferPart && (backPart.length > backBufferPart.length ? isEntry && (selection.end = selection.begin) : backPart.length < backBufferPart.length ? selection.end += backBufferPart.length - backPart.length : backPart.charAt(0) !== backBufferPart.charAt(0) && selection.end++), writeBuffer(input, getBuffer(), selection), entries.length > 0 ? $.each(entries.split(""), function (ndx, entry) {
+                        var keypress = new $.Event("keypress");
+                        keypress.which = entry.charCodeAt(0), ignorable = !1, EventHandlers.keypressEvent.call(input, keypress);
+                    }) : (selection.begin === selection.end - 1 && caret(input, seekPrevious(selection.begin + 1), selection.end), e.keyCode = Inputmask.keyCode.DELETE, EventHandlers.keydownEvent.call(input, e)), e.preventDefault();
                 }
             },
             setValueEvent: function setValueEvent(e) {
                 this.inputmask.refreshValue = !1;
                 var input = this,
                     value = input.inputmask._valueGet(!0);
-                $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask(value, opts) || value), value = value.split(""), checkVal(input, !0, !1, isRTL ? value.reverse() : value), undoValue = getBuffer().join(""), (opts.clearMaskOnLostFocus || opts.clearIncomplete) && input.inputmask._valueGet() === getBufferTemplate().join("") && input.inputmask._valueSet("");
+                $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask.call(inputmask, value, opts) || value), value = value.split(""), checkVal(input, !0, !1, isRTL ? value.reverse() : value), undoValue = getBuffer().join(""), (opts.clearMaskOnLostFocus || opts.clearIncomplete) && input.inputmask._valueGet() === getBufferTemplate().join("") && input.inputmask._valueSet("");
             },
             focusEvent: function focusEvent(e) {
                 var input = this,
                     nptValue = input.inputmask._valueGet();
-                opts.showMaskOnFocus && (!opts.showMaskOnHover || opts.showMaskOnHover && "" === nptValue) && (input.inputmask._valueGet() !== getBuffer().join("") ? writeBuffer(input, getBuffer(), seekNext(getLastValidPosition())) : !1 === mouseEnter && caret(input, seekNext(getLastValidPosition()))), !0 === opts.positionCaretOnTab && !1 === mouseEnter && (writeBuffer(input, getBuffer(), caret(input)), EventHandlers.clickEvent.apply(input, [e, !0])), undoValue = getBuffer().join("");
+                opts.showMaskOnFocus && (!opts.showMaskOnHover || opts.showMaskOnHover && "" === nptValue) && (input.inputmask._valueGet() !== getBuffer().join("") ? writeBuffer(input, getBuffer(), seekNext(getLastValidPosition())) : !1 === mouseEnter && caret(input, seekNext(getLastValidPosition()))), !0 === opts.positionCaretOnTab && !1 === mouseEnter && "" !== nptValue && (writeBuffer(input, getBuffer(), caret(input)), EventHandlers.clickEvent.apply(input, [e, !0])), undoValue = getBuffer().join("");
             },
             mouseleaveEvent: function mouseleaveEvent(e) {
                 var input = this;
@@ -141481,13 +142005,13 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                 var clickPosition = selectedCaret.begin,
                                     lvclickPosition = getLastValidPosition(clickPosition, !0),
                                     lastPosition = seekNext(lvclickPosition);
-                                if (clickPosition < lastPosition) caret(input, isMask(clickPosition) || isMask(clickPosition - 1) ? clickPosition : seekNext(clickPosition));else {
-                                    var placeholder = getPlaceholder(lastPosition),
-                                        lvp = getMaskSet().validPositions[lvclickPosition],
-                                        tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp);
-                                    if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier || !isMask(lastPosition) && tt.match.def === placeholder) {
+                                if (clickPosition < lastPosition) caret(input, isMask(clickPosition, !0) || isMask(clickPosition - 1, !0) ? clickPosition : seekNext(clickPosition));else {
+                                    var lvp = getMaskSet().validPositions[lvclickPosition],
+                                        tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp),
+                                        placeholder = getPlaceholder(lastPosition, tt.match);
+                                    if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier && !0 !== tt.match.newBlockMarker || !isMask(lastPosition, !0) && tt.match.def === placeholder) {
                                         var newPos = seekNext(lastPosition);
-                                        clickPosition >= newPos && (lastPosition = newPos);
+                                        (clickPosition >= newPos || clickPosition === lastPosition) && (lastPosition = newPos);
                                     }
                                     caret(input, lastPosition);
                                 }
@@ -141536,12 +142060,16 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }, 0);
             }
         };
+        Inputmask.prototype.positionColorMask = function (input, template) {
+            input.style.left = template.offsetLeft + "px";
+        };
+        var valueBuffer;
         if (actionObj !== undefined) switch (actionObj.action) {
             case "isComplete":
                 return el = actionObj.el, isComplete(getBuffer());
 
             case "unmaskedvalue":
-                return el !== undefined && actionObj.value === undefined || (valueBuffer = actionObj.value, valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(valueBuffer, opts) || valueBuffer : valueBuffer).split(""), checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite(undefined, getBuffer(), 0, opts)), unmaskedvalue(el);
+                return el !== undefined && actionObj.value === undefined || (valueBuffer = actionObj.value, valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, valueBuffer, opts) || valueBuffer : valueBuffer).split(""), checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite.call(inputmask, undefined, getBuffer(), 0, opts)), unmaskedvalue(el);
 
             case "mask":
                 !function (elem) {
@@ -141553,7 +142081,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                             var el = document.createElement("input");
                             el.setAttribute("type", elementType), isSupported = "text" === el.type, el = null;
                         } else isSupported = "partial";
-                        return !1 !== isSupported && function (npt) {
+                        return !1 !== isSupported ? function (npt) {
                             function getter() {
                                 return this.inputmask ? this.inputmask.opts.autoUnmask ? this.inputmask.unmaskedvalue() : -1 !== getLastValidPosition() || !0 !== opts.nullable ? document.activeElement === this && opts.clearMaskOnLostFocus ? (isRTL ? clearOptionalTail(getBuffer().slice()).reverse() : clearOptionalTail(getBuffer().slice())).join("") : valueGet.call(this) : "" : valueGet.call(this);
                             }
@@ -141626,10 +142154,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                     });
                                 }(npt));
                             }
-                        }(input), isSupported;
+                        }(input) : input.inputmask = undefined, isSupported;
                     }(elem, opts);
-                    if (!1 !== isSupported && (el = elem, $el = $(el), !0 === opts.colorMask && initializeColorMask(el), android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, el.setAttribute("inputmode", opts.inputmode)), "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), el.type = "password")), !0 === isSupported && (EventRuler.on(el, "submit", EventHandlers.submitEvent), EventRuler.on(el, "reset", EventHandlers.resetEvent), EventRuler.on(el, "mouseenter", EventHandlers.mouseenterEvent), EventRuler.on(el, "blur", EventHandlers.blurEvent), EventRuler.on(el, "focus", EventHandlers.focusEvent), EventRuler.on(el, "mouseleave", EventHandlers.mouseleaveEvent), !0 !== opts.colorMask && EventRuler.on(el, "click", EventHandlers.clickEvent), EventRuler.on(el, "dblclick", EventHandlers.dblclickEvent), EventRuler.on(el, "paste", EventHandlers.pasteEvent), EventRuler.on(el, "dragdrop", EventHandlers.pasteEvent), EventRuler.on(el, "drop", EventHandlers.pasteEvent), EventRuler.on(el, "cut", EventHandlers.cutEvent), EventRuler.on(el, "complete", opts.oncomplete), EventRuler.on(el, "incomplete", opts.onincomplete), EventRuler.on(el, "cleared", opts.oncleared), android || !0 === opts.inputEventOnly || (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), EventRuler.on(el, "keypress", EventHandlers.keypressEvent)), EventRuler.on(el, "compositionstart", $.noop), EventRuler.on(el, "compositionupdate", $.noop), EventRuler.on(el, "compositionend", $.noop), EventRuler.on(el, "keyup", $.noop), EventRuler.on(el, "input", EventHandlers.inputFallBackEvent), EventRuler.on(el, "beforeinput", $.noop)), EventRuler.on(el, "setvalue", EventHandlers.setValueEvent), undoValue = getBufferTemplate().join(""), "" !== el.inputmask._valueGet(!0) || !1 === opts.clearMaskOnLostFocus || document.activeElement === el)) {
-                        var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
+                    if (!1 !== isSupported && (el = elem, $el = $(el), maxLength = el !== undefined ? el.maxLength : undefined, -1 === maxLength && (maxLength = undefined), !0 === opts.colorMask && initializeColorMask(el), android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, el.setAttribute("inputmode", opts.inputmode)), "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), el.type = "password")), !0 === isSupported && (EventRuler.on(el, "submit", EventHandlers.submitEvent), EventRuler.on(el, "reset", EventHandlers.resetEvent), EventRuler.on(el, "mouseenter", EventHandlers.mouseenterEvent), EventRuler.on(el, "blur", EventHandlers.blurEvent), EventRuler.on(el, "focus", EventHandlers.focusEvent), EventRuler.on(el, "mouseleave", EventHandlers.mouseleaveEvent), !0 !== opts.colorMask && EventRuler.on(el, "click", EventHandlers.clickEvent), EventRuler.on(el, "dblclick", EventHandlers.dblclickEvent), EventRuler.on(el, "paste", EventHandlers.pasteEvent), EventRuler.on(el, "dragdrop", EventHandlers.pasteEvent), EventRuler.on(el, "drop", EventHandlers.pasteEvent), EventRuler.on(el, "cut", EventHandlers.cutEvent), EventRuler.on(el, "complete", opts.oncomplete), EventRuler.on(el, "incomplete", opts.onincomplete), EventRuler.on(el, "cleared", opts.oncleared), android || !0 === opts.inputEventOnly ? el.removeAttribute("maxLength") : (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), EventRuler.on(el, "keypress", EventHandlers.keypressEvent)), EventRuler.on(el, "compositionstart", $.noop), EventRuler.on(el, "compositionupdate", $.noop), EventRuler.on(el, "compositionend", $.noop), EventRuler.on(el, "keyup", $.noop), EventRuler.on(el, "input", EventHandlers.inputFallBackEvent), EventRuler.on(el, "beforeinput", $.noop)), EventRuler.on(el, "setvalue", EventHandlers.setValueEvent), undoValue = getBufferTemplate().join(""), "" !== el.inputmask._valueGet(!0) || !1 === opts.clearMaskOnLostFocus || document.activeElement === el)) {
+                        var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
                         "" !== initialValue && checkVal(el, !0, !1, isRTL ? initialValue.split("").reverse() : initialValue.split(""));
                         var buffer = getBuffer().slice();
                         undoValue = buffer.join(""), !1 === isComplete(buffer) && opts.clearIncomplete && resetMaskSet(), opts.clearMaskOnLostFocus && document.activeElement !== el && (-1 === getLastValidPosition() ? buffer = [] : clearOptionalTail(buffer)), writeBuffer(el, buffer), document.activeElement === el && caret(el, seekNext(getLastValidPosition()));
@@ -141638,7 +142166,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 break;
 
             case "format":
-                return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(actionObj.value, opts) || actionObj.value : actionObj.value).split(""), checkVal(undefined, !0, !1, isRTL ? valueBuffer.reverse() : valueBuffer), actionObj.metadata ? {
+                return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, actionObj.value, opts) || actionObj.value : actionObj.value).split(""), checkVal(undefined, !0, !1, isRTL ? valueBuffer.reverse() : valueBuffer), actionObj.metadata ? {
                     value: isRTL ? getBuffer().slice().reverse().join("") : getBuffer().join(""),
                     metadata: maskScope.call(this, {
                         action: "getmetadata"
@@ -141713,7 +142241,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             onKeyDown: $.noop,
             onBeforeMask: null,
             onBeforePaste: function onBeforePaste(pastedValue, opts) {
-                return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(pastedValue, opts) : pastedValue;
+                return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(this, pastedValue, opts) : pastedValue;
             },
             onBeforeWrite: null,
             onUnMask: null,
@@ -141745,11 +142273,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             casing: null,
             inputmode: "verbatim",
             colorMask: !1,
-            androidHack: !1
+            androidHack: !1,
+            importDataAttributes: !0
         },
         definitions: {
             "9": {
-                validator: "[0-9]",
+                validator: "[0-9\uFF11-\uFF19]",
                 cardinality: 1,
                 definitionSymbol: "*"
             },
@@ -141759,7 +142288,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 definitionSymbol: "*"
             },
             "*": {
-                validator: "[0-9A-Za-z\u0410-\u044F\u0401\u0451\xC0-\xFF\xB5]",
+                validator: "[0-9\uFF11-\uFF19A-Za-z\u0410-\u044F\u0401\u0451\xC0-\xFF\xB5]",
                 cardinality: 1
             }
         },
@@ -141770,42 +142299,43 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 function importOption(option, optionData) {
                     null !== (optionData = optionData !== undefined ? optionData : npt.getAttribute(dataAttribute + "-" + option)) && ("string" == typeof optionData && (0 === option.indexOf("on") ? optionData = window[optionData] : "false" === optionData ? optionData = !1 : "true" === optionData && (optionData = !0)), userOptions[option] = optionData);
                 }
-                ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", npt.removeAttribute("dir"), opts.isRTL = !0);
-                var option,
-                    dataoptions,
-                    optionData,
-                    p,
-                    attrOptions = npt.getAttribute(dataAttribute);
-                if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
-                    optionData = undefined;
-                    for (p in dataoptions) {
-                        if ("alias" === p.toLowerCase()) {
-                            optionData = dataoptions[p];
-                            break;
-                        }
-                    }
-                }
-                importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
-                for (option in opts) {
-                    if (dataoptions) {
+                if (!0 === opts.importDataAttributes) {
+                    var option,
+                        dataoptions,
+                        optionData,
+                        p,
+                        attrOptions = npt.getAttribute(dataAttribute);
+                    if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
                         optionData = undefined;
                         for (p in dataoptions) {
-                            if (p.toLowerCase() === option.toLowerCase()) {
+                            if ("alias" === p.toLowerCase()) {
                                 optionData = dataoptions[p];
                                 break;
                             }
                         }
                     }
-                    importOption(option, optionData);
+                    importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
+                    for (option in opts) {
+                        if (dataoptions) {
+                            optionData = undefined;
+                            for (p in dataoptions) {
+                                if (p.toLowerCase() === option.toLowerCase()) {
+                                    optionData = dataoptions[p];
+                                    break;
+                                }
+                            }
+                        }
+                        importOption(option, optionData);
+                    }
                 }
-                return $.extend(!0, opts, userOptions), opts;
+                return $.extend(!0, opts, userOptions), ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", npt.removeAttribute("dir"), opts.isRTL = !0), opts;
             }
             var that = this;
             return "string" == typeof elems && (elems = document.getElementById(elems) || document.querySelectorAll(elems)), elems = elems.nodeName ? [elems] : elems, $.each(elems, function (ndx, el) {
                 var scopedOpts = $.extend(!0, {}, that.opts);
                 importAttributeOptions(el, scopedOpts, $.extend(!0, {}, that.userOptions), that.dataAttribute);
                 var maskset = generateMaskSet(scopedOpts, that.noMasksCache);
-                maskset !== undefined && (el.inputmask !== undefined && el.inputmask.remove(), el.inputmask = new Inputmask(undefined, undefined, !0), el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), el.inputmask.isRTL = scopedOpts.isRTL, el.inputmask.el = el, el.inputmask.maskset = maskset, $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
+                maskset !== undefined && (el.inputmask !== undefined && (el.inputmask.opts.autoUnmask = !0, el.inputmask.remove()), el.inputmask = new Inputmask(undefined, undefined, !0), el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), el.inputmask.isRTL = scopedOpts.isRTL || scopedOpts.numericInput, el.inputmask.el = el, el.inputmask.maskset = maskset, $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
                     action: "mask"
                 }));
             }), elems && elems[0] ? elems[0].inputmask || this : this;
@@ -141865,7 +142395,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             function insertTestDefinition(mtoken, element, position) {
                 position = position !== undefined ? position : mtoken.matches.length;
                 var prevMatch = mtoken.matches[position - 1];
-                if (regexMask) 0 === element.indexOf("[") || escaped ? mtoken.matches.splice(position++, 0, {
+                if (regexMask) 0 === element.indexOf("[") || escaped && /\\d|\\s|\\w]/i.test(element) || "." === element ? mtoken.matches.splice(position++, 0, {
                     fn: new RegExp(element, opts.casing ? "i" : ""),
                     cardinality: 1,
                     optionality: mtoken.isOptional,
@@ -141874,7 +142404,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     def: element,
                     placeholder: undefined,
                     nativeDef: element
-                }) : $.each(element.split(""), function (ndx, lmnt) {
+                }) : (escaped && (element = element[element.length - 1]), $.each(element.split(""), function (ndx, lmnt) {
                     prevMatch = mtoken.matches[position - 1], mtoken.matches.splice(position++, 0, {
                         fn: null,
                         cardinality: 0,
@@ -141885,7 +142415,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         placeholder: opts.staticDefinitionSymbol !== undefined ? lmnt : undefined,
                         nativeDef: lmnt
                     });
-                }), escaped = !1;else {
+                })), escaped = !1;else {
                     var maskdef = (opts.definitions ? opts.definitions[element] : undefined) || Inputmask.prototype.definitions[element];
                     if (maskdef && !escaped) {
                         for (var prevalidators = maskdef.prevalidator, prevalidatorsL = prevalidators ? prevalidators.length : 0, i = 1; i < maskdef.cardinality; i++) {
@@ -141974,7 +142504,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 openenings = [],
                 maskTokens = [];
             for (regexMask && (opts.optionalmarker.start = undefined, opts.optionalmarker.end = undefined); match = regexMask ? regexTokenizer.exec(mask) : tokenizer.exec(mask);) {
-                if (m = match[0], regexMask && !0 !== escaped) switch (m.charAt(0)) {
+                if (m = match[0], regexMask) switch (m.charAt(0)) {
                     case "?":
                         m = "{0,1}";
                         break;
@@ -142113,7 +142643,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -142170,7 +142700,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             unmaskAsNumber: !1,
             inputmode: "numeric",
             preValidation: function preValidation(buffer, pos, c, isSelection, opts) {
-                if ("-" === c || c == opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, "" === buffer.join("") || {
+                if ("-" === c || c === opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, "" === buffer.join("") || {
                     caret: pos,
                     dopost: !0
                 });
@@ -142185,15 +142715,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             postValidation: function postValidation(buffer, currentResult, opts) {
                 var suffix = opts.suffix.split(""),
                     prefix = opts.prefix.split("");
-                if (currentResult.pos == undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
-                var caretPos = currentResult.caret != undefined ? currentResult.caret : currentResult.pos,
+                if (currentResult.pos === undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
+                var caretPos = currentResult.caret !== undefined ? currentResult.caret : currentResult.pos,
                     maskedValue = buffer.slice();
                 opts.numericInput && (caretPos = maskedValue.length - caretPos - 1, maskedValue = maskedValue.reverse());
                 var charAtPos = maskedValue[caretPos];
-                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), caretPos == maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
+                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), caretPos === maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
                 charAtPos !== undefined && charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back && (maskedValue[caretPos] = "?", opts.prefix.length > 0 && caretPos >= (!1 === opts.isNegative ? 1 : 0) && caretPos < opts.prefix.length - 1 + (!1 === opts.isNegative ? 1 : 0) ? prefix[caretPos - (!1 === opts.isNegative ? 1 : 0)] = "?" : opts.suffix.length > 0 && caretPos >= maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0) && (suffix[caretPos - (maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0))] = "?")), prefix = prefix.join(""), suffix = suffix.join("");
                 var processValue = maskedValue.join("").replace(prefix, "");
-                if (processValue = processValue.replace(suffix, ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), ""), isNaN(opts.placeholder) && (processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.placeholder), "g"), "")), processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" == charAtPos && (processValue = processValue.replace(/^\?/g, "")), processValue = processValue.replace(/^0/g, "")), processValue.charAt(0) === opts.radixPoint && "" !== opts.radixPoint && !0 !== opts.numericInput && (processValue = "0" + processValue), "" !== processValue) {
+                if (processValue = processValue.replace(suffix, ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), ""), isNaN(opts.placeholder) && (processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.placeholder), "g"), "")), processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" === charAtPos && (processValue = processValue.replace(/^\?/g, "")), processValue = processValue.replace(/^0/g, "")), processValue.charAt(0) === opts.radixPoint && "" !== opts.radixPoint && !0 !== opts.numericInput && (processValue = "0" + processValue), "" !== processValue) {
                     if (processValue = processValue.split(""), (!opts.digitsOptional || opts.enforceDigitsOnBlur && "blur" === currentResult.event) && isFinite(opts.digits)) {
                         var radixPosition = $.inArray(opts.radixPoint, processValue),
                             rpb = $.inArray(opts.radixPoint, maskedValue);
@@ -142202,23 +142732,26 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                             opts.digitsOptional && (!opts.enforceDigitsOnBlur || "blur" !== currentResult.event) || processValue[radixPosition + i] !== undefined && processValue[radixPosition + i] !== opts.placeholder.charAt(0) ? -1 !== rpb && maskedValue[rpb + i] !== undefined && (processValue[radixPosition + i] = processValue[radixPosition + i] || maskedValue[rpb + i]) : processValue[radixPosition + i] = currentResult.placeholder || opts.placeholder.charAt(0);
                         }
                     }
-                    !0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost ? processValue = processValue.join("") : (processValue = Inputmask(function (buffer, opts) {
-                        var postMask = "";
-                        if (postMask += "(" + opts.groupSeparator + "*{" + opts.groupSize + "}){*}", "" !== opts.radixPoint) {
-                            var radixSplit = buffer.join("").split(opts.radixPoint);
-                            radixSplit[1] && (postMask += opts.radixPoint + "*{" + radixSplit[1].match(/^\d*\??\d*/)[0].length + "}");
-                        }
-                        return postMask;
-                    }(processValue, opts), {
-                        numericInput: !0,
-                        jitMasking: !0,
-                        definitions: {
-                            "*": {
-                                validator: "[0-9?]",
-                                cardinality: 1
+                    if (!0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost) processValue = processValue.join("");else {
+                        var addRadix = processValue[processValue.length - 1] === opts.radixPoint && currentResult.c === opts.radixPoint;
+                        processValue = Inputmask(function (buffer, opts) {
+                            var postMask = "";
+                            if (postMask += "(" + opts.groupSeparator + "*{" + opts.groupSize + "}){*}", "" !== opts.radixPoint) {
+                                var radixSplit = buffer.join("").split(opts.radixPoint);
+                                radixSplit[1] && (postMask += opts.radixPoint + "*{" + radixSplit[1].match(/^\d*\??\d*/)[0].length + "}");
                             }
-                        }
-                    }).format(processValue.join("")), processValue.charAt(0) === opts.groupSeparator && processValue.substr(1));
+                            return postMask;
+                        }(processValue, opts), {
+                            numericInput: !0,
+                            jitMasking: !0,
+                            definitions: {
+                                "*": {
+                                    validator: "[0-9?]",
+                                    cardinality: 1
+                                }
+                            }
+                        }).format(processValue.join("")), addRadix && (processValue += opts.radixPoint), processValue.charAt(0) === opts.groupSeparator && processValue.substr(1);
+                    }
                 }
                 if (opts.isNegative && "blur" === currentResult.event && (opts.isNegative = "0" !== processValue), processValue = prefix + processValue, processValue += suffix, opts.isNegative && (processValue = opts.negationSymbol.front + processValue, processValue += opts.negationSymbol.back), processValue = processValue.split(""), charAtPos !== undefined) if (charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back) caretPos = $.inArray("?", processValue), caretPos > -1 ? processValue[caretPos] = charAtPos : caretPos = currentResult.caret || 0;else if (charAtPos === opts.radixPoint || charAtPos === opts.negationSymbol.front || charAtPos === opts.negationSymbol.back) {
                     var newCaretPos = $.inArray(charAtPos, processValue);
@@ -142261,7 +142794,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         }
                         return opts.postValidation(buffer, {
                             caret: caretPos,
-                            dopost: !0,
                             placeholder: "0",
                             event: "blur"
                         }, opts);
@@ -142354,7 +142886,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 var kommaMatches = initialValue.match(/,/g),
                     dotMatches = initialValue.match(/\./g);
-                if (dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, ""), initialValue = initialValue.replace(",", opts.radixPoint)) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, ""), initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue = initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
+                if (dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, ""), initialValue = initialValue.replace(",", opts.radixPoint)) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, ""), initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
                     var valueParts = initialValue.split(opts.radixPoint),
                         decPart = valueParts[1].match(new RegExp("\\d*"))[0];
                     if (parseInt(opts.digits) < decPart.toString().length) {
@@ -142367,7 +142899,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             canClearPosition: function canClearPosition(maskset, position, lvp, strict, opts) {
                 var vp = maskset.validPositions[position],
                     canClear = vp.input !== opts.radixPoint || null !== maskset.validPositions[position].match.fn && !1 === opts.decimalProtect || vp.input === opts.radixPoint && maskset.validPositions[position + 1] && null === maskset.validPositions[position + 1].match.fn || isFinite(vp.input) || position === lvp || vp.input === opts.groupSeparator || vp.input === opts.negationSymbol.front || vp.input === opts.negationSymbol.back;
-                return !canClear || "+" != vp.match.nativeDef && "-" != vp.match.nativeDef || (opts.isNegative = !1), canClear;
+                return !canClear || "+" !== vp.match.nativeDef && "-" !== vp.match.nativeDef || (opts.isNegative = !1), canClear;
             },
             onKeyDown: function onKeyDown(e, buffer, caretPos, opts) {
                 var $input = $(this);
@@ -142424,7 +142956,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -142493,7 +143025,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.7
+* Version: 3.3.8
 */
 
 !function (factory) {
@@ -142556,6 +143088,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 },{"./inputmask":601}],605:[function(require,module,exports){
 module.exports={
 	"root": {
+		"deleting_text": "Eliminando...",
+		"updating_text": "Actualizando...",
 		"community": {
 			"publish_button_msg": "Crea una publicación aquí",
 			"publish_create_button": "Publicar",

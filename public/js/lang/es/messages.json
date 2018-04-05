@@ -1,5 +1,7 @@
 {
 	"root": {
+		"deleting_text": "Eliminando...",
+		"updating_text": "Actualizando...",
 		"community": {
 			"publish_button_msg": "Crea una publicación aquí",
 			"publish_create_button": "Publicar",

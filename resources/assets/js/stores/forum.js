@@ -28,7 +28,7 @@ export const actionTypes = {
 // ---------------
 // action creators
 // ---------------
-let cancelFecthShallow = null;
+let cancelFetchShallow = null;
 export const actionCreators = {
     loadShallowesByChannel: (channel, time = 0) => (dispatch) => {
         return dispatch(pageActionsShallow.showByState(
@@ -76,7 +76,7 @@ export const recipeShallowForums = createPaginator({
             actionTypes.SHALLOW_FORUMS_SUCCESS,
             actionTypes.SHALLOW_FORUMS_FAILURE
         ],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 

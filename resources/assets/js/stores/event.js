@@ -29,7 +29,7 @@ export const actionTypes = {
 // ---------------
 // action creators
 // ---------------
-let cancelFecthShallow = null;
+let cancelFetchShallow = null;
 
 export const actionCreators = {
     loadShallowesByChannel: (channel, time = 0) => (dispatch) => {
@@ -81,7 +81,7 @@ export const recipeShallowEvents = createPaginator({
             actionTypes.SHALLOW_EVENTS_SUCCESS,
             actionTypes.SHALLOW_EVENTS_FAILURE
         ],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 

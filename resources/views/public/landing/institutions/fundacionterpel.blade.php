@@ -147,7 +147,7 @@
 				<div class="row">
 					<div class="medium-12 columns">
 						<div class="text-center">
-							<a href="https://youtu.be/de6vKcE8jLI" class="button medium radius btn-lowerc designforchange-program-button">Ver video tutorial de cómo aplicar</a>
+							<a href="https://www.youtube.com/watch?v=CWppSnjSRPo&feature=youtu.be" class="button medium radius btn-lowerc designforchange-program-button">Ver video tutorial de cómo aplicar</a>
 						</div>
 					</div>
 				</div>

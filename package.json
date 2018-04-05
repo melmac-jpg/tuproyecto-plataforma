@@ -18,7 +18,8 @@
     ]
   },
   "browser": {
-    "react-summernote": "react-summernote/dist/react-summernote.js"
+    "react-summernote": "react-summernote/dist/react-summernote.js",
+    "summernote/dist/summernote.js": "summernote/dist/summernote-lite.js"
   },
   "browserify-shim": {
     "jquery": "global:jQuery",
@@ -42,15 +43,14 @@
     },
     "summernote-cleaner/summernote-cleaner.js": {
       "depends": [
-        "jquery:$",
-        "summernote/dist/summernote.js:$.fn.summernote"
+        "jquery:$"
       ]
     },
     "react-summernote": {
       "exports": "ReactSummernote",
       "depends": [
         "jquery:$",
-        "summernote/dist/summernote.js:$.fn.summernote"
+        "summernote/dist/summernote:$.fn.summernote"
       ]
     },
     "react-summernote/lang/summernote-es-ES.js": {
@@ -132,7 +132,6 @@
     "redux": "^3.6.0",
     "redux-devtools-extension": "^2.13.2",
     "redux-dynamic-reducer": "^2.0.0",
-    "redux-injector": "^0.1.0",
     "redux-thunk": "^2.2.0",
     "select2": "^4.0.6-rc.0",
     "snapsvg": "^0.5.1",

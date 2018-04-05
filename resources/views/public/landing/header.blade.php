@@ -15,6 +15,11 @@
 									<i class="mdi mdi-24 mdi-account-key"></i>
 								</a>
 							</li>
+							<li>
+								<a href="#" class="has-icon-help">
+									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+								</a>
+							</li>
 						@else
 							<li>
 								<ul class="notifications-items inline-list-items right">
@@ -51,6 +56,11 @@
 									</ul>
 								</div>
 							</li>
+							<li>
+								<a href="#" class="has-icon-help">
+									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+								</a>
+							</li>
 						@endif
 					</ul>
 				</li>
@@ -77,7 +87,7 @@
 									<div class="field-search text-left">
 										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 										<button type="button" class="btn-search text-left" data-focuses="search-txt">
-											<i class="mdi mdi-magnify icon-search"></i>
+											<i class="mdi mdi-24 mdi-magnify icon-search"></i>
 										</button>
 									</div>
 								{!! Form::close() !!}
@@ -97,6 +107,11 @@
 											<a href="{{ URL::route('register') }}" class="button radius xtiny button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
 										</li>
 									</ul>
+								</li>
+								<li>
+									<a href="#" class="has-icon-help">
+										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+									</a>
 								</li>
 								<li>
 						    		<a href="#" class="menu-icon-custom">
@@ -144,10 +159,15 @@
 									</ul>
 						    	</li>
 						    	<li>
+									<a href="#" class="has-icon-notify">
+										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+									</a>
+								</li>
+						    	<li>
 						    		<a href="#" class="menu-icon-custom" >
 						    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
 											<span class="md-hamburger__layer"></span>
-											<span class="text-sm reset-case-text label-icon">Menú</span>
+											{{-- <span class="text-sm reset-case-text label-icon">Menú</span> --}}
 						    			</div>
 									</a>
 						    	</li>

@@ -51,7 +51,7 @@ class FormEvent extends Component {
                     <div className="row">
                         <div className="small-12 columns input-field">
                             <input type="text" name="nombre_evento" id="nombre_evento" data-abide-validator="maxLength" data-maxlen="80" autoFocus required defaultValue={props.record ? props.record.nombreEvento : ''} />
-                            <label htmlFor="nombre_evento">Titulo del evento</label>
+                            <label htmlFor="nombre_evento">Título del evento</label>
                         </div>
                     </div>
 
@@ -134,8 +134,8 @@ class FormEvent extends Component {
                                     formCreate="#form_publish_event"
                                     placeholder="Descripción del evento"
                                     options={{ focus: false }}
-                                    defaultValue={props.record ? props.record.descripcionEvento : ''}
                                     required
+                                    defaultValue={props.record ? props.record.descripcionEvento : ''}
                                 />
                             </NoSSR>
                         </div>

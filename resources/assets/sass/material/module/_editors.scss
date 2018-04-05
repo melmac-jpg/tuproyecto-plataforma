@@ -7,6 +7,8 @@
 // @variables
 //
 $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
+$editor-font-size: rem-calc(12) !default;
+$editor-icon-color: $gray-base !default;
 
 //
 // @mixins
@@ -230,7 +232,7 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	white-space: normal;
 
 	.wysiwyg-toolbar-icon {
-		color: $base !important;
+		color: $editor-icon-color !important;
 	}
 }
 
@@ -295,10 +297,126 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
   }
 }
 
-// editor wysiwyg
+// Editor wysiwyg for summernote
 .editor-content {
-	.note-editor {
-		padding: 0;
-    border: none;
+	&.error {
+		.note-toolbar {
+			border-bottom-color: $input-error-color;
+		}
+	}
+}
+.note-editor {
+	padding: 0;
+
+  .note-toolbar {
+  	border-bottom: 1px solid $gray-light;
+  	padding: {
+  		left: 0;
+  		bottom: 3px;
+  	}
+
+  	> .note-btn-group {
+			border-right: 1px solid $gray-lighter-alt;
+  		margin: {
+  			top: 3px;
+  		}
+
+  		&:last-of-type {
+				border-right: none;
+  		}
+  	}
+
+  	.note-btn-group {
+  		> .note-btn {
+  			margin: 0;
+  		}
+  	}
+  }
+
+  &.note-frame {
+  	border: none;
+
+  	.note-editing-area {
+  		.note-editable {
+				color: $input-font-color;
+				// font: {
+				// 	size: $input-font-size;
+				// }
+  		}
+  	}
+
+  	.note-status-output {
+  		height: auto;
+  		border: none;
+  	}
+  }
+}
+.note-frame {
+	* {
+		color: $input-font-color;
+	}
+}
+.note-placeholder {
+	color: $input-placeholder-color !important;
+	font:{
+		size: $input-placeholder-font-size;
+		weight: $input-placeholder-font-weight;
+	}
+	text-transform: $input-placeholder-text-transform;
+}
+.note-btn {
+	color: $editor-icon-color;
+	font: {
+		size: $editor-font-size;
+	}
+
+	* {
+		color: $editor-icon-color;
+	}
+
+	&:hover, &:focus, &.focus {
+		color: $secondary-color;
+		background-color: transparent;
+		@include border-radius(4px);
+
+		* {
+			color: $secondary-color;
+		}
+	}
+
+	&.active {
+		color: $secondary-color;
+
+		* {
+			color: $secondary-color;
+		}
+	}
+}
+.note-tooltip {
+
+	&.bottom .note-tooltip-arrow {
+    border-bottom-color: $tooltip-bg;
+  }
+
+  &.top .note-tooltip-arrow {
+    border-top-color: $tooltip-bg;
+  }
+
+  &.right .note-tooltip-arrow {
+    border-right-color: $tooltip-bg;
+  }
+  &.left .note-tooltip-arrow {
+    border-left-color: $tooltip-bg;
+  }
+
+	.note-tooltip-content {
+		padding: $tooltip-padding;
+		color: $tooltip-font-color;
+		background: $tooltip-bg;
+		font: {
+			size: $tooltip-font-size;
+			weight: $tooltip-font-weight;
+		}
+		@include border-radius($tooltip-radius);
 	}
 }

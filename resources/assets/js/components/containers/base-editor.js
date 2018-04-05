@@ -57,7 +57,12 @@ class BaseEditor extends Component {
 
         this.setState({canRender: true}, () => {
             $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-            $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+            $nodeEditor.find('[data-toggle="dropdown"]').each(function(index, el) {
+                const $el = $(el);
+
+                $el.bsDropdown();
+                $el.data('_lite_dropdown').setEvent();
+            });
         });
     }
 
@@ -81,7 +86,14 @@ class BaseEditor extends Component {
     * handler when editor model change
     */
     handleChange(content) {
-        this.writeValue(content);
+
+        // validate if the editor content is really empty
+        if(this.editor.isEmpty()) {
+            this.editor.replace('');
+            this.writeValue('');
+        }else {
+            this.writeValue(content);
+        }
 
         if(this.props.onChange) this.props.onChange(content);
     }
