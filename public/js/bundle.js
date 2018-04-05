@@ -113633,7 +113633,7 @@ return Snap;
  * Super simple wysiwyg editor v0.8.8
  * http://summernote.org/
  *
- * summernote.js
+ * summernote-lite.js
  * Copyright 2013- Alan Hong. and other contributors
  * summernote may be freely distributed under the MIT license./
  *
@@ -115539,11 +115539,246 @@ return Snap;
     }
   };
 
-  var editor = renderer.create('<div class="note-editor note-frame panel panel-default"/>');
-  var toolbar = renderer.create('<div class="note-toolbar panel-heading"/>');
+  var tooltip = (function () {
+    var Tooltip = function ($node, options) {
+      var self = this;
+  
+      this.init = function (options) {
+        this.options = $.extend({}, {
+          title: '',
+          target: 'body',
+          trigger: 'hover focus',
+          placement: 'bottom'
+        }, options);
+  
+        // create tooltip node
+        this.$tooltip = $([
+          '<div class="note-tooltip in">',
+          '  <div class="note-tooltip-arrow"/>',
+          '  <div class="note-tooltip-content"/>',
+          '</div>'
+        ].join(''));
+  
+        // define event
+        if (this.options.trigger !== 'manual') {
+          this.options.trigger.split(' ').forEach(function (eventName) {
+            if (eventName === 'hover') {
+              $node.off('mouseenter mouseleave');
+  
+              $node.on('mouseenter', function () {
+                self.show($node);
+              }).on('mouseleave', function () {
+                self.hide($node);
+              });
+            } else if (eventName === 'click')  {
+              $node.on('click', function () {
+                self.toggle($node);
+              });
+            } else if (eventName === 'focus') {
+              $node.on('focus', function () {
+                self.show($node);
+              }).on('blur', function () {
+                self.hide($node);
+              });
+            }
+          });
+        }
+      };
+  
+      this.show = function () {
+        var offset = $node.offset();
+  
+        var $tooltip = this.$tooltip;
+        var title = this.options.title || $node.attr('title') || $node.data('title');
+        var placement = this.options.placement || $node.data('placement');
+  
+        $tooltip.addClass(placement);
+        $tooltip.addClass('in');
+        $tooltip.find('.note-tooltip-content').text(title);
+        $tooltip.appendTo(this.options.target);
+  
+        var nodeWidth = $node.outerWidth();
+        var nodeHeight = $node.outerHeight();
+        var tooltipWidth = $tooltip.outerWidth();
+        var tooltipHeight = $tooltip.outerHeight();
+  
+        if (placement === 'bottom') {
+          $tooltip.css({
+            top: offset.top + nodeHeight,
+            left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+          });
+        } else if (placement === 'top') {
+          $tooltip.css({
+            top: offset.top - tooltipHeight,
+            left: offset.left + (nodeWidth / 2 - tooltipWidth / 2)
+          });
+        } else if (placement === 'left') {
+          $tooltip.css({
+            top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+            left: offset.left - tooltipWidth
+          });
+        } else if (placement === 'right') {
+          $tooltip.css({
+            top: offset.top + (nodeHeight / 2 - tooltipHeight / 2),
+            left: offset.left + nodeWidth
+          });
+        }
+      };
+  
+      this.hide = function () {
+        this.$tooltip.removeClass('in');
+        this.$tooltip.remove();
+      };
+  
+      this.toggle = function () {
+        if (this.$tooltip.hasClass('in')) {
+          this.hide();
+        } else {
+          this.show();
+        }
+      };
+  
+      this.init(options);
+    };
+
+    return {
+      create: function ($node, options) {
+        return new Tooltip($node, options);
+      }
+    };
+  })();
+
+
+  var dropdown = (function () {
+
+    var Dropdown = function ($node, options) {
+      var self = this;
+
+      this.init = function () {
+        this.$button = $node;
+        this.setEvent();
+      };
+
+      this.setEvent = function () {
+        this.$button.on('click', function () {
+          self.toggle(); 
+        });
+      };
+
+      this.clear = function () {
+        var $parent = $('.note-btn-group.open');
+        $parent.find('.note-btn.active').removeClass('active');
+        $parent.removeClass('open');
+      };
+
+      this.show = function () {
+        this.$button.addClass('active');
+        this.$button.parent().addClass('open');
+
+        var $dropdown = this.$button.next();
+        var offset = $dropdown.offset();
+        var width = $dropdown.outerWidth();
+        var windowWidth = $(window).width();
+        var bodyMarginRight = parseFloat($('body').css('margin-right'));
+
+        if (offset.left + width > windowWidth - bodyMarginRight) {
+          $dropdown.css('margin-left', windowWidth - bodyMarginRight - (offset.left + width));
+        } else {
+          $dropdown.css('margin-left', '');
+        }
+      };
+
+      this.hide = function () {
+        this.$button.removeClass('active');
+        this.$button.parent().removeClass('open');
+      };
+
+      this.toggle = function () {
+        var isOpened = this.$button.parent().hasClass('open');
+
+        this.clear();
+
+        if (isOpened) {
+          this.hide();
+        } else {
+          this.show();
+        }
+      };
+
+      this.init(options);
+    };
+
+    return {
+      create: function ($node, options) {
+        return new Dropdown($node, options);
+      }
+    };
+  })();
+
+  $(document).on('click', function (e) {
+    if (!$(e.target).closest('.note-btn-group').length) {
+      $('.note-btn-group.open').removeClass('open');
+    }
+  });
+
+  $(document).on('click.note-dropdown-menu', function (e) {
+    $(e.target).closest('.note-dropdown-menu').parent().removeClass('open');
+  });
+
+
+  var modal = (function () {
+    var Modal = function ($node, options) {
+      var self = this;
+
+      this.init = function (options) {
+        this.options = $.extend({}, {
+          target: 'body'
+        }, options);
+
+        this.$modal = $node;
+        this.$backdrop = $('<div class="note-modal-backdrop" />');
+
+      };
+
+      this.show = function () {
+        if (this.options.target === 'body') {
+          this.$backdrop.css('position', 'fixed');
+          this.$modal.css('position', 'fixed');
+        } else {
+          this.$backdrop.css('position', 'absolute');
+          this.$modal.css('position', 'absolute');
+        }
+
+        this.$backdrop.appendTo(this.options.target).show();
+        this.$modal.appendTo(this.options.target).addClass('open').show();
+
+        this.$modal.trigger('note.modal.show');
+        this.$modal.off('click', '.close').on('click', '.close', function () {
+          self.hide();
+        });
+      };
+
+      this.hide = function () {
+        this.$modal.removeClass('open').hide();
+        this.$backdrop.hide();
+        this.$modal.trigger('note.modal.hide');
+      };
+
+      this.init(options);
+    };
+
+    return {
+      create: function ($node, options) {
+        return new Modal($node, options);
+      }
+    };
+  })();
+
+  var editor = renderer.create('<div class="note-editor note-frame"/>');
+  var toolbar = renderer.create('<div class="note-toolbar"/>');
   var editingArea = renderer.create('<div class="note-editing-area"/>');
   var codable = renderer.create('<textarea class="note-codable"/>');
-  var editable = renderer.create('<div class="note-editable panel-body" contentEditable="true"/>');
+  var editable = renderer.create('<div class="note-editable" contentEditable="true"/>');
   var statusbar = renderer.create([
     '<div class="note-statusbar">',
     '  <div class="note-resizebar">',
@@ -115557,34 +115792,222 @@ return Snap;
   var airEditor = renderer.create('<div class="note-editor"/>');
   var airEditable = renderer.create('<div class="note-editable" contentEditable="true"/>');
 
-  var buttonGroup = renderer.create('<div class="note-btn-group btn-group">');
+  var buttonGroup = renderer.create('<div class="note-btn-group">');
+  var button = renderer.create('<button type="button" class="note-btn">', function ($node, options) {
+    // set button type
+    if (options && options.tooltip) {
+      TooltipUI.create($node, {
+        title: options.tooltip
+      });
+    }
+    if (options.contents) {
+      $node.html(options.contents);
+    }
+    
+    if (options && options.data && options.data.toggle === 'dropdown') {
+      DropdownUI.create($node);
+    }
+  });
 
-  var dropdown = renderer.create('<div class="dropdown-menu">', function ($node, options) {
+  var dropdown = renderer.create('<div class="note-dropdown-menu">', function ($node, options) {
     var markup = $.isArray(options.items) ? options.items.map(function (item) {
       var value = (typeof item === 'string') ? item : (item.value || '');
       var content = options.template ? options.template(item) : item;
-      var option = (typeof item === 'object') ? item.option : undefined;
+      var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '"></a>');
 
-      var dataValue = 'data-value="' + value + '"';
-      var dataOption = (option !== undefined) ? ' data-option="' + option + '"' : '';
-      return '<li><a href="#" ' + (dataValue + dataOption) + '>' + content + '</a></li>';
-    }).join('') : options.items;
+      $temp.html(content).data('item', item); 
+
+      return $temp;
+    }) : options.items;
 
     $node.html(markup);
+
+    $node.on('click', '> .note-dropdown-item', function (e) {
+      var $a = $(this);
+
+      var item = $a.data('item');
+      var value = $a.data('value');
+
+      if (item.click) {
+        item.click($a);
+      } else if (options.itemClick) {
+        options.itemClick(e, item, value);
+      }
+
+    });
+  });
+
+  var dropdownCheck = renderer.create('<div class="note-dropdown-menu note-check">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
+      var value = (typeof item === 'string') ? item : (item.value || '');
+      var content = options.template ? options.template(item) : item;
+
+      var $temp = $('<a class="note-dropdown-item" href="#" data-value="' + value + '"></a>');
+      $temp.html([icon(options.checkClassName), ' ', content]).data('item', item);
+      return $temp;
+    }) : options.items;
+
+    $node.html(markup);
+
+    $node.on('click', '> .note-dropdown-item', function (e) {
+      var $a = $(this);
+
+      var item = $a.data('item');
+      var value = $a.data('value');
+
+      if (item.click) {
+        item.click($a);
+      } else if (options.itemClick) {
+        options.itemClick(e, item, value);
+      }
+    });
   });
 
   var dropdownButtonContents = function (contents, options) {
     return contents + ' ' + icon(options.icons.caret, 'span');
   };
 
-  var dropdownCheck = renderer.create('<div class="dropdown-menu note-check">', function ($node, options) {
-    var markup = $.isArray(options.items) ? options.items.map(function (item) {
-      var value = (typeof item === 'string') ? item : (item.value || '');
-      var content = options.template ? options.template(item) : item;
-      return '<li><a href="#" data-value="' + value + '">' + icon(options.checkClassName) + ' ' + content + '</a></li>';
-    }).join('') : options.items;
-    $node.html(markup);
-  });
+  var dropdownButton = function (opt, callback) {
+    return buttonGroup([
+      button({
+        className: 'dropdown-toggle',
+        contents: opt.title + ' ' + icon('note-icon-caret'),
+        tooltip: opt.tooltip,
+        data: {
+          toggle: 'dropdown'
+        }
+      }),
+      dropdown({
+        className: opt.className,
+        items: opt.items,
+        template: opt.template,
+        itemClick: opt.itemClick
+      })
+    ], { callback: callback }).render();
+  };
+
+  var dropdownCheckButton = function (opt, callback) {
+    return buttonGroup([
+      button({
+        className: 'dropdown-toggle',
+        contents: opt.title + ' ' + icon('note-icon-caret'),
+        tooltip: opt.tooltip,
+        data: {
+          toggle: 'dropdown'
+        }
+      }),
+      dropdownCheck({
+        className: opt.className,
+        checkClassName: opt.checkClassName,
+        items: opt.items,
+        template: opt.template,
+        itemClick: opt.itemClick
+      })
+    ], { callback: callback }).render();
+  };
+
+  var paragraphDropdownButton = function (opt) {
+
+    return buttonGroup([
+      button({
+        className: 'dropdown-toggle',
+        contents: opt.title + ' ' + icon('note-icon-caret'),
+        tooltip: opt.tooltip,
+        data: {
+          toggle: 'dropdown'
+        }
+      }),
+      dropdown([
+        buttonGroup({
+          className: 'note-align',
+          children: opt.items[0]
+        }),
+        buttonGroup({
+          className: 'note-list',
+          children: opt.items[1]
+        })
+      ])
+    ]).render();
+  };
+
+  var tableMoveHandler = function (event, col, row) {
+    var PX_PER_EM = 18;
+    var $picker = $(event.target.parentNode); // target is mousecatcher
+    var $dimensionDisplay = $picker.next();
+    var $catcher = $picker.find('.note-dimension-picker-mousecatcher');
+    var $highlighted = $picker.find('.note-dimension-picker-highlighted');
+    var $unhighlighted = $picker.find('.note-dimension-picker-unhighlighted');
+
+    var posOffset;
+    // HTML5 with jQuery - e.offsetX is undefined in Firefox
+    if (event.offsetX === undefined) {
+      var posCatcher = $(event.target).offset();
+      posOffset = {
+        x: event.pageX - posCatcher.left,
+        y: event.pageY - posCatcher.top
+      };
+    } else {
+      posOffset = {
+        x: event.offsetX,
+        y: event.offsetY
+      };
+    }
+
+    var dim = {
+      c: Math.ceil(posOffset.x / PX_PER_EM) || 1,
+      r: Math.ceil(posOffset.y / PX_PER_EM) || 1
+    };
+
+    $highlighted.css({ width: dim.c + 'em', height: dim.r + 'em' });
+    $catcher.data('value', dim.c + 'x' + dim.r);
+
+    if (3 < dim.c && dim.c < col) {
+      $unhighlighted.css({ width: dim.c + 1 + 'em'});
+    }
+
+    if (3 < dim.r && dim.r < row) {
+      $unhighlighted.css({ height: dim.r + 1 + 'em'});
+    }
+
+    $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+  };
+
+  var tableDropdownButton = function (opt) {
+
+    return buttonGroup([
+      button({
+        className: 'dropdown-toggle',
+        contents: opt.title + ' ' + icon('note-icon-caret'),
+        tooltip: opt.tooltip,
+        data: {
+          toggle: 'dropdown'
+        }
+      }),
+      dropdown({
+        className: 'note-table',
+        items: [
+          '<div class="note-dimension-picker">',
+          '  <div class="note-dimension-picker-mousecatcher" data-event="insertTable" data-value="1x1"/>',
+          '  <div class="note-dimension-picker-highlighted"/>',
+          '  <div class="note-dimension-picker-unhighlighted"/>',
+          '</div>',
+          '<div class="note-dimension-display">1 x 1</div>'
+        ].join('')
+      })
+    ], {
+      callback: function ($node) {
+        var $catcher = $node.find('.note-dimension-picker-mousecatcher');
+        $catcher.css({
+          width: opt.col + 'em',
+          height: opt.row + 'em'
+        })
+        .mousedown(opt.itemClick)
+        .mousemove(function (e) {
+          tableMoveHandler(e, opt.col, opt.row);
+        });
+      }
+    }).render();
+  };
 
   var palette = renderer.create('<div class="note-color-palette"/>', function ($node, options) {
     var contents = [];
@@ -115595,7 +116018,7 @@ return Snap;
       for (var col = 0, colSize = colors.length; col < colSize; col++) {
         var color = colors[col];
         buttons.push([
-          '<button type="button" class="note-color-btn"',
+          '<button type="button" class="note-btn note-color-btn"',
           'style="background-color:', color, '" ',
           'data-event="', eventName, '" ',
           'data-value="', color, '" ',
@@ -115607,60 +116030,230 @@ return Snap;
     }
     $node.html(contents.join(''));
 
-    if (options.tooltip) {
-      $node.find('.note-color-btn').tooltip({
-        container: 'body',
-        trigger: 'hover',
-        placement: 'bottom'
-      });
-    }
+    $node.find('.note-color-btn').each(function () {
+      TooltipUI.create($(this));
+    });
+
   });
 
-  var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-1"/>', function ($node, options) {
+  var colorDropdownButton = function (opt, type) {
+
+    return buttonGroup({
+      className: 'note-color',
+      children: [
+        button({
+          className: 'note-current-color-button',
+          contents: opt.title,
+          tooltip: opt.lang.color.recent,
+          click: opt.currentClick,
+          callback: function ($button) {
+            var $recentColor = $button.find('.note-recent-color');
+
+            if (type !== 'foreColor') {
+              $recentColor.css('background-color', '#FFFF00');
+              $button.attr('data-backColor', '#FFFF00');
+            }
+
+          }
+        }),
+        button({
+          className: 'dropdown-toggle',
+          contents: icon('note-icon-caret'),
+          tooltip: opt.lang.color.more,
+          data: {
+            toggle: 'dropdown'
+          }
+        }),
+        dropdown({
+          items: [
+            '<div>',
+            '<div class="note-btn-group btn-background-color">',
+            '  <div class="note-palette-title">' + opt.lang.color.background + '</div>',
+            '  <div>',
+            '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+            ' data-event="backColor" data-value="inherit">',
+            opt.lang.color.transparent,
+            '    </button>',
+            '  </div>',
+            '  <div class="note-holder" data-event="backColor"/>',
+            '</div>',
+            '<div class="note-btn-group btn-foreground-color">',
+            '  <div class="note-palette-title">' + opt.lang.color.foreground + '</div>',
+            '  <div>',
+            '<button type="button" class="note-color-reset note-btn note-btn-block" ' +
+            ' data-event="removeFormat" data-value="foreColor">',
+            opt.lang.color.resetToDefault,
+            '    </button>',
+            '  </div>',
+            '  <div class="note-holder" data-event="foreColor"/>',
+            '</div>',
+            '</div>'
+          ].join(''),
+          callback: function ($dropdown) {
+            $dropdown.find('.note-holder').each(function () {
+              var $holder = $(this);
+              $holder.append(palette({
+                colors: opt.colors,
+                eventName: $holder.data('event')
+              }).render());
+            });
+
+            if (type === 'fore') {
+              $dropdown.find('.btn-background-color').hide();
+              $dropdown.css({ 'min-width': '210px' });
+            } else if (type === 'back') {
+              $dropdown.find('.btn-foreground-color').hide();
+              $dropdown.css({ 'min-width': '210px' });
+            }
+          },
+          click: function (event) {
+            var $button = $(event.target);
+            var eventName = $button.data('event');
+            var value = $button.data('value');
+
+            if (eventName && value) {
+              var key = eventName === 'backColor' ? 'background-color': 'color';
+              var $color = $button.closest('.note-color').find('.note-recent-color');
+              var $currentButton = $button.closest('.note-color').find('.note-current-color-button');
+
+              $color.css(key, value);
+              $currentButton.attr('data-' + eventName, value);
+
+              if (type === 'fore') {
+                opt.itemClick('foreColor', value);
+              } else if (type === 'back') {
+                opt.itemClick('backColor', value);
+              } else {
+                opt.itemClick(eventName, value);
+              }
+            }
+          }
+        })
+      ]
+    }).render();
+  };
+
+  var dialog = renderer.create('<div class="note-modal" tabindex="-1"/>', function ($node, options) {
     if (options.fade) {
       $node.addClass('fade');
     }
     $node.html([
-      '<div class="modal-dialog">',
-      '  <div class="modal-content">',
+      '  <div class="note-modal-content">',
       (options.title ?
-      '    <div class="modal-header">' +
-      '      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
-      '      <h4 class="modal-title">' + options.title + '</h4>' +
+      '    <div class="note-modal-header">' +
+      '      <button type="button" class="close"><i class="note-icon-close"></i></button>' +
+      '      <h4 class="note-modal-title">' + options.title + '</h4>' +
       '    </div>' : ''
       ),
-      '    <div class="modal-body">' + options.body + '</div>',
+      '    <div class="note-modal-body">' + options.body + '</div>',
       (options.footer ?
-      '    <div class="modal-footer">' + options.footer + '</div>' : ''
+      '    <div class="note-modal-footer">' + options.footer + '</div>' : ''
       ),
-      '  </div>',
-      '</div>'
+      '  </div>'
     ].join(''));
+
+    $node.data('modal', ModalUI.create($node, options));
   });
 
+  var videoDialog = function (opt) {
+
+    var body = '<div class="note-form-group">' +
+      '<label class="note-form-label">' +
+      opt.lang.video.url + ' <small class="text-muted">' +
+      opt.lang.video.providers + '</small>' +
+      '</label>' +
+      '<input class="note-video-url note-input" type="text" />' +
+      '</div>';
+    var footer = [
+      '<button type="button" href="#" class="note-btn note-btn-primary note-video-btn disabled" disabled>',
+      opt.lang.video.insert,
+      '</button>'
+    ].join('');
+
+    return dialog({
+      title: opt.lang.video.insert,
+      fade: opt.fade,
+      body: body,
+      footer: footer
+    }).render();
+  };
+
+  var imageDialog = function (opt) {
+    var body = '<div class="note-form-group note-group-select-from-files">' +
+      '<label class="note-form-label">' + opt.lang.image.selectFromFiles + '</label>' +
+      '<input class="note-note-image-input note-input" type="file" name="files" accept="image/*" multiple="multiple" />' +
+      opt.imageLimitation +
+      '</div>' +
+      '<div class="note-form-group" style="overflow:auto;">' +
+      '<label class="note-form-label">' + opt.lang.image.url + '</label>' +
+      '<input class="note-image-url note-input" type="text" />' +
+      '</div>';
+    var footer = [
+      '<button href="#" type="button" class="note-btn note-btn-primary note-btn-large note-image-btn disabled" disabled>',
+      opt.lang.image.insert,
+      '</button>'
+    ].join('');
+
+    return dialog({
+      title: opt.lang.image.insert,
+      fade: opt.fade,
+      body: body,
+      footer: footer
+    }).render();
+  };
+
+  var linkDialog = function (opt) {
+    var body = '<div class="note-form-group">' +
+      '<label class="note-form-label">' + opt.lang.link.textToDisplay + '</label>' +
+      '<input class="note-link-text note-input" type="text" />' +
+      '</div>' +
+      '<div class="note-form-group">' +
+      '<label class="note-form-label">' + opt.lang.link.url + '</label>' +
+      '<input class="note-link-url note-input" type="text" value="http://" />' +
+      '</div>' +
+      (!opt.disableLinkTarget ?
+        '<div class="checkbox">' +
+        '<label>' + '<input type="checkbox" checked> ' + opt.lang.link.openInNewWindow + '</label>' +
+        '</div>' : ''
+      );
+    var footer = [
+      '<button href="#" type="button" class="note-btn note-btn-primary note-link-btn disabled" disabled>',
+      opt.lang.link.insert,
+      '</button>'
+    ].join('');
+
+    return dialog({
+      className: 'link-dialog',
+      title: opt.lang.link.insert,
+      fade: opt.fade,
+      body: body,
+      footer: footer
+    }).render();
+  };
+
   var popover = renderer.create([
-    '<div class="note-popover popover in">',
-    '  <div class="arrow"/>',
-    '  <div class="popover-content note-children-container"/>',
+    '<div class="note-popover bottom">',
+    '  <div class="note-popover-arrow"/>',
+    '  <div class="note-popover-content note-children-container"/>',
     '</div>'
   ].join(''), function ($node, options) {
     var direction = typeof options.direction !== 'undefined' ? options.direction : 'bottom';
 
-    $node.addClass(direction);
+    $node.addClass(direction).hide();
 
     if (options.hideArrow) {
-      $node.find('.arrow').hide();
+      $node.find('.note-popover-arrow').hide();
     }
   });
 
   var checkbox = renderer.create('<div class="checkbox"></div>', function ($node, options) {
-      $node.html([
-          ' <label' + (options.id ? ' for="' + options.id + '"' : '') + '>',
-          ' <input type="checkbox"' + (options.id ? ' id="' + options.id + '"' : ''),
-          (options.checked ? ' checked' : '') + '/>',
-          (options.text ? options.text : ''),
-          '</label>'
-      ].join(''));
+    $node.html([
+      ' <label' + (options.id ? ' for="' + options.id + '"' : '') + '>',
+      ' <input type="checkbox"' + (options.id ? ' id="' + options.id + '"' : ''),
+      (options.checked ? ' checked' : '') + '/>',
+      (options.text ? options.text : ''),
+      '</label>'
+    ].join(''));
   });
 
   var icon = function (iconClassName, tagName) {
@@ -115678,29 +116271,23 @@ return Snap;
     airEditor: airEditor,
     airEditable: airEditable,
     buttonGroup: buttonGroup,
+    button: button,
     dropdown: dropdown,
-    dropdownButtonContents: dropdownButtonContents,
     dropdownCheck: dropdownCheck,
+    dropdownButton: dropdownButton,
+    dropdownButtonContents: dropdownButtonContents,
+    dropdownCheckButton: dropdownCheckButton,
+    paragraphDropdownButton: paragraphDropdownButton,
+    tableDropdownButton: tableDropdownButton,
+    colorDropdownButton: colorDropdownButton,
     palette: palette,
     dialog: dialog,
+    videoDialog: videoDialog,
+    imageDialog: imageDialog,
+    linkDialog: linkDialog,
     popover: popover,
     checkbox: checkbox,
     icon: icon,
-    options: {},
-
-    button: function ($node, options) {
-      return renderer.create('<button type="button" class="note-btn btn btn-default btn-sm" tabindex="-1">', function ($node, options) {
-        if (options && options.tooltip && self.options.tooltip) {
-          $node.attr({
-            title: options.tooltip
-          }).tooltip({
-            container: 'body',
-            trigger: 'hover',
-            placement: 'bottom'
-          });
-        }
-      })($node, options);
-    },
 
     toggleBtn: function ($btn, isEnable) {
       $btn.toggleClass('disabled', !isEnable);
@@ -115711,24 +116298,48 @@ return Snap;
       $btn.toggleClass('active', isActive);
     },
 
+    check: function ($dom, value) {
+      $dom.find('.checked').removeClass('checked');
+      $dom.find('[data-value="' + value + '"]').addClass('checked');
+    },
+
     onDialogShown: function ($dialog, handler) {
-      $dialog.one('shown.bs.modal', handler);
+      $dialog.one('note.modal.show', handler);
     },
 
     onDialogHidden: function ($dialog, handler) {
-      $dialog.one('hidden.bs.modal', handler);
+      $dialog.one('note.modal.hide', handler);
     },
 
     showDialog: function ($dialog) {
-      $dialog.modal('show');
+      $dialog.data('modal').show();
     },
 
     hideDialog: function ($dialog) {
-      $dialog.modal('hide');
+      $dialog.data('modal').hide();
+    },
+
+    /**
+     * get popover content area
+     *
+     * @param $popover
+     * @returns {*}
+     */
+    getPopoverContent: function ($popover) {
+      return $popover.find('.note-popover-content');
+    },
+
+    /**
+     * get dialog's body area
+     *
+     * @param $dialog
+     * @returns {*}
+     */
+    getDialogBody: function ($dialog) {
+      return $dialog.find('.note-modal-body');
     },
 
     createLayout: function ($note, options) {
-      self.options = options;
       var $editor = (options.airMode ? ui.airEditor([
         ui.editingArea([
           ui.airEditable()
@@ -115758,6 +116369,7 @@ return Snap;
     removeLayout: function ($note, layoutInfo) {
       $note.html(layoutInfo.editable.html());
       layoutInfo.editor.remove();
+      $note.off('summernote');      // remove summernote custom event
       $note.show();
     }
   };
@@ -121367,7 +121979,6 @@ return Snap;
   $.summernote = $.extend($.summernote, {
     version: '0.8.8',
     ui: ui,
-    dom: dom,
 
     plugins: {},
 
@@ -121399,7 +122010,7 @@ return Snap;
       },
 
       buttons: {},
-
+      
       lang: 'en-US',
 
       // toolbar
@@ -121407,6 +122018,7 @@ return Snap;
         ['style', ['style']],
         ['font', ['bold', 'underline', 'clear']],
         ['fontname', ['fontname']],
+        ['fontsize', ['fontsize']],
         ['color', ['color']],
         ['para', ['ul', 'ol', 'paragraph']],
         ['table', ['table']],
@@ -121442,7 +122054,6 @@ return Snap;
 
       width: null,
       height: null,
-      linkTargetBlank: true,
 
       focus: false,
       tabSize: 4,
@@ -121450,9 +122061,8 @@ return Snap;
       shortcuts: true,
       textareaAutoSync: true,
       direction: null,
-      tooltip: 'auto',
 
-      styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+      styleTags: ['p', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
 
       fontNames: [
         'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
@@ -121495,6 +122105,7 @@ return Snap;
         onEnter: null,
         onKeyup: null,
         onKeydown: null,
+        onSubmit: null,
         onImageUpload: null,
         onImageUploadError: null
       },
@@ -125340,7 +125951,12 @@ var BaseEditor = function (_Component) {
 
             this.setState({ canRender: true }, function () {
                 $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-                $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+                $nodeEditor.find('[data-toggle="dropdown"]').each(function (index, el) {
+                    var $el = (0, _jquery2.default)(el);
+
+                    $el.bsDropdown();
+                    $el.data('_lite_dropdown').setEvent();
+                });
             });
         }
     }, {
@@ -125369,7 +125985,14 @@ var BaseEditor = function (_Component) {
     }, {
         key: 'handleChange',
         value: function handleChange(content) {
-            this.writeValue(content);
+
+            // validate if the editor content is really empty
+            if (this.editor.isEmpty()) {
+                this.editor.replace('');
+                this.writeValue('');
+            } else {
+                this.writeValue(content);
+            }
 
             if (this.props.onChange) this.props.onChange(content);
         }
@@ -129556,7 +130179,7 @@ var defaults = {
         badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
         badAttributes: ['style', 'start'], // Remove attributes from remaining tags
         limitChars: false, // 0/false|# 0/false disables option
-        limitDisplay: 'both', // text|html|both
+        limitDisplay: '', // text|html|both
         limitStop: false // true/false
     }
 };
@@ -131577,6 +132200,8 @@ var _reactRedux = require('react-redux');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
+var _initApp = require('../../init-app');
+
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
@@ -131781,8 +132406,8 @@ var Entry = function (_Component) {
                     listId: listIdDiscussionNamed,
                     filterData: passData
                 }),
-                removing && _react2.default.createElement(_spinnerLoader2.default, { text: 'Eliminando...' }),
-                updating && _react2.default.createElement(_spinnerLoader2.default, { text: 'Actualizando...' })
+                removing && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('deleting_text') }),
+                updating && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('updating_text') })
             );
         }
     }]);
@@ -131820,7 +132445,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
 
-},{"../../helpers/misc":571,"../../helpers/redux-utils":572,"../../helpers/states":573,"../../stores/discussion":587,"../../stores/like":593,"../discussion/discussion-list":528,"../like/like":530,"../spinner-loader":542,"./article-entry":550,"./entry-actions":552,"./event-entry":554,"./forum-entry":563,"./post-entry":564,"./user-entry-top":566,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":467,"react-redux":401}],554:[function(require,module,exports){
+},{"../../helpers/misc":571,"../../helpers/redux-utils":572,"../../helpers/states":573,"../../init-app":574,"../../stores/discussion":587,"../../stores/like":593,"../discussion/discussion-list":528,"../like/like":530,"../spinner-loader":542,"./article-entry":550,"./entry-actions":552,"./event-entry":554,"./forum-entry":563,"./post-entry":564,"./user-entry-top":566,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":467,"react-redux":401}],554:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132224,7 +132849,7 @@ var FormEvent = function (_Component) {
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'nombre_evento' },
-                                    'Titulo del evento'
+                                    'T\xEDtulo del evento'
                                 )
                             )
                         ),
@@ -132375,8 +133000,8 @@ var FormEvent = function (_Component) {
                                         formCreate: '#form_publish_event',
                                         placeholder: 'Descripci\xF3n del evento',
                                         options: { focus: false },
-                                        defaultValue: props.record ? props.record.descripcionEvento : '',
-                                        required: true
+                                        required: true,
+                                        defaultValue: props.record ? props.record.descripcionEvento : ''
                                     })
                                 )
                             )
@@ -133773,6 +134398,15 @@ var Publishing = function Publishing(_ref2) {
         passPrivacity = _ref2.passPrivacity;
 
 
+    // validated attributes
+    var isModal = !!(location.state && location.state.modal);
+
+    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+    var currentChannel = channels.find(function (ch) {
+        return hasChannel && ch.urlCanal === match.params.channel;
+    });
+    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
+
     var handleBack = function handleBack(e) {
         if (e) {
             e.preventDefault;
@@ -133785,15 +134419,6 @@ var Publishing = function Publishing(_ref2) {
             history.replace('' + match.url);
         }
     };
-
-    // validated attributes
-    var isModal = !!(location.state && location.state.modal);
-
-    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
-    var currentChannel = channels.find(function (ch) {
-        return hasChannel && ch.urlCanal === match.params.channel;
-    });
-    var availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return _react2.default.createElement(
         'section',
@@ -134103,15 +134728,16 @@ var WallEntries = function (_Component) {
 
         // bind event handlers
         _this.passChannelPrivacity = _this.passChannelPrivacity.bind(_this);
-
-        // initial results fetch
-        if (_this.passChannelPrivacity(props.location)) {
-            _this.refreshResults(props.location);
-        }
         return _this;
     }
 
     _createClass(WallEntries, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            // initial results fetch
+            this.refreshResults(this.props.location);
+        }
+    }, {
         key: 'componentWillReceiveProps',
         value: function componentWillReceiveProps(nextProps) {
             var locationNext = nextProps.location,
@@ -134132,15 +134758,15 @@ var WallEntries = function (_Component) {
         }
     }, {
         key: 'shouldComponentUpdate',
-        value: function shouldComponentUpdate(nextProps) {
+        value: function shouldComponentUpdate(nextProps, nextState) {
             var _props = this.props,
-                results = _props.results,
+                location = _props.location,
                 isLoading = _props.isLoading,
                 isAdding = _props.isAdding,
                 shouldUpdate = _props.shouldUpdate;
 
 
-            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
+            return !(0, _lodash.isEqual)(this.state.ids, nextState.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || location !== nextProps.location;
         }
     }, {
         key: 'refreshResults',
@@ -134150,6 +134776,8 @@ var WallEntries = function (_Component) {
             var timeout = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             var listActions = this.props.listActions;
 
+
+            console.log('refreshResults::', location);
 
             if (location.state && {}.hasOwnProperty.call(location.state, 'channel')) {
                 this.setState({ channelLocation: location }, function () {
@@ -137668,10 +138296,10 @@ var callApi = function callApi(_ref) {
  * creator to fetch data to consume the api
  * @param types { Array }
  * @param endpoint { Function|String }
- * @param cancelfecth { Any } variable to assign a request cancel function
+ * @param cancelFetch { Any } variable to assign a request cancel function
  * @return bound action creator
  */
-function fetchCreator(types, endpoint, cancelFecth) {
+function fetchCreator(types, endpoint, cancelFetch) {
     return function () {
         var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
         var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -137686,7 +138314,7 @@ function fetchCreator(types, endpoint, cancelFecth) {
             meta: {
                 csrftoken: csrftoken,
                 cancelToken: new CancelToken(function (c) {
-                    cancelFecth = c;
+                    cancelFetch = c;
                 })
             }
         });
@@ -138631,7 +139259,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -138715,7 +139343,7 @@ function createDiscussionComment() {
             },
             loadTypes: [resolve(actionTypes.COMMENTS_REQUEST), resolve(actionTypes.COMMENTS_SUCCESS), resolve(actionTypes.COMMENTS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_COMMENT_REQUEST), resolve(actionTypes.CREATE_COMMENT_SUCCESS), resolve(actionTypes.CREATE_COMMENT_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
     var config = _extends({}, defaultConfig, pageConfig);
@@ -138837,7 +139465,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -138936,7 +139564,7 @@ function createDiscussion() {
             },
             loadTypes: [resolve(actionTypes.DISCUSSIONS_REQUEST), resolve(actionTypes.DISCUSSIONS_SUCCESS), resolve(actionTypes.DISCUSSIONS_FAILURE)],
             storeTypes: [resolve(actionTypes.CREATE_DISCUSSION_REQUEST), resolve(actionTypes.CREATE_DISCUSSION_SUCCESS), resolve(actionTypes.CREATE_DISCUSSION_FAILURE)],
-            cancelFecth: cancelFecth
+            cancelFetch: cancelFetch
         }
     };
 
@@ -139080,7 +139708,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
@@ -139131,7 +139759,7 @@ var recipeShallowEvents = exports.recipeShallowEvents = (0, _paginator2.default)
             return _laroute2.default.route('api.evento.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_EVENTS_REQUEST, actionTypes.SHALLOW_EVENTS_SUCCESS, actionTypes.SHALLOW_EVENTS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -139238,7 +139866,7 @@ var actionTypes = exports.actionTypes = {
 // ---------------
 // action creators
 // ---------------
-var cancelFecthShallow = null;
+var cancelFetchShallow = null;
 var actionCreators = exports.actionCreators = {
     loadShallowesByChannel: function loadShallowesByChannel(channel) {
         var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
@@ -139285,7 +139913,7 @@ var recipeShallowForums = exports.recipeShallowForums = (0, _paginator2.default)
             return _laroute2.default.route('api.foro.index', params);
         },
         loadTypes: [actionTypes.SHALLOW_FORUMS_REQUEST, actionTypes.SHALLOW_FORUMS_SUCCESS, actionTypes.SHALLOW_FORUMS_FAILURE],
-        cancelFecth: cancelFecthShallow
+        cancelFetch: cancelFetchShallow
     }
 });
 
@@ -140107,10 +140735,10 @@ function actionCreators(config) {
                 var _listConfig3 = (0, _stateManagement.listConfig)(listId),
                     _listConfig3$params = _listConfig3.params,
                     endpoint = _listConfig3$params.endpoint,
-                    loadTypes = _listConfig3$params.loadTypes,
-                    cancelFecth = _listConfig3$params.cancelFecth;
-                // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
+                    loadTypes = _listConfig3$params.loadTypes;
 
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
+                // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
 
                 var _pageInfo$query = pageInfo.query,
                     page = _pageInfo$query.page,
@@ -140120,7 +140748,7 @@ function actionCreators(config) {
                 var _getState = getState(),
                     session = _getState.session;
 
-                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFecth);
+                var fetchData = (0, _api.fetchCreator)(loadTypes, endpoint, cancelFetch);
 
                 return dispatch(_actionCreators.infinityAsync(fetchData({ 'csrftoken': session.csrftoken }, _extends({
                     offset: (page - 1) * pageSize,
@@ -140170,10 +140798,9 @@ function actionCreators(config) {
         showByState: function showByState(state, value) {
             var time = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
             return function (dispatch) {
-                var _listConfig5 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig5.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByState(state, value, time));
             };
@@ -140181,10 +140808,9 @@ function actionCreators(config) {
         showByStates: function showByStates(states) {
             var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             return function (dispatch) {
-                var _listConfig6 = (0, _stateManagement.listConfig)(listId),
-                    cancelFecth = _listConfig6.params.cancelFecth;
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
 
-                if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering: ' + listId + '.');
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByStates(states, time));
             };
@@ -140684,7 +141310,7 @@ var actionTypes = exports.actionTypes = {
 // -----------------------------------
 // functions to consume resources api
 // -----------------------------------
-var cancelFecth = null;
+var cancelFetch = null;
 
 // ---------------
 // action creators
@@ -140907,6 +141533,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
+        // initialized: true,
         pageSize: 20
     },
     pageParams: {
@@ -140914,7 +141541,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
             return _laroute2.default.route('api.comunidad.index', params);
         },
         loadTypes: [actionTypes.ENTRIES_REQUEST, actionTypes.ENTRIES_SUCCESS, actionTypes.ENTRIES_FAILURE],
-        cancelFecth: cancelFecth
+        cancelFetch: cancelFetch
     }
 });
 function reducer() {
@@ -143341,6 +143968,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 },{"./inputmask":604}],608:[function(require,module,exports){
 module.exports={
 	"root": {
+		"deleting_text": "Eliminando...",
+		"updating_text": "Actualizando...",
 		"community": {
 			"publish_button_msg": "Crea una publicación aquí",
 			"publish_create_button": "Publicar",

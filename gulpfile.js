@@ -744,7 +744,8 @@ var PATHS = {
 			libsPath +'/select2/dist/css/select2.css',
 			libsPath +'/nouislider/distribute/nouislider.css',
 			libsPath +'/Materialize/extras/noUiSlider/nouislider.css',
-			modulesPath + '/react-summernote/dist/react-summernote.css'
+			modulesPath + '/summernote/dist/summernote-lite.css'
+			// modulesPath + '/react-summernote/dist/react-summernote.css'
   	]
   },
 
@@ -761,7 +762,7 @@ PATHS.copy[libsPath +'/slick.js/slick/fonts/**'] = elixir.config.publicPath +'/b
 // move material design icons fonts to public/css/ directory
 PATHS.copy[libsPath +'/mdi/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move summernote fonts
-PATHS.copy[modulesPath + '/react-summernote/dist/**.{eot,ttf,woff}'] = elixir.config.publicPath +'/build/css/fonts/';
+PATHS.copy[modulesPath + '/summernote/dist/font/**.{eot,ttf,woff}'] = elixir.config.publicPath +'/build/css/fonts/';
 
 // Institution fonts
 // -----

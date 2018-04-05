@@ -20,6 +20,7 @@
 // 13. File uploaders
 // 14. Tags
 // 15. Sidenavs
+// 16. Editors
 
 //
 // Variables
@@ -944,6 +945,18 @@ ul.tags-icon-list {
 			&:hover {
 				color: #{$secondary-color};
 			}
+		}
+	}
+}
+
+// 16. Editors
+// -----------
+.note-btn {
+	&:hover, &:focus, &.focus {
+		color: #{$secondary-color};
+
+		* {
+			color: #{$secondary-color};
 		}
 	}
 }

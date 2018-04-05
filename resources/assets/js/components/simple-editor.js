@@ -22,7 +22,7 @@ let defaults = {
           badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
           badAttributes: ['style', 'start'], // Remove attributes from remaining tags
           limitChars: false, // 0/false|# 0/false disables option
-          limitDisplay: 'both', // text|html|both
+          limitDisplay: '', // text|html|both
           limitStop: false // true/false
     }
 };

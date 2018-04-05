@@ -55,11 +55,11 @@ class WallEntries extends Component {
 
         // bind event handlers
         this.passChannelPrivacity = this.passChannelPrivacity.bind(this);
+    }
 
+    componentDidMount() {
         // initial results fetch
-        if( this.passChannelPrivacity(props.location) ) {
-            this.refreshResults(props.location);
-        }
+        this.refreshResults(this.props.location);
     }
 
     componentWillReceiveProps(nextProps) {
@@ -76,16 +76,19 @@ class WallEntries extends Component {
         }
     }
 
-    shouldComponentUpdate(nextProps) {
-        const { results, isLoading, isAdding, shouldUpdate } = this.props;
+    shouldComponentUpdate(nextProps, nextState) {
+        const { location, isLoading, isAdding, shouldUpdate } = this.props;
 
-        return !!(results !== nextProps.results ||
+        return (!isEqual(this.state.ids, nextState.ids) ||
             isLoading !== nextProps.isLoading ||
-            isAdding !== nextProps.isAdding);
+            isAdding !== nextProps.isAdding ||
+            location !== nextProps.location);
     }
 
     refreshResults(location, timeout = 0) {
         const { listActions } = this.props;
+
+        console.log( 'refreshResults::', location );
 
         if(
             location.state &&
