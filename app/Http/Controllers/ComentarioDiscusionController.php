@@ -20,6 +20,7 @@ class ComentarioDiscusionController extends Controller
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['index']]);
+        $this->middleware('subscription', ['only' => ['store']]);
     }
     /**
      * Display a listing of the resource.

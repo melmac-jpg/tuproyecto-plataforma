@@ -10,7 +10,7 @@
 </li> --}}
 <li class="has-dropdown">
 	<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
-		<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
+		<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus mdi-24"></i></span>
 	</a>
 	<div id="friendship-opt-notify" class="friendship-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 		<ul class="settings-top-notificication">
@@ -34,7 +34,7 @@
 </li>
 <li class="has-dropdown">
 	<a href="#" class="has-icon-notify notification-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="notification-opt-notify">
-		<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
+		<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell mdi-24"></i></span>
 	</a>
 	<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 		{{-- <ul class="settings-top-notificication">

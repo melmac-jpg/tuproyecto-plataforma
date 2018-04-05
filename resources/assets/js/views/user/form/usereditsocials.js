@@ -23,7 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-
+            var _this = this;
             // Init Attributes
 
             // Events Listener

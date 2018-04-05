@@ -120,6 +120,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
+	Route::patch('socialnetworks/{usuario}', ['as' => 'usuario.socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
 
 	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);

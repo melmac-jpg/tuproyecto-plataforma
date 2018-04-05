@@ -13,11 +13,12 @@ use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario, App\RegistroSesio
 class RespuestaForoController extends Controller 
 {
 	/**
-	 * Instantiate a new CompradorController instance.
+	 * Instantiate a new RespuestaForoController instance.
 	 */
 	public function __construct()
 	{
-        $this->middleware('subscription');
+        $this->middleware('auth', ['except' => ['index']]);
+        $this->middleware('subscription', ['only' => ['store']]);
 	}
 
 	/**
