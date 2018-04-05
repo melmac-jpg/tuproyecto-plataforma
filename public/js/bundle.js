@@ -126042,6 +126042,11 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; // resources/assets/js/components/containers/item-nav-link.js
+
+
 var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
@@ -126052,35 +126057,52 @@ var _propTypes2 = _interopRequireDefault(_propTypes);
 
 var _reactRouterDom = require('react-router-dom');
 
+var _lodash = require('lodash');
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/containers/item-nav-link.js
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
 
-
-var ItemNavLink = function ItemNavLink(_ref) {
-    var to = _ref.to,
+var refCallback = function refCallback(_ref, _ref2) {
+    var match = _ref.match,
         location = _ref.location,
-        label = _ref.label,
-        _ref$activeClassName = _ref.activeClassName,
-        activeClassName = _ref$activeClassName === undefined ? 'active' : _ref$activeClassName,
-        _ref$className = _ref.className,
-        className = _ref$className === undefined ? '' : _ref$className,
-        _ref$iconClass = _ref.iconClass,
-        iconClass = _ref$iconClass === undefined ? '' : _ref$iconClass,
-        _ref$activeStyle = _ref.activeStyle,
-        activeStyle = _ref$activeStyle === undefined ? {} : _ref$activeStyle,
-        _ref$exact = _ref.exact,
-        exact = _ref$exact === undefined ? false : _ref$exact,
-        props = _objectWithoutProperties(_ref, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
+        history = _ref.history;
+    var to = _ref2.to;
+    return function (node) {
+        if (node !== null) {
+            if (match && match.isExact && (typeof to === 'undefined' ? 'undefined' : _typeof(to)) === 'object' && !(0, _lodash.isEqual)(to.state, location.state) && history.action === 'POP') {
+                node.click();
+            }
+        }
+    };
+};
 
-    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname, exact: exact, children: function children(_ref2) {
-            var match = _ref2.match;
+var ItemNavLink = function ItemNavLink(_ref3) {
+    var to = _ref3.to,
+        location = _ref3.location,
+        label = _ref3.label,
+        _ref3$activeClassName = _ref3.activeClassName,
+        activeClassName = _ref3$activeClassName === undefined ? 'active' : _ref3$activeClassName,
+        _ref3$className = _ref3.className,
+        className = _ref3$className === undefined ? '' : _ref3$className,
+        _ref3$iconClass = _ref3.iconClass,
+        iconClass = _ref3$iconClass === undefined ? '' : _ref3$iconClass,
+        _ref3$activeStyle = _ref3.activeStyle,
+        activeStyle = _ref3$activeStyle === undefined ? {} : _ref3$activeStyle,
+        _ref3$exact = _ref3.exact,
+        exact = _ref3$exact === undefined ? false : _ref3$exact,
+        props = _objectWithoutProperties(_ref3, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
+
+    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname, exact: exact, children: function children(_ref4) {
+            var match = _ref4.match,
+                restRouter = _objectWithoutProperties(_ref4, ['match']);
+
             return _react2.default.createElement(
                 'li',
                 { className: match ? activeClassName : '' },
                 _react2.default.createElement(
                     _reactRouterDom.Link,
-                    { to: to, style: match ? activeStyle : {}, className: className + ' ' + (match ? activeClassName : '') },
+                    { to: to, style: match ? activeStyle : {}, className: className + ' ' + (match ? activeClassName : ''), innerRef: refCallback(_extends({}, restRouter, { match: match }), { to: to }) },
                     iconClass && _react2.default.createElement('i', { className: iconClass }),
                     _react2.default.createElement(
                         'span',
@@ -126107,7 +126129,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":247,"react":465,"react-router-dom":421}],514:[function(require,module,exports){
+},{"lodash":229,"prop-types":247,"react":465,"react-router-dom":421}],514:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140641,7 +140663,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        // initialized: true,
+        initialized: true,
         pageSize: 20
     },
     pageParams: {
