@@ -104,11 +104,6 @@
 									</li>
 								</ul>
 					    	</li>
-					    	<li>
-					    		<a href="#" class="has-icon-notify">
-									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
-								</a>
-					    	</li>
 				    	@endif
 
 						<li>
