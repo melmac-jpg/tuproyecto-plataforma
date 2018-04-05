@@ -197,9 +197,19 @@
 			// Right nav menu
 			ul.right-top-menu {
 				> li:not(.has-form) {
-					> a {
+					> a:not(.menu-icon-custom) {
 						border: none !important;
-						padding: 0 rem-calc(15) !important;
+						padding: rem-calc(0 10) !important;
+					}
+
+					.menu-icon-custom {
+						padding: 0 !important;
+						margin-left: rem-calc(10);
+						display: inline;
+
+						&:hover {
+							border: none !important;
+						}
 					}
 				}
 
@@ -209,6 +219,10 @@
 
 						&:not(:first-child) {
 							padding-left: rem-calc(15);
+						}
+
+						&:last-child {
+							padding-right: rem-calc(10);
 						}
 					}
 				}
@@ -364,12 +378,13 @@
 			padding: 0;
 			width: 100%;
 			height: auto;
-			line-height: $tabbar-height;
+			line-height: 1;
 			text-align: center;
 			font: {
 				size: rem-calc(23);
 			}
 			padding: rem-calc(0 10);
+			vertical-align: baseline;
 		}
 
 		// search
@@ -391,6 +406,7 @@
 					top: 0;
 					width: auto;
 					height: 100%;
+					line-height: 1;
 				}
 
 				input[type="text"] {

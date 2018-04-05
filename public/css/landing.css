@@ -21870,17 +21870,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-<<<<<<< HEAD
     /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
     /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-=======
-    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-    .next-events-top-section table.data-info-events a:focus {
-      color: #555555; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -23120,7 +23113,6 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-<<<<<<< HEAD
     /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
@@ -23128,15 +23120,6 @@ ul.pagination {
     .description-wysiwyg a:hover {
       color: #001FF4; }
     /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-    .description-wysiwyg a:visited {
-      color: #750149; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-    .description-wysiwyg a:hover {
-      color: #001FF4; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -23174,17 +23157,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-<<<<<<< HEAD
     /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #000000; }
     /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-    .wysiwyg-container .wysiwyg-editor a:visited {
-      color: #000000; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -23789,11 +23765,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-<<<<<<< HEAD
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2252, ../../resources/assets/sass/site/_base.scss */
@@ -43774,11 +43746,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-<<<<<<< HEAD
   /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -43788,11 +43756,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -43802,11 +43766,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -43816,11 +43776,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -46778,11 +46734,7 @@ ul.list-info-editing:not(:last-of-type) {
         left: 50% !important;
         margin-left: -100px !important; } }
   /* line 574, ../../resources/assets/sass/material/module/_dropdowns.scss */
-<<<<<<< HEAD
   .friendship-dropdown.small, .note-modal-content .friendship-dropdown.note-btn, .buttons-sub-nav > li button.friendship-dropdown.small, .buttons-sub-nav > li .friendship-dropdown.button.small, .buttons-sub-nav > dd button.friendship-dropdown.small, .buttons-sub-nav > dd .friendship-dropdown.button.small, .views-sub-nav > li button.friendship-dropdown.small, .views-sub-nav > li .friendship-dropdown.button.small, .views-sub-nav > dd button.friendship-dropdown.small, .views-sub-nav > dd .friendship-dropdown.button.small, .views-filter-nav > li button.friendship-dropdown.small, .views-filter-nav > li .friendship-dropdown.button.small, .views-filter-nav > dd button.friendship-dropdown.small, .views-filter-nav > dd .friendship-dropdown.button.small, .anchors-sub-nav > li button.friendship-dropdown.small, .anchors-sub-nav > li .friendship-dropdown.button.small, .anchors-sub-nav > dd button.friendship-dropdown.small, .anchors-sub-nav > dd .friendship-dropdown.button.small, .opts-action-dropdown.small, .note-modal-content .opts-action-dropdown.note-btn, .buttons-sub-nav > li button.opts-action-dropdown.small, .buttons-sub-nav > li .opts-action-dropdown.button.small, .buttons-sub-nav > dd button.opts-action-dropdown.small, .buttons-sub-nav > dd .opts-action-dropdown.button.small, .views-sub-nav > li button.opts-action-dropdown.small, .views-sub-nav > li .opts-action-dropdown.button.small, .views-sub-nav > dd button.opts-action-dropdown.small, .views-sub-nav > dd .opts-action-dropdown.button.small, .views-filter-nav > li button.opts-action-dropdown.small, .views-filter-nav > li .opts-action-dropdown.button.small, .views-filter-nav > dd button.opts-action-dropdown.small, .views-filter-nav > dd .opts-action-dropdown.button.small, .anchors-sub-nav > li button.opts-action-dropdown.small, .anchors-sub-nav > li .opts-action-dropdown.button.small, .anchors-sub-nav > dd button.opts-action-dropdown.small, .anchors-sub-nav > dd .opts-action-dropdown.button.small {
-=======
-  .friendship-dropdown.small, .buttons-sub-nav > li button.friendship-dropdown.small, .buttons-sub-nav > li .friendship-dropdown.button.small, .buttons-sub-nav > dd button.friendship-dropdown.small, .buttons-sub-nav > dd .friendship-dropdown.button.small, .views-sub-nav > li button.friendship-dropdown.small, .views-sub-nav > li .friendship-dropdown.button.small, .views-sub-nav > dd button.friendship-dropdown.small, .views-sub-nav > dd .friendship-dropdown.button.small, .views-filter-nav > li button.friendship-dropdown.small, .views-filter-nav > li .friendship-dropdown.button.small, .views-filter-nav > dd button.friendship-dropdown.small, .views-filter-nav > dd .friendship-dropdown.button.small, .anchors-sub-nav > li button.friendship-dropdown.small, .anchors-sub-nav > li .friendship-dropdown.button.small, .anchors-sub-nav > dd button.friendship-dropdown.small, .anchors-sub-nav > dd .friendship-dropdown.button.small, .opts-action-dropdown.small, .buttons-sub-nav > li button.opts-action-dropdown.small, .buttons-sub-nav > li .opts-action-dropdown.button.small, .buttons-sub-nav > dd button.opts-action-dropdown.small, .buttons-sub-nav > dd .opts-action-dropdown.button.small, .views-sub-nav > li button.opts-action-dropdown.small, .views-sub-nav > li .opts-action-dropdown.button.small, .views-sub-nav > dd button.opts-action-dropdown.small, .views-sub-nav > dd .opts-action-dropdown.button.small, .views-filter-nav > li button.opts-action-dropdown.small, .views-filter-nav > li .opts-action-dropdown.button.small, .views-filter-nav > dd button.opts-action-dropdown.small, .views-filter-nav > dd .opts-action-dropdown.button.small, .anchors-sub-nav > li button.opts-action-dropdown.small, .anchors-sub-nav > li .opts-action-dropdown.button.small, .anchors-sub-nav > dd button.opts-action-dropdown.small, .anchors-sub-nav > dd .opts-action-dropdown.button.small {
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
     max-width: 300px; }
   /* line 575, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.medium, .buttons-sub-nav > li button.friendship-dropdown.medium, .buttons-sub-nav > li .friendship-dropdown.button.medium, .buttons-sub-nav > dd button.friendship-dropdown.medium, .buttons-sub-nav > dd .friendship-dropdown.button.medium, .views-sub-nav > li button.friendship-dropdown.medium, .views-sub-nav > li .friendship-dropdown.button.medium, .views-sub-nav > dd button.friendship-dropdown.medium, .views-sub-nav > dd .friendship-dropdown.button.medium, .views-filter-nav > li button.friendship-dropdown.medium, .views-filter-nav > li .friendship-dropdown.button.medium, .views-filter-nav > dd button.friendship-dropdown.medium, .views-filter-nav > dd .friendship-dropdown.button.medium, .anchors-sub-nav > li button.friendship-dropdown.medium, .anchors-sub-nav > li .friendship-dropdown.button.medium, .anchors-sub-nav > dd button.friendship-dropdown.medium, .anchors-sub-nav > dd .friendship-dropdown.button.medium, .opts-action-dropdown.medium, .buttons-sub-nav > li button.opts-action-dropdown.medium, .buttons-sub-nav > li .opts-action-dropdown.button.medium, .buttons-sub-nav > dd button.opts-action-dropdown.medium, .buttons-sub-nav > dd .opts-action-dropdown.button.medium, .views-sub-nav > li button.opts-action-dropdown.medium, .views-sub-nav > li .opts-action-dropdown.button.medium, .views-sub-nav > dd button.opts-action-dropdown.medium, .views-sub-nav > dd .opts-action-dropdown.button.medium, .views-filter-nav > li button.opts-action-dropdown.medium, .views-filter-nav > li .opts-action-dropdown.button.medium, .views-filter-nav > dd button.opts-action-dropdown.medium, .views-filter-nav > dd .opts-action-dropdown.button.medium, .anchors-sub-nav > li button.opts-action-dropdown.medium, .anchors-sub-nav > li .opts-action-dropdown.button.medium, .anchors-sub-nav > dd button.opts-action-dropdown.medium, .anchors-sub-nav > dd .opts-action-dropdown.button.medium {
@@ -48654,11 +48606,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-<<<<<<< HEAD
     /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> e2784447a09deee9302a99b6802c55b545275529
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -51321,214 +51269,244 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         border-color: #000000 transparent transparent; }
       /* line 66, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .avatar img {
-        min-width: 2rem;
-        width: 2rem;
-        height: 2rem;
+        min-width: 2.1875rem;
+        width: 2.1875rem;
+        height: 2.1875rem;
         -moz-border-radius: 50%;
         -webkit-border-radius: 50%;
-        border-radius: 50%;
-        -moz-box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        -webkit-box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
-      /* line 75, ../../resources/assets/sass/landing/layout/_header.scss */
+        border-radius: 50%; }
+      /* line 74, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .avatar.avatar-small img {
-        min-width: 2rem;
-        width: 2rem;
-        height: 2rem; }
-    /* line 84, ../../resources/assets/sass/landing/layout/_header.scss */
+        min-width: 2.1875rem;
+        width: 2.1875rem;
+        height: 2.1875rem; }
+    /* line 83, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .institution-name {
       font-size: 1.125rem;
       line-height: 3.75rem;
       margin: 0 0 0 1.25rem; }
-    /* line 93, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 92, ../../resources/assets/sass/landing/layout/_header.scss */
+    #header-land #nav-header .has-icon-help {
+      padding: 0 0 0 0.9375rem;
+      display: block;
+      line-height: 4.5; }
+    /* line 99, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .menu-icon-custom {
-      font-size: 1.625rem; }
-      /* line 96, ../../resources/assets/sass/landing/layout/_header.scss */
+      font-size: 1.4375rem;
+      display: inline;
+      padding: 0;
+      margin: 0 0 0 0.625rem; }
+      /* line 105, ../../resources/assets/sass/landing/layout/_header.scss */
+      #header-land #nav-header .menu-icon-custom:hover {
+        border-bottom: 0; }
+      /* line 109, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .menu-icon-custom .md-animated-icon {
         font-size: inherit;
         top: -3px;
         padding-right: 0;
         padding-left: 0; }
-    /* line 105, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 118, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header li > a {
       letter-spacing: 1px; }
-      /* line 108, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 121, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header li > a.color-as-link {
         color: rgba(255, 255, 255, 0.8); }
-    /* line 114, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 127, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header li .has-dropdown > a {
-      padding-right: 0.9375rem !important; }
-      /* line 118, ../../resources/assets/sass/landing/layout/_header.scss */
+      padding-right: 0.625rem !important; }
+      /* line 131, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header li .has-dropdown > a:after {
         right: -0.625rem; }
-      /* line 122, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 135, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header li .has-dropdown > a.avatar {
-        margin: 0px;
-        padding-right: 0px !important; }
-        /* line 127, ../../resources/assets/sass/landing/layout/_header.scss */
+        margin: 0px; }
+        /* line 138, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land #nav-header li .has-dropdown > a.avatar:after {
           right: -1em; }
-    /* line 138, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 150, ../../resources/assets/sass/landing/layout/_header.scss */
+    #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu > li {
+      margin: 0;
+      padding: 0; }
+    /* line 155, ../../resources/assets/sass/landing/layout/_header.scss */
+    #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu .content-opt-avatar-land {
+      width: 55px;
+      height: auto;
+      display: inline-block; }
+      /* line 160, ../../resources/assets/sass/landing/layout/_header.scss */
+      #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu .content-opt-avatar-land #drop-avatar-land {
+        top: auto;
+        margin-right: 0;
+        padding: 0 0.625rem; }
+    /* line 167, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu .icon-login-land {
-      vertical-align: middle; }
-    /* line 142, ../../resources/assets/sass/landing/layout/_header.scss */
+      vertical-align: middle;
+      padding: 0 0.625rem 0 1.25rem;
+      display: inline-block; }
+    /* line 173, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu .button {
       font-size: 0.9375rem; }
-    /* line 148, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 177, ../../resources/assets/sass/landing/layout/_header.scss */
+    #header-land #nav-header .tablet-navigation-menu .singin-buttons-top-menu .has-icon-help {
+      display: inline-block;
+      line-height: 4.1;
+      padding-left: 0.625rem; }
+    /* line 186, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .tablet-navigation-menu .icon-bars-menu > a {
       vertical-align: middle;
       line-height: 1; }
-      /* line 152, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 190, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .tablet-navigation-menu .icon-bars-menu > a > i {
         vertical-align: middle; }
-    /* line 162, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 200, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section li:not(.has-form) {
       padding: 0; }
-      /* line 165, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 203, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section li:not(.has-form) a.button, #header-land #nav-header .top-bar-section li:not(.has-form) button {
         top: 0;
         margin: 0; }
-      /* line 170, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 208, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section li:not(.has-form) > a {
         white-space: nowrap; }
-        /* line 173, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 211, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land #nav-header .top-bar-section li:not(.has-form) > a:not(.button) {
           height: 3.75rem; }
-        /* line 177, ../../resources/assets/sass/landing/layout/_header.scss */
-        #header-land #nav-header .top-bar-section li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-land #nav-header .top-bar-section li:not(.has-form) > a.active:not(.button):not(.inst-logo) {
-          color: #FFFFFF;
-          border-bottom: 3px solid #FFFFFF; }
-        /* line 183, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 216, ../../resources/assets/sass/landing/layout/_header.scss */
+        #header-land #nav-header .top-bar-section li:not(.has-form) > a.menu-icon-custom:hover {
+          border-bottom: 0 !important; }
+        /* line 222, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land #nav-header .top-bar-section li:not(.has-form) > a.has-icon-notify {
           color: #AAAAAA;
           font-size: 1.875rem; }
-    /* line 190, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 229, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section .dropdown {
       -moz-box-shadow: 0px 1px 2px #CCCCCC;
       -webkit-box-shadow: 0px 1px 2px #CCCCCC;
       box-shadow: 0px 1px 2px #CCCCCC; }
-      /* line 195, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 234, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo) {
         text-transform: none;
         line-height: 1.875rem;
         height: 1.875rem;
         padding: 0 0.625rem;
         font-size: 0.875rem; }
-        /* line 204, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 243, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo):hover {
           background-color: #EFEFEF;
           border: none; }
-      /* line 209, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 248, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section .dropdown li:not(.has-form) a.active:not(.button):not(.inst-logo) {
         background-color: #EFEFEF;
         border: none; }
-    /* line 220, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 259, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section #user-opt-menu > li:not(.has-form) a:not(.button), #header-land #nav-header .top-bar-section [data-dropdown-content] > li:not(.has-form) a:not(.button), #header-land #nav-header .top-bar-section .dropdown > li:not(.has-form) a:not(.button) {
       color: #888888; }
-    /* line 226, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 265, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section #user-opt-menu > li:not(.has-form):hover a:hover:not(.button), #header-land #nav-header .top-bar-section #user-opt-menu > li:not(.has-form):hover a:focus:not(.button), #header-land #nav-header .top-bar-section #user-opt-menu > li:not(.has-form):focus a:hover:not(.button), #header-land #nav-header .top-bar-section #user-opt-menu > li:not(.has-form):focus a:focus:not(.button), #header-land #nav-header .top-bar-section [data-dropdown-content] > li:not(.has-form):hover a:hover:not(.button), #header-land #nav-header .top-bar-section [data-dropdown-content] > li:not(.has-form):hover a:focus:not(.button), #header-land #nav-header .top-bar-section [data-dropdown-content] > li:not(.has-form):focus a:hover:not(.button), #header-land #nav-header .top-bar-section [data-dropdown-content] > li:not(.has-form):focus a:focus:not(.button), #header-land #nav-header .top-bar-section .dropdown > li:not(.has-form):hover a:hover:not(.button), #header-land #nav-header .top-bar-section .dropdown > li:not(.has-form):hover a:focus:not(.button), #header-land #nav-header .top-bar-section .dropdown > li:not(.has-form):focus a:hover:not(.button), #header-land #nav-header .top-bar-section .dropdown > li:not(.has-form):focus a:focus:not(.button) {
       color: #FFFFFF; }
-    /* line 234, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 273, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section .left-nav-top-bar {
       width: 100%; }
-    /* line 239, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 278, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section ul.left-top-menu {
       display: block; }
-    /* line 245, ../../resources/assets/sass/landing/layout/_header.scss */
-    #header-land #nav-header .top-bar-section ul.right-top-menu > li > a {
+    /* line 285, ../../resources/assets/sass/landing/layout/_header.scss */
+    #header-land #nav-header .top-bar-section ul.right-top-menu > li > a:not(.menu-icon-custom) {
       border: none !important;
-      padding: 0 0.9375rem !important; }
-    /* line 252, ../../resources/assets/sass/landing/layout/_header.scss */
+      padding: 0 0.625rem; }
+    /* line 293, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section .item-field-search {
       width: 100%; }
-      /* line 255, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 296, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section .item-field-search .btn-search {
         padding-left: 0;
         padding-right: 0; }
-      /* line 261, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 302, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section .item-field-search .icon-search {
         color: #FFFFFF; }
       @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 252, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 293, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land #nav-header .top-bar-section .item-field-search {
           padding: 0; } }
-    /* line 270, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 311, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header .top-bar-section ul.singin-buttons-top-menu > li {
       height: 3.75rem; }
-      /* line 273, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 314, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header .top-bar-section ul.singin-buttons-top-menu > li:not(:first-child) {
         padding-left: 0.9375rem; }
-    /* line 281, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 318, ../../resources/assets/sass/landing/layout/_header.scss */
+      #header-land #nav-header .top-bar-section ul.singin-buttons-top-menu > li:last-child {
+        padding-right: 0.625rem; }
+    /* line 326, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land #nav-header #drop-avatar-land {
       top: 0px;
       bottom: auto;
-      right: 0px; }
-      /* line 286, ../../resources/assets/sass/landing/layout/_header.scss */
+      right: auto; }
+      /* line 331, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land #nav-header #drop-avatar-land #drop-opt-avatar-land {
         top: 100% !important;
         bottom: auto;
         padding-top: 0px;
         padding-right: 0.3125rem; }
-  /* line 299, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 344, ../../resources/assets/sass/landing/layout/_header.scss */
   #header-land .contain-top-bar.sticky-menu-limit #nav-header {
     background-color: rgba(255, 255, 255, 0.9);
     -moz-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
     -webkit-box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5);
     box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.5); }
-    /* line 306, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 351, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land .contain-top-bar.sticky-menu-limit #nav-header .top-bar-section ul li > a:hover:not(.button):not(.inst-logo) {
       color: rgba(255, 255, 255, 0.8); }
-  /* line 315, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 360, ../../resources/assets/sass/landing/layout/_header.scss */
   #header-land .icon-bars-menu {
     left: 0px;
     right: auto; }
-    /* line 319, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 364, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land .icon-bars-menu > a {
       color: #000000;
       padding-left: 0; }
-      /* line 323, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 368, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land .icon-bars-menu > a:hover {
         color: #262626;
         border: none; }
-  /* line 330, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 375, ../../resources/assets/sass/landing/layout/_header.scss */
   #header-land ul.sign-in-links {
     list-style: outside none none;
     line-height: 3.75rem;
     margin: 0; }
-    /* line 335, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 380, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land ul.sign-in-links > li {
       display: inline-block;
       vertical-align: top; }
-      /* line 339, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 384, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land ul.sign-in-links > li:not(:first-child) {
         padding-left: 0.3125rem; }
-      /* line 343, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 388, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land ul.sign-in-links > li.content-opt-avatar-land {
         width: 2.8125rem; }
-    /* line 349, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 394, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land ul.sign-in-links ul.notifications-items {
       height: 3.75rem; }
-      /* line 352, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 397, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land ul.sign-in-links ul.notifications-items > li {
         position: relative;
         margin: 0; }
-        /* line 356, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 401, ../../resources/assets/sass/landing/layout/_header.scss */
         #header-land ul.sign-in-links ul.notifications-items > li > a {
           display: block;
           padding: 0 0.625rem;
           height: 3.75rem;
           line-height: 3.75rem; }
-          /* line 362, ../../resources/assets/sass/landing/layout/_header.scss */
+          /* line 407, ../../resources/assets/sass/landing/layout/_header.scss */
           #header-land ul.sign-in-links ul.notifications-items > li > a span {
             font-size: inherit; }
-          /* line 366, ../../resources/assets/sass/landing/layout/_header.scss */
+          /* line 411, ../../resources/assets/sass/landing/layout/_header.scss */
           #header-land ul.sign-in-links ul.notifications-items > li > a.has-icon-notify {
             color: #AAAAAA;
             font-size: 1.5rem; }
-          /* line 376, ../../resources/assets/sass/landing/layout/_header.scss */
+          /* line 421, ../../resources/assets/sass/landing/layout/_header.scss */
           #header-land ul.sign-in-links ul.notifications-items > li > a:hover.has-icon-notify, #header-land ul.sign-in-links ul.notifications-items > li > a.active.has-icon-notify {
             color: #888888; }
-  /* line 386, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 431, ../../resources/assets/sass/landing/layout/_header.scss */
   #header-land ul.off-canvas-list {
     position: relative;
     width: 100%;
@@ -51536,7 +51514,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     overflow-y: auto;
     max-height: 60vh;
     padding-bottom: 0.625rem; }
-    /* line 396, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 441, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land ul.off-canvas-list > li label {
       display: block;
       padding: 0.5rem 0.9375rem;
@@ -51548,15 +51526,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       border-top: 0px solid #5e5e5e;
       border-bottom: none;
       margin: 0; }
-      /* line 408, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 453, ../../resources/assets/sass/landing/layout/_header.scss */
       #header-land ul.off-canvas-list > li label li {
         font-size: 0.9375rem; }
-    /* line 413, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 458, ../../resources/assets/sass/landing/layout/_header.scss */
     #header-land ul.off-canvas-list > li a {
       text-transform: none;
       line-height: 2.8em; }
 
-/* line 423, ../../resources/assets/sass/landing/layout/_header.scss */
+/* line 468, ../../resources/assets/sass/landing/layout/_header.scss */
 #topmenu-main-options {
   position: fixed;
   overflow-y: auto;
@@ -51569,24 +51547,24 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   padding: 3.125rem 0 6.875rem;
   margin-top: 3.75rem;
   background-color: rgba(255, 255, 255, 0.95); }
-  /* line 437, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 482, ../../resources/assets/sass/landing/layout/_header.scss */
   #topmenu-main-options .top-menu-opts img.welcome-image-menu {
     min-width: 3.4375rem;
     width: auto;
     height: auto;
     margin-right: 1.5625rem; }
-  /* line 447, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 492, ../../resources/assets/sass/landing/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .content {
     padding: 2.1875rem 1.25rem;
     background: #F7F7F7;
     border-radius: 4px; }
-  /* line 452, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 497, ../../resources/assets/sass/landing/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .option-description {
     background: #000000; }
-  /* line 456, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 501, ../../resources/assets/sass/landing/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts * {
     color: #FFFFFF; }
-  /* line 461, ../../resources/assets/sass/landing/layout/_header.scss */
+  /* line 506, ../../resources/assets/sass/landing/layout/_header.scss */
   #topmenu-main-options ul.wrapper-item-options {
     margin: 1.25rem 0; }
     @media only screen and (min-width: 0) {
@@ -52374,7 +52352,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
         #topmenu-main-options ul.wrapper-item-options.large-block-grid-12 > li:nth-of-type(12n+1) {
           padding-left: 1.25rem; } }
-    /* line 466, ../../resources/assets/sass/landing/layout/_header.scss */
+    /* line 511, ../../resources/assets/sass/landing/layout/_header.scss */
     #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts {
       background-color: #FFFFFF;
       padding: 1.25rem;
@@ -52382,29 +52360,29 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -moz-border-radius: 4px;
       -webkit-border-radius: 4px;
       border-radius: 4px; }
-      /* line 472, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 517, ../../resources/assets/sass/landing/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts {
         margin: 0 0 0.9375rem;
         border-bottom: 1px solid #DDDDDD;
         font-weight: 200; }
-        /* line 479, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 524, ../../resources/assets/sass/landing/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts li {
           font-size: inherit; }
-      /* line 484, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 529, ../../resources/assets/sass/landing/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts.active {
         background-color: #FFFFFF;
         -moz-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         -webkit-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3); }
-      /* line 489, ../../resources/assets/sass/landing/layout/_header.scss */
+      /* line 534, ../../resources/assets/sass/landing/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts {
         list-style: none none outside;
         margin: 0; }
-        /* line 494, ../../resources/assets/sass/landing/layout/_header.scss */
+        /* line 539, ../../resources/assets/sass/landing/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a {
           color: #444444;
           font-size: 0.875rem; }
-          /* line 500, ../../resources/assets/sass/landing/layout/_header.scss */
+          /* line 545, ../../resources/assets/sass/landing/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a:focus {
             color: #000000;
             text-decoration: none; }

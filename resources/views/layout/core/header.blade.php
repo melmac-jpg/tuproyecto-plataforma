@@ -21,7 +21,7 @@
 								<div class="field-search text-left">
 									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
-										<i class="mdi mdi-magnify mdi-30 icon-search"></i>
+										<i class="mdi mdi-magnify mdi-24 icon-search"></i>
 									</button>
 								</div>
 							{!! Form::close() !!}
@@ -104,12 +104,14 @@
 									</li>
 								</ul>
 					    	</li>
-					    	<li>
-					    		<a href="#" class="has-icon-notify">
-									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
-								</a>
-					    	</li>
 				    	@endif
+
+						<li>
+				    		<a href="#" class="has-icon-notify">
+								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+							</a>
+				    	</li>
+
 				    	<li>
 				    		<a href="#" class="menu-icon-custom" >
 				    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
@@ -242,7 +244,7 @@
 						<div class="field-search text-left">
 							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
 							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
-								<i class="mdi mdi-magnify icon-search"></i>
+								<i class="mdi mdi-24 mdi-magnify icon-search"></i>
 							</button>
 						</div>
 					{!! Form::close() !!}
