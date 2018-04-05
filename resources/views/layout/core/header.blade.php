@@ -21,7 +21,7 @@
 								<div class="field-search text-left">
 									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
-										<i class="mdi mdi-magnify icon-search"></i>
+										<i class="mdi mdi-magnify mdi-30 icon-search"></i>
 									</button>
 								</div>
 							{!! Form::close() !!}
@@ -36,10 +36,10 @@
 								{{-- sign-in buttons --}}
 								<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 									<li class="no-warp">
-										<a href="{{ URL::route('login') }}" class="button small radius inst-secondary-outline" data-reveal-id="modal-login">Iniciar Sesión</a>
+										<a href="{{ URL::route('login') }}" class="button xtiny radius inst-secondary-outline" data-reveal-id="modal-login">Iniciar Sesión</a>
 									</li>
 									<li class="no-warp">
-										<a href="{{ URL::route('register') }}" class="button small radius sky-blue">{{ transtp('register.principalbutton') }}</a>
+										<a href="{{ URL::route('register') }}" class="button xtiny radius sky-blue">{{ transtp('register.principalbutton') }}</a>
 									</li>
 								</ul>
 							</li>
@@ -104,12 +104,17 @@
 									</li>
 								</ul>
 					    	</li>
+					    	<li>
+					    		<a href="#" class="has-icon-notify">
+									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+								</a>
+					    	</li>
 				    	@endif
 				    	<li>
 				    		<a href="#" class="menu-icon-custom" >
 				    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
 									<span class="md-hamburger__layer"></span>
-									<span class="text-sm reset-case-text label-icon">Menú</span>
+									{{-- <span class="text-sm reset-case-text label-icon">Menú</span> --}}
 				    			</div>
 							</a>
 				    	</li>
@@ -185,11 +190,16 @@
 						</li>
 					</ul>
 				</li>
+				<li>
+					<a href="#" class="has-icon-help">
+						<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+					</a>
+				</li>
 			</ul>
 		@elseif( !in_array(Request::segment(1), ['login', 'register']) )
 			<ul class="settings-nav-menu inline-list-grid">
 				<li>
-					<a href="#" class="show-strip-signup"><i class="mdi mdi-account-key mdi-30 gray-base"></i></a>
+					<a href="#" class="show-strip-signup"><i class="mdi mdi-account-key mdi-24"></i></a>
 				</li>
 			</ul>
 		@endif
