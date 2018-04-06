@@ -58,8 +58,6 @@
 		@include('public.initlinkedin')
 
 		@if ($app->environment('production'))
-			{{-- Zendesk SDK --}}
-			@include('public.zendesk')
 			{{-- Google Analytics API --}}
 			@include('public.googleanalytics')
 		@endif
