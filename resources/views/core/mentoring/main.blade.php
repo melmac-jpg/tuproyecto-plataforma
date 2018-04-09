@@ -29,7 +29,7 @@
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 						<div class="row">
 							<div class="small-12 columns">
-								<ul class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
+								<ul id="mentor-list-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
 									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
 										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
 									</li>
