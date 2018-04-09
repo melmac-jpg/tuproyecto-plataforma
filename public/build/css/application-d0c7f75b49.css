@@ -42728,6 +42728,12 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 650, ../../resources/assets/sass/material/module/_posts.scss */
   .wrap-publishied-entries .text-description-entry.container-more .link-more, .wrap-publishied-entries .text-description-entry.container-more .link-less {
     padding-left: 0.625rem; }
+  /* line 655, ../../resources/assets/sass/material/module/_posts.scss */
+  .wrap-publishied-entries .text-description-entry .label-category-entry {
+    margin: 0.3125rem 0 0;
+    color: #8D8D8D;
+    font-size: 13px;
+    font-weight: 500; }
 
 /* line 116, ../../resources/assets/sass/material/module/_editors.scss */
 .textarea-post {

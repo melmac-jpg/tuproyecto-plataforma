@@ -16,6 +16,7 @@ import PostEntry from './post-entry';
 import EventEntry from './event-entry';
 import ArticleEntry from './article-entry';
 import ForumEntry from './forum-entry';
+import CourseEntry from './course-entry';
 import DiscussionList from '../discussion/discussion-list';
 import EntryActions from './entry-actions';
 import SpinnerLoader from '../spinner-loader';
@@ -30,6 +31,8 @@ const renderEntry = (props) => {
             return <ArticleEntry {...props} />;
         case getModule('forum'):
             return <ForumEntry {...props} />;
+        case getModule('learn'):
+            return <CourseEntry {...props} />;
         default:
             return <PostEntry {...props} />;
     }

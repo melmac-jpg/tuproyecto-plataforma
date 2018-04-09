@@ -17,6 +17,8 @@ const UserEntryTop = (props) => {
             break;
         case getModule('blog'): iconType = 'mdi-pen';
             break;
+        case getModule('learn'): iconType = 'mdi-school';
+            break;
         default:
             iconType = 'mdi-pin';
     }

@@ -33,6 +33,7 @@ class Recurso extends Model {
 		    case 'producto.gestion': return 13;
 		    case 'convocatoria.gestion': return 14;
 		    case 'eventos.gestion': return 15;
+		    case 'aprende.gestion': return 16;
 			default: return 'Not resource identified';
 		endswitch;
     }
