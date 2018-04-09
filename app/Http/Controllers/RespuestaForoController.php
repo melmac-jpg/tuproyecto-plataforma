@@ -10,7 +10,16 @@ use DB, Request, Response, Input, Lang, Log, App, Queue, Auth;
 
 use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario, App\RegistroSesion;
 
-class RespuestaForoController extends Controller {
+class RespuestaForoController extends Controller 
+{
+	/**
+	 * Instantiate a new RespuestaForoController instance.
+	 */
+	public function __construct()
+	{
+        $this->middleware('auth', ['except' => ['index']]);
+        $this->middleware('subscription', ['only' => ['store']]);
+	}
 
 	/**
 	 * Display a listing of the resource.

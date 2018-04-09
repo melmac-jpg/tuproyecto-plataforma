@@ -48,9 +48,10 @@ class Handler extends ExceptionHandler
         }
 
         if($e instanceof TokenMismatchException) {
-        	if(!$request->ajax()) {
-		    	return redirect()->back();
-        	}
+        	if($request->ajax()) {
+                abort(400);
+            }
+	    	return redirect()->back();
         }
 
         return parent::render($request, $e);

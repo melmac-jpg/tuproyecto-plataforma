@@ -513,9 +513,9 @@
 			<div class="small-9 columns">
 				<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 					<li class="has-image">
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-						</a>
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="post-avatar">
+                            <img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';" class="rounded-img size45"/>
+                        </a>
 					</li>
 					<li>
 						<ul class="no-bullet">

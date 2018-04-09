@@ -14,7 +14,8 @@ app || (app = {});
         tagName: 'ul',
         className: 'list-user-likes',
         parameters: {
-            'program': ''
+            'program': '',
+            'orientacion': ''
         },
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
         events: {
@@ -68,7 +69,12 @@ app || (app = {});
         */
         addOne: function (CallStageUserModel) {
             
-            var view = new app.ParticipantsProgramUserItemView( {model: CallStageUserModel} );
+            var view = new app.ParticipantsProgramUserItemView({
+                model: CallStageUserModel,
+                parameters: {
+                    'orientacion': this.parameters['orientacion']
+                }
+            });
             this.$el.append( view.render().el );
         },
 

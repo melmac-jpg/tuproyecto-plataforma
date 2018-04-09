@@ -15,11 +15,6 @@
 									<i class="mdi mdi-24 mdi-account-key"></i>
 								</a>
 							</li>
-							<li>
-								<a href="#" class="has-icon-help">
-									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
-								</a>
-							</li>
 						@else
 							<li>
 								<ul class="notifications-items inline-list-items right">
@@ -56,12 +51,12 @@
 									</ul>
 								</div>
 							</li>
-							<li>
-								<a href="#" class="has-icon-help">
-									<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
-								</a>
-							</li>
 						@endif
+						<li>
+							<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+							</a>
+						</li>
 					</ul>
 				</li>
 				<li class="toggle-topbar icon-bars-menu">
@@ -109,7 +104,7 @@
 									</ul>
 								</li>
 								<li>
-									<a href="#" class="has-icon-help">
+									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 									</a>
 								</li>
@@ -159,7 +154,7 @@
 									</ul>
 						    	</li>
 						    	<li>
-									<a href="#" class="has-icon-notify">
+									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 									</a>
 								</li>

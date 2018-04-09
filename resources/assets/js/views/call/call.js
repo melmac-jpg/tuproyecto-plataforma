@@ -214,7 +214,8 @@ app || (app = {});
 			// to render view participants user
 			this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
 				parameters: {
-					'program': this.model.get('url_convocatoria')
+					'program': this.model.get('url_convocatoria'),
+					'orientacion': this.model.get('codigo_orientacion_convocatoria')
 				}
 			});
 
