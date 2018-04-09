@@ -21,12 +21,49 @@
 
 		.avatar {
 			position: relative;
+			padding: rem-calc(0 10);
 
 			img {
-				min-width: rem-calc(45);
-				width: rem-calc(45);
-				height: rem-calc(45);
+				min-width: rem-calc(32);
+				width: rem-calc(32);
+				height: rem-calc(32);
 				@include border-radius(50%);
+			}
+		}
+
+		.tab-bar-section {
+			right: 99px;
+		}
+
+		.right-small {
+			width: auto;
+
+			.menu-nav-user {
+				> li {
+					padding-right: 0;
+				}
+			}
+
+			.has-icon-help {
+				padding: rem-calc(0 10);
+
+				&:hover {
+					> span {
+						> i {
+							color: $jumbo;
+						}
+					}
+				}
+
+				> span {
+					display: inline-block;
+			    vertical-align: middle;
+			    line-height: 1;
+
+			    > i {
+			    	color: $base;
+			    }
+				}
 			}
 		}
 	}
@@ -50,7 +87,7 @@
 
 			img{
 				width: auto;
-				height: rem-calc(55);
+				height: rem-calc(40);
 				float: left;
 			}
 		}
@@ -66,9 +103,14 @@
 
 		// hamburger icon menu
 		.menu-icon-custom {
-			font-size: rem-calc(26);
+			font-size: rem-calc(23);
 
-			.md-animated-icon { font-size: inherit; }
+			.md-animated-icon {
+				font-size: inherit;
+				top: -3px;
+				padding-right: 0;
+				padding-left: 0;
+			}
 		}
 
 		.has-dropdown {
@@ -155,9 +197,19 @@
 			// Right nav menu
 			ul.right-top-menu {
 				> li:not(.has-form) {
-					> a {
+					> a:not(.menu-icon-custom) {
 						border: none !important;
-						padding: 0 rem-calc(15) !important;
+						padding: rem-calc(0 10) !important;
+					}
+
+					.menu-icon-custom {
+						padding: 0 !important;
+						margin-left: rem-calc(10);
+						display: inline;
+
+						&:hover {
+							border: none !important;
+						}
 					}
 				}
 
@@ -167,6 +219,10 @@
 
 						&:not(:first-child) {
 							padding-left: rem-calc(15);
+						}
+
+						&:last-child {
+							padding-right: rem-calc(10);
 						}
 					}
 				}
@@ -210,7 +266,7 @@
 
 			img {
 				width: auto;
-				height: rem-calc(45);
+				height: rem-calc(36);
 				max-width: rem-calc(150);
 			}
 		}
@@ -238,6 +294,16 @@
 				&:first-of-type {
 					padding-left: rem-calc(8);
 				}
+			}
+
+			.show-strip-signup {
+				padding: 0 10px;
+    		display: block;
+    		color: $base;
+
+    		&:hover {
+					color: $jumbo;
+    		}
 			}
 		}
 
@@ -312,11 +378,13 @@
 			padding: 0;
 			width: 100%;
 			height: auto;
-			line-height: $tabbar-height;
+			line-height: 1;
 			text-align: center;
 			font: {
-				size: rem-calc(29);
+				size: rem-calc(23);
 			}
+			padding: rem-calc(0 10);
+			vertical-align: baseline;
 		}
 
 		// search
@@ -338,6 +406,7 @@
 					top: 0;
 					width: auto;
 					height: 100%;
+					line-height: 1;
 				}
 
 				input[type="text"] {

@@ -1,9 +1,10 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, fetchCreator, storeCreator, deleteCreator, updateCreator } from '../middleware/api';
+import { fetchCreator, storeCreator, deleteCreator, updateCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { TypedError, actionCreators as errorActions } from './error-message';
-import { namedContent } from '../helpers/redux-utils';
+import { namedContent, typeContent } from '../helpers/redux-utils';
+import { getModule } from '../helpers/states';
 import { dynamicRecipes as dynamicDiscussions } from './discussion';
 import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import { getItem } from '@orange-marmalade/paginate-this';
@@ -51,24 +52,7 @@ export const actionTypes = {
 // -----------------------------------
 // functions to consume resources api
 // -----------------------------------
-let cancelFecth = null;
-
-const { UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
-const unsubscribeChannel = (data={}, params = {}) => {
-    const { csrftoken, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types: [UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE],
-            endpoint: laroute.route(`comunidad.canalusuario.update`, {...params}),
-            data: restData,
-            meta: {
-                method: 'patch',
-                csrftoken
-            }
-        }
-    }
-}
+let cancelFetch = null;
 
 // ---------------
 // action creators
@@ -105,10 +89,10 @@ export const actionCreators = {
         let endpoint = '';
 
         switch(data.type) {
-            case 'event':
+            case typeContent(getModule('calendar')):
                 endpoint = 'calendario.evento.store';
                 break;
-            case 'forum':
+            case typeContent(getModule('forum')):
                 endpoint = 'foro.store';
                 break;
             default: endpoint = 'comunidad.index';
@@ -160,6 +144,55 @@ export const actionCreators = {
             return data;
         });
     },
+    updateEntry: (nameForm, { type='', itemId, ...restData }) => (dispatch, getState) => {
+        const { form, session, recipeEntries } = getState();
+
+        const sendData = { ...restData, ...form[nameForm] };
+        let endpoint = '';
+
+        switch(type) {
+            case typeContent(getModule('forum')):
+                endpoint = laroute.route('foro.update', { foro: restData.codigo_foro });
+                break;
+            case typeContent(getModule('calendar')):
+                endpoint = laroute.route('calendario.evento.update', { evento: restData.codigo_evento });
+                break;
+            case typeContent(getModule('wall')):
+                endpoint = laroute.route('comunidad.update', { comunidad: itemId });
+                break;
+            default: endpoint = laroute.route('comunidad.update', { comunidad: itemId });
+        }
+
+        const updateData = updateCreator([
+            actionTypes.UPDATE_ENTRY_REQUEST,
+            actionTypes.UPDATE_ENTRY_SUCCESS,
+            actionTypes.UPDATE_ENTRY_FAILURE
+        ], endpoint, true);
+
+        const promise = dispatch(pageActions.updateAsync(
+            itemId,
+            camelizeKeys(sendData),
+            dispatch(updateData({
+                ...sendData,
+                _token: session.csrftoken
+            }))
+        ));
+
+        return promise.then(({ data }) => {
+            if(typeof data.success !== 'undefined' && !data.success) {
+                // set error message
+                const error = new TypedError(data.errors, { type: 'alert' });
+                dispatch(errorActions.errorMessage(error));
+
+                return error;
+            }
+
+            // update item with data that come from the server
+            dispatch(pageActions.updateItem(itemId, data));
+
+            return data;
+        });
+    },
     deleteEntry: (itemId) => (dispatch, getState) => {
         const { session } = getState();
 
@@ -174,48 +207,6 @@ export const actionCreators = {
             dispatch(deleteData({comunidad: itemId}, {_token: session.csrftoken})),
             false
         ));
-    },
-    updateEntry: (nameForm, { type='', itemId, ...restData }) => (dispatch, getState) => {
-        const { form, session, recipeEntries } = getState();
-
-        const sendData = { ...restData, ...form[nameForm] };
-        let endpoint = '';
-
-        switch(type) {
-            case 'post':
-                endpoint = 'comunidad.update';
-                break;
-            default: endpoint = 'comunidad.update';
-        }
-
-        const updateData = updateCreator([
-            actionTypes.UPDATE_ENTRY_REQUEST,
-            actionTypes.UPDATE_ENTRY_SUCCESS,
-            actionTypes.UPDATE_ENTRY_FAILURE
-        ], params => laroute.route(endpoint, params), true);
-
-        const promise = dispatch(pageActions.updateAsync(
-            itemId,
-            camelizeKeys(sendData),
-            dispatch(updateData({
-                ...sendData,
-                _token: session.csrftoken
-            },
-            { comunidad: itemId }
-            ))
-        ));
-
-        return promise.then(({ data }) => {
-            if(typeof data.success !== 'undefined' && !data.success) {
-                // set error message
-                const error = new TypedError(data.errors, { type: 'alert' });
-                dispatch(errorActions.errorMessage(error));
-
-                return error;
-            }
-
-            return data;
-        });
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();
@@ -243,7 +234,13 @@ export const actionCreators = {
     unsubscribeChannel: (canalusuario) => (dispatch, getState) => {
         const { session, channel } = getState();
 
-        const promise = dispatch(unsubscribeChannel(
+        const updateData = updateCreator([
+            actionTypes.UNSUBSCRIBE_CHANNEL_REQUEST,
+            actionTypes.UNSUBSCRIBE_CHANNEL_SUCCESS,
+            actionTypes.UNSUBSCRIBE_CHANNEL_FAILURE
+        ], params => laroute.route(`comunidad.canalusuario.update`, params), true);
+
+        const promise = dispatch(updateData(
             {
                 'csrftoken': session.csrftoken,
                 '_token': session.csrftoken
@@ -270,6 +267,7 @@ export const recipeEntries = createPaginator({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
+        initialized: true,
         pageSize: 20
     },
     pageParams: {
@@ -279,7 +277,7 @@ export const recipeEntries = createPaginator({
             actionTypes.ENTRIES_SUCCESS,
             actionTypes.ENTRIES_FAILURE
         ],
-        cancelFecth
+        cancelFetch
     }
 });
 export default function reducer(state = initialState, action) {

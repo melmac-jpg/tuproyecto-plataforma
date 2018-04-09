@@ -8,9 +8,9 @@
 				<li class="tab-title">
 					<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-diagnostic">Diagnóstico</a>
 				</li>
-				<li class="tab-title">
+				{{-- <li class="tab-title">
 					<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
-				</li>
+				</li> --}}
 				<li class="tab-title">
 					<a href="#program-preview-opportunities" title="Oportunidades" aria-controls="program-preview-opportunities">Oportunidades</a>
 				</li>
@@ -58,7 +58,7 @@
 				</div>
 			</div>
 
-			<div id="program-preview-financial" class="content">
+			{{-- <div id="program-preview-financial" class="content">
 				<div class="inner-panel-program-review">
 					<!-- Flujo de caja -->
 					<h6 class="inst-color-secondary bold-header">Flujo de caja</h6>
@@ -1018,7 +1018,7 @@
 						</div>
 					</li>
 				</ul>
-			</div>
+			</div> --}}
 
 			<div id="program-preview-opportunities" class="content">
 				<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>

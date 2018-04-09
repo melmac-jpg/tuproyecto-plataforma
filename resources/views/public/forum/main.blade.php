@@ -91,12 +91,10 @@
 		<% //Category %>
 		<tr>
 		    <th colspan="4">
-		        <a href="<%= Route.route( 'foro.categoria', {'category': url_categoria_foro} ) %>">
-		            <%= nombre_categoria_foro %>
-		            <span class="thin-text">
-		            	(<%= posts_num %> <%= posts_num.length > 1 ? 'items' : 'item' %>)
-		            </span>
-		        </a>
+	            <%- nombre_categoria_foro %>
+	            <span class="thin-text">
+	            	(<%= posts_num %> <%= posts_num.length > 1 ? 'items' : 'item' %>)
+	            </span>
 		    </th>
 		</tr>
 		<% //Category themes %>

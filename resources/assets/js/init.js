@@ -29,6 +29,7 @@ var app = app || {};
             Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
 
             this.initApp();
+            this.backboneSync();
             this.disabledButton();
             this.controlToolNav();
             this.initConfigForm();
@@ -84,6 +85,34 @@ var app = app || {};
         initApp: function () {
             window.app.AppRouter.start();
         },
+
+        /**
+        * Init backboneSync
+        * Handling status codes in Backbone
+        */
+        backboneSync: function () {            
+            // Store a version of Backbone.sync to call
+            var backboneSync = Backbone.sync;
+
+            Backbone.sync = function(method, model, options) {
+                
+                // Set options to error to the new error function
+                options.error = function (xhr, text_status, error_thrown) {
+                    // Handling status codes
+                    if(xhr.status == 400) {
+                        window.Misc.redirect( );
+                    }else if(xhr.status == 401) {
+                        window.Misc.redirect( window.Misc.urlFull(Route.route('login')) );
+                    }else if(xhr.status == 402) {     
+                        window.Misc.redirect( window.Misc.urlFull(Route.route('precios')) );
+                    }
+                }
+
+                // Call the stored original Backbone.sync method with the new settings
+                backboneSync(method, model, options);
+            };
+        },
+
 
         /**
         * disabled button
@@ -1775,20 +1804,20 @@ var app = app || {};
 
                         // set default option
                         if(selector == '.choice-select-autocomplete') {
-
                             var initialId = $el.data('initial-value');
                             var $option = null;
+                            var $loadOption = null;
 
                             if(initialId) {
                                 var ajaxOptions = $el.data('select2').dataAdapter.ajaxOptions;
 
-                                $option = $('<option selected>Loading...</option>').val(initialId);
-                                $el.append($option).trigger('change.select2');
+                                $loadOption = $('<option selected>Loading...</option>').val(initialId);
+                                $el.append($loadOption).trigger('change.select2');
 
                                 $.get( ajaxOptions.url, {dataId:initialId}, function(data) {
-                                    $option.text(data[0].text).val(data[0].id);
-                                    $option.removeData();
-                                    $el.trigger('change.select2');
+                                    $loadOption.remove();
+                                    $option = $('<option selected>'+ data[0].text +'</option>').val(data[0].id);
+                                    $el.append($option).trigger('change.select2');
                                 });
                             }
 

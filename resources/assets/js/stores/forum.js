@@ -1,6 +1,6 @@
 // resources/assets/js/stores/forum.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, CancelToken } from '../middleware/api';
+import { fetchCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 
 const initialState = {
@@ -19,54 +19,45 @@ export const pageActionsShallow = composables({ listId: SHALLOW_LIST_ID });
 export const actionTypes = {
     SHALLOW_FORUMS_REQUEST: '@@forum/SHALLOW_FORUMS_REQUEST',
     SHALLOW_FORUMS_SUCCESS: '@@forum/SHALLOW_FORUMS_SUCCESS',
-    SHALLOW_FORUMS_FAILURE: '@@forum/SHALLOW_FORUMS_FAILURE'
+    SHALLOW_FORUMS_FAILURE: '@@forum/SHALLOW_FORUMS_FAILURE',
+    SHOW_FORUM_REQUEST: '@@forum/SHOW_FORUM_REQUEST',
+    SHOW_FORUM_SUCCESS: '@@forum/SHOW_FORUM_SUCCESS',
+    SHOW_FORUM_FAILURE: '@@forum/SHOW_FORUM_FAILURE'
 };
 
 // ---------------
 // action creators
 // ---------------
-let cancelFecthShallow = null;
-const {SHALLOW_FORUMS_REQUEST, SHALLOW_FORUMS_SUCCESS, SHALLOW_FORUMS_FAILURE} = actionTypes;
-const fetchShallowes = (data = {}, params = {}) => {
-    const { csrftoken, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types: [SHALLOW_FORUMS_REQUEST, SHALLOW_FORUMS_SUCCESS, SHALLOW_FORUMS_FAILURE],
-            endpoint: laroute.route('api.foro.index', {...params}),
-            data: restData,
-            meta: {
-                csrftoken,
-                cancelToken: new CancelToken(c => {
-                    cancelFecthShallow = c;
-                })
-            }
-        }
-    }
-};
+let cancelFetchShallow = null;
 export const actionCreators = {
-    loadShallowes: (pageInfo) => (dispatch, getState) => {
-        const { session } = getState();
-        const { page, pageSize, ...restQuery } = pageInfo.query;
-
-        const promise = dispatch(fetchShallowes(
-            { 'csrftoken': session.csrftoken },
-            {
-                limit: pageSize,
-                ...( JSON.parse(JSON.stringify(restQuery)) )
-            }
-        ));
-
-        return promise;
-    },
-    loadShallowesByChannel: (channel, time = 0) => (dispatch, getState) => {
-        if(typeof cancelFecthShallow === 'function' && time) cancelFecthShallow();
-
-        return dispatch(pageActionsShallow.loadByState(
+    loadShallowesByChannel: (channel, time = 0) => (dispatch) => {
+        return dispatch(pageActionsShallow.showByState(
             'url_canal',
             channel,
             time
         ));
+    },
+    loadForum: foro => (dispatch) => {
+
+        const showData = fetchCreator([
+            actionTypes.SHOW_FORUM_REQUEST,
+            actionTypes.SHOW_FORUM_SUCCESS,
+            actionTypes.SHOW_FORUM_FAILURE
+        ], params => laroute.route('foro.show', params));
+
+        const promise = dispatch(showData({}, { foro }));
+
+        return promise.then(({ data }) => {
+            if(typeof data.success !== 'undefined' && !data.success) {
+                // set error message
+                const error = new TypedError(data.errors, { type: 'alert' });
+                dispatch(errorActions.errorMessage(error));
+
+                return error;
+            }
+
+            return data;
+        });
     }
 };
 
@@ -75,24 +66,22 @@ export const actionCreators = {
 // --------
 export const recipeShallowForums = createPaginator({
     listId: SHALLOW_LIST_ID,
-    fetch: actionCreators.loadShallowes,
     initialSettings: {
         pageSize: 4
+    },
+    pageParams: {
+        endpoint: params => laroute.route('api.foro.index', params),
+        loadTypes: [
+            actionTypes.SHALLOW_FORUMS_REQUEST,
+            actionTypes.SHALLOW_FORUMS_SUCCESS,
+            actionTypes.SHALLOW_FORUMS_FAILURE
+        ],
+        cancelFetch: cancelFetchShallow
     }
-    // pageParams: {
-    //     idProps: 'codigoContenido'
-    // }
 });
 
 export default function reducer(state = initialState, action) {
     const { type, payload, error, data } = action;
-
-    // switch(type) {
-    //     actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
-    //         return {state}
-    //     default:
-    //         return state;
-    // }
 
     return state;
 };

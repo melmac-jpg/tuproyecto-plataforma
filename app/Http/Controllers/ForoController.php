@@ -2,17 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests;
+// use Illuminate\Http\Request;
 
+use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Request, View, Response, Input, Lang, Log, Auth, App, URL;
+use DB, View, Request, Response, Input, Lang, Log, Auth, App, URL;
 
 use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
 class ForoController extends Controller {
+
+    /**
+     * Instantiate a new BlogController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('intended', ['only' => ['index', 'show', 'showUrl']]);
+    }
 
 	/**
 	 * Display a listing of the resource.
@@ -89,7 +98,7 @@ class ForoController extends Controller {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
 								if(!$tag instanceof Tag) {
-									throw new Exception('tag not found');
+									throw new \Exception('tag not found');
 								}
 								$foro->tags()->attach($tag);
 							}
@@ -126,10 +135,6 @@ class ForoController extends Controller {
 							$data['codigo_canal'] = $channel instanceof Canal ?  $channel->codigo_canal : null;
 							$data['codigo_modulo'] = Modulo::getModule('forum');
 							$data['codigo_recurso_modulo'] = $foro->codigo_foro;
-							$data['texto_muro'] = sprintf('%s <a href="%s">Ver más</a>', $foro->titulo_foro, route('foro.categoria.tema', [
-								'category' => $category->url_categoria_foro,
-								'theme' => $foro->url_foro
-							]));
 
 							$muro = Muro::store($data);
 							if( !$muro instanceof Muro ) {
@@ -168,7 +173,21 @@ class ForoController extends Controller {
 	 */
 	public function show($id)
 	{
-		//
+		// Decrypt src-params
+		list($codigo_foro) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_foro || !is_numeric($codigo_foro)) {
+			abort(403);
+ 		}
+
+		$forum = Foro::find($codigo_foro);
+		if(!$forum instanceof Foro) {
+            abort(404);
+		}
+
+		if(Request::ajax()) {
+			return Response::json(Foro::buildForum($forum));
+		}
+		abort(404);
 	}
 
 	/**
@@ -191,7 +210,106 @@ class ForoController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+		if(Request::ajax()) {
+			list($codigo_foro) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_foro || !is_numeric($codigo_foro)) {
+				abort(403);
+	 		}
+			$data = Input::all();
+
+			// Foro
+			$foro = Foro::find($codigo_foro);
+			if(!$foro instanceof Foro) {
+				return Response::json(['success' => false, 'errors' => "La publicación para esta entrada de foro, no fue encontrada"]);
+			}
+
+			if(!$foro->isValid($data)) {
+				return Response::json(['success' => false, 'errors' => $foro->errors]);
+			}
+
+			$category = CategoriaForo::find(Input::get('codigo_categoria_foro'));
+			if(!$category instanceof CategoriaForo) {
+				return Response::json(['success' => false, 'errors' => "No existe la categoría"]);
+			}
+
+			DB::beginTransaction();
+			try {
+				// fill forum data
+				$foro->fill($data);
+	   			$foro->save();
+
+   				// Tags forum
+	   			$inputTags = explode(',', Input::get('tags_foro'));
+				$tags = $foro->tags()->get();
+
+				foreach ($tags as $tag) {
+					if(!in_array($tag->texto_tag, $inputTags)) {
+						$foro->tags()->detach($tag);
+					}
+				}
+				if(Input::has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
+			   		foreach($inputTags as $item) {
+						if(!$tags->contains('texto_tag', $item)) {
+	   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+							if(!$tag instanceof Tag) {
+								throw new \Exception('tag not found');
+							}
+							$foro->tags()->attach($tag);
+						}
+				   	}
+				}
+
+				// Channel
+	   			$channel = null;
+	   			if(Input::has('url_canal')) {
+	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   				if(!$channel instanceof Canal) {
+	   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+	   				}
+
+	   				$cchannel = ContenidoCanal::where('codigo_modulo', Modulo::getModule('forum'))->where('codigo_recurso_modulo', $foro->codigo_foro)->first();
+	   				if(!$cchannel instanceof ContenidoCanal) {
+		   				$cchannel->codigo_estado = Estado::getState('inactive');
+	   					// throw new \Exception("No se puede asociar el canal con el contenido");
+	   				}else {
+		   				$cchannel->codigo_canal = $channel->codigo_canal;
+		   				$cchannel->codigo_estado = Estado::getState('active');
+	   				}
+	   				$cchannel->save();
+	   			}
+
+	   			$response = new \stdClass();
+	   			switch (Input::has('action')) {
+	   				case 'wall':
+	   					// Prepare data wall
+	   					$muro = Muro::find(Input::get('codigo_muro'));
+						if(!$muro instanceof Muro) {
+							throw new \Exception("Error actualizando post muro");
+						}
+
+						$muro->codigo_canal = null;
+						if($channel instanceof Canal) {
+		   					$muro->codigo_canal = $channel->codigo_canal;
+						}
+		   				$muro->save();
+
+						$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+						$response->success = true;
+	   					break;
+	   				default:
+	   					$response->codigo_foro = TuProyecto::encryptSrcParams([$foro->codigo_foro]);
+						$response->success = true;
+	   			}
+
+				DB::commit();
+				return Response::json($response);
+			}catch (\Exception $e) {
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+		}
+		abort(404);
 	}
 
 

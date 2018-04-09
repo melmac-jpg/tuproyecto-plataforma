@@ -4,7 +4,11 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
+import { actionCreators as eventActions } from '../../../stores/event';
+import { actionCreators as forumActions } from '../../../stores/forum';
 import { getItem, isUpdating } from '@orange-marmalade/paginate-this';
+import { getModule } from '../../../helpers/states';
+import { typeContent } from '../../../helpers/redux-utils';
 import $ from 'jquery';
 import {
     select2Trigger,
@@ -24,7 +28,7 @@ class FormPublish extends Component {
 
         // initial state
         this.state = {
-            edit: false,
+            edit: !!(props.location.state && props.location.state.edit),
             record: null
         };
 
@@ -36,10 +40,9 @@ class FormPublish extends Component {
         this.handleChange = this.handleChange.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
         this.availableChannel = this.availableChannel.bind(this);
-    }
 
-    componentWillMount() {
-        this.validateEditing(this.props.location);
+        // call validate editing
+        this.validateEditing(props.location);
     }
 
     componentDidMount() {
@@ -54,6 +57,10 @@ class FormPublish extends Component {
         if( this.props.location !== nextProps.location ) {
             this.validateEditing(nextProps.location);
         }
+    }
+
+    componentDidUpdate() {
+        this.assignPlugins();
     }
 
     handleClose(e) {
@@ -81,7 +88,7 @@ class FormPublish extends Component {
             this.props.onSubmit &&
             this.props.onSubmit(e,
                 this.state.edit,
-                (this.state.record instanceof Object) && this.state.record.cod
+                this.state.record
             )
         );
 
@@ -155,19 +162,31 @@ class FormPublish extends Component {
             location.state.itemId &&
             location.state.listId
         ) {
-            this.setState({
-                edit: location.state.edit,
-                record: getItem(
-                    this.store.getState(),
-                    location.state.listId,
-                    location.state.itemId
-                ).toJS()
-            })
+            const record = getItem(
+                this.store.getState(),
+                location.state.listId,
+                location.state.itemId
+            ).toJS();
+            let passRecord = Promise.resolve({});
+
+            if( this.props.type === typeContent(getModule('calendar'))  ) {
+                passRecord = this.props.loadEvent(record.codigoRecursoModulo);
+            }
+            if( this.props.type === typeContent(getModule('forum'))  ) {
+                passRecord = this.props.loadForum(record.codigoRecursoModulo);
+            }
+
+            passRecord.then(data => {
+                this.setState({
+                    edit: location.state.edit,
+                    record: {...record, ...data}
+                })
+            });
         }
     }
 
     render() {
-        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, editing, ...props } = this.props;
+        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, editing, loadEvent, loadForum, ...props } = this.props;
 
         const passProps = {
             ...props,
@@ -175,6 +194,8 @@ class FormPublish extends Component {
             edit: this.state.edit,
             record: this.state.record
         };
+
+        const shouldRenderFields = !this.state.edit || !!(this.state.edit && this.state.record);
 
         return(
             <Form
@@ -191,16 +212,16 @@ class FormPublish extends Component {
                 <div className="card-form" style={{ marginTop: 0 }}>
                     <div className="card-content">
                         <TopFormPublish handleClose={this.handleClose} type={type} />
-                        { Component ?
-                            <Component
-                                {...passProps}
-                            />
+                        { shouldRenderFields ? (Component ?
+                            <Component {...passProps} />
                             :
                             ( render ?
                                 render(passProps)
                                 :
                                 children
-                            )
+                            ))
+                            :
+                            <SpinnerLoader />
                         }
                     </div>
 
@@ -247,7 +268,8 @@ FormPublish.propTypes = {
     onClose: PropTypes.func,
     type: PropTypes.string,
     isAdding: PropTypes.bool,
-    editing: PropTypes.bool
+    editing: PropTypes.bool,
+    loadEvent: PropTypes.func
 };
 
 FormPublish.defaultProps = {
@@ -257,7 +279,8 @@ FormPublish.defaultProps = {
     channels: [],
     type: '',
     isAdding: false,
-    editing: false
+    editing: false,
+    loadEvent: () => {}
 };
 
 FormPublish.contextTypes = {
@@ -274,4 +297,9 @@ const mapStateToProps = (state, ownProps) => ({
         isUpdating(state, ownProps.location.state.listId, ownProps.location.state.itemId) : false
 });
 
-export default connect(mapStateToProps)(FormPublish)
+const mapDispatchToProps = (dispatch) => bindActionCreators({
+    loadEvent: eventActions.loadEvent,
+    loadForum: forumActions.loadForum
+}, dispatch);
+
+export default connect(mapStateToProps, mapDispatchToProps)(FormPublish)

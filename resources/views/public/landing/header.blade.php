@@ -2,15 +2,18 @@
 	<div class="contain-top-bar sticky-top-menu">
 		<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
-			<ul class="title-area">
+			{{-- tablet navigation top menu --}}
+			<ul class="title-area tablet-navigation-menu">
 				<li class="name">
 					<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 						@if(Auth::guest())
 							<li>
-								<a href="{{ URL::route('register') }}" class="button small radius button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
+								<a href="{{ URL::route('register') }}" class="button xtiny radius button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
 							</li>
 							<li>
-								<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>
+								<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="small icon-login-land">
+									<i class="mdi mdi-24 mdi-account-key"></i>
+								</a>
 							</li>
 						@else
 							<li>
@@ -49,10 +52,15 @@
 								</div>
 							</li>
 						@endif
+						<li>
+							<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+							</a>
+						</li>
 					</ul>
 				</li>
 				<li class="toggle-topbar icon-bars-menu">
-					<a href="#"><i class="mdi mdi-menu"></i></a>
+					<a href="#"><i class="mdi mdi-24 mdi-menu"></i></a>
 				</li>
 			</ul>
 
@@ -74,7 +82,7 @@
 									<div class="field-search text-left">
 										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 										<button type="button" class="btn-search text-left" data-focuses="search-txt">
-											<i class="mdi mdi-magnify icon-search"></i>
+											<i class="mdi mdi-24 mdi-magnify icon-search"></i>
 										</button>
 									</div>
 								{!! Form::close() !!}
@@ -88,18 +96,23 @@
 									{{-- sign-in buttons --}}
 									<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 										<li class="no-warp">
-											<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-as-link" data-reveal-id="modal-login">Iniciar Sesión</a>
+											<a href="{{ URL::route('login') }}" class="button radius xtiny inst-secondary-outline color-as-link" data-reveal-id="modal-login">Iniciar Sesión</a>
 										</li>
 										<li class="no-warp">
-											<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
+											<a href="{{ URL::route('register') }}" class="button radius xtiny button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
 										</li>
 									</ul>
+								</li>
+								<li>
+									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+									</a>
 								</li>
 								<li>
 						    		<a href="#" class="menu-icon-custom">
 						    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
 											<span class="md-hamburger__layer"></span>
-											<span class="text-sm reset-case-text label-icon">Menú</span>
+											{{-- <span class="text-sm reset-case-text label-icon">Menú</span> --}}
 						    			</div>
 									</a>
 						    	</li>
@@ -120,7 +133,7 @@
 													<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
 												</ul>
 											</a>
-										</li>										
+										</li>
 										<li>
 											<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 												<ul class="inline-list-grid valign-center">
@@ -141,10 +154,15 @@
 									</ul>
 						    	</li>
 						    	<li>
+									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
+									</a>
+								</li>
+						    	<li>
 						    		<a href="#" class="menu-icon-custom" >
 						    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
 											<span class="md-hamburger__layer"></span>
-											<span class="text-sm reset-case-text label-icon">Menú</span>
+											{{-- <span class="text-sm reset-case-text label-icon">Menú</span> --}}
 						    			</div>
 									</a>
 						    	</li>

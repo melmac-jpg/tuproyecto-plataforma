@@ -6,7 +6,7 @@
 //
 // Variables
 //
-$drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
+$drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 
 // Styles for dropdown base
 // ------------------------
@@ -411,9 +411,17 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 	}
 }
 
-// Sytles for states dropdowns
-// ---------------------------
+// Dropdown styles
+// ---------------
 .friendship-dropdown, .opts-action-dropdown {
+
+
+  width: auto !important;
+  // right: auto !important;
+  padding: {
+  	top: $f-dropdown-content-padding / 2;
+  	bottom: $f-dropdown-content-padding / 2;
+  };
 
 	@include dropdown-container (
     $content: list,
@@ -438,13 +446,6 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   &.drop-top {
     @include dropdown-container(list, top);
   }
-
-  width: auto !important;
-  // right: auto !important;
-  padding: {
-  	top: $f-dropdown-content-padding / 2;
-  	bottom: $f-dropdown-content-padding / 2;
-  };
 
   @include box-shadow($drop-box-shadow);
 
@@ -499,7 +500,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
 		> a {
 			color: $jumbo;
-			padding: rem-calc(10 20);
+			padding: rem-calc(5 16);
 
 			&:hover, &:focus {
 				@extend %color-sky-blue;
@@ -511,6 +512,12 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
 	&.items-checked {
 		> li {
+			> a {
+				&.edit-privacy {
+					padding-left: 25px;
+				}
+			}
+
 			&.active {
 				> a {
 					position: relative;
@@ -518,8 +525,8 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 					&:before {
 						content: mdi('check');
 						position: absolute;
-						top: rem-calc(12);
-						left: 4px;
+						top: rem-calc(10);
+						left: 6px;
 						font-size: rem-calc(14);
 						color: $jumbo;
 						@extend %font-mdi;
@@ -554,7 +561,16 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   &.content { @include dropdown-container(content, $triangle:false); }
 
   // Sizes
-  &.tiny    { max-width: 200px; }
+  &.tiny    {
+  	max-width: 200px;
+
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			max-width: 200px !important;
+			left: 50% !important;
+			margin-left: -100px !important;
+		}
+	}
+
   &.small   { max-width: 300px; }
   &.medium  { max-width: 500px; }
   &.large   { max-width: 800px; }

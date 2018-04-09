@@ -29,6 +29,16 @@ const SwitchForm = ({ match, ...props }) => {
 
 const Publishing = ({ match, location, history, ownerData, channels, passPrivacity }) => {
 
+    // validated attributes
+    const isModal = !!(
+        location.state &&
+        location.state.modal
+    );
+
+    const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+    const currentChannel = channels.find(ch => hasChannel && (ch.urlCanal === match.params.channel));
+    const availablePublish = ownerData.usuarioVerificado && passPrivacity;
+
     const handleBack = (e) => {
         if(e) {
             e.preventDefault;
@@ -41,16 +51,6 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
             history.replace(`${match.url}`);
         }
     }
-
-    // validated attributes
-    const isModal = !!(
-        location.state &&
-        location.state.modal
-    );
-
-    const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
-    const currentChannel = channels.find(ch => hasChannel && (ch.urlCanal === match.params.channel));
-    const availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return(
         <section className="content-chosen-publishing">

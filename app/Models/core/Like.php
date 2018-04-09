@@ -329,6 +329,16 @@ class Like extends Model {
 					$likes = $objResource->contador_like;
 				}
 			break;
+
+			case Recurso::getResource('aprende.gestion'):
+				$objResource = CursoInstitucion::select($selects)
+					->where('codigo_curso', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof CursoInstitucion) {
+					$likes = $objResource->contador_like;
+				}
+			break;
    		}
 
    		return $likes;

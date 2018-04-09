@@ -120,6 +120,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
+	Route::patch('socialnetworks/{usuario}', ['as' => 'usuario.socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
 
 	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
@@ -198,17 +199,16 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
+Route::resource('foro', 'ForoController', ['only' => ['index','store','update']]);
 Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
 	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
 	Route::resource('tag', 'TagForoController', ['only' => ['index']]);
 
-	Route::get('{category}', array('as' => 'foro.categoria', 'uses' => 'CategoriaForoController@showUrl'));
+	Route::get('{theme}', array('as' => 'foro.categoria', 'uses' => 'ForoController@show'));
 	Route::get('{category}/{theme}', array('as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl'));
 });
-Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
-
 
 /*
 | Prefix Project

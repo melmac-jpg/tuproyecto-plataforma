@@ -156,7 +156,10 @@ app || (app = {});
                 },
 
                 'socials' : function() {
-                    _this.renderViewToEdit('socials');
+                    var socialModel = _this.parameters.socialModel;
+                    _this.renderViewToEdit('socials', {
+                        model: socialModel instanceof Backbone.Model ? socialModel : _this.model
+                    });
                 },
 
                 'basic' : function() {

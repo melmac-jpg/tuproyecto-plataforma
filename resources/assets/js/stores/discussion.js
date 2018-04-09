@@ -64,7 +64,7 @@ export const actionTypes = {
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
-let cancelFecth = null;
+let cancelFetch = null;
 
 // ---------------
 // action creators
@@ -161,7 +161,7 @@ export function createDiscussion(pageConfig = {}) {
                 resolve(actionTypes.CREATE_DISCUSSION_SUCCESS),
                 resolve(actionTypes.CREATE_DISCUSSION_FAILURE)
             ],
-            cancelFecth
+            cancelFetch
         }
     };
 

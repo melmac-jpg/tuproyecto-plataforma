@@ -659,7 +659,7 @@ $form-label-font-color: scale-color($black, $lightness: 20%);
 $form-label-small-transform: capitalize;
 $form-label-bottom-margin: rem-calc(12); //0;
 $input-font-family: $font-family-sanfrancisco;
-$input-font-color: $oil !important;
+$input-font-color: $oil;
 $input-font-size: rem-calc(14);
 $input-bg-color: $white;
 $input-focus-bg-color: scale-color($white, $lightness: -2%);
@@ -886,7 +886,7 @@ $off-canvas-link-border-bottom: 0px solid $hr-border-color;
 // $off-canvas-back-hover-border-bottom: none;
 
 // Off Canvas Menu Icon Variables
-$tabbar-menu-icon-color: $iron;
+$tabbar-menu-icon-color: $monsoon;
 // $tabbar-menu-icon-hover: scale-color($tabbar-menu-icon-color, $lightness: -30%);
 
 // $tabbar-menu-icon-text-indent: rem-calc(35);
@@ -1406,7 +1406,7 @@ $topbar-bg-color: $white;
 $topbar-bg: $topbar-bg-color;
 
 // Height and margin
-$topbar-height: rem-calc(75px);
+$topbar-height: rem-calc(60px);
 $topbar-margin-bottom: rem-calc(0);
 
 // Controlling the styles for the title in the top bar

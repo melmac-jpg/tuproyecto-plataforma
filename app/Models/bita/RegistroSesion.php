@@ -49,6 +49,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_name', $institution->nombre_institucion);
 		Session::put('_inst_img', $institution->logo_institucion);
         Session::put('_inst_home', $institution->home);
+        Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
 
 		Session::put('_facebook_api_key', $institution->facebook_api_key);
 		Session::put('_linkedin_api_key', $institution->linkedin_api_key);
@@ -138,6 +139,10 @@ class RegistroSesion extends Model {
 
     public static function getLoginSocial() {
     	return session('_login_social', true);
+    }
+
+    public static function getHelpDesk() {
+		return session('_inst_helpdesk', self::institution()->url_helpdesk_institucion);
     }
 
     public static function institution() {

@@ -27,7 +27,7 @@ class UsuarioController extends Controller {
     {
         $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
-        $this->middleware('subscription', ['only' => ['index']]);
+        $this->middleware('subscription', ['only' => ['index', 'socialNetworks']]);
 
         $this->soapWrapper = $soapWrapper;
     }
@@ -172,15 +172,66 @@ class UsuarioController extends Controller {
 						$person->save();
 
 						// Other actions register
-						switch (RegistroSesion::getInstitution()) {
-							case Institucion::getInstitution('redcoo'):
-								$result = RedCoomeva::register($user, $this->soapWrapper);
-								if($result != 'OK') {
-									DB::rollback();
-									return Response::json(['success' => false, 'errors' => $result]);
-								}
-							break;
-						}
+						// switch (RegistroSesion::getInstitution()) {
+						// 	case Institucion::getInstitution('redcoo'):
+						// 		$result = RedCoomeva::register($user, $this->soapWrapper);
+						// 		if($result != 'OK') {
+						// 			DB::rollback();
+						// 			return Response::json(['success' => false, 'errors' => $result]);
+						// 		}
+						// 	break;
+						// }
+
+						// Prepare response
+						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
+						$response->success = true;
+
+						// Commit Transaction
+						DB::commit();
+			   			return Response::json($response);
+					}catch(\Exception $e){
+					    DB::rollback();
+						Log::error(sprintf('%s:%s', 'UsuarioController update', $e->getMessage()));
+						return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+					}
+				}
+				abort(403);
+			}
+			return Response::json(['success' => false, 'errors' => $user->errors]);
+		}
+    	abort(404);
+	}
+
+	/**
+	 * Update the social networks resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function socialNetworks($id)
+	{
+		if (Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				abort(403);
+			}
+
+			// User
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
+    			abort(404);
+			}
+
+			$data = Input::all();
+			if ($user->isValidUpdate($data)) {
+				// Validate user update
+				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
+					DB::beginTransaction();
+		        	try {
+		        		// User
+						$user->fill($data);
+			   			$user->save();
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));

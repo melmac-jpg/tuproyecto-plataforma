@@ -651,5 +651,14 @@
 				padding-left: rem-calc(10);
 			}
 		}
+
+		.label-category-entry {
+			margin: rem-calc(5 0 0);
+			color: $gray-base;
+			font: {
+				size: $text-small;
+				weight: $font-weight-normal;
+			}
+		}
 	}
 }

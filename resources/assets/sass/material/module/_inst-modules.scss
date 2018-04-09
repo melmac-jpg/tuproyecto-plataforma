@@ -20,6 +20,7 @@
 // 13. File uploaders
 // 14. Tags
 // 15. Sidenavs
+// 16. Editors
 
 //
 // Variables
@@ -716,20 +717,42 @@ textarea.materialize-textarea {
 	}
 }
 
-.friendship-dropdown, .opts-action-dropdown {
-	li {
-		&:hover, &.active {
-			.friendship-dropdown-list {
-				li {
-					> a {
-						color: #{$secondary-color} !important;
-						* {
-							color: inherit;
-						}
+.friendship-dropdown {
+	&.items-checked {
+		> li {
+			&.active {
+				> a {
+					&:before {
+						color: #{$secondary-color};
 					}
 
-					> i {
+					> ul {
+						> li {
+							> span {
+								color: #{$secondary-color};
+							}
+							> i {
+								color: #{$secondary-color};
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.friendship-dropdown, .opts-action-dropdown {
+	> li {
+		> a {
+			&:hover, &.active {
+				ul {
+					li {
 						color: #{$secondary-color} !important;
+
+						> i {
+							color: #{$secondary-color} !important;
+						}
 					}
 				}
 			}
@@ -922,6 +945,18 @@ ul.tags-icon-list {
 			&:hover {
 				color: #{$secondary-color};
 			}
+		}
+	}
+}
+
+// 16. Editors
+// -----------
+.note-btn {
+	&:hover, &:focus, &.focus {
+		color: #{$secondary-color};
+
+		* {
+			color: #{$secondary-color};
 		}
 	}
 }

@@ -5,7 +5,10 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
 import laroute from '../../../helpers/laroute';
+import moment from 'moment';
 import Misc, { strToNickname } from '../../../helpers/misc';
+import { getModule } from '../../../helpers/states';
+import { typeContent } from '../../../helpers/redux-utils';
 import NoSSR from 'react-no-ssr';
 
 // app components
@@ -20,9 +23,21 @@ class FormEvent extends Component {
         this.handleSubmit = this.handleSubmit.bind(this);
     }
 
-    handleSubmit(e) {
-        return this.props.storeEntry(this.nodeForm.id, {
-            type: 'event',
+    handleSubmit(e, edit, record) {
+        const { storeEntry, updateEntry } = this.props;
+
+        if( edit && record ) {
+            return updateEntry(this.nodeForm.id, {
+                itemId: record.cod,
+                codigo_evento: record.codigoRecursoModulo,
+                codigo_muro: record.codigoMuro,
+                type: typeContent(getModule('calendar')),
+                action: 'wall'
+            });
+        }
+
+        return storeEntry(this.nodeForm.id, {
+            type: typeContent(getModule('calendar')),
             action: 'wall'
         });
     }
@@ -31,25 +46,25 @@ class FormEvent extends Component {
         const { ...rest } = this.props;
 
         return(
-            <FormPublish id="form_publish_event" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} type="event" {...rest} render={props => (
+            <FormPublish id="form_publish_event" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} type={typeContent(getModule('calendar'))} {...rest} render={props => (
                 <div>
                     <div className="row">
                         <div className="small-12 columns input-field">
-                            <input type="text" name="nombre_evento" id="nombre_evento" data-abide-validator="maxLength" data-maxlen="80" autoFocus required />
-                            <label htmlFor="nombre_evento">Titulo del evento</label>
+                            <input type="text" name="nombre_evento" id="nombre_evento" data-abide-validator="maxLength" data-maxlen="80" autoFocus required defaultValue={props.record ? props.record.nombreEvento : ''} />
+                            <label htmlFor="nombre_evento">Título del evento</label>
                         </div>
                     </div>
 
                     <div className="row">
                         <div className="small-12 tablet-6 columns input-field">
                             <div>
-                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue="" required />
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue={props.record ? moment(`${props.record.fechaEvento} ${props.record.horaInicioEvento}`).format('YYYY-MM-DD HH:mm') : ''} required />
                             </div>
                             <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                         </div>
                         <div className="small-12 tablet-6 columns input-field">
                             <div>
-                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue="" required />
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue={props.record ? moment(`${props.record.fechaFinEvento} ${props.record.horaFinEvento}`).format('YYYY-MM-DD HH:mm') : ''} required />
                             </div>
                             <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                         </div>
@@ -59,7 +74,7 @@ class FormEvent extends Component {
                         <div className="small-12 columns input-field">
                             <select
                                 name="codigo_tipo_evento"
-                                defaultValue=""
+                                defaultValue={props.record ? props.record.codigoTipoEvento : ''}
                                 required
                             >
                                 <option value="" disabled>Tipo de evento</option>
@@ -78,15 +93,13 @@ class FormEvent extends Component {
                                 data-ajax--url={ Misc.urlFull(laroute.route('ciudades.index')) }
                                 placeholder="Ciudad"
                                 data-placeholder="Ciudad"
-                                defaultValue=""
+                                data-initial-value={props.record ? props.record.codigoCiudad : ''}
                                 required
-                            >
-                                <option></option>
-                            </select>
+                            />
                             <label>Ciudad:</label>
                         </div>
                         <div className="small-12 tablet-6 columns input-field">
-                            <input type="text" name="lugar_evento" id="lugar_evento" />
+                            <input type="text" name="lugar_evento" id="lugar_evento" defaultValue={props.record ? props.record.lugarEvento : ''} />
                             <label htmlFor="lugar_evento">Lugar del evento</label>
                         </div>
                     </div>
@@ -122,6 +135,7 @@ class FormEvent extends Component {
                                     placeholder="Descripción del evento"
                                     options={{ focus: false }}
                                     required
+                                    defaultValue={props.record ? props.record.descripcionEvento : ''}
                                 />
                             </NoSSR>
                         </div>
@@ -134,11 +148,9 @@ class FormEvent extends Component {
 
 FormEvent.propTypes = {
     storeEntry: PropTypes.func.isRequired,
+    updateEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     history: PropTypes.object.isRequired,
-    channels: PropTypes.arrayOf(
-        PropTypes.object
-    ),
     eventTypes: PropTypes.array,
     onClose: PropTypes.func
 };
@@ -146,7 +158,6 @@ FormEvent.propTypes = {
 FormEvent.defaultProps = {
     channelUrl: '',
     eventTypes: [],
-    channels: []
 };
 
 const mapStateToProps = state => ({

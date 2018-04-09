@@ -14,34 +14,6 @@
 		<div class="row collapse top-section">
 
 			<div class="small-12 columns">
-				@if(Auth::check())
-					{{-- <div class="row top-inner-section">
-						<div class="large-10 columns">
-							Profile Gamification
-							@include('core/profilegamification')
-						</div>
-						<div class="large-2 columns">
-							<div class="content-search-form inst-bgcolor inst-color">
-								{{ Form::open( array('action' => null, 'id' => 'search-form-forum') ) }}
-									<div class="row collapse">
-										<div class="large-12 columns">
-											<div class="row collapse">
-												<div class="large-10 columns">
-													{{ Form::text('filter', '', array('placeholder' => 'Busqueda...')) }}
-												</div>
-												<div class="large-2 columns">
-													<button class="postfix btn-search">
-														<i class="fa fa-search"></i>
-													</button>
-												</div>
-											</div>
-										</div>
-									</div>
-								{{ Form::close() }}
-							</div>
-						</div>
-					</div> --}}
-				@endif
 				<div class="row">
 
 					<div class="medium-7 columns">
@@ -50,11 +22,6 @@
 								<div class="block-tool-section">
 									<div class="section-title inst-color-invert">
 										{{-- Render section title --}}
-									</div>
-									<div class="row">
-										<div class="small-12 columns">
-											<div class="navegation-bc"></div>
-										</div>
 									</div>
 								</div>
 							</div>
@@ -65,18 +32,6 @@
 									</li>
 								</ul>
 							</div> --}}
-						</div>
-						<div class="row">
-							<div class="small-12 columns">
-								<ul class="tool-sub-nav">
-									<li>
-										<a href="{{ route('foro.categoria', 'faq', false) }}" class="on-content">Preguntas Frecuentes</a>
-									</li>
-									<li>
-										{!! HTML::link('#', 'Normas Del Foro', ['class' => 'show-forum-rules']) !!}
-									</li>
-								</ul>
-							</div>
 						</div>
 					</div>
 
@@ -215,29 +170,6 @@
 						</div>
 						<div class="tagcloud-forum"></div>
 					</div>
-					{{-- <div class="ad-bottom no-border-aside">
-						<div class="title-section">
-							<h6 class="inner-title-section text-center">Top Colaboradores / Foro</h6>
-						</div>
-						<table class="user-ranking-list" width="242">
-							<tbody>
-								@foreach ($topCollaborators as $user)
-								<tr>
-									<th width="40" id="item-collaborator" class="text-center">{{{ $user->item }}}.</th>
-									<td width="40" headers="item-collaborator" class="text-center">
-										<a href="{{ URL::route('usuario.nickname', $user->nickname_usuario) }}" class="avatar-user">
-											{{ HTML::image($user->imagen_usuario, $user->nickname_usuario, array('title' => $user->getName())) }}
-										</a>
-									</td>
-									<td width="162" headers="item-collaborator">
-										<span class="nameuser-tbl">{{{ $user->nickname() }}}</span>
-										<span class="light-text-tbl">{{{ $user->sigla_institucion }}}</span>
-									</td>
-								</tr>
-								@endforeach
-							</tbody>
-						</table>
-					</div> --}}
 				</aside>
 			</div>
 		</div>

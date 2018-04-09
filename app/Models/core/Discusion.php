@@ -210,34 +210,45 @@ class Discusion extends Model
 
 		// filters by content type
 		if($request->has('content_type') && $request->has('content_cod')) {
+			list($content_cod) = TuProyecto::decryptSrcParams($request->content_cod);
+			if(!$content_cod || !is_numeric($content_cod)) {
+                abort(403);
+            }
 
 			switch($request->content_type) {
 				case Modulo::getModule('blog'):
 					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_contenido.fecha_discusion) as fecha_discucion");
-					$query->join('core.discusion_contenido', function($join) use($request) {
+					$query->join('core.discusion_contenido', function($join) use($content_cod) {
 				   		$join->on('discucion.codigo_discucion', '=', 'discusion_contenido.codigo_discucion')
-							->where('discusion_contenido.codigo_contenido', '=', $request->content_cod);
+							->where('discusion_contenido.codigo_contenido', '=', $content_cod);
 				  	});
 				  	break;
 				case Modulo::getModule('wall'):
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
-					$query->join('core.discucion_muro', function($join) use($request) {
+					$query->join('core.discucion_muro', function($join) use($content_cod) {
 				   		$join->on('discucion.codigo_discucion', '=', 'discucion_muro.codigo_discucion')
-							->where('discucion_muro.codigo_muro', '=', $request->content_cod);
+							->where('discucion_muro.codigo_muro', '=', $content_cod);
 				  	});
 					break;
 				case Modulo::getModule('forum'):
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
-					$query->join('core.discusion_foro', function($join) use($request) {
+					$query->join('core.discusion_foro', function($join) use($content_cod) {
 						$join->on('discucion.codigo_discucion', '=', 'discusion_foro.codigo_discucion')
-							->where('discusion_foro.codigo_foro', '=', $request->content_cod);
+							->where('discusion_foro.codigo_foro', '=', $content_cod);
 					});
 					break;
 				case Modulo::getModule('calendar'):
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
-					$query->join('core.discusion_evento', function($join) use($request) {
+					$query->join('core.discusion_evento', function($join) use($content_cod) {
 						$join->on('discucion.codigo_discucion', '=', 'discusion_evento.codigo_discucion')
-							->where('discusion_evento.codigo_evento', '=', $request->content_cod);
+							->where('discusion_evento.codigo_evento', '=', $content_cod);
+					});
+					break;
+				case Modulo::getModule('learn'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discucion_curso.fecha_discusion) as fecha_discucion");
+					$query->join('aprende.discucion_curso', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion')
+							->where('discucion_curso.codigo_curso', '=', $content_cod);
 					});
 					break;
 				default:
