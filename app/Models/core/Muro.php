@@ -111,6 +111,7 @@ class Muro extends Model {
 			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro, categoria_curso.url_categoria_curso) as url_tipo_contenido"),
 			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento, categoria_curso.nombre_categoria_curso) as nombre_tipo_contenido"),
 			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento, categoria_curso.codigo_categoria_curso) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(tipo_curso.url_tipo_curso) as url_clase_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -206,6 +207,7 @@ class Muro extends Model {
 		$query->leftjoin('aprende.categoria_curso', function ($join) {
 			$join->on('curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
 		});
+		$query->leftjoin('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 
 		// Dynamic Filters
      	// Get posts wall (all, institution, friends, important, user). Default option 'all'
@@ -285,6 +287,7 @@ class Muro extends Model {
 			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro, categoria_curso.url_categoria_curso) as url_tipo_contenido"),
 			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento, categoria_curso.nombre_categoria_curso) as nombre_tipo_contenido"),
 			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento, categoria_curso.codigo_categoria_curso) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(tipo_curso.url_tipo_curso) as url_clase_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -380,6 +383,7 @@ class Muro extends Model {
 		$query->leftjoin('aprende.categoria_curso', function ($join) {
 			$join->on('curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
 		});
+		$query->leftjoin('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
@@ -409,6 +413,7 @@ class Muro extends Model {
 		$object->nombre_tipo_contenido = $post->nombre_tipo_contenido;
 		$object->codigo_tipo_contenido = $post->codigo_tipo_contenido;
 		$object->tags_contenido = $post->tags_contenido;
+		$object->url_clase_contenido = $post->url_clase_contenido;
 
 		$object->puntos_usuario = $post->contador_gamification;
 		$object->medallas_usuario = 0;

@@ -199,7 +199,7 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-Route::resource('foro', 'ForoController', ['only' => ['index','store','update']]);
+Route::resource('foro', 'ForoController', ['only' => ['index','store','show','update']]);
 Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
