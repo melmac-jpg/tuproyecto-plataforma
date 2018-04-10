@@ -227,15 +227,15 @@
 									<div class="small-12 columns">
 										<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 											<div id="user-basic-container" class="editable-item clearfix">
-												<h5 class="title-panel text-left">
+												<h4 class="title-panel text-left">
 													<span class="field-text">Datos</span>
 													<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
-												</h5>
+												</h4>
 											</div>
-											<ul class="data-basic-profile tablet-block-grid-2">
+											<ul class="data-basic-profile mobile-block-grid-1 small-block-grid-1 tablet-block-grid-2">
 												<li>
 													<div class="item-basic-profile">
-														<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
+														<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-web"></i></span>
 														<em>
 															<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
 																<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
@@ -245,7 +245,7 @@
 												</li>
 												<li>
 													<div class="item-basic-profile">
-														<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
+														<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-cake"></i></span>
 														<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
 													</div>
 												</li>
@@ -254,58 +254,58 @@
 												<% if(owner) { %>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-email"></i></span>
 															<em><%- correo_electronico %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-home"></i></span>
 															<em><%- direccion_usuario %> <%- barrio_usuario %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-cellphone-android"></i></span>
 															<em><%- movil_usuario %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-phone"></i></span>
 															<em><%- telefono_usuario %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-gender-male-female"></i></span>
 															<em><%- nombre_genero %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-human-male-female"></i></span>
 															<em><%- nombre_estado_civil %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 													<li>
 														<div class="item-basic-profile">
-															<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
+															<span class="icon-data-basic"><i class="mdi inst-color-secondary mdi-account-key"></i></span>
 															<em><%- identificacion_usuario %></em>
-															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+															<span class="icon-data-lock"><i class="mdi mdi-12 mdi-lock"></i></span>
 														</div>
 													</li>
 												<% } %>
 											</ul>
 											<% if(owner) { %>
 												<br>
-												<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
+												<em class="text-sm light-text">Los campos marcados con el candado (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
 											<% } %>
 										</div>
 									</div>
@@ -316,10 +316,10 @@
 										<div class="small-12 columns">
 											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-experience-container" class="editable-item" >
-													<h5 class="title-panel text-left">
+													<h4 class="title-panel text-left">
 														<span class="field-text">Experiencia</span>
 														<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
-													</h5>
+													</h4>
 													<div class="content-experience-profile field-for-edit edit-field clearfix wrap-text" data-edit-template="experience">
 														<div class="text-md"><%= experiencia_usuario %></div>
 													</div>
@@ -337,10 +337,10 @@
 										<div class="small-12 columns">
 											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-education-container" class="editable-item">
-													<h5 class="title-panel text-left">
+													<h4 class="title-panel text-left">
 														<span class="field-text">Educación</span>
 														<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
-													</h5>
+													</h4>
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -356,10 +356,10 @@
 										<div class="small-12 columns">
 											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-reasons-container" class="editable-item">
-													<h5 class="title-panel text-left">
+													<h4 class="title-panel text-left">
 														<span class="field-text">Razones</span>
 														<button class="edit-field-button right edit-field" data-edit-template="reasons"><i class="mdi mdi-pencil"></i></button>
-													</h5>
+													</h4>
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -376,10 +376,10 @@
 										<div class="small-12 columns">
 											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-specialities-container" class="editable-item" >
-													<h5 class="title-panel text-left">
+													<h4 class="title-panel text-left">
 														<span class="field-text">Especialidades</span>
 														<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
-													</h5>
+													</h4>
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -395,10 +395,10 @@
 										<div class="small-12 columns">
 											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-interests-container" class="editable-item">
-													<h5 class="title-panel text-left">
+													<h4 class="title-panel text-left">
 														<span class="field-text">Sectores económicos de interés</span>
 														<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-													</h5>
+													</h4>
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
