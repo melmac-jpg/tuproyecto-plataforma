@@ -15,6 +15,14 @@ use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\Registr
 
 class ForoController extends Controller {
 
+    /**
+     * Instantiate a new BlogController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('intended', ['only' => ['index', 'show', 'showUrl']]);
+    }
+
 	/**
 	 * Display a listing of the resource.
 	 *

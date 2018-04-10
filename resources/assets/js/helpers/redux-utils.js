@@ -55,7 +55,8 @@ export function namedContent(modType, isResource) {
         [getModule('blog')]: 'Article',
         [getModule('wall')]: 'Wall',
         [getModule('forum')]: 'Forum',
-        [getModule('calendar')]: 'Event'
+        [getModule('calendar')]: 'Event',
+        [getModule('learn')]: 'Course'
     };
 
     const rsc = {
@@ -81,7 +82,8 @@ export function typeContent(modType) {
         [getModule('blog')]: 'article',
         [getModule('wall')]: 'post',
         [getModule('forum')]: 'forum',
-        [getModule('calendar')]: 'event'
+        [getModule('calendar')]: 'event',
+        [getModule('learn')]: 'course'
     }
 
     return mod[modType]

@@ -2,6 +2,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Route, Link } from 'react-router-dom';
+import { isEqual } from 'lodash';
+
+const refCallback = ({ match, location, history }, { to }) => node => {
+    if(node !== null) {
+        if( match && match.isExact &&
+            typeof to === 'object' &&
+            !isEqual(to.state, location.state) &&
+            history.action === 'POP'
+        ) {
+            node.click();
+        }
+    }
+};
 
 const ItemNavLink = ({
     to,
@@ -14,9 +27,11 @@ const ItemNavLink = ({
     exact=false,
     ...props
 }) => (
-    <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match }) => (
+    <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match, ...restRouter }) => (
         <li className={match ? activeClassName : ''}>
-            <Link to={to} style={match ? activeStyle : {}} className={`${className} ${match ? activeClassName : ''}`}>
+            <Link to={to} style={match ? activeStyle : {}} className={`${className} ${match ? activeClassName : ''}`} innerRef={
+                refCallback({ ...restRouter, match }, { to })
+            }>
                 {iconClass && <i className={iconClass}></i>}
                 <span>{label}</span>
             </Link>

@@ -244,6 +244,13 @@ class Discusion extends Model
 							->where('discusion_evento.codigo_evento', '=', $content_cod);
 					});
 					break;
+				case Modulo::getModule('learn'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discucion_curso.fecha_discusion) as fecha_discucion");
+					$query->join('aprende.discucion_curso', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion')
+							->where('discucion_curso.codigo_curso', '=', $content_cod);
+					});
+					break;
 				default:
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
 					break;

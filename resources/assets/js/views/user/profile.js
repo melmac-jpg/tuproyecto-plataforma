@@ -105,7 +105,14 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON(),
+                socialAttrs = this.socialModel instanceof Backbone.Model ? this.socialModel.toJSON() : {},
                 _this = this;
+
+            _.extend(attributes, {
+                facebook_usuario: socialAttrs.facebook_usuario || attributes.facebook_usuario,
+                linkedin_usuario: socialAttrs.linkedin_usuario || attributes.linkedin_usuario,
+                twitter_usuario: socialAttrs.twitter_usuario || attributes.twitter_usuario
+            });
 
             attributes.tab = this.parameters.tab;
             this.$el.html( this.template(attributes) );
@@ -124,6 +131,14 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
+
+                // Set update URL
+                this.socialModel = this.model.clone();
+                this.stopListening( this.socialModel, 'change');
+                this.listenTo( this.socialModel, 'change', this.render );
+                this.socialModel.url = function () {
+                    return window.Misc.urlFull( Route.route('usuario.socialnetworks', {usuario: _this.model.get('codigo_usuario')}) );
+                };
             }
             // Instance views tabs content
             this.referenceToViews();
@@ -262,6 +277,7 @@ app || (app = {});
                             'educationList': this.educationList,
                             'specialitiesList': this.specialitiesList,
                             'interestsList': this.interestsList,
+                            'socialModel': this.socialModel,
                             'user': this.model.get('codigo_usuario')
                         }
                     });

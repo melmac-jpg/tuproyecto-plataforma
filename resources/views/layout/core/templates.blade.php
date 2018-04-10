@@ -1476,6 +1476,7 @@
 			<div class="tablet-6 columns input-field">
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
 					<option value=""></option>
+					{{--*/ asort(App\Entidad::$cover); /*--}}
 					@foreach( App\Entidad::$cover as $key => $value)
 						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
 					@endforeach

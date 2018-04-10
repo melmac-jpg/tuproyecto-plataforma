@@ -102,15 +102,16 @@ class Muro extends Model {
 		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
 			DB::raw("COALESCE(muro.codigo_recurso_modulo, muro.codigo_muro) as codigo_recurso_modulo"),
-			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
-			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
-			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
+			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, curso.nombre_curso, '') as titulo_muro"),
+			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, curso.descripcion_curso, '') as texto_contenido_muro"),
+			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido, curso.fecha_apertura_curso) as fecha_contenido_muro"),
 			DB::raw("COALESCE(evento.hora_inicio_evento, foro.hora_apertura_foro, blog.hora_contenido) as hora_contenido_muro"),
-			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
-			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
-			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento) as nombre_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, curso.url_curso, '') as url_contenido_muro"),
+			DB::raw("COALESCE(blog.imagen_contenido, curso.imagen_curso, '') as imagen_contenido"),
+			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro, categoria_curso.url_categoria_curso) as url_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento, categoria_curso.nombre_categoria_curso) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento, categoria_curso.codigo_categoria_curso) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(tipo_curso.url_tipo_curso) as url_clase_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -125,6 +126,7 @@ class Muro extends Model {
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
+					WHEN curso.codigo_curso IS NOT NULL THEN curso_institucion.contador_comentario
 					ELSE muro_institucion.contador_comentario
 				END ) AS contador_comentario"),
 			DB::raw("
@@ -132,6 +134,7 @@ class Muro extends Model {
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_like
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_like
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_like
+					WHEN curso.codigo_curso IS NOT NULL THEN curso_institucion.contador_like
 					ELSE muro_institucion.contador_like
 				END) AS contador_like
 			")
@@ -192,6 +195,19 @@ class Muro extends Model {
                ->on('tipo_contenido_insti.codigo_institucion', '=', 'contenido_institucion.codigo_institucion');
 		});
 		$query->leftjoin('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+		// Course wall
+		$query->leftjoin('aprende.curso as curso', function ($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'curso.codigo_curso')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('learn'));
+		});
+		$query->leftjoin('aprende.curso_institucion', function ($join) {
+			$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
+				->on('curso_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
+		$query->leftjoin('aprende.categoria_curso', function ($join) {
+			$join->on('curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
+		});
+		$query->leftjoin('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 
 		// Dynamic Filters
      	// Get posts wall (all, institution, friends, important, user). Default option 'all'
@@ -262,15 +278,16 @@ class Muro extends Model {
         $query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
 			DB::raw("COALESCE(muro.codigo_recurso_modulo, muro.codigo_muro) as codigo_recurso_modulo"),
-			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
-			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
-			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
+			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, curso.nombre_curso, '') as titulo_muro"),
+			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, curso.descripcion_curso, '') as texto_contenido_muro"),
+			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido, curso.fecha_apertura_curso) as fecha_contenido_muro"),
 			DB::raw("COALESCE(evento.hora_inicio_evento, foro.hora_apertura_foro, blog.hora_contenido) as hora_contenido_muro"),
-			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
-			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
-			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento) as nombre_tipo_contenido"),
-			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, curso.url_curso, '') as url_contenido_muro"),
+			DB::raw("COALESCE(blog.imagen_contenido, curso.imagen_curso, '') as imagen_contenido"),
+			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro, categoria_curso.url_categoria_curso) as url_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro, tipo_evento.nombre_tipo_evento, categoria_curso.nombre_categoria_curso) as nombre_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.codigo_tipo_contenido, categoria_foro.codigo_categoria_foro, tipo_evento.codigo_tipo_evento, categoria_curso.codigo_categoria_curso) as codigo_tipo_contenido"),
+			DB::raw("COALESCE(tipo_curso.url_tipo_curso) as url_clase_contenido"),
 			DB::raw("
 				(CASE WHEN foro.codigo_foro IS NOT NULL
 					THEN
@@ -285,6 +302,7 @@ class Muro extends Model {
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
+					WHEN curso.codigo_curso IS NOT NULL THEN curso_institucion.contador_comentario
 					ELSE muro_institucion.contador_comentario
 				END ) AS contador_comentario"),
 			DB::raw("
@@ -292,6 +310,7 @@ class Muro extends Model {
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_like
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_like
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_like
+					WHEN curso.codigo_curso IS NOT NULL THEN curso_institucion.contador_like
 					ELSE muro_institucion.contador_like
 				END) AS contador_like
 			")
@@ -352,13 +371,26 @@ class Muro extends Model {
                ->on('tipo_contenido_insti.codigo_institucion', '=', 'contenido_institucion.codigo_institucion');
 		});
 		$query->leftjoin('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+		// Course wall
+		$query->leftjoin('aprende.curso as curso', function ($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'curso.codigo_curso')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('learn'));
+		});
+		$query->leftjoin('aprende.curso_institucion', function ($join) {
+			$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
+				->on('curso_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
+		$query->leftjoin('aprende.categoria_curso', function ($join) {
+			$join->on('curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
+		});
+		$query->leftjoin('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
    	}
 
    	/**
-	 * Build forum.
+	 * Build post.
 	 */
    	public static function buildPosts($post)
    	{
@@ -381,6 +413,7 @@ class Muro extends Model {
 		$object->nombre_tipo_contenido = $post->nombre_tipo_contenido;
 		$object->codigo_tipo_contenido = $post->codigo_tipo_contenido;
 		$object->tags_contenido = $post->tags_contenido;
+		$object->url_clase_contenido = $post->url_clase_contenido;
 
 		$object->puntos_usuario = $post->contador_gamification;
 		$object->medallas_usuario = 0;
@@ -414,6 +447,8 @@ class Muro extends Model {
 			case Modulo::getModule('wall'): $resource = Recurso::getResource('muro.gestion');
 				break;
 			case Modulo::getModule('calendar'): $resource = Recurso::getResource('eventos.gestion');
+				break;
+			case Modulo::getModule('learn'): $resource = Recurso::getResource('aprende.gestion');
 				break;
 		}
 		$object->srcparams = TuProyecto::encryptSrcParams([$resource_cod, $resource]);

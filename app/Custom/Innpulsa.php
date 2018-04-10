@@ -152,15 +152,14 @@ class Innpulsa
 		$report->data_production_management = self::getResultScoreProductionManagement($answers);
 		$report->data_general = self::getResultGeneral($answers, $userSurvey, $report);
 
-		// // Financiero
-		$report->cash_flow = self::getCashFlow($answers);
-		@$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
-		@$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+		// Financiero
+		// $report->cash_flow = self::getCashFlow($answers);
+		// @$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
+		// @$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
 
-		$report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
-		$report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
-		$report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
-
+		// $report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
+		// $report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
+		// $report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
 		return $report;
 	}
 

@@ -35,7 +35,7 @@ const ForumEntry = ({ contentRef, ...props }) => (
                 </h5>
                 <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
                 { props.nombreTipoContenido &&
-                    <p className="clean-bottom gray-base-text text-sm normal-text">{ props.nombreTipoContenido }</p>
+                    <p className="label-category-entry">{ props.nombreTipoContenido }</p>
                 }
                 <ul className="card-tags-entry tags-icon-list">
                     { props.tagsContenido &&

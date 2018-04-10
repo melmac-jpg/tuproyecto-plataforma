@@ -31,9 +31,7 @@ class CategoriaForo extends Model {
 
  	public static function getCategories()
     {
-    	return CategoriaForo::where('codigo_estado', Estado::getState('active'))
-        	->whereNotIn('codigo_categoria_foro', [CategoriaForo::getForumCategory('faq')])
-    		->lists('nombre_categoria_foro','codigo_categoria_foro')->toArray();
+    	return CategoriaForo::where('codigo_estado', Estado::getState('active'))->lists('nombre_categoria_foro','codigo_categoria_foro')->toArray();
     }
 
     public static function getForumCategories()

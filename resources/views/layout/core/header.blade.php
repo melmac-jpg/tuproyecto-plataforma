@@ -12,14 +12,11 @@
 					</div>
 					<ul class="left-top-menu inline-list-grid">
 						<li>&nbsp;</li>
-						{{-- <li class="no-warp has-image">
-							<h1 class="left institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
-						</li> --}}
 						{{-- Form search --}}
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
-									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
+									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red.">
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
 										<i class="mdi mdi-magnify mdi-24 icon-search"></i>
 									</button>
@@ -107,7 +104,7 @@
 				    	@endif
 
 						<li>
-				    		<a href="#" class="has-icon-notify">
+				    		<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
 								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 							</a>
 				    	</li>
@@ -193,7 +190,7 @@
 					</ul>
 				</li>
 				<li>
-					<a href="#" class="has-icon-help">
+					<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 						<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 					</a>
 				</li>
