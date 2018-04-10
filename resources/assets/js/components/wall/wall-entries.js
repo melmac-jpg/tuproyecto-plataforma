@@ -88,8 +88,6 @@ class WallEntries extends Component {
     refreshResults(location, timeout = 0) {
         const { listActions } = this.props;
 
-        console.log( 'refreshResults::', location );
-
         if(
             location.state &&
             ({}).hasOwnProperty.call(location.state, 'channel')

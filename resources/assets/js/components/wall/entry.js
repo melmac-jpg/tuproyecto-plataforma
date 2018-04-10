@@ -16,6 +16,7 @@ import PostEntry from './post-entry';
 import EventEntry from './event-entry';
 import ArticleEntry from './article-entry';
 import ForumEntry from './forum-entry';
+import CourseEntry from './course-entry';
 import DiscussionList from '../discussion/discussion-list';
 import EntryActions from './entry-actions';
 import SpinnerLoader from '../spinner-loader';
@@ -30,6 +31,8 @@ const renderEntry = (props) => {
             return <ArticleEntry {...props} />;
         case getModule('forum'):
             return <ForumEntry {...props} />;
+        case getModule('learn'):
+            return <CourseEntry {...props} />;
         default:
             return <PostEntry {...props} />;
     }
@@ -113,7 +116,7 @@ class Entry extends Component {
                                     />
                                 </li>
                                 <li>
-                                    <a href="#" onClick={this.handleDiscussions}>
+                                    <a href="#" onClick={this.handleDiscussions} title="Discusión">
                                         <i className="mdi mdi-comment-outline mdi-16 gutter-right vcenter"></i>
                                         <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                     </a>

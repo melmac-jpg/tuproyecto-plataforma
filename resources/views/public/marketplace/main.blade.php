@@ -135,7 +135,7 @@
 		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
 			<div class="row">
 				<div class="small-12 columns">
-					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route" data-tab data-tab-init="is_hover:false">
+					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs tabs-route" data-tab data-tab-init="is_hover:false">
 						<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
 							<a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
 						</li>
