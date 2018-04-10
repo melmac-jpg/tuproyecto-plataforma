@@ -172,14 +172,20 @@
 
 			.item-basic-profile {
 				padding: rem-calc(10 0);
-				border-bottom: 1px solid $hr-border-color;
 
 				.icon-data-basic {
 					display: inline-block;
 					vertical-align: middle;
-					font-size: rem-calc(28);
+					font-size: rem-calc(18);
 					line-height: 1;
-					color: $light-purple-blue;
+					color: $dark-silver;
+					margin-right: rem-calc(10);
+				}
+
+				.icon-data-lock {
+					> i {
+						color: $iron;
+					}
 				}
 			}
 		}

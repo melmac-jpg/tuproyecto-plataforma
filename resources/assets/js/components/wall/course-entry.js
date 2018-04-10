@@ -14,9 +14,10 @@ const CourseEntry = ({ contentRef, ...props }) => (
         { props.imagenContenido &&
             <li className="has-image">
                 <a
-                    href={Misc.urlFull(laroute.route('blog.categoria.articulo', {
+                    href={Misc.urlFull(laroute.route('aprende.categoria.curso', {
+                        type: props.urlClaseContenido,
                         category: props.urlTipoContenido,
-                        article: props.urlContenidoMuro
+                        course: props.urlContenidoMuro
                     }))}
                     className="entry-thumb"
                 >
@@ -27,10 +28,11 @@ const CourseEntry = ({ contentRef, ...props }) => (
         <li>
             <div className="text-description-entry">
                 <h5 className="clean-top">
-                    <a href={Misc.urlFull(laroute.route('blog.categoria.articulo', {
-                            category: props.urlTipoContenido,
-                            article: props.urlContenidoMuro
-                        }))}
+                    <a href={Misc.urlFull(laroute.route('aprende.categoria.curso', {
+                        type: props.urlClaseContenido,
+                        category: props.urlTipoContenido,
+                        course: props.urlContenidoMuro
+                    }))}
                     >{ props.tituloMuro }</a>
                 </h5>
                 <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />

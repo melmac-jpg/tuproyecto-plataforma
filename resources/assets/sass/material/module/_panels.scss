@@ -73,11 +73,11 @@ $panel-padding: rem-calc(25 20);
 			left: nth($panel-padding, 2);
 			right: nth($panel-padding, 2);
 		}
-		color: $base;
-		background-color: $color-main-wrap-alt;
+		color: $black;
 		margin: {
 			top: 0px;
 		}
+		font-weight: normal;
 
 		.icon-title {
 			margin-right: rem-calc(10);
@@ -156,7 +156,7 @@ $panel-padding: rem-calc(25 20);
 	.title-panel {
 		.edit-field-button {
 			margin: {
-				top: .5em;
+				top: rem-calc(16);
 				right: 0;
 			}
 		}
