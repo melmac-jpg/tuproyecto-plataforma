@@ -2,7 +2,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { strToNickname } from '../../../helpers/misc';
+import { strToNickname, imageDefault } from '../../../helpers/misc';
+import { thumbs } from '../../../helpers/states';
 import $ from 'jquery';
 
 const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
@@ -43,7 +44,7 @@ const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
                 <div className="mobile-6 columns">
                     <ul className="inline-list-grid align-center gray-dark-text">
                         <li className="has-image">
-                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
+                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size35" onError={e => { imageDefault(e.target, thumbs.avatar()) }} />
                         </li>
                         <li>
                             <span className="text-md">{ownerData.nombreUsuario}</span>

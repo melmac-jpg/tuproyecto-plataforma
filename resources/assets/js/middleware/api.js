@@ -3,6 +3,8 @@
 import '../../config';
 import { camelizeKeys } from 'humps';
 import axios from 'axios';
+import laroute from '../helpers/laroute';
+import Misc from '../helpers/misc';
 
 const API_ROOT = `http://localhost${process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : ''}`;
 
@@ -48,6 +50,24 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
             return camelizedJson; //normalize(camelizedJson, schema);
         });
 };
+
+// Add a response interceptor
+httpApi.interceptors.response.use(function (response) {
+    // Do something with response data
+    return response;
+}, function (error) {
+    // Handling status codes
+    if(error.response.status == 400) {
+        Misc.redirect( );
+    }else if(error.response.status == 401) {
+        Misc.redirect( Misc.urlFull(laroute.route('login')) );
+    }else if(error.response.status == 402) {
+        Misc.redirect( Misc.urlFull(laroute.route('precios')) );
+    }
+
+    // Do something with response error
+    return Promise.reject(error);
+});
 
 /**
  * creator to fetch data to consume the api

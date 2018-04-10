@@ -127107,7 +127107,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -131611,7 +131611,7 @@ var Entry = function (_Component) {
                                     null,
                                     _react2.default.createElement(
                                         'a',
-                                        { href: '#', onClick: this.handleDiscussions },
+                                        { href: '#', onClick: this.handleDiscussions, title: 'Discusi\xF3n' },
                                         _react2.default.createElement('i', { className: 'mdi mdi-comment-outline mdi-16 gutter-right vcenter' }),
                                         _react2.default.createElement(
                                             'span',
@@ -133280,12 +133280,15 @@ var _reactRedux = require('react-redux');
 
 var _misc = require('../../../helpers/misc');
 
+var _states = require('../../../helpers/states');
+
 var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
 
 var _jquery2 = _interopRequireDefault(_jquery);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/components/wall/form/top-form-publish.js
 var TopFormPublish = function TopFormPublish(_ref) {
     var className = _ref.className,
         ownerData = _ref.ownerData,
@@ -133338,7 +133341,9 @@ var TopFormPublish = function TopFormPublish(_ref) {
                     _react2.default.createElement(
                         'li',
                         { className: 'has-image' },
-                        _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: (0, _misc.strToNickname)(ownerData.nicknameUsuario), className: 'rounded-img size40' })
+                        _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: (0, _misc.strToNickname)(ownerData.nicknameUsuario), className: 'rounded-img size35', onError: function onError(e) {
+                                (0, _misc.imageDefault)(e.target, _states.thumbs.avatar());
+                            } })
                     ),
                     _react2.default.createElement(
                         'li',
@@ -133385,8 +133390,7 @@ var TopFormPublish = function TopFormPublish(_ref) {
             )
         )
     );
-}; // resources/assets/js/components/wall/form/top-form-publish.js
-
+};
 
 TopFormPublish.propTypes = {
     className: _propTypes2.default.string,
@@ -133416,7 +133420,7 @@ var styles = {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":569,"prop-types":247,"react":465,"react-redux":401}],561:[function(require,module,exports){
+},{"../../../helpers/misc":569,"../../../helpers/states":571,"prop-types":247,"react":465,"react-redux":401}],561:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137456,6 +137460,14 @@ var _axios = require('axios');
 
 var _axios2 = _interopRequireDefault(_axios);
 
+var _laroute = require('../helpers/laroute');
+
+var _laroute2 = _interopRequireDefault(_laroute);
+
+var _misc = require('../helpers/misc');
+
+var _misc2 = _interopRequireDefault(_misc);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -137514,6 +137526,24 @@ var callApi = function callApi(_ref) {
         return camelizedJson; //normalize(camelizedJson, schema);
     });
 };
+
+// Add a response interceptor
+httpApi.interceptors.response.use(function (response) {
+    // Do something with response data
+    return response;
+}, function (error) {
+    // Handling status codes
+    if (error.response.status == 400) {
+        _misc2.default.redirect();
+    } else if (error.response.status == 401) {
+        _misc2.default.redirect(_misc2.default.urlFull(_laroute2.default.route('login')));
+    } else if (error.response.status == 402) {
+        _misc2.default.redirect(_misc2.default.urlFull(_laroute2.default.route('precios')));
+    }
+
+    // Do something with response error
+    return Promise.reject(error);
+});
 
 /**
  * creator to fetch data to consume the api
@@ -137713,7 +137743,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"../../config":502,"_process":242,"axios":47,"humps":211}],574:[function(require,module,exports){
+},{"../../config":502,"../helpers/laroute":568,"../helpers/misc":569,"_process":242,"axios":47,"humps":211}],574:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
