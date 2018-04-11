@@ -14,15 +14,6 @@ use App\Discusion, App\DiscusionMuro, App\DiscusionAcuerdoCompra, App\DiscusionP
 
 class DiscusionController extends Controller
 {
-    // /**
-    //  * Instantiate a new ComentarioDiscusionController instance.
-    //  */
-    // public function __construct()
-    // {
-    //     $this->middleware('auth', ['except' => ['index']]);
-    //     $this->middleware('subscription', ['only' => ['store']]);
-    // }
-
 	/**
 	 * Instantiate a new DiscusionController instance.
 	 */
