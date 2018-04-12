@@ -40,6 +40,7 @@ class VinculoCanal extends Model
 		$query->select(DB::raw('DISTINCT(codigo_canal)'));
 		$query->join('core.tabla_vinculo_canal', 'tabla_vinculo_canal.codigo_tabla_vinculo_canal', '=', 'vinculo_canal.codigo_tabla_vinculo_canal');
 		$query->where('codigo_institucion', RegistroSesion::getInstitution());
+		$query->where('codigo_estado', Estado::getState('active'));
 			
 		$query->where(function ($query) use($person) {
 			$query->where(function ($query) use($person) {
