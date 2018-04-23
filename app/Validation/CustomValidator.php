@@ -3,6 +3,9 @@
 namespace App\Validation;
 
 use Illuminate\Validation\Validator;
+use GuzzleHttp\Client;
+
+use App\Models\Param\Institucion, App\RegistroSesion;
 
 class CustomValidator extends Validator
 {   
@@ -22,5 +25,21 @@ class CustomValidator extends Validator
             }
         }
         return true;
+    }
+
+    public function validateRecaptcha($attribute, $value, $parameters)
+    {
+        $client = new Client();
+        $response = $client->post(
+            'https://www.google.com/recaptcha/api/siteverify', [
+                'verify' => false,
+                'form_params'=> [
+                    'secret' => RegistroSesion::institution()->clave_secreta_captcha ?: config('tuproyecto.grecatcha_secret_key'),
+                    'response' => $value
+                ]
+            ]
+        );        
+        $body = json_decode((string)$response->getBody());
+        return $body->success;
     }
 }

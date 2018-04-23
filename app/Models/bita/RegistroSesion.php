@@ -50,6 +50,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_img', $institution->logo_institucion);
         Session::put('_inst_home', $institution->home);
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
+        Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 
 		Session::put('_facebook_api_key', $institution->facebook_api_key);
 		Session::put('_linkedin_api_key', $institution->linkedin_api_key);
@@ -143,6 +144,10 @@ class RegistroSesion extends Model {
 
     public static function getHelpDesk() {
 		return session('_inst_helpdesk', self::institution()->url_helpdesk_institucion);
+    }
+
+    public static function getRecaptchaKey() {
+		return session('_inst_recaptcha_key', (self::institution()->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key')) );
     }
 
     public static function institution() {

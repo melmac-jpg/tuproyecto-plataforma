@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
 	/*
 	|--------------------------------------------------------------------------
@@ -171,5 +171,9 @@ return array(
 
 	'twitter_api_key' => 'l9wS3zKeA72KMburG4S0WZkBK',
 
-	'twitter_secret_key' => 'R3v2y2fTGBYrsLwm3uQaKG9LasNng8aTt7hVSO6T1yWFfGH4rs'
-);
+	'twitter_secret_key' => 'R3v2y2fTGBYrsLwm3uQaKG9LasNng8aTt7hVSO6T1yWFfGH4rs',
+
+	'grecatcha_api_key' => '6LdCY0sUAAAAAHPUA9Yz0uvDTa0Vg9mZKgzmN-uj',
+
+	'grecatcha_secret_key' => '6LdCY0sUAAAAAPC3DD4c5lo7izux5mtIXLgRDqHQ'
+];

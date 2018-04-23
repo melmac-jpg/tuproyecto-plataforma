@@ -11,8 +11,7 @@ app || (app = {});
 
 	app.LandingRouter = new( Backbone.Router.extend({
 		routes : {
-			'': 'index',
-			':institution': 'getInstitution'
+			'': 'index'
 		},
 
 		/**
@@ -20,14 +19,6 @@ app || (app = {});
 		*/
 		initialize : function ( opts ){
 			// Initialize landing resources
-			this.socialLoginView = new app.SocialLoginView({
-				el: $('#login-section').find('.social-login'),
-				model: new app.SocialLoginModel()
-			});
-			this.userSingUpView = new app.UserSingUpView( {} );
-
-			/*Project Resources*/
-			this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
 		},
 
 		/**
@@ -49,15 +40,7 @@ app || (app = {});
 		*/
 		index : function(institution) {
 			// this.navigate(window.location.pathname.substring(1), {trigger: true, replace: true});
-		},
-
-		/**
-		* get landing institution
-		*/
-		getInstitution : function(institution) {
-			//
 		}
-
 	}) );
 
 })(jQuery, this, this.document);
