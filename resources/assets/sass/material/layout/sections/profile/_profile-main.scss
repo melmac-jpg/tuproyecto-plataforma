@@ -113,17 +113,21 @@
 		}
   }
 
-  // browse project
-  ul.browse-list-projects {
+  // Create new project
 
-    .item-icon-project {
-      font-size: rem-calc(15);
+  .user-project-create-new {
+		border-bottom: 1px solid $gainsboro;
+  	margin-bottom: rem-calc(8);
 
-      &:hover {
-        font-size: rem-calc(15);
-      }
-    }
+  	.panel-content {
+  		@include box-shadow(none);
+  		margin-bottom: rem-calc(0);
+  	}
   }
+
+  // browse projects
+
+  // browse products
 
   ul.list-circles-entrepreneurship {
     display: inline-block;

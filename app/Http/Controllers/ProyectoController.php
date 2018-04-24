@@ -69,7 +69,7 @@ class ProyectoController extends Controller {
 	        		$user->biografia_usuario = Input::get('biografia_usuario');
 	        		$user->codigo_ciudad = Input::get('codigo_ciudad');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
-	        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
+	        		$user->imagen_usuario = Config::get('tuproyecto.no_project_image');
 	        		$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
 					// Validate unique nickname
 					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));

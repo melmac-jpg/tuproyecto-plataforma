@@ -5,8 +5,13 @@
 	.content-browse-projects {
 
 		ul.browse-list-projects {
+			padding-top: 0;
 
 			.content-item-list {
+
+				@media #{$xlarge-up} {
+					margin: rem-calc(5);
+				}
 
 				.description-program-item {
 					margin: {
@@ -25,18 +30,57 @@
 					overflow: hidden;
 					height: rem-calc(75);
 				}
-
-				&.content-item-piece {
-					padding: {
-						bottom: rem-calc(47);
-					}
-				}
 			}
 
-			.bottom-item-list {
-				border-top: none;
+			.content-roster-list {
 
-				.project-origin {
+				.title-item-list {
+					@media #{$medium-up} {
+						font-size: rem-calc(19);
+					}
+				}
+
+				.description-list-item {
+					height: rem-calc(54);
+
+					@media only screen and (min-width: 1800px) {
+						height: rem-calc(100);
+					}
+
+					@media #{$large-only} {
+						height: rem-calc(40);
+					}
+
+					@media #{$medium-only} {
+						height: rem-calc(80);
+					}
+				}
+
+				.category-list-item {
+					font-size: rem-calc(12);
+
+		  		@media #{$mobile-only}, #{$small-only} {
+		  			font-size: rem-calc(10);
+		  		}
+				}
+
+			}
+
+			.project-location-box {
+
+				@media #{$tablet-only} {
+					margin-top: rem-calc(20);
+				}
+
+				@media #{$mobile-only}, #{$small-only} {
+					position: absolute;
+			    bottom: 0;
+			    right: 0;
+			    left: 0;
+			    padding: 0 15px 10px 15px;
+				}
+
+				.project-location {
 					max-width: 1px;
 			    overflow: hidden;
 			    position: relative;

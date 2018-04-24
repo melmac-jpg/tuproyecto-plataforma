@@ -156,7 +156,7 @@ class Entidad extends BaseModel {
    	{
 		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'usuario_institucion.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario',
+		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'usuario_institucion.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
 			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad")
 		);
@@ -176,10 +176,9 @@ class Entidad extends BaseModel {
         });
 		$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
+		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftJoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-
 		$query->leftJoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
 		$query->leftJoin('core.pais_institucion', function($join) {
 			$join->on('pais.codigo_pais', '=', 'pais_institucion.codigo_pais')
 			->where('pais_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())

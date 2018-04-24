@@ -175,6 +175,12 @@
 		// 	}
 		// }
 	}
+
+	// border radius tablet up
+
+	.radius-tablet-up {
+		@include border-radius($global-radius);
+	}
 }
 @media #{$tablet-only} {
 

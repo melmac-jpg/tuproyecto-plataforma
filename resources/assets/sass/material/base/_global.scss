@@ -38,7 +38,7 @@ a:focus {
 }
 
 .no-results-filter {
-	padding: rem-calc(20);
+	// padding: rem-calc(20);
 	font: {
 		family: $font-family-sanfrancisco;
 		style: italic;
@@ -50,6 +50,18 @@ a:focus {
 
 	p {
 		margin-bottom: 0;
+		font-style: normal;
+	}
+
+	.no-results-create {
+		text-decoration: none;
+		margin: 8px 0;
+    display: block;
+    font-style: normal;
+
+		&:hover {
+			text-decoration: none;
+		}
 	}
 }
 

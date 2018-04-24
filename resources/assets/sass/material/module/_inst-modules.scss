@@ -361,17 +361,15 @@ button, .button {
   	&.browse-list-piece {
   		.item-piece-list, .item-wrap-list {
 
-  			&:hover {
+
 	        .list-icons-browse {
 	          .item-icon {
-	            color: #{$secondary-color};
-
 	            &:hover {
-	              background-color: #{$secondary-bg-color};
+								color: #{$secondary-color};
 	            }
 	          }
 	        }
-	      }
+
   		}
   	}
 	}

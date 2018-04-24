@@ -56,7 +56,7 @@ body {
 	position: static;
 	min-height: 100%;
 	padding: {
-		top: rem-calc(15);
+		// top: rem-calc(15);
 		bottom: rem-calc(50);
 	}
 	background-color: $bgcolor-main-wrap;
@@ -292,6 +292,10 @@ body {
 	}
 
 	@extend %app-errors !optional;
+
+	.no-results-filter {
+		margin-top: rem-calc(20);
+	}
 
 }
 

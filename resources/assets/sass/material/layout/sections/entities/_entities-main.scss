@@ -8,6 +8,15 @@
 		background-position: center;
 	}
 
+	#content-create-entity-form {
+		@media #{$mobile-only} {
+			margin-top: rem-calc(10);
+		}
+		@media #{$tablet-up} {
+			margin-top: rem-calc(20);
+		}
+	}
+
 	ul.project-creator-list {
 		padding-top: 0;
 		@include redefine-padding-gb(rem-calc(0), $p-right: rem-calc(20), $p-left: rem-calc(20) );

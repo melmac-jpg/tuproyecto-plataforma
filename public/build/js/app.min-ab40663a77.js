@@ -31450,14 +31450,10 @@ app || (app = {});
             this.dataFilter = {};
 
             // Initialize attributes
-            // this.$noResults = this.$('.content-project-list .no-results-filter');
+            this.$noResults = this.$('.no-results-filter');
             this.$wrapperData = this.$('.browse-list-projects');
             // this.$formFilters = this.$('#form-events-filter');
             this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
-
-            // hide no results message
-            // if( this.collection.length )
-            //     this.$noResults.css('display', 'none');
         },
 
         /**
@@ -31493,6 +31489,13 @@ app || (app = {});
                 model: projectModel
             });
             this.$wrapperData.append( view.render().el );
+
+            if( this.collection.indexOf(projectModel) >= (this.collection.length - 1)) {
+
+                if( typeof window.initComponent.configEllipsis == 'function' ) {
+                    window.initComponent.configEllipsis();
+                }
+            }
         },
 
         /**
@@ -31507,9 +31510,6 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-
-            // this.$noResults.css('display', 'none');
-
             if( target instanceof Backbone.Collection ){
                 this.$spinnerEvents.appendTo( this.$('.content-project-list') );
             }else{
@@ -31523,8 +31523,11 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            // if( !target.length )
-            //     this.$noResults.fadeIn('fast');
+            if( target instanceof Backbone.Collection && !target.length ){
+                this.$noResults.fadeIn('fast');
+            }else {
+                this.$noResults.css('display', 'none');
+            }
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -36219,6 +36222,13 @@ app || (app = {});
             });
 
             this.$postsWrap.append( view.render().el );
+
+            if( this.collection.indexOf(marketPlaceModel) >= (this.collection.length - 1)) {
+
+                if( typeof window.initComponent.configEllipsis == 'function' ) {
+                    window.initComponent.configEllipsis();
+                }
+            }
         },
 
         /**
@@ -59370,7 +59380,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCreateProject route:getCallMain route:getCall route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
+            // this.on('route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCreateProject route:getCallMain route:getCall route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );

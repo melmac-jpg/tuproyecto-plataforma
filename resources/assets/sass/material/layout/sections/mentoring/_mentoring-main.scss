@@ -6,6 +6,10 @@
 		height: 100%;
 	}
 
+	.top-nav-mentoring {
+		margin-top: rem-calc(20);
+	}
+
 	// buttons for create onmentoring
 	ul.buttons-create-mentoring {
 		margin: rem-calc(5 0 0);
@@ -22,10 +26,7 @@
 		height: 100%;
 		background-color: $white;
 		padding: rem-calc(5 25 25);
-	}
-
-	.top-nav-mentoring {
-		padding: rem-calc(15 0);
+		margin-top: rem-calc(20);
 	}
 
 	.section-content-mentoring {

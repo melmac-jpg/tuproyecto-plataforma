@@ -106,7 +106,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -198,6 +198,7 @@ class Curso extends Model {
 				$curso->imagen_curso = $course->imagen_curso;
 				$curso->curso_gratis = $course->curso_gratis;
 				$curso->url_curso = $course->url_curso;
+				$curso->nombre_categoria_curso = $course->nombre_categoria_curso;
 				$curso->url_categoria_curso = $course->url_categoria_curso;
 				$curso->url_tipo_curso = $course->url_tipo_curso;
 				$curso->url_externa_curso = $course->url_externa_curso;

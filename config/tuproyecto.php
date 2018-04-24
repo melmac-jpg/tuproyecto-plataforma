@@ -52,6 +52,8 @@ return array(
 
 	'no_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg',
 
+	'no_project_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg',
+
 	/*
 	|--------------------------------------------------------------------------
 	| Twitter cards
@@ -117,11 +119,11 @@ return array(
 	|
 	*/
 
-	'icon' => [ 
+	'icon' => [
 		'forum' => 'mdi-pen',
 
 		'article' => 'mdi-comment-multiple-outline',
-		
+
 		'course' => 'mdi-chair-school',
 	],
 
