@@ -40,6 +40,7 @@ return [
 		'apply' => 'Participa',
 		'postregister' => 'El proyecto <strong class="dark-text">:project</strong> ya se encuentra inscrito en esta convocatoria.',
 		'postregisterapply' => 'El proyecto <strong class="dark-text">:project</strong> ya se encuentra inscrito en esta convocatoria. <br>Solo podrás volver a aplicar a esta convocatoria desde el <strong class="dark-text">:next</strong>.',
+		'validation_id' => 'El usuario con identificación <strong class="dark-text">:id</strong> ya se encuesta registrado en esta convocatoria<br>Recuerda que para esta convocatoria solo se permite una postulación por usuario.',
 		'registered' => 'Ya estas inscrito en esta convocatoria',
 		'wmessage' => '<p>Selecciona la categoría que mejor se adapte a tu emprendimiento.</p>',
 		'cancelregistration' => 'Cancelar inscripción',

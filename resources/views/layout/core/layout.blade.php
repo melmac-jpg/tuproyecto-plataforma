@@ -8,7 +8,7 @@
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 
-	@if( !in_array(Request::segment(1), ['comunidad', 'foro']) )
+	@if( !in_array(Request::segment(1), ['foro']) )
 		<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
 	@else
 		<link rel="stylesheet" href="{{ elixir('css/app.css') }}">
@@ -16,15 +16,15 @@
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
 	@if (Auth::check() && $app->environment('production'))
-		{{-- Comet Chat Css --}}
-		{{-- <link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> --}}
 		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
 
 	{{-- Google recaptcha --}}
- 	<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-	
+	@if (Auth::guest())
+		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	@endif
+
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 
@@ -88,13 +88,6 @@
 				{{-- Modal base --}}
 				@include('public.modalbase')
 			</section>
-
-			{{-- Footer Site --}}
-			{{-- @if( !in_array(Request::segment(1), ['login', 'register']) )
-			<footer id="footer-wrap">
-				@include('layout.core.footer')
-			</footer>
-			@endif  --}}
 
 			<a class="exit-off-canvas"></a>
 		</div>

@@ -59,7 +59,6 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
 
 		Route::get('{canal}/create', ['as' => 'comunidad.create', 'uses' => 'MuroController@index']);
@@ -199,16 +198,15 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-Route::resource('foro', 'ForoController', ['only' => ['index','store','show','update']]);
 Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
 	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
 	Route::resource('tag', 'TagForoController', ['only' => ['index']]);
 
-	Route::get('{theme}', array('as' => 'foro.categoria', 'uses' => 'ForoController@show'));
 	Route::get('{category}/{theme}', array('as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl'));
 });
+Route::resource('foro', 'ForoController', ['only' => ['index','store','show','update']]);
 
 /*
 | Prefix Project

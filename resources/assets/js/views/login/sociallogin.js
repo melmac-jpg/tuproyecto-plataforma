@@ -16,7 +16,6 @@ app || (app = {});
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
             'click .login_twitter': 'onLoginTwitter',
-            'submit #form-login-email': 'onLogin'
         },
 
         /**
@@ -32,17 +31,16 @@ app || (app = {});
             };
 
             // Google recaptcha
-            this.widgetGRecaptcha = [];
-            if( this.$('.widget-login-recaptcha').length ) 
+            if( this.$('.widget-login-recaptcha').length && !window.Misc.checkSession(false) ) 
             {
-                this.$('.widget-login-recaptcha').each(function(index, el) {
-                    this.widgetGRecaptcha.push(
-                        grecaptcha.render(el, {
-                            'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
-                        })
-                    );
-                }.bind(this));
-
+                var widgetGRecaptcha = this.$('.widget-login-recaptcha')[0];
+                setTimeout(function() {
+                    grecaptcha.render(widgetGRecaptcha, {
+                        'sitekey' : $(widgetGRecaptcha).data('key-recaptcha'),
+                        'size': 'invisible',
+                        'callback' : this.onLogin
+                    })
+                }.bind(this), 100)
             }
 
             // Listener events
@@ -61,27 +59,9 @@ app || (app = {});
         /*  
         * Event onLogin
         */
-        onLogin: function(e) {   
+        onLogin: function(token) { 
             // Google recaptcha
-            if( this.widgetGRecaptcha.length ) {
-                var response = false;
-                _.each(this.widgetGRecaptcha, function (captcha) {
-                    if(!response || !response.length) {
-                        response = grecaptcha.getResponse(captcha);
-                    }
-                });
-
-                if(!response || !response.length) {
-                    e.preventDefault(); 
-
-                    var config = {
-                        'wrapper': '.content-form-login',
-                        'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
-                        'type': 'alert'
-                    };
-                    window.Misc.showNoticeBox( config );
-                }
-            }
+            this.$('#form-login-email').submit();
         },
 
         /**

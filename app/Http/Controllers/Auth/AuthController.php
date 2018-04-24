@@ -51,9 +51,11 @@ class AuthController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function postLogin(Request $request)
-    {
+    {        
+        // Validate data
         $this->validate($request, [
             $this->loginUsername() => 'required', 'password' => 'required',
+            'g-recaptcha-response' => 'required|recaptcha'
         ]);
 
         // Validate user

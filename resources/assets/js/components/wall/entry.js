@@ -116,7 +116,7 @@ class Entry extends Component {
                                     />
                                 </li>
                                 <li>
-                                    <a href="#" onClick={this.handleDiscussions}>
+                                    <a href="#" onClick={this.handleDiscussions} title="Discusión">
                                         <i className="mdi mdi-comment-outline mdi-16 gutter-right vcenter"></i>
                                         <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                     </a>
