@@ -444,8 +444,8 @@
 	<script type="text/template" id="mentoring-feedback-tpl">
 		<section id="mentoring-feedback-section">
 			{{-- header panel --}}
-			<div class="row">
-				<div class="small-12 columns">
+			<div>
+				<div>
 					<div id="header-mentoring-feedback" class="content-header-panel">
 						<div class="row col-equal-height">
 							<div class="small-4 columns">
