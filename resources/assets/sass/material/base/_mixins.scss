@@ -178,5 +178,14 @@ $breakpoint-queries:
   background-image: if($image, unquote("url(#{$image}), "), null)      -o-linear-gradient(top, $startColor 0%, $endColor 99%);
   background-image: if($image, unquote("url(#{$image}), "), null)         linear-gradient(top bottom, $startColor 0%, $endColor 99%);
   filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', GradientType=0);
+}
 
+// margins and paddings general items
+
+@mixin margin-item-top {
+	margin-top: rem-calc(10);
+
+	@media #{$xlarge-up} {
+		margin-top: rem-calc(20);
+	}
 }

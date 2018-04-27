@@ -130,7 +130,7 @@
 									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
 										<div class="row">
 											<div class="small-12 columns">
-												<div class="content-data-list content-course-list h-hollow-both">
+												<div class="content-data-list content-course-list">
 													@include('public.noresults', ['message' => 'No hay resultados'])
 													<ul id='browse-list-courses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-courses responsive-browse">
 														<!-- Render courses list -->
@@ -197,7 +197,7 @@
 			<div class="top-item-list no-border">
 				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
 					<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
-						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" />
+						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')" />
 					</a>
 				<% }else{ %>
 					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
@@ -207,7 +207,7 @@
 				<% } %>
 			</div>
 			<div class="content-item-list text-left">
-				<h5 class="title-item-list is-hovered ellipsis">
+				<h5 class="title-item-list black-text is-hovered ellipsis">
 					<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
 						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_corto_curso %></a>
 
@@ -215,33 +215,10 @@
 						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_corto_curso %></a>
 					<% } %>
 				</h5>
+				<p class="text-xsm category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
+				<p class="text-xsm description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
 
 				<div class="bottom-item-list no-border">
-					{{-- <ul class="list-info-data list-info-mask gray-base-text">
-						<li>Patrocinador: <span class="gray-dark-text bold-text">Carlos Perez</span></li>
-						<li>Profesor: <span class="gray-dark-text bold-text">Carlos Perez</span></li>
-					</ul> --}}
-
-					{{-- <div class="assessment-stars">
-						<div class="stars-rating stars-18 readonly disabled">
-							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_5" value="5" required="required">
-							<label for="codigo_evaluacion_course_<%- codigo_curso %>_5" class="label-terms"><i class="mdi mdi-star"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_4" value="4" required="required" checked="checked">
-							<label for="codigo_evaluacion_course_<%- codigo_curso %>_4" class="label-terms"><i class="mdi mdi-star"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_3" value="3" required="required">
-							<label for="codigo_evaluacion_course_<%- codigo_curso %>_3" class="label-terms"><i class="mdi mdi-star"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_2" value="2"  required="required">
-							<label for="codigo_evaluacion_course_<%- codigo_curso %>_2" class="label-terms"><i class="mdi mdi-star"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_1" value="1"  required="required">
-							<label for="codigo_evaluacion_course_<%- codigo_curso %>_1" class="label-terms"><i class="mdi mdi-star"></i></label>
-						</div>
-					</div> --}}
-
-					<p class="description-item-list text-md gray-dark-text clean-bottom ellipsis"><%- descripcion_curso %></p>
 					<div class="foot-info-mask">
 						<% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
 						<ul class="list-icons-mask list-icons-browse">

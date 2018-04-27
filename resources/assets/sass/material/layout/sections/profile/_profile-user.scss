@@ -1,35 +1,32 @@
 // Styles for profile user
 // -----------------------
 %profile-user {
+
+	// contacts search
+	#content-user-results-search {
+		margin-top: rem-calc(20);
+	}
+
 	// header profile
 	#profile-header-content {
 		background-color: $white;
-		margin-top: -15px;
 		position: relative;
-
-		@media #{$tablet-only} {
-			margin-top: -35px;
-		}
-
-		@media #{$mobile-only}, #{$small-only} {
-			margin-top: -20px;
-		}
 
 		.profile-header-image-background {
 			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 				background-color: $smoke;
 		    width: 100%;
-		    height: 110px;
+		    height: 90px;
 		    position: absolute;
 		    top: 0;
 			}
 		}
 
 		.profile-basic-info {
-			padding: rem-calc(44 0 30 0);
+			padding: rem-calc(27 0 30 0);
 
 			@media #{$medium-up} {
-				padding: rem-calc(30 0);
+				padding: rem-calc(40 0);
 			}
 		}
 
@@ -147,8 +144,22 @@
 
 	// content profile
 	#user-profile-content {
-		padding: {
-			top: rem-calc(20);
+
+		#user-data, #user-contacts, #user-calendar, #user-preferences {
+			@include margin-item-top;
+		}
+
+		.content-data-list {
+			ul.browse-list-mask {
+
+		  	@media #{$mobile-only}, #{$small-only} {
+		  		margin: 0;
+
+		  		> li {
+		  			padding: 0 !important;
+		  		}
+		  	}
+			}
 		}
 	}
 

@@ -8,6 +8,10 @@
 		background-position: center;
 	}
 
+	#content-create-entity-form {
+		@include margin-item-top;
+	}
+
 	ul.project-creator-list {
 		padding-top: 0;
 		@include redefine-padding-gb(rem-calc(0), $p-right: rem-calc(20), $p-left: rem-calc(20) );

@@ -33,7 +33,7 @@
 								{{-- sign-in buttons --}}
 								<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 									<li class="no-warp">
-										<a href="{{ URL::route('login') }}" class="button xtiny radius inst-secondary-outline" data-reveal-id="modal-login">Iniciar Sesión</a>
+										<a href="{{ URL::route('login') }}" class="button xtiny radius inst-secondary-outline" @if( !in_array(Request::segment(1), ['login', 'register']) ) data-reveal-id="modal-login" @endif>Iniciar Sesión</a>
 									</li>
 									<li class="no-warp">
 										<a href="{{ URL::route('register') }}" class="button xtiny radius sky-blue">{{ transtp('register.principalbutton') }}</a>

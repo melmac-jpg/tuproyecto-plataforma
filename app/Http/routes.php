@@ -59,7 +59,6 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
 
 		Route::get('{canal}/create', ['as' => 'comunidad.create', 'uses' => 'MuroController@index']);
@@ -199,6 +198,7 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
+
 Route::resource('foro', 'ForoController', ['only' => ['index','show','store','update']]);
 Route::group(['prefix' => 'foro'], function()
 {

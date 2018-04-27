@@ -344,7 +344,7 @@ class UsuarioController extends Controller {
 		$data = [];
 		$data['channels'] = Canal::getChannels();
 		$data['categories'] = CategoriaCanal::getCategories();
-		$data['suggestions'] = VinculoCanal::getSuggestions(Auth::user()->persona->codigo_profesion_persona);
+		$data['suggestions'] = VinculoCanal::getSuggestions();
 
 		return view('core.middleware.channels', $data);
 	}

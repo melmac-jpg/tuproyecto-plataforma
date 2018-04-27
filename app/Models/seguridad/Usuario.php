@@ -302,6 +302,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         }
 	}
 
+	public function setCorreoElectronicoAttribute($email)
+	{
+    	if (!empty($email)) {
+            $this->attributes['correo_electronico'] = trim(strtolower($email));
+        }
+	}
+
 	public function getDateBirth()
 	{
 		$date['year'] = ''; $date['month'] = '';  $date['day'] = '';

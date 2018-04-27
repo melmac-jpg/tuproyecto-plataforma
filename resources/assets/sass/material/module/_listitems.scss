@@ -15,7 +15,7 @@
 //
 // @variables
 //
-$padding-browse-list: rem-calc(12 0 0) !default;
+$padding-browse-list: rem-calc(20 0 0) !default;
 $padding-browse-item: rem-calc(0 10 20) !default;
 $bg-browse-item: $white !default;
 $box-shadow-browse-item: $box-shadow-item !default;
@@ -29,14 +29,17 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @param $padding
 // @param $padding-item
 //
-@mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item ) {
-	margin-left: 0;
+@mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item) {
 	list-style: outside none none;
 	padding: $padding;
 	@include redefine-padding-gb( $padding-item );
 
 	&.no-border-spacing { padding: 0; }
 	&.no-spacing { @include redefine-padding-gb(0 0); }
+
+	@media #{$mobile-only} {
+		padding-top: 0;
+	}
 }
 
 //
@@ -71,6 +74,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 
 		.columns, [class*="column"] {
 			.top-item-list {
+				@include border-radius(0);
 				@include side-radius(left);
 			}
 
@@ -342,9 +346,8 @@ ul.list-info-data {
 					border: none;
 				}
 			}
+
 			.content-item-mask, .content-item-list {
-				background-color: $white;
-				margin: rem-calc(5);
 				padding: rem-calc(10 12);
 
 				&.no-border {
@@ -353,12 +356,9 @@ ul.list-info-data {
 					border: none;
 				}
 			}
+
 			.bottom-item-mask, .bottom-item-list {
 				position: static;
-				background-color: $white;
-				margin: rem-calc(5);
-				padding: rem-calc(10 12);
-				border-top: 2px solid $water-blue;
 				left: 0px;
 				right: 0px;
 
@@ -428,6 +428,11 @@ ul.list-info-data {
 				display: block;
 				width: 100%;
 
+				@media #{$mobile-only}, #{$small-only} {
+			    @include radius($global-radius);
+			    height: 95px;
+				}
+
 				img {
 					width: 100%;
 					height: auto;
@@ -442,8 +447,106 @@ ul.list-info-data {
 					weight: $font-weight-normal;
 				}
 
+				@media #{$tablet-up} {
+					font-size: rem-calc(17);
+					height: rem-calc(44);
+				}
+
 				a {
 					color: inherit;
+				}
+			}
+
+			.category-list-item {
+	  		margin-bottom: 0;
+	  		color: $jumbo;
+	  		height: rem-calc(16);
+	  		overflow: hidden;
+	  		font-size: rem-calc(11);
+
+	  		@media #{$mobile-only}, #{$small-only} {
+	  			font-size: rem-calc(10);
+	  		}
+
+	  		@media #{$tablet-up} {
+	  			margin: rem-calc(15 0);
+	  			height: rem-calc(32);
+	  		}
+	  	}
+
+	  	.description-list-item {
+  			height: rem-calc(164);
+
+  			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+					line-height: 1.3;
+  			}
+
+				@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+					height: rem-calc(145);
+				}
+	  	}
+
+	  	.product-price {
+				@media #{$mobile-only}, #{$medium-only} {
+					font-size: rem-calc(14);
+				}
+			}
+
+			.post-favorite-icon {
+
+				> i {
+					@media #{$tablet-up} {
+						font-size: rem-calc(24);
+					}
+
+					@media #{$mobile-only} {
+						font-size: rem-calc(21);
+					}
+				}
+			}
+
+	  	.content-roster-list {
+				.title-item-list {
+					@media #{$tablet-up} {
+						height: rem-calc(23);
+					}
+				}
+
+				.description-list-item {
+					height: rem-calc(36);
+				}
+
+				.category-list-item {
+					@media #{$tablet-up} {
+						height: rem-calc(28);
+						margin: rem-calc(10 0);
+					}
+				}
+
+				.content-bottom-item-roster {
+					position: absolute;
+			    left: 0;
+			    right: 0;
+			    padding: rem-calc(0 12 10);
+			    bottom: 0;
+				}
+			}
+
+			.content-item-list {
+				position: relative;
+
+				.bottom-item-list {
+					@media #{$tablet-only} {
+						margin-top: rem-calc(20);
+					}
+
+					@media #{$mobile-only}, #{$small-only} {
+						position: absolute;
+				    bottom: 0;
+				    right: 0;
+				    left: 0;
+				    padding: 0 12px 10px 12px;
+					}
 				}
 			}
 
@@ -464,7 +567,12 @@ ul.list-info-data {
 				display: inline-block;
 				position: absolute;
 				right: 0px;
-				top: rem-calc(-1);
+				bottom: 0;
+
+				@media #{$tablet-up} {
+					top: rem-calc(-3);
+					bottom: auto;
+				}
 
 				> li{
 					.icon-circle, .icon-circle-o {
@@ -516,12 +624,28 @@ ul.list-info-data {
 			&.responsive-browse {
 				> li, li.slick-slide {
 					padding: 0 !important;
+  				border-bottom: 1px solid $smoke;
+
+					&:first-child {
+						border-top: 1px solid $gainsboro;
+					}
+
+					&:last-child {
+						border-bottom: 1px solid $gainsboro;
+					}
 
 					.item-wrap-list, .item-mask-list {
 						display: table;
-						border-bottom: 1px solid $hr-border-color;
 						@include box-shadow(none);
 						@include border-radius(0px);
+
+						&:hover {
+							@include box-shadow(none);
+
+							.title-item-list {
+								color: $black !important;
+							}
+						}
 
 						.top-item-mask, .top-item-list {
 							display: table-cell;
@@ -556,6 +680,7 @@ ul.list-info-data {
 						}
 
 						.content-item-mask, .content-item-list {
+							position: relative;
 							display: table-cell;
 							vertical-align: top;
 							margin: 0;
@@ -570,13 +695,17 @@ ul.list-info-data {
 						}
 
 						.title-item-mask, .title-item-list {
-							height: auto;
-							max-height: rem-calc(40);
+							height: rem-calc(38);
 							margin-top: 0;
 							font: {
 								size: rem-calc(15);
 								weight: $font-weight-normal;
 							}
+						}
+
+						.category-product-item, .category-proyect-item, .category-learn-item {
+							height: rem-calc(18);
+    					overflow: hidden;
 						}
 
 						*:not(.columns) {
@@ -817,6 +946,12 @@ ul.list-info-data {
       .picture-item-piece, .top-item-list {
         padding: rem-calc(15 0 15 15);
 
+        > a {
+        	display: block;
+					overflow: hidden;
+					@include border-radius($global-radius);
+        }
+
         img {
           width: 100%;
           height: auto;
@@ -832,6 +967,11 @@ ul.list-info-data {
       .title-item-piece, .title-item-list {
         display: block;
 
+        @media #{$mobile-only}, #{$small-only} {
+					font-size: rem-calc(16);
+					margin: 0;
+        }
+
         a {
 					color: inherit;
 				}
@@ -839,6 +979,11 @@ ul.list-info-data {
 
       .content-item-piece, .content-item-list {
         padding: rem-calc(15);
+        position: relative;
+
+        @media #{$mobile-only}, #{$small-only} {
+        	padding: rem-calc(15 15 15 10);
+        }
 
         .description-piece-content {
           > p {
@@ -855,11 +1000,15 @@ ul.list-info-data {
 				}
 
         .footer-piece-content {
-          position: absolute;
+
+        	@media #{$small-only}, #{$mobile-only}, #{$medium-up} {
+						position: absolute;
+						padding: rem-calc(0 15 15);
+        	}
+
           width: 100%;
           left: 0px;
           bottom: 0px;
-          padding: rem-calc(0 15 15);
 
           &.no-border {
 						margin: 0;
@@ -872,31 +1021,23 @@ ul.list-info-data {
       .list-icons-browse {
         .item-icon {
           @extend .icon-circle-o;
-          border: 1px solid transparent;
-        }
-      }
+	        @include icon-circle(
+            $color: $jumbo,
+            $bgcolor: $vapor,
+            $colors-custom: false
+          );
 
-      &:hover {
-        .list-icons-browse {
-          .item-icon {
-            @extend .circle-outline;
+          &:hover {
             @include icon-circle(
-              $color: $sky-blue,
-              $bgcolor: transparent,
+              $color: $black,
+              $bgcolor: $silver,
               $colors-custom: false
             );
-
-            &:hover {
-              @include icon-circle(
-                $color: $white,
-                $bgcolor: $sky-blue,
-                $colors-custom: false
-              );
-              @extend .circle-shadow;
-            }
+            // @extend .circle-shadow;
           }
         }
       }
+
     }
   }
 
@@ -1076,7 +1217,6 @@ ul.list-info-data {
 			}
 
 			.content-item-list {
-				background-color: $white;
 				padding: rem-calc(15);
 
 				&.no-border {
