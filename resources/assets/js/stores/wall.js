@@ -145,7 +145,7 @@ export const actionCreators = {
         });
     },
     updateEntry: (nameForm, { type='', itemId, ...restData }) => (dispatch, getState) => {
-        const { form, session, recipeEntries } = getState();
+        const { form, session } = getState();
 
         const sendData = { ...restData, ...form[nameForm] };
         let endpoint = '';

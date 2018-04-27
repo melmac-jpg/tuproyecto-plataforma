@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import Misc from '../../helpers/misc';
 import { thumbs, getModule } from '../../helpers/states';
 
-// app componenets
+// app components
 import AccountDropdown from '../account-dropdown';
 
 const UserEntryTop = (props) => {
@@ -33,9 +33,9 @@ const UserEntryTop = (props) => {
             </li>
             <li>
                 <a href={Misc.urlFull(props.urlProfile)} className="bold-text">{Misc.strToNickname(props.nicknameUsuario)}</a>
-                &nbsp;&middot;&nbsp;
+                <span className="vertical-separator">&middot;</span>
                 <span className="light-text text-md">{props.timeAgo}</span>
-                &nbsp;&middot;&nbsp;
+                <span className="vertical-separator">&middot;</span>
                 <i className={`mdi ${iconType} mdi-12 gray-base-text`}></i>
             </li>
         </ul>

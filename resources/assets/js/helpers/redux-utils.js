@@ -99,7 +99,7 @@ function versioningLocation(location) {
 /**
  * function compose to build a dynamic reducer
  * @param { Object } options
- * @return {Function} to be pass those parameters entries{Array|Object}, options ({ location, updateCounter, dynamicName })
+ * @return { Function } to be pass those parameters: entries { Array|Object }, options ({ location, updateCounter, dynamicName })
  */
 export function composeDynamicReducers({ nameReducer, createReducer, location }) {
     return (entries, options={}) => {
@@ -112,6 +112,7 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
             ...options
         };
         const currentLocation = `${settings.location}${locationMap[settings.location] || ''}`;
+        const replace = options.replace || false;
 
         _entries.forEach(entry => {
             const prefixName = typeof nameReducer === 'function' ? nameReducer(entry) : (nameReducer || '');
@@ -133,7 +134,8 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
 
         // attach recipes to store root reducer
         if( Object.keys(attachDynamics).length ) {
-            versioningLocation(settings.location);
+            !replace && versioningLocation(settings.location);
+
             attachReducers({ [currentLocation]: combineReducers(attachDynamics) });
         }
     }

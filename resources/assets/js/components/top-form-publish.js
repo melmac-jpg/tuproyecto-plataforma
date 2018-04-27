@@ -1,15 +1,12 @@
-// resources/assets/js/components/wall/form/top-form-publish.js
+// resources/assets/js/components/top-form-publish.js
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { strToNickname, imageDefault } from '../../../helpers/misc';
-import { thumbs } from '../../../helpers/states';
+import { strToNickname, imageDefault } from '../helpers/misc';
+import { thumbs } from '../helpers/states';
 import $ from 'jquery';
 
-const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
-    let iconPublish = '';
-    let labelPublish = '';
-
+const TopFormPublish = ({ className, ownerData, handleClose, type, iconPublish, labelPublish }) => {
     switch(type){
         case 'post':
             iconPublish = 'mdi-pin';
@@ -24,8 +21,8 @@ const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
             labelPublish = 'Foro';
             break;
         default:
-            iconPublish = 'mdi-pin';
-            labelPublish = 'Post';
+            iconPublish = '';
+            labelPublish = '';
     }
 
     const tooltipToRef = el => {
@@ -53,11 +50,13 @@ const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
                 </div>
                 <div className="mobile-6 columns">
                     <ul className="inline-list-grid align-center text-right">
-                        <li>
-                            <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title={labelPublish} ref={node => { tooltipToRef(node); }}>
-                                <i className={`mdi ${iconPublish}`}></i>
-                            </span>
-                        </li>
+                        {iconPublish &&
+                            <li>
+                                <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title={labelPublish} ref={node => { tooltipToRef(node); }}>
+                                    <i className={`mdi ${iconPublish}`}></i>
+                                </span>
+                            </li>
+                        }
                         <li className="has-image">
                             <a href="#" title="cerrar" onClick={handleClose}>
                                 <span className="action-hover-circle tiny icon-18">
@@ -76,12 +75,16 @@ TopFormPublish.propTypes = {
     className: PropTypes.string,
     ownerData: PropTypes.object.isRequired,
     type: PropTypes.string.isRequired,
-    handleClose: PropTypes.func
+    handleClose: PropTypes.func,
+    iconPublish: PropTypes.string,
+    labelPublish: PropTypes.string
 };
 
 TopFormPublish.defaultProps = {
     className: '',
     handleClose: () => {},
+    iconPublish: '',
+    labelPublish: '',
     type: ''
 };
 

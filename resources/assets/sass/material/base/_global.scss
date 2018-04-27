@@ -7,7 +7,7 @@
 // 01. Styles link close inside content
 // 02. Styles for jQuery-ui
 // 05. Styles for stars rating
-// 08. Styles for user card
+// 08. Styles for user and data card
 // 09. Styles for share buttons
 // 10. Styles for calendars
 // 11. Styles for content notification
@@ -326,9 +326,9 @@ a.content-close {
 	}
 }
 
-// ========================
-// 08. Styles for user card
-// ========================
+// =================================
+// 08. Styles for user and data card
+// =================================
 ul.card-user-detail {
 	margin: rem-calc(5 0);
 	list-style: outside none none;
@@ -363,7 +363,7 @@ ul.card-user-detail {
 	padding: rem-calc(8 20);
 	@include transition(all 250ms ease-out);
 
-	&:hover {
+	&:hover, &:focus {
 		background-color: $gray-light-alt;
 		text-decoration: none;
 	}
@@ -385,6 +385,15 @@ ul.card-user-detail {
 
 	p {
 		margin: 0;
+	}
+
+	&.separator:not(:last-of-type) {
+		border-bottom: 1px solid $hr-border-color;
+	}
+}
+.separator:not(:last-of-type) {
+	.card-user-info, .card-data-info {
+		border-bottom: 1px solid $hr-border-color;
 	}
 }
 
@@ -458,6 +467,7 @@ ul.post-social-shared {
 ul.social-box-icons {
 	list-style: outside none none;
 	margin: 0;
+	line-height: 1.1;
 
 	> li {
 		display: inline-block;
@@ -541,7 +551,7 @@ ul.social-box-icons {
 		.TPlikelink {
 
 			.data-count-likes {
-				font-size: rem-calc(12);
+				// font-size: rem-calc(12);
 				vertical-align: middle;
 			}
 
@@ -623,7 +633,6 @@ ul.social-box-icons {
 		}
 	}
 }
-
 
 // Styles for list user likes
 // --------------------------

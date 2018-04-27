@@ -31,7 +31,7 @@ const dynamicName = `_${namedContent(getResource('discusion.comentario'), true)}
  * @param { Array|Object } entries
  * @param { String } location
  */
- export const dynamicRecipes = composeDynamicReducers({
+export const dynamicRecipes = composeDynamicReducers({
     location: 'discussionComment',
     nameReducer: (entry) => `${LIST_ID}_${entry.cod}`,
     createReducer: (entry, { dynamicName, location, updateCounter }) => {

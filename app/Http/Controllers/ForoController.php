@@ -2,25 +2,26 @@
 
 namespace App\Http\Controllers;
 
-// use Illuminate\Http\Request;
+use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, View, Request, Response, Input, Lang, Log, Auth, App, URL;
+use DB, Input, Lang, Log, Auth, App, URL;
 
 use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
 class ForoController extends Controller {
 
     /**
-     * Instantiate a new BlogController instance.
+     * Instantiate a new ForoController instance.
      */
     public function __construct()
     {
         $this->middleware('intended', ['only' => ['index', 'show', 'showUrl']]);
+		$this->middleware('react', ['only' => ['index', 'show', 'showUrl']]);
     }
 
 	/**
@@ -28,15 +29,12 @@ class ForoController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if (Request::ajax()) {
-			return Response::json(Foro::search());
-		}
-		$data = Foro::getGlobalData();
-		return view('public/forum/main', $data);
-	}
+		$forum = Foro::getGlobalData();
 
+		return view('layout.document.layout', compact('forum'));
+	}
 
 	/**
 	 * Show the form for creating a new resource.
@@ -48,24 +46,24 @@ class ForoController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Store a newly created resource in storage.
 	 *
 	 * @return Response
 	 */
-	public function store()
+	public function store(Request $request)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			$data = Input::all();
 			$foro = new Foro;
+
 			if ($foro->isValid($data)) {
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('titulo_foro'));
 				$objForo = Foro::getForum($seo_url);
 				if($objForo instanceof Foro) {
-					$forum_url = URL::route('foro.categoria.tema', array('category' => $objForo->categoria->url_categoria_foro, 'theme' => $objForo->url_foro));
-					return Response::json(array('success' => false, 'errors' => Lang::get('forum.error.title', array('url' => $forum_url))));
+					$forum_url = URL::route('foro.categoria.tema', array('category' => $objForo->url_categoria_foro, 'theme' => $objForo->url_foro));
+					return response()->json(array('success' => false, 'errors' => Lang::get('forum.error.title', array('url' => $forum_url))));
 				}
 
 				DB::beginTransaction();
@@ -144,6 +142,8 @@ class ForoController extends Controller {
 		   					break;
 		   				default:
 		   					$response->codigo_foro = TuProyecto::encryptSrcParams([$foro->codigo_foro]);
+		   					$response->url_foro = $foro->url_foro;
+		   					$response->url_categoria_foro = $category->url_categoria_foro;
 							$response->success = true;
 		   					break;
 		   			}
@@ -152,18 +152,17 @@ class ForoController extends Controller {
 		   			// PuntoUsuario::gamification('foro.gestion.crear', Estado::getState('active'), Auth::user()->codigo_usuario, $foro->codigo_foro);
 					// Commit Transaction
 					DB::commit();
-					return Response::json($response);
+					return response()->json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return response()->json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $foro->errors));
+			return response()->json(array('success' => false, 'errors' => $foro->errors));
 		}
-    	App::abort(404);
+    	abort(404);
 	}
-
 
 	/**
 	 * Display the specified resource.
@@ -171,23 +170,18 @@ class ForoController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function show($id)
+	public function show(Request $request, $id)
 	{
-		// Decrypt src-params
-		list($codigo_foro) = TuProyecto::decryptSrcParams($id);
-		if(!$codigo_foro || !is_numeric($codigo_foro)) {
-			abort(403);
- 		}
+		$forumCategory = CategoriaForo::getCategory($id);
 
-		$forum = Foro::find($codigo_foro);
-		if(!$forum instanceof Foro) {
+		if(!$forumCategory instanceof CategoriaForo) {
             abort(404);
 		}
 
-		if(Request::ajax()) {
-			return Response::json(Foro::buildForum($forum));
-		}
-		abort(404);
+		$forum = Foro::getGlobalData();
+		$forum['category'] = $forumCategory;
+
+		return view('layout.document.layout', compact('forum'));
 	}
 
 	/**
@@ -201,35 +195,34 @@ class ForoController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Update the specified resource in storage.
 	 *
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
+	public function update(Request $request, $id)
 	{
-		if(Request::ajax()) {
+		if($request->ajax()) {
 			list($codigo_foro) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_foro || !is_numeric($codigo_foro)) {
 				abort(403);
 	 		}
-			$data = Input::all();
+			$data = $request->all();
 
 			// Foro
 			$foro = Foro::find($codigo_foro);
 			if(!$foro instanceof Foro) {
-				return Response::json(['success' => false, 'errors' => "La publicación para esta entrada de foro, no fue encontrada"]);
+				return response()->json(['success' => false, 'errors' => "La publicación para esta entrada de foro, no fue encontrada"]);
 			}
 
 			if(!$foro->isValid($data)) {
-				return Response::json(['success' => false, 'errors' => $foro->errors]);
+				return response()->json(['success' => false, 'errors' => $foro->errors]);
 			}
 
-			$category = CategoriaForo::find(Input::get('codigo_categoria_foro'));
+			$category = CategoriaForo::find($request->codigo_categoria_foro);
 			if(!$category instanceof CategoriaForo) {
-				return Response::json(['success' => false, 'errors' => "No existe la categoría"]);
+				return response()->json(['success' => false, 'errors' => "No existe la categoría"]);
 			}
 
 			DB::beginTransaction();
@@ -239,7 +232,7 @@ class ForoController extends Controller {
 	   			$foro->save();
 
    				// Tags forum
-	   			$inputTags = explode(',', Input::get('tags_foro'));
+	   			$inputTags = explode(',', $request->tags_foro);
 				$tags = $foro->tags()->get();
 
 				foreach ($tags as $tag) {
@@ -247,7 +240,7 @@ class ForoController extends Controller {
 						$foro->tags()->detach($tag);
 					}
 				}
-				if(Input::has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
+				if($request->has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
 			   		foreach($inputTags as $item) {
 						if(!$tags->contains('texto_tag', $item)) {
 	   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
@@ -261,10 +254,10 @@ class ForoController extends Controller {
 
 				// Channel
 	   			$channel = null;
-	   			if(Input::has('url_canal')) {
-	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   			if($request->has('url_canal')) {
+	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
-	   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+	   					throw new \Exception("No existe el canal ".$request->url_canal);
 	   				}
 
 	   				$cchannel = ContenidoCanal::where('codigo_modulo', Modulo::getModule('forum'))->where('codigo_recurso_modulo', $foro->codigo_foro)->first();
@@ -279,10 +272,10 @@ class ForoController extends Controller {
 	   			}
 
 	   			$response = new \stdClass();
-	   			switch (Input::has('action')) {
+	   			switch ($request->has('action')) {
 	   				case 'wall':
 	   					// Prepare data wall
-	   					$muro = Muro::find(Input::get('codigo_muro'));
+	   					$muro = Muro::find($request->codigo_muro);
 						if(!$muro instanceof Muro) {
 							throw new \Exception("Error actualizando post muro");
 						}
@@ -302,16 +295,15 @@ class ForoController extends Controller {
 	   			}
 
 				DB::commit();
-				return Response::json($response);
+				return response()->json($response);
 			}catch (\Exception $e) {
 				DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return response()->json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
 		}
 		abort(404);
 	}
-
 
 	/**
 	 * Remove the specified resource from storage.
@@ -325,31 +317,20 @@ class ForoController extends Controller {
 	}
 
 	/**
-	 * Display the resource from url.
-	 *
-	 * @param  String  $category
-	 * @param  String  $forum
-	 * @return Response
+	 * Get forum theme by url
+	 * @param $category
+	 * @param $theme
 	 */
-	public function showUrl($category, $forum)
+	public function showUrl($category, $theme)
 	{
-		$category = CategoriaForo::getCategory($category);
-		if(!$category instanceof CategoriaForo) {
-            App::abort(404);
+		$theme = Foro::getForum($theme);
+		if(!$theme instanceof Foro) {
+            abort(404);
 		}
 
-		$forum = Foro::getForum($forum);
-		if(!$forum instanceof Foro) {
-            App::abort(404);
-		}
+		$forum = Foro::getGlobalData();
+		$forum['forum'] = Foro::buildForum($theme);
 
-		if (Request::ajax()) {
-			return Response::json(Foro::buildForum($forum));
-		}
-
-		$data = Foro::getGlobalData();
-		$data['forum'] = $forum;
-
-		return View::make('public/forum/main', $data);
+		return view('layout.document.layout', compact('forum'));
 	}
 }

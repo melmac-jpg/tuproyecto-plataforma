@@ -67,6 +67,14 @@
 				"other {# páginas}",
 				"} de {total}"
 			]
+		},
+		"forum": {
+			"static": {
+				"related_themes_title": "Temas relacionados"
+			},
+			"category": {
+				"no_results": "No hay categorías"
+			}
 		}
 	},
 	"es-CO": {

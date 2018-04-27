@@ -7,7 +7,6 @@ import {
     getPaginator
 } from '@orange-marmalade/paginate-this';
 import { listConfig } from '@orange-marmalade/paginate-this/dist/lib/stateManagement';
-import semaphore from '@orange-marmalade/paginate-this/dist/lib/updateSemaphore';
 import { fetchCreator, storeCreator } from '../middleware/api';
 import { TypedError, actionCreators as errorActions } from './error-message';
 
@@ -159,6 +158,7 @@ function actionCreators(config) {
         loadEntries: (pageInfo) => (dispatch, getState) => {
             const { params:{ endpoint, loadTypes } } = listConfig(listId);
             let cancelFetch = stateMap[listId].pageParams.cancelFetch;
+
             // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
             const { page, pageSize, ...restQuery } = pageInfo.query;
             const { session } = getState();
