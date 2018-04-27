@@ -1,7 +1,7 @@
 // Styles for programs main
 // ------------------------
 %programs-main {
-	margin-top: rem-calc(20);
+	@include margin-item-top;
 
 	.content-programs-list {
 		padding: {

@@ -549,7 +549,12 @@ ul.settings-section-browse {
 				display: inline-block;
 				position: absolute;
 				right: 0px;
-				top: rem-calc(-1);
+				bottom: 0;
+
+				@media #{$tablet-up} {
+					top: rem-calc(-3);
+					bottom: auto;
+				}
 
 				> li{
 					.icon-circle, .icon-circle-o {

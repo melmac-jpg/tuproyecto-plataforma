@@ -27,6 +27,12 @@ a:focus {
 	opacity: 1;
 }
 
+.f-topbar-fixed {
+  @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+     padding-top: rem-calc(60) !important;
+  }
+}
+
 .highlight-search {
 	color: $sky-blue !important;
 	font-style: normal;
@@ -45,6 +51,7 @@ a:focus {
 		weight: 600;
 		size: $alert-font-size;
 	}
+	margin-top: rem-calc(20);
 	text-align: center;
 	color: $steel;
 

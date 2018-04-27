@@ -293,10 +293,6 @@ body {
 
 	@extend %app-errors !optional;
 
-	.no-results-filter {
-		margin-top: rem-calc(20);
-	}
-
 }
 
 /**
