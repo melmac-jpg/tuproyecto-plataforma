@@ -2,12 +2,17 @@
 import React from 'react';
 import { decorators } from '@orange-marmalade/paginate-this';
 import Misc, { strToNickname, imageDefault } from '../../helpers/misc';
-import { thumbs } from '../../helpers/states';
 import { Link } from 'react-router-dom';
+import { thumbs } from '../../helpers/states';
+import { formatMessage } from '../../init-app';
 import laroute from '../../helpers/laroute';
 import moment from 'moment';
 
-const ForumThemeItem = ({ record }) => (
+// app components
+import ForumItemActions from './forum-item-actions';
+import SpinnerLoader from '../spinner-loader';
+
+const ForumThemeItem = ({ record, listId, itemId, removing, updating }) => (
     <li className="separator">
         <div className="card-forum-info card-data-info">
             <ul className="inline-list-grid align-top no-spacing">
@@ -38,8 +43,16 @@ const ForumThemeItem = ({ record }) => (
                     </div>
                 </li>
             </ul>
+            <ForumItemActions id={`drop-theme-actions-${record.cod}`} listId={listId} itemId={itemId} />
+            { removing && <SpinnerLoader text={formatMessage('deleting_text')} /> }
+            { updating && <SpinnerLoader text={formatMessage('updating_text')} /> }
         </div>
     </li>
 );
+
+ForumThemeItem.defaultProps = {
+    updating: false,
+    removing: false
+};
 
 export default decorators.withRecordProps(ForumThemeItem)

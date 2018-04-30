@@ -30940,7 +30940,7 @@ ul.no-bullet ul.no-bullet {
   margin-left: 0; }
 /* line 214, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.no-bullet > li ul {
-  list-style: initial;
+  list-style: inherit;
   margin: initial; }
 
 /* line 223, ../../resources/assets/sass/material/module/_listitems.scss */
@@ -68987,14 +68987,17 @@ ul.format-countdown > li {
 #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content {
   padding-top: 0;
   padding-bottom: 0; }
-  /* line 13, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
-  #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content .card-forum-info:hover, #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content .card-forum-info:focus {
-    background-color: inherit; }
-/* line 20, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+  /* line 12, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+  #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content .card-forum-info {
+    position: relative; }
+    /* line 14, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+    #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content .card-forum-info:hover, #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content .card-forum-info:focus {
+      background-color: inherit; }
+/* line 21, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
 #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing {
   padding-top: 1.125rem;
   padding-bottom: 1.125rem; }
-  /* line 27, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+  /* line 28, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
   #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a:hover {
     text-decoration: none; }
 

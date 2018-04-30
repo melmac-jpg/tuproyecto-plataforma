@@ -405,63 +405,6 @@ class Foro extends Model {
 		return $response;
    	}
 
-  //  	/**
-	 // * Search forum.
-	 // */
-  //  	public static function search()
-  //  	{
-  //  		$posts = [];
-  //       $query = Foro::query();
-
-		// // Forum institution
-		// $query->join('core.foro_institucion', function($join) {
-		// 	$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
-		// 	->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-		// 	->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
-		// });
-
-		// // Private forum group
-		// $query->whereRaw('
-		// 	(CASE
-		// 		WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
-		// 			INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
-		// 			WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
-		// 		ELSE TRUE
-		// 	END)'
-		// );
-
-  //       if (Input::has('filter')) {
-  //       	$filter = Input::get('filter');
-  //        	// Get forums with tag filter
-  //        	$forumTags = TagForo::join('core.tag', 'tag_foro.codigo_tag', '=', 'tag.codigo_tag')
-  //    			->where('tag.texto_tag', 'ilike', '%'.$filter.'%')
-  //    			->select('tag_foro.codigo_foro')
-  //    			->get()->lists('codigo_foro');
-
-  //        	// Get filter forums
-  //           $query->where(function($query) use ($filter, $forumTags) {
-	 //         	$query->where('foro.titulo_foro', 'ilike', '%'.$filter.'%');
-	 //         	if(count($forumTags) > 0) {
-		//             $query->orWhere(function($query) use($forumTags) {
-	 //                 	$query->whereIn('foro.codigo_foro', $forumTags);
-		//             });
-		//         }
-  //           });
-
-  //       	$posts = $query->get();
-  //       }
-
-		// $forums = array();
-  //  		if(isset($posts)) {
-  //  			if(count($posts) > 0) {
-		// 		foreach ($posts as $post) {
-		// 			$forums[] = Foro::buildForum($post);
-		// 		}
-	 //   		}
-  //  		}
-  //  		return $forums;
-  //  	}
-
    	/**
 	 * Build forum.
 	 */
@@ -479,18 +422,18 @@ class Foro extends Model {
 		$object->fecha_apertura_foro = $forum->fecha_apertura_foro;
 		$object->hora_apertura_foro = $forum->hora_apertura_foro;
 		$object->time_ago = TuProyecto::timeAgo($forum->fecha_apertura_foro, $forum->hora_apertura_foro);
+
 		$object->nombre_usuario = $forum->nombre_usuario ?:$forum->usuario->nombre_usuario;
 		$object->imagen_usuario = $forum->usuario->imagen_usuario;
-		$object->ciudad_usuario = '';
-		if($forum->usuario->codigo_ciudad) {
-			$object->ciudad_usuario = $forum->usuario->ciudad->cityFormat();
-		}
 		$object->nickname_usuario = $forum->usuario->nickname_usuario;
 		$object->nickname = $forum->usuario->nickname();
 		$object->contador_comentario = $forum->institucion->contador_comentario?:0;
 		$object->contador_like = $forum->institucion->contador_like?:0;
-
 		$object->url_profile = $forum->usuario->getProfileUrl();
+		$object->ciudad_usuario = '';
+		if($forum->usuario->codigo_ciudad) {
+			$object->ciudad_usuario = $forum->usuario->ciudad->cityFormat();
+		}
 
 		$object->tags = $forum->tags()->get()->implode('texto_tag', ',');
 

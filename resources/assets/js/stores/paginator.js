@@ -86,7 +86,7 @@ function actionCreators(config) {
             if(time) {
                 return new Promise(resolve => {
                     setTimeout(() => {
-                        resolve( dispatch(pageActions.setFilters(states)) )
+                        resolve( dispatch(pageActions.resetFilters(states)) )
                     }, time);
                 });
             }

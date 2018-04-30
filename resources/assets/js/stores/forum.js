@@ -1,6 +1,6 @@
 // resources/assets/js/stores/forum.js
 import laroute from '../helpers/laroute.js';
-import { fetchCreator, storeCreator } from '../middleware/api';
+import { fetchCreator, storeCreator, updateCreator, deleteCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { TypedError, actionCreators as errorActions } from './error-message';
 import { createLike, createRecipeLikes } from './like';
@@ -83,6 +83,9 @@ export const actionTypes = {
     UPDATE_FORUM_REQUEST: '@@forum/UPDATE_FORUM_REQUEST',
     UPDATE_FORUM_SUCCESS: '@@forum/UPDATE_FORUM_SUCCESS',
     UPDATE_FORUM_FAILURE: '@@forum/UPDATE_FORUM_FAILURE',
+    REMOVE_FORUM_REQUEST: '@@forum/REMOVE_FORUM_REQUEST',
+    REMOVE_FORUM_SUCCESS: '@@forum/REMOVE_FORUM_SUCCESS',
+    REMOVE_FORUM_FAILURE: '@@forum/REMOVE_FORUM_FAILURE',
     FILL_FORUM: '@@forum/FILL_FORUM'
 };
 
@@ -122,30 +125,6 @@ export const actionCreators = {
             return data;
         });
     },
-    loadMoreCommented: pageInfo => dispatch => {
-        const { pageSize, ...restQuery } = pageInfo.query;
-
-        const fetchData = fetchCreator(
-            [
-                actionTypes.MORE_COMMENTED_FORUMS_REQUEST,
-                actionTypes.MORE_COMMENTED_FORUMS_SUCCESS,
-                actionTypes.MORE_COMMENTED_FORUMS_FAILURE
-            ],
-            params => laroute.route('api.foro.index', params),
-            cancelFetchMoreCommented
-        );
-
-        const promise = dispatch(fetchData({}, {
-            limit: pageSize,
-            ...( JSON.parse(JSON.stringify(restQuery)) )
-        }));
-
-        return promise.then(resp => ({
-            data: {
-                items: resp.data
-            }
-        }));
-    },
     storeForum: (nameForm, data = {}) => (dispatch, getState) => {
         const { form, session } = getState();
 
@@ -176,17 +155,17 @@ export const actionCreators = {
             throw err;
         });;
     },
-    updateForumToList: (nameForm, { itemId, ...restData }) => (dispatch, getState) => {
-        const pageActions = composables({ listId: itemId });
+    updateForumOfList: (nameForm, { itemId, listId=LIST_ID, foro, ...restData }) => (dispatch, getState) => {
+        const pageActions = composables({ listId });
         const { form, session } = getState();
 
         const sendData = { ...restData, ...form[nameForm] };
-        const endpoint = laroute.route('foro.update', { foro: restData.codigo_foro });
+        const endpoint = laroute.route('foro.update', { foro });
 
         const updateData = updateCreator([
-            actionTypes.UPDATE_FORUM_REQUEST,
-            actionTypes.UPDATE_FORUM_SUCCESS,
-            actionTypes.UPDATE_FORUM_FAILURE
+            actionType(actionTypes.UPDATE_FORUM_REQUEST, listId),
+            actionType(actionTypes.UPDATE_FORUM_SUCCESS, listId),
+            actionType(actionTypes.UPDATE_FORUM_FAILURE, listId)
         ], endpoint, true);
 
         const promise = dispatch(pageActions.updateAsync(
@@ -212,6 +191,56 @@ export const actionCreators = {
 
             return data;
         });
+    },
+    deleteForumOfList: ({ itemId, listId=LIST_ID, foro }) => (dispatch, getState) => {
+        const pageActions = composables({ listId: listId });
+        const { session } = getState();
+
+        const deleteData = deleteCreator([
+            actionType(actionTypes.REMOVE_FORUM_REQUEST, listId),
+            actionType(actionTypes.REMOVE_FORUM_SUCCESS, listId),
+            actionType(actionTypes.REMOVE_FORUM_FAILURE, listId)
+        ], params => laroute.route('foro.destroy', params));
+
+        const promise = dispatch(pageActions.removeAsync(
+            itemId,
+            dispatch(deleteData({ foro }, {_token: session.csrftoken})),
+            false
+        ));
+
+        promise.then(({ data }) => {
+            if(typeof data.success !== 'undefined' && !data.success) {
+                // set error message
+                const error = new TypedError(data.errors, { type: 'alert' });
+                dispatch(errorActions.errorMessage(error));
+
+                return error;
+            }
+        });
+    },
+    loadMoreCommented: pageInfo => dispatch => {
+        const { pageSize, ...restQuery } = pageInfo.query;
+
+        const fetchData = fetchCreator(
+            [
+                actionTypes.MORE_COMMENTED_FORUMS_REQUEST,
+                actionTypes.MORE_COMMENTED_FORUMS_SUCCESS,
+                actionTypes.MORE_COMMENTED_FORUMS_FAILURE
+            ],
+            params => laroute.route('api.foro.index', params),
+            cancelFetchMoreCommented
+        );
+
+        const promise = dispatch(fetchData({}, {
+            limit: pageSize,
+            ...( JSON.parse(JSON.stringify(restQuery)) )
+        }));
+
+        return promise.then(resp => ({
+            data: {
+                items: resp.data
+            }
+        }));
     }
 };
 

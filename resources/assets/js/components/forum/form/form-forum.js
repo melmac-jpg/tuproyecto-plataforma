@@ -24,17 +24,15 @@ class FormForum extends Component {
     }
 
     handleSubmit(e, edit, record) {
-        const { storeForum, history } = this.props;
+        const { storeForum, updateForumOfList, location, history } = this.props;
 
-        // if( edit && record ) {
-        //     return updateEntry(this.nodeForm.id, {
-        //         itemId: record.cod,
-        //         type: typeContent(getModule('forum')),
-        //         codigo_foro: record.codigoRecursoModulo,
-        //         codigo_muro: record.codigoMuro,
-        //         action: 'wall'
-        //     });
-        // }
+        if( edit && record ) {
+            return updateForumOfList(this.nodeForm.id, {
+                listId: location.state && location.state.listId,
+                itemId: record.cod,
+                foro: record.codigoForo
+            });
+        }
 
         storeForum(this.nodeForm.id).then(data => {
             if( !(data instanceof Error) ) {
@@ -137,7 +135,7 @@ class FormForum extends Component {
 
 FormForum.propTypes = {
     storeForum: PropTypes.func.isRequired,
-    // updateEntry: PropTypes.func.isRequired,
+    updateForumOfList: PropTypes.func,
     categoryUrl: PropTypes.string.isRequired,
     history: PropTypes.object.isRequired,
     forumCategories: PropTypes.arrayOf(
@@ -156,7 +154,9 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = dispatch => bindActionCreators({
-    storeForum : actionCreators.storeForum
+    storeForum : actionCreators.storeForum,
+    updateForumOfList : actionCreators.updateForumOfList,
+    loadRecord: (record) => actionCreators.loadForum(record.codigoForo, { type: 'encrypt' })
 }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(FormForum)

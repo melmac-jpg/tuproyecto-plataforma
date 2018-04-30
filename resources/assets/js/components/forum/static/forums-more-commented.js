@@ -71,7 +71,7 @@ const ForumsMoreCommented = ({ location, results, isLoading }) => (
         </NoSSR>
         <div className="panel-action">
             <ul className="inline-list-grid align-center text-sm">
-                <NavLink to={{ pathname: `${location.pathname}/`, search: '?filterBy=more-commented' }}>Ver más</NavLink>
+                <NavLink to={{ pathname: `${location.pathname}`, search: '?filterBy=more-commented' }}>Ver más</NavLink>
             </ul>
         </div>
     </div>

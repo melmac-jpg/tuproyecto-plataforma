@@ -17,7 +17,8 @@ const PublishingForum = ({ match, location, history, ownerData }) => {
     );
     const isPublishing = !!(
         location.state &&
-        location.state.publish
+        (location.state.publish ||
+         location.state.edit)
     );
 
     const availablePublish = ownerData.usuarioVerificado;

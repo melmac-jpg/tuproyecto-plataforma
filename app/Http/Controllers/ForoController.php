@@ -311,9 +311,39 @@ class ForoController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
-		//
+		if ($request->ajax()) {
+			DB::beginTransaction();
+
+			list($codigo_foro) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_foro || !is_numeric($codigo_foro)) {
+				abort(403);
+	 		}
+
+			try {
+				$forum = Foro::find($codigo_foro);
+				if(!$forum instanceof Foro) {
+					throw new \Exception("Error deleting forum theme");
+				}
+				if(Auth::user()->codigo_usuario == $forum->codigo_usuario){
+					// Set removed state
+					ForoInstitucion::where('codigo_foro', '=', $forum->codigo_foro)
+						->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					DB::commit();
+				}else {
+					DB::rollback();
+				}
+				return response()->json(['success' => true]);
+			}catch (\Exception $e) {
+				DB::rollback();
+				Log::error($e->getMessage());
+	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		App::abort(404);
 	}
 
 	/**
