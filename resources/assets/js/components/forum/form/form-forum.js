@@ -34,7 +34,7 @@ class FormForum extends Component {
         if( edit && record ) {
             return updateForumOfList(this.nodeForm.id, {
                 listId: location.state && location.state.listId,
-                itemId: record.cod,
+                itemId: location.state && location.state.itemId,
                 foro: record.codigoForo
             });
         }
