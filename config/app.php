@@ -112,13 +112,11 @@ return [
 		/*
 		 * Laravel Framework Service Providers...
 		 */
-		Illuminate\Foundation\Providers\ArtisanServiceProvider::class,
 		Illuminate\Auth\AuthServiceProvider::class,
 		Illuminate\Broadcasting\BroadcastServiceProvider::class,
 		Illuminate\Bus\BusServiceProvider::class,
 		Illuminate\Cache\CacheServiceProvider::class,
 		Illuminate\Foundation\Providers\ConsoleSupportServiceProvider::class,
-		Illuminate\Routing\ControllerServiceProvider::class,
 		Illuminate\Cookie\CookieServiceProvider::class,
 		Illuminate\Database\DatabaseServiceProvider::class,
 		Illuminate\Encryption\EncryptionServiceProvider::class,
@@ -135,7 +133,6 @@ return [
 		Illuminate\Translation\TranslationServiceProvider::class,
 		Illuminate\Validation\ValidationServiceProvider::class,
 		Illuminate\View\ViewServiceProvider::class,
-		Illuminate\Html\HtmlServiceProvider::class,
 
 		/*
 		 * Application Service Providers...
@@ -147,6 +144,7 @@ return [
 		App\Providers\ValidationServiceProvider::class,
 		App\Providers\PasswordResetServiceProvider::class,
 
+		Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
 		Lord\Laroute\LarouteServiceProvider::class,
@@ -205,8 +203,8 @@ return [
 		'URL'       => Illuminate\Support\Facades\URL::class,
 		'Validator' => Illuminate\Support\Facades\Validator::class,
 		'View'      => Illuminate\Support\Facades\View::class,
-		'Form'      => Illuminate\Html\FormFacade::class,
-		'HTML'      => Illuminate\Html\HtmlFacade::class,
+		'Form' 		=> Collective\Html\FormFacade::class,
+		'HTML' 		=> Collective\Html\HtmlFacade::class,
 		'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 		'Image'     => Intervention\Image\Facades\Image::class,
 		'AWS'       => Aws\Laravel\AwsFacade::class,

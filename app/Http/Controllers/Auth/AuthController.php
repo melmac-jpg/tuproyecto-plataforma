@@ -29,8 +29,6 @@ class AuthController extends Controller
     use AuthenticatesAndRegistersUsers, ThrottlesLogins;
 
     protected $username = 'correo_electronico';
-
-    protected $loginPath = 'login';
    
     protected $maxLoginAttempts = 3;
    
@@ -50,65 +48,65 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function postLogin(Request $request)
-    {        
-        // Validate data
-        $this->validate($request, [
-            $this->loginUsername() => 'required', 'password' => 'required',
-            'g-recaptcha-response' => 'required|recaptcha'
-        ]);
+    // public function postLogin(Request $request)
+    // {        
+        // // Validate data
+        // $this->validate($request, [
+        //     $this->loginUsername() => 'required', 'password' => 'required',
+        //     'g-recaptcha-response' => 'required|recaptcha'
+        // ]);
 
-        // Validate user
-        $user = Usuario::getUserMail($request->get( $this->loginUsername() ));
-        if(!$user instanceof Usuario) {
-            return redirect($this->loginPath())
-                ->withInput($request->only($this->loginUsername(), 'remember'))
-                ->withErrors([
-                    $this->loginUsername() => transtp('auth.user')
-                ]);
-        }
+        // // Validate user
+        // $user = Usuario::getUserMail($request->get( $this->loginUsername() ));
+        // if(!$user instanceof Usuario) {
+        //     return redirect($this->loginPath())
+        //         ->withInput($request->only($this->loginUsername(), 'remember'))
+        //         ->withErrors([
+        //             $this->loginUsername() => transtp('auth.user')
+        //         ]);
+        // }
 
-        // If the class is using the ThrottlesLogins trait, we can automatically throttle
-        // the login attempts for this application. We'll key this by the username and
-        // the IP address of the client making these requests into this application.
-        $throttles = $this->isUsingThrottlesLoginsTrait();
+        // // If the class is using the ThrottlesLogins trait, we can automatically throttle
+        // // the login attempts for this application. We'll key this by the username and
+        // // the IP address of the client making these requests into this application.
+        // $throttles = $this->isUsingThrottlesLoginsTrait();
 
-        if ($throttles && $this->hasTooManyLoginAttempts($request)) {
-            return $this->sendLockoutResponse($request);
-        }
+        // if ($throttles && $this->hasTooManyLoginAttempts($request)) {
+        //     return $this->sendLockoutResponse($request);
+        // }
 
-        $credentials = $this->getCredentials($request);
+        // $credentials = $this->getCredentials($request);
 
-        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-        if($userInstitution instanceof UsuarioInstitucion) {
+        // $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        // if($userInstitution instanceof UsuarioInstitucion) {
 
-            // Validate state user
-            if( in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
-                return redirect($this->loginPath())
-                    ->withInput($request->only($this->loginUsername(), 'remember'))
-                    ->withErrors([
-                        $this->loginUsername() => trans('auth.locked')
-                    ]);
-            }
+        //     // Validate state user
+        //     if( in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
+        //         return redirect($this->loginPath())
+        //             ->withInput($request->only($this->loginUsername(), 'remember'))
+        //             ->withErrors([
+        //                 $this->loginUsername() => trans('auth.locked')
+        //             ]);
+        //     }
 
-            if (Auth::attempt($credentials, $request->has('remember'))) {
-                return $this->handleUserWasAuthenticated($request, $throttles);
-            }
+        //     if (Auth::attempt($credentials, $request->has('remember'))) {
+        //         return $this->handleUserWasAuthenticated($request, $throttles);
+        //     }
 
-            // If the login attempt was unsuccessful we will increment the number of attempts
-            // to login and redirect the user back to the login form. Of course, when this
-            // user surpasses their maximum number of attempts they will get locked out.
-            if ($throttles) {
-                $this->incrementLoginAttempts($request);
-            }
-        }
+        //     // If the login attempt was unsuccessful we will increment the number of attempts
+        //     // to login and redirect the user back to the login form. Of course, when this
+        //     // user surpasses their maximum number of attempts they will get locked out.
+        //     if ($throttles) {
+        //         $this->incrementLoginAttempts($request);
+        //     }
+        // }
                     
-        return redirect($this->loginPath())
-            ->withInput($request->only($this->loginUsername(), 'remember'))
-            ->withErrors([
-                $this->loginUsername() => $this->getFailedLoginMessage(),
-            ]);
-    }
+        // return redirect($this->loginPath())
+        //     ->withInput($request->only($this->loginUsername(), 'remember'))
+        //     ->withErrors([
+        //         $this->loginUsername() => $this->getFailedLoginMessage(),
+        //     ]);
+    // }
 
     /**
      * Get the post register / login redirect path.
