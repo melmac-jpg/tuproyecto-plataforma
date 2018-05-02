@@ -68,7 +68,9 @@
                     'discusion.gestion': 11,
                     'discusion.comentario': 12,
                     'producto.gestion': 13,
-                    'convocatoria.gestion': 14
+                    'convocatoria.gestion': 14,
+                    'eventos.gestion': 15,
+                    'aprende.gestion': 16
                 };
 
                 return resourceType[resource];

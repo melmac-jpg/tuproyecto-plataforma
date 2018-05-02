@@ -126,7 +126,7 @@ $font-family-sans-serif: Arial, "Helvetica Neue", Helvetica, Roboto, sans-serif;
 
 // We use these to control various global styles
 $body-bg: $bgcolor-main-wrap;//$white;
-$body-font-color: $tuatara;
+$body-font-color: $oil;
 $body-font-family: $font-family-sanfrancisco;//$font-family-sans-serif;
 $body-font-weight: 300;//$font-weight-normal;
 // $body-font-style: normal;
@@ -279,7 +279,7 @@ $anchor-font-color-hover: $link-hover-color;//scale-color($primary-color, $light
 // We use these to style the <hr> element
 // $hr-border-width: 1px;
 // $hr-border-style: solid;
-$hr-border-color: $smoke;
+$hr-border-color: $gray-lighter-alt;
 $hr-margin: rem-calc(20);
 
 // We use these to style lists
@@ -1176,9 +1176,9 @@ $side-nav-link-color-active: $white;
 $side-nav-link-color-hover: $white;
 $side-nav-link-bg-hover: $sky-blue;//hsla(0, 0, 0, 0.025);
 // $side-nav-link-margin: 0;
-// $side-nav-link-padding: rem-calc(7 14);
+$side-nav-link-padding: rem-calc(5 14);
 $side-nav-font-size: rem-calc(14);
-$side-nav-font-weight: 300;
+$side-nav-font-weight: $font-weight-lighter;
 $side-nav-font-weight-active: $font-weight-lighter;
 // $side-nav-font-family: $body-font-family;
 // $side-nav-font-family-active: $side-nav-font-family;

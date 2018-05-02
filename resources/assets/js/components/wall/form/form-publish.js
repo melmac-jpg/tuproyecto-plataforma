@@ -19,7 +19,7 @@ import {
 
 // app components
 import Form from '../../containers/form';
-import TopFormPublish from './top-form-publish';
+import TopFormPublish from '../../top-form-publish';
 import SpinnerLoader from '../../spinner-loader';
 
 class FormPublish extends Component {
@@ -173,7 +173,7 @@ class FormPublish extends Component {
                 passRecord = this.props.loadEvent(record.codigoRecursoModulo);
             }
             if( this.props.type === typeContent(getModule('forum'))  ) {
-                passRecord = this.props.loadForum(record.codigoRecursoModulo);
+                passRecord = this.props.loadForum(record.codigoRecursoModulo, { type: 'encrypt' });
             }
 
             passRecord.then(data => {
@@ -186,7 +186,7 @@ class FormPublish extends Component {
     }
 
     render() {
-        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, editing, loadEvent, loadForum, ...props } = this.props;
+        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, isEditing, loadEvent, loadForum, ...props } = this.props;
 
         const passProps = {
             ...props,
@@ -242,7 +242,7 @@ class FormPublish extends Component {
                         </ul>
                     </div>
                 </div>
-                { (isAdding || editing) && <SpinnerLoader /> }
+                { (isAdding || isEditing) && <SpinnerLoader /> }
             </Form>
         );
     }
@@ -268,8 +268,9 @@ FormPublish.propTypes = {
     onClose: PropTypes.func,
     type: PropTypes.string,
     isAdding: PropTypes.bool,
-    editing: PropTypes.bool,
-    loadEvent: PropTypes.func
+    isEditing: PropTypes.bool,
+    loadEvent: PropTypes.func,
+    loadForum: PropTypes.func
 };
 
 FormPublish.defaultProps = {
@@ -279,8 +280,9 @@ FormPublish.defaultProps = {
     channels: [],
     type: '',
     isAdding: false,
-    editing: false,
-    loadEvent: () => {}
+    isEditing: false,
+    loadEvent: () => {},
+    loadForum: () => {},
 };
 
 FormPublish.contextTypes = {
@@ -291,7 +293,7 @@ const mapStateToProps = (state, ownProps) => ({
     ownerData: state.session.user,
     channels: state.channel.channels,
     isAdding: state.recipeEntries.get('isAdding'),
-    editing: (ownProps.location.state &&
+    isEditing: (ownProps.location.state &&
         ownProps.location.state.itemId &&
         ownProps.location.state.listId) ?
         isUpdating(state, ownProps.location.state.listId, ownProps.location.state.itemId) : false

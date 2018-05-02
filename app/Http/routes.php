@@ -198,15 +198,12 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
+
+Route::resource('foro', 'ForoController', ['only' => ['index','show','store','update','destroy']]);
 Route::group(['prefix' => 'foro'], function()
 {
-	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
-	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
-	Route::resource('tag', 'TagForoController', ['only' => ['index']]);
-
-	Route::get('{category}/{theme}', array('as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl'));
+	Route::get('{category}/{theme}', ['as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl']);
 });
-Route::resource('foro', 'ForoController', ['only' => ['index','store','show','update']]);
 
 /*
 | Prefix Project
@@ -509,7 +506,7 @@ Route::group(['prefix' => 'api'], function() {
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
 	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
-	Route::resource('foro', 'Api\ForoController', ['only' => ['index']]);
+	Route::resource('foro', 'Api\ForoController', ['only' => ['index','show']]);
 });
 
 /*

@@ -3,6 +3,15 @@
 // Styles list items
 // ----------------------
 
+// Table of Contents
+//
+// a. Style for list items inline
+// b. Style for list icon browse
+// c. Style list as grid
+// d. Style for list' items type
+// 01. Styles for list and content
+// 02. Styles for lists
+
 //
 // @variables
 //
@@ -25,6 +34,9 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	padding: $padding;
 	@include redefine-padding-gb( $padding-item );
 
+	&.no-border-spacing { padding: 0; }
+	&.no-spacing { @include redefine-padding-gb(0 0); }
+
 	@media #{$mobile-only} {
 		padding-top: 0;
 	}
@@ -36,12 +48,13 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @param $box-shadow
 //
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ) {
-	float: left;
+	// float: left;
 	width: 100%;
 	height: 100%;
 	background-color: $bg;
 	// overflow: hidden;
 	@include box-shadow($box-shadow);
+	@include clearfix;
 
 	img {
 		width: 100%;
@@ -199,13 +212,14 @@ ul.no-bullet {
 
 	> li {
 		ul {
-			list-style: initial;
+			list-style: inherit;
+			margin: initial;
 		}
 	}
 }
 
-// Style for list items inline
-// ---------------------------
+// a. Style for list items inline
+// ------------------------------
 ul.inline-list-items {
 	margin: 0px;
 	list-style: outside none none;
@@ -224,8 +238,8 @@ ul.inline-list-items {
 	}
 }
 
-// Style for list icon browse
-// ---------------------------
+// b. Style for list icon browse
+// -----------------------------
 ul.list-icons-browse {
 	margin: 0px;
 	list-style: outside none none;
@@ -243,11 +257,20 @@ ul.list-icons-browse {
 	}
 }
 
-// style list as grid
-// ------------------
+// c. Style list as grid
+// ---------------------
 ul.inline-list-grid {
 	@include base-list-grid;
 }
+
+// browse items settings
+ul.settings-section-browse {
+	@include base-list-grid;
+	margin: rem-calc(20 0);
+}
+
+// d. Style for list' items type
+// -----------------------------
 
 // list with separator
 .list-separator {
@@ -257,6 +280,10 @@ ul.inline-list-grid {
 	> li {
 		padding: rem-calc(12 0);
 		border-bottom: 1px solid $hr-border-color;
+
+		&:last-of-type {
+			border-bottom: 0px;
+		}
 
 		.content-close {
 			top: auto;
@@ -281,7 +308,6 @@ ul.inline-list-grid {
 		}
 	}
 }
-
 // list info data
 ul.list-info-data {
 	> li {
@@ -295,24 +321,16 @@ ul.list-info-data {
 	}
 }
 
-// browse items settings
-ul.settings-section-browse {
-	@include base-list-grid;
-	margin: rem-calc(20 0);
-}
-
-// ===========================
-// Styles for list and content
-// ===========================
+// ===============================
+// 01. Styles for list and content
+// ===============================
 .content-data-list {
-
 	// .columns, [class*="column"] {
 	// 	position: static;
 	// }
 
 	// styles for mask browse list
 	ul.browse-list-mask {
-
 		@include browse-list-base;
 
 		.item-mask-list, .item-wrap-list {
@@ -549,7 +567,12 @@ ul.settings-section-browse {
 				display: inline-block;
 				position: absolute;
 				right: 0px;
-				top: rem-calc(-1);
+				bottom: 0;
+
+				@media #{$tablet-up} {
+					top: rem-calc(-3);
+					bottom: auto;
+				}
 
 				> li{
 					.icon-circle, .icon-circle-o {
@@ -1020,7 +1043,6 @@ ul.settings-section-browse {
 
 	// styles for user card browse list
   ul.browse-list-carduser {
-
 		@include browse-list-base;
 
 		.item-carduser-list, .item-wrap-list {
@@ -1258,8 +1280,9 @@ ul.settings-section-browse {
   }
 }
 
-// Styles for list
-// ---------------
+// ====================
+// 02. Styles for lists
+// ====================
 // chip list
 ul.list-chip-info {
 	margin: rem-calc(10 0 10);

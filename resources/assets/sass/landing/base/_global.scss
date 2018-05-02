@@ -44,7 +44,7 @@
 }
 
 @media #{$small-only}, #{$mobile-only} {
-		.block-vpadding-top {
+	.block-vpadding-top {
 		padding-top: rem-calc(30);
 	}
 	.block-vpadding-bottom {

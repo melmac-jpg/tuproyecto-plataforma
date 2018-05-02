@@ -31,21 +31,21 @@
 							      	<li class="has-dropdown item-list">
 							        	<a href="#">Productos</a>
 							        	<ul class="dropdown copo-menu-dropdown">
-								          	<li>
+								          	{{-- <li>
 								          		<a href="#">SelecTrain</a>
 								          	</li>
 								          	<li>
 								          		<a href="#">VentureManager</a>
-								          	</li>
+								          	</li> --}}
 								          	<li>
 								          		<a href="#">Emprendimiento</a>
 								          	</li>
-								          	<li>
+								          	{{-- <li>
 								          		<a href="#">Innovación</a>
 								          	</li>
 								          	<li>
 								          		<a href="#">Intranet</a>
-								          	</li>
+								          	</li> --}}
 							        	</ul>
 							      	</li>
 							      	<li class="item-list">

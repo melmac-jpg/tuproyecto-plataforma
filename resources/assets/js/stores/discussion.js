@@ -23,9 +23,8 @@ const stateMap = {};
 export const LIST_ID = 'recipeDiscussions';
 
 // ----------------
-// function helpers
+// helper functions
 // ----------------
-
 const dynamicName = `_${namedContent(getResource('discusion.gestion'), true)}`
 
 /**

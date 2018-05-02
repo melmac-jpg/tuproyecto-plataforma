@@ -9,12 +9,7 @@
 	}
 
 	#content-create-entity-form {
-		@media #{$mobile-only} {
-			margin-top: rem-calc(10);
-		}
-		@media #{$tablet-up} {
-			margin-top: rem-calc(20);
-		}
+		@include margin-item-top;
 	}
 
 	ul.project-creator-list {

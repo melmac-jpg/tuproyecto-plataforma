@@ -1,34 +1,40 @@
 // resources/assets/js/components/decorators/controlListState.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
+import { List, Set } from 'immutable';
 import { isEqual } from 'lodash';
 
 export default function controlListState(WrapperList) {
     class WrapList extends Component {
+        constructor(props) {
+            super(props);
 
-        componentWillMount() {
-            const { listActions, filterData, filterValue } = this.props;
-
-            if(typeof filterData === 'object') {
-                listActions.showByStates(filterData);
-            }else if( filterData && filterValue ) {
-                listActions.showByState(filterData, filterValue);
-            }
+            // refresh results
+            this.refreshResults(props);
         }
 
         componentWillReceiveProps(nextProps) {
-            const { listActions, filterData, filterValue } = this.props;
+            const { filterData, filterValue } = this.props;
 
             if(
                 !isEqual(filterData, nextProps.filterData) ||
                 filterValue !== nextProps.filterValue
             ) {
-                if(typeof filterData === 'object') {
-                    listActions.showByStates(filterData, 100);
-                }else if( filterData && filterValue ) {
-                    listActions.showByState(filterData, filterValue, 100);
+                this.refreshResults(nextProps, 100);
+            }
+        }
+
+        refreshResults(props, timeout = 0) {
+            const { listActions, filterData, filterValue, resetStates } = props;
+
+            if(typeof filterData === 'object') {
+                if(resetStates) {
+                    listActions.showByResetStates(filterData, timeout);
+                }else {
+                    listActions.showByStates(filterData, timeout);
                 }
+            }else if( filterData && filterValue ) {
+                listActions.showByState(filterData, filterValue, timeout);
             }
         }
 
@@ -59,12 +65,17 @@ export default function controlListState(WrapperList) {
         listId: PropTypes.string.isRequired,
         listActions: PropTypes.shape({
             showByState: PropTypes.func,
-            showByStates: PropTypes.func
+            showByStates: PropTypes.func,
+            showByResetStates: PropTypes.func
         }),
         results: PropTypes.arrayOf(PropTypes.object),
-        ids: PropTypes.instanceOf(List).isRequired,
+        ids: PropTypes.oneOfType([
+            PropTypes.instanceOf(List),
+            PropTypes.instanceOf(Set)
+        ]).isRequired,
         isLoading: PropTypes.bool,
         isAdding: PropTypes.bool,
+        resetStates: PropTypes.bool,
         shouldUpdate: PropTypes.func
     };
 
@@ -76,6 +87,7 @@ export default function controlListState(WrapperList) {
         results: [],
         isLoading: false,
         isAdding: false,
+        resetStates: false,
         shouldUpdate: () => false
     };
 

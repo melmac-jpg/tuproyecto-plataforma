@@ -60,7 +60,7 @@ class EntryActions extends Component {
     }
 
     render() {
-        const { record, removing, updating, itemId, listId, deleteEntry, match, history, location, ...props } = this.props;
+        const { record, removing, updating, itemId, listId, deleteEntry, match, history, location, staticContext, ...props } = this.props;
 
         const currentChannel = (location.state && location.state.channel) || 'general';
 

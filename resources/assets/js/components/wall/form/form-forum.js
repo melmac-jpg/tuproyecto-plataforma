@@ -141,6 +141,9 @@ const mapStateToProps = state => ({
     forumCategories: state.forum.categories
 });
 
-const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
+const mapDispatchToProps = dispatch => bindActionCreators({
+    storeEntry: actionCreators.storeEntry,
+    updateEntry: actionCreators.updateEntry
+}, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(FormForum)

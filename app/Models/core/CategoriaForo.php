@@ -17,11 +17,11 @@ class CategoriaForo extends Model {
 
    	protected $primaryKey = 'codigo_categoria_foro';
 
-	public static function getForumCategory($category) {
-    	switch ($category) :
-        case 'faq': return 7;
-			default: return 'Not category identified';
-		endswitch;
+    public static function getForumCategory($category) {
+        switch ($category) :
+            case 'faq': return 7;
+            default: return 'Not category identified';
+        endswitch;
     }
 
    	public static function getCategory($category)
@@ -37,7 +37,7 @@ class CategoriaForo extends Model {
     public static function getForumCategories()
     {
     	return CategoriaForo::where('codigo_estado', Estado::getState('active'))
-    		->select('codigo_categoria_foro', 'nombre_categoria_foro')
+    		->select('codigo_categoria_foro', 'nombre_categoria_foro', 'url_categoria_foro')
         	->whereNotIn('codigo_categoria_foro', [CategoriaForo::getForumCategory('faq')])
     		->get();
     }

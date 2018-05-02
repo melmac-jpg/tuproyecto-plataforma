@@ -283,7 +283,6 @@ body {
 	* Styles for register user
 	* ==============================
 	*/
-
 	#registration-user-wrapper {
 		@extend %registration-process-main !optional;
 		@extend %registration-mail-confirmation !optional;
@@ -291,12 +290,16 @@ body {
 		@extend %registration-community-channels !optional;
 	}
 
-	@extend %app-errors !optional;
-
-	.no-results-filter {
-		margin-top: rem-calc(20);
+	/**
+	* ================
+	* Styles for forum
+	*/
+	#forum-wrapper {
+		@extend %forum-main !optional;
+		@extend %forum-browse !optional;
 	}
 
+	@extend %app-errors !optional;
 }
 
 /**

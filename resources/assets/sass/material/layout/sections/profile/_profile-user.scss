@@ -145,10 +145,9 @@
 	// content profile
 	#user-profile-content {
 
-		#user-data, #user-contacts {
-			margin-top: rem-calc(20);
+		#user-data, #user-contacts, #user-calendar, #user-preferences {
+			@include margin-item-top;
 		}
-
 
 		.content-data-list {
 			ul.browse-list-mask {

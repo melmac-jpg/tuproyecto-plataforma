@@ -34,7 +34,7 @@ const DiscussionCommentItem = ({ record, ...props }) => {
 
     return(
         <article className="user-comment">
-            <ul className="inline-list-grid align-top">
+            <ul className="inline-list-grid align-top no-spacing">
                 <li className="has-image">
                     <a href={Misc.urlFull(record.urlProfile)} className="rounded-thumb no-outline" title={record.nombreUsuario}>
                         <img src={record.imagenUsuario} alt={Misc.strToNickname(record.nicknameUsuario)} className="rounded-img size25" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
