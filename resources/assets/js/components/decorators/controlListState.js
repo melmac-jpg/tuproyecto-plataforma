@@ -25,10 +25,14 @@ export default function controlListState(WrapperList) {
         }
 
         refreshResults(props, timeout = 0) {
-            const { listActions, filterData, filterValue } = props;
+            const { listActions, filterData, filterValue, resetStates } = props;
 
             if(typeof filterData === 'object') {
-                listActions.showByStates(filterData, timeout);
+                if(resetStates) {
+                    listActions.showByResetStates(filterData, timeout);
+                }else {
+                    listActions.showByStates(filterData, timeout);
+                }
             }else if( filterData && filterValue ) {
                 listActions.showByState(filterData, filterValue, timeout);
             }
@@ -61,7 +65,8 @@ export default function controlListState(WrapperList) {
         listId: PropTypes.string.isRequired,
         listActions: PropTypes.shape({
             showByState: PropTypes.func,
-            showByStates: PropTypes.func
+            showByStates: PropTypes.func,
+            showByResetStates: PropTypes.func
         }),
         results: PropTypes.arrayOf(PropTypes.object),
         ids: PropTypes.oneOfType([
@@ -70,6 +75,7 @@ export default function controlListState(WrapperList) {
         ]).isRequired,
         isLoading: PropTypes.bool,
         isAdding: PropTypes.bool,
+        resetStates: PropTypes.bool,
         shouldUpdate: PropTypes.func
     };
 
@@ -81,6 +87,7 @@ export default function controlListState(WrapperList) {
         results: [],
         isLoading: false,
         isAdding: false,
+        resetStates: false,
         shouldUpdate: () => false
     };
 

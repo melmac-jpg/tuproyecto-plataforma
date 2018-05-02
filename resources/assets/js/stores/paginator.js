@@ -80,7 +80,19 @@ function actionCreators(config) {
             return dispatch(pageActions.setFilter(state, value || undefined));
         },
         loadByStates: (states, time = 0) => (dispatch) => {
+            dispatch(pageActions.resetResults([]));
 
+            if(time) {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve( dispatch(pageActions.setFilters(states)) )
+                    }, time);
+                });
+            }
+
+            return dispatch(pageActions.setFilters(states));
+        },
+        loadByResetStates: (states, time = 0) => (dispatch) => {
             dispatch(pageActions.resetResults([]));
 
             if(time) {
@@ -220,6 +232,12 @@ function actionCreators(config) {
             if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
 
             return dispatch(_actionCreators.loadByStates(states, time));
+        },
+        showByResetStates: (states, time = 0) => (dispatch) => {
+            const { cancelFetch } = stateMap[listId].pageParams;
+            if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
+
+            return dispatch(_actionCreators.loadByResetStates(states, time));
         }
     };
 

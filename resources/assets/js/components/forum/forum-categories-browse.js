@@ -27,33 +27,15 @@ class ForumCategoriesBrowse extends Component {
     constructor(props) {
         super(props);
 
-        // initialize state
-        this.state = {
-            wasRendered: false
-        }
-
-        dynamicRecipeForums(props.categories);
-    }
-
-    // componentWillMount() {
-    //     if(!this.state.wasRendered) {
-    //         dynamicRecipeForums(this.props.categories);
-    //     }
-    // }
-
-    componentDidMount() {
-        // create dynamic forum recipes for each category
-        // this.setState({ wasRendered: true });
+        dynamicRecipeForums(props.categories, { replace:true });
     }
 
     shouldComponentUpdate(nextProps, nextState) {
-        return (nextProps.categories !== this.props.categories ||
-                nextState.wasRendered !== this.state.wasRendered);
+        return (nextProps.categories !== this.props.categories);
     }
 
     render() {
         const { categories } = this.props;
-        const { wasRendered } = this.state;
 
         return(
             <dl id="forum-categories-browse">

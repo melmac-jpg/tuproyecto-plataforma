@@ -126895,11 +126895,16 @@ function controlListState(WrapperList) {
                 var timeout = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
                 var listActions = props.listActions,
                     filterData = props.filterData,
-                    filterValue = props.filterValue;
+                    filterValue = props.filterValue,
+                    resetStates = props.resetStates;
 
 
                 if ((typeof filterData === 'undefined' ? 'undefined' : _typeof(filterData)) === 'object') {
-                    listActions.showByStates(filterData, timeout);
+                    if (resetStates) {
+                        listActions.showByResetStates(filterData, timeout);
+                    } else {
+                        listActions.showByStates(filterData, timeout);
+                    }
                 } else if (filterData && filterValue) {
                     listActions.showByState(filterData, filterValue, timeout);
                 }
@@ -126936,12 +126941,14 @@ function controlListState(WrapperList) {
         listId: _propTypes2.default.string.isRequired,
         listActions: _propTypes2.default.shape({
             showByState: _propTypes2.default.func,
-            showByStates: _propTypes2.default.func
+            showByStates: _propTypes2.default.func,
+            showByResetStates: _propTypes2.default.func
         }),
         results: _propTypes2.default.arrayOf(_propTypes2.default.object),
         ids: _propTypes2.default.oneOfType([_propTypes2.default.instanceOf(_immutable.List), _propTypes2.default.instanceOf(_immutable.Set)]).isRequired,
         isLoading: _propTypes2.default.bool,
         isAdding: _propTypes2.default.bool,
+        resetStates: _propTypes2.default.bool,
         shouldUpdate: _propTypes2.default.func
     };
 
@@ -126953,6 +126960,7 @@ function controlListState(WrapperList) {
         results: [],
         isLoading: false,
         isAdding: false,
+        resetStates: false,
         shouldUpdate: function shouldUpdate() {
             return false;
         }
@@ -128398,9 +128406,14 @@ var FormForum = function (_Component) {
     function FormForum(props) {
         _classCallCheck(this, FormForum);
 
-        // bind event handlers
+        // initial state
         var _this = _possibleConstructorReturn(this, (FormForum.__proto__ || Object.getPrototypeOf(FormForum)).call(this, props));
 
+        _this.state = {
+            isAdding: false
+        };
+
+        // bind event handlers
         _this.handleSubmit = _this.handleSubmit.bind(_this);
         return _this;
     }
@@ -128408,6 +128421,8 @@ var FormForum = function (_Component) {
     _createClass(FormForum, [{
         key: 'handleSubmit',
         value: function handleSubmit(e, edit, record) {
+            var _this2 = this;
+
             var _props = this.props,
                 storeForum = _props.storeForum,
                 updateForumOfList = _props.updateForumOfList,
@@ -128423,28 +128438,36 @@ var FormForum = function (_Component) {
                 });
             }
 
+            this.setState({ isAdding: true });
             storeForum(this.nodeForm.id).then(function (data) {
+                _this2.setState({ isAdding: false });
+
                 if (!(data instanceof Error)) {
                     history.push('/foro/' + data.urlCategoriaForo + '/' + data.urlForo);
                 }
 
                 return data;
+            }).catch(function (err) {
+                return _this2.setState({ isAdding: false });
             });
         }
     }, {
         key: 'render',
         value: function render() {
-            var _this2 = this;
+            var _this3 = this;
 
             var rest = _objectWithoutProperties(this.props, []);
 
+            var isAdding = this.state.isAdding;
+
+
             var currentCaregory = this.props.forumCategories.find(function (c) {
-                return c.urlCategoriaForo === _this2.props.categoryUrl;
+                return c.urlCategoriaForo === _this3.props.categoryUrl;
             });
 
             return _react2.default.createElement(_formPublish2.default, _extends({ id: 'form_publish_forum', onSubmit: this.handleSubmit, formRef: function formRef(node) {
-                    _this2.nodeForm = node;
-                } }, rest, { render: function render(props) {
+                    _this3.nodeForm = node;
+                }, isAdding: isAdding }, rest, { render: function render(props) {
                     return _react2.default.createElement(
                         'div',
                         null,
@@ -128637,39 +128660,21 @@ var ForumCategoriesBrowse = function (_Component) {
     function ForumCategoriesBrowse(props) {
         _classCallCheck(this, ForumCategoriesBrowse);
 
-        // initialize state
         var _this = _possibleConstructorReturn(this, (ForumCategoriesBrowse.__proto__ || Object.getPrototypeOf(ForumCategoriesBrowse)).call(this, props));
 
-        _this.state = {
-            wasRendered: false
-        };
-
-        (0, _forum.dynamicRecipes)(props.categories);
+        (0, _forum.dynamicRecipes)(props.categories, { replace: true });
         return _this;
     }
 
-    // componentWillMount() {
-    //     if(!this.state.wasRendered) {
-    //         dynamicRecipeForums(this.props.categories);
-    //     }
-    // }
-
     _createClass(ForumCategoriesBrowse, [{
-        key: 'componentDidMount',
-        value: function componentDidMount() {
-            // create dynamic forum recipes for each category
-            // this.setState({ wasRendered: true });
-        }
-    }, {
         key: 'shouldComponentUpdate',
         value: function shouldComponentUpdate(nextProps, nextState) {
-            return nextProps.categories !== this.props.categories || nextState.wasRendered !== this.state.wasRendered;
+            return nextProps.categories !== this.props.categories;
         }
     }, {
         key: 'render',
         value: function render() {
             var categories = this.props.categories;
-            var wasRendered = this.state.wasRendered;
 
 
             return _react2.default.createElement(
@@ -138627,9 +138632,14 @@ function fromJSIterable(js) {
  */
 function recipesToImmutable(preState) {
     return (0, _lodash.mapValues)(preState, function (obj, key) {
-        if (key.indexOf('recipe') === 0) {
+        if (obj instanceof Object && (key.toLowerCase() === 'recipes' || 'recipes' in obj)) {
+            return recipesToImmutable(obj);
+        }
+
+        if (key.indexOf('recipe') === 0 && key.indexOf('recipes') !== 0) {
             return fromJSIterable(obj);
         }
+
         return obj;
     });
 }
@@ -140519,6 +140529,7 @@ var ForumBrowse = function ForumBrowse(_ref) {
                     _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:category', render: function render(props) {
                             return _react2.default.createElement(_forumThemesList2.default, {
                                 listId: _forum.LIST_ID,
+                                resetStates: true,
                                 filterData: _extends({}, passFilterData, {
                                     url_categoria_foro: props.match.params.category
                                 })
@@ -143181,7 +143192,22 @@ function actionCreators(config) {
         loadByStates: function loadByStates(states) {
             var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
             return function (dispatch) {
+                dispatch(pageActions.resetResults([]));
 
+                if (time) {
+                    return new Promise(function (resolve) {
+                        setTimeout(function () {
+                            resolve(dispatch(pageActions.setFilters(states)));
+                        }, time);
+                    });
+                }
+
+                return dispatch(pageActions.setFilters(states));
+            };
+        },
+        loadByResetStates: function loadByResetStates(states) {
+            var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+            return function (dispatch) {
                 dispatch(pageActions.resetResults([]));
 
                 if (time) {
@@ -143357,6 +143383,16 @@ function actionCreators(config) {
                 if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
 
                 return dispatch(_actionCreators.loadByStates(states, time));
+            };
+        },
+        showByResetStates: function showByResetStates(states) {
+            var time = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+            return function (dispatch) {
+                var cancelFetch = stateMap[listId].pageParams.cancelFetch;
+
+                if (typeof cancelFetch === 'function' && time) cancelFetch('Operation canceled by the user in filtering: ' + listId + '.');
+
+                return dispatch(_actionCreators.loadByResetStates(states, time));
             };
         }
     };

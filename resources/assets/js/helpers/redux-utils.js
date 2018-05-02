@@ -37,9 +37,18 @@ export function fromJSIterable(js) {
  */
 export function recipesToImmutable(preState) {
     return mapValues(preState, (obj, key) => {
-        if( key.indexOf('recipe') === 0 ) {
+        if(
+            obj instanceof Object &&
+            (key.toLowerCase() === 'recipes' ||
+             'recipes' in obj)
+        ) {
+            return recipesToImmutable(obj);
+        }
+
+        if( key.indexOf('recipe') === 0 && key.indexOf('recipes') !== 0 ) {
             return fromJSIterable(obj);
         }
+
         return obj;
     });
 }

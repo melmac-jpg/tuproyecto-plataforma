@@ -42,7 +42,7 @@ const ForumBrowse = ({ match, location, history, queryParams={} }) => {
         <div id="forum-browse-wrap">
             <div className="row">
                 <div className="small-6 tablet-3 columns">
-                    {/* panel de filtros */}
+                    {/* filters panel */}
                     <ForumFilters />
                 </div>
 
@@ -53,6 +53,7 @@ const ForumBrowse = ({ match, location, history, queryParams={} }) => {
                         <Route path={`${match.url}/:category`} render={props => (
                             <ForumThemesList
                                 listId={forumsListId}
+                                resetStates={true}
                                 filterData={{
                                     ...passFilterData,
                                     url_categoria_foro: props.match.params.category
@@ -64,7 +65,7 @@ const ForumBrowse = ({ match, location, history, queryParams={} }) => {
                 </div>
 
                 <div className="tablet-3 columns">
-                    {/* Static sections */}
+                    {/* static sections */}
                     <ForumsMoreCommented listId={moreCommentedForumsListId} />
                     <LatestForums listId={shallowForumListId} />
                 </div>

@@ -19,6 +19,11 @@ class FormForum extends Component {
     constructor(props) {
         super(props);
 
+        // initial state
+        this.state = {
+            isAdding: false
+        };
+
         // bind event handlers
         this.handleSubmit = this.handleSubmit.bind(this);
     }
@@ -34,24 +39,30 @@ class FormForum extends Component {
             });
         }
 
+        this.setState({ isAdding:true });
         storeForum(this.nodeForm.id).then(data => {
+            this.setState({ isAdding:false });
+
             if( !(data instanceof Error) ) {
                 history.push(`/foro/${data.urlCategoriaForo}/${data.urlForo}`);
             }
 
             return data;
-        });
+        }).catch(
+            err => this.setState({ isAdding:false })
+        );
     }
 
     render() {
         const { ...rest } = this.props;
+        const { isAdding } = this.state;
 
         const currentCaregory = this.props.forumCategories.find(c => (
             c.urlCategoriaForo === this.props.categoryUrl
         ));
 
         return(
-            <FormPublish id="form_publish_forum" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} {...rest} render={props => (
+            <FormPublish id="form_publish_forum" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} isAdding={isAdding} {...rest} render={props => (
                 <div>
                     <div className="row">
                         <div className="small-12 columns input-field">
