@@ -292,6 +292,7 @@ class ForoController extends Controller {
 	   				default:
 	   					$response->codigo_foro = TuProyecto::encryptSrcParams([$foro->codigo_foro]);
 						$response->success = true;
+						break;
 	   			}
 
 				DB::commit();

@@ -179,6 +179,8 @@ export const actionCreators = {
         ));
 
         return promise.then(({ data }) => {
+
+            console.log( 'se actualiza foro::', data, itemId );
             if(typeof data.success !== 'undefined' && !data.success) {
                 // set error message
                 const error = new TypedError(data.errors, { type: 'alert' });

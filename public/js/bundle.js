@@ -128433,7 +128433,7 @@ var FormForum = function (_Component) {
             if (edit && record) {
                 return updateForumOfList(this.nodeForm.id, {
                     listId: location.state && location.state.listId,
-                    itemId: record.cod,
+                    itemId: location.state && location.state.itemId,
                     foro: record.codigoForo
                 });
             }
@@ -134483,6 +134483,7 @@ var styles = {
 
 Entry.propTypes = {
     listId: _propTypes2.default.string.isRequired,
+    itemId: _propTypes2.default.oneOfType([_propTypes2.default.number, _propTypes2.default.string]).isRequired,
     record: _propTypes2.default.object.isRequired,
     updating: _propTypes2.default.bool,
     removing: _propTypes2.default.bool
@@ -135183,12 +135184,13 @@ var FormForum = function (_Component) {
         value: function handleSubmit(e, edit, record) {
             var _props = this.props,
                 storeEntry = _props.storeEntry,
-                updateEntry = _props.updateEntry;
+                updateEntry = _props.updateEntry,
+                location = _props.location;
 
 
             if (edit && record) {
                 return updateEntry(this.nodeForm.id, {
-                    itemId: record.cod,
+                    itemId: location.state && location.state.itemId,
                     type: (0, _reduxUtils.typeContent)((0, _states.getModule)('forum')),
                     codigo_foro: record.codigoRecursoModulo,
                     codigo_muro: record.codigoMuro,
@@ -144024,6 +144026,8 @@ var actionCreators = {
             return promise.then(function (_ref2) {
                 var data = _ref2.data;
 
+
+                console.log('se actualiza foro::', data, itemId);
                 if (typeof data.success !== 'undefined' && !data.success) {
                     // set error message
                     var error = new _errorMessage.TypedError(data.errors, { type: 'alert' });
