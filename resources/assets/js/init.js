@@ -90,12 +90,12 @@ var app = app || {};
         * Init backboneSync
         * Handling status codes in Backbone
         */
-        backboneSync: function () {            
+        backboneSync: function () {
             // Store a version of Backbone.sync to call
             var backboneSync = Backbone.sync;
 
             Backbone.sync = function(method, model, options) {
-                
+
                 // Set options to error to the new error function
                 options.error = function (xhr, text_status, error_thrown) {
                     // Handling status codes
@@ -103,7 +103,7 @@ var app = app || {};
                         window.Misc.redirect( );
                     }else if(xhr.status == 401) {
                         window.Misc.redirect( window.Misc.urlFull(Route.route('login')) );
-                    }else if(xhr.status == 402) {     
+                    }else if(xhr.status == 402) {
                         window.Misc.redirect( window.Misc.urlFull(Route.route('precios')) );
                     }
                 }
@@ -2271,31 +2271,31 @@ var app = app || {};
 
             // extend spinner widget jquery
             extendSpinnerWidget();
+        });
 
-            // function to format messages
-            $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
-                // load globalize messages from json file
-                Globalize.loadMessages(jsonMessages);
+        // function to format messages
+        $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
+            // load globalize messages from json file
+            Globalize.loadMessages(jsonMessages);
 
-                /**
-                 * format message for institution
-                 * @param message String
-                 * @param data Object
-                 * @param _locale String
-                 * @return formated message String
-                 */
-                window.formatMessage = function(message, data, _locale) {
-                    var _Globalize = _locale ? Globalize(_locale) : Globalize;
-                    var slugInstitution = window.SLUG_INSTITUTION;
-                    var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
+            /**
+             * format message for institution
+             * @param message String
+             * @param data Object
+             * @param _locale String
+             * @return formated message String
+             */
+            window.formatMessage = function(message, data, _locale) {
+                var _Globalize = _locale ? Globalize(_locale) : Globalize;
+                var slugInstitution = window.SLUG_INSTITUTION;
+                var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
 
-                    try {
-                        return _Globalize.formatMessage(msgPath, data);
-                    }catch(e) {
-                        return _Globalize.formatMessage(message, data);
-                    }
-                };
-            });
+                try {
+                    return _Globalize.formatMessage(msgPath, data);
+                }catch(e) {
+                    return _Globalize.formatMessage(message, data);
+                }
+            };
         });
 
         // format with wNumb library
