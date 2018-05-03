@@ -228,15 +228,6 @@ var PATHS = {
 		 	libsPath +'/notify/notification.js',
 		 	libsPath +'/select2/dist/js/select2.js',
 		 	libsPath +'/select2/dist/js/i18n/es.js',
-		 	libsPath +'/cldrjs/dist/cldr.js',
-		 	libsPath +'/cldrjs/dist/cldr/event.js',
-		 	libsPath +'/cldrjs/dist/cldr/supplemental.js',
-		 	libsPath +'/cldrjs/dist/cldr/unresolved.js',
-		 	libsPath +'/globalize/dist/globalize.js',
-		 	libsPath +'/globalize/dist/globalize/number.js',
-		 	libsPath +'/globalize/dist/globalize/message.js',
-		 	libsPath +'/globalize/dist/globalize/plural.js',
-		 	libsPath +'/globalize/dist/globalize/currency.js',
 			libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 		 	libsPath +'/inputmask/dist/inputmask/inputmask.js',
 		 	libsPath +'/inputmask/dist/inputmask/inputmask.extensions.js',
@@ -791,15 +782,6 @@ PATHS.copy[libsPath +'/inputmask/dist/inputmask/phone-codes/**.js'] = elixir.con
 
 // others
 // ------
-// move cldr data JSON for
-PATHS.copy[libsPath +'/cldr-data/main/es-CO/**'] = elixir.config.publicPath +'/cldr/main/es-CO/';
-PATHS.copy[libsPath +'/cldr-data/segments/es/**'] = elixir.config.publicPath +'/cldr/segments/es/';
-PATHS.copy[libsPath +'/cldr-data/supplemental/likelySubtags.json'] = elixir.config.publicPath +'/cldr/supplemental/likelySubtags.json';
-PATHS.copy[libsPath +'/cldr-data/supplemental/currencyData.json'] = elixir.config.publicPath +'/cldr/supplemental/currencyData.json';
-PATHS.copy[libsPath +'/cldr-data/supplemental/numberingSystems.json'] = elixir.config.publicPath +'/cldr/supplemental/numberingSystems.json';
-PATHS.copy[libsPath +'/cldr-data/supplemental/plurals.json'] = elixir.config.publicPath +'/cldr/supplemental/plurals.json';
-PATHS.copy[libsPath +'/cldr-data/supplemental/ordinals.json'] = elixir.config.publicPath +'/cldr/supplemental/ordinals.json';
-PATHS.copy['./resources/lang/es/messages.json'] = elixir.config.publicPath +'/js/lang/es/messages.json';
 // player flashmediaelement.js and silverlightmediaelement.js for swf
 PATHS.copy[libsPath +'/mediaelement/build/flashmediaelement.swf'] = elixir.config.publicPath +'/js/vendor/flashmediaelement.swf';
 PATHS.copy[libsPath +'/mediaelement/build/silverlightmediaelement.xap'] = elixir.config.publicPath +'/js/vendor/silverlightmediaelement.xap';

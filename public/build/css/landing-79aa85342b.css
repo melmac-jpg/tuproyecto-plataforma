@@ -54630,11 +54630,11 @@ a:focus {
 
 /* line 46, ../../resources/assets/sass/material/base/_global.scss */
 .no-results-filter {
+  padding: 1.25rem 0;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-style: italic;
   font-weight: 600;
   font-size: 0.875rem;
-  margin-top: 1.25rem;
   text-align: center;
   color: #666666; }
   /* line 58, ../../resources/assets/sass/material/base/_global.scss */

@@ -22,6 +22,7 @@ class ForoController extends Controller {
     {
         $this->middleware('intended', ['only' => ['index', 'show', 'showUrl']]);
 		$this->middleware('react', ['only' => ['index', 'show', 'showUrl']]);
+		$this->middleware('subscription', ['only' => ['store', 'update']]);
     }
 
 	/**

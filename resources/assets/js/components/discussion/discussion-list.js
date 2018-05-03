@@ -40,7 +40,7 @@ const renderPreload = (count) => {
     ))
 }
 
-const DiscussionList = ({ className, listId, isLoading, isAdding, pageActions, listActions, ids, results, filterData, ownerData, ...props }) => {
+const DiscussionList = ({ className, listId, isLoading, isAdding, pageActions, listActions, ids, results, filterData, ...props }) => {
     const passFields = {
         'codigo_modulo': filterData.content_type,
         'codigo_recurso_modulo': filterData.content_cod
@@ -48,13 +48,11 @@ const DiscussionList = ({ className, listId, isLoading, isAdding, pageActions, l
 
     return(
         <div className={`discussion-wrapper ${className}`}>
-            { Object.keys(ownerData).length &&
-                <EditorPublishComment
-                    listId={listId}
-                    addFields={passFields}
-                    {...props}
-                />
-            }
+            <EditorPublishComment
+                listId={listId}
+                addFields={passFields}
+                {...props}
+            />
             <section className="discussion-posts-list">
                 { !isLoading &&
                     !isAdding &&
@@ -95,12 +93,8 @@ DiscussionList.defaultProps = {
     listId: ''
 };
 
-const mapStateToProps = (state, ownProps) => ({
-    ownerData: state.session.user
-});
-
 const mapDispatchToProps = (dispatch, ownProps) => ({
     listActions: bindActionCreators(composables(ownProps), dispatch)
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(tabulateList(DiscussionList))
+export default connect(null, mapDispatchToProps)(tabulateList(DiscussionList))
