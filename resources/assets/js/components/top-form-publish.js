@@ -38,16 +38,18 @@ const TopFormPublish = ({ className, ownerData, handleClose, type, iconPublish, 
     return(
         <div className={`wrap-top-form-publish ${className}`} style={styles.topPanelMain}>
             <div className="row">
-                <div className="mobile-6 columns">
-                    <ul className="inline-list-grid align-center gray-dark-text">
-                        <li className="has-image">
-                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size35" onError={e => { imageDefault(e.target, thumbs.avatar()) }} />
-                        </li>
-                        <li>
-                            <span className="text-md">{ownerData.nombreUsuario}</span>
-                        </li>
-                    </ul>
-                </div>
+                {ownerData && Object.keys(ownerData).length && (
+                    <div className="mobile-6 columns">
+                        <ul className="inline-list-grid align-center gray-dark-text">
+                            <li className="has-image">
+                                <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size35" onError={e => { imageDefault(e.target, thumbs.avatar()) }} />
+                            </li>
+                            <li>
+                                <span className="text-md">{ownerData.nombreUsuario}</span>
+                            </li>
+                        </ul>
+                    </div>
+                )}
                 <div className="mobile-6 columns">
                     <ul className="inline-list-grid align-center text-right">
                         {iconPublish &&

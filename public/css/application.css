@@ -10877,7 +10877,7 @@ p {
   font-size: 1rem;
   font-weight: 300;
   line-height: 1.4;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9375rem;
   text-rendering: optimizeLegibility; }
   /* line 245, ../../resources/assets/libs/foundation/scss/foundation/components/_type.scss */
   p.lead {
@@ -11061,7 +11061,7 @@ abbr {
 /* Blockquotes */
 /* line 405, ../../resources/assets/libs/foundation/scss/foundation/components/_type.scss */
 blockquote {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.9375rem;
   padding: 0.5625rem 1.25rem 0 1.1875rem;
   border-left: 1px solid #DDDDDD; }
   /* line 410, ../../resources/assets/libs/foundation/scss/foundation/components/_type.scss */
@@ -53652,11 +53652,11 @@ a:focus, .discussion-post-box .post-content-box .text-description-post a:focus, 
 
 /* line 46, ../../resources/assets/sass/material/base/_global.scss */
 .no-results-filter {
+  padding: 1.25rem 0;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-style: italic;
   font-weight: 600;
   font-size: 0.875rem;
-  margin-top: 1.25rem;
   text-align: center;
   color: #666666; }
   /* line 58, ../../resources/assets/sass/material/base/_global.scss */
@@ -68152,7 +68152,7 @@ ul.format-countdown > li {
         width: 100%; }
         /* line 162, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
         #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc p, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc p {
-          margin-bottom: 1.25rem; }
+          margin-bottom: 0.9375rem; }
       /* line 167, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
       #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value {
         width: 100%;

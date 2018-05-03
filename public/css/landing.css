@@ -34310,7 +34310,7 @@ ul.no-bullet ul.no-bullet {
   margin-left: 0; }
 /* line 214, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.no-bullet > li ul {
-  list-style: initial;
+  list-style: inherit;
   margin: initial; }
 
 /* line 223, ../../resources/assets/sass/material/module/_listitems.scss */

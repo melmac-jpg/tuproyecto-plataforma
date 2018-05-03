@@ -127557,7 +127557,7 @@ var DiscussionCommentList = function DiscussionCommentList(_ref) {
             (isLoading || isAdding) && renderPreload(1),
             _react2.default.createElement(_loadMoreBound2.default, { listId: listId, isLoading: isLoading, isButton: true })
         ),
-        Object.keys(ownerData).length && _react2.default.createElement(
+        !!Object.keys(ownerData).length && _react2.default.createElement(
             'div',
             { className: 'user-comment discussion-user-comment' },
             _react2.default.createElement(_editorPublishComment2.default, _extends({
@@ -127593,7 +127593,8 @@ DiscussionCommentList.defaultProps = {
     isLoading: false,
     isAdding: false,
     ids: [],
-    listId: ''
+    listId: '',
+    ownerData: {}
 };
 
 var mapStateToProps = function mapStateToProps(state, ownProps) {
@@ -127942,8 +127943,7 @@ var DiscussionList = function DiscussionList(_ref) {
         ids = _ref.ids,
         results = _ref.results,
         filterData = _ref.filterData,
-        ownerData = _ref.ownerData,
-        props = _objectWithoutProperties(_ref, ['className', 'listId', 'isLoading', 'isAdding', 'pageActions', 'listActions', 'ids', 'results', 'filterData', 'ownerData']);
+        props = _objectWithoutProperties(_ref, ['className', 'listId', 'isLoading', 'isAdding', 'pageActions', 'listActions', 'ids', 'results', 'filterData']);
 
     var passFields = {
         'codigo_modulo': filterData.content_type,
@@ -127953,7 +127953,7 @@ var DiscussionList = function DiscussionList(_ref) {
     return _react2.default.createElement(
         'div',
         { className: 'discussion-wrapper ' + className },
-        Object.keys(ownerData).length && _react2.default.createElement(_editorPublishComment2.default, _extends({
+        _react2.default.createElement(_editorPublishComment2.default, _extends({
             listId: listId,
             addFields: passFields
         }, props)),
@@ -127991,19 +127991,13 @@ DiscussionList.defaultProps = {
     listId: ''
 };
 
-var mapStateToProps = function mapStateToProps(state, ownProps) {
-    return {
-        ownerData: state.session.user
-    };
-};
-
 var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
     return {
         listActions: (0, _redux.bindActionCreators)((0, _paginator.composables)(ownProps), dispatch)
     };
 };
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionList));
+exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionList));
 
 },{"../../helpers/states":588,"../../init-app":589,"../../stores/paginator":613,"../decorators/tabulateList":523,"../load-more-bound":547,"../no-results":548,"../preload":553,"./discussion-item":526,"./form/editor-publish-comment":528,"lodash":229,"prop-types":247,"react":465,"react-redux":401,"redux":479}],528:[function(require,module,exports){
 'use strict';
@@ -128149,7 +128143,7 @@ var EditorPublishComment = function (_Component) {
                 _react2.default.createElement(
                     'ul',
                     { className: 'inline-list-grid align-top no-spacing' },
-                    _react2.default.createElement(
+                    !!Object.keys(ownerData).length && _react2.default.createElement(
                         'li',
                         { className: 'has-image' },
                         _react2.default.createElement(
@@ -128229,7 +128223,8 @@ EditorPublishComment.defaultProps = {
     isAdding: false,
     listId: '',
     addFields: {},
-    addDirection: 'start'
+    addDirection: 'start',
+    ownerData: {}
 };
 
 var mapStateToProps = function mapStateToProps(state) {
@@ -128276,7 +128271,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 var ButtonPublishForum = function ButtonPublishForum(_ref) {
     var match = _ref.match,
         ownerData = _ref.ownerData;
-    return _react2.default.createElement(
+    return Object.keys(ownerData).length && ownerData.usuarioVerificado ? _react2.default.createElement(
         'div',
         { id: 'panel-forum-publishing', className: 'panel-content radius' },
         _react2.default.createElement(
@@ -128316,13 +128311,17 @@ var ButtonPublishForum = function ButtonPublishForum(_ref) {
                 )
             )
         )
-    );
+    ) : null;
 }; // resources/assets/js/components/forum/button-publish-forum.js
 
 
 ButtonPublishForum.propTypes = {
     match: _propTypes2.default.object.isRequired,
     ownerData: _propTypes2.default.object.isRequired
+};
+
+ButtonPublishForum.defaultProps = {
+    ownerData: {}
 };
 
 var mapStateToProps = function mapStateToProps(state) {
@@ -128855,7 +128854,7 @@ var ForumItemActions = function (_Component) {
                 return typeof p1 !== 'undefined' ? '' : ';';
             });
 
-            if (ownerData.nicknameUsuario !== record.nicknameUsuario) {
+            if (!Object.keys(ownerData).length || ownerData.nicknameUsuario !== record.nicknameUsuario) {
                 return null;
             }
 
@@ -128979,6 +128978,7 @@ ForumItemActions.defaultProps = {
     updating: false,
     hidden: true,
     autoclose: true,
+    ownerData: {},
     dropOptions: {}
 };
 
@@ -129618,8 +129618,6 @@ var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
-var _reactRedux = require('react-redux');
-
 var _reactRouterDom = require('react-router-dom');
 
 var _buttonPublishForum = require('./button-publish-forum');
@@ -129635,15 +129633,12 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 var PublishingForum = function PublishingForum(_ref) {
     var match = _ref.match,
         location = _ref.location,
-        history = _ref.history,
-        ownerData = _ref.ownerData;
+        history = _ref.history;
 
 
     // validated attributes
     var isModal = !!(location.state && location.state.modal);
     var isPublishing = !!(location.state && (location.state.publish || location.state.edit));
-
-    var availablePublish = ownerData.usuarioVerificado;
 
     var handleBack = function handleBack(e) {
         if (e) {
@@ -129682,8 +129677,7 @@ var PublishingForum = function PublishingForum(_ref) {
 PublishingForum.propTypes = {
     match: _propTypes2.default.object.isRequired,
     location: _propTypes2.default.object.isRequired,
-    history: _propTypes2.default.object.isRequired,
-    ownerData: _propTypes2.default.object.isRequired
+    history: _propTypes2.default.object.isRequired
 };
 
 // styles for component
@@ -129704,15 +129698,9 @@ var styles = {
     }
 };
 
-var mapStateToProps = function mapStateToProps(state) {
-    return {
-        ownerData: state.session.user
-    };
-};
+exports.default = PublishingForum;
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps)(PublishingForum);
-
-},{"./button-publish-forum":529,"./form/form-forum":530,"prop-types":247,"react":465,"react-redux":401,"react-router-dom":421}],538:[function(require,module,exports){
+},{"./button-publish-forum":529,"./form/form-forum":530,"prop-types":247,"react":465,"react-router-dom":421}],538:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133459,7 +133447,7 @@ var TopFormPublish = function TopFormPublish(_ref) {
         _react2.default.createElement(
             'div',
             { className: 'row' },
-            _react2.default.createElement(
+            ownerData && Object.keys(ownerData).length && _react2.default.createElement(
                 'div',
                 { className: 'mobile-6 columns' },
                 _react2.default.createElement(

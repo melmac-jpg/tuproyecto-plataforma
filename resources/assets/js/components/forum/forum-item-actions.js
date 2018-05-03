@@ -71,7 +71,7 @@ class ForumItemActions extends Component {
             (str, p1) => (typeof p1 !== 'undefined' ? '': ';')
         );
 
-        if(ownerData.nicknameUsuario !== record.nicknameUsuario) {
+        if(!Object.keys(ownerData).length || ownerData.nicknameUsuario !== record.nicknameUsuario) {
             return null;
         }
 
@@ -165,6 +165,7 @@ ForumItemActions.defaultProps = {
     updating: false,
     hidden: true,
     autoclose: true,
+    ownerData: {},
     dropOptions: {}
 };
 

@@ -2236,67 +2236,42 @@ var app = app || {};
         }
     };
 
-    // load globalize for internationalization and localization
-    // --------------------------------------------------------
-    // loadGlobalize
+    // Initialize methods immediately
+    // ------------------------------
     !(function () {
         var locale = 'es-CO';
 
-        // Use $.getJSON instead of $.get if your server is not configured to return the
-        // right MIME type for .json files.
-        $.when(
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
-        ).then(function() {
+        // globalize for internationalization and localization
+        // --------------------------------------------------------
+        // initialize globalize settings
+        // -----------------------------
+        Globalize.locale( locale );
 
-            // Normalize $.get results, we only need the JSON, not the request statuses.
-            return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
-                return result[ 0 ];
-            });
+        // functions to format by type currency
+        window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
-        }).then( Globalize.load ).then(function() {
+        // extend spinner widget jquery
+        extendSpinnerWidget();
 
-            // initialize globalize settings
-            // -----------------------------
-            Globalize.locale( locale );
+        /**
+         * format message for institution
+         * @param message String
+         * @param data Object
+         * @param _locale String
+         * @return formated message String
+         */
+        window.formatMessage = function(message, data, _locale) {
+            var _Globalize = _locale ? Globalize(_locale) : Globalize;
+            var slugInstitution = window.SLUG_INSTITUTION;
+            var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
 
-            // functions to format by type currency
-            window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-            window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-
-            // extend spinner widget jquery
-            extendSpinnerWidget();
-        });
-
-        // function to format messages
-        $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
-            // load globalize messages from json file
-            Globalize.loadMessages(jsonMessages);
-
-            /**
-             * format message for institution
-             * @param message String
-             * @param data Object
-             * @param _locale String
-             * @return formated message String
-             */
-            window.formatMessage = function(message, data, _locale) {
-                var _Globalize = _locale ? Globalize(_locale) : Globalize;
-                var slugInstitution = window.SLUG_INSTITUTION;
-                var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
-
-                try {
-                    return _Globalize.formatMessage(msgPath, data);
-                }catch(e) {
-                    return _Globalize.formatMessage(message, data);
-                }
-            };
-        });
+            try {
+                return _Globalize.formatMessage(msgPath, data);
+            }catch(e) {
+                return _Globalize.formatMessage(message, data);
+            }
+        };
 
         // format with wNumb library
         // -------------------------
@@ -2374,7 +2349,7 @@ var app = app || {};
     function stopPreloaderScreen () {
         setTimeout(function(){
             $('body').addClass('loaded');
-        }, 1000);
+        }, 500);
     }
 
     InitComponent.prototype.validateFormForEdit.call(new InitComponent);

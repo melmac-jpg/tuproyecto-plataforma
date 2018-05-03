@@ -64,11 +64,13 @@ class EditorPublishComment extends Component {
         return(
             <div className="textarea-post-discussion no-inside-btn">
                 <ul className="inline-list-grid align-top no-spacing">
-                    <li className="has-image">
-                        <a href={ Misc.urlFull(laroute.route('usuario.nickname', {nickname: ownerData.nicknameUsuario})) } className="rounded-thumb no-outline" title={ownerData.nombreUsuario}>
-                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size25" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
-                        </a>
-                    </li>
+                    { !!Object.keys(ownerData).length && (
+                        <li className="has-image">
+                            <a href={ Misc.urlFull(laroute.route('usuario.nickname', {nickname: ownerData.nicknameUsuario})) } className="rounded-thumb no-outline" title={ownerData.nombreUsuario}>
+                                <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size25" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
+                            </a>
+                        </li>
+                    )}
                     <li>
                         <Form onSubmit={this.handleSubmit} id={formId} className="form-discussion-comment" formRef={node => { this.nodeForm = node; }}>
                             <ul className="inline-list-grid align-bottom">
@@ -120,7 +122,8 @@ EditorPublishComment.defaultProps = {
     isAdding: false,
     listId: '',
     addFields: {},
-    addDirection: 'start'
+    addDirection: 'start',
+    ownerData: {}
 };
 
 const mapStateToProps = state => ({

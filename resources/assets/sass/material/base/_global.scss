@@ -44,14 +44,14 @@ a:focus {
 }
 
 .no-results-filter {
-	// padding: rem-calc(20);
+	// margin-top: rem-calc(20);
+	padding: rem-calc(20 0);
 	font: {
 		family: $font-family-sanfrancisco;
 		style: italic;
 		weight: 600;
 		size: $alert-font-size;
 	}
-	margin-top: rem-calc(20);
 	text-align: center;
 	color: $steel;
 

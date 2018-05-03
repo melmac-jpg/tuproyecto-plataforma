@@ -1,14 +1,13 @@
 // resources/assets/js/components/forum/publishing-forum.js
 import React from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import { Switch, Route, Redirect } from 'react-router-dom';
 
 // app components
 import ButtonPublishForum from './button-publish-forum';
 import FormForum from './form/form-forum';
 
-const PublishingForum = ({ match, location, history, ownerData }) => {
+const PublishingForum = ({ match, location, history }) => {
 
     // validated attributes
     const isModal = !!(
@@ -20,8 +19,6 @@ const PublishingForum = ({ match, location, history, ownerData }) => {
         (location.state.publish ||
          location.state.edit)
     );
-
-    const availablePublish = ownerData.usuarioVerificado;
 
     const handleBack = (e) => {
         if(e) {
@@ -63,8 +60,7 @@ const PublishingForum = ({ match, location, history, ownerData }) => {
 PublishingForum.propTypes = {
     match: PropTypes.object.isRequired,
     location: PropTypes.object.isRequired,
-    history: PropTypes.object.isRequired,
-    ownerData: PropTypes.object.isRequired
+    history: PropTypes.object.isRequired
 };
 
 // styles for component
@@ -85,8 +81,4 @@ const styles = {
     }
 };
 
-const mapStateToProps = state => ({
-    ownerData: state.session.user
-});
-
-export default connect(mapStateToProps)(PublishingForum)
+export default PublishingForum
