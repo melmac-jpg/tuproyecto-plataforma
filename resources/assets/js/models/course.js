@@ -20,7 +20,6 @@ app || (app = {});
             'nombre_curso': '',
             'descripcion_curso': '',
             'imagen_curso': '',
-            'nombre_corto_curso': '',
             'nombre_categoria_curso': '',
             'url_categoria_curso': '',
             'nombre_patrocinador': '',
