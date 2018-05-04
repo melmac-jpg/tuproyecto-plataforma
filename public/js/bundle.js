@@ -124087,8 +124087,8 @@ module.exports={
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"username": "",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -129913,7 +129913,7 @@ var renderThemes = function renderThemes() {
                         'li',
                         { className: 'has-image' },
                         _react2.default.createElement('img', { src: forum.imagenUsuario, alt: forum.nombreUsuario, className: 'rounded-img size35', onError: function onError(e) {
-                                (0, _misc.imageDefault)(e.target, _states.thumbs.global());
+                                (0, _misc.imageDefault)(e.target, _states.thumbs.avatar());
                             } })
                     ),
                     _react2.default.createElement(

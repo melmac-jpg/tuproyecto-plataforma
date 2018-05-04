@@ -63278,8 +63278,8 @@ module.exports={
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"username": "",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",
