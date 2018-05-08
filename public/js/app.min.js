@@ -30642,6 +30642,7 @@ app || (app = {});
             this.$wrapperUserMessage = this.$('#user-messages');
             this.$wrapperProduct = this.$('#user-product');
             this.$wrapperPermissionNotify = this.$('#stage-permission-notification');
+            this.$tabProductUser = this.$('.get-product-user');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -30749,21 +30750,24 @@ app || (app = {});
                         });
                     }
 
-                    if ( this.userProductListView instanceof Backbone.View ){
-                        this.userProductListView.stopListening();
-                        this.userProductListView.undelegateEvents();
+                    if(this.$tabProductUser.length){
+                        if ( this.userProductListView instanceof Backbone.View ){
+                            this.userProductListView.stopListening();
+                            this.userProductListView.undelegateEvents();
+                        }
+
+                        this.userProductListView = new app.UserProductListView( {
+                            el: this.$wrapperProduct,
+                            collection: this.marketPlaceList,
+                            parameters: {
+                                dataFilter: {
+                                    type: 'user',
+                                    'srcparams-user': this.model.get('codigo_usuario')
+                                }
+                            }
+                        });
                     }
 
-                    this.userProductListView = new app.UserProductListView( {
-                        el: this.$wrapperProduct,
-                        collection: this.marketPlaceList,
-                        parameters: {
-                            dataFilter: {
-                                type: 'user',
-                                'srcparams-user': this.model.get('codigo_usuario')
-                            }
-                        }
-                    });
 
                     // teams list
                     // this.teamListView = new app.UserTeamListView({
@@ -31090,16 +31094,19 @@ app || (app = {});
         * Event to show user product
         */
         onGetProducts: function (e) {
-             // Render product list view
-            this.userProductListView.render();
-            this.userProductListView.trigger('getdata');
 
-            // set route
-            if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false, replace: true} );
+            if(this.$tabProductUser.length){
+                // Render product list view
+                this.userProductListView.render();
+                this.userProductListView.trigger('getdata');
+
+                // set route
+                if(!this.isDefault){
+                    app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false, replace: true} );
+                }
+
+                this.parameters.tab = 'productos';
             }
-
-            this.parameters.tab = 'productos';
         },
 
         /**

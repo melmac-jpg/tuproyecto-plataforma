@@ -154,9 +154,11 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
-							<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
-								<a href="#user-product" title="Productos" class="get-product-user" aria-controls="user-product">Productos</a>
-							</li>
+							@if( Auth::user()->ability('super-admin', 'view', ['module'  => '/marketplace']) )
+								<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
+									<a href="#user-product" title="Productos" class="get-product-user" aria-controls="user-product">Productos</a>
+								</li>
+							@endif
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
