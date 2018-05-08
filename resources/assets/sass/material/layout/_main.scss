@@ -56,7 +56,7 @@ body {
 	position: static;
 	min-height: 100%;
 	padding: {
-		top: rem-calc(15);
+		// top: rem-calc(15);
 		bottom: rem-calc(50);
 	}
 	background-color: $bgcolor-main-wrap;
@@ -283,7 +283,6 @@ body {
 	* Styles for register user
 	* ==============================
 	*/
-
 	#registration-user-wrapper {
 		@extend %registration-process-main !optional;
 		@extend %registration-mail-confirmation !optional;
@@ -291,8 +290,16 @@ body {
 		@extend %registration-community-channels !optional;
 	}
 
-	@extend %app-errors !optional;
+	/**
+	* ================
+	* Styles for forum
+	*/
+	#forum-wrapper {
+		@extend %forum-main !optional;
+		@extend %forum-browse !optional;
+	}
 
+	@extend %app-errors !optional;
 }
 
 /**

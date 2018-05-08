@@ -7,7 +7,6 @@ import {
     getPaginator
 } from '@orange-marmalade/paginate-this';
 import { listConfig } from '@orange-marmalade/paginate-this/dist/lib/stateManagement';
-import semaphore from '@orange-marmalade/paginate-this/dist/lib/updateSemaphore';
 import { fetchCreator, storeCreator } from '../middleware/api';
 import { TypedError, actionCreators as errorActions } from './error-message';
 
@@ -81,13 +80,25 @@ function actionCreators(config) {
             return dispatch(pageActions.setFilter(state, value || undefined));
         },
         loadByStates: (states, time = 0) => (dispatch) => {
-
             dispatch(pageActions.resetResults([]));
 
             if(time) {
                 return new Promise(resolve => {
                     setTimeout(() => {
                         resolve( dispatch(pageActions.setFilters(states)) )
+                    }, time);
+                });
+            }
+
+            return dispatch(pageActions.setFilters(states));
+        },
+        loadByResetStates: (states, time = 0) => (dispatch) => {
+            dispatch(pageActions.resetResults([]));
+
+            if(time) {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve( dispatch(pageActions.resetFilters(states)) )
                     }, time);
                 });
             }
@@ -159,6 +170,7 @@ function actionCreators(config) {
         loadEntries: (pageInfo) => (dispatch, getState) => {
             const { params:{ endpoint, loadTypes } } = listConfig(listId);
             let cancelFetch = stateMap[listId].pageParams.cancelFetch;
+
             // if(typeof cancelFetch === 'function') cancelFetch('Operation canceled by the user.');
             const { page, pageSize, ...restQuery } = pageInfo.query;
             const { session } = getState();
@@ -220,6 +232,12 @@ function actionCreators(config) {
             if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
 
             return dispatch(_actionCreators.loadByStates(states, time));
+        },
+        showByResetStates: (states, time = 0) => (dispatch) => {
+            const { cancelFetch } = stateMap[listId].pageParams;
+            if(typeof cancelFetch === 'function' && time) cancelFetch(`Operation canceled by the user in filtering: ${listId}.`);
+
+            return dispatch(_actionCreators.loadByResetStates(states, time));
         }
     };
 

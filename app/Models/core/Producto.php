@@ -141,6 +141,7 @@ class Producto extends BaseModel {
 	        });
 		}
 
+		$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		switch (Input::get('type')) {
 		    case 'trending':
      			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
@@ -230,11 +231,9 @@ class Producto extends BaseModel {
 		}
 
 		// Institucion
-		if(RegistroSesion::institution()->validacion_categorias_marketplace && !in_array(Input::get('type'), ['owner']) ) {
+		if(RegistroSesion::institution()->validacion_categorias_marketplace && !in_array(Input::get('type'), ['owner', 'user']) ) {
 			$query->whereIn('categoria_producto_insti.codigo_cat_padre_producto', TipoPago::getCategoriasMarketplace());
 		}
-
-		$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 
 		// Total entries
 		$total_entries = $query->count();

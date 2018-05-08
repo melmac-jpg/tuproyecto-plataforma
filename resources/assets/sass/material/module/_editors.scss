@@ -107,6 +107,11 @@ $editor-icon-color: $gray-base !default;
 	&.no-inside-btn {
 	 	.button, button {
 			position: static;
+			margin: {
+				top: 0;
+				right: 0;
+				bottom: 0;
+			}
 	 	}
 	}
 }
@@ -138,8 +143,12 @@ $editor-icon-color: $gray-base !default;
 		$separator: rem-calc(15),
 		$bgcolor: $white
 	);
-
 	@include box-shadow(none);
+
+	textarea {
+		min-height: rem-calc(25);
+		height: rem-calc(25);
+	}
 }
 
 // field text like app to send message
@@ -298,6 +307,7 @@ $editor-icon-color: $gray-base !default;
 }
 
 // Editor wysiwyg for summernote
+// -----------------------------
 .editor-content {
 	&.error {
 		.note-toolbar {

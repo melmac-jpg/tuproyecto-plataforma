@@ -223,11 +223,14 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 small-9 tablet-10 columns input-field">
-				<textarea name="experiencia_usuario" id="experiencia_usuario" rows="3" placeholder="Ingresa tu experiencia" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= experiencia_usuario %></textarea>
+				<section id="form-project-editor">
+					{{-- Render component pulse-editor --}}
+					<input type="hidden" name="experiencia_usuario" value="<%- experiencia_usuario %>" required data-abide-validator="maxWords" data-maxlen="200">
+				</section>
 			</div>
 			<div class="mobile-3 small-3 tablet-2 columns vbottom">
-				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				<button class="button tiny expand white radius close-editing">Cancelar</button>
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue radius btn-clean-margin')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}

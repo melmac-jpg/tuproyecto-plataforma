@@ -5,18 +5,14 @@
 	// content inner main
 	#learn-content-main {
 
-		#learn-inner-content {
-			padding-top: rem-calc(40);
-		}
-
 		.section-content-learn {
 
 			.content-browse-list {
 				padding: rem-calc(20 0 15);
 
-				&:first-of-type {
-					padding-top: 0;
-				}
+				// &:first-of-type {
+				// 	padding-top: 0;
+				// }
 			}
 		}
 	}

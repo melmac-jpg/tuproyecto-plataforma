@@ -14,13 +14,13 @@ use App\Discusion, App\DiscusionMuro, App\DiscusionAcuerdoCompra, App\DiscusionP
 
 class DiscusionController extends Controller
 {
-
 	/**
 	 * Instantiate a new DiscusionController instance.
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth');
+		$this->middleware('auth', ['except' => ['index', 'show']]);
+	    $this->middleware('subscription', ['only' => ['store']]);
 	}
 
 	/**

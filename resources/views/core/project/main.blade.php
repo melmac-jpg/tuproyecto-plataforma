@@ -112,7 +112,6 @@
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
 		<div id="project-content-main">
-
 			{{-- section header --}}
 			<div class="content-header-panel no-shadow with-gradient header-section">
 				<div class="row">
@@ -142,11 +141,9 @@
 					</div>
 				</div>
 			</div>
-
 			<div id="project-inner-content" class="section-inner-content">
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
-
 						<div class="fx-main-content">
 							<div class="fx-col-left">
 								<div id="wrapper-filter-bar" class="sticky-filter-top">
@@ -155,12 +152,10 @@
 									</div>
 								</div>
 							</div>
-
 							<div class="fx-col-content">
-
 								<div class="row">
 									<div class="small-12 columns">
-										<ul class="settings-section-browse">
+										<ul class="settings-section-browse show-for-tablet-up">
 											<li class="has-image no-wrap">
 												<ul class="views-filter-nav inline-list-grid no-spacing">
 													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
@@ -180,7 +175,7 @@
 											</li>
 										</ul>
 										<% if(dataFilter.v !== undefined) { %>
-											<div id="content-project-list" class="content-browse-projects content-data-list h-hollow-top">
+											<div id="content-project-list" class="content-browse-projects content-data-list">
 												@include('public.noresults')
 												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects responsive-browse">
 													<!-- Render programs list -->
@@ -191,11 +186,9 @@
 								</div>
 							</div>
 						</div>
-
 					</div>
 				</div>
 			</div>
-
 		</div>
 	</script>
 
@@ -204,50 +197,44 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
 				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
-					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
+					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
 				</a>
 			</div>
-
 			<div class="content-item-list text-left">
-				<h5 class="title-item-list is-hovered ellipsis">
+				<h5 class="title-item-list is-hovered ellipsis black-text">
 					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
 				</h5>
-				<p class="description-project-item text-md gray-dark-text clean-bottom ellipsis"><%- biografia_usuario %></p>
-			</div>
-
-			<div class="bottom-item-list">
-				<ul class="inline-list-grid align-center">
-					<li class="text-left project-origin">
+				<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- biografia_usuario %></p>
+				<p class="text-xsm category-list-item ellipsis is-truncated upper-text"><%- nombre_categoria_proyecto %></p>
+				<div class="bottom-item-list">
+					<ul class="inline-list-grid align-center">
 						<% if(!_.isNull(nombre_ciudad)){ %>
-						<ul class="inline-list-grid align-center gray-base-text no-spacing overflowed-text">
-							<li class="has-image">
-								<i class="mdi mdi-map-marker mdi-16 vcenter"></i>
-							</li>
-							<li class="no-wrap">
-								<span class="text-xsm"><%- nombre_ciudad+ ' · ' +distrito_ciudad %></span>
-							</li>
-						</ul>
+						<li class="text-left project-location">
+							<ul class="inline-list-grid align-center gray-base-text no-spacing overflowed-text">
+								<li class="has-image"><i class="mdi mdi-map-marker mdi-16 vcenter"></i></li>
+								<li class="no-wrap">
+									<span class="text-xsm"><%- nombre_ciudad+ ' · ' +distrito_ciudad %></span>
+								</li>
+							</ul>
+						</li>
 						<% } %>
-					</li>
-
-					<li class="text-right no-wrap short-col">
-						<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-							<li>
-								<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-							</li>
-						</ul>
-						<ul class="social-box-icons">
-							<li class="no-wrap">
-								<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
-
-								<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
-
-								<span class="data-count-likes text-xsm"><%- contador_like %></span>
-								</a>
-							</li>
-						</ul>
-					</li>
-				</ul>
+						<li class="text-right no-wrap short-col">
+							<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+								<li>
+									<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+								</li>
+							</ul>
+							<ul class="social-box-icons">
+								<li class="no-wrap">
+									<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+									<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
+									<span class="data-count-likes text-xsm"><%- contador_like %></span>
+									</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</script>
@@ -256,39 +243,43 @@
 	<script type="text/template" id="project-roster-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-4 tablet-3 columns">
+				<div class="mobile-4 tablet-4 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="item-thumb">
-							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
+						<a href="<%- Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="item-thumb">
+							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')" />
 						</a>
 					</div>
 				</div>
-				<div class="mobile-8 tablet-9 columns">
-					<div class="content-item-list content-item-piece">
-						<h6 class="clean-top dark-text bold-header is-hovered">
+				<div class="mobile-8 tablet-8 columns">
+					<div class="content-item-list content-roster-list">
+						<h6 class="title-item-list clean-top black-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h6>
-						<p class="description-project-piece text-md gray-dark-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
-
-						<div class="bottom-item-list bottom-item-piece hide-for-mobile-only">
-							<ul class="inline-list-grid no-bullet align-center program-icons-shared">
-								<li class="text-left">
-									<% if(!_.isNull(nombre_ciudad)){ %>
-										<i class="mdi mdi-map-marker mdi-21 gray-light-text"></i>
-										<span class="text-xmd gray-light-text"><%- nombre_ciudad+ ' - ' +distrito_ciudad %></span>
-									<% } %>
+						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- biografia_usuario %></p>
+						<p class="category-list-item ellipsis is-truncated upper-text"><%- nombre_categoria_proyecto %></p>
+						<div class="bottom-item-list content-bottom-item-roster">
+							<ul class="inline-list-grid align-center">
+								<% if(!_.isNull(nombre_ciudad)){ %>
+								<li class="text-left project-location">
+									<ul class="inline-list-grid align-center gray-base-text no-spacing overflowed-text">
+										<li class="has-image"><i class="mdi mdi-map-marker mdi-16 vcenter"></i></li>
+										<li class="no-wrap">
+											<span class="text-xsm"><%- nombre_ciudad+ ' · ' +distrito_ciudad %></span>
+										</li>
+									</ul>
 								</li>
-								<li class="text-right">
-									<ul class="social-box-icons">
+								<% } %>
+								<li class="text-right no-wrap short-col">
+									<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 										<li>
-											<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-												<li>
-													<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-												</li>
-											</ul>
+											<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+									</ul>
+									<ul class="social-box-icons">
+										<li class="no-wrap">
 											<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
-												<span class="data-count-likes text-xmd"><%- contador_like %></span>
+											<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
+											<span class="data-count-likes text-xsm"><%- contador_like %></span>
 											</a>
 										</li>
 									</ul>

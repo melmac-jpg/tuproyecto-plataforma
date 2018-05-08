@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use DB;
+use DB, Auth;
 
 class VinculoCanal extends Model
 {
@@ -19,18 +19,54 @@ class VinculoCanal extends Model
 
 	public $timestamps = false;
 
-	public static function getSuggestions($codigo_profesion_persona = null)
-	{
+    public static function getType($type) {
+        switch ($type) :
+            case 'profession': return 1;
+            case 'occupation': return 2;
+            case 'education': return 3;
+            default: return 'Not type identified';
+        endswitch;
+    }
+
+	public static function getSuggestions()
+	{		
+		// Get Person
+		$person = Auth::user()->persona;
+
+		// Prepare response
 		$suggestions = [];
-		if( $codigo_profesion_persona ) {
-			$query = self::query();
-			$query->select(DB::raw('DISTINCT(codigo_canal)'));
-			$query->where(function ($query) use($codigo_profesion_persona) {
-				$query->where('tabla_vinculo_canal', 'profesion_persona');
-				$query->where('codigo_recurso', '=', $codigo_profesion_persona);
+
+		$query = self::query();
+		$query->select(DB::raw('DISTINCT(codigo_canal)'));
+		$query->join('core.tabla_vinculo_canal', 'tabla_vinculo_canal.codigo_tabla_vinculo_canal', '=', 'vinculo_canal.codigo_tabla_vinculo_canal');
+		$query->where('codigo_institucion', RegistroSesion::getInstitution());
+		$query->where('codigo_estado', Estado::getState('active'));
+			
+		$query->where(function ($query) use($person) {
+			$query->where(function ($query) use($person) {
+				$query->where('vinculo_canal.codigo_tabla_vinculo_canal', self::getType('profession'));
+				$query->where('codigo_recurso', '=', $person->codigo_profesion_persona ?: 0);
 			});
+
+			if( $person->codigo_ocupacion_persona ) {
+				$query->orWhere(function ($query) use($person) {
+					$query->where('vinculo_canal.codigo_tabla_vinculo_canal', self::getType('occupation'));
+					$query->where('codigo_recurso', '=', $person->codigo_ocupacion_persona);
+				});
+			}
+
+			if( $person->codigo_nivel_educacion ) {
+				$query->where(function ($query) use($person) {
+					$query->where('vinculo_canal.codigo_tabla_vinculo_canal', self::getType('education'));
+					$query->where('codigo_recurso', '=', $person->codigo_nivel_educacion);
+				});
+			}
+		});
+			
+		if( $person->codigo_profesion_persona || $person->codigo_ocupacion_persona || $person->codigo_nivel_educacion) {
 			$suggestions = $query->lists('codigo_canal')->toArray();
 		}
+
 		return $suggestions;
 	}
 }

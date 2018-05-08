@@ -6,15 +6,6 @@
 
 		<section id="user-wrapper">
 
-			<div class="row">
-				<div class="small-10 columns">
-					<div class="navegation-bc"></div>
-				</div>
-				<div class="small-2 columns">
-					@include('public/social')
-				</div>
-			</div>
-
 			<section id="mentoring-content" class="mentoring-content">
 				{{-- Mentoring dinamic content  --}}
 				@yield('mentoring.content')

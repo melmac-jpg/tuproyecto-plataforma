@@ -186,39 +186,6 @@
 	{{-- content profile --}}
 	<div id="user-profile-content">
 		<div class="row">
-			{{-- <div class="small-2 columns">
-				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info radius with-title <%- owner ? 'editable' : '' %>">
-						<h6 class="title-panel"><%- window.Misc.strToNickname(nickname_usuario) %></h6>
-						<ul class="list-separator no-bullet">
-							<li class="clearfix">
-								<div id="user-socials-container" class="left text-left" >
-									<ul class="socials-user-profile">
-										<li>
-											<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
-										</li>
-										<li>
-											<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
-										</li>
-										<li>
-											<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
-										</li>
-									</ul>
-									<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-								</div>
-							</li>
-							<% if(owner){ %>
-							<li>
-								<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
-									<i class="mdi mdi-settings mdi-21 vcenter"></i>
-									Ajustes
-								</a>
-							</li>
-							<% } %>
-						</ul>
-					</div>
-				</aside>
-			</div> --}}
 			<div class="small-12 columns">
 				<div class="tabs-content">
 					{{-- content data basic profile--}}
@@ -417,53 +384,28 @@
 					</div>
 
 					@if (Auth::check())
-					{{-- Content user wall --}}
-					{{--
-					<div class="content <%- tab=='comunidad' ? 'active' : '' %>" id="user-wall">
-
-						<div class="row">
-							<div class="small-12 columns">
-								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall-user') ) !!}
-									<div class="textarea-post clearfix">
-										<div class="row">
-											<div class="small-12 columns">
-												{!! Form::textarea('texto_muro', null,
-													array(
-														'class' => 'wysiwyg-postwall',
-														'placeholder' => 'Escribe algo...',
-														'required' => 'required',
-														'pattern' => '^(.){2,}[^\s]*',
-														'rows' => '2'
-													))
-												!!}
-											</div>
-										</div>
-										<div class="row">
-											<div class="tablet-2 tablet-offset-10 columns">
-												{!! Form::submit('Publicar', array('class' => 'right button tiny purple-blue expand')) !!}
-											</div>
-										</div>
-									</div>
-								{!! Form::close() !!}
-
-								<div id="wrapper-preview-post"></div>
-
-								@include('public.noresults')
-								<section id="wall-posts-wrap">
-									 <!--Render post templates -->
-								</section>
-							</div>
-						</div>
-					</div>
-					--}}
 					{{-- Content user projects --}}
 					<div class="content content-project-list <%- tab=='proyectos' ? 'active' : '' %> " id="user-projects">
 
-						<div class="row">
+						<div class="row mobile-collapse tablet-uncollapse">
 							<div class="small-12 columns">
-								<div id="content-projects-list" class="content-data-list">
-									@include('public.noresults', ['message' => 'No tienes emprendimientos'])
-									<ul id="browse-projects-list" class="small-block-grid-1 browse-list-piece browse-list-projects">
+								<div id="content-projects-list" class="content-browse-projects content-data-list">			<% if(owner) { %>
+										<a href="<%- window.Misc.urlFull(Route.route('proyecto.create')) %>" class="show-for-mobile-only user-project-create-new">
+											<div class="panel-content">
+												<ul class="inline-list-grid align-center">
+													<li class="text-left">
+														<span class="text-md">Crear nuevo emprendimiento</span>
+													</li>
+													<li class="text-right no-wrap short-col">
+														<i class="mdi mdi-plus mdi-21 vcenter"></i>
+													</li>
+												</ul>
+											</div>
+										</a>
+									<% } %>
+
+									@include('public.noresults', ['message' => 'No hay emprendimientos', 'panel' => true, 'url' => route('proyecto.create') ])
+									<ul id="browse-projects-list" class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-projects responsive-browse">
 										{{-- Render project list --}}
 									</ul>
 								</div>
@@ -476,7 +418,7 @@
 					<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
 
 						<% if(owner) { %>
-						<div id="pending-users-confirm" >
+						<div id="pending-users-confirm">
 							<div class="row">
 								<div class="small-12 columns">
 									<div class="content-contacts-list">
@@ -542,12 +484,12 @@
 
 									{{-- messages lists --}}
 									<div id="container-messages-profile">
-										<div class="row collapse">
-											<div class="small-4 columns">
-												<div id="content-users-message" class="scroll-general-v">
-													@include('public.noresults', ['message' => 'No hay mensajes'])
-													<ul id="user-message-wrap" class="list-separator no-bullet">
-														{{-- Render contacs list --}}
+											<div class="row collapse">
+												<div class="small-4 columns">
+													<div id="content-users-message" class="scroll-general-v">
+														@include('public.noresults', ['message' => 'No hay mensajes'])
+														<ul id="user-message-wrap" class="list-separator no-bullet">
+															{{-- Render contacs list --}}
 													</ul>
 												</div>
 											</div>
@@ -565,7 +507,6 @@
 
 					{{-- Content user calendar --}}
 					<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
-
 						<div class="row">
 							<div class="small-12 columns">
 								{{-- <div class="row">
@@ -578,16 +519,31 @@
 								<div id="calendar-user" class="calendar-user"></div>
 							</div>
 						</div>
-
 					</div>
 
 					{{-- Content user product --}}
 					<div class="content <%- tab=='productos' ? 'active' : '' %> " id="user-product">
-						<div class="row">
+						<div class="row mobile-collapse tablet-uncollapse">
 							<div class="small-12 columns">
-								<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
-									@include('public.noresults', ['message' => 'No tienes productos'])
-									<ul id='user-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
+								<div id="content-product-list" class="content-browse-list content-data-list">
+									<% if(owner) { %>
+										@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
+											<a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="show-for-mobile-only user-project-create-new">
+												<div class="panel-content">
+													<ul class="inline-list-grid align-center">
+														<li class="text-left">
+															<span class="text-md">Crear nuevo producto</span>
+														</li>
+														<li class="text-right no-wrap short-col">
+															<i class="mdi mdi-plus mdi-21 vcenter"></i>
+														</li>
+													</ul>
+												</div>
+											</a>
+										@endif
+									<% } %>
+									@include('public.noresults', ['message' => 'No hay productos', 'panel' => true])
+									<ul id='user-product-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-products responsive-browse">
 										<!-- Render products list -->
 									</ul>
 								</div>
@@ -675,55 +631,51 @@
 {{-- item project list user --}}
 <script type="text/template" id="project-item-list-tpl">
 	@if (Auth::check())
-	<div class="item-piece-list item-project-list">
-		<div class="row collapse col-equal-height">
-			<div class="mobile-3 columns">
-				<div class="picture-item-piece">
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>" title="<%= nombre_usuario %>">
-						<img src="<%- imagen_usuario ? imagen_usuario : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_usuario %>"  title="<%- nombre_usuario %>" />
-					</a>
-				</div>
+		<div class="item-wrap-list radius">
+			<div class="top-item-list no-border">
+				<a class="item-thumb" href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>" title="<%= nombre_usuario %>">
+					<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>"  onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
+				</a>
 			</div>
+			<div class="content-item-list text-left">
+				<h5 class="title-item-list black-text is-hovered ellipsis is-truncated">
+					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>"><%- nombre_usuario %></a>
+				</h5>
+				<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- biografia_usuario %></p>
+				<p class="category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_proyecto %></p>
 
-			<div class="mobile-9 columns">
-				<div class="content-item-piece">
-					<h5 class="title-item-piece thin-header">
-						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>"><%- nombre_usuario %></a>
-					</h5>
-					<div class="description-piece-content">
-						<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 285) %></p>
-					</div>
-					<div class="footer-piece-content">
-						<ul class="left text-center post-social-shared">
-							<li>
-								<span class="text-left light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-							</li>
-						</ul>
-						<ul class="right list-icons-browse list-icons-project">
+				<div class="bottom-item-list">
 
-	 						<% if(owner){ %>
-		 						<li>
-									<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario })) %>" title="Editar">
-										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-pencil"></i></span>
+					<ul class="inline-list-grid align-center">
+						<% if(!_.isNull(nombre_ciudad)){ %>
+						<li class="text-left project-origin">
+							<ul class="inline-list-grid align-center gray-base-text no-spacing overflowed-text">
+								<li class="has-image"><i class="mdi mdi-map-marker mdi-16 vcenter"></i></li>
+								<li class="no-wrap">
+									<span class="text-xsm"><%- nombre_ciudad+ ' · ' +distrito_ciudad %></span>
+								</li>
+							</ul>
+						</li>
+						<% } %>
+						<li class="text-right no-wrap short-col">
+							<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+								<li>
+									<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+								</li>
+							</ul>
+							<ul class="social-box-icons">
+								<li class="no-wrap">
+									<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+									<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
+									<span class="data-count-likes text-xsm"><%- contador_like %></span>
 									</a>
 								</li>
-		 						<li>
-									<a href="#" title="Eliminar proyecto" class="on-remove-project">
-										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-delete"></i></span>
-									</a>
-								</li>
-							<% } %>
-							{{-- <li>
-								<a href="#" title="Etapa de proyecto ">
-									<span class="item-icon xsmall item-icon-project"><i class="icon icon-seed"></i></span>
-								</a>
-							</li> --}}
- 						</ul>
-					</div>
+							</ul>
+						</li>
+					</ul>
 				</div>
 			</div>
 		</div>
-	</div>
 	@endif
 </script>
 {{-- item team list user --}}
@@ -896,7 +848,6 @@
 			</div>
 		</div>
 	</div>
-
 </script>
 
 
@@ -971,29 +922,38 @@
 
 {{-- item Product list --}}
 <script type="text/template" id="user-product-item-list-tpl">
-	<div class="item-wrap-list">
-		<div class="top-item-mask no-border">
+	<div class="item-wrap-list radius">
+		<div class="top-item-list no-border">
 			<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
-				<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
+				<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 			</a>
 		</div>
-		<div class="content-item-mask text-left">
-			<h5 class="title-item-list">
-				<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+		<div class="content-item-list text-left">
+			<h5 class="title-item-list black-text is-hovered ellipsis is-truncated">
+				<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>">
 				<%- nombre_producto %>
-			</a>
+				</a>
 			</h5>
-		</div>
-		<div class="bottom-item-mask">
-			<ul class="inline-list-grid align-center">
-				<li class="text-left">
-					<span class="dark-text bold-text">$<%- precio_producto %> </span>
-				</li>
-			</ul>
+			<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_producto %></p>
+			<p class="category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_producto %></p>
+
+			<div class="bottom-item-list card-action">
+				<ul class="inline-list-grid align-center">
+					<li class="product-price">
+						<span class="black-text heavy-text">$<%- precio_producto %> </span>
+					</li>
+					<li>
+						<span class="right">
+							<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text">
+								<i class="mdi mdi-heart-outline vcenter"></i>
+							</a>
+						</span>
+					</li>
+				</ul>
+			</div>
 		</div>
 	</div>
 </script>
-
 
 {{-- post Discussion Message template --}}
 <script type="text/template" id="discussion-message-user-tpl">

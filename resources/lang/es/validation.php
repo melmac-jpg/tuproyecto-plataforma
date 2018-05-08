@@ -110,6 +110,7 @@ return array(
     |
     */
 
-    'attributes' => array(),
+    'attributes' => [],
 
+    'recaptcha' => 'El reCAPTCHA no se ingresó correctamente. Por favor inténtalo de nuevo.'
 );

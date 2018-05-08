@@ -52,7 +52,8 @@ class Grupo extends Model {
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
 					'http://tuproyecto.com/img/no-project.png',
-					'http://static.tuproyecto.com/images/svg/no-image.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg'
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
@@ -81,7 +82,8 @@ class Grupo extends Model {
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
 					'http://tuproyecto.com/img/no-project.png',
-					'http://static.tuproyecto.com/images/svg/no-image.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg'
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
@@ -232,77 +234,6 @@ class Grupo extends Model {
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 		return $object;
-
-
-
-
-		// $object = new \stdClass();
-		// $object->id_proyecto = $project->codigo_proyecto;
-		// $object->codigo_proyecto = TuProyecto::encryptSrcParams([$project->codigo_proyecto]);
-		// $object->imagen_usuario = $project->imagen_usuario;
-		// $object->video_proyecto = $project->video_proyecto;
-		// $object->identificacion_proyecto = $project->identificacion_proyecto;
-		// $object->codigo_categoria_clase_espacio = $project->codigo_categoria_clase_espacio;
-		// $object->nombre_privacidad_contenido = $project->nombre_privacidad_contenido;
-		// $object->icono_privacidad_contenido = $project->icono_privacidad_contenido;
-		// $object->nombre_categoria_proyecto = $project->nombre_categoria_proyecto;
-		// $object->orientacion_clase_espacio = $project->orientacion_clase_espacio;
-		// $object->statejoin = $project->statejoin;
-		// $object->nombre_categoria_clase_espacio = $project->nombre_categoria_clase_espacio;
-
-		// // Get data ClassEntrepreneurship
-		// $projectclass = $project->claseEmprendimiento;
-		// $object->nombre_clase_emprendimiento = $projectclass->nombre_clase_emprendimiento;
-
-		// // Get data Project Institution
-		// $projectinstitution = $project->proyectoInstitucion;
-		// $object->codigo_etapa_proyecto = $projectinstitution->codigo_etapa_proyecto;
-		// $object->codigo_categoria_proyecto = $projectinstitution->codigo_categoria_proyecto;
-		// $object->codigo_privacidad_contenido = $projectinstitution->codigo_privacidad_contenido;
-
-		// $object->codigo_clase_emprendimiento = $project->codigo_clase_emprendimiento;
-		// $object->codigo_ciudad = $project->codigo_ciudad;
-		// $object->nombre_ciudad = $project->nombre_ciudad;
-		// $object->nombre_pais = $project->nombre_pais;
-
-		// $object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
-		// $object->resumen_proyecto = ucfirst(strtolower($project->resumen_proyecto));
-		// $object->descripcion_proyecto =  $project->descripcion_proyecto;
-
-		// $object->url_proyecto = $project->url_proyecto;
-		// $object->url_edit_proyecto = $project->url_proyecto;
-
-		// $object->contador_comentario = $project->contador_comentario;
-		// $object->contador_like = $project->contador_like;
-
-		// $object->facebook_proyecto = $project->facebook_proyecto;
-		// $object->twitter_proyecto = $project->twitter_proyecto;
-		// $object->linkedin_proyecto = $project->linkedin_proyecto;
-		// $object->pagina_web_proyecto = $project->pagina_web_proyecto;
-
-		// // Get data User
-		// $user = $project->usuario;
-		// $object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
-		// $object->nombre_usuario = $user->nombre_usuario;
-		// $object->imagen_usuario = $user->imagen_usuario;
-		// $object->nickname_usuario = $user->nickname_usuario;
-		// $object->contador_gamification = $user->contador_gamification;
-		// $object->posicion_gamification = $user->posicion_gamification;
-		// $institution = $user->institucion;
-		// $object->nombre_institucion = $institution->nombre_institucion;
-		// $object->slug_institucion = $institution->slug_institucion;
-		// $object->background_body = Institucion::color($institution->codigo_institucion);
-
-		// $object->tags = $project->tags()->get()->implode('texto_tag', ',');
-		// $object->updated_at = $project->updated_at;
-
-		// $object->owner = false;
-		// if(Auth::check()){
-		// 	$object->owner = Auth::user()->codigo_usuario == $project->owner ? true : false;
-		// }
-		// // Secure srcparams
-		// $object->srcparams = TuProyecto::encryptSrcParams([$project->codigo_proyecto, Recurso::getResource('proyectos.gestion')]);
-		// return $object;
    	}
 
    	public function getAllowedUsers()

@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import tabulateByState from '../decorators/tabulateByState';
 import { Link, withRouter } from 'react-router-dom';
 import laroute from '../../helpers/laroute';
-import { actionCreators } from '../../stores/forum';
+import { composables } from '../../stores/paginator';
 import NoSSR from 'react-no-ssr';
 import Misc, { strToNickname } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
@@ -43,8 +43,8 @@ const renderForums = ({ ellipsisToRef }) => {
     return (forum) => (
         <li key={forum.codigoForo}>
             <a href={ Misc.urlFull(laroute.route('foro.categoria.tema', { category: forum.urlCategoriaForo, theme: forum.urlForo })) } className="card-forum-summary card-data-info">
-                <h6 className="clean-header text-xmd dark-text normal-text" style={styles.textForum} ref={node => { ellipsisToRef(node); }}>{forum.tituloForo}</h6>
-                <span className="text-sm gray-base-text">
+                <p className="text-xmd dark-text normal-text" style={styles.textForum} ref={node => { ellipsisToRef(node); }}>{forum.tituloForo}</p>
+                <span className="text-sm gray-base-text linear-span">
                     Creado por
                     &nbsp;
                     <span className="gray-dark-text" title={forum.nombreUsuario}>{ strToNickname(forum.nicknameUsuario) }</span>
@@ -159,8 +159,8 @@ const styles = {
     }
 };
 
-const mapDispatchToProps = dispatch => bindActionCreators({
-    loadByState: actionCreators.loadShallowesByChannel
+const mapDispatchToProps = (dispatch, ownProps) => bindActionCreators({
+    loadByState: composables({ listId: ownProps.listId }).showByState
 }, dispatch);
 
 export default withRouter( connect(null, mapDispatchToProps)(tabulateByState(ForumsSection)) )

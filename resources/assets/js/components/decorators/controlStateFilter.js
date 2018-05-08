@@ -1,44 +1,51 @@
 // resources/assets/js/components/decorators/controlStateFilter.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { List, Set } from 'immutable';
 
 export default function controlStateFilter(WrapperList) {
     class WrapList extends Component {
+        constructor(props) {
+            super(props);
 
-        componentWillMount() {
-            const { location, field, loadByState } = this.props;
-            const stateFilter = location.state && location.state[field];
-
-            loadByState(stateFilter);
+            // refresh results
+            this.refreshResults(props);
         }
 
         componentWillReceiveProps(nextProps) {
-            const { location:locationNext, history:historyNext, field:fieldNext } = nextProps;
-            const { loadByState } = this.props;
-            const stateFilter = locationNext.state && locationNext.state[fieldNext];
-
             if(
                 this.props.location !== nextProps.location &&
-                historyNext.action !== 'POP' &&
-                locationNext.state &&
-                ({}).hasOwnProperty.call(locationNext.state, fieldNext)
+                nextProps.history.action !== 'POP'
             ) {
-                loadByState(stateFilter, 100);
+                this.refreshResults(nextProps, 100);
+            }
+        }
+
+        refreshResults(props, timeout = 0) {
+            const { loadByState, location, field } = props;
+            const stateFilter = location.state && location.state[field];
+
+            if(
+                location.state &&
+                ({}).hasOwnProperty.call(location.state, field)
+            ) {
+                loadByState(stateFilter, timeout);
             }
         }
 
         shouldComponentUpdate(nextProps) {
-            const { results, isLoading, shouldUpdate } = this.props;
+            const { ids, isLoading, shouldUpdate } = this.props;
 
-            return !!(results !== nextProps.results ||
-                isLoading !== nextProps.isLoading);
+            return !!(!ids.equals(nextProps.ids) ||
+                isLoading !== nextProps.isLoading ||
+                shouldUpdate(this.props, nextProps));
         }
 
         render() {
-            const { ...props } = this.props;
+            const { ids, ...props } = this.props;
 
             return (
-                <WrapperList {...props} />
+                <WrapperList ids={ids.toArray()} {...props} />
             );
         }
     }
@@ -50,13 +57,19 @@ export default function controlStateFilter(WrapperList) {
         listId: PropTypes.string.isRequired,
         loadByState: PropTypes.func.isRequired,
         results: PropTypes.arrayOf(PropTypes.object),
-        isLoading: PropTypes.bool
+        ids: PropTypes.oneOfType([
+            PropTypes.instanceOf(List),
+            PropTypes.instanceOf(Set)
+        ]).isRequired,
+        isLoading: PropTypes.bool,
+        shouldUpdate: PropTypes.func
     };
 
     WrapList.defaultProps = {
         loadByState: () => {},
         results: [],
-        isLoading: false
+        isLoading: false,
+        shouldUpdate: () => false
     };
 
     return WrapList;

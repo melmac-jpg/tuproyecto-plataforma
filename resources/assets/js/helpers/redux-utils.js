@@ -37,9 +37,18 @@ export function fromJSIterable(js) {
  */
 export function recipesToImmutable(preState) {
     return mapValues(preState, (obj, key) => {
-        if( key.indexOf('recipe') === 0 ) {
+        if(
+            obj instanceof Object &&
+            (key.toLowerCase() === 'recipes' ||
+             'recipes' in obj)
+        ) {
+            return recipesToImmutable(obj);
+        }
+
+        if( key.indexOf('recipe') === 0 && key.indexOf('recipes') !== 0 ) {
             return fromJSIterable(obj);
         }
+
         return obj;
     });
 }
@@ -99,7 +108,7 @@ function versioningLocation(location) {
 /**
  * function compose to build a dynamic reducer
  * @param { Object } options
- * @return {Function} to be pass those parameters entries{Array|Object}, options ({ location, updateCounter, dynamicName })
+ * @return { Function } to be pass those parameters: entries { Array|Object }, options ({ location, updateCounter, dynamicName })
  */
 export function composeDynamicReducers({ nameReducer, createReducer, location }) {
     return (entries, options={}) => {
@@ -112,6 +121,7 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
             ...options
         };
         const currentLocation = `${settings.location}${locationMap[settings.location] || ''}`;
+        const replace = options.replace || false;
 
         _entries.forEach(entry => {
             const prefixName = typeof nameReducer === 'function' ? nameReducer(entry) : (nameReducer || '');
@@ -133,7 +143,8 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
 
         // attach recipes to store root reducer
         if( Object.keys(attachDynamics).length ) {
-            versioningLocation(settings.location);
+            !replace && versioningLocation(settings.location);
+
             attachReducers({ [currentLocation]: combineReducers(attachDynamics) });
         }
     }

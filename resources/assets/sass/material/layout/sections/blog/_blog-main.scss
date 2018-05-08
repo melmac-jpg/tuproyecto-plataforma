@@ -1,6 +1,8 @@
 // Styles for blog main
 //-------------------------
 %blog-main {
+	@include margin-item-top;
+
 	.article-published {
 		display: inline-block;
 	}

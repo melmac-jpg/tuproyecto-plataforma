@@ -67,6 +67,22 @@
 				"other {# páginas}",
 				"} de {total}"
 			]
+		},
+		"forum": {
+			"no_results": "No hay temas relacionados a esta categoría",
+			"publish_button_msg": "Crea un tema a través de una pregunta o comentario",
+			"static": {
+				"related_themes_title": "Temas relacionados"
+			},
+			"category": {
+				"no_results": "No hay categorías"
+			},
+			"theme_actions": {
+				"edit": "Editar tema",
+				"delete": "Eliminar"
+			},
+			"confirm_delete_title": "Eliminar tema de foro",
+			"confirm_delete_message": "Este tema se eliminará y ya no podrás encontrarlo."
 		}
 	},
 	"es-CO": {

@@ -53,19 +53,17 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
 
 // Add a response interceptor
 httpApi.interceptors.response.use(function (response) {
-    // Do something with response data
     return response;
 }, function (error) {
     // Handling status codes
     if(error.response.status == 400) {
-        Misc.redirect( );
+        Misc.redirect();
     }else if(error.response.status == 401) {
         Misc.redirect( Misc.urlFull(laroute.route('login')) );
     }else if(error.response.status == 402) {
         Misc.redirect( Misc.urlFull(laroute.route('precios')) );
     }
 
-    // Do something with response error
     return Promise.reject(error);
 });
 
@@ -88,7 +86,7 @@ export function fetchCreator(types, endpoint, cancelFetch) {
                 meta: {
                     csrftoken,
                     cancelToken: new CancelToken(c => {
-                        cancelFetch = c;
+                        cancelFetch || (cancelFetch = c);
                     })
                 }
             }

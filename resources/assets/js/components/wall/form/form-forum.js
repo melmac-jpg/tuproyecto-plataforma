@@ -24,11 +24,11 @@ class FormForum extends Component {
     }
 
     handleSubmit(e, edit, record) {
-        const { storeEntry, updateEntry } = this.props;
+        const { storeEntry, updateEntry, location } = this.props;
 
         if( edit && record ) {
             return updateEntry(this.nodeForm.id, {
-                itemId: record.cod,
+                itemId: location.state && location.state.itemId,
                 type: typeContent(getModule('forum')),
                 codigo_foro: record.codigoRecursoModulo,
                 codigo_muro: record.codigoMuro,
@@ -141,6 +141,9 @@ const mapStateToProps = state => ({
     forumCategories: state.forum.categories
 });
 
-const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
+const mapDispatchToProps = dispatch => bindActionCreators({
+    storeEntry: actionCreators.storeEntry,
+    updateEntry: actionCreators.updateEntry
+}, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(FormForum)

@@ -9,16 +9,16 @@
 		{{-- Sub menu nav --}}
 		<div class="row">
 			<div class="small-12 columns">
-				<div class="top-nav-mentoring h-hollow-top">
-					{{-- content create mentor --}}
-					@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
+				{{-- content create mentor --}}
+				@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
+					<div class="top-nav-mentoring">
 						<div id="content-create-mentor">
 							<p class="text-md clean-bottom text-center thin-text">
 								{!! transtp('mentoring.invitation', ['route' => route('mentoria.mentores.create', [])]) !!}
 							</p>
 						</div>
-					@endif
-				</div>
+					</div>
+				@endif
 			</div>
 		</div>
 
@@ -444,8 +444,8 @@
 	<script type="text/template" id="mentoring-feedback-tpl">
 		<section id="mentoring-feedback-section">
 			{{-- header panel --}}
-			<div class="row">
-				<div class="small-12 columns">
+			<div>
+				<div>
 					<div id="header-mentoring-feedback" class="content-header-panel">
 						<div class="row col-equal-height">
 							<div class="small-4 columns">
@@ -1298,7 +1298,6 @@
 	<script type="text/template" id="evaluation-mentor-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<hr class="h-hollow-both">
 				<section id="becoming-mentor-section" class="panel-content radius with-header">
 					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-evaluation') ) !!}
 						{{-- header panel --}}

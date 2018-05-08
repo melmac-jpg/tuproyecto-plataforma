@@ -31,6 +31,12 @@
 				</div>
 			</div>
 		@endif
+
+		<script>
+			function onSubmit(token) {
+				document.getElementById("form-login-email").submit();
+			}
+		</script>
 		<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
 			<div class="content-login-inner">
 				<div class="text-center">
@@ -62,15 +68,7 @@
 						</div>
 					</div>
 					
-
 					@if($errors->any())
-						<br>
-						<div class="row">
-							<div class="small-12 columns">
-								<div class="widget-login-recaptcha"></div>
-				      		</div>
-						</div>
-
 						<br>
 						<div class="row">
 							<div class="small-12 columns">
@@ -90,10 +88,9 @@
 
 					<div class="row">
 						<div class="small-12 columns">
-							{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+							{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius widget-login-recaptcha', 'data-key-recaptcha' => App\RegistroSesion::getRecaptchaKey()]) !!}
 						</div>
 					</div>
-
 
 					<div class="row">
 						<div class="small-12 columns text-center">

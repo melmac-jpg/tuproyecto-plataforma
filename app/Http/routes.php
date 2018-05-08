@@ -59,7 +59,6 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
 
 		Route::get('{canal}/create', ['as' => 'comunidad.create', 'uses' => 'MuroController@index']);
@@ -199,15 +198,11 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-Route::resource('foro', 'ForoController', ['only' => ['index','store','show','update']]);
+
+Route::resource('foro', 'ForoController', ['only' => ['index','show','store','update','destroy']]);
 Route::group(['prefix' => 'foro'], function()
 {
-	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
-	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
-	Route::resource('tag', 'TagForoController', ['only' => ['index']]);
-
-	Route::get('{theme}', array('as' => 'foro.categoria', 'uses' => 'ForoController@show'));
-	Route::get('{category}/{theme}', array('as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl'));
+	Route::get('{category}/{theme}', ['as' => 'foro.categoria.tema', 'uses' => 'ForoController@showUrl']);
 });
 
 /*
@@ -511,7 +506,7 @@ Route::group(['prefix' => 'api'], function() {
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
 	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
-	Route::resource('foro', 'Api\ForoController', ['only' => ['index']]);
+	Route::resource('foro', 'Api\ForoController', ['only' => ['index','show']]);
 });
 
 /*

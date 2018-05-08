@@ -9,15 +9,6 @@
 				</div>
 			</div>
 			<div class="fx-col-content">
-				<div class="row">
-					<div class="mobile-10 columns">
-						<div class="navegation-bc"></div>
-					</div>
-					<div class="mobile-2 columns">
-						@include('public/social')
-					</div>
-				</div>
-
 				<section id="discussion-content" class="discussion-content">
 					{{-- Discussion dinamic content  --}}
 					@yield('discussion.content')

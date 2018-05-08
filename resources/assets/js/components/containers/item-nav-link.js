@@ -24,19 +24,30 @@ const ItemNavLink = ({
     className='',
     iconClass='',
     activeStyle={},
-    exact=false,
+    isActive = (match) => !!match,
+    exact,
+    strict,
     ...props
 }) => (
-    <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match, ...restRouter }) => (
-        <li className={match ? activeClassName : ''}>
-            <Link to={to} style={match ? activeStyle : {}} className={`${className} ${match ? activeClassName : ''}`} innerRef={
-                refCallback({ ...restRouter, match }, { to })
-            }>
-                {iconClass && <i className={iconClass}></i>}
-                <span>{label}</span>
-            </Link>
-        </li>
-    )} />
+    <Route
+        path={(typeof to === 'string') ? to : to.pathname}
+        exact={exact}
+        strict={strict}
+        location={location}
+        children={({ match, ...restRouter }) => (
+            <li className={isActive(match, restRouter.location) ? activeClassName : ''}>
+                <Link
+                    to={to}
+                    style={isActive(match, restRouter.location) ? activeStyle : {}}
+                    className={`${className} ${isActive(match, restRouter.location) ? activeClassName : ''}`}
+                    innerRef={ refCallback({ ...restRouter, match }, { to }) }
+                >
+                    {iconClass && <i className={iconClass}></i>}
+                    <span>{label}</span>
+                </Link>
+            </li>
+        )}
+    />
 );
 
 ItemNavLink.propTypes = {

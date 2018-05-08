@@ -14,22 +14,25 @@
 			bottom: rem-calc(20);
 		}
 		padding: {
+			top: rem-calc(10);
 			bottom: rem-calc(15);
 		}
 	}
 
 	ul.browse-list-learn {
+		@media #{$mobile-only}, #{$small-only} {
+			margin-bottom: rem-calc(14);
+		}
+
 		.item-wrap-list {
 
-			.title-item-list {
-				font: {
-					size: rem-calc(14);
-				}
+			.description-list-item {
+				height: rem-calc(80);
+				overflow: hidden;
 			}
 
-			.description-item-list {
-				height: rem-calc(100);
-				overflow: hidden;
+			.category-list-item {
+				height: rem-calc(16);
 			}
 
 			.bottom-item-list {

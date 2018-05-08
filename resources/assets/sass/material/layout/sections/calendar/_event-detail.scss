@@ -8,9 +8,6 @@
 		}
 
 		.wrapper-summary-event{
-			padding: {
-				top: rem-calc(20);
-			}
 
 			.define-summary-event {
 				background-color: $white;
@@ -22,7 +19,7 @@
 
 				> dd, li {
 					padding: rem-calc(15 0);
-					border-bottom: 1px solid $hr-border-color; 
+					border-bottom: 1px solid $hr-border-color;
 
 					.icon-event-detail {
 						vertical-align: middle;

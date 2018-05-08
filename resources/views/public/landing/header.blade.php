@@ -96,7 +96,7 @@
 									{{-- sign-in buttons --}}
 									<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 										<li class="no-warp">
-											<a href="{{ URL::route('login') }}" class="button radius xtiny inst-secondary-outline color-as-link" data-reveal-id="modal-login">Iniciar Sesión</a>
+											<a href="{{ URL::route('login') }}" class="button radius xtiny inst-secondary-outline color-as-link">Iniciar Sesión</a>
 										</li>
 										<li class="no-warp">
 											<a href="{{ URL::route('register') }}" class="button radius xtiny button-inst-secondary">{{ transtp('register.principalbutton') }}</a>

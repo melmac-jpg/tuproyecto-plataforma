@@ -59,7 +59,7 @@ const DiscussionCommentList = ({ className, listId, isLoading, isAdding, pageAct
                 <LoadMoreBound listId={listId} isLoading={isLoading} isButton />
             </section>
 
-            { Object.keys(ownerData).length &&
+            { !!Object.keys(ownerData).length &&
                 <div className="user-comment discussion-user-comment">
                     <EditorPublishComment
                         listId={listId}
@@ -100,7 +100,8 @@ DiscussionCommentList.defaultProps = {
     isLoading: false,
     isAdding: false,
     ids: [],
-    listId: ''
+    listId: '',
+    ownerData: {}
 };
 
 const mapStateToProps = (state, ownProps) => ({

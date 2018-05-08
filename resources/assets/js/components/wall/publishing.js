@@ -108,7 +108,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
             </Switch>
 
             { isModal && passPrivacity ?
-                (<Route path={`${match.url}`} render={() => <span
+                (<Route path={`${match.url}`} children={() => <span
                     className="overlight"
                     style={styles.overlight}
                     onClick={handleBack}

@@ -21,6 +21,7 @@
 // 14. Tags
 // 15. Sidenavs
 // 16. Editors
+// 17. Calendar
 
 //
 // Variables
@@ -361,17 +362,15 @@ button, .button {
   	&.browse-list-piece {
   		.item-piece-list, .item-wrap-list {
 
-  			&:hover {
+
 	        .list-icons-browse {
 	          .item-icon {
-	            color: #{$secondary-color};
-
 	            &:hover {
-	              background-color: #{$secondary-bg-color};
+								color: #{$secondary-color};
 	            }
 	          }
 	        }
-	      }
+
   		}
   	}
 	}
@@ -957,6 +956,112 @@ ul.tags-icon-list {
 
 		* {
 			color: #{$secondary-color};
+		}
+	}
+}
+
+// 17. Calendar
+// ------------
+
+#calendar-user {
+
+	&.fc-unthemed {
+		.fc-today:not(.fc-day-number) {
+			background-color: rgba($secondary-color, 0.04);
+		}
+	}
+
+	.fc-toolbar {
+		.fc-button {
+			&.fc-state-active, &.fc-state-disabled {
+				background-color: #{$secondary-color};
+				border-color: #{$secondary-color};
+			}
+
+			&.fc-state-active:hover, &.fc-state-disabled:hover {
+				cursor: default;
+			}
+
+			&:hover:not(.fc-state-active):not(.fc-state-disabled) {
+				color: #{$secondary-color};
+
+				.fc-icon {
+					color: #{$secondary-color};
+				}
+			}
+		}
+	}
+
+	.fc-view-container {
+		.fc-body {
+			.fc-day-grid-container {
+				.fc-day-number {
+    			&.fc-today {
+						color: #{$secondary-color};
+					}
+				}
+
+				.fc-day {
+					&.fc-today {
+						background-color: rgba($secondary-color, 0.04);
+					}
+				}
+
+				.fc-content-skeleton {
+					.fc-event-container {
+						.fc-event, .fc-day-grid-event  {
+							background-color: rgba($secondary-color, 0.5);
+							border-color: #{$secondary-color};
+						}
+					}
+				}
+
+				.fc-highlight-skeleton {
+					.fc-highlight {
+						background-color: rgba($secondary-color, 0.2);
+					}
+				}
+			}
+		}
+
+		.fc-month-view {
+			.fc-day-grid-container {
+				.fc-content-skeleton {
+					.fc-event-container {
+						.fc-event, .fc-day-grid-event  {
+							background-color: #{$secondary-color};
+							border-color: #{$secondary-color};
+
+							.fc-content {
+
+								> span {
+									color: $white;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.fc-agendaWeek-view, .fc-agendaDay-view {
+			.fc-time-grid-container {
+				.fc-event-container {
+					.fc-event {
+						border-color: #{$secondary-color};
+					}
+				}
+			}
+		}
+
+		.fc-agendaDay-view {
+			.fc-time-grid-container {
+				.fc-event-container {
+					.fc-event {
+						background-color: rgba($secondary-color, 0.06);
+					}
+				}
+			}
 		}
 	}
 }

@@ -32,6 +32,14 @@ class Curso extends Model {
 		endswitch;
     }
 
+	public static function getOrientation($orientation) {
+    	switch ($orientation) :
+		    case 'internal': return 1;
+		    case 'external': return 2;
+			default: return 'Not orientation course identified';
+		endswitch;
+    }
+
    	/**
 	* Course data detail from url.
 	*/
@@ -106,8 +114,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis',
-			// Validations course registration
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -123,7 +130,7 @@ class Curso extends Model {
       	});
 
         if(Auth::check()) {
-	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
+	        $query->leftJoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
 					->on('inscripcion_curso.codigo_institucion', '=', 'curso_institucion.codigo_institucion')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
@@ -191,23 +198,8 @@ class Curso extends Model {
 
 		if(count($data) > 0) {
 			foreach ($data as $course) {
-				$curso = new \stdClass();
-				$curso->codigo_curso = $course->codigo_curso;
-				$curso->nombre_curso = $course->nombre_curso;
-				$curso->descripcion_curso = $course->descripcion_curso;
-				$curso->imagen_curso = $course->imagen_curso;
-				$curso->curso_gratis = $course->curso_gratis;
-				$curso->url_curso = $course->url_curso;
-				$curso->url_categoria_curso = $course->url_categoria_curso;
-				$curso->url_tipo_curso = $course->url_tipo_curso;
-				$curso->url_externa_curso = $course->url_externa_curso;
-				$curso->codigo_orientacion_curso = $course->codigo_orientacion_curso;
-				$curso->fecha_apertura_curso = $course->fecha_apertura_curso;
-				$curso->fecha_cierre_curso = $course->fecha_cierre_curso;
-				$curso->nombre_corto_curso = TuProyecto::cutFormatString($course->nombre_curso, 50);
-				$curso->inscripcion = $course->inscripcion;
-				$curso->porcentaje_progreso = $course->porcentaje_progreso;
-				$courses[] = $curso;
+				$course->url_externa_curso = $course->parseExternalURL();
+				$courses[] = $course;
 			}
 		}
 
@@ -227,17 +219,14 @@ class Curso extends Model {
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
 		$object->imagen_curso = $course->imagen_curso;
 		$object->curso_gratis = $course->curso_gratis;
-		// $object->url_compra_curso = $course->tipo_afiliacion == Institucion::getTypeMembership('plans') ? route('precios'): ( $course->tipo_afiliacion == Institucion::getTypeMembership('subscription') ? route('comprar.index') : route('comprar.index', ['course' => $course->url_curso]) );
-
 		$object->nombre_curso = $course->nombre_curso;
-		$object->nombre_corto_curso =  TuProyecto::cutStrictFormatString($course->nombre_curso, 70);
 		$object->descripcion_curso =  $course->descripcion_curso;
 		$object->contador_inscritos =  $course->contador_inscritos;
 		$object->url_curso = $course->url_curso;
 
 		$object->nombre_categoria_curso = $course->nombre_categoria_curso;
 		$object->url_categoria_curso = $course->url_categoria_curso;
-		$object->url_externa_curso = $course->url_externa_curso;
+		$course->url_externa_curso = $course->parseExternalURL();
 		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
@@ -263,10 +252,23 @@ class Curso extends Model {
 		return $object;
    	}
 
+   	public function parseExternalURL() 
+   	{
+		if($this->codigo_orientacion_curso == self::getOrientation('external') && $this->integracion_inicio_sesion && Auth::check()) {
+			switch ($this->codigo_patrocinador) {
+				case Patrocinador::getSponsor('unipymes'):
+					$user = Auth::user();
+					$token = base64_encode("email=$user->correo_electronico&cedula=$user->identificacion_usuario&aula_virtual=99");
+					return sprintf('%s=%s','https://www.edufundacioncoomeva.com/usuario/autenticarUsuarioToken?token', $token);
+				break;
+			}
+   		}
+   		return $this->url_externa_curso;
+   	}
+
     /**
 	 * Defining Relations
 	*/
-
 	public function usuario()
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');

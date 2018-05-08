@@ -87,6 +87,13 @@ app || (app = {});
             });
 
             this.$postsWrap.append( view.render().el );
+
+            if( this.collection.indexOf(marketPlaceModel) >= (this.collection.length - 1)) {
+
+                if( typeof window.initComponent.configEllipsis == 'function' ) {
+                    window.initComponent.configEllipsis();
+                }
+            }
         },
 
         /**
