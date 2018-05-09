@@ -16,7 +16,8 @@
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
-									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red.">
+									<input type="text" name="search" id="search-txt" value="{{ request('search') }}" placeholder="Buscar en la red.">
+									<input type="hidden" name="type" value="{{ request('type') }}">
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
 										<i class="mdi mdi-magnify mdi-24 icon-search"></i>
 									</button>
@@ -239,7 +240,8 @@
 				<div class="item-field-search">
 					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 						<div class="field-search text-left">
-							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
+							<input type="text" name="search" id="small-search-txt" value="{{ request('search') }}" placeholder="Buscar en la red." autofocus>
+							<input type="hidden" name="type" value="{{ request('type') }}">
 							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
 								<i class="mdi mdi-24 mdi-magnify icon-search"></i>
 							</button>

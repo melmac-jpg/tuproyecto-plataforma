@@ -21,6 +21,25 @@
 		}
 	}
 
+	.no-results-filter  {
+		padding-top: 0;
+
+		@media #{$mobile-only}, #{$small-only} {
+			margin: {
+				left: rem-calc(-10);
+				right: rem-calc(-10);
+			}
+		}
+
+		.panel-content {
+			> p {
+				 i {
+					color: $black;
+				}
+			}
+		}
+	}
+
 	.content-result-searches {
 		.browse-list-search {
 			padding-top: 0;

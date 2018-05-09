@@ -1,5 +1,5 @@
-<div class="no-results-filter hidesoft">
-	@if(isset($panel) && $panel) <div class="panel-content radius"> @endif
+<div class="no-results-filter @if(!isset($visible)) hidesoft @endif">
+	@if(isset($panel) && $panel) <div class="panel-content radius-tablet-up"> @endif
 		@if( isset($message) )
 			<p>{!! $message !!}</p>
 			{{-- @if( isset($url) )
