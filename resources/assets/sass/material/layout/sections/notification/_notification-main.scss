@@ -1,4 +1,5 @@
 %notification-main {
+	@include margin-item-top;
 
 	#content-notification-list {
 		width: 100% !important;

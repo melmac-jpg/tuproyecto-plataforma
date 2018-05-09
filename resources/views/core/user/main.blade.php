@@ -839,7 +839,7 @@
 				<div id="list-result-users" class="panel-info radius with-title content-data-list">
 					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
-					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
+					<ul id="friends-wrap" class="list-separator no-bullet">
 						{{-- Render contacts list --}}
 					</ul>
 				</div>
@@ -849,7 +849,7 @@
 </script>
 
 
-{{-- Template for friends --}}
+{{-- Template for contacts --}}
 <script type="text/template" id="find-friends-tpl">
 	@if (Auth::check())
 		<div class="row valign-middle">
@@ -882,7 +882,7 @@
 			</div>
 			<div class="small-3 columns">
 				<ul id="buttons-connect-friendship" class="stages-friendship-user right no-bullet">
-					{{-- Render buttoms follows --}}
+					{{-- Render buttons follows --}}
 				</ul>
 			</div>
 		</div>

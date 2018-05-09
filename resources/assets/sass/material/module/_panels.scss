@@ -175,9 +175,12 @@ $panel-padding: rem-calc(25 20);
 
 	// styles for list types for panels
 	.list-separator, .list-highlighted {
-		margin: {
-			left: -#{nth($panel-padding, 2)};
-			right: -#{nth($panel-padding, 2)};
+
+		@media #{$mobile-only}, #{$small-only}{
+			margin: {
+				left: -#{nth($panel-padding, 2)};
+				right: -#{nth($panel-padding, 2)};
+			}
 		}
 	}
 }
