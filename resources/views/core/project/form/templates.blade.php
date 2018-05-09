@@ -240,7 +240,10 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns input-field">
-				<textarea name="descripcion_entidad" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_entidad %></textarea>
+				<section id="form-project-editor">
+					{{-- Render component pulse-editor --}}
+					<input type="hidden" name="descripcion_entidad" value="<%- descripcion_entidad %>" required>
+				</section>
 			</div>
 			<div class="mobile-3 tablet-2 columns">
 				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>

@@ -64358,7 +64358,7 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute.js":215,"../../helpers/misc.js":216,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":51,"react":207,"react-summernote":180,"react-summernote/lang/summernote-es-ES.js":181,"summernote-cleaner/summernote-cleaner.js":208,"summernote/dist/summernote.js":209}],213:[function(require,module,exports){
+},{"../../helpers/laroute.js":216,"../../helpers/misc.js":217,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":51,"react":207,"react-summernote":180,"react-summernote/lang/summernote-es-ES.js":181,"summernote-cleaner/summernote-cleaner.js":208,"summernote/dist/summernote.js":209}],213:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -64429,6 +64429,10 @@ var _contentEditor = require('./content-editor');
 
 var _contentEditor2 = _interopRequireDefault(_contentEditor);
 
+var _simpleEditor = require('./simple-editor');
+
+var _simpleEditor2 = _interopRequireDefault(_simpleEditor);
+
 var _globalize = require('globalize/dist/globalize');
 
 var _globalize2 = _interopRequireDefault(_globalize);
@@ -64455,10 +64459,67 @@ window.SLUG_INSTITUTION = process && process.env.SLUG_INSTITUTION;
 window.React = _react2.default;
 window.ReactDOM = _reactDom2.default;
 window.ContentEditor = _contentEditor2.default;
+window.SimpleEditor = _simpleEditor2.default;
 window.Globalize = _globalize2.default;
 
 }).call(this,require('_process'))
-},{"../../../lang/es/messages.json":217,"../../config":211,"./content-editor":213,"_process":46,"cldr-data/main/es-CO/currencies.json":4,"cldr-data/main/es-CO/numbers.json":5,"cldr-data/supplemental/currencyData.json":6,"cldr-data/supplemental/likelySubtags.json":7,"cldr-data/supplemental/numberingSystems.json":8,"cldr-data/supplemental/ordinals.json":9,"cldr-data/supplemental/plurals.json":10,"globalize/dist/globalize":35,"globalize/dist/globalize/currency":36,"globalize/dist/globalize/message":37,"globalize/dist/globalize/number":38,"globalize/dist/globalize/plural":39,"react":207,"react-dom":53}],215:[function(require,module,exports){
+},{"../../../lang/es/messages.json":218,"../../config":211,"./content-editor":213,"./simple-editor":215,"_process":46,"cldr-data/main/es-CO/currencies.json":4,"cldr-data/main/es-CO/numbers.json":5,"cldr-data/supplemental/currencyData.json":6,"cldr-data/supplemental/likelySubtags.json":7,"cldr-data/supplemental/numberingSystems.json":8,"cldr-data/supplemental/ordinals.json":9,"cldr-data/supplemental/plurals.json":10,"globalize/dist/globalize":35,"globalize/dist/globalize/currency":36,"globalize/dist/globalize/message":37,"globalize/dist/globalize/number":38,"globalize/dist/globalize/plural":39,"react":207,"react-dom":53}],215:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _baseEditor = require('./containers/base-editor');
+
+var _baseEditor2 = _interopRequireDefault(_baseEditor);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/simple-editor.js
+
+
+// app components
+
+
+var defaults = {
+    minHeight: 100,
+    toolbar: [['font', ['style', 'bold', 'italic', 'underline', 'strikethrough', 'clear']], ['para', ['ul', 'ol', 'paragraph', 'height']], ['insert', ['link']]],
+    cleaner: {
+        action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+        newline: '<br>', // Summernote's default is to use '<p><br></p>'
+        notStyle: 'position:absolute;top:0;left:0;right:0', // Position of Notification
+        icon: '<i class="note-icon">[Your Button]</i>',
+        keepHtml: true, // Remove all Html formats
+        keepOnlyTags: ['<p>', '<br>', '<ul>', '<li>', '<b>', '<strong>', '<i>', '<a>', '<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'], // If keepHtml is true, remove all tags except these
+        keepClasses: false, // Remove Classes
+        badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
+        badAttributes: ['style', 'start'], // Remove attributes from remaining tags
+        limitChars: false, // 0/false|# 0/false disables option
+        limitDisplay: '', // text|html|both
+        limitStop: false // true/false
+    }
+};
+
+var SimpleEditor = function SimpleEditor(_ref) {
+    var _ref$options = _ref.options,
+        options = _ref$options === undefined ? {} : _ref$options,
+        props = _objectWithoutProperties(_ref, ['options']);
+
+    return _react2.default.createElement(_baseEditor2.default, _extends({
+        options: _extends({}, defaults, options)
+    }, props));
+};
+
+exports.default = SimpleEditor;
+
+},{"./containers/base-editor":212,"react":207}],216:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -64654,7 +64715,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],216:[function(require,module,exports){
+},{}],217:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -66223,7 +66284,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":46}],217:[function(require,module,exports){
+},{"_process":46}],218:[function(require,module,exports){
 module.exports={
 	"root": {
 		"deleting_text": "Eliminando...",

@@ -153,6 +153,7 @@ class Producto extends BaseModel {
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		            App::abort(403);
 		        }
+
      			$query->where('producto.codigo_usuario', $codigo_usuario);
 	     		if(Auth::check()) {
 	     			if(Auth::user()->codigo_usuario != $codigo_usuario){
@@ -179,7 +180,7 @@ class Producto extends BaseModel {
     		break;
 
     		case 'owner':
-					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        break;
 
 	        case 'favorites':
