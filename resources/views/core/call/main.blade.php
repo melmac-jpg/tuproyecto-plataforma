@@ -395,7 +395,7 @@
 		<div id="content-browse-programs">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="content-data-list content-programs-list h-hollow-top">
+					<div class="content-data-list content-programs-list">
 						<div class="text-lg gray-dark-text thin-text">{!! transtp('programs.wmessage') !!}</div>
 						@include('public.noresults', ['message' => 'No hay ningún resultado'])
 						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs adaptive-images">
@@ -419,11 +419,11 @@
 					</div>
 				</div>
 				<div class="mobile-12 tablet-8 medium-9 columns">
-					<div class="content-item-list">
-						<h5 class="dark-text bold-header is-hovered">
+					<div class="content-item-list content-roster-list">
+						<h5 class="title-item-list dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
 						</h5>
-						<p class="description-program-item text-md gray-dark-text ellipsis"><%- resumen_convocatoria %></p>
+						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
@@ -445,7 +445,7 @@
 						</span>
 
 						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
-							<div class="bottom-item-list">
+							<div class="bottom-item-list content-bottom-item-roster">
 								<ul class="inline-list-grid align-center">
 									<li>
 										<ul class="social-box-icons">

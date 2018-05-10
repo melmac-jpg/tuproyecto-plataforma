@@ -380,7 +380,7 @@
 		a:not(.button),
 			&.active a:first-child:not(.button) {
 			font: {
-				weight: $font-weight-bold;
+				weight: $font-weight-normal;
 			}
 
 			&:hover, &:focus {

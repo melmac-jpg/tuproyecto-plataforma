@@ -155,6 +155,10 @@ const styles = {
 
 Entry.propTypes = {
     listId: PropTypes.string.isRequired,
+    itemId: PropTypes.oneOfType([
+        PropTypes.number,
+        PropTypes.string
+    ]).isRequired,
     record: PropTypes.object.isRequired,
     updating: PropTypes.bool,
     removing: PropTypes.bool

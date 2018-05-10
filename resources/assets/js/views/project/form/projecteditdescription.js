@@ -43,9 +43,6 @@ app || (app = {});
 			// Initialize references
 			this.$editFieldTxt = this.$('.edit-field-text');
 			this.$formEdit = this.$('#form-edit-project-description');
-			this.$wysiwygDescription = this.$('.wysiwyg-single');
-
-			this.wysiwygTrigger();
 
 			return this;
 		},
@@ -108,24 +105,7 @@ app || (app = {});
 		* close field editing
 		*/
 		close: function () {
-
 			this.$el.parents('.editable-item').removeClass('editing');
-
-			this.$editFieldTxt.val( this.model.get('descripcion_entidad') );
-
-			// if the edit field is wysiwyg
-			if( this.$editFieldTxt.data('wysiwyg') ) {
-				this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_proyecto') );
-			}
-
-		},
-
-		/**
-		* Trigger wysiwyg
-		*/
-		wysiwygTrigger:  function () {
-
-			window.wysiwygConfig.initialize('.wysiwyg-single', this.$wysiwygDescription);
 		}
 	});
 

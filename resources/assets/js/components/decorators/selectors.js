@@ -5,6 +5,7 @@ export default function select(paginator) {
 
     const tabulateByState = () => ({
         results: paginator.get('results').toJS(),
+        ids: paginator.get('results').map(r => r.get(recordProps().identifier)),
         isLoading: paginator.get('isLoading'),
         stale: paginator.get('stale')
     });

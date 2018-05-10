@@ -83,11 +83,6 @@
 	.browse-list-marketplaces {
 		padding-top: 0;
 
-		.description-product-piece {
-			overflow: hidden;
-			max-height: rem-calc(75);
-		}
-
 		.bottom-item-mask, .bottom-item-list {
 			border: none;
 
@@ -99,21 +94,34 @@
 				}
 			}
 		}
-		.content-item-roster {
-			padding-bottom: rem-calc(48);
-		}
-
-		.bottom-item-roster {
-			position: absolute;
-			width: 99%;
-			left: 0px;
-			bottom: 0px;
-		}
 
 		.item-wrap-list {
 			&:hover {
 				.title-item-list {
 					color: $sky-blue;
+				}
+			}
+		}
+
+		.content-roster-list {
+
+			.title-item-list {
+				@media #{$tablet-only} {
+					margin-bottom: rem-calc(3);
+				}
+			}
+
+			.description-list-item {
+				@media #{$medium-only} {
+					height: rem-calc(70);
+				}
+			}
+
+			.category-list-item {
+
+				@media #{$tablet-only} {
+					height: rem-calc(16);
+					margin: rem-calc(6 0);
 				}
 			}
 		}

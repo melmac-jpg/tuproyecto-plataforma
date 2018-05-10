@@ -964,24 +964,24 @@
 	}
 
 	//Style for list projects
-	.content-project-list, .content-data-list{
+	.content-project-list, .content-data-list {
 		ul.browse-list-projects, ul.browse-list-data {
-    		> li{
-				.item-project-list{
+    		> li {
+				.item-project-list {
 					border: 1px solid $water-blue;
 					background-color: $white;
 					padding: rem-calc(2);
 
-					ul.list-icons-project{
+					ul.list-icons-project {
 						margin: 0px;
 						@include redefine-padding-gb( rem-calc(0 3) );
 
-						> li{
+						> li {
 							list-style: outside none none;
 							display: inline-block;
 							vertical-align: middle;
 
-							.icon-circle, .icon-circle-o{
+							.icon-circle, .icon-circle-o {
 								display: inline-block;
 								line-height: 1;
 								@include border-radius(50%);
@@ -1014,7 +1014,7 @@
 						}
 					}
 
-					.top-item-project{
+					.-item-ptoproject{
 						height: rem-calc(65);
 						padding: rem-calc(5 8);
 						position: relative;

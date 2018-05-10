@@ -6,6 +6,12 @@ import IndexPage from '../pages/indexpage';
 import Messaging from '../pages/messaging';
 import Payment from '../pages/payment';
 import Wall from '../pages/wall';
+
+// forum
+import Forum from '../pages/forum/forum';
+import ForumDetail from '../pages/forum/forum-detail';
+import ForumBrowse from '../pages/forum/forum-browse';
+
 import NotFoundPage from '../pages/notfound';
 
 const routes = [
@@ -27,6 +33,20 @@ const routes = [
             {
                 path: '/comunidad',
                 component: Wall
+            },
+            {
+                path: '/foro',
+                component: Forum,
+                routes: [
+                    {
+                        path: '/foro/:category/:theme',
+                        component: ForumDetail
+                    },
+                    {
+                        path: '/foro',
+                        component: ForumBrowse
+                    }
+                ]
             },
             {
                 path: '*',

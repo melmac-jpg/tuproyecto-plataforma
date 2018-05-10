@@ -1,7 +1,7 @@
 // @author TuProyecto.co
 // @frontend @krobing
-// Styles for posts & entries
-// --------------------------
+// Styles for posts & publishing
+// -----------------------------
 
 // ===================
 // Styles post general
@@ -336,8 +336,8 @@
 .discussion-post-box {
 	position: relative;
 	background-color: $white;
-	padding: rem-calc(15 0);
-	border-bottom: 1px solid $hr-border-color;
+	padding: rem-calc(10 0);
+	// border-bottom: 1px solid $hr-border-color;
 
 	.close { right: 0px; }
 
@@ -555,6 +555,7 @@
 
       .comment-icons-list {
       	@extend ul.social-box-icons;
+      	padding-top: rem-calc(5);
 
         > li {
           vertical-align: middle;

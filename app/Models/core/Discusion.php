@@ -295,7 +295,7 @@ class Discusion extends Model
 		$object->fecha_discucion = $discussion->fecha_discusion;
 		$object->contador_like = $discussion->contador_like;
 		$object->contador_comentarios_discucion = $discussion->contador_comentarios_discucion;
-		$object->owner = Auth::user()->codigo_usuario == $discussion->codigo_usuario ? true : false;
+		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $discussion->codigo_usuario) ? true : false;
 
 		$object->nombre_usuario = $discussion->nombre_usuario;
 		$object->imagen_usuario = $discussion->imagen_usuario;

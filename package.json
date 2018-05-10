@@ -92,7 +92,6 @@
     "body-parser": "^1.18.2",
     "bootstrap-sass": "^3.3.7",
     "cldr-data": "^31.0.2",
-    "cldr-data-downloader": "^0.3.2",
     "cldrjs": "^0.5.0",
     "codemirror": "^5.31.0",
     "connect-mongo": "^1.2.0",

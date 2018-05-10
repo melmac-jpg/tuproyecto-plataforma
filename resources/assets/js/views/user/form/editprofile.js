@@ -172,6 +172,22 @@ app || (app = {});
 
                 'experience' : function() {
                     _this.renderViewToEdit('experience');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('experiencia_usuario'),
+                        name: "experiencia_usuario",
+                        options: {
+                            placeholder: 'Ingresa tu experiencia',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-project-editor'));
                 },
 
                 'reasons' : function () {
@@ -275,7 +291,7 @@ app || (app = {});
                     if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') ) {
                          window.initComponent.configInputMask();
                     }
-                    
+
                     if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }

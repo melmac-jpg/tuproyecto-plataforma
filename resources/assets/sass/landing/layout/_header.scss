@@ -510,6 +510,7 @@
 		> li {
 			.item-menu-opts {
 				background-color: $white;
+				border: 1px solid $gris;
 				padding: rem-calc(20);
 				height: rem-calc(205);
 				@include border-radius($global-radius);

@@ -9,7 +9,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 
-					<div class="section-events-filter h-hollow-top">
+					<div class="section-events-filter">
 						{!! Form::open(array('route' => null, 'id' => 'form-events-filter')) !!}
 							<div class="row">
 								<div class="small-3 columns">
@@ -73,7 +73,7 @@
 		<div id="content-detail-event" class="content-detail-event">
 			<div class="row">
 				<div class="mobile-12 columns">
-					<div class="wrapper-summary-event h-hollow-top">
+					<div class="wrapper-summary-event">
 						<dl class="define-summary-event">
 							<dd id="event-title-main">
 								{{-- template id="event-title-tpl" --}}

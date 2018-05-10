@@ -64,20 +64,20 @@ $panel-padding: rem-calc(25 20);
 
 	.title-panel {
 		@include box-sizing(content-box);
-		position: relative;
-		top: 0;
-		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(55);
+		font-weight: normal;
+		position: relative;
+		color: $black;
+		top: 0;
+		left: -#{nth($panel-padding, 2)};
 		padding: {
 			left: nth($panel-padding, 2);
 			right: nth($panel-padding, 2);
 		}
-		color: $black;
 		margin: {
 			top: 0px;
 		}
-		font-weight: normal;
 
 		.icon-title {
 			margin-right: rem-calc(10);
@@ -86,6 +86,35 @@ $panel-padding: rem-calc(25 20);
 			&:not(i){
 				background-color: $iron;
 			}
+		}
+	}
+
+	// styles actions for panels
+	.panel-actions {
+		display: block;
+		border-top: 1px solid $hr-border-color;
+		padding: rem-calc(15) nth($panel-padding, 2);
+		margin: {
+			top: nth($panel-padding, 2);
+			left: -#{nth($panel-padding, 2)};
+			right: -#{nth($panel-padding, 2)};
+			bottom: -#{nth($panel-padding, 1)};
+		}
+
+		&.top-pos {
+			border: none;
+			border-bottom: 1px solid $hr-border-color;
+		}
+	}
+
+	// styles discussion for panels
+	.discussion-wrapper {
+		border-top: 1px solid $hr-border-color;
+		padding: 0 nth($panel-padding, 2) 0;
+		margin: {
+			top: rem-calc(15);
+			left: -#{nth($panel-padding, 2)};
+			right: -#{nth($panel-padding, 2)};
 		}
 	}
 
@@ -126,8 +155,8 @@ $panel-padding: rem-calc(25 20);
 		}
 	}
 
-	// styles for list inside of panels
-	.content-data-list {
+	// styles for list inside for panels
+	.content-data-list, &.content-data-list {
 		> ul[class*="browse-list"] {
 			margin: {
 				left: -#{nth($panel-padding, 2)};
@@ -136,11 +165,22 @@ $panel-padding: rem-calc(25 20);
 		}
 	}
 
-	// styles for cards info inside of panels
+	// styles for cards info inside for panels
 	.card-data-info, .card-user-info {
 		margin: {
 			left: -#{nth($panel-padding, 2)};
 			right: -#{nth($panel-padding, 2)};
+		}
+	}
+
+	// styles for list types for panels
+	.list-separator, .list-highlighted {
+
+		@media #{$mobile-only}, #{$small-only}{
+			margin: {
+				left: -#{nth($panel-padding, 2)};
+				right: -#{nth($panel-padding, 2)};
+			}
 		}
 	}
 }

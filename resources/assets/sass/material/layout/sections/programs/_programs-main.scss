@@ -1,6 +1,7 @@
 // Styles for programs main
 // ------------------------
 %programs-main {
+	@include margin-item-top;
 
 	.content-programs-list {
 		padding: {
@@ -10,25 +11,19 @@
 		.browse-list-programs {
 
 			.content-item-list {
-				padding: {
-					bottom: rem-calc(47);
-				}
 
-				.description-program-item {
+				.description-list-item {
 					overflow: hidden;
-					height: rem-calc(44);
+					height: rem-calc(56);
 					margin: {
 						bottom: rem-calc(10);
 					}
 				}
-			}
 
-			.bottom-item-list {
-				position: absolute;
-				left: 0px;
-				bottom: 0px;
-				width: 99%;
-				border-top: none;
+				.program-state {
+					display: block;
+					margin: rem-calc(7 0 0);
+				}
 			}
 		}
 	}

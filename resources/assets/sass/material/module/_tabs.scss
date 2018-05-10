@@ -45,9 +45,13 @@ $tabs-menu-height: rem-calc(50) !default;
 	overflow-y: hidden;
   white-space: nowrap;
 
-	&#user-tabs-filter, &#project-tabs-filter, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#marketplace-tabs-filter {
+	&#user-tabs-filter, &#project-tabs-filter, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#marketplace-tabs-filter, &#evaluation-tabs-filter {
 		dd, .tab-title {
 			margin: rem-calc(0 10);
+
+			&:first-child {
+				margin-left: 0;
+			}
 		}
 	}
 

@@ -179,6 +179,22 @@ app || (app = {});
 
                 'description' : function() {
                     _this.renderViewToEdit('description');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('descripcion_entidad'),
+                        name: "descripcion_entidad",
+                        options: {
+                            placeholder: 'Ingresa tu experiencia',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-project-editor'));
                 },
 
                 'summary' : function() {

@@ -108,6 +108,7 @@ app || (app = {});
                 dragOpacity: .75,
                 weekNumbers: false,
                 aspectRatio: 650/300,
+                contentHeight: 'auto',
                 eventSources: [
                     {
                         url: window.Misc.urlFull( Route.route('calendario.evento.index') ),

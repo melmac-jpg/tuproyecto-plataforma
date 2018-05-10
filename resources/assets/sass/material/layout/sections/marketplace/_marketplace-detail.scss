@@ -3,6 +3,7 @@
 %marketplace-detail {
 
 	#wrapper-detail-product {
+		margin-top: 20px;
 
 		// top product detail
 		.top-product-detail {
@@ -13,6 +14,7 @@
 			.card-product-detail {
 				max-width: 100%;
 				padding-bottom: rem-calc(70);
+				margin-top: 0;
 
 				.product-action-detail {
 					position: absolute;
@@ -22,6 +24,8 @@
 			}
 
 			.card-product-detail-info {
+				margin-top: 0;
+
 				.panel-section-form {
 					padding: rem-calc(15);
 				}
@@ -94,12 +98,12 @@
 				top: rem-calc(20);
 			}
 
-			.card-user-product-detail {
-				margin: {
-					left: rem-calc(-25);
-					right: rem-calc(-25);
-				}
-			}
+			// .card-user-product-detail {
+			// 	margin: {
+			// 		left: rem-calc(-25);
+			// 		right: rem-calc(-25);
+			// 	}
+			// }
 
 			.product-result-average-evaluation {
 				margin: rem-calc(10 0 50);

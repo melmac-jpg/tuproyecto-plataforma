@@ -39,24 +39,24 @@ class Like extends Component {
     }
 
     componentDidMount() {
-        const { fetchOneLike, parentSrcparams } = this.props;
+        const { likeActions, parentSrcparams } = this.props;
 
         if( Misc.checkSession(false) && parentSrcparams ) {
             // fetch one like
-            fetchOneLike(parentSrcparams);
+            likeActions.fetchOneLike(parentSrcparams);
         }
     }
 
     handleLike(e) {
         e.preventDefault();
 
-        const { storeLike, destroyLike, authLike, parentSrcparams, srcparams, codigoLike } = this.props;
+        const { likeActions, authLike, parentSrcparams, srcparams, codigoLike } = this.props;
 
         if( Misc.checkSession(false) && !this.state.givingIlike ) {
             if(!authLike) {
-                storeLike({ srcparams: parentSrcparams });
+                likeActions.storeLike({ srcparams: parentSrcparams });
             }else if(codigoLike) {
-                destroyLike({ srcparams });
+                likeActions.destroyLike({ srcparams });
             }
         }
     }
@@ -114,16 +114,19 @@ Like.propTypes = {
     idDrop: PropTypes.string.isRequired,
     recipeId: PropTypes.string.isRequired,
     listId: PropTypes.string,
-    fetchOneLike: PropTypes.func.isRequired,
-    storeLike: PropTypes.func.isRequired,
-    destroyLike: PropTypes.func.isRequired,
+    likeActions: PropTypes.shape({
+        fetchOneLike: PropTypes.func.isRequired,
+        storeLike: PropTypes.func.isRequired,
+        destroyLike: PropTypes.func.isRequired
+    }),
     valueTxt: PropTypes.string,
     authLike: PropTypes.bool,
     noTextLike: PropTypes.bool,
     givingIlike: PropTypes.bool,
     contadorLike: PropTypes.number,
     iconSize: PropTypes.oneOf([12,14,16,18,21,24,30,36,42,48]),
-    dropOptions: PropTypes.object
+    dropOptions: PropTypes.object,
+    record: PropTypes.object
 };
 
 Like.defaultProps = {
@@ -136,11 +139,22 @@ Like.defaultProps = {
     authLike: false,
     noTextLike: true,
     givingIlike: false,
-    contadorLike: 0
+    contadorLike: 0,
+    record: {}
 };
 
-const mapStateToProps = (state, ownProps) => getLike(ownProps.recipeId, state);
+const mapStateToProps = (state, ownProps) => ({
+    codigoLike: getLike(ownProps.recipeId, state).codigoLike || ownProps.codigoLike,
+    authLike: getLike(ownProps.recipeId, state).authLike,
+    valueTxt: ownProps.valueTxt || getLike(ownProps.recipeId, state).valueTxt,
+    srcparams: getLike(ownProps.recipeId, state).srcparams || ownProps.srcparams,
+    contadorLike: getLike(ownProps.recipeId, state).contadorLike,
+    givingIlike: getLike(ownProps.recipeId, state).givingIlike,
+    record: getLike(ownProps.recipeId, state)
+});
 
-const mapDispatchToProps = (dispatch, ownProps) => bindActionCreators(composables(ownProps), dispatch);
+const mapDispatchToProps = (dispatch, ownProps) => ({
+    likeActions: bindActionCreators(composables(ownProps), dispatch)
+});
 
 export default connect(mapStateToProps, mapDispatchToProps)(Like)

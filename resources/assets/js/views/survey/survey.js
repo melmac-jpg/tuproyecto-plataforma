@@ -152,6 +152,13 @@ app || (app = {});
         },
 
         renderProgress: function () {
+            this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                pageSize: 1,
+                currentPage: this.surveyQuestions.state.currentPage,
+                totalPages: this.parameters.pageSize,
+                totalRecords: this.parameters.pageSize
+            }));
+
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
             pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
@@ -390,8 +397,8 @@ app || (app = {});
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,
                         currentPage: oldPage,
-                        totalPages: this.parameters['pageSize'],
-                        totalRecords: this.parameters['pageSize']
+                        totalPages: this.parameters.pageSize,
+                        totalRecords: this.parameters.pageSize
                     }));
 
                     this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
@@ -470,12 +477,14 @@ app || (app = {});
                 partitionQuestions = [];
 
             // reset questions content
-            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
+            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length ) {
                 return;
+            }
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */)
-                this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */) {
+                this.parameters.pageSize = Math.floor(this.model.get('paginacion_encuesta'));
+            }
 
             // get shown and hidden questions split
             this.showHideQuestions = _.groupBy(this.model.get('preguntas'), function (question) {
@@ -491,7 +500,7 @@ app || (app = {});
                     resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
-                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
+                this.surveyQuestions.setPageSize(this.parameters.pageSize, {first:true, fetch:false});
 
                 // reassign add handler event to full collection
                 this.stopListening(this.surveyQuestions.fullCollection, 'add');

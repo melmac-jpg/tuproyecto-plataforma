@@ -43,11 +43,6 @@ app || (app = {});
             // Initialize references
             this.$editFieldTxt = this.$('.edit-field-text');
             this.$formEdit = this.$('#form-edit-user-experience');
-            this.$wysiwygDescription = this.$('.wysiwyg-single-without-link');
-
-            // Fire wysiwyg
-            window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygDescription);
-
             return this;
         },
 
@@ -66,7 +61,6 @@ app || (app = {});
             // if the value was not modified
             if( window.Misc.trim(data['experiencia_usuario']) == window.Misc.trim(this.model.get('experiencia_usuario')) ){
                 this.close();
-                // this.$editFieldTxt.blur();
 
                 return;
             }
