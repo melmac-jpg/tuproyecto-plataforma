@@ -65,19 +65,25 @@
 				}
 			}
 
-			.description-list-item {
-				@media only screen and (min-width: 1200px) {
-					height: rem-calc(114);
-				}
-
-				@media only screen and (min-width: 980px) and (max-width: 1199px) {
-					height: rem-calc(136);
-				}
-
-				@media only screen and (min-width: 640px) and (max-width: 979px) {
-					height: rem-calc(144);
+			.title-item-list {
+				.highlight-search {
+					font-style: normal;
 				}
 			}
+
+			// .description-list-item {
+			// 	@media only screen and (min-width: 1200px) {
+			// 		height: rem-calc(114);
+			// 	}
+
+			// 	@media only screen and (min-width: 980px) and (max-width: 1199px) {
+			// 		height: rem-calc(136);
+			// 	}
+
+			// 	@media only screen and (min-width: 640px) and (max-width: 979px) {
+			// 		height: rem-calc(144);
+			// 	}
+			// }
 
 			.item-search-icon {
 				color: $iron;
