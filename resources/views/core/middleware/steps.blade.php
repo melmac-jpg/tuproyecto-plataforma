@@ -20,7 +20,7 @@
 			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['profile']) ? 'registration-active' : ( in_array($step, ['confirmation']) ? '' : 'registration-check') }} number-2"></i></span>EDITA TU PERFIL
 			        	</a>
 			        </li>
-			        @if(false)
+			        @if(!in_array(App\RegistroSesion::getInstitution(), [51]))
 				        <li class="tab tab-title {{ in_array($step, ['entity']) ? 'active' : 'disabled' }}">
 				        	<a href="{{ route('step.entidad') }}" class="registration-menu-item {{ in_array($step, ['entity']) ? 'active' : '' }}">
 				        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['entity']) ? 'registration-active' : ( in_array($step, ['confirmation', 'profile']) ? '' : 'registration-check') }} number-3"></i></span>{{ strtoupper(transtp('steps.entity.title')) }}
