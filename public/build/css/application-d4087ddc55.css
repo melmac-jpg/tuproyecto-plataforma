@@ -28550,7 +28550,7 @@ img.no-image {
   background-color: #000000;
   width: 100%;
   border-bottom: 10px solid #FBFBFB;
-  z-index: 80; }
+  z-index: 1; }
   /* line 281, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel:not(.no-shadow) {
     -moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
@@ -29475,7 +29475,7 @@ ul.pagination {
 /* line 19, ../../resources/assets/sass/material/module/_tabs.scss */
 .wrapper-submenu-section {
   position: relative;
-  z-index: 80; }
+  z-index: 1; }
 
 /* line 24, ../../resources/assets/sass/material/module/_tabs.scss */
 .strip-tabs-content {
