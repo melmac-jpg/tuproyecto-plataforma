@@ -25,7 +25,7 @@ app || (app = {});
         },
         parameters: {
            sale: null,
-           tab: ''
+           tab: '',
         },
 
         /**
@@ -91,7 +91,9 @@ app || (app = {});
 			this.on( 'afterRender', this.afterRender );
 
 			// fetch sale
-			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ) this.modelSale.fetch();
+			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ){
+                this.modelSale.fetch();
+            }
         },
 
         /**
@@ -115,8 +117,13 @@ app || (app = {});
         	this.$wrapperParticipants = this.$('#participant-discussion');
 
         	// fill carts of sale agreement
-        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
-        		this.fillCarts();
+        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') ){
+                this.fillCarts();
+            }
+
+            if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && this.model.get('asesor_acuerdo').length == 0){
+                this.advisorsList.add(this.modelSale.get('asesor_acuerdo'));
+            }
 
         	if( this.model.id !== undefined && this.modelSale._changing ) {
 
@@ -349,11 +356,11 @@ app || (app = {});
 		* @param Object advider model
 		*/
 		addOneAdviser: function (adviser) {
-
 			var view = new app.SaleAgreementCarView({
 				model: adviser,
 				parameters: _.extend({
-					template: 'templateAdviser'
+					template: 'templateAdviser',
+                    codigo_usuario_entidad: this.modelSale.get('codigo_usuario_entidad')
 				}, this.parameters)
 			});
 

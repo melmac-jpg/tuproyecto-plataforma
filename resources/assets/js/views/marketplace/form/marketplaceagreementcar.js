@@ -21,7 +21,8 @@ app || (app = {});
 		},
 		parameters: {
 		   tab: '',
-		   template: 'templateActivity'
+		   template: 'templateActivity',
+           codigo_usuario_entidad: ''
 		},
 
 		/**
@@ -41,6 +42,10 @@ app || (app = {});
 		render : function () {
 			var attributes = this.model.toJSON();
 			attributes['tab'] = this.parameters.tab;
+
+            if(this.parameters.codigo_usuario_entidad){
+                attributes['codigo_usuario_entidad'] = this.parameters.codigo_usuario_entidad;
+            }
 
 			this.$el.html( this[this.parameters.template](attributes) );
 

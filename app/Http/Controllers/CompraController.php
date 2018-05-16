@@ -153,7 +153,7 @@ class CompraController extends Controller
 	{
 		if ($request->ajax()) {
 			// Decrypt id
-			list($codigo_compra) = TuProyecto::decryptSrcParams( $id);
+			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
 				abort(403);
 			}

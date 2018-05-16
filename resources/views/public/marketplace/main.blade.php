@@ -1681,9 +1681,11 @@
 			<td><%- cargo_usuario_acuerdo %></td>
 			<td><%- correo_usuario_acuerdo %></td>
 			<% if(tab.toLowerCase() == 'ventas') { %>
+				<% if (typeof codigo_usuario_entidad != 'undefined'){ %>
 				<td class="text-right">
 					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
 				</td>
+				<% } %>
 			<% } %>
 		</script>
 		<script type="text/template" id="item-agreement-sale-deliverable-tpl">

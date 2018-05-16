@@ -13,7 +13,7 @@ use DB, Lang, Log, Auth, TuProyecto, SendEmail;
 
 use Custom\Innpulsa;
 
-use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado, App\RegistroSesion, App\Usuario, App\Producto, App\AsignacionMarketplace, App\Institucion;
+use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado, App\RegistroSesion, App\Usuario, App\Producto, App\AsignacionMarketplace, App\Institucion, App\GrupoUsuario, App\RolUsuarioGrupo;
 
 class AcuerdoController extends Controller
 {
@@ -103,6 +103,21 @@ class AcuerdoController extends Controller
 					$usersAgreement = collect($request->input('asesor_acuerdo'));
 					foreach ($usersAgreement as $user_agreement) {
 
+						if(empty($user_agreement['codigo_grupo_usuario'])){
+							$member = GrupoUsuario::where('seg_codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))->first();
+							if(!$member instanceof GrupoUsuario){
+								$member = new GrupoUsuario;
+								$member->seg_codigo_usuario = $purchase->seg_codigo_usuario;
+								$member->codigo_usuario = $purchase->seg_codigo_usuario;
+								$member->codigo_estado = Estado::getState('active');
+								$member->codigo_rol_usuario_grupo_insti = RolUsuarioGrupo::getGroupUserRol('teamWork');
+								$member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
+								$member->save();
+							}
+
+							$user_agreement['codigo_grupo_usuario'] = $member->codigo_grupo_usuario;
+						}
+
 						// Insert User Agreement
 						$userAgreement = new UsuarioAcuerdo();
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
@@ -142,7 +157,7 @@ class AcuerdoController extends Controller
 					return response()->json(['success' => true, 'toedit' => true, 'message' => transtp('marketplace.agreement.create'), 'codigo_acuerdo_compra' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
 				}catch(\Exception $e){
 					DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'AcuerdoController:store', $e->getMessage()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
@@ -272,9 +287,16 @@ class AcuerdoController extends Controller
                 // User agreement
 				$users = collect($request->input('asesor_acuerdo'));
 				$arUsers = $users->pluck('codigo_usuario_acuerdo');
+
 				foreach ($users as $user_agreement) {
 
 					if(!isset($user_agreement['codigo_usuario_acuerdo'])){
+
+						if(empty($user_agreement['codigo_grupo_usuario'])){
+							$member = GrupoUsuario::where('seg_codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))->first();
+
+							$user_agreement['codigo_grupo_usuario'] = $member->codigo_grupo_usuario;
+						}
 
 						$userAgreement = UsuarioAcuerdo::where('codigo_grupo_usuario', $user_agreement['codigo_grupo_usuario'])->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra)->first();
 						if(!$userAgreement instanceof UsuarioAcuerdo){
@@ -290,8 +312,8 @@ class AcuerdoController extends Controller
 						$arUsers[] = $userAgreement->codigo_usuario_acuerdo;
 					}
 				}
-
 				$filteredUser = $arUsers->filter(function ($item) { return $item != NULL; });
+
 				// Set removed users
                 UsuarioAcuerdo::whereNotIn('codigo_usuario_acuerdo', $filteredUser->all())->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra )
                     ->update(['codigo_estado' => Estado::getState('removed')]);
@@ -370,7 +392,7 @@ class AcuerdoController extends Controller
 
             }catch(\Exception $e){
             	DB::rollback();
-				Log::error(sprintf('%s:%s', 'AcuerdoController update', $e->getMessage()));
+				Log::error(sprintf('%s:%s', 'AcuerdoController:update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 
             }
