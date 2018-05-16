@@ -213,13 +213,15 @@
 						</li>
 					<% } %>
 				</ul>
+
+				<% if(codigo_estado != window._tp.getState['returned']) { %>
+					<div class="bottom-item-list text-right">
+						<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
+					</div>
+				<% } %>
 			</div>
 
-			<% if(codigo_estado != window._tp.getState['returned']) { %>
-				<div class="bottom-item-list text-center">
-					<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
-				</div>
-			<% } %>
+
 		</div>
 	</script>
 
@@ -263,7 +265,7 @@
 				<div class="panel-content-project-evaluation">
 					<div class="tablet-8 medium-9 columns">
 						<div class="strip-tabs-content submenu-project-evaluation">
-							<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+							<ul id="evaluation-tabs-filter" class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 								<li class="tab-title active">
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
 								</li>

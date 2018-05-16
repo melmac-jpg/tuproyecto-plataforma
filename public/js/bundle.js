@@ -124080,13 +124080,13 @@ var FormatOptions = [
 
 },{}],501:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
+	"NODE_ENV": "production",
 	"TEST": true,
-	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"port": 8443,
+	"host": "https://coposoftware.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
+		"host": "172.31.44.90",
 		"username": "tuproyecto",
 		"password": "mongoTupr0y3ct0"
 	},
