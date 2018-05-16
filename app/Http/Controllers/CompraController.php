@@ -119,16 +119,6 @@ class CompraController extends Controller
 					$purchase->codigo_institucion = RegistroSesion::getInstitution();
 					$purchase->save();
 
-					// Send notification
-					$data = [];
-					$data['_template'] = 'emails.marketplace.purchase';
-					$data['_inst'] = RegistroSesion::getInstitution();
-					$data['_subject'] = 'Compra';
-					$data['_to'] = $seller->correo_electronico;
-					$data['_to_name'] = ucwords(strtolower($seller->nombre_usuario));
-					$data['_url_action'] = route('marketplace.ventas.index');
-					SendEmail::notification($data);
-
 					// Commit Transaction
 					DB::commit();
 					return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);

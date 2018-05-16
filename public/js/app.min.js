@@ -48116,7 +48116,7 @@ app || (app = {});
 
 	                        	if( re.toedit ) {
                                     setTimeout(function(){
-                                        window.Misc.redirect(window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } ) );
+                                        window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
 
                                     }, 3000);
 
