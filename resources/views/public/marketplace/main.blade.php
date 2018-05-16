@@ -512,7 +512,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text">$<%- precio_producto %> </span>
+							<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 						</li>
 						<li>
 							<span class="right">
@@ -550,7 +550,7 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-									<span class="dark-text heavy-text">$<%- precio_producto %> </span>
+									<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 								</li>
 								<li>
 									<span class="right">

@@ -47866,7 +47866,7 @@ app || (app = {});
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #send-agreement-confirm': 'onSendToConfirm',
-			'click #confirm-sale-agreement': 'onConfirm',
+			'click #confirm-sale-agreement': 'onConfirmAgreement',
             'change #fecha_inicial_actividad_acuerdo': 'onDate'
         },
         parameters: {
@@ -48115,7 +48115,10 @@ app || (app = {});
 	                        	}
 
 	                        	if( re.toedit ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } );
+                                    setTimeout(function(){
+                                        window.Misc.redirect(window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } ) );
+
+                                    }, 3000);
 
 	                        	}else if( re.toconfirm ) {
 	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
@@ -48360,13 +48363,13 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.acceptSendConfirm instanceof Backbone.View ) {
+            if( this.acceptSendConfirm instanceof Backbone.View ) {
 				this.acceptSendConfirm.stopListening();
 				this.acceptSendConfirm.undelegateEvents();
 			}
 
 			this.acceptSendConfirm = new app.ConfirmWindow({
-        		model: this.model,
+        		model: _this.model,
                 parameters: {
                     template: _.template($("#agreement-send-to-confirm-tpl").html() || ""),
                     titleConfirm: "¡Enviar acuerdo de negociación!",
@@ -48382,7 +48385,7 @@ app || (app = {});
 						storeData['equipo_trabajo_acuerdo'] = _this.workteamList.toJSON();
 						storeData['send_confirm'] = true;
 
-						this.model.save(storeData, {patch: true, wait:true});
+						_this.model.save(storeData, {patch: true, wait:true});
 	                }
                 }
             });
@@ -48393,7 +48396,7 @@ app || (app = {});
 		/**
 		* confirm sale agreement
 		*/
-		onConfirm: function (e) {
+		onConfirmAgreement: function (e) {
 			e.preventDefault();
 
 			var _this = this;
