@@ -1556,7 +1556,7 @@
 										</div>
 									<% } %>
 
-									<% if(seller){ %>
+									<% if(seller && state_purchase != 'cancelled'){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" required></textarea>
@@ -1572,7 +1572,7 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-									<% }else{ %>
+									<% }else if(purchaser && state_purchase != 'removed'){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>

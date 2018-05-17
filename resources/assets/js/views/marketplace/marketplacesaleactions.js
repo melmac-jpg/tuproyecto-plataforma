@@ -16,6 +16,7 @@ app || (app = {});
 			'click .cancel-sale': 'onCancel',
 			'click .confirm-sale': 'onConfirmed',
 			'click .evaluation-sales': 'onEvaluation',
+			'click .cancellation-reason': 'onEvaluation',
 			'click .deriverables-sale': 'onDeliverables',
 			'click .confirm-offer': 'onConfirmOffer',
 			'click .cancel-offer': 'onCancelOffer'
