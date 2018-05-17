@@ -51,6 +51,7 @@ class Commitment
 		{
 			if($request->segment(1) == 'marketplace') {
 				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
+				// dd($dataCommitment);
 				if($dataCommitment instanceof CartaCompromisoCompra){
 					return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->codigo_carta_compormiso_compra])]);
 				}
