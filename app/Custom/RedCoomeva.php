@@ -12,7 +12,7 @@ class RedCoomeva
 {
 	public static function soapConsultarAsociadoVida(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		$soapWrapper->add('RedCoomeva', function ($service) use($context) {
+		$soapWrapper->add('RedCoomeva', function ($service) {
 			$service->wsdl('https://secure.coomeva.com.co/WsAsociado/services/datosAsociadoVida?wsdl');
 		});
 
