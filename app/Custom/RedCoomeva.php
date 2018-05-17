@@ -12,20 +12,10 @@ class RedCoomeva
 {
 	public static function soapConsultarAsociadoVida(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		// $context = stream_context_create([
-		// 	// set some SSL/TLS specific options
-		// 	'ssl' => [
-		// 		'verify_peer' => false,
-		// 		'verify_peer_name' => false,
-		// 		'allow_self_signed' => true
-		// 	]
-		// ]);
 		$soapWrapper->add('RedCoomeva', function ($service) use($context) {
 			$service->wsdl('https://secure.coomeva.com.co/WsAsociado/services/datosAsociadoVida?wsdl');
-			// ->options([ 'stream_context' => $context ]);
 		});
 
-		// Without classmap
 		$response = $soapWrapper->call('RedCoomeva.consultarAsociadoVida', [
 			// 'identificacion' => '31264675',
 			// 'identificacion' => '94412240',
