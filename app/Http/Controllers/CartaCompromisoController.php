@@ -150,7 +150,7 @@ class CartaCompromisoController extends Controller
 					break;
 				}
 
-				return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
+				return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 			}
 			abort(403);
 		}

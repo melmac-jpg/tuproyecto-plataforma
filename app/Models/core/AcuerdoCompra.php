@@ -65,6 +65,7 @@ class AcuerdoCompra extends Model
 
 		// Get activitys agreement
 		$object->actividad_acuerdo = $agreement->activityAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
+
 		// Get users agreement
 		$object->asesor_acuerdo = $agreement->userTeamAgreement();
 
@@ -93,7 +94,7 @@ class AcuerdoCompra extends Model
 
    	public function activityAgreement()
     {
-        return $this->hasMany('App\ActividadAcuerdo','codigo_acuerdo_compra','codigo_acuerdo_compra');
+        return $this->hasMany('App\ActividadAcuerdo','codigo_acuerdo_compra','codigo_acuerdo_compra')->orderBy('codigo_actividad_acuerdo', 'asc');
     }
 
     public function userAgreement()

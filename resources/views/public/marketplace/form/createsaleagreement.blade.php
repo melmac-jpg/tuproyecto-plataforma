@@ -170,22 +170,24 @@
 			</div>
 		</div>
 
-		{{-- agreement advisors --}}
 		<fieldset class="panel-section-form" name="fields_agreement_advisors">
 			<h4 class="thin-header sky-blue-text">Equipo de trabajo del asesor</h4>
-			<div class="row">
-				<div class="tablet-8 tablet-offset-2 columns input-field">
-					<select name="codigo_grupo_usuario" id="codigo_grupo_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.equipo.index', {codigo_usuario: sale.codigo_usuario_entidad}) ) %>" data-initial-value="" data-list="true" data-placeholder="Seleccione un integrante" placeholder="Seleccione un integrante">
-					</select>
-					<label>Integrantes:</label>
+			<% if (sale.codigo_usuario_entidad){ %>
+				{{-- agreement advisors --}}
+				<div class="row">
+					<div class="tablet-8 tablet-offset-2 columns input-field">
+						<select name="codigo_grupo_usuario" id="codigo_grupo_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.equipo.index', {codigo_usuario: sale.codigo_usuario_entidad}) ) %>" data-initial-value="" data-list="true" data-placeholder="Seleccione un integrante" placeholder="Seleccione un integrante">
+						</select>
+						<label>Integrantes:</label>
+					</div>
 				</div>
-			</div>
 
-			<div class="row">
-				<div class="small-12 columns text-center">
-					<a id="add-agreement-adviser" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+				<div class="row">
+					<div class="small-12 columns text-center">
+						<a id="add-agreement-adviser" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+					</div>
 				</div>
-			</div>
+			<% } %>
 
 			<div class="row">
 				<div class="small-12 columns">

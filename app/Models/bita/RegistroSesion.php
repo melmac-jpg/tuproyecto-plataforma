@@ -82,7 +82,6 @@ class RegistroSesion extends Model {
         $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
         $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
         $query->whereNull('paso_usuario.fecha_paso_usuario');
-
 		return $query->get();
 	}
 

@@ -21,12 +21,20 @@ class RolUsuarioGrupo extends Model {
 
 	public $timestamps = false;
 
+	public static function getGroupUserRol($data)
+	{
+		switch ($data) {
+			case 'teamWork': return 9;
+			default: return 'Not type group user rol identified';
+		}
+	}
+
     public static function getUserGroupRol()
     {
 
         $cache = sprintf('_%s_%s', 'rol_user_group_list', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
 
         return Cache::rememberForever($cache, function() {
@@ -36,7 +44,7 @@ class RolUsuarioGrupo extends Model {
             $query->where('rol_usuario_grupo_insti.codigo_estado', Estado::getState('active'));
             $query->where('rol_usuario_grupo_insti.codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('nombre_rol_usuario_grupo','asc');
-            return $query->get();      
+            return $query->get();
         });
 
     }

@@ -16,7 +16,8 @@ app || (app = {});
 			'click .cancel-purchase': 'onCancel',
 			'click .confirm-purchase': 'onConfirmed',
 			'click .deriverables-purchase': 'onDeliverables',
-			'click .evaluation-purchase': 'onEvaluation'
+			'click .evaluation-purchase': 'onEvaluation',
+			'click .cancellation-reason': 'onEvaluation'
 		},
 		parameters: {
 			tab: '',
@@ -188,9 +189,11 @@ app || (app = {});
 
 			if( !this.model.get('evaluation_purchase') ){
 				app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', {
-					tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
-					{ trigger: true }
-				);
+					tab: this.parameters.tab,
+                    purchase: this.model.get('codigo_compra')
+                }),{
+                    trigger: true
+                });
 			}
 		},
 
