@@ -1238,9 +1238,16 @@
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
 
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'removed' || state_purchase == 'cancelled'){ %>
 
-				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Compra cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
+				</li>
 
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
 				<li>
@@ -1288,7 +1295,6 @@
 								<a href="#" class="cancel-sale">Cancelar venta</a>
 							</li>
 						<% } %>
-						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>
@@ -1299,9 +1305,14 @@
 						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
 					</ul>
 				</li>
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'cancelled'){ %>
 				<li>
-					<a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Venta cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
 				</li>
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized') { %>
 				<li>
