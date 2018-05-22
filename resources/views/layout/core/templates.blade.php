@@ -769,15 +769,19 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<div class="small-12 medium-3 medium-offset-5 columns">
+				<div class="small-12 medium-3 medium-offset-6 columns">
 					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-						<input class="button medium sky-blue expand btn-shadow radius on-remove-event" value="Eliminar">
+						<input type="button" class="button flat small close-reveal-modal btn-clean-margin on-remove-event" value="Eliminar">
 					<% }%>
 				</div>
 				<div class="small-12 medium-3 columns">
-					<input class="button medium sky-blue expand btn-shadow radius" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
+
+
+
+
 		{!! Form::close() !!}
 	</script>
 
