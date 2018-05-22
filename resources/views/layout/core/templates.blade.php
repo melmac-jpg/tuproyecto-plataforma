@@ -748,14 +748,12 @@
                     <label for="codigo_ciudad">Ciudad</label>
 				</div>
 			</div>
-
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
-
 			<div class="row can-readonly-field">
 				<div class="tablet-12 columns input-field">
 					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate">
@@ -778,10 +776,6 @@
 					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
-
-
-
-
 		{!! Form::close() !!}
 	</script>
 
