@@ -1458,12 +1458,12 @@
 							<div class="mobile-10 small-9 mobile-centered columns">
 								<div class="wrap-icon-marketplace text-center">
 									<span class="marketplace-circle circle-reflex-bottom">
-										<i class="mdi mdi-star"></i>
+										<i class="mdi <%- state_purchase == 'cancelled' || state_purchase == 'removed' ? 'mdi-close' : 'mdi-star' %>"></i>
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="lighter-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
-									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p>
+									<h5 class="lighter-header sky-blue-text title-info"><%- state_purchase == 'cancelled' || state_purchase == 'removed' ? 'Cancelación' : 'Calificación' %> de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<p class="text-md thin-text"><%- state_purchase == 'cancelled' || state_purchase == 'removed' ? '' : 'Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.' %></p>
 								</div>
 							</div>
 						</div>
@@ -1572,7 +1572,7 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-									<% }else if(purchaser && state_purchase != 'removed'){ %>
+									<% }else if(purchaser && (state_purchase != 'removed' && state_purchase != 'cancelled') ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>

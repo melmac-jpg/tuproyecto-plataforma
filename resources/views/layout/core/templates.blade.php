@@ -1238,7 +1238,7 @@
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
 
-			<% }else if(state_purchase == 'removed'){ %>
+			<% }else if(state_purchase == 'removed' || state_purchase == 'cancelled'){ %>
 
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Compra cancelada</a>
@@ -1295,7 +1295,6 @@
 								<a href="#" class="cancel-sale">Cancelar venta</a>
 							</li>
 						<% } %>
-						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>
