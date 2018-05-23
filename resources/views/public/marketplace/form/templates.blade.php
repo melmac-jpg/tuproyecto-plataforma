@@ -118,8 +118,10 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-product') ) !!}
 			<div class="row">
 				<div class="mobile-12 columns">
-					<textarea name="descripcion_producto" id="descripcion_producto" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_producto %></textarea>
-					<label for="descripcion_producto" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+					<section id="form-product-editor">
+                    	{{-- Render component pulse-editor --}}
+                    	<input type="hidden" name="descripcion_producto" value="<%- descripcion_producto %>" required>
+                	</section>
 				</div>
 			</div>
 			<div class="row">
@@ -185,7 +187,7 @@
 <script type="text/template" id="info-basic-product-tpl">
 	<h3 class="title-detail-product-main lighter-header clean-header dark-text">
 		<span class="field-text"><%- nombre_producto %></span>
-		 <button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
+		{{-- <button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button> --}}
 	</h3>
 </script>
 
@@ -196,9 +198,9 @@
 			<li>
 				<p class="text-summary-product text-md dark-text prepared-to-edit ellipsis wrap-text"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
 			</li>
-			<li class="has-image">
+			{{-- <li class="has-image">
 				<button class="edit-field-button btn-clean-margin"><i class="mdi mdi-pencil"></i></button>
-			</li>
+			</li> --}}
 		</ul>
 	</div>
 	<div class="field-editing">
@@ -208,7 +210,7 @@
 
 {{-- Info Classification Product template --}}
 <script type="text/template" id="info-classification-product-tpl">
-	<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button>
+	{{-- <button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button> --}}
 
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
 		<ul class="product-detail-features text-md">

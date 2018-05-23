@@ -85,7 +85,6 @@
   "dependencies": {
     "@orange-marmalade/paginate-this": "^4.0.0-beta-16",
     "@std/esm": "^0.11.0",
-    "auto-sni": "^2.3.2",
     "axios": "^0.17.0",
     "babel-register": "^6.26.0",
     "backbone": "^1.3.3",
@@ -102,6 +101,7 @@
     "express-session": "^1.13.0",
     "express-socket.io-session": "^1.3.1",
     "globalize": "^1.3.0",
+    "greenlock": "^2.2.18",
     "humps": "^2.0.1",
     "immutable": "^3.8.2",
     "ioredis": "^1.15.1",
