@@ -58,10 +58,10 @@
 	<div class="footer-modal">
 		<div class="row">
             <div class="small-12 medium-3 medium-offset-6 columns">
-                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius tiny expand">Cancelar</a>
+                <a href="#" class="close-reveal-modal button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
             </div>
             <div class="small-12 medium-3 columns end">
-                <a href="#" class="button white-skyblue tiny btn-shadow expand radius confirm-action">Confirmar</a>
+                <a href="#" class="confirm-action button flat-inst-secondary small btn-clean-margin action">Confirmar</a>
             </div>
         </div>
 	</div>
