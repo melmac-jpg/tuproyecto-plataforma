@@ -288,12 +288,20 @@ class AcuerdoController extends Controller
 				$users = collect($request->input('asesor_acuerdo'));
 				$arUsers = $users->pluck('codigo_usuario_acuerdo');
 
-				foreach ($users as $user_agreement) {
-
+				foreach ($users as $user_agreement)
+				{
 					if(!isset($user_agreement['codigo_usuario_acuerdo'])){
-
-						if(empty($user_agreement['codigo_grupo_usuario'])){
+						if(!isset($user_agreement['codigo_grupo_usuario'])){
 							$member = GrupoUsuario::where('seg_codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_usuario', '=', $purchase->seg_codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))->first();
+							if(!$member instanceof GrupoUsuario){
+								$member = new GrupoUsuario;
+								$member->seg_codigo_usuario = $purchase->seg_codigo_usuario;
+								$member->codigo_usuario = $purchase->seg_codigo_usuario;
+								$member->codigo_estado = Estado::getState('active');
+								$member->codigo_rol_usuario_grupo_insti = RolUsuarioGrupo::getGroupUserRol('teamWork');
+								$member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
+								$member->save();
+							}
 
 							$user_agreement['codigo_grupo_usuario'] = $member->codigo_grupo_usuario;
 						}
@@ -388,7 +396,7 @@ class AcuerdoController extends Controller
 
 	            // Commit Transaction
 				DB::commit();
-                return response()->json(['success' => true]);
+                return response()->json(['success' => true, 'message' => 'El acuerdo se ha editado correctamente!!']);
 
             }catch(\Exception $e){
             	DB::rollback();
