@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use Auth, TuProyecto;
 
-use App\CartaCompromisoCompra;
+use App\CartaCompromisoCompra, App\RegistroSesion, App\Institucion;
 
 class Commitment
 {
@@ -47,7 +47,7 @@ class Commitment
 	 */
 	public function handle($request, Closure $next)
 	{
-		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
+		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]))
 		{
 			if($request->segment(1) == 'marketplace') {
 				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
