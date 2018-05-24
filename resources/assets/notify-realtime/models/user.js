@@ -1,11 +1,12 @@
-var passportLocalMongoose = require('passport-local-mongoose');
+// file: notify-realtime/models/user.js
+import passportLocalMongoose from 'passport-local-mongoose';
+import mongoose from 'mongoose';
 
-//File: models/user.js
-exports = module.exports = function (app, mongoose) {
+export default function () {
 
-	var Schema = mongoose.Schema;
+	const Schema = mongoose.Schema;
 
-	var userSchema = new Schema({
+	const userSchema = new Schema({
 		cod: { type: Number, unique: true, required: true },
 		name: String,
 		nickname: { type: String, unique: true },
@@ -26,9 +27,8 @@ exports = module.exports = function (app, mongoose) {
 	*/
 	userSchema.statics.saveOne = function (attrs, done) {
 
-		this.findOne({ cod: attrs.cod }, function (err, user) {
-
-			if(err) return done(err);
+		this.findOne({ cod: attrs.cod }, (err, user) => {
+			if(err) { return done(err); }
 
 			if(user) {
 				user.name = attrs.name;
@@ -47,7 +47,7 @@ exports = module.exports = function (app, mongoose) {
 
 	userSchema.plugin(passportLocalMongoose);
 
-	var User = mongoose.model('User', userSchema);
+	const User = mongoose.model('User', userSchema);
 
 	return User;
 };

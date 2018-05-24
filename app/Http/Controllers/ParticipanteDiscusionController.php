@@ -30,7 +30,7 @@ class ParticipanteDiscusionController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            return response()->json(Discusion::getParticipants($request));
+            return response()->json( Discusion::getParticipants($request->all()) );
         }
         abort(404);
     }

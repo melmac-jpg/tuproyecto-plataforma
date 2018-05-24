@@ -1,31 +1,16 @@
-//File: controllers/notifications.js
-var mongoose = require('mongoose'),
-	Notification = mongoose.model('Notification'),
-	User = mongoose.model('User'),
-	tpStates = require( getAssetsPath('js/helpers/states', __dirname) ),
-	_ = require('underscore'),
-	Globalize = require('globalize/dist/globalize');
+// file: notify-realtime/controllers/notifications.js
+import mongoose from 'mongoose';
+import _ from 'underscore';
+const { messageFormatter } = require( getAssetsPath('js/helpers/node-utils', __dirname) );
+const { typeNotify } = require( getAssetsPath('js/helpers/states', __dirname) );
 
-// include globalize dependencies required
-require('globalize/dist/globalize/message');
-require('globalize/dist/globalize/plural');
+// initial attributes
+const Notification = mongoose.model('Notification');
+const User = mongoose.model('User');
 
-// load required CLDR JSON
-Globalize.load(
-	require("cldr-data/supplemental/likelySubtags"),
-	require("cldr-data/supplemental/plurals"),
-	require("cldr-data/supplemental/ordinals")
-);
-
-// load globalize messages from json file
-Globalize.loadMessages( require(getAssetsPath("../lang/es/messages.json", __dirname)) );
-
-var locale = 'es-CO';
-
-Globalize.locale( locale );
-
-// // Use Globalize to format a message with plural inflection.
-var likedBy = Globalize.messageFormatter( "likedBy" );
+// Use Globalize to format a message with plural inflection.
+const likedBy = messageFormatter( "like/likedBy" );
+const discussedBy = messageFormatter( "discussion/discussedBy" );
 
 //
 // Methods
@@ -33,32 +18,45 @@ var likedBy = Globalize.messageFormatter( "likedBy" );
 
 /**
 * build title for notification
-* @param notify Document|object
-* @return builtTitle String
+* @param notify {Document|object}
+* @return builtTitle {String}
 */
 function buildTitle(notifyTitle, notify) {
-
-	var builtTitle = notifyTitle || '';
+	let builtTitle = '';
 
 	switch(notify.type) {
-		case tpStates.typeNotify['like']:
+		case typeNotify['like']:
+			builtTitle = likedBy({
+				count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+				firstName : !_.isEmpty(notify.deliveredBy) ?
+								(_.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name)
+									: null,
+				secondName : !_.isEmpty(notify.deliveredBy) ?
+								(_.isArray(notify.deliveredBy) ?
+									(!_.isEmpty(_.initial(notify.deliveredBy)) ? _.chain(notify.deliveredBy).initial().sample().value().name : null)
+										: notify.deliveredBy.name)
+									: null,
+				lastConcat : notifyTitle || null
+			});
+        break;
 
-				builtTitle = likedBy({
-					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-					firstLikedName : !_.isEmpty(notify.deliveredBy) ?
-										(_.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name)
-											: null,
-					secondLikedName : !_.isEmpty(notify.deliveredBy) ?
-										(_.isArray(notify.deliveredBy) ?
-												(!_.isEmpty(_.initial(notify.deliveredBy)) ? _.chain(notify.deliveredBy).initial().sample().value().name : null)
-													: notify.deliveredBy.name)
-											: null,
-					lastConcat : notifyTitle || null
-				});
-
-			break;
+        case typeNotify['discussion']:
+            builtTitle = discussedBy({
+                count: _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+                firstName : !_.isEmpty(notify.deliveredBy) ?
+                                (_.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name)
+                                    : null,
+                secondName : !_.isEmpty(notify.deliveredBy) ?
+                                (_.isArray(notify.deliveredBy) ?
+                                    (!_.isEmpty(_.initial(notify.deliveredBy)) ? _.chain(notify.deliveredBy).initial().sample().value().name : null)
+                                        : notify.deliveredBy.name)
+                                    : null,
+                lastConcat : notifyTitle || null
+            });
+        break;
 
 		default: builtTitle = notifyTitle || '';
+        break;
 	}
 
 	return builtTitle;
@@ -66,106 +64,112 @@ function buildTitle(notifyTitle, notify) {
 
 /**
 * Save new notification
-* @param notify Object
-* @param done Function
+* @param notify {Object}
+* @param done {Function}
 */
-exports.saveOne = function (notify, done) {
-
-	var notification = null;
+export function saveOne(notify, done) {
+    const findUsers = Array.isArray(notify.receivedBy) ? notify.receivedBy : [notify.receivedBy];
 
 	// check out, whether the user that receives to exists
-	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) console.log("Finding user to notify::", err);
+	User.find({ cod: { $in: findUsers } }, (err, users) => {
+		if(err) { console.log("Error look up the user to notify::", err) };
 
-		if(!err && user) { // save the notification for the current user
+        if(!err && users) {
+            users.forEach(async user => {
+                let notification = null;
+                try { // save the notification for the current user or users
+                    notification = await Notification.findResource(notify, user);
 
-			var notifyPromise = Notification.findResource(notify, user);
+                    // check out if the user has already notified
+                    if(notification) {
+                        if(_.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined) {
+                            notification.deliveredBy.push( notify.deliveredBy );
+                            notification.title = buildTitle(notify.title, notification);
+                            notification.updated = Date.now();
 
-			notifyPromise.then(function (notifyExists) {
+                            notification.save(done);
+                        }
+                    }else {
+                        let notification = {
+                            ...notify,
+                            title: buildTitle(notify.title, notify),
+                            receivedBy: user
+                        };
 
-				// if notification already exists then overwrite it
-				if(notifyExists) {
-					notification = notifyExists;
+                        notification = new Notification(notification);
 
-					// check out if the user already liked
-					if( _.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined ) {
-						notification.deliveredBy.push( notify.deliveredBy );
-						notification.title = buildTitle(notify.title, notification);
+                        notification.save(done);
+                    }
+                }catch(e) {
+                    let notification = {
+                        ...notify,
+                        title: buildTitle(notify.title, notify),
+                        receivedBy: user
+                    };
 
-						notification.save(done);
-					}
+                    notification = new Notification(notification);
 
-				}else {
-					notify.receivedBy = user;
-					notify.title = buildTitle(notify.title, notify);
-
-					notification = new Notification(notify);
-
-					notification.save(done);
-				}
-
-			}, function (err) {
-
-				notify.receivedBy = user;
-				notify.title = buildTitle(notify.title, notify);
-
-				notification = new Notification(notify);
-
-				notification.save(done);
-			});
-
-		}else {
-			// notify.receivedBy = parseInt(notify.receivedBy);
-
-			var newUser = new User({cod: notify.receivedBy});
-
-			// if user that recive doesn't exists, to create the user
-			newUser.save(function (err) {
-				if(err) return err;
-
-				notify.receivedBy = newUser;
-				notify.title = buildTitle(notify.title, notify);
-
-				notification = new Notification(notify);
-
-				notification.save(done);
-			});
+                    notification.save(done);
+                }
+            });
 		}
+
+        // check out, if the users do not exists, else would be create them and notify them
+        findUsers.forEach(codUser => {
+            if(!Array.isArray(users)) { users = []; }
+
+            if( !users.length || users.find(docUser => docUser.cod === codUser) === undefined ) {
+    			const newUser = new User({ cod: codUser });
+
+    			// if user that recive, doesn't exists, then create the user
+    			newUser.save(err => {
+    				if(err) return err;
+
+                    let notification = {
+                        ...notify,
+                        title: buildTitle(notify.title, notify),
+                        receivedBy: newUser
+                    };
+
+    				notification = new Notification(notification);
+    				notification.save(done);
+    			});
+            }
+        });
 	});
 };
 
 /**
 * Get user's notifications and count to all
-* @param user Object
-* @param limit Number
-* @param done Function
-* @return _return Array|null, optional
+* @param user {Object}
+* @param limit {Number}
+* @param done {Function}
+* @return _return {Array|null}, optional
 */
-exports.getNotsNCountOfUser = function (user, options, done) {
+export async function getNotsNCountOfUser(user, options, done) {
+	if( typeof arguments[1] === 'function' ) { done = arguments[1]; }
 
-	if( typeof arguments[1] === 'function' ) done = arguments[1];
+	let _return =  null;
+	const defaults = {
+		limit : 0,
+		fields : null,
+		where : null
+	};
+	const settings = Object.assign({}, defaults, _.isObject(options) ? options : {});
 
-	var _return =  null,
-		defaults = {
-			limit : 0,
-			fields : null,
-			where : null
-		},
-		settings = _.extend({}, defaults, _.isObject(options) ? options : {});
-
-	if(!user) return;
+	if(!user) { return; }
 
 	if(user instanceof mongoose.Document) {
 
-		return Notification.getNotsNCount(user, settings, done);
+		return await Notification.getNotsNCount(user, settings, done);
 	}else {
-		var queryOne = User.findOne({cod: parseInt(user)}, function (err, user) {
-			if(err) err;
-		});
+		const queryOne = User.findOne({ cod: parseInt(user) });
 
-		queryOne.then(function (user) {
-			_return = Notification.getNotsNCount(user, settings, done);
-		});
+		_return = await queryOne.then(user => {
+			return Notification.getNotsNCount(user, settings, done);
+		}, err => {
+            return err;
+        });
 
 		return _return;
 	}
@@ -173,13 +177,18 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 
 /**
 * remove user from the notification
-* @param leaveNotify Object
-* @param done Function
+* @param leaveNotify {Object}
+* @param done {Function}
 */
-exports.removeNotificationUser = function (leaveNotify, done) {
+export function removeNotificationUser(leaveNotify, done) {
 
-	Notification.findOne({ module: leaveNotify.module, resource: leaveNotify.resource, type: leaveNotify.type }, function (err, notification) {
-		if (err) return console.log("Removing user from the notification::", err);
+	Notification.findOne({
+        institution: leaveNotify.institution,
+        module: leaveNotify.module,
+        resource: leaveNotify.resource,
+        type: leaveNotify.type
+    }, (err, notification) => {
+		if (err) { return console.error("Error removing user from the notification, could be that does not exist::", err); }
 
 		if(notification) {
 
@@ -188,8 +197,8 @@ exports.removeNotificationUser = function (leaveNotify, done) {
 			.populate({
 				path: 'deliveredBy',
 				select: 'name nickname avatar cod'
-			}, function (errIn, notify) {
-				if(errIn) return console.log( "didn't could remove user from the notification::", errIn );
+			}, (errIn, notify) => {
+				if(errIn) { return console.log( "didn't could remove user from the notification::", errIn ) };
 
 				// remove user from the collection of delivered by
 				notify.deliveredBy.pull(leaveNotify.user._id);
@@ -201,6 +210,7 @@ exports.removeNotificationUser = function (leaveNotify, done) {
 				} else {
 
 					notify.title = buildTitle(leaveNotify.title, notify);
+                    notify.updated = Date.now();
 
 					notify.save(done);
 				}

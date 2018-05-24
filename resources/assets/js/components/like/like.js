@@ -52,7 +52,7 @@ class Like extends Component {
 
         const { likeActions, authLike, parentSrcparams, srcparams, codigoLike } = this.props;
 
-        if( Misc.checkSession(false) && !this.state.givingIlike ) {
+        if( /*Misc.checkSession(false) &&*/ !this.state.givingIlike ) {
             if(!authLike) {
                 likeActions.storeLike({ srcparams: parentSrcparams });
             }else if(codigoLike) {

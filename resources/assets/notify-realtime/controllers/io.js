@@ -1,26 +1,42 @@
-// File: controllers/io.js
+// file: notify-realtime/controllers/io.js
 // Require dependencies for realtime notifications
-var sharedsession = require("express-socket.io-session"),
-	Redis = require('ioredis'),
-	redis = new Redis(6379, '172.31.44.90'),
-	_ = require('underscore'),
-	config = require( getAssetsPath('config/config.json', __dirname) ),
-	Misc = require( getAssetsPath('js/helpers/misc.js', __dirname) ),
-	laroute = require( getAssetsPath('js/helpers/laroute.js', __dirname) ),
-	tpStates = require( getAssetsPath('js/helpers/states', __dirname) ),
-	mongoose = require('mongoose'),
-	User = mongoose.model('User'),
-	Notifications = require('./notifications');
+import sharedsession from 'express-socket.io-session';
+import Redis from 'ioredis';
+import _ from 'underscore';
+import mongoose from 'mongoose';
+import * as Notifications from './notifications';
+
+const { parseCookies } = require( getAssetsPath('js/helpers/misc.js', __dirname) );
+const laroute          = require( getAssetsPath('js/helpers/laroute.js', __dirname) );
+const tpStates         = require( getAssetsPath('js/helpers/states', __dirname) );
+const config           = require( getAssetsPath('config/config.json', __dirname) );
 
 //
 // Methods and attributes
 //
+const redis = new Redis(config.redis.port, config.redis.host);
+const User = mongoose.model('User');
+const ioUsers = {};
+const hs = {};
+let host = null;
 
+// Switch notification url type
+const urlNotify = {
+    [ tpStates.typeNotify['friendship'] ]: nickname => (
+        laroute.route('usuario.nickname', { nickname: nickname })
+    ),
+    [ tpStates.typeNotify['general'] ]: url => url,
+    'default': url => url
+};
+
+const whereTypes = _.chain(tpStates.typeNotify)
+                    .values()
+                    .without(tpStates.typeNotify['friendship']).value();
 /**
-* Get user from io handshake
-* @param Object hs
-* @param Function callback
-*/
+ * Get user from io handshake
+ * @param Object hs
+ * @param Function callback
+ */
 function getUserFromHS(hs, callback) {
 	// console.log( 'handshake::', hs );
 	if(hs && hs.session && hs.session.user) {
@@ -30,153 +46,150 @@ function getUserFromHS(hs, callback) {
 	}
 }
 
-// Switch notification url type
-var urlNotify = {
-	'default': function (url) {
-		return url;
-	}
-};
-urlNotify[ tpStates.typeNotify['general'] ] = function (url) {
-	return url;
-};
-urlNotify[ tpStates.typeNotify['friendship'] ] = function (nickname) {
-	return laroute.route('usuario.nickname', {nickname: nickname});
-};
+/**
+ * Get last 15 general notifications and count them
+ * @param user {Object}
+ * @param client {Object}, socket
+ */
+function refreshNotifications(user, client) {
+    Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': client.handshake.session['inst_id']} }, (notificationsUser, notifyCount, err) => {
+        if(err) { console.error('Error general notifications::', err); }
+
+        // Send notifications for user
+        client.emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
+    });
+
+    // Get last 15 friendship notifications and count them
+    Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': client.handshake.session['inst_id']} }, (notificationsUser, notifyCount, err) => {
+        if(err) { console.error('Error friendship notifications::', err); }
+
+        // Send notifications for user
+        client.emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
+    });
+}
 
 /**
 *
 */
-module.exports = function (io, sessionStore) {
-
-	// Initialize attributes
-	var ioUsers = {},
-		hs = {},
-		host = null;
-
-	var whereTypes = _.chain(tpStates.typeNotify)
-						.values()
-						.without(tpStates.typeNotify['friendship']).value();
+export default function (io, sessionStore) {
 
 	// Namespace for notifications and share session with io sockets
-	var notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
+	const notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: true }) );
 
 	// Redis broadcasting | subscribe channels
-	redis.subscribe('user-channel', 'notification-channel', function(err, count) {});
+	redis.subscribe('user-channel', 'notification-channel', (err, count) => {
+        console.error.bind(console, 'Did not subscribed to any Redis broadcasting channels. %s', err);
+    });
 
 	// ------------------------
 	// Listen message broadcast
 	// ------------------------
-	redis.on('message', function(channel, message) {
+	redis.on('message', (channel, message) => {
 		// console.log('Message Recieved: ' + message);
 
 		message = JSON.parse(message);
 		console.log( 'broadcast:: channel: %s, Event: %s', channel, message.event );
 
 		// Streams of channel
-		var toChannel = {
+		const toChannel = {
 			// Store user notification
-			'notification-channel': function () {
+			'notification-channel': () => {
 				// Save user notification
-				if( message.event == 'App\\Events\\Notification' ){
+				if(message.event == 'App\\Events\\Notification') {
 
-					getUserFromHS(hs[message.data.deliveredBy], function (err, user) {
-						if(err) return console.log('Notification getUserFromHS::', err);
+					getUserFromHS(hs[message.data.deliveredBy], (err, user) => {
+						if(err) { return console.error('Error getting user for notify from getUserFromHS::', err); }
 
 						// message.data.receivedBy = 180;
-						var notify = message.data || {};
-
+						let notify = message.data || {};
 						notify.deliveredBy = user;
 
-						Notifications.saveOne(_.clone(notify), function (err, savedNotify) {
-							if(err) console.log('Notification save::', err);
+						Notifications.saveOne(_.clone(notify), (err, savedNotify) => {
+							if(err) { console.error('Error notification save::', err); }
 
-							// Emit notifications
-							if( message.data.receivedBy && notifyio.to(host).connected[ioUsers[message.data.receivedBy]] && notify.deliveredBy ) {
-								// console.log( 'send socket::', notifyio.to(host).connected[ioUsers[message.data.receivedBy]] );
-								var paramNotify = {
-									title: savedNotify.title,
-									content: message.data['content'],
-									icon: notify.type == tpStates.typeNotify['general'] ? message.data['image'] : notify.deliveredBy.avatar,
-									url: notify.type == tpStates.typeNotify['friendship'] ? urlNotify[notify.type](notify.deliveredBy.nickname)
-											: ( typeof(urlNotify[notify.type]) == 'function' ? urlNotify[notify.type](message.data['url'])
-												: urlNotify['default'](message.data['url']) )
-								};
-								notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
+							const paramNotify = {
+								title: savedNotify.title,
+								content: savedNotify.content,
+								icon: savedNotify.type == tpStates.typeNotify['friendship'] ? notify.deliveredBy.avatar: savedNotify.image,
+								url: savedNotify.type == tpStates.typeNotify['friendship'] ? urlNotify[savedNotify.type](notify.deliveredBy.nickname)
+										: ( typeof urlNotify[savedNotify.type] == 'function' ? urlNotify[savedNotify.type](savedNotify.url)
+											: urlNotify['default'](savedNotify.url) )
+							};
 
-								// get user that receive from handshake
-								getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
-									if(err) console.log('getUserFromHS::', err);
+                            if( Array.isArray(notify.receivedBy) ) {
+                                // Emit notifications for every participants
+                                notify.receivedBy.forEach(userCod => {
+                                    const client =  notifyio.to(host).connected[ioUsers[userCod]];
+                                    if( client ) {
+                                        client.emit(`${channel}:${message.event}`, paramNotify);
 
-									if(user) {
+                                        getUserFromHS(client.handshake, (err, user) => {
+                                            if(err) { console.error('Error getting user from getUserFromHS::', err); }
 
-										// Get last 15 general notifications and count them
-										Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-											if(err) console.log( 'general notifications::', err );
+                                            if(user) {
+                                                // refresh notification results
+                                                refreshNotifications(user, client);
+                                            }
+                                        });
 
-											// Send notifications for user
-											notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
-										});
+                                    }
+                                });
 
-										// Get last 15 friendship notifications and count them
-										Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-											if(err) console.log( 'friendship notifications::', err );
+                            }else {
+                                // Emit notification
+                                const client = notifyio.to(host).connected[ioUsers[message.data.receivedBy]];
+                                if( client ) {
+                                    // get user that receive from handshake
+                                    getUserFromHS( client.handshake, (err, user) => {
+                                        if(err) { console.error('Error getting user from getUserFromHS::', err); }
 
-											// Send notifications for user
-											notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
-										});
-									}
-								});
-							}
+                                        // console.log( 'send socket::', client );
+        								notifyio.to(host).connected[ioUsers[user.cod]].emit(`${channel}:${message.event}`, paramNotify);
+
+    									if(user) {
+                                            // refresh notification results
+                                            refreshNotifications(user, notifyio.to(host).connected[ioUsers[user.cod]]);
+    									}
+    								});
+    							}
+                            }
 						});
 					});
 
-				} else if(message.event == 'App\\Events\\LeaveNotification') {
+				}else if(message.event == 'App\\Events\\LeaveNotification') {
 
-					getUserFromHS(hs[message.data.user], function (err, user) {
-						if(err) return console.log('Leave notification getUserFromHS::', err);
+					getUserFromHS(hs[message.data.user], (err, user) => {
+						if(err) { return console.error('Error to leave notification: the user that was passed does not exist::', err); }
 
-						var leaveNotify = message.data || {};
+						let leaveNotify = message.data || {};
 						leaveNotify.user = user;
 
 						// remove user from the notification
-						Notifications.removeNotificationUser(leaveNotify, function (err, removedNotify) {
-							if(err) return console.log('Leave Notification::', err);
+						Notifications.removeNotificationUser(leaveNotify, (err, removedNotify) => {
+							if(err) { return console.error('Error leave notification::', err); }
 
 							// get user that receive from handshake
-							getUserFromHS( notifyio.to(host).connected[ioUsers[removedNotify.receivedBy[0].cod]].handshake, function (err, user) {
-								if(err) console.log('getUserFromHS::', err);
+                            removedNotify.receivedBy.forEach(userReceive => {
+    							getUserFromHS( notifyio.to(host).connected[ioUsers[userReceive.cod]].handshake, (err, user) => {
+    								if(err) { console.error('Error getting user from getUserFromHS::', err); }
 
-								if(user) {
-
-									// Get last 15 general notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-										if(err) console.log( 'general notifications::', err );
-
-										// Send notifications for user
-										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
-									});
-
-									// Get last 15 friendship notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-										if(err) console.log( 'friendship notifications::', err );
-
-										// Send notifications for user
-										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
-									});
-								}
-							});
+    								if(user) {
+                                        // refresh notification results
+                                        refreshNotifications(user, notifyio.to(host).connected[ioUsers[user.cod]]);
+    								}
+    							});
+                            });
 						});
-
 					});
 
 				} else {
-					console.log( 'El evento broadcast no esta registrado a los canales de stream de Redis' );
+					console.log( 'El evento broadcast no esta registrado a los canales de stream de Redis.' );
 				}
 			},
 			// Save new user in mongodb
-			'user-channel': function () {
-				User.saveOne( message.data, function (err, user) {
-					if(err) console.log('user-channel', err);
+			'user-channel': () => {
+				User.saveOne(message.data, (err, user) => {
+					if(err) { console.error('Error user storage from user-channel broadcast', err); }
 				});
 			}
 		};
@@ -192,18 +205,18 @@ module.exports = function (io, sessionStore) {
 	// ------------------------
 	// Listen socket connection
 	// ------------------------
-	notifyio.on('connection', function (socket) {
+	notifyio.on('connection', (socket) => {
 
 		host = socket.handshake.headers.host.split(":").shift();
 		// Join to room
 		socket.join(host);
 
-		console.log( 'Un cliente se conecto a las notificaciones por::', host);
+		console.log( 'Un cliente se conecto al socket de notificaciones::', host);
 
 		// When client was connected
-		socket.on('checkuser', function (addUser) {
+		socket.on('checkuser', addUser => {
 
-			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);
+			const cookies = parseCookies(socket.handshake.headers['cookie']);
 
 			addUser.id || (addUser.id = cookies._user_id);
 
@@ -213,51 +226,43 @@ module.exports = function (io, sessionStore) {
 
 			// console.log( 'socket.cookies::', cookies);
 
+            // assign institution id to session object from the cookies
 			if(socket.handshake.session) {
 				socket.handshake.session['inst_id'] = cookies._inst_id;
 			}
 
 			// Add user id to the session handshake io
-			User.findOne({cod: addUser.id}, function (err, user) {
-				if(err) console.log('check user::', err);
+			User.findOne({ cod: addUser.id }, (err, user) => {
+				if(err) { console.error('Error checking user::', err); }
 
 				if(user) {
-
 					if(socket.handshake.session) {
 						socket.handshake.session['user'] = user.id;
-						socket.handshake.session.save(function(err){
-						 	if(err) console.log( 'Error session save::', err );
+						socket.handshake.session.save( err => {
+						 	if(err) { console.error( 'Error session save::', err ); }
 						});
 					}
 
 					hs[user.cod] = socket.handshake;
 
-					// Get last 15 general notifications and count them
-					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-						if(err) console.log( 'general notifications::', err );
-
-						// Send notifications for user
-						socket.emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
-					});
-
-					// Get last 15 friendship notifications and count them
-					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-						if(err) console.log( 'friendship notifications::', err );
-
-						// Send notifications for user
-						socket.emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
-					});
+                    // refresh notification results
+                    refreshNotifications(user, socket);
 				}
 			});
 		});
 
 		// When client was disconnected
-		socket.on('disconnect', function() {
+		socket.on('disconnect', () => {
 
 			// if session is enabled, then it will be disabled
 			if(socket.handshake.session) {
 				socket.handshake.session.destroy();
 			}
+
+            // // disconnect to DB
+            // if(mongoose.connection) {
+            //     mongoose.disconnect();
+            // }
 		});
 	});
 }

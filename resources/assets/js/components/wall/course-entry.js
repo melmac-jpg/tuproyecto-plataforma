@@ -35,7 +35,7 @@ const CourseEntry = ({ contentRef, ...props }) => (
                     }))}
                     >{ props.tituloMuro }</a>
                 </h5>
-                <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
+                <div className="container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
                 { props.nombreTipoContenido &&
                     <p className="label-category-entry">{ props.nombreTipoContenido }</p>
                 }

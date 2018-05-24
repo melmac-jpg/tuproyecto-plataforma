@@ -25,6 +25,7 @@ class Notification extends Event implements ShouldBroadcast
     public $deliveredBy;
     public $module;
     public $resource;
+    public $isGlobal;
 
     /**
      * Create a new event instance.
@@ -38,6 +39,7 @@ class Notification extends Event implements ShouldBroadcast
         $this->image = RegistroSesion::getInstitutionImg();
         $this->type = MDBNotificacion::getType('general');
         $this->deliveredBy = Auth::user()->codigo_usuario;
+        $this->isGlobal = false;
 
 		// Set parameters required
 		$this->title = $data['title'];
@@ -71,6 +73,10 @@ class Notification extends Event implements ShouldBroadcast
 		// Set resource if exist
 		if(isset($data['resource'])) {
 			$this->resource = $data['resource'];
+		}
+
+		if(isset($data['isGlobal'])) {
+			$this->isGlobal = $data['isGlobal'];
 		}
 	}
 

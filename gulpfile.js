@@ -28,7 +28,6 @@ var PATHS = {
 			libsPath +'/'
   	],
   	app: [
-  		modulesPath + '/bootstrap-sass/assets/stylesheets/',
   		libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
 			libsPath +'/font-awesome/scss/',
@@ -826,14 +825,6 @@ elixir(function (mix) {
 				image: 'img',
 				font: 'build/css/fonts'
 			});
-			// .compass("app.scss", elixir.config.publicPath +'/css', {
-			// 	sourcemap: ! elixir.config.production,
-			// 	import_path: PATHS.sass['app'],
-			// 	javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
-			// 	css: elixir.config.publicPath +'/css',
-			// 	image: 'img',
-			// 	font: 'build/css/fonts'
-			// });
 		}
 
 		if(!onlyApplication && !copiying) {
@@ -897,7 +888,6 @@ elixir(function (mix) {
 	// Cache busting
   // -------------
   mix.version([
-  	'css/app.css',
   	'css/application.css',
   	'css/vendor.min.css',
   	'css/landing.css',

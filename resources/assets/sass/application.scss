@@ -19,25 +19,6 @@
 // Materialize Variables;
 	@import "components/variables";
 
-/*!
-* Bootstrap v3.3.7 (http://getbootstrap.com)
-* Copyright 2011-2016 Twitter, Inc.
-* Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
-*/
-// Core variables and mixins
-// 	@import "bootstrap/variables";
-// 	@import "bootstrap/mixins";
-// // Core CSS
-// 	@import "bootstrap/buttons";
-// // Components
-// 	@import "bootstrap/dropdowns";
-// 	@import "bootstrap/button-groups";
-// 	@import "bootstrap/close";
-// // Components w/ JavaScript
-// 	@import "bootstrap/modals";
-// // @import "bootstrap/tooltip";
-// 	@import "bootstrap/popovers";
-
 /* Materialize 0.97.6 */
 //
 // Include Materialize components require
@@ -113,24 +94,6 @@
 
 //Import Compass library
 	@import "compass/css3";
-
-/*!
-*  Font Awesome 4.3.0 by @davegandy - http://fontawesome.io - @fontawesome
-*  License - http://fontawesome.io/license (Font: SIL OFL 1.1, CSS: MIT License)
-*/
-	// @import "variables";
-	// @import "mixins";
-	// @import "path";
-	// @import "core";
-	// @import "larger";
-	// @import "fixed-width";
-	// @import "list";
-	// @import "bordered-pulled";
-	// // @import "spinning";
-	// @import "rotated-flipped";
-	// @import "stacked";
-	// @import "icons";
-	// @import "animated";
 
 /* MaterialDesignIcons.com */
 	@import "mdi/scss/variables";
