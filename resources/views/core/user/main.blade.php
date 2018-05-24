@@ -416,58 +416,58 @@
 
 					{{-- Content user contacts --}}
 					<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
-
-						<% if(owner) { %>
-						<div id="pending-users-confirm">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info radius with-title content-requests-contacts">
-											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
-											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
-												{{-- Render contact list --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<% } %>
-
 						<div id="contacts-users-friendship">
 							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info radius with-title ">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Red de contactos</span>
-												<a href="<%- window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
-											</h5>
-											<div class="section-events-filter">
-												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
-													<div class="row">
-														<div class="small-4 columns input-field">
-															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Selecciona una ciudad", 'placeholder' => "Selecciona una ciudad"] )!!}
-															<label>Ciudad:</label>
-														</div>
-														<div class="small-4 columns input-field">
-															{!! Form::text('username', null,
-																array(
-																	'id' => 'username',
-																	'pattern' => '^(.){2,}[^\s]*',
-																	'class' => 'validate'
-																))
-															!!}
-															<label for="username">Escribe un nombre</label>
-														</div>
+								<div class="small-3 columns">
+									<div class="panel-info radius with-title search-contacts-wrap">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+											<span class="">Filtros</span>
+										</h6>
+										<div class="section-events-filter">
+											{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+												<div>
+													<div class="input-field">
+														{!! Form::text('username', null,
+															array(
+																'id' => 'username',
+																'pattern' => '^(.){2,}[^\s]*',
+																'class' => 'validate',
+																'placeholder' => 'Busca un contacto'
+															))
+														!!}
+														<i class="right mdi mdi-magnify mdi-21 vcenter item-label search-contacts-input-icon"></i>
 													</div>
-												{!! Form::close() !!}
-												</a>
-											</div>
-											@include('public.noresults', ['message' => 'No hay contactos'])
-											<ul id="user-network-wrap" class="tablet-block-grid-2">
-												{{-- Render contacs list --}}
-											</ul>
+													<div class="input-field">
+														{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Selecciona una ciudad", 'placeholder' => "Selecciona una ciudad"] )!!}
+													</div>
+												</div>
+											{!! Form::close() !!}
+											</a>
+										</div>
+										<a href="<%- window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="text-xmd">Buscar más contactos</a>
+									</div>
+								</div>
+								<div class="small-6 columns">
+									<div class="panel-info radius with-title">
+										<h5 class="title-panel text-left">Contactos</h5>
+										@include('public.noresults', ['message' => 'No hay contactos'])
+										<ul id="user-network-wrap" class="tablet-block-grid-2 no-bullet">
+													{{-- Render contacs list --}}
+										</ul>
+									</div>
+								</div>
+								<div class="small-3 columns">
+									<div id="pending-users-confirm" class="content-contacts-list">
+										<div class="panel-info radius with-title content-requests-contacts">
+											<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+												<span class="left">Solicitudes de contacto <b class="contacts-request-number">(0)</b></span>
+												<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
+											</h6>
+											<% if(owner) { %>
+												<ul id="pending-friendship-wrap" class="no-bullet">
+													{{-- Render contact list --}}
+												</ul>
+											<% } %>
 										</div>
 									</div>
 								</div>
@@ -728,29 +728,27 @@
 <script type="text/template" id="user-network-item-tpl">
 	@if (Auth::check())
 		<div class="user-network-item">
-			<div class="row collapse">
-				<div class="small-12 columns">
-					<ul class="inline-list-grid network-user-card align-top">
+
+					<ul class="inline-list-grid network-user-card align-center">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
 							</a>
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-sm">
 										<%- nombre_usuario %>
 									</a>
 								</li>
 								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
+									<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
+									<span class="light-text text-xsm">
+
+										<span><%- profesion_usuario %></span>
 									</span>
+									<% } %>
 								</li>
 							</ul>
 						</li>
@@ -758,8 +756,7 @@
 					<ul id="buttons-contact-friendship" class="stages-friendship-user">
 						{{-- Render buttoms follows --}}
 					</ul>
-				</div>
-			</div>
+
 		</div>
 	@endif
 </script>
@@ -768,36 +765,39 @@
 <script type="text/template" id="pending-friendship-item-tpl">
 	@if (Auth::check())
 		<div class="row valign-middle">
-			<div class="small-8 columns">
-				<ul class="inline-list-grid pending-user-card align-top no-bullet">
+			<div class="small-12 columns">
+				<ul class="inline-list-grid pending-user-card align-center no-bullet">
 					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
 						</a>
 					</li>
 					<li>
 						<ul class="no-bullet">
 							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-sm">
 									<%- nombre_usuario%>
 								</a>
 							</li>
 							<li>
-								<span class="light-text text-sm">
-									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-									<% } %>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-									</a>
+								<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
+								<span class="light-text text-xsm">
+
+										<span><%- profesion_usuario %></span>
+
+									{{-- <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a> --}}
 								</span>
+								<% } %>
 							</li>
+
 						</ul>
+
+						<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right no-bullet">
+							{{-- Render buttoms follows --}}
+						</ul>
+
 					</li>
-				</ul>
-			</div>
-			<div class="small-4 columns">
-				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right no-bullet">
-					{{-- Render buttoms follows --}}
 				</ul>
 			</div>
 		</div>

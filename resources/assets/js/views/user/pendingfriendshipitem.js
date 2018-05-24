@@ -19,7 +19,7 @@ app || (app = {});
 
         /**
         * Constructor Method
-        */ 
+        */
         initialize : function(opts){
 
         	// Extend options parameters
@@ -52,16 +52,16 @@ app || (app = {});
 
             this.$containerMore = this.$('.container-more');
             this.buttonsConnect = this.$('#buttons-contact-pending-friendship');
-            
+
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.model,
                 parameters: {
-                    'type_action': '',
+                    'type_action': 'arrow',
                     'userprofile': this.model.get('seg_codigo_usuario')
                 }
             });
-            
+
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
 
@@ -113,7 +113,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 

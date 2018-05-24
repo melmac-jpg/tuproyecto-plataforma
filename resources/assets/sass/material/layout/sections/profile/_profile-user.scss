@@ -165,11 +165,24 @@
 
 	// content user contacts
 	#user-contacts {
-		.link-search-friends {
-			i {
-				margin: {
-					right: rem-calc(7);
+		#form-conctacts-filter {
+			> div {
+				> div {
+					position: relative;
+					margin-bottom: rem-calc(20);
 				}
+			}
+
+			#username {
+				margin-bottom: 0;
+			}
+
+			.search-contacts-input-icon {
+				position: absolute;
+				right: 0;
+				top: 50%;
+				margin-top: rem-calc(-11);
+				color: $iron;
 			}
 		}
 	}
@@ -249,51 +262,129 @@
 			}
 		}
 	}
+
 	// list pending user
 	ul#pending-friendship-wrap {
 		> li {
+			border-bottom: 1px solid $gris;
+
 			&:first-child {
+				border-top: 1px solid $gris;
 				padding: {
 					top: 0;
 				}
 			}
 		}
+
+		.pending-user-card {
+			padding: rem-calc(9 0 13);
+
+	 		> li {
+				position: relative;
+	 		}
+
+			#buttons-contact-pending-friendship {
+				width: auto;
+				position: absolute;
+				top: 50%;
+				right: 0px;
+				margin-top: rem-calc(-15);
+
+				.action-friendship {
+					> i {
+						background-color: transparent;
+						color: $aluminum;
+					}
+				}
+			}
+
+			&:hover {
+				#buttons-contact-pending-friendship {
+					.action-friendship {
+						> i {
+							color: $monsoon;
+							background-color: $vapor;
+						}
+					}
+				}
+			}
+	 	}
 	}
+
+	.network-user-card, .pending-user-card {
+		> li {
+			> a {
+				img {
+					margin-top: rem-calc(4px);
+				}
+			}
+
+			> ul {
+				> li {
+					line-height: 1;
+				}
+			}
+		}
+	}
+
 	// list network user
 	ul#user-network-wrap {
-		@include redefine-padding-gb($padding: rem-calc(0 10 0));
+		// @include redefine-padding-gb($padding: rem-calc(0 10 0));
 		margin: {
 			top: rem-calc(10);
+			right: 0;
 		}
 
 		> li {
+			// @media #{$large-up}
+
+			padding: rem-calc(9 0 13 0);
+
+			&:nth-child(odd) {
+				border-right: 1px solid $gris;
+				padding-left: 0;
+				padding-right: rem-calc(10);
+			}
+
+			&:nth-child(even) {
+				padding-right: 0;
+				padding-left: rem-calc(10);
+			}
+
+			&:nth-child(1), &:nth-child(2) {
+				border-top: 1px solid $gris;
+			}
+
+			border-bottom: 1px solid $gris;
 
 			&:hover {
-				background-color: $vapor;
-			}
-			.user-network-item {
-				position: relative;
-				padding: rem-calc(12 0);
-				border-bottom: 1px solid $hr-border-color;
-
-				#buttons-contact-friendship {
-					width: auto;
-					position: absolute;
-					top: 0px;
-					right: 0px;
-
-					.action-friendship {
-						visibility: hidden;
-						@include opacity(0);
-					}
-				}
-
-				&:hover {
+				.user-network-item {
 					#buttons-contact-friendship {
 						.action-friendship {
-							visibility: visible;
-							@include opacity(1);
+							> i {
+								color: $monsoon;
+								background-color: $vapor;
+							}
 						}
+					}
+				}
+			}
+		}
+
+		.user-network-item {
+			position: relative;
+
+			#buttons-contact-friendship {
+				width: auto;
+				position: absolute;
+				top: 50%;
+				right: 0px;
+				margin-top: rem-calc(-15);
+
+				.action-friendship {
+					> i {
+						background-color: transparent;
+						color: $aluminum;
 					}
 				}
 			}
@@ -304,7 +395,7 @@
 		> li {
 			&:not(:last-of-type) {
 				padding: {
-					right: rem-calc(15);
+					right: rem-calc(10);
 				}
 			}
 		}
