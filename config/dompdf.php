@@ -259,7 +259,19 @@ return array(
          */
         "DOMPDF_ENABLE_HTML5PARSER" => false,
 
-
+        /**
+         * Applies a stream context to retrieval of assets used in the creation of the PDF. 
+         * This is applied directly to the third parameter of PHP's file_get_contents function.
+         * If you are trying to add images to a PDF and they will not display, and if those images are hosted on a server 
+         * with a self-signed security certificate or other certificate problems, creating and setting a stream context will be necessary.
+         */
+        "context" => [
+            'ssl' => [
+                'verify_peer' => FALSE,
+                'verify_peer_name' => FALSE,
+                'allow_self_signed'=> TRUE
+            ]
+        ]
     ),
 
 

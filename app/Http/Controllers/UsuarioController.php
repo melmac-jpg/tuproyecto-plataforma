@@ -356,6 +356,9 @@ class UsuarioController extends Controller {
 	 */
 	public function createentity()
 	{
+		if( in_array(App\RegistroSesion::getInstitution(), [51]) ) {
+			return redirect( RegistroSesion::getInstitutionHome() );
+		}
 		return view('core.middleware.entity');
 	}
 

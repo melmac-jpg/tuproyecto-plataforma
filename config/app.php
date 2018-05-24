@@ -146,13 +146,14 @@ return [
 		App\Providers\RouteServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
 		App\Providers\PasswordResetServiceProvider::class,
+        App\Providers\PdfServiceProvider::class,
 
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
 		Lord\Laroute\LarouteServiceProvider::class,
-
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
+
 		Barryvdh\DomPDF\ServiceProvider::class,
 
  		Jenssegers\Mongodb\MongodbServiceProvider::class,

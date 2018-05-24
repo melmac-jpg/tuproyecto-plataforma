@@ -3,13 +3,8 @@
 @section('search.content')
 	{{-- ------------------ Search Templates JS -------------------- --}}
 	<script type="text/template" id="search-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtra tu búsqueda</span>
-			<i class="side-nav-arrow"></i>
-		</a>
 		{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-filters-search'])  !!}
 			<ul class="side-nav-slide">
-				<li class="divider"></li>
 				<li>
 					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>

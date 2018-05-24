@@ -512,7 +512,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text">$<%- precio_producto %> </span>
+							<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 						</li>
 						<li>
 							<span class="right">
@@ -550,7 +550,7 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-									<span class="dark-text heavy-text">$<%- precio_producto %> </span>
+									<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 								</li>
 								<li>
 									<span class="right">
@@ -1458,12 +1458,12 @@
 							<div class="mobile-10 small-9 mobile-centered columns">
 								<div class="wrap-icon-marketplace text-center">
 									<span class="marketplace-circle circle-reflex-bottom">
-										<i class="mdi mdi-star"></i>
+										<i class="mdi <%- state_purchase == 'cancelled' || state_purchase == 'removed' ? 'mdi-close' : 'mdi-star' %>"></i>
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="lighter-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
-									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p>
+									<h5 class="lighter-header sky-blue-text title-info"><%- state_purchase == 'cancelled' || state_purchase == 'removed' ? 'Cancelación' : 'Calificación' %> de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<p class="text-md thin-text"><%- state_purchase == 'cancelled' || state_purchase == 'removed' ? '' : 'Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.' %></p>
 								</div>
 							</div>
 						</div>
@@ -1556,7 +1556,7 @@
 										</div>
 									<% } %>
 
-									<% if(seller){ %>
+									<% if(seller && state_purchase != 'cancelled'){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" required></textarea>
@@ -1572,7 +1572,7 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-									<% }else{ %>
+									<% }else if(purchaser && (state_purchase != 'removed' && state_purchase != 'cancelled') ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
@@ -1681,9 +1681,11 @@
 			<td><%- cargo_usuario_acuerdo %></td>
 			<td><%- correo_usuario_acuerdo %></td>
 			<% if(tab.toLowerCase() == 'ventas') { %>
+				<% if (typeof codigo_usuario_entidad != 'undefined'){ %>
 				<td class="text-right">
 					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
 				</td>
+				<% } %>
 			<% } %>
 		</script>
 		<script type="text/template" id="item-agreement-sale-deliverable-tpl">

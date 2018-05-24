@@ -9,11 +9,12 @@ import * as Notifications from './notifications';
 const { parseCookies } = require( getAssetsPath('js/helpers/misc.js', __dirname) );
 const laroute          = require( getAssetsPath('js/helpers/laroute.js', __dirname) );
 const tpStates         = require( getAssetsPath('js/helpers/states', __dirname) );
+const config           = require( getAssetsPath('config/config.json', __dirname) );
 
 //
 // Methods and attributes
 //
-const redis = new Redis(6379, '127.0.0.1');
+const redis = new Redis(config.redis.port, config.redis.host);
 const User = mongoose.model('User');
 const ioUsers = {};
 const hs = {};

@@ -207,7 +207,7 @@ class RedUsuarioController extends Controller {
 
 			RedUsuario::confirmFriendship($user,$seg_user->codigo_usuario);
         	Auth::loginUsingId($seg_user->codigo_usuario);
-			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'muro']);
+			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'basico']);
 
 		}catch(\Exception $e){
     		Log::error($e->getMessage());

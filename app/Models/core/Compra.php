@@ -281,7 +281,7 @@ class Compra extends Model
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
-		$object->codigo_usuario_entidad = TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]);
+		$object->codigo_usuario_entidad = $purchase->codigo_usuario_entidad ? TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]) : '';
 		$object->purchaser = $purchase->codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
 		$object->seller = $purchase->seg_codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
 		$object->evaluation_purchase_seller = $purchase->evaluation_purchase_seller;
@@ -295,6 +295,14 @@ class Compra extends Model
 		$object->imagen_entidad = $purchase->imagen_entidad;
 		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
 		$object->entregables_marketplace = $purchase->entregables_marketplace;
+
+		if(empty($purchase->codigo_usuario_entidad)){
+			$object->asesor_acuerdo = [
+				'nombre_usuario_acuerdo' => Auth::user()->nombre_usuario,
+				'cargo_usuario_acuerdo' => 'Miembro equipo de trabajo',
+				'correo_usuario_acuerdo' => Auth::user()->correo_electronico
+			];
+		}
 
 		return $object;
    	}

@@ -20,12 +20,12 @@ app || (app = {});
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #send-agreement-confirm': 'onSendToConfirm',
-			'click #confirm-sale-agreement': 'onConfirm',
+			'click #confirm-sale-agreement': 'onConfirmAgreement',
             'change #fecha_inicial_actividad_acuerdo': 'onDate'
         },
         parameters: {
            sale: null,
-           tab: ''
+           tab: '',
         },
 
         /**
@@ -55,9 +55,10 @@ app || (app = {});
             this.workteamList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_empresario' })
             }) );
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 20000,
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -91,7 +92,9 @@ app || (app = {});
 			this.on( 'afterRender', this.afterRender );
 
 			// fetch sale
-			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ) this.modelSale.fetch();
+			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ){
+                this.modelSale.fetch();
+            }
         },
 
         /**
@@ -115,8 +118,13 @@ app || (app = {});
         	this.$wrapperParticipants = this.$('#participant-discussion');
 
         	// fill carts of sale agreement
-        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
-        		this.fillCarts();
+        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') ){
+                this.fillCarts();
+            }
+
+            if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && this.model.get('asesor_acuerdo').length == 0){
+                this.advisorsList.add(this.modelSale.get('asesor_acuerdo'));
+            }
 
         	if( this.model.id !== undefined && this.modelSale._changing ) {
 
@@ -224,8 +232,8 @@ app || (app = {});
         */
         responseServer: function ( model, resp ) {
             // response success or error
-
-            var type = resp.success ? 'success' : 'alert',
+            var _this = this,
+                type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
 							(resp.message !== undefined ? resp.message : '')
 							: resp.errors;
@@ -250,32 +258,60 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': _this.$el,
                 'direct': false,
-                'callback': (function (conf, re, _this) {
-                    return function () {
-
-                    	if(re.success !== undefined) {
-	                        if( re.success ){
-	                        	if(re.message) {
-	                        		window.Misc.showAlertBox( conf );
-	                        	}
-
-	                        	if( re.toedit ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } );
-
-	                        	}else if( re.toconfirm ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
-
-	                        	}
-
-	                            return;
-	                        }
-	                        window.Misc.showAlertBox( conf );
-                    	}
-                    }
-                })(this.configAlert, resp, this)
+                // 'callback': (function (conf, re, _this) {
+                //     return function () {
+                //
+                //     	if(re.success !== undefined) {
+                //             if( re.success ){
+                //             	if(re.message) {
+                //             		window.Misc.showAlertBox( conf );
+                //             	}
+                //
+                //             	if( re.toedit ) {
+                //                     setTimeout(function(){
+                //                         window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+                //
+                //                     }, 3000);
+                //
+                //             	}else if( re.toconfirm ) {
+                //             		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+                //
+                //             	}
+                //
+                //                 return;
+                //             }
+                //             window.Misc.showAlertBox( conf );
+                //     	}
+                //     }
+                // })(this.configAlert, resp, this)
             });
+
+            if(resp.success !== undefined) {
+                if( resp.success ){
+                    if(resp.message) {
+                        window.Misc.showAlertBox( this.configAlert );
+                    }
+
+                    if( resp.toedit ) {
+                        setTimeout(function(){
+
+                            window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+
+                        }, 3000);
+
+                    }else if( resp.toconfirm ) {
+                        window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+
+                    }
+
+                    // return;
+                }else{
+
+                    window.Misc.showAlertBox( this.configAlert );
+                }
+            }
         },
 
 		/**
@@ -349,11 +385,11 @@ app || (app = {});
 		* @param Object advider model
 		*/
 		addOneAdviser: function (adviser) {
-
 			var view = new app.SaleAgreementCarView({
 				model: adviser,
 				parameters: _.extend({
-					template: 'templateAdviser'
+					template: 'templateAdviser',
+                    codigo_usuario_entidad: this.modelSale.get('codigo_usuario_entidad')
 				}, this.parameters)
 			});
 
@@ -487,6 +523,10 @@ app || (app = {});
 		onStore: function (e) {
 			e.preventDefault();
 
+            if (e.which == 13) {
+                return false;
+            }
+
 			var data = window.Misc.formToJson(this.$formCreate),
 				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
 
@@ -507,13 +547,13 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.acceptSendConfirm instanceof Backbone.View ) {
+            if( this.acceptSendConfirm instanceof Backbone.View ) {
 				this.acceptSendConfirm.stopListening();
 				this.acceptSendConfirm.undelegateEvents();
 			}
 
 			this.acceptSendConfirm = new app.ConfirmWindow({
-        		model: this.model,
+        		model: _this.model,
                 parameters: {
                     template: _.template($("#agreement-send-to-confirm-tpl").html() || ""),
                     titleConfirm: "¡Enviar acuerdo de negociación!",
@@ -529,7 +569,7 @@ app || (app = {});
 						storeData['equipo_trabajo_acuerdo'] = _this.workteamList.toJSON();
 						storeData['send_confirm'] = true;
 
-						this.model.save(storeData, {patch: true, wait:true});
+						_this.model.save(storeData, {patch: true, wait:true});
 	                }
                 }
             });
@@ -540,7 +580,7 @@ app || (app = {});
 		/**
 		* confirm sale agreement
 		*/
-		onConfirm: function (e) {
+		onConfirmAgreement: function (e) {
 			e.preventDefault();
 
 			var _this = this;

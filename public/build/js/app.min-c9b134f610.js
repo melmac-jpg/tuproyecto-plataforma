@@ -476,7 +476,8 @@
                 'general': 1,
                 'friendship': 2,
                 'like': 3,
-                'favorite': 4
+                'favorite': 4,
+                'discussion': 5
             },
 
             getTypePayment: {
@@ -579,7 +580,7 @@
         });
     }
     else if (typeof module === 'object' && module.exports){
-        module.exports = _tp;
+        module.exports = exports.default = _tp;
     }
     else {
         window._tp = _tp;
@@ -598,9 +599,11 @@
     } else if (typeof module === 'object' && module.exports) {
         // Node/CommonJS
         if(global) {
-            exports = module.exports = factory(require('jquery'), global, global.document);
+            exports.default = factory(require('jquery'), global, global.document);
+            module.exports = exports['default'];
         }else {
-            exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
+            exports.default = factory(window.jQuery || require('jquery'), window, window.document);
+            module.exports = exports['default'];
         }
 
     } else {
@@ -2072,7 +2075,7 @@
         * @return Object list
         */
         ,   parseCookies: function (cookies) {
-            cookies || (cookies = document.cookie);
+            cookies || (cookies = document && document.cookie);
 
             var list = {};
 
@@ -2175,7 +2178,6 @@
     };
 
     return Misc;
-
 }));
 
 /**
@@ -24893,6 +24895,22 @@ app || (app = {});
 
                 'description' : function() {
                     _this.renderViewToEdit('description');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('descripcion_entidad'),
+                        name: "descripcion_entidad",
+                        options: {
+                            placeholder: 'Ingresa tu experiencia',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-project-editor'));
                 },
 
                 'summary' : function() {
@@ -25827,9 +25845,6 @@ app || (app = {});
 			// Initialize references
 			this.$editFieldTxt = this.$('.edit-field-text');
 			this.$formEdit = this.$('#form-edit-project-description');
-			this.$wysiwygDescription = this.$('.wysiwyg-single');
-
-			this.wysiwygTrigger();
 
 			return this;
 		},
@@ -25892,24 +25907,7 @@ app || (app = {});
 		* close field editing
 		*/
 		close: function () {
-
 			this.$el.parents('.editable-item').removeClass('editing');
-
-			this.$editFieldTxt.val( this.model.get('descripcion_entidad') );
-
-			// if the edit field is wysiwyg
-			if( this.$editFieldTxt.data('wysiwyg') ) {
-				this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_proyecto') );
-			}
-
-		},
-
-		/**
-		* Trigger wysiwyg
-		*/
-		wysiwygTrigger:  function () {
-
-			window.wysiwygConfig.initialize('.wysiwyg-single', this.$wysiwygDescription);
 		}
 	});
 
@@ -30623,6 +30621,7 @@ app || (app = {});
             this.$wrapperUserMessage = this.$('#user-messages');
             this.$wrapperProduct = this.$('#user-product');
             this.$wrapperPermissionNotify = this.$('#stage-permission-notification');
+            this.$tabProductUser = this.$('.get-product-user');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -30730,21 +30729,24 @@ app || (app = {});
                         });
                     }
 
-                    if ( this.userProductListView instanceof Backbone.View ){
-                        this.userProductListView.stopListening();
-                        this.userProductListView.undelegateEvents();
+                    if(this.$tabProductUser.length){
+                        if ( this.userProductListView instanceof Backbone.View ){
+                            this.userProductListView.stopListening();
+                            this.userProductListView.undelegateEvents();
+                        }
+
+                        this.userProductListView = new app.UserProductListView( {
+                            el: this.$wrapperProduct,
+                            collection: this.marketPlaceList,
+                            parameters: {
+                                dataFilter: {
+                                    type: 'user',
+                                    'srcparams-user': this.model.get('codigo_usuario')
+                                }
+                            }
+                        });
                     }
 
-                    this.userProductListView = new app.UserProductListView( {
-                        el: this.$wrapperProduct,
-                        collection: this.marketPlaceList,
-                        parameters: {
-                            dataFilter: {
-                                type: 'user',
-                                'srcparams-user': this.model.get('codigo_usuario')
-                            }
-                        }
-                    });
 
                     // teams list
                     // this.teamListView = new app.UserTeamListView({
@@ -31071,16 +31073,19 @@ app || (app = {});
         * Event to show user product
         */
         onGetProducts: function (e) {
-             // Render product list view
-            this.userProductListView.render();
-            this.userProductListView.trigger('getdata');
 
-            // set route
-            if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false, replace: true} );
+            if(this.$tabProductUser.length){
+                // Render product list view
+                this.userProductListView.render();
+                this.userProductListView.trigger('getdata');
+
+                // set route
+                if(!this.isDefault){
+                    app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false, replace: true} );
+                }
+
+                this.parameters.tab = 'productos';
             }
-
-            this.parameters.tab = 'productos';
         },
 
         /**
@@ -36518,6 +36523,22 @@ app || (app = {});
 
                 'experience' : function() {
                     _this.renderViewToEdit('experience');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('experiencia_usuario'),
+                        name: "experiencia_usuario",
+                        options: {
+                            placeholder: 'Ingresa tu experiencia',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-project-editor'));
                 },
 
                 'reasons' : function () {
@@ -36621,7 +36642,7 @@ app || (app = {});
                     if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') ) {
                          window.initComponent.configInputMask();
                     }
-                    
+
                     if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
@@ -37120,11 +37141,6 @@ app || (app = {});
             // Initialize references
             this.$editFieldTxt = this.$('.edit-field-text');
             this.$formEdit = this.$('#form-edit-user-experience');
-            this.$wysiwygDescription = this.$('.wysiwyg-single-without-link');
-
-            // Fire wysiwyg
-            window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygDescription);
-
             return this;
         },
 
@@ -37143,7 +37159,6 @@ app || (app = {});
             // if the value was not modified
             if( window.Misc.trim(data['experiencia_usuario']) == window.Misc.trim(this.model.get('experiencia_usuario')) ){
                 this.close();
-                // this.$editFieldTxt.blur();
 
                 return;
             }
@@ -46000,6 +46015,7 @@ app || (app = {});
 			'click .cancel-sale': 'onCancel',
 			'click .confirm-sale': 'onConfirmed',
 			'click .evaluation-sales': 'onEvaluation',
+			'click .cancellation-reason': 'onEvaluation',
 			'click .deriverables-sale': 'onDeliverables',
 			'click .confirm-offer': 'onConfirmOffer',
 			'click .cancel-offer': 'onCancelOffer'
@@ -47148,32 +47164,48 @@ app || (app = {});
             var _this = this;
 
             var toRenderView = {
-                'infobasic' : function() {
-                    _this.renderViewToEdit('infobasic', {
-                        parameters: {
-                            'dropdown': _this.editForms['infobasic'].renderTo
-                        }
-                    });
-                },
-                'summary' : function() {
-                    _this.renderViewToEdit('summary');
-                },
-                infolocation: function () {
-                	_this.renderViewToEdit('infolocation');
-                },
-                'infoclassification' : function() {
-                    _this.renderViewToEdit('infoclassification', {
-                        parameters: {
-                            'dropdown': _this.editForms['infoclassification'].renderTo
-                        }
-                    });
-                },
+                // 'infobasic' : function() {
+                //     _this.renderViewToEdit('infobasic', {
+                //         parameters: {
+                //             'dropdown': _this.editForms['infobasic'].renderTo
+                //         }
+                //     });
+                // },
+                // 'summary' : function() {
+                //     _this.renderViewToEdit('summary');
+                // },
+                // infolocation: function () {
+                // 	_this.renderViewToEdit('infolocation');
+                // },
+                // 'infoclassification' : function() {
+                //     _this.renderViewToEdit('infoclassification', {
+                //         parameters: {
+                //             'dropdown': _this.editForms['infoclassification'].renderTo
+                //         }
+                //     });
+                // },
                 'infodescription' : function() {
                     _this.renderViewToEdit('infodescription', {
                         parameters: {
                             'dropdown': _this.editForms['infodescription'].renderTo
                         }
                     });
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                       content: _this.model,
+                       formCreate: nameForm,
+                       value: _this.model.get('descripcion_producto'),
+                       name: "descripcion_producto",
+                       options: {
+                           placeholder: 'Ingresa una descripción',
+                           toolbar: [
+                               ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                               ['para', ['ul', 'ol', 'paragraph', 'height']],
+                               ['insert', ['link']]
+                           ]
+                       }
+                    }, null), document.getElementById('form-product-editor'));
                 },
                 'default' : function() {
                     //
@@ -47651,9 +47683,6 @@ app || (app = {});
             // Initialize references
 			this.$editFieldTxt = this.$('.edit-field-text');
 			this.$formEdit = this.$('#form-edit-description-product');
-			this.$wysiwygDescription = this.$('.wysiwyg-single');
-
-            this.wysiwygTrigger();
 
             return this;
         },
@@ -47734,14 +47763,7 @@ app || (app = {});
 			if( this.$editFieldTxt.data('wysiwyg') ) {
 				this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_producto') );
 			}
-		},
-
-        /**
-        * Trigger wysiwyg
-        */
-        wysiwygTrigger:  function () {
-        	window.wysiwygConfig.initialize('.wysiwyg-single', this.$wysiwygDescription);
-        }
+		}
     });
 
 })(jQuery, this, this.document);
@@ -47853,12 +47875,12 @@ app || (app = {});
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #send-agreement-confirm': 'onSendToConfirm',
-			'click #confirm-sale-agreement': 'onConfirm',
+			'click #confirm-sale-agreement': 'onConfirmAgreement',
             'change #fecha_inicial_actividad_acuerdo': 'onDate'
         },
         parameters: {
            sale: null,
-           tab: ''
+           tab: '',
         },
 
         /**
@@ -47888,9 +47910,10 @@ app || (app = {});
             this.workteamList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_empresario' })
             }) );
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 20000,
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -47924,7 +47947,9 @@ app || (app = {});
 			this.on( 'afterRender', this.afterRender );
 
 			// fetch sale
-			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ) this.modelSale.fetch();
+			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ){
+                this.modelSale.fetch();
+            }
         },
 
         /**
@@ -47948,8 +47973,13 @@ app || (app = {});
         	this.$wrapperParticipants = this.$('#participant-discussion');
 
         	// fill carts of sale agreement
-        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
-        		this.fillCarts();
+        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') ){
+                this.fillCarts();
+            }
+
+            if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && this.model.get('asesor_acuerdo').length == 0){
+                this.advisorsList.add(this.modelSale.get('asesor_acuerdo'));
+            }
 
         	if( this.model.id !== undefined && this.modelSale._changing ) {
 
@@ -48057,8 +48087,8 @@ app || (app = {});
         */
         responseServer: function ( model, resp ) {
             // response success or error
-
-            var type = resp.success ? 'success' : 'alert',
+            var _this = this,
+                type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
 							(resp.message !== undefined ? resp.message : '')
 							: resp.errors;
@@ -48083,32 +48113,60 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': _this.$el,
                 'direct': false,
-                'callback': (function (conf, re, _this) {
-                    return function () {
-
-                    	if(re.success !== undefined) {
-	                        if( re.success ){
-	                        	if(re.message) {
-	                        		window.Misc.showAlertBox( conf );
-	                        	}
-
-	                        	if( re.toedit ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } );
-
-	                        	}else if( re.toconfirm ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
-
-	                        	}
-
-	                            return;
-	                        }
-	                        window.Misc.showAlertBox( conf );
-                    	}
-                    }
-                })(this.configAlert, resp, this)
+                // 'callback': (function (conf, re, _this) {
+                //     return function () {
+                //
+                //     	if(re.success !== undefined) {
+                //             if( re.success ){
+                //             	if(re.message) {
+                //             		window.Misc.showAlertBox( conf );
+                //             	}
+                //
+                //             	if( re.toedit ) {
+                //                     setTimeout(function(){
+                //                         window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+                //
+                //                     }, 3000);
+                //
+                //             	}else if( re.toconfirm ) {
+                //             		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+                //
+                //             	}
+                //
+                //                 return;
+                //             }
+                //             window.Misc.showAlertBox( conf );
+                //     	}
+                //     }
+                // })(this.configAlert, resp, this)
             });
+
+            if(resp.success !== undefined) {
+                if( resp.success ){
+                    if(resp.message) {
+                        window.Misc.showAlertBox( this.configAlert );
+                    }
+
+                    if( resp.toedit ) {
+                        setTimeout(function(){
+
+                            window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+
+                        }, 3000);
+
+                    }else if( resp.toconfirm ) {
+                        window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+
+                    }
+
+                    // return;
+                }else{
+
+                    window.Misc.showAlertBox( this.configAlert );
+                }
+            }
         },
 
 		/**
@@ -48182,11 +48240,11 @@ app || (app = {});
 		* @param Object advider model
 		*/
 		addOneAdviser: function (adviser) {
-
 			var view = new app.SaleAgreementCarView({
 				model: adviser,
 				parameters: _.extend({
-					template: 'templateAdviser'
+					template: 'templateAdviser',
+                    codigo_usuario_entidad: this.modelSale.get('codigo_usuario_entidad')
 				}, this.parameters)
 			});
 
@@ -48320,6 +48378,10 @@ app || (app = {});
 		onStore: function (e) {
 			e.preventDefault();
 
+            if (e.which == 13) {
+                return false;
+            }
+
 			var data = window.Misc.formToJson(this.$formCreate),
 				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
 
@@ -48340,13 +48402,13 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.acceptSendConfirm instanceof Backbone.View ) {
+            if( this.acceptSendConfirm instanceof Backbone.View ) {
 				this.acceptSendConfirm.stopListening();
 				this.acceptSendConfirm.undelegateEvents();
 			}
 
 			this.acceptSendConfirm = new app.ConfirmWindow({
-        		model: this.model,
+        		model: _this.model,
                 parameters: {
                     template: _.template($("#agreement-send-to-confirm-tpl").html() || ""),
                     titleConfirm: "¡Enviar acuerdo de negociación!",
@@ -48362,7 +48424,7 @@ app || (app = {});
 						storeData['equipo_trabajo_acuerdo'] = _this.workteamList.toJSON();
 						storeData['send_confirm'] = true;
 
-						this.model.save(storeData, {patch: true, wait:true});
+						_this.model.save(storeData, {patch: true, wait:true});
 	                }
                 }
             });
@@ -48373,7 +48435,7 @@ app || (app = {});
 		/**
 		* confirm sale agreement
 		*/
-		onConfirm: function (e) {
+		onConfirmAgreement: function (e) {
 			e.preventDefault();
 
 			var _this = this;
@@ -48456,7 +48518,8 @@ app || (app = {});
 		},
 		parameters: {
 		   tab: '',
-		   template: 'templateActivity'
+		   template: 'templateActivity',
+           codigo_usuario_entidad: ''
 		},
 
 		/**
@@ -48476,6 +48539,10 @@ app || (app = {});
 		render : function () {
 			var attributes = this.model.toJSON();
 			attributes['tab'] = this.parameters.tab;
+
+            if(this.parameters.codigo_usuario_entidad){
+                attributes['codigo_usuario_entidad'] = this.parameters.codigo_usuario_entidad;
+            }
 
 			this.$el.html( this[this.parameters.template](attributes) );
 
@@ -49258,7 +49325,8 @@ app || (app = {});
 			'click .cancel-purchase': 'onCancel',
 			'click .confirm-purchase': 'onConfirmed',
 			'click .deriverables-purchase': 'onDeliverables',
-			'click .evaluation-purchase': 'onEvaluation'
+			'click .evaluation-purchase': 'onEvaluation',
+			'click .cancellation-reason': 'onEvaluation'
 		},
 		parameters: {
 			tab: '',
@@ -49430,9 +49498,11 @@ app || (app = {});
 
 			if( !this.model.get('evaluation_purchase') ){
 				app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', {
-					tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
-					{ trigger: true }
-				);
+					tab: this.parameters.tab,
+                    purchase: this.model.get('codigo_compra')
+                }),{
+                    trigger: true
+                });
 			}
 		},
 
@@ -54084,6 +54154,13 @@ app || (app = {});
         },
 
         renderProgress: function () {
+            this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                pageSize: 1,
+                currentPage: this.surveyQuestions.state.currentPage,
+                totalPages: this.parameters.pageSize,
+                totalRecords: this.parameters.pageSize
+            }));
+
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
             pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
@@ -54322,8 +54399,8 @@ app || (app = {});
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,
                         currentPage: oldPage,
-                        totalPages: this.parameters['pageSize'],
-                        totalRecords: this.parameters['pageSize']
+                        totalPages: this.parameters.pageSize,
+                        totalRecords: this.parameters.pageSize
                     }));
 
                     this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
@@ -54402,12 +54479,14 @@ app || (app = {});
                 partitionQuestions = [];
 
             // reset questions content
-            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
+            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length ) {
                 return;
+            }
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */)
-                this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */) {
+                this.parameters.pageSize = Math.floor(this.model.get('paginacion_encuesta'));
+            }
 
             // get shown and hidden questions split
             this.showHideQuestions = _.groupBy(this.model.get('preguntas'), function (question) {
@@ -54423,7 +54502,7 @@ app || (app = {});
                     resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
-                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
+                this.surveyQuestions.setPageSize(this.parameters.pageSize, {first:true, fetch:false});
 
                 // reassign add handler event to full collection
                 this.stopListening(this.surveyQuestions.fullCollection, 'add');
@@ -55458,7 +55537,6 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
-
         },
 
         /**
@@ -61472,7 +61550,7 @@ var app = app || {};
                 monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
 
             if( moment !== undefined && moment !== null ){
-                moment.locale('es', {
+                moment.updateLocale('es', {
                     months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
                     monthsShort : function (m, format) {
                         if (/-MMM-/.test(format)) {
@@ -62949,67 +63027,42 @@ var app = app || {};
         }
     };
 
-    // load globalize for internationalization and localization
-    // --------------------------------------------------------
-    // loadGlobalize
+    // Initialize methods immediately
+    // ------------------------------
     !(function () {
         var locale = 'es-CO';
 
-        // Use $.getJSON instead of $.get if your server is not configured to return the
-        // right MIME type for .json files.
-        $.when(
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
-            $.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
-        ).then(function() {
+        // globalize for internationalization and localization
+        // --------------------------------------------------------
+        // initialize globalize settings
+        // -----------------------------
+        Globalize.locale( locale );
 
-            // Normalize $.get results, we only need the JSON, not the request statuses.
-            return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
-                return result[ 0 ];
-            });
+        // functions to format by type currency
+        window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
-        }).then( Globalize.load ).then(function() {
+        // extend spinner widget jquery
+        extendSpinnerWidget();
 
-            // initialize globalize settings
-            // -----------------------------
-            Globalize.locale( locale );
+        /**
+         * format message for institution
+         * @param message String
+         * @param data Object
+         * @param _locale String
+         * @return formated message String
+         */
+        window.formatMessage = function(message, data, _locale) {
+            var _Globalize = _locale ? Globalize(_locale) : Globalize;
+            var slugInstitution = window.SLUG_INSTITUTION;
+            var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
 
-            // functions to format by type currency
-            window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-            window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-
-            // extend spinner widget jquery
-            extendSpinnerWidget();
-        });
-
-        // function to format messages
-        $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
-            // load globalize messages from json file
-            Globalize.loadMessages(jsonMessages);
-
-            /**
-             * format message for institution
-             * @param message String
-             * @param data Object
-             * @param _locale String
-             * @return formated message String
-             */
-            window.formatMessage = function(message, data, _locale) {
-                var _Globalize = _locale ? Globalize(_locale) : Globalize;
-                var slugInstitution = window.SLUG_INSTITUTION;
-                var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
-
-                try {
-                    return _Globalize.formatMessage(msgPath, data);
-                }catch(e) {
-                    return _Globalize.formatMessage(message, data);
-                }
-            };
-        });
+            try {
+                return _Globalize.formatMessage(msgPath, data);
+            }catch(e) {
+                return _Globalize.formatMessage(message, data);
+            }
+        };
 
         // format with wNumb library
         // -------------------------
@@ -63087,7 +63140,7 @@ var app = app || {};
     function stopPreloaderScreen () {
         setTimeout(function(){
             $('body').addClass('loaded');
-        }, 1000);
+        }, 500);
     }
 
     InitComponent.prototype.validateFormForEdit.call(new InitComponent);

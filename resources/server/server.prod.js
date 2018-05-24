@@ -4,7 +4,7 @@ import fs from 'fs';
 import https from 'https';
 import config from '../assets/config/config.json';
 
-export default function (app) {
+export default async function (app) {
 	// Secure options server
 	const credentials = {
 		key: fs.readFileSync('/usr/local/apache/ssl/redcoomeva/redcoomeva.key'),

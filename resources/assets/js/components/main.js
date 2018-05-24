@@ -2,6 +2,7 @@ import '../../config';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import ContentEditor from './content-editor';
+import SimpleEditor from './simple-editor';
 
 // Globalize
 import Globalize from 'globalize/dist/globalize';
@@ -27,4 +28,5 @@ window.SLUG_INSTITUTION = process && process.env.SLUG_INSTITUTION;
 window.React = React;
 window.ReactDOM = ReactDOM;
 window.ContentEditor = ContentEditor;
+window.SimpleEditor = SimpleEditor;
 window.Globalize = Globalize;

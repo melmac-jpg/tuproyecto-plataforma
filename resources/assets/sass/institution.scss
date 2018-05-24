@@ -672,4 +672,24 @@ ul.list-circles-entrepreneurship {
 			}
 		}
 	}
+
+	/*
+	* ====================================
+	* 12. Styles for search section
+	* ====================================
+	*/
+
+	#search-wrapper {
+		.browse-list-search {
+			.item-wrap-list {
+				.content-item-list {
+					.title-item-list {
+						.highlight-search {
+							color: #{$secondary-color};
+						}
+					}
+				}
+			}
+		}
+	}
 }

@@ -1,9 +1,9 @@
 // Styles for survays
 // ------------------
 %survey-main {
-
 	#content-form-survey, #content-review-survey {
 		opacity: .99;
+		@include margin-item-top;
 
 		// styles for detail questions
 		.content-detail-survey, .content-review-survey {

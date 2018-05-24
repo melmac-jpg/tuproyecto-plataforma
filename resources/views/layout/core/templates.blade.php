@@ -748,14 +748,12 @@
                     <label for="codigo_ciudad">Ciudad</label>
 				</div>
 			</div>
-
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
-
 			<div class="row can-readonly-field">
 				<div class="tablet-12 columns input-field">
 					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate">
@@ -769,13 +767,13 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<div class="small-12 medium-3 medium-offset-5 columns">
+				<div class="small-12 medium-3 medium-offset-6 columns">
 					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-						<input class="button medium sky-blue expand btn-shadow radius on-remove-event" value="Eliminar">
+						<input type="button" class="button flat small close-reveal-modal btn-clean-margin on-remove-event" value="Eliminar">
 					<% }%>
 				</div>
 				<div class="small-12 medium-3 columns">
-					<input class="button medium sky-blue expand btn-shadow radius" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -1238,9 +1236,16 @@
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
 
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'removed'){ %>
 
-				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Compra cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
+				</li>
 
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
 				<li>
@@ -1248,7 +1253,7 @@
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-						<% if(state_purchase != 'finalized') { %>
+						<% if( state_purchase != 'finalized') { %>
 							<li>
 								<a class="deriverables-purchase">Revisar entregables</a>
 							</li>
@@ -1299,9 +1304,14 @@
 						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
 					</ul>
 				</li>
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'cancelled'){ %>
 				<li>
-					<a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Venta cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
 				</li>
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized') { %>
 				<li>

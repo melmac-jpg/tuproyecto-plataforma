@@ -16123,7 +16123,7 @@ module.exports = yeast;
 
 },{}],49:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
+	"NODE_ENV": "production",
 	"TEST": true,
 	"port": 3001,
 	"host": "http://localhost",
@@ -16132,6 +16132,10 @@ module.exports={
 		"host": "localhost",
 		"username": "",
 		"password": ""
+	},
+	"redis": {
+		"port": 3001,
+		"host": "127.0.0.1"
 	},
 	"session": {
 		"secret": "TuProyecto",

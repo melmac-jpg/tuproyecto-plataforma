@@ -18,8 +18,9 @@
 			<figure class="content-image-banner" data-stellar-background-ratio="0">
 				<div class="row">
 					<div class="small-12 tablet-10 medium-centered columns text-center">
+						<img class="fondo-emprender-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/fondoemprender-logo-white.png" alt="">
 						<h1 class="banner-title-1 white-text">Fondo Emprender SENA</h1>
-						<h4 class="banner-text white-text paragraph-hpadding-both title-medium">El Fondo Emprender es un fondo de capital semilla creado por el Gobierno Nacional en el artículo 40 de la Ley 789 del 27 de Diciembre de 2002: “por la cual se dictan normas para apoyar el empleo y ampliar la protección social y se modifican algunos artículos del Código Sustantivo de Trabajo”.</h4>
+						<h4 class="banner-text white-text paragraph-hpadding-both title-small">El Fondo Emprender es un fondo de capital semilla creado por el Gobierno Nacional en el artículo 40 de la Ley 789 del 27 de Diciembre de 2002: “por la cual se dictan normas para apoyar el empleo y ampliar la protección social y se modifican algunos artículos del Código Sustantivo de Trabajo”.</h4>
 					</div>
 				</div>
 			</figure>

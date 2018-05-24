@@ -110,7 +110,7 @@ class GrupoUsuario extends Model {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				App::abort(500);
 			}
 
 			$query = GrupoUsuario::query();
