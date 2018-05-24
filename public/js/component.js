@@ -63939,9 +63939,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     } else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
         // Node/CommonJS
         if (global) {
-            exports = module.exports = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), global, global.document);
+            exports.default = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), global, global.document);
+            module.exports = exports['default'];
         } else {
-            exports = module.exports = factory(window.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), window, window.document);
+            exports.default = factory(window.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), window, window.document);
+            module.exports = exports['default'];
         }
     } else {
         // Browser globals
@@ -65386,7 +65388,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         * @return Object list
         */
         , parseCookies: function parseCookies(cookies) {
-            cookies || (cookies = document.cookie);
+            cookies || (cookies = document && document.cookie);
 
             var list = {};
 
@@ -65502,7 +65504,7 @@ module.exports={
 			"publish_edit_button": "Editar",
 			"publish_cancel_button": "Cancelar",
 			"leave_channel": "Abandonar canal",
-			"no_results": "No hay entradas para el canal",
+			"no_results": "No hay publicaciones para el canal",
 			"entry_actions": {
 				"edit_entry": "Editar publicación",
 				"delete_entry": "Eliminar"
@@ -65517,7 +65519,15 @@ module.exports={
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
 			"button_submit": "Comentar",
-			"no_results": "Inicia una discusión"
+			"no_results": "Inicia una discusión",
+			"discussedBy": [
+				"{count, plural, offset:2",
+				"=1 {El usuario {firstName} inicio}",
+				"=2 {Los usuarios {firstName} y {secondName} están participando en}",
+				"one {Los usuarios {firstName}, {secondName} y alguien más están participando en}",
+				"other {Los usuarios {firstName}, {secondName} y # más están participando en}",
+				"} {lastConcat}"
+			]
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"
@@ -65544,6 +65554,13 @@ module.exports={
 				"one {A ti y a <a>otro emprendedor</a> les}",
 				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
 				"} gusta esta publicación."
+			],
+			"likedBy": [
+				"A {count, plural, offset:2",
+				"=1 {{firstName} le}",
+				"=2 {{firstName} y a {secondName} les}",
+				"other {{firstName}, {secondName} y a # más les}",
+				"} {lastConcat}"
 			]
 		},
 		"survey": {
@@ -65580,13 +65597,6 @@ module.exports={
 		}
 	},
 	"es-CO": {
-		"likedBy": [
-			"A {count, plural, offset:2",
-			"=1 {{firstLikedName} le}",
-			"=2 {{firstLikedName} y a {secondLikedName} les}",
-			"other {{firstLikedName}, {secondLikedName} y a # más les}",
-			"} {lastConcat}"
-		],
 		"payment": {
 			"card_error": {
 				"invalid_number": "El número de la tarjeta no es un número de tarjeta de crédito valida.",

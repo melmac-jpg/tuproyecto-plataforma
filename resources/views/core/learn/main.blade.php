@@ -209,10 +209,10 @@
 			<div class="content-item-list text-left">
 				<h5 class="title-item-list black-text is-hovered ellipsis">
 					<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_corto_curso %></a>
+						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
 
 					<% }else{ %>
-						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_corto_curso %></a>
+						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_curso %></a>
 					<% } %>
 				</h5>
 				<p class="text-xsm category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>

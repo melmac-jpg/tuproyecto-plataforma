@@ -28,7 +28,6 @@ var PATHS = {
 			libsPath +'/'
   	],
   	app: [
-  		modulesPath + '/bootstrap-sass/assets/stylesheets/',
   		libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
 			libsPath +'/font-awesome/scss/',

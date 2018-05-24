@@ -1,19 +1,20 @@
+// file: resources/server/io.mjs
 // require dependencies for realtime
-var sharedsession = require("express-socket.io-session"),
-	Misc = require( getAssetsPath('js/helpers/misc.js', __dirname) );
+import { parseCookies } from '../assets/js/helpers/misc';
+import Server from 'socket.io';
 
-module.exports = function (server, config, sessionStore) {
+export default async function (server, sessionStore) {
 
 	// Initialize io server
-	var io = require('socket.io')(server);
+	const io = new Server(server);
 
 	// socket authorization config
-	io.use(function (socket, next) {
+	io.use((socket, next) => {
 
-		var dataHandshake = socket.request;
+		const dataHandshake = socket.request;
 
 		if(dataHandshake.headers['cookie']) {
-			var cookies = Misc.parseCookies(dataHandshake.headers['cookie']);
+			const cookies = parseCookies(dataHandshake.headers['cookie']);
 
 			return next();
 		}
@@ -22,5 +23,5 @@ module.exports = function (server, config, sessionStore) {
 	});
 
 	// Import notification io controller
-	require( getAssetsPath('notify-realtime/controllers/io', __dirname) )(io, sessionStore);
+    (await import( getAssetsPath('notify-realtime/controllers/io', __dirname) )).default(io, sessionStore);
 };

@@ -19,6 +19,14 @@ class Patrocinador extends Model {
 
    	protected $primaryKey = 'codigo_patrocinador';
 
+    public static function getSponsor($sponsor)
+    {
+        switch ($sponsor) :
+            case 'unipymes': return 28;
+            default: return 'Not sponsor course identified';
+        endswitch;
+    }
+
    	public static function getSponsors()
     {
         if (Cache::has('_get_sponsor')) {
@@ -32,5 +40,4 @@ class Patrocinador extends Model {
             return $query->lists('nombre_patrocinador', 'codigo_patrocinador')->toArray();  
         });
     }
-
 }

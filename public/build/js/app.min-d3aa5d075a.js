@@ -5056,7 +5056,6 @@ app || (app = {});
             'nombre_curso': '',
             'descripcion_curso': '',
             'imagen_curso': '',
-            'nombre_corto_curso': '',
             'nombre_categoria_curso': '',
             'url_categoria_curso': '',
             'nombre_patrocinador': '',
@@ -54085,13 +54084,6 @@ app || (app = {});
         },
 
         renderProgress: function () {
-            this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
-                pageSize: 1,
-                currentPage: this.surveyQuestions.state.currentPage,
-                totalPages: this.parameters.pageSize,
-                totalRecords: this.parameters.pageSize
-            }));
-
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
             pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
@@ -54330,8 +54322,8 @@ app || (app = {});
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,
                         currentPage: oldPage,
-                        totalPages: this.parameters.pageSize,
-                        totalRecords: this.parameters.pageSize
+                        totalPages: this.parameters['pageSize'],
+                        totalRecords: this.parameters['pageSize']
                     }));
 
                     this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
@@ -54410,14 +54402,12 @@ app || (app = {});
                 partitionQuestions = [];
 
             // reset questions content
-            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length ) {
+            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
                 return;
-            }
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */) {
-                this.parameters.pageSize = Math.floor(this.model.get('paginacion_encuesta'));
-            }
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */)
+                this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
             // get shown and hidden questions split
             this.showHideQuestions = _.groupBy(this.model.get('preguntas'), function (question) {
@@ -54433,7 +54423,7 @@ app || (app = {});
                     resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
-                this.surveyQuestions.setPageSize(this.parameters.pageSize, {first:true, fetch:false});
+                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
 
                 // reassign add handler event to full collection
                 this.stopListening(this.surveyQuestions.fullCollection, 'add');
@@ -55468,6 +55458,7 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
+
         },
 
         /**
@@ -62958,42 +62949,67 @@ var app = app || {};
         }
     };
 
-    // Initialize methods immediately
-    // ------------------------------
+    // load globalize for internationalization and localization
+    // --------------------------------------------------------
+    // loadGlobalize
     !(function () {
         var locale = 'es-CO';
 
-        // globalize for internationalization and localization
-        // --------------------------------------------------------
-        // initialize globalize settings
-        // -----------------------------
-        Globalize.locale( locale );
+        // Use $.getJSON instead of $.get if your server is not configured to return the
+        // right MIME type for .json files.
+        $.when(
+            $.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
+            $.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
+        ).then(function() {
 
-        // functions to format by type currency
-        window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-        window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            // Normalize $.get results, we only need the JSON, not the request statuses.
+            return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
+                return result[ 0 ];
+            });
 
-        // extend spinner widget jquery
-        extendSpinnerWidget();
+        }).then( Globalize.load ).then(function() {
 
-        /**
-         * format message for institution
-         * @param message String
-         * @param data Object
-         * @param _locale String
-         * @return formated message String
-         */
-        window.formatMessage = function(message, data, _locale) {
-            var _Globalize = _locale ? Globalize(_locale) : Globalize;
-            var slugInstitution = window.SLUG_INSTITUTION;
-            var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
+            // initialize globalize settings
+            // -----------------------------
+            Globalize.locale( locale );
 
-            try {
-                return _Globalize.formatMessage(msgPath, data);
-            }catch(e) {
-                return _Globalize.formatMessage(message, data);
-            }
-        };
+            // functions to format by type currency
+            window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+            // extend spinner widget jquery
+            extendSpinnerWidget();
+        });
+
+        // function to format messages
+        $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
+            // load globalize messages from json file
+            Globalize.loadMessages(jsonMessages);
+
+            /**
+             * format message for institution
+             * @param message String
+             * @param data Object
+             * @param _locale String
+             * @return formated message String
+             */
+            window.formatMessage = function(message, data, _locale) {
+                var _Globalize = _locale ? Globalize(_locale) : Globalize;
+                var slugInstitution = window.SLUG_INSTITUTION;
+                var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
+
+                try {
+                    return _Globalize.formatMessage(msgPath, data);
+                }catch(e) {
+                    return _Globalize.formatMessage(message, data);
+                }
+            };
+        });
 
         // format with wNumb library
         // -------------------------
@@ -63071,7 +63087,7 @@ var app = app || {};
     function stopPreloaderScreen () {
         setTimeout(function(){
             $('body').addClass('loaded');
-        }, 500);
+        }, 1000);
     }
 
     InitComponent.prototype.validateFormForEdit.call(new InitComponent);

@@ -1,46 +1,56 @@
 // Notification main file app
-var mongoose = require('mongoose'),
-	cookieParser = require('cookie-parser'),
-	session = require('express-session'),
-	passport = require('passport'),
-    LocalStrategy = require('passport-local').Strategy,
-	MongoStore = require('connect-mongo')(session);
+import mongoose from 'mongoose';
+// import cookieParser from 'cookie-parser';
+import session from 'express-session';
+import passport from 'passport';
+import { Strategy as LocalStrategy } from 'passport-local';
+import connectMongo from 'connect-mongo';
+import config from '../config/config.json';
 
-exports = module.exports = function (app, config) {
-	// Connection to DB
-	mongoose.connect('mongodb://'+ (config.db.username && config.db.password ? config.db.username +':'+ config.db.password +'@' : '')+ config.db.host +'/'+ config.db.name);
+// initialize attributes
+const MongoStore = connectMongo(session)
 
-	var connection = mongoose.connection;
+export default async function (app) {
+	// Connection to the DB
+	mongoose.connect(`mongodb://${config.db.username && config.db.password ? config.db.username +':'+ config.db.password +'@' : ''}${config.db.host}/${config.db.name}`);
+	const connection = mongoose.connection;
 
 	// Events handler to the connection DB
 	connection.on('error', console.error.bind(console, 'Connection error:'));
-	connection.once('open', function() { console.log('Connected to Database'); });
+	connection.once('open', () => { console.log('Connected to Database.'); });
 
-	// Session configuration
-	var memoryStore = new MongoStore({
+    // MongoDb session storage
+	const memoryStore = new MongoStore({
 		mongooseConnection: connection,
 		touchAfter: 24 * 3600,
 		ttl: 2 * 24 * 60 * 60 // = 2 days. Default
 	});
-	var sessionStore = session({
-		key: config.session['key'],
-		secret: config.session['secret'],
-		resave: false,
-		saveUninitialized: false,
-		cookie: {
-			httpOnly: true,
-			maxAge: 2 * 24 * 60 * 60 * 1000 // millisecond
-		},
-		store: memoryStore });
 
-	app.use( cookieParser(config.cookie.secret) );
+    // Session configuration
+    const sessConfig = {
+        key: config.session['key'],
+        secret: config.session['secret'],
+        resave: true,
+        saveUninitialized: false,
+        cookie: {
+            // httpOnly: false,
+            maxAge: 2 * 24 * 60 * 60 * 1000 // milliseconds
+        },
+        store: memoryStore
+    };
+    if(app.get('env') === 'production') {
+        sessConfig.cookie.secure = true;
+    }
+	const sessionStore = session(sessConfig);
+
+	// app.use( cookieParser(config.cookie.secret) );
 	app.use( sessionStore );
 	app.use( passport.initialize() );
 	app.use( passport.session() );
 
 	// Import models and controllers
-	var User = require('./models/user')(app, mongoose);
-	require('./models/notification')(app, mongoose);
+	const User = await (await import('./models/user')).default();
+    (await import('./models/notification')).default();
 	// require('./controllers/notifications');
 
 	// use static authenticate method of model in LocalStrategy
@@ -51,5 +61,5 @@ exports = module.exports = function (app, config) {
 	passport.deserializeUser(User.deserializeUser());
 
 	// Return attributes
-	return {app: app, sessionStore: sessionStore};
-};
+	return { app, sessionStore };
+}

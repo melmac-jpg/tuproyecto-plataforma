@@ -174,12 +174,12 @@ $panel-padding: rem-calc(25 20);
 	}
 
 	// styles for list types for panels
-	.list-separator, .list-highlighted {
-		margin: {
-			left: -#{nth($panel-padding, 2)};
-			right: -#{nth($panel-padding, 2)};
-		}
-	}
+	// .list-separator, .list-highlighted {
+	// 	margin: {
+	// 		left: -#{nth($panel-padding, 2)};
+	// 		right: -#{nth($panel-padding, 2)};
+	// 	}
+	// }
 }
 
 // panel for info
@@ -273,7 +273,7 @@ $panel-padding: rem-calc(25 20);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
-	z-index: 80;
+	z-index: 1;
 
 	&:not(.no-shadow) {
 		@include box-shadow(0px 1px 6px rgba($black, .2));
