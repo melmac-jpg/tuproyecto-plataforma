@@ -20296,14 +20296,14 @@ span.linear-span {
 * ---------------
 */
 /* line 8, ../../resources/assets/sass/material/base/_vselectors.scss */
-.inst-color, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-title {
+.inst-color {
   color: #FFFFFF !important; }
   /* line 10, ../../resources/assets/sass/material/base/_vselectors.scss */
-  .inst-color *, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-title * {
+  .inst-color * {
     color: #FFFFFF; }
 
 /* line 14, ../../resources/assets/sass/material/base/_vselectors.scss */
-.inst-bgcolor, .modal-basic-jq .ui-dialog-titlebar {
+.inst-bgcolor {
   background-color: #000000 !important; }
 
 /* line 20, ../../resources/assets/sass/material/base/_vselectors.scss */
@@ -47225,7 +47225,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -47235,7 +47235,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -47245,7 +47245,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -47255,7 +47255,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -49433,30 +49433,49 @@ ul.list-info-editing:not(:last-of-type) {
 
 /* line 435, ../../resources/assets/sass/material/module/_modals.scss */
 .modal-basic-jq {
-  z-index: 1010;
+  z-index: 1005;
   padding: 0px;
-  border-radius: 0px;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
   border: none; }
-  /* line 442, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 444, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq img.image-to-crop {
     margin: 0 auto;
     width: 100%;
     height: auto; }
-  /* line 448, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 450, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .jcrop-holder {
     margin-left: auto;
     margin-right: auto; }
-  /* line 455, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 457, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .ui-dialog-titlebar {
-    border-radius: 0px;
-    border: none; }
-    /* line 460, ../../resources/assets/sass/material/module/_modals.scss */
+    -moz-border-radius-topleft: 4px;
+    -webkit-border-top-left-radius: 4px;
+    border-top-left-radius: 4px;
+    -moz-border-radius-topright: 4px;
+    -webkit-border-top-right-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: #F7F7F7;
+    padding: 0.9375rem 1.25rem;
+    border-top: 0;
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 1px solid #cfcfcf; }
+    /* line 469, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-title {
-      font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
-      font-size: 0.875rem;
+      margin: 0;
+      color: #2E2E2E;
       font-weight: 600;
-      text-transform: uppercase; }
-    /* line 470, ../../resources/assets/sass/material/module/_modals.scss */
+      text-align: center;
+      font-size: 1.625rem;
+      font-family: "San Francisco";
+      width: auto;
+      display: block;
+      float: none; }
+    /* line 485, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close {
       background: transparent;
       border-radius: 0px;
@@ -49467,26 +49486,33 @@ ul.list-info-editing:not(:last-of-type) {
       -webkit-transition: all 5s ease-in;
       -webkit-transition-delay: 0s;
       transition: all 5s ease-in 0s; }
-      /* line 479, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 494, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:before {
         content: "\F5AD";
         color: #acacac; }
-      /* line 486, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 501, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:hover:before, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:focus:before {
         color: #bdbdbd; }
-  /* line 493, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 506, ../../resources/assets/sass/material/module/_modals.scss */
+      .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close .ui-icon-closethick, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close .ui-icon {
+        background-image: none; }
+  /* line 513, ../../resources/assets/sass/material/module/_modals.scss */
+  .modal-basic-jq .ui-dialog-content input {
+    font-family: "San Francisco";
+    width: 100%; }
+  /* line 519, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .alert-box-tp {
     position: absolute;
     top: 0px; }
 
-/* line 501, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 527, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify-cover {
   background: #000000;
   background: rgba(0, 0, 0, 0.45);
   filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
   opacity: 1; }
 
-/* line 506, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 532, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify {
   background-color: #EDEDED;
   padding: 0px;
@@ -49494,7 +49520,7 @@ ul.list-info-editing:not(:last-of-type) {
   border-radius: 0px;
   border: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 506, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 532, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       left: 0;
       margin: 0 auto;
@@ -49502,22 +49528,22 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 506, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 532, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       top: 6.25rem; } }
-  /* line 519, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 545, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-dialog {
     padding: 0.9375rem; }
-  /* line 525, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 551, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-message {
     text-align: left;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-size: 1rem;
     color: #2E2E2E; }
-  /* line 534, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 560, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-buttons {
     text-align: right; }
-    /* line 537, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 563, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify .alertify-inner .alertify-buttons .alertify-button {
       border: none;
       background-color: #FFFFFF;
@@ -49533,14 +49559,14 @@ ul.list-info-editing:not(:last-of-type) {
       border-radius: 0px;
       text-shadow: none; }
 
-/* line 561, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 587, ../../resources/assets/sass/material/module/_modals.scss */
 .note-modal-content {
   background-color: #FFFFFF;
   padding: 0;
   box-shadow: 0 7px 15px rgba(0, 0, 0, 0.4);
   border-radius: 4px; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 561, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 587, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content {
       left: 0;
       margin: 0 auto;
@@ -49548,23 +49574,23 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 37.5rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 561, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 587, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content {
       top: 6.25rem; } }
-  /* line 572, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 598, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 573, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 599, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 574, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 600, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 575, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 601, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.xtiny, .buttons-sub-nav > li button.note-modal-content.xtiny, .buttons-sub-nav > li .note-modal-content.button.xtiny, .buttons-sub-nav > dd button.note-modal-content.xtiny, .buttons-sub-nav > dd .note-modal-content.button.xtiny, .views-sub-nav > li button.note-modal-content.xtiny, .views-sub-nav > li .note-modal-content.button.xtiny, .views-sub-nav > dd button.note-modal-content.xtiny, .views-sub-nav > dd .note-modal-content.button.xtiny, .views-filter-nav > li button.note-modal-content.xtiny, .views-filter-nav > li .note-modal-content.button.xtiny, .views-filter-nav > dd button.note-modal-content.xtiny, .views-filter-nav > dd .note-modal-content.button.xtiny, .anchors-sub-nav > li button.note-modal-content.xtiny, .anchors-sub-nav > li .note-modal-content.button.xtiny, .anchors-sub-nav > dd button.note-modal-content.xtiny, .anchors-sub-nav > dd .note-modal-content.button.xtiny {
       left: 0;
       margin: 0 auto;
@@ -49572,7 +49598,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 30rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 576, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 602, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.tiny, .buttons-sub-nav > li button.note-modal-content.tiny, .buttons-sub-nav > li .note-modal-content.button.tiny, .buttons-sub-nav > dd button.note-modal-content.tiny, .buttons-sub-nav > dd .note-modal-content.button.tiny, .views-sub-nav > li button.note-modal-content.tiny, .views-sub-nav > li .note-modal-content.button.tiny, .views-sub-nav > dd button.note-modal-content.tiny, .views-sub-nav > dd .note-modal-content.button.tiny, .views-filter-nav > li button.note-modal-content.tiny, .views-filter-nav > li .note-modal-content.button.tiny, .views-filter-nav > dd button.note-modal-content.tiny, .views-filter-nav > dd .note-modal-content.button.tiny, .anchors-sub-nav > li button.note-modal-content.tiny, .anchors-sub-nav > li .note-modal-content.button.tiny, .anchors-sub-nav > dd button.note-modal-content.tiny, .anchors-sub-nav > dd .note-modal-content.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -49580,7 +49606,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 35.9375rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 577, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 603, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.xsmall {
       left: 0;
       margin: 0 auto;
@@ -49588,7 +49614,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 41.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 578, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 604, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.small, .buttons-sub-nav > li button.note-modal-content.small, .buttons-sub-nav > li .note-modal-content.button.small, .buttons-sub-nav > dd button.note-modal-content.small, .buttons-sub-nav > dd .note-modal-content.button.small, .views-sub-nav > li button.note-modal-content.small, .views-sub-nav > li .note-modal-content.button.small, .views-sub-nav > dd button.note-modal-content.small, .views-sub-nav > dd .note-modal-content.button.small, .views-filter-nav > li button.note-modal-content.small, .views-filter-nav > li .note-modal-content.button.small, .views-filter-nav > dd button.note-modal-content.small, .views-filter-nav > dd .note-modal-content.button.small, .anchors-sub-nav > li button.note-modal-content.small, .anchors-sub-nav > li .note-modal-content.button.small, .anchors-sub-nav > dd button.note-modal-content.small, .anchors-sub-nav > dd .note-modal-content.button.small, .note-modal-content .note-modal-content.note-btn {
       left: 0;
       margin: 0 auto;
@@ -49596,7 +49622,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 47.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 579, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 605, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.xmedium {
       left: 0;
       margin: 0 auto;
@@ -49604,7 +49630,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 59.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 580, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 606, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.medium, .buttons-sub-nav > li button.note-modal-content.medium, .buttons-sub-nav > li .note-modal-content.button.medium, .buttons-sub-nav > dd button.note-modal-content.medium, .buttons-sub-nav > dd .note-modal-content.button.medium, .views-sub-nav > li button.note-modal-content.medium, .views-sub-nav > li .note-modal-content.button.medium, .views-sub-nav > dd button.note-modal-content.medium, .views-sub-nav > dd .note-modal-content.button.medium, .views-filter-nav > li button.note-modal-content.medium, .views-filter-nav > li .note-modal-content.button.medium, .views-filter-nav > dd button.note-modal-content.medium, .views-filter-nav > dd .note-modal-content.button.medium, .anchors-sub-nav > li button.note-modal-content.medium, .anchors-sub-nav > li .note-modal-content.button.medium, .anchors-sub-nav > dd button.note-modal-content.medium, .anchors-sub-nav > dd .note-modal-content.button.medium {
       left: 0;
       margin: 0 auto;
@@ -49612,7 +49638,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 71.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 581, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 607, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.large, .buttons-sub-nav > li button.note-modal-content.large, .buttons-sub-nav > li .note-modal-content.button.large, .buttons-sub-nav > dd button.note-modal-content.large, .buttons-sub-nav > dd .note-modal-content.button.large, .views-sub-nav > li button.note-modal-content.large, .views-sub-nav > li .note-modal-content.button.large, .views-sub-nav > dd button.note-modal-content.large, .views-sub-nav > dd .note-modal-content.button.large, .views-filter-nav > li button.note-modal-content.large, .views-filter-nav > li .note-modal-content.button.large, .views-filter-nav > dd button.note-modal-content.large, .views-filter-nav > dd .note-modal-content.button.large, .anchors-sub-nav > li button.note-modal-content.large, .anchors-sub-nav > li .note-modal-content.button.large, .anchors-sub-nav > dd button.note-modal-content.large, .anchors-sub-nav > dd .note-modal-content.button.large {
       left: 0;
       margin: 0 auto;
@@ -49620,14 +49646,14 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 75rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 582, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 608, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 75rem; } }
-  /* line 583, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 609, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content.full {
     top: 0;
     left: 0;
@@ -49637,39 +49663,39 @@ ul.list-info-editing:not(:last-of-type) {
     max-width: none !important;
     margin-left: 0 !important; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 583, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 609, ../../resources/assets/sass/material/module/_modals.scss */
       .note-modal-content.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100vw; } }
-  /* line 594, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 620, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content .note-btn {
     margin: 0;
     -moz-border-radius: 3px;
     -webkit-border-radius: 3px;
     border-radius: 3px;
     float: none; }
-  /* line 602, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 628, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content .close {
     color: #b5b5b5 !important;
     position: absolute !important;
     margin: 0; }
-    /* line 608, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 634, ../../resources/assets/sass/material/module/_modals.scss */
     .note-modal-content .close:hover, .note-modal-content .close:focus {
       background: transparent; }
-  /* line 613, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 639, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content .note-modal-header {
     border: none; }
-  /* line 626, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 652, ../../resources/assets/sass/material/module/_modals.scss */
   .note-modal-content input[type=checkbox], .note-modal-content input[type=radio] {
     position: static;
     left: 0;
     opacity: 1;
     margin-right: 5px; }
 
-/* line 633, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 659, ../../resources/assets/sass/material/module/_modals.scss */
 .note-modal-backdrop {
   background: rgba(0, 0, 0, 0.45);
   opacity: 1; }
@@ -50382,10 +50408,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 229, ../../resources/assets/sass/material/module/_editors.scss */

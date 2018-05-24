@@ -337,7 +337,6 @@ class Producto extends BaseModel {
 		}
 
 		$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
-
 		$query->whereRaw("trim(lower(url_producto)) = trim(lower('$product'))");
 		return $query->first();
 	}
@@ -403,7 +402,7 @@ class Producto extends BaseModel {
 	*/
 	public static function validateUrl($url_product, $contador = 0)
 	{
-		$newurl = $contador > 0 ? sprintf("%s-%d",$url_product, $contador) : $url_product;
+		$newurl = $contador > 0 ? sprintf("%s-%d", $url_product, $contador) : $url_product;
 		$query = Producto::query();
 		$query->select('producto.*');
 		$query->whereRaw(("trim(lower(url_producto)) = trim(lower('$newurl'))"));
