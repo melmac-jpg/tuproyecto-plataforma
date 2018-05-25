@@ -5,7 +5,7 @@ require('@babel/register')({
     "presets": [
         ["@babel/preset-env", {
             "targets": {
-                "node": "8.7.0"
+                "node": "current"
             },
             "loose": true
         }],

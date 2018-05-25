@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use Auth, TuProyecto;
 
-use App\CartaCompromisoCompra, App\RegistroSesion, App\Institucion;
+use App\CartaCompromisoCompra, App\RegistroSesion, App\Institucion, App\Estado;
 
 class Commitment
 {
@@ -51,8 +51,9 @@ class Commitment
 		{
 			if($request->segment(1) == 'marketplace') {
 				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
-				// dd($dataCommitment);
-				if($dataCommitment instanceof CartaCompromisoCompra){
+				if(!$dataCommitment instanceof CartaCompromisoCompra) {
+					abort(403);
+				}elseif (in_array($dataCommitment->codigo_estado_fase_3, [Estado::getState('no_linked')])) {
 					return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->codigo_carta_compormiso_compra])]);
 				}
 			}

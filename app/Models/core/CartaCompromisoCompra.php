@@ -24,14 +24,13 @@ class CartaCompromisoCompra extends Model
 	public static function getNotLinkedCommitment()
 	{
 		$query = CartaCompromisoCompra::query();
-		$query->select('carta_compormiso_compra.*');
+		$query->select('carta_compormiso_compra.*', 'registro_fase_usuario.codigo_estado as codigo_estado_fase_3 ');
 		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'carta_compormiso_compra.codigo_registro_fase_usuario');
 		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
 		$query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		$query->where('registro_fase_usuario.codigo_fase', Fase::getIdPhase('three_challenge'));
-		$query->where('registro_fase_usuario.codigo_estado', Estado::getState('no_linked'));
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
 		return $query->first();
