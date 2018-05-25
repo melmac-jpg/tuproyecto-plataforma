@@ -759,7 +759,7 @@ var app = app || {};
                 monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
 
             if( moment !== undefined && moment !== null ){
-                moment.locale('es', {
+                moment.updateLocale('es', {
                     months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
                     monthsShort : function (m, format) {
                         if (/-MMM-/.test(format)) {

@@ -32,7 +32,7 @@
 												<% if( origin.titulo_origen && origin.titulo_origen.length ) { %>
 													<h6 class="bold-header gray-dark-text"> <%- origin.titulo_origen %></h6>
 												<% } %>
-												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%- origin.texto_origen %></p>
+												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%= origin.texto_origen %></p>
 											</div>
 										</li>
 									</ul>

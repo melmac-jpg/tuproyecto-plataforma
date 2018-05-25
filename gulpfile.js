@@ -28,7 +28,6 @@ var PATHS = {
 			libsPath +'/'
   	],
   	app: [
-  		modulesPath + '/bootstrap-sass/assets/stylesheets/',
   		libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
 			libsPath +'/font-awesome/scss/',
@@ -125,7 +124,7 @@ var PATHS = {
 	 		libsPath +'/jquery-ui/ui/autocomplete.js',
 		 	libsPath +'/jquery-ui/ui/dialog.js',
 		 	libsPath +'/jquery-ui/ui/spinner.js',
-  		libsPath +'/Materialize/js/initial.js',
+  			libsPath +'/Materialize/js/initial.js',
 		 	libsPath +'/Materialize/js/global.js',
 		 	libsPath +'/Materialize/js/animation.js',
 		 	libsPath +'/Materialize/js/waves.js',
@@ -141,7 +140,7 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/slider.js',
 		 	libsPath +'/Materialize/js/collapsible.js',
 		 	libsPath +'/Materialize/js/sideNav.js',
-  		libsPath +'/foundation/js/foundation/foundation.js',
+  			libsPath +'/foundation/js/foundation/foundation.js',
 		 	libsPath +'/foundation/js/foundation/foundation.abide.js',
 		 	libsPath +'/foundation/js/foundation/foundation.accordion.js',
 		 	libsPath +'/foundation/js/foundation/foundation.alert.js',
@@ -826,14 +825,6 @@ elixir(function (mix) {
 				image: 'img',
 				font: 'build/css/fonts'
 			});
-			// .compass("app.scss", elixir.config.publicPath +'/css', {
-			// 	sourcemap: ! elixir.config.production,
-			// 	import_path: PATHS.sass['app'],
-			// 	javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
-			// 	css: elixir.config.publicPath +'/css',
-			// 	image: 'img',
-			// 	font: 'build/css/fonts'
-			// });
 		}
 
 		if(!onlyApplication && !copiying) {
@@ -897,7 +888,6 @@ elixir(function (mix) {
 	// Cache busting
   // -------------
   mix.version([
-  	'css/app.css',
   	'css/application.css',
   	'css/vendor.min.css',
   	'css/landing.css',

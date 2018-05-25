@@ -27,7 +27,7 @@ const EventEntry = ({ contentRef, ...props }) => (
                 <h5 className="clean-top">
                     <a href={ Misc.urlFull(laroute.route('calendario.evento.show', { evento: props.urlContenidoMuro })) }>{ props.tituloMuro }</a>
                 </h5>
-                <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
+                <div className="container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
                 { moment(props.horaContenidoMuro, 'HH:mm:ss').isValid() &&
                     <p className="clean-bottom gray-base-text text-sm normal-text">
                         <i className="mdi mdi-clock mdi-14 gutter-right"></i>

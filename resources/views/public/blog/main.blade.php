@@ -271,11 +271,7 @@
 							@endif
 						</div>
 
-						<div class="row collapse">
-							<div class="small-1 columns">
-								<hr class="no-margin sky-blue pull-border-side" width="30px">
-							</div>
-						</div>
+						<hr class="no-margin sky-blue pull-border-side" width="30px">
 
 						<div class="article-content">
 							<div class="row">
@@ -287,11 +283,7 @@
 							</div>
 						</div>
 
-						<div class="row collapse">
-							<div class="small-1 columns">
-								<hr class="no-margin gray-base pull-border-side" width="80px">
-							</div>
-						</div>
+						<hr class="no-margin gray-base pull-border-side" width="80px">
 
 						{{-- Comment Section --}}
 						<div class="article-comments">
@@ -468,7 +460,7 @@
 		<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
 
 		<div class="content-description-article field-for-edit edit-field clearfix wrap-text" data-edit-template="infodescription">
-			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(texto_contenido) ? texto_contenido : '' %><%= !window.Misc.stripTags(texto_contenido) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
+			<div class="prepared-to-edit"><%= window.Misc.stripTags(texto_contenido) ? texto_contenido : '' %><%= !window.Misc.stripTags(texto_contenido) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
 		</div>
 		<div class="field-editing">
 			{{-- Render template edit form--}}

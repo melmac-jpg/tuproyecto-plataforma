@@ -28,6 +28,7 @@ class Notificacion extends Model
 		    case 'friendship': return 2;
 		    case 'like': return 3;
 		    case 'favorite': return 4;
+		    case 'discussion': return 5;
 		endswitch;
     }
 
@@ -42,7 +43,7 @@ class Notificacion extends Model
    				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['$or' => [ ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]], ['isGlobal' => ['$eq' => true]] ] ] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
-				[ '$match' => ['type' => ['$in' => [Notificacion::getType('general'), Notificacion::getType('like'), Notificacion::getType('favorite')]]] ],
+				[ '$match' => ['type' => ['$in' => [Notificacion::getType('general'), Notificacion::getType('like'), Notificacion::getType('favorite'), Notificacion::getType('discussion')]]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
 	 			[ '$limit' => intval(Input::get('limit')) ],
 			   	[
@@ -88,8 +89,8 @@ class Notificacion extends Model
     	$query = self::query();
 		$query->where('institution', RegistroSesion::getInstitution());
 		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
-		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
-		$query->where('type', self::getType('general'));
+		$query->whereRaw(['deletedBy' => [ '$nin' => [new ObjectID($user->_id)] ]]);
+		$query->whereIn('type', [self::getType('general'), self::getType('like'), self::getType('favorite'), self::getType('discussion')]);
 		$total_entries = $query->count();
 
 		// Prepare response

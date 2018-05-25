@@ -1,0 +1,74 @@
+// resources/assets/js/helpers/node-utils.js
+// include dependencies
+// - - - - - - - - - -
+const path = require('path');
+
+// Globalize
+let locale = 'es-CO';
+const Globalize = require('globalize/dist/globalize');
+require('globalize/dist/globalize/message');
+require('globalize/dist/globalize/plural');
+// load required CLDR JSON
+Globalize.load(
+    require('cldr-data/supplemental/likelySubtags.json'),
+    require('cldr-data/supplemental/plurals.json'),
+    require('cldr-data/supplemental/ordinals.json')
+);
+// load globalize messages from json file
+Globalize.loadMessages( require('../../../lang/es/messages.json') );
+Globalize.locale( locale );
+
+// Initialize attributes
+// - - - - - - - - - - -
+const assetsBaseDir = `${__dirname}/../../../assets/`;
+
+/**
+ * get a built path from the assets location
+ * @param topath {String}
+ * @param currentPath {String}, eg. __dirname from module to resolve
+ * @return path to assets module {String}
+ */
+const getAssetsPath = exports.getAssetsPath = (topath, currentPath) => {
+    currentPath || (currentPath = process.env.NODE_PATH || __dirname);
+    return path.relative( currentPath, path.resolve(assetsBaseDir, topath) )
+            .replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
+}
+
+/**
+ * format message for institution
+ * @param message {String}
+ * @param data {Object}
+ * @param _locale {String}
+ * @return formated message {String}
+ */
+const formatMessage = exports.formatMessage = (message, data, _locale) => {
+
+    const _Globalize = _locale ? Globalize(_locale) : Globalize;
+    const slugInstitution = process.env.SLUG_INSTITUTION;
+
+    try {
+        return _Globalize.formatMessage(`${slugInstitution ? slugInstitution +'/' : ''}${message}`, data);
+
+    }catch(e) {
+        return _Globalize.formatMessage(message, data);
+    }
+}
+
+/**
+ * message formatter for institution
+ * @param message {String}
+ * @param _locale {String}
+ * @return formatter {Function}, parameters: {object}
+ */
+const messageFormatter = exports.messageFormatter = (message, _locale)  => {
+
+    const _Globalize = _locale ? Globalize(_locale) : Globalize;
+    const slugInstitution = process.env.SLUG_INSTITUTION;
+
+    try {
+        return _Globalize.messageFormatter(`${slugInstitution ? slugInstitution +'/' : ''}${message}`);
+
+    }catch(e) {
+        return _Globalize.messageFormatter(message);
+    }
+}

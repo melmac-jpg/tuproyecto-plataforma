@@ -7,12 +7,8 @@
 	@include('public.meta')
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
+	<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
 
-	@if( !in_array(Request::segment(1), ['foro']) )
-		<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
-	@else
-		<link rel="stylesheet" href="{{ elixir('css/app.css') }}">
-	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
 	@if (Auth::check() && $app->environment('production'))
