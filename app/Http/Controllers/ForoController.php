@@ -174,7 +174,6 @@ class ForoController extends Controller {
 	public function show(Request $request, $id)
 	{
 		$forumCategory = CategoriaForo::getCategory($id);
-
 		if(!$forumCategory instanceof CategoriaForo) {
             abort(404);
 		}
