@@ -259,33 +259,7 @@ app || (app = {});
             //complete proccess
             window.Misc.removeSpinner({
                 'wrap': _this.$el,
-                'direct': false,
-                // 'callback': (function (conf, re, _this) {
-                //     return function () {
-                //
-                //     	if(re.success !== undefined) {
-                //             if( re.success ){
-                //             	if(re.message) {
-                //             		window.Misc.showAlertBox( conf );
-                //             	}
-                //
-                //             	if( re.toedit ) {
-                //                     setTimeout(function(){
-                //                         window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
-                //
-                //                     }, 3000);
-                //
-                //             	}else if( re.toconfirm ) {
-                //             		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
-                //
-                //             	}
-                //
-                //                 return;
-                //             }
-                //             window.Misc.showAlertBox( conf );
-                //     	}
-                //     }
-                // })(this.configAlert, resp, this)
+                'direct': false
             });
 
             if(resp.success !== undefined) {
