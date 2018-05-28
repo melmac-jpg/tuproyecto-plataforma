@@ -115,6 +115,7 @@ class Discusion extends Model
 		    	$advice = Asesoria::find($discussion->codigo_asesoria);
 	   			$dataOrigin->nombre_origen = 'Mentoría';
 	   			$dataOrigin->codigo_origen = $advice->codigo_asesoria;
+	   			$dataOrigin->titulo_origen = '';
 	   			$dataOrigin->texto_origen = $advice->descripcion_asesoria;
 	   			$dataOrigin->usuario_origen = $advice->codigo_usuario;
 	   			$dataOrigin->url_origen = URL::route('mentoria.preguntas.show', ['preguntas' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)], false);
@@ -151,6 +152,7 @@ class Discusion extends Model
 	    		$wall = Muro::find($discussion->codigo_muro);
 	    		$dataOrigin->nombre_origen = 'Publicación';
 	    		$dataOrigin->codigo_origen = $wall->codigo_muro;
+	   			$dataOrigin->titulo_origen = '';
 	   			$dataOrigin->texto_origen = $wall->texto_muro;
 	   			$dataOrigin->usuario_origen = $wall->codigo_usuario;
 	   			$dataOrigin->imagen_origen = '';
