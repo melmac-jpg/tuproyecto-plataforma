@@ -75,10 +75,7 @@ class Foro extends Model {
 
     public static function getGlobalData()
     {
-    	$categories = CategoriaForo::getForumCategories();
-    	// $topCollaborators = RespuestaForo::getTopCollaborators();
-    	// $mostCommented = Foro::getMostCommentedPost();
-		// $recentComments = RespuestaForo::getRecentComments();
+    	$categories = CategoriaForo::getForumCategories()->toArray();
     	return compact('categories');
     }
 

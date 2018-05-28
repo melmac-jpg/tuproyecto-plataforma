@@ -63271,7 +63271,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
 
 },{}],210:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "production",
+	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
 	"host": "http://localhost",
@@ -63313,10 +63313,8 @@ var _config2 = _interopRequireDefault(_config);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
-    for (var k in _config2.default) {
-        process.env[k] = _config2.default[k];
-    }
+for (var k in _config2.default) {
+    process.env[k] = _config2.default[k];
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))

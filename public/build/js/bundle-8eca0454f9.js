@@ -123852,7 +123852,7 @@ var FormatOptions = [
 
 },{}],500:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "production",
+	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
 	"host": "http://localhost",
@@ -123894,10 +123894,8 @@ var _config2 = _interopRequireDefault(_config);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
-    for (var k in _config2.default) {
-        process.env[k] = _config2.default[k];
-    }
+for (var k in _config2.default) {
+    process.env[k] = _config2.default[k];
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))
@@ -124203,6 +124201,7 @@ preloadedState = (0, _reduxUtils.recipesToImmutable)(preloadedState);
 
 // set environment variables of preloaded state
 if (preloadedState.session) {
+    if (preloadedState.session.rootUrl) process.env.host = preloadedState.session.rootUrl;
     if (preloadedState.session.slugInstitution) process.env.SLUG_INSTITUTION = preloadedState.session.slugInstitution;
 }
 
@@ -138403,8 +138402,10 @@ function fromJSIterable(js) {
  * @return {Object}
  */
 function recipesToImmutable(preState) {
+    var keyRecipes = 'recipes';
+
     return (0, _lodash.mapValues)(preState, function (obj, key) {
-        if (obj instanceof Object && (key.toLowerCase() === 'recipes' || 'recipes' in obj)) {
+        if (obj instanceof Object && (key.indexOf(keyRecipes) === 0 || key.toLowerCase().lastIndexOf(keyRecipes) === key.length - keyRecipes.length || 'recipes' in obj)) {
             return recipesToImmutable(obj);
         }
 
@@ -138457,7 +138458,7 @@ function versioningLocation(location) {
     }
 }
 /**
- * function compose to build a dynamic reducer
+ * function compose to build dynamic reducers
  * @param { Object } options
  * @return { Function } to be pass those parameters: entries { Array|Object }, options ({ location, updateCounter, dynamicName })
  */
@@ -141866,8 +141867,7 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 var initialState = {
     forum: {},
     category: {},
-    categories: [],
-    recipes: {}
+    categories: []
 };
 
 // set constants to define the list id name
@@ -141886,7 +141886,7 @@ var MORE_COMMENTED_LIST_ID = exports.MORE_COMMENTED_LIST_ID = 'recipeMoreComment
  * @param { Object } options
  */
 var dynamicRecipes = (0, _reduxUtils.composeDynamicReducers)({
-    location: 'forum.recipes',
+    location: 'forumRecipes',
     nameReducer: function nameReducer(c) {
         return LIST_ID + '_' + c.urlCategoriaForo;
     },
@@ -143542,24 +143542,16 @@ var _paginateThis = require('@orange-marmalade/paginate-this');
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// compose
+//
+// Variables
+//
 // resources/assets/js/stores/store.js
+var useStore = null;
+// compose
 var composeEnhancers = (0, _developmentOnly.composeWithDevTools)({});
 
 // define middlewares to pass when to create the store of redux
 var middlewares = [_reduxThunk2.default, _api2.default];
-
-if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
-    middlewares.push(_paginateThis.middleware.spill);
-}
-var mainMiddleware = function mainMiddleware(midds) {
-    return _redux.applyMiddleware.apply(null, midds);
-};
-
-//
-// Variables
-//
-var useStore = null;
 
 //
 // Functions
@@ -143568,6 +143560,13 @@ function attachReducers() {
     var newReducers = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
     useStore.attachReducers(newReducers);
+}
+var mainMiddleware = function mainMiddleware(midds) {
+    return _redux.applyMiddleware.apply(null, midds);
+};
+
+if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
+    middlewares.push(_paginateThis.middleware.spill);
 }
 
 //

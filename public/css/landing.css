@@ -45742,7 +45742,7 @@ form select {
   form textarea + label:after,
   form textarea.materialize-textarea + label:after,
   form select + label:after {
-    top: 56px; }
+    top: 45px; }
 /* line 487, ../../resources/assets/sass/material/module/_forms.scss */
 form .terms-content [type="checkbox"] {
   vertical-align: middle;

@@ -12,8 +12,7 @@ import { camelizeKeys } from 'humps';
 const initialState = {
     forum: {},
     category: {},
-    categories: [],
-    recipes: {}
+    categories: []
 };
 
 // set constants to define the list id name
@@ -32,7 +31,7 @@ export const MORE_COMMENTED_LIST_ID = 'recipeMoreCommentedForums';
  * @param { Object } options
  */
 export const dynamicRecipes = composeDynamicReducers({
-    location: 'forum.recipes',
+    location: 'forumRecipes',
     nameReducer: (c) => `${LIST_ID}_${c.urlCategoriaForo}`,
     createReducer: (c, { dynamicName, location, ...restConfig }) => {
         return createPaginator({
