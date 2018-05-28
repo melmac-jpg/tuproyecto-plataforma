@@ -33,7 +33,6 @@ class ForoController extends Controller {
 	public function index(Request $request)
 	{
 		$forum = Foro::getGlobalData();
-
 		return view('layout.document.layout', compact('forum'));
 	}
 
