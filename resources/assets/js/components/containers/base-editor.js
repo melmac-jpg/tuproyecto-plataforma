@@ -190,7 +190,7 @@ class BaseEditor extends Component {
                         required={required}
                     />
                     {/*<div className="col-md-6">
-                        <div className="panel-content radius" dangerouslySetInnerHTML={{ __html: this.state.value }} />
+                        <div className="editor-content-preview panel-content radius" dangerouslySetInnerHTML={{ __html: this.state.value }} />
                     </div>*/}
                 </div>
             );

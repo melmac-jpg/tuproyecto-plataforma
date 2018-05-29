@@ -167,7 +167,7 @@ class Discusion extends Model
 	   			$dataOrigin->texto_origen = $event->resumen_evento;
 	   			$dataOrigin->imagen_origen = $event->imagen_evento;
 	   			$dataOrigin->usuario_origen = $event->codigo_usuario;
-	   			$dataOrigin->url_origen =URL::route('calendario.evento.show', ['evento' => $event->url_evento], false);
+	   			$dataOrigin->url_origen = URL::route('calendario.evento.show', ['evento' => $event->url_evento], false);
 	    	break;
 
 	    	case 'forum':
