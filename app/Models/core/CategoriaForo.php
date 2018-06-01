@@ -35,11 +35,17 @@ class CategoriaForo extends Model {
     }
 
     public static function getForumCategories()
-    {
-    	return CategoriaForo::where('codigo_estado', Estado::getState('active'))
-    		->select('codigo_categoria_foro', 'nombre_categoria_foro', 'url_categoria_foro')
-        	->whereNotIn('codigo_categoria_foro', [CategoriaForo::getForumCategory('faq')])
-    		->get();
+    {   
+    	$query = CategoriaForo::query();
+        $query->select('categoria_foro.codigo_categoria_foro', 'nombre_categoria_foro', 'url_categoria_foro');
+        $query->join('core.categoria_foro_institucion', function ($join) {
+            $join->on('categoria_foro.codigo_categoria_foro', '=', 'categoria_foro_institucion.codigo_categoria_foro')
+                ->where('categoria_foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+        $query->where('categoria_foro.codigo_estado', Estado::getState('active'));
+        $query->whereNotIn('categoria_foro.codigo_categoria_foro', [CategoriaForo::getForumCategory('faq')]);
+    	return $query->get();
     }
 
    	/**

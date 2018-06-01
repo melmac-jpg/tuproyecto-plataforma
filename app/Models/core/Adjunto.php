@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Config, App, AWS;
+use Auth, Config, App, AWS;
 
 class Adjunto extends Model {
 
@@ -38,7 +38,7 @@ class Adjunto extends Model {
 				if(!$s3->doesBucketExist($bucket)) {
 				    $s3->createBucket(['Bucket' => $bucket]);
 				}
-				$key = sprintf('%s/%d/%d/%s', $type, date('Y'), date('m'), $file_name);
+				$key = sprintf('%s/%s/%s/%s-%s', $type, 'users', Auth::user()->codigo_usuario, date('YmdHis'), $file_name);
 
 				// Upload file to S3
 				$result = $s3->putObject([

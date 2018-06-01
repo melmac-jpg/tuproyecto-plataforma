@@ -77,7 +77,7 @@ class DiscusionController extends Controller
 					$discussion->codigo_estado = Estado::getState('active');
 					$discussion->codigo_usuario = Auth::user()->codigo_usuario;
 					$discussion->codigo_modulo = $module->codigo_modulo;
-					$discussion->fecha_discucion = date('Y-m-d H:m:s');
+					$discussion->fecha_discucion = date('Y-m-d H:i:s');
 					$discussion->save();
 
 					switch ($discussion->codigo_modulo) {
