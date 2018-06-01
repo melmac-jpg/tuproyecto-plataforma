@@ -1,5 +1,5 @@
 /**
-* Class CourseThemesView extend of Backbone View
+* Class CourseThemesView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -10,12 +10,11 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseThemesView = Backbone.View.extend({
-
         tagName: 'li',
         className: 'accordion-navigation-theme active',
         template: _.template( ($('#course-themes-list-tpl').html() || '') ),
         events: {
-            
+            //
         },
 
         /**
@@ -38,12 +37,12 @@ app || (app = {});
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-            
+
             this.$el.html( this.template(attributes) );
 
             return this;
         }
-  
+
     });
 
 })(jQuery, this, this.document);

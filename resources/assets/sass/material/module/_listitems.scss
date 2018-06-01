@@ -11,6 +11,7 @@
 // d. Style for list' items type
 // 01. Styles for list and content
 // 02. Styles for lists
+// 02. Styles for social buttons lists
 
 //
 // @variables
@@ -1387,4 +1388,167 @@ ul.list-circles-entrepreneurship {
     }
     color: $gainsboro;
   }
+}
+
+// ===================================
+// 02. Styles for social buttons lists
+// ===================================
+
+// Styles for social shared list
+// ------------------------
+@at-root ul.post-social-shared {
+	display: inline-block;
+	vertical-align: top;
+	line-height: 1;
+	margin: {
+		top: rem-calc(2);
+		left: 0;
+	}
+
+	&.extend {
+		width: 100%;
+		@include base-list-grid;
+	}
+
+	> li{
+		display: inline-block;
+		vertical-align: middle;
+		float: none;
+		line-height: 1;
+
+		&:not(:first-child){
+			margin: {
+				left: rem-calc(10);
+			}
+		}
+
+		color: $gray-base;
+		font: {
+			weight: 300;
+			size: rem-calc(13);
+		}
+
+		span {
+			a {
+				color: $sky-blue;
+			}
+		}
+	}
+}
+
+// Styles for social icon list
+// ----------------------
+@at-root ul.social-box-icons {
+	list-style: outside none none;
+	margin: 0;
+	line-height: 1.1;
+
+	> li {
+		display: inline-block;
+		vertical-align: top;
+
+		&:not(:first-child) {
+			margin-left: rem-calc(10);
+		}
+
+		a {
+			display: inline-block;
+			color: $gray-light;
+			font: {
+				size: rem-calc(12);
+			}
+			margin: 0 !important;
+			text-transform: none !important;
+
+			&:hover, &.ilike {
+				color: $sky-blue;
+				text-decoration: none;
+				span {
+					color: $sky-blue;
+				}
+			}
+			&:focus {
+				text-decoration: none;
+			}
+
+			i {
+				display: inline-block;
+				vertical-align: middle;
+				font-size: rem-calc(14);
+			}
+
+			span {
+				display: inline-block;
+				vertical-align: middle;
+			}
+		}
+
+		span {
+			a {
+				color: $sky-blue;
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
+
+		.data-count-likes {
+			min-width: rem-calc(10);
+	    display: inline;
+			vertical-align: baseline;
+	    line-height: 1;
+		}
+
+		&.wrap-icon {
+			padding: rem-calc(5 10);
+			background-color: $white;
+			@include box-shadow($box-shadow-item);
+
+			&.radius { @include radius; }
+      &.round  { @include radius($global-rounded); }
+		}
+
+		.button, button {
+			@include button-style($bg:$white, $bg-hover: $white, $border-color: scale-color($white, $lightness: -5%));
+			color: $gray-base;
+
+			&:hover {
+				@include box-shadow( 2px 2px 10px $base !important );
+				color: $sky-blue;
+			}
+			&:focus {
+				color: $sky-blue;
+			}
+		}
+
+		// styles for button like
+		.TPlikelink {
+
+			.data-count-likes {
+				// font-size: rem-calc(12);
+				vertical-align: middle;
+			}
+
+			i {
+				@extend %font-mdi;
+				font-size: rem-calc(14);
+
+				&:before {
+					content: mdi('thumb-up-outline');
+				}
+			}
+
+			.icon-btn {
+				margin-right: rem-calc(2);
+			}
+
+			&.ilike {
+				i {
+					&:before {
+						content: mdi('thumb-up');
+					}
+				}
+			}
+		}
+	}
 }

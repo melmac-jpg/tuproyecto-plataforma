@@ -1,5 +1,5 @@
 /**
-* Class CallView extend of Backbone View
+* Class CallView extends of Backbone View
 * @author TuProyecto || Desarrollador : @dropecamargo
 * @link http://TuProyecto.com
 */
@@ -37,7 +37,7 @@ app || (app = {});
 			// Init Attributes
 			this.stageUserModel = new app.CallStageUserModel();
 			this.likeList = new app.LikeList();
-			this.discussionProgramList = new app.DiscussionProgramList();
+			this.discussionList = new app.DiscussionList();
 			this.faqProgramList = new app.FaqProgramList();
 
 
@@ -265,11 +265,15 @@ app || (app = {});
 		referenceViews: function () {
 
 			// instance of discussion view
-			this.discussionListView = new app.DiscussionProgramListView({
+			this.discussionListView = new app.DiscussionListView({
 				el: this.$wrapperDiscussion,
-				collection: this.discussionProgramList,
+				collection: this.discussionList,
 				parameters: {
-					'program': this.model.get('url_convocatoria')
+                    'formDiscussion': '#form-discussion-program',
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_convocatoria'),
+                        'codigo_modulo': window._tp.getModule('calls')
+                    }
 				}
 			});
 

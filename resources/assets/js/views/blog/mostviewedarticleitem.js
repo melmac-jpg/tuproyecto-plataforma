@@ -14,7 +14,7 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#most-viewed-article-item-list-tpl').html() || '') ),
         events: {
-            
+
         },
 
         /**
@@ -32,10 +32,10 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
-            
+
             return this;
         }
     });

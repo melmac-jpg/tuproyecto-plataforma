@@ -30,7 +30,7 @@ app || (app = {});
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
             //Init Attribute
-            this.discussionAdviceList = new app.DiscussionAdviceList();
+            this.discussionList = new app.DiscussionList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -111,16 +111,16 @@ app || (app = {});
 
             this.mentoringQuestionDocuments.render();
 
-            this.discussionAdviceListView = new app.DiscussionAdviceListView( {
-                collection: this.discussionAdviceList,
+            this.discussionListView = new app.DiscussionListView({
+                collection: this.discussionList,
                     parameters: {
-                        'advice': this.model.get('codigo_asesoria')
+                        'formDiscussion': '#form-discussion-advice',
+                        dataFilter: {
+                            'codigo_recurso_modulo': this.model.get('codigo_asesoria'),
+                            'codigo_modulo': window._tp.getModule('mentoring')
+                        }
                     }
-             } );
-
-            // Render discussion advice list view
-            this.discussionAdviceListView.render();
-            this.discussionAdviceListView.trigger('getdata');
+             });
         },
 
         /**

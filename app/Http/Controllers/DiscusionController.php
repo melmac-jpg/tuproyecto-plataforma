@@ -31,7 +31,7 @@ class DiscusionController extends Controller
 	public function index(Request $request)
 	{
 		if($request->ajax()) {
-			return response()->json(Discusion::getDiscussions($request));
+			return response()->json(Discusion::getDiscussions($request->all()));
 		}
 
 		abort(404);
@@ -310,6 +310,10 @@ class DiscusionController extends Controller
 					// Set removed discussion
 					Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
 						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					// Update Discussion institution
+                    DiscusionInstitucion::where('codigo_discucion', $discussion->codigo_discucion)->where('codigo_institucion', RegistroSesion::getInstitution())
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
 
 					DB::commit();
 					return response()->json(['success' => true]);

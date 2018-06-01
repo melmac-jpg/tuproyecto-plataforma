@@ -87,6 +87,12 @@ $panel-padding: rem-calc(25 20);
 				background-color: $iron;
 			}
 		}
+
+		> div:not(.icon-title) {
+			display: inline-block;
+			vertical-align: middle;
+			width: 100%;
+		}
 	}
 
 	// styles actions for panels

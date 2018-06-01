@@ -66,7 +66,7 @@ export const actionCreators = {
             dynamicDiscussions(resp.data.items, {
                 dynamicName,
                 location: 'wall.discussion',
-                updateCounter: actionCreators.updateCommentCounter
+                updateCounter: actionCreators.updateDiscussionCounter
             });
 
             // create the like recipes reducer
@@ -126,7 +126,7 @@ export const actionCreators = {
             dynamicDiscussions(data, {
                 dynamicName,
                 location: 'wall.discussion',
-                updateCounter: actionCreators.updateCommentCounter
+                updateCounter: actionCreators.updateDiscussionCounter
             });
 
             // create the like recipes reducer
@@ -252,12 +252,12 @@ export const actionCreators = {
 
         return promise;
     },
-    updateCommentCounter: (entryItem) => (dispatch, getState) => {
+    updateDiscussionCounter: (entryItem) => (mount = 1) => (dispatch, getState) => {
         const entry = getItem(getState(), LIST_ID, entryItem.cod);
 
         dispatch(pageActions.updateItem(
             entry.get('cod'),
-            { contadorComentario: entry.get('contadorComentario') + 1 }
+            { contadorComentario: entry.get('contadorComentario') + mount }
         ));
     }
 };

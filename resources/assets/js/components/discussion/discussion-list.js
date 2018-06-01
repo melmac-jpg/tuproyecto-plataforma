@@ -42,8 +42,8 @@ const renderPreload = (count) => {
 
 const DiscussionList = ({ className, listId, isLoading, isAdding, pageActions, listActions, ids, results, filterData, ...props }) => {
     const passFields = {
-        'codigo_modulo': filterData.content_type,
-        'codigo_recurso_modulo': filterData.content_cod
+        'codigo_modulo': filterData.codigo_modulo,
+        'codigo_recurso_modulo': filterData.codigo_recurso_modulo
     };
 
     return(

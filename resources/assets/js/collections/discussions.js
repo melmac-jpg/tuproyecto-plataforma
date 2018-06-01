@@ -1,21 +1,20 @@
 /**
-* Class UserDiscussionList extend of Backbone Collection
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
+* Class DiscussionsList extends of Backbone Collection
+* @author TuProyecto/Copo software || Desarrollador : @krobing
+* @link https://coposoftware.com
 */
 
-//Global App Backbone
+// Global App Backbone
 app || (app = {});
 
 (function (window, document, undefined) {
 
-    app.UserDiscussionList = Backbone.PageableCollection.extend({
-
+    app.DiscussionList = Backbone.PageableCollection.extend({
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('usuario.discusion.index') );
+           return window.Misc.urlFull( Route.route('discusion.index') );
         },
-        model: app.UserDiscussionModel,
+        model: app.DiscussionModel,
 
         state: {
             firstPage: 0,
@@ -34,6 +33,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
+            //
         },
 
         /**

@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.DiscussionListView = Backbone.View.extend({
-
         el: '#wrapper-posts-discussion',
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
         events: {
@@ -19,7 +18,7 @@ app || (app = {});
         parameters: {
         	formDiscussion: '',
         	postsWrap: '#discussion-posts-wrap',
-            dataFilter: {},
+            dataFilter: {}
         },
 
         /**
@@ -94,7 +93,7 @@ app || (app = {});
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
 
-			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+			this.collection.getFirstPage({ reset:true, data:_.clone(this.parameters.dataFilter) });
 			this.pageOld = this.collection.state.currentPage;
         },
 
@@ -132,7 +131,7 @@ app || (app = {});
         * @param form element
         */
         storeOne: function ( data ) {
-            this.collection.create( data, {patch:true, wait:false} );
+            this.collection.create(data, { patch:true, wait:false });
             this.$formDiscussion.find(':submit').addClass('disabled');
         },
 

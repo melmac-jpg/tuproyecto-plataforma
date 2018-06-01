@@ -58,7 +58,7 @@ app || (app = {});
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
-			this.userDiscussionList = new app.UserDiscussionList();
+			this.discussionList = new app.DiscussionList();
 			this.callList = new app.CallList();
 			this.callList.url = function () {
 				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
@@ -258,10 +258,14 @@ app || (app = {});
 			});
 
 			// Discussions
-			this.userDiscussionListView = new app.UserDiscussionListView({
-				collection: this.userDiscussionList,
+			this.userDiscussionListView = new app.DiscussionListView({
+				collection: this.discussionList,
 				parameters: {
-					'user': this.model.get('codigo_usuario')
+                    'formDiscussion': '#form-discussion-project',
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_usuario'),
+                        'codigo_modulo': window._tp.getModule('users')
+                    }
 				}
 			});
 

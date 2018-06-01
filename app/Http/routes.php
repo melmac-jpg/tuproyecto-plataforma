@@ -75,7 +75,6 @@ Route::group(['middleware' => 'auth'], function()
 		*/
 		Route::group(['prefix' => 'preguntas'], function()
 		{
-			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
 			Route::get('rechazar/{asesoria}', ['as' => 'mentoria.preguntas.rechazar', 'uses' => 'AsesoriaController@destroy']);
 			Route::get('aceptar/{asesoria}', ['as' => 'mentoria.preguntas.aceptar', 'uses' => 'AsesoriaController@aceptar']);
 			// Evaluation
@@ -117,7 +116,6 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
-	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
 	Route::patch('socialnetworks/{usuario}', ['as' => 'usuario.socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
 
@@ -251,8 +249,6 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 */
 Route::group(['prefix' => 'convocatoria'], function()
 {
-	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
-
 	Route::get('aplicar/validacion', ['as' => 'convocatoria.aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'convocatoria.aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 
@@ -278,7 +274,6 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
-		Route::resource('discusion', 'DiscusionCursoController', ['only' => ['index','store','destroy']]);
 
 		//Prefix Curso
 		Route::group(['prefix' => 'tema'], function()
@@ -306,7 +301,6 @@ Route::resource('discusion', 'DiscusionController', ['only' => ['index', 'show',
 Route::resource('blog', 'BlogController', ['only' => ['index', 'create', 'store', 'update']]);
 Route::group(['prefix' => 'blog'], function()
 {
-	Route::resource('discusion', 'DiscusionContenidoController', ['only' => ['index','store','destroy']]);
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
 	Route::get('{category}/{article}', array('as' => 'blog.categoria.articulo', 'uses' => 'BlogController@showUrl'));
 });
@@ -325,8 +319,6 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store','destroy']]);
-
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
@@ -339,7 +331,6 @@ Route::group(['prefix' => 'marketplace'], function()
 	{
 		Route::group(['prefix' => 'acuerdo'], function()
 		{
-			Route::resource('discusion', 'DiscusionAcuerdoController', ['only' => ['index','store','destroy']]);
 			Route::get('create/{venta}', ['as' => 'marketplace.ventas.acuerdo.create', 'uses' => 'AcuerdoController@create']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);

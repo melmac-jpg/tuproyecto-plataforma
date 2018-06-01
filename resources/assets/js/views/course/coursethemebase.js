@@ -10,9 +10,9 @@ app || (app = {});
 (function  ($, window, document, undefined) {
 
     app.CourseThemeBase = Backbone.View.extend({
-
         className: 'dd',
         events: {
+            //
         },
 
         /**
@@ -50,7 +50,7 @@ app || (app = {});
 
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('accordion', 'reflow');
-            }   
+            }
 
             return this;
         },

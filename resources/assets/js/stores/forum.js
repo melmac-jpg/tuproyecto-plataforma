@@ -85,7 +85,8 @@ export const actionTypes = {
     REMOVE_FORUM_REQUEST: '@@forum/REMOVE_FORUM_REQUEST',
     REMOVE_FORUM_SUCCESS: '@@forum/REMOVE_FORUM_SUCCESS',
     REMOVE_FORUM_FAILURE: '@@forum/REMOVE_FORUM_FAILURE',
-    FILL_FORUM: '@@forum/FILL_FORUM'
+    FILL_FORUM: '@@forum/FILL_FORUM',
+    UPDATE_FORUM_COMMENT_COUNTER: '@@forum/UPDATE_FORUM_COMMENT_COUNTER'
 };
 
 // ---------------
@@ -240,6 +241,14 @@ export const actionCreators = {
                 items: resp.data
             }
         }));
+    },
+    updateDiscussionCounter: (mount = 1) => (dispatch, getState) => {
+        const { forum } = getState().forum;
+
+        dispatch({
+            type: actionTypes.UPDATE_FORUM_COMMENT_COUNTER,
+            payload: { contadorComentario: forum.contadorComentario + mount }
+        });
     }
 };
 
@@ -341,7 +350,8 @@ export const recipeForumDiscussion = createDiscussion({
     initialSettings: {
         initialized: true,
         pageSize: 10
-    }
+    },
+    updaterDiscussionCounter: actionCreators.updateDiscussionCounter
 });
 
 export default function reducer(state = initialState, action) {
@@ -349,6 +359,13 @@ export default function reducer(state = initialState, action) {
 
     if(type === actionTypes.FILL_FORUM) {
         return { ...state, forum: payload };
+    }
+
+    if(type === actionTypes.UPDATE_FORUM_COMMENT_COUNTER) {
+        return {...state, forum: {
+            ...state.forum,
+            contadorComentario: payload.contadorComentario
+        }};
     }
 
     return state;

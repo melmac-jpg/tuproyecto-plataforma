@@ -41,7 +41,7 @@ app || (app = {});
             //Init attributes
             this.model = new app.MarketPlaceAgreementModel({codigo_compra: this.parameters.sale});
             this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
-            this.discussionList = new app.DiscussionSaleAgreementList();
+            this.discussionList = new app.DiscussionList();
             this.discussionParticipantsList = new app.DiscussionParticipantsList();
             this.activitiesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_acuerdo' })
@@ -135,7 +135,8 @@ app || (app = {});
 					parameters: {
 						formDiscussion: '#form-discussion-sale-greement',
 						dataFilter: {
-							'codigo_acuerdo_compra' : this.model.get('codigo_acuerdo_compra')
+							'codigo_recurso_modulo' : this.model.get('codigo_acuerdo_compra'),
+                            'codigo_modulo': window._tp.getModule('agreements')
 						}
 					}
 				});

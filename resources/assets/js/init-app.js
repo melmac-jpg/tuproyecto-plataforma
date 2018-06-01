@@ -1090,7 +1090,7 @@ const noCloseModal = module.exports.noCloseModal = (element) => {
     });
 }
 const noScrollModal = module.exports.noScrollModal = (element) => {
-    const $selector = $(element).length ? $(element) : $('[data-reveal][data-noscroll]');
+    const $selector = $(element).length ? $(element) : '[data-reveal][data-noscroll]';
 
     const noScrolling = (event) => {
         if(event.namespace != 'fndtn.reveal') return;
