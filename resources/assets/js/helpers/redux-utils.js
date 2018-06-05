@@ -36,11 +36,14 @@ export function fromJSIterable(js) {
  * @return {Object}
  */
 export function recipesToImmutable(preState) {
+    const keyRecipes = 'recipes';
+
     return mapValues(preState, (obj, key) => {
         if(
             obj instanceof Object &&
-            (key.toLowerCase() === 'recipes' ||
-             'recipes' in obj)
+            (key.indexOf(keyRecipes) === 0 ||
+             key.toLowerCase().lastIndexOf(keyRecipes) === (key.length - keyRecipes.length) ||
+            'recipes' in obj)
         ) {
             return recipesToImmutable(obj);
         }
@@ -106,7 +109,7 @@ function versioningLocation(location) {
     }
 }
 /**
- * function compose to build a dynamic reducer
+ * function compose to build dynamic reducers
  * @param { Object } options
  * @return { Function } to be pass those parameters: entries { Array|Object }, options ({ location, updateCounter, dynamicName })
  */

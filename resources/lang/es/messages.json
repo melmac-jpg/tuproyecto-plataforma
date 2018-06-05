@@ -31,7 +31,9 @@
 				"one {Los usuarios {firstName}, {secondName} y alguien más están participando en}",
 				"other {Los usuarios {firstName}, {secondName} y # más están participando en}",
 				"} {lastConcat}"
-			]
+			],
+			"confirm_delete_title": "Eliminar discusión",
+			"confirm_delete_message": "Recuerda: Una vez eliminada esta discusión, ya no podrás encontrarla."
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"

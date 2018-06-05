@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
 	app.CourseContentView = Backbone.View.extend({
-
 		el: '#course-content',
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
 		events: {
@@ -23,12 +22,11 @@ app || (app = {});
 		initialize: function(){
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
+            // Init Attributes
+            this.courseThemeList = new app.CourseThemeList();
+            this.discussionList = new app.DiscussionList();
+            this.registrationCourseList = new app.RegistrationCourseList();
 			this.registrationcourseModel = new app.RegistrationCourseModel();
-
-			// Init Attributes
-			this.courseThemeList = new app.CourseThemeList();
-			this.discussionPostList = new app.DiscussionPostList();
-			this.registrationCourseList = new app.RegistrationCourseList();
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -42,7 +40,7 @@ app || (app = {});
 				return _this;
 			});
 
-			 this.configAlert = {
+			this.configAlert = {
 				'wrapper': this.$el,
 				'closeTime': 7000,
 				'speedOpen': 500,
@@ -101,11 +99,12 @@ app || (app = {});
 			// instance of discussion view
 			this.discussionListView = new app.DiscussionListView({
 				el: this.$wrapperDiscussion,
-				collection: this.discussionPostList,
+				collection: this.discussionList,
 				parameters: {
 					'formDiscussion': '#form-discussion-course',
 					dataFilter: {
-						'course': this.model.get('url_curso')
+						'codigo_recurso_modulo': this.model.get('codigo_curso'),
+                        'codigo_modulo': window._tp.getModule('learn')
 					}
 					// 'viewDiscussion': 'DiscussionPostView',
 					// 'viewDiscussionComment': 'CourseDiscussionCommentView'
@@ -135,6 +134,7 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		beforeRender: function() {
+            //
 		},
 
 		/**

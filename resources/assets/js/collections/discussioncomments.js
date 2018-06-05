@@ -1,5 +1,5 @@
 /**
-* Class DiscussionCommentsList extend of Backbone Collection
+* Class DiscussionCommentsList extends of Backbone Collection
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -10,7 +10,6 @@ app || (app = {});
 (function (window, document, undefined) {
 
 	app.DiscussionCommentsList = Backbone.PageableCollection.extend({
-
 		mode: 'server',
 		url: function (){
 		   return window.Misc.urlFull( Route.route('discusion.comentario.index') );

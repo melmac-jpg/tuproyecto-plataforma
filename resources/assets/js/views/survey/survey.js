@@ -470,7 +470,6 @@ app || (app = {});
         * @param Mixin value
         */
         renderQuestions: function (model, value) {
-
             if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
             var _this = this,

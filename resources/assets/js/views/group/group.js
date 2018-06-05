@@ -46,7 +46,7 @@ app || (app = {});
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-group');
             this.likeList = new app.LikeList();
-            this.userDiscussionList = new app.UserDiscussionList();
+            this.discussionList = new app.DiscussionList();
             this.interestsList = new app.UserInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.groupClusterList = new app.GroupClusterList();
@@ -262,10 +262,14 @@ app || (app = {});
                 }
             });
 
-            this.userDiscussionListView = new app.UserDiscussionListView( {
-                collection: this.userDiscussionList,
+            this.userDiscussionListView = new app.DiscussionListView( {
+                collection: this.discussionList,
                     parameters: {
-                        'user': this.model.get('codigo_usuario')
+                        'formDiscussion': '#form-discussion-project',
+                        dataFilter: {
+                            'codigo_recurso_modulo': this.model.get('codigo_usuario'),
+                            'codigo_modulo': window._tp.getModule('users')
+                        }
                     }
              } );
 

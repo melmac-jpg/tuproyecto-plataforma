@@ -88,6 +88,10 @@ $editor-icon-color: $gray-base !default;
       }
     }
 
+    &.invalid + label:after {
+		  top: 44px;
+    }
+
 		&:focus {
 			background-color: $white;
 		}

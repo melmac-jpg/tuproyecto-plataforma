@@ -750,7 +750,7 @@
 		<div class="row">
 			<div class="tablet-12 medium-12 columns">
 				<div class="tabs-content">
-					<div id="content-review-business-model-project" class="content active section scrollspy">
+					<div id="content-review-business-model-project" class="content active section">
 						{{-- Render review business-model --}}
 					</div>
 				</div>
@@ -762,13 +762,13 @@
 	<script type="text/template" id="project-section-programs-tpl">
 		<div class="row">
 			<div class="tablet-3 medium-2 columns">
-				@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
 				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab>
 					{{-- Render item program --}}
 				</ul>
 			</div>
 			<div class="tablet-9 medium-10 columns">
 				<div class="tabs-content">
+					@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
 					<div id="content-review-program-project" class="content active section scrollspy">
 						{{-- Render review program --}}
 					</div>

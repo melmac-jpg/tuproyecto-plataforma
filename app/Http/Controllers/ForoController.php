@@ -33,7 +33,6 @@ class ForoController extends Controller {
 	public function index(Request $request)
 	{
 		$forum = Foro::getGlobalData();
-
 		return view('layout.document.layout', compact('forum'));
 	}
 
@@ -174,7 +173,6 @@ class ForoController extends Controller {
 	public function show(Request $request, $id)
 	{
 		$forumCategory = CategoriaForo::getCategory($id);
-
 		if(!$forumCategory instanceof CategoriaForo) {
             abort(404);
 		}

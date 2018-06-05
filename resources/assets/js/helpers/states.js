@@ -45,9 +45,11 @@
                     'learn': 24,
                     'marketplace': 25,
                     'calls': 26,
+                    'discussion': 27,
                     'register': 29,
-                    'discussion': 30,
-                    'comment': 31
+                    'comment': 31,
+                    'agreements': 52,
+                    'phases': 53
                 };
 
                 return moduleTypes[module];

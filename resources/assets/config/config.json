@@ -1,6 +1,6 @@
 {
 	"NODE_ENV": "development",
-	"TEST": true,
+	"TEST": false,
 	"port": 3001,
 	"host": "http://localhost",
 	"db": {
@@ -10,8 +10,8 @@
 		"password": ""
 	},
 	"redis": {
-		"port": 3001,
-		"host": "127.0.0.1"
+		"port": 6379,
+		"host": "localhost"
 	},
 	"session": {
 		"secret": "TuProyecto",

@@ -17,6 +17,7 @@ preloadedState = recipesToImmutable(preloadedState);
 
 // set environment variables of preloaded state
 if(preloadedState.session) {
+    if(preloadedState.session.rootUrl) process.env.host = preloadedState.session.rootUrl;
     if(preloadedState.session.slugInstitution) process.env.SLUG_INSTITUTION = preloadedState.session.slugInstitution;
 }
 

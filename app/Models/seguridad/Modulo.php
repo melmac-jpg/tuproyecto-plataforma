@@ -33,6 +33,7 @@ class Modulo extends Model {
 		    case 'learn': return 24;
 		    case 'marketplace': return 25;
 		    case 'calls': return 26;
+		    case 'discussion': return 27;
 		    case 'register': return 29;
 		    case 'agreements': return 52;
 		    case 'phases': return 53;

@@ -1,54 +1,56 @@
 {{-- template survey form base --}}
 <script type="text/template" id="wrapper-main-survey-tpl">
-	<div class="row">
-		<div class="small-12 columns">
-			<div id="content-form-survey">
+	<div id="content-form-survey">
+		<div class="row">
+			<div class="small-12 columns">
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
-					<div class="row">
-						<div class="small-12 columns">
-							<div class="panel-content with-title content-detail-survey">
-								<ul class="title-panel inline-list-grid align-center no-spacing white-text" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
-									<li class="short-col"><i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i></li>
-									<li>
-										<h4 class="bold-header clean-header"><%- nombre_encuesta %></h4>
-									</li>
-									<li class="short-col wrap-progress-indicator">
+					<div class="panel-content with-title content-detail-survey">
+						<div class="title-panel">
+							<div class="row collapse">
+								<div class="columns mobile-8">
+									<ul class="inline-list-grid align-center no-spacing white-text" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
+										<li class="short-col"><i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i></li>
+										<li><h4 class="bold-header clean-header"><%- nombre_encuesta %></h4></li>
+									</ul>
+								</div>
+								<div class="columns mobile-4">
+									<div class="wrap-progress-indicator">
 										{{-- render percentage progress template:#survey-progress-indicator-tpl --}}
-									</li>
-								</ul>
-								<% if(descripcion_encuesta) { %>
-									<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
-								<% } %>
-							</div>
-							<div class="completed-survey">
-								{{-- Render completed message --}}
-							</div>
-							<div id="content-asked-questions" class="content-panels">
-								{{-- render question item --}}
-							</div>
-							<div class="buttons-action-survey hidesoft">
-								<div class="row">
-									<div class="small-12 columns text-right">
-										<ul class="inline-list-items">
-											<% if(preguardado_encuesta) { %>
-												<li>
-													<button id="continue-after" class="button xsmall sky-blue btn-shadow radius btn-resetc btn-continue-after"><%- window.formatMessage('survey/presave_button_text')%></button>
-												</li>
-											<% } %>
-											<% if(cancelar_encuesta) { %>
-												<li>
-													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xsmall white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
-												</li>
-											<% } %>
-											<li>
-												<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
-											</li>
-											<li>
-												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit">{{ transtp('forms.nextpage') }}</button>
-											</li>
-										</ul>
 									</div>
 								</div>
+							</div>
+						</div>
+						<% if(descripcion_encuesta) { %>
+							<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
+						<% } %>
+					</div>
+					<div class="completed-survey">
+						{{-- Render completed message --}}
+					</div>
+					<div id="content-asked-questions" class="content-panels">
+						{{-- render question item --}}
+					</div>
+					<div class="buttons-action-survey hidesoft">
+						<div class="row">
+							<div class="small-12 columns text-right">
+								<ul class="inline-list-items">
+									<% if(preguardado_encuesta) { %>
+										<li>
+											<button id="continue-after" class="button xsmall sky-blue btn-shadow radius btn-resetc btn-continue-after"><%- window.formatMessage('survey/presave_button_text')%></button>
+										</li>
+									<% } %>
+									<% if(cancelar_encuesta) { %>
+										<li>
+											<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xsmall white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
+										</li>
+									<% } %>
+									<li>
+										<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
+									</li>
+									<li>
+										<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit">{{ transtp('forms.nextpage') }}</button>
+									</li>
+								</ul>
 							</div>
 						</div>
 					</div>

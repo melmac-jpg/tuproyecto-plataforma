@@ -35,7 +35,7 @@ app || (app = {});
 
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
-            this.discussionPostList = new app.DiscussionPostList();
+            this.discussionList = new app.DiscussionList();
             this.courseAttachmentsList = new app.CourseAttachmentsList();
             this.userNotesList = new app.UserNotesList();
 
@@ -116,12 +116,13 @@ app || (app = {});
             // intance of discussion view
             this.discussionListView = new app.DiscussionListView({
                 el: this.$wrapperDiscussion,
-                collection: this.discussionPostList,
+                collection: this.discussionList,
                 parameters: {
 					'formDiscussion': '#form-discussion-course',
-					dataFilter: {
-						'course': this.parameters.course
-					}
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_curso'),
+                        'codigo_modulo': window._tp.getModule('learn')
+                    }
                     // 'viewDiscussion': 'DiscussionPostClassView',
                     // 'viewDiscussionComment': 'DiscussionCommentClasstView'
                 }
@@ -149,7 +150,6 @@ app || (app = {});
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
                 reset: true,
                 success: function (collection, resp, opts) {
-					console.log('entra');
                     var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
                     var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
 

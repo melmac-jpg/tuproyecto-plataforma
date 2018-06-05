@@ -175,6 +175,8 @@
 
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
+
+                    document.body.style.overflow = 'hidden';
 				}
 			});
 
@@ -187,6 +189,8 @@
 
 				$btnToggle.removeClass('active');
 				$btnToggle.addClass('no-active');
+
+                document.body.style.overflow = 'auto';
 			});
 		},
 

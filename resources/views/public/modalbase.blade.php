@@ -42,12 +42,12 @@
 </div>
 
 {{-- Modal base confirm --}}
-<div id="modal-base-confirm-tp" class="reveal-modal-main xsmall dialog-confirm clearfix" data-reveal data-noclose>
+<div id="modal-base-confirm-tp" class="reveal-modal-main xsmall dialog-confirm clearfix" data-reveal data-noclose data-noscroll>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<ul class="inline-list-grid">
 			<li><h4 class="inner-title-modal text-left"></h4></li>
-			<li class="has-image"><i class="right mdi mdi-alert mdi-24"></i></li>
+			<li class="short-col"><i class="right mdi mdi-alert mdi-24"></i></li>
 		</ul>
 	</div>
 	{{-- Content modal --}}
@@ -56,14 +56,8 @@
 	</div>
 	{{-- Footer modal --}}
 	<div class="footer-modal">
-		<div class="row">
-            <div class="small-12 medium-3 medium-offset-6 columns">
-                <a href="#" class="close-reveal-modal button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
-            </div>
-            <div class="small-12 medium-3 columns end">
-                <a href="#" class="confirm-action button flat-inst-secondary small btn-clean-margin action">Confirmar</a>
-            </div>
-        </div>
+        <a href="#" class="button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
+        <a href="#" class="confirm-action button flat-inst-secondary small btn-clean-margin action">Confirmar</a>
 	</div>
 </div>
 

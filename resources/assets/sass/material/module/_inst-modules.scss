@@ -810,6 +810,9 @@ textarea.materialize-textarea {
 
 .table-of-contents {
 	a {
+		&:hover {
+			border-left-color: #{$secondary-color};
+		}
 		&.active {
 			border-left-color: #{$secondary-color};
 		}
