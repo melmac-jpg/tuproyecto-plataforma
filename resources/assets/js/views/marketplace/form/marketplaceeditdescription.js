@@ -51,9 +51,6 @@ app || (app = {});
             // Initialize references
 			this.$editFieldTxt = this.$('.edit-field-text');
 			this.$formEdit = this.$('#form-edit-description-product');
-			this.$wysiwygDescription = this.$('.wysiwyg-single');
-
-            this.wysiwygTrigger();
 
             return this;
         },
@@ -134,14 +131,7 @@ app || (app = {});
 			if( this.$editFieldTxt.data('wysiwyg') ) {
 				this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_producto') );
 			}
-		},
-
-        /**
-        * Trigger wysiwyg
-        */
-        wysiwygTrigger:  function () {
-        	window.wysiwygConfig.initialize('.wysiwyg-single', this.$wysiwygDescription);
-        }
+		}
     });
 
 })(jQuery, this, this.document);

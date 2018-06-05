@@ -176,13 +176,32 @@ $panel-padding: rem-calc(25 20);
 	// styles for list types for panels
 	.list-separator, .list-highlighted {
 
-		@media #{$mobile-only}, #{$small-only}{
+		> li {
 			margin: {
 				left: -#{nth($panel-padding, 2)};
 				right: -#{nth($panel-padding, 2)};
 			}
+			padding: {
+				left: nth($panel-padding, 2);
+				right: nth($panel-padding, 2);
+			}
 		}
 	}
+
+	@media #{$mobile-only}, #{$small-only} {
+
+		@include box-shadow(none);
+		margin: {
+			left: rem-calc(-10);
+			right: rem-calc(-10);
+		}
+		border-bottom: 1px solid $gainsboro;
+		border-top: 1px solid $gainsboro;
+
+	}
+
+	@include margin-item-bottom;
+
 }
 
 // panel for info
@@ -196,7 +215,6 @@ $panel-padding: rem-calc(25 20);
 	.title-panel {
 		.edit-field-button {
 			margin: {
-				top: rem-calc(16);
 				right: 0;
 			}
 		}

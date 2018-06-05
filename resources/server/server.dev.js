@@ -1,22 +1,20 @@
-// resources/server/server.prod.js
-
+// file: resources/server/server.dev.js
 // include dependencies
-var http = require('http'),
-	config = require('../assets/config/config.json');
+import http from 'http';
+import config from '../assets/config/config.json';
 
-module.exports = function (app) {
+export default async function (app) {
+    const server = http.Server(app);
 
-	var server = http.Server(app);
-	
 	// get notifications application
-	var notification = require( getAssetsPath('notify-realtime/notification', __dirname) )(app, config);
+    const notification = await ( await import(getAssetsPath('notify-realtime/notification', __dirname)) ).default(app);
 
 	// use websokect with socket.io
-	require('./io')(server, config, notification.sessionStore);
+    (await import('./io')).default(server, notification.sessionStore);
 
-	// Server ssl listening on port 8443
-	server.listen(config.port, function (err) {
-		if (err) throw err;
+	// Server http listening on port 3001
+	server.listen(config.port, err => {
+		if (err) { throw err; }
 
 		console.log( 'Servidor corriendo en '+ config.host +':' + config.port );
 	});

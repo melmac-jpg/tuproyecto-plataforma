@@ -35,7 +35,7 @@
 								</li>
 								<li>
 									<a href="https://www.youtube.com/user/InnpulsaColombia" target="_blank" class="icon-circle medium icon-24 aldeainnpulsa-banner-social-icons social-icon-yt">
-										<i class="mdi mdi-aldeainnpulsa-banner-icon mdi-youtube-play"></i>
+										<i class="mdi mdi-aldeainnpulsa-banner-icon mdi-youtube"></i>
 									</a>
 								</li>
 							</ul>

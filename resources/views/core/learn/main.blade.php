@@ -68,7 +68,7 @@
 							</li>
 							@if(Auth::check())
 								<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-									<a href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido"><i class="mdi mdi-school mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+									<a class="mdi mdi-school mdi-16 vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
 								</li>
 							@endif
 						</ul>

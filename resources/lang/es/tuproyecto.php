@@ -20,7 +20,7 @@ return [
 	],
 
 	// Steps
-	'steps' => [	
+	'steps' => [
 		'entity' => [
 			'title' => 'Crea una entidad',
 			'description' => 'Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. Si no, puedes omitir este paso y crearlo después.'
@@ -29,9 +29,9 @@ return [
 			'description' => 'Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.'
 		]
 	],
-	
+
 	// Forms
-	'forms' => [	
+	'forms' => [
 		'nextpage' => 'Siguiente'
 	],
 
@@ -198,6 +198,37 @@ return [
 			'title' => [
 				'general' => 'gusta tu publicación.',
 				'product' => 'gusta tu producto.'
+			]
+		],
+		'discussion' => [
+			'title' => [
+				'general' => 'una discusión.',
+				'wall' => 'una discusión para una publicación que creaste.',
+				'article' => 'una discusión para un artículo que creaste.',
+				'event' => 'una discusión para un evento que creaste.',
+				'forum' => 'una discusión para un foro que creaste.',
+				'mentoring' => 'una discusión para una mentoría que creaste.',
+				'call' => 'una discusión para una convocatoria.',
+				'entity' => 'una discusión para un emprendimiento tuyo.',
+				'marketplace' => 'una discusión para un producto tuyo en marketplace.',
+				'course' => 'una discusión para aprende.'
+			],
+			'titleAlt' => [
+				'general' => 'una discusión.',
+				'wall' => 'una discusión para una publicación en la que participaste.',
+				'article' => 'una discusión para un artículo en el que participaste.',
+				'event' => 'una discusión para un evento en el que participaste.',
+				'forum' => 'una discusión para un foro en el que participaste.',
+				'mentoring' => 'una discusión para una mentoría en el que participaste.',
+				'call' => 'una discusión para una convocatoria en la que participaste.',
+				'entity' => 'una discusión para un emprendimiento en el que participaste.',
+				'marketplace' => 'una discusión para un producto en el que participaste.',
+				'course' => 'una discusión para aprende donde participaste.'
+			]
+		],
+		'discussion_comment' => [
+			'title' => [
+				'general' => 'un comentario de una discusión.'
 			]
 		]
 	],

@@ -285,9 +285,10 @@ ul.settings-section-browse {
 	}
 
 	> li {
-		margin-left: rem-calc(-20);
-		margin-right: rem-calc(-20);
-		padding: rem-calc(20);
+		padding: {
+			top: rem-calc(15);
+			bottom: rem-calc(15);
+		}
 		border-bottom: 1px solid $gris;
 
 		@media #{$mobile-only}, #{$small-only} {

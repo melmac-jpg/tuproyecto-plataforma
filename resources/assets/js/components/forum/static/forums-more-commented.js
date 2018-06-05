@@ -33,7 +33,7 @@ const renderThemes = () => {
             >
                 <ul className="inline-list-grid align-top no-bullet">
                     <li className="has-image">
-                        <img src={forum.imagenUsuario} alt={forum.nombreUsuario} className="rounded-img size35" onError={e => { imageDefault(e.target, thumbs.global()) }} />
+                        <img src={forum.imagenUsuario} alt={forum.nombreUsuario} className="rounded-img size35" onError={e => { imageDefault(e.target, thumbs.avatar()) }} />
                     </li>
                     <li>
                         <p className="text-sm dark-text">{forum.tituloForo}</p>

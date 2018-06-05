@@ -1,14 +1,15 @@
 // resources/server/ssrender.js
 // dependencies require
-const React                         = require('react');
-const { renderToString }            = require('react-dom/server');
-const { StaticRouter }              = require('react-router-dom');
-const { matchRoutes, renderRoutes } = require('react-router-config');
-const { camelizeKeys }              = require('humps');
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { matchRoutes, renderRoutes } from 'react-router-config';
+import { camelizeKeys } from 'humps';
 
-const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) ).default;
+// initial attributes
+const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) );
 const factoryStore = require( getAssetsPath('js/stores/store', __dirname) ).default;
-const { Provider } = require('react-redux');
 
 //
 // request handler function
@@ -72,7 +73,7 @@ const handleRequest = (req, res) => {
 	});
 }
 
-module.exports = function (app) {
+export default function (app) {
 
 	app.post('/messaging', (req, res) => {
 		return handleRequest(req, res);

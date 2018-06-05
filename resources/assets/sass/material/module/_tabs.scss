@@ -45,6 +45,15 @@ $tabs-menu-height: rem-calc(50) !default;
 	overflow-y: hidden;
   white-space: nowrap;
 
+	.tab-icon-left {
+		padding-left: 24px !important;
+
+		&:before {
+			position: absolute;
+	    left: 0;
+		}
+	}
+
 	&#user-tabs-filter, &#project-tabs-filter, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#marketplace-tabs-filter, &#evaluation-tabs-filter {
 		dd, .tab-title {
 			margin: rem-calc(0 10);

@@ -11,6 +11,7 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 // Styles for dropdown base
 // ------------------------
 .md-dropdown {
+
   @include dropdown-container (
     $content: content,
     $triangle: bottom
@@ -39,6 +40,22 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
   	@include radius($global-rounded);
   }
 
+  @media #{$mobile-only}, #{$small-only} {
+		margin: {
+			left: rem-calc(10);
+			right: rem-calc(10);
+		}
+  }
+
+	@media #{$tablet-only} {
+		left: rem-calc(10) !important;
+		right: rem-calc(10);
+	}
+
+  &:after {
+  	content: none;
+  }
+
 	// invert arrow vertical
   &.arrow-inverted-left {
 
@@ -47,10 +64,6 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 	  	&:before {
 		  	left: auto !important;
 		  	right: $f-dropdown-triangle-side-offset !important;
-	  	}
-	  	&:after {
-	  		left: auto !important;
-	  		right: $f-dropdown-triangle-side-offset - 1 !important;
 	  	}
 		}
   }
@@ -63,10 +76,6 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 	  	&:before {
 		  	top: auto;
 		  	bottom: $f-dropdown-triangle-side-offset !important;
-	  	}
-	  	&:after {
-	  		top: auto;
-		  	bottom: $f-dropdown-triangle-side-offset - 1 !important;
 	  	}
   	}
   }

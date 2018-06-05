@@ -13,7 +13,7 @@ use DB, Log, Auth, Lang, App;
 use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Usuario, App\Modulo;
 
 class DiscusionUsuarioController extends Controller
-{   
+{
     /**
      * Instantiate a new DiscusionUsuarioController instance.
     */
@@ -178,6 +178,11 @@ class DiscusionUsuarioController extends Controller
                 try {
                     // Set removed discussion
                     Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                    // Set removed discussion
+                    DiscusionInstitucion::where('codigo_discucion', '=', $discussion->codigo_discucion)
+                    	->where('codigo_institucion', '=', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('removed')]);
 
                     DB::commit();

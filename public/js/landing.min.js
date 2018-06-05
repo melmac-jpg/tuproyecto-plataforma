@@ -435,7 +435,8 @@
                 'general': 1,
                 'friendship': 2,
                 'like': 3,
-                'favorite': 4
+                'favorite': 4,
+                'discussion': 5
             },
 
             getTypePayment: {
@@ -538,7 +539,7 @@
         });
     }
     else if (typeof module === 'object' && module.exports){
-        module.exports = _tp;
+        module.exports = exports.default = _tp;
     }
     else {
         window._tp = _tp;
@@ -557,9 +558,11 @@
     } else if (typeof module === 'object' && module.exports) {
         // Node/CommonJS
         if(global) {
-            exports = module.exports = factory(require('jquery'), global, global.document);
+            exports.default = factory(require('jquery'), global, global.document);
+            module.exports = exports['default'];
         }else {
-            exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
+            exports.default = factory(window.jQuery || require('jquery'), window, window.document);
+            module.exports = exports['default'];
         }
 
     } else {
@@ -2031,7 +2034,7 @@
         * @return Object list
         */
         ,   parseCookies: function (cookies) {
-            cookies || (cookies = document.cookie);
+            cookies || (cookies = document && document.cookie);
 
             var list = {};
 
@@ -2134,7 +2137,6 @@
     };
 
     return Misc;
-
 }));
 
 !(function ($, window, document, undefined) {

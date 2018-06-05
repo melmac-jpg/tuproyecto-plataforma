@@ -135,7 +135,7 @@
 								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>{{ transtp('entities.mycontent') }}</a>
+								<a class="mdi mdi-clipboard-text mdi-16 vcenter tab-icon-left" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
 							</li>
 						</ul>
 					</div>

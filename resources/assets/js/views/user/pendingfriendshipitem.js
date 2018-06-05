@@ -12,6 +12,7 @@ app || (app = {});
     app.PendingFriendshipItemView = Backbone.View.extend({
 
         tagName: 'li',
+        className: 'card-data-info separator',
         template: _.template( ($('#pending-friendship-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'

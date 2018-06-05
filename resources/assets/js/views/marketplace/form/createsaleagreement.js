@@ -55,9 +55,10 @@ app || (app = {});
             this.workteamList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_empresario' })
             }) );
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 20000,
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -231,8 +232,8 @@ app || (app = {});
         */
         responseServer: function ( model, resp ) {
             // response success or error
-
-            var type = resp.success ? 'success' : 'alert',
+            var _this = this,
+                type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
 							(resp.message !== undefined ? resp.message : '')
 							: resp.errors;
@@ -257,35 +258,60 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': _this.$el,
                 'direct': false,
-                'callback': (function (conf, re, _this) {
-                    return function () {
-
-                    	if(re.success !== undefined) {
-	                        if( re.success ){
-	                        	if(re.message) {
-	                        		window.Misc.showAlertBox( conf );
-	                        	}
-
-	                        	if( re.toedit ) {
-                                    setTimeout(function(){
-                                        window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
-
-                                    }, 3000);
-
-	                        	}else if( re.toconfirm ) {
-	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
-
-	                        	}
-
-	                            return;
-	                        }
-	                        window.Misc.showAlertBox( conf );
-                    	}
-                    }
-                })(this.configAlert, resp, this)
+                // 'callback': (function (conf, re, _this) {
+                //     return function () {
+                //
+                //     	if(re.success !== undefined) {
+                //             if( re.success ){
+                //             	if(re.message) {
+                //             		window.Misc.showAlertBox( conf );
+                //             	}
+                //
+                //             	if( re.toedit ) {
+                //                     setTimeout(function(){
+                //                         window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+                //
+                //                     }, 3000);
+                //
+                //             	}else if( re.toconfirm ) {
+                //             		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+                //
+                //             	}
+                //
+                //                 return;
+                //             }
+                //             window.Misc.showAlertBox( conf );
+                //     	}
+                //     }
+                // })(this.configAlert, resp, this)
             });
+
+            if(resp.success !== undefined) {
+                if( resp.success ){
+                    if(resp.message) {
+                        window.Misc.showAlertBox( this.configAlert );
+                    }
+
+                    if( resp.toedit ) {
+                        setTimeout(function(){
+
+                            window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
+
+                        }, 3000);
+
+                    }else if( resp.toconfirm ) {
+                        window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+
+                    }
+
+                    // return;
+                }else{
+
+                    window.Misc.showAlertBox( this.configAlert );
+                }
+            }
         },
 
 		/**
@@ -496,6 +522,10 @@ app || (app = {});
 		*/
 		onStore: function (e) {
 			e.preventDefault();
+
+            if (e.which == 13) {
+                return false;
+            }
 
 			var data = window.Misc.formToJson(this.$formCreate),
 				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
