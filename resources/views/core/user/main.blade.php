@@ -177,9 +177,9 @@
 								<a href="#user-calendar" title="Calendario" class="get-calendar-user" aria-controls="user-calendar">Calendario</a>
 							</li>
 						<% } %>
-						<li class="tab-title  <%- tab=='mentor' ? 'active' : '' %>">
+						<!-- <li class="tab-title  <%- tab=='mentor' ? 'active' : '' %>">
 							<a href="#user-mentor" title="Mentor" class="profile-user-mentor mdi mdi-teach mdi-16 white-text vcenter tab-icon-left" aria-controls="user-mentor">Mentor</a>
-						</li>
+						</li> -->
 					</ul>
 				</div>
 			</div>
@@ -517,7 +517,7 @@
 									<div id="pending-contacts-wrap">
 										<div class="panel-info radius-tablet-up with-title content-requests-contacts">
 											<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-												<span class="left">Solicitudes de contacto <b class="contacts-request-number">(0)</b></span>
+												<span class="left">Solicitudes de contacto</span>
 												<i class="mdi mdi-human-greeting mdi-18 gray-light vcenter"></i>
 											</h6>
 											<% if(owner) { %>
