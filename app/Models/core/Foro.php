@@ -68,6 +68,12 @@ class Foro extends Model {
   				->where('categoria_foro.codigo_estado', '=', Estado::getState('active'));
   		});
 
+  		$query->join('core.categoria_foro_institucion', function ($join) {
+            $join->on('categoria_foro.codigo_categoria_foro', '=', 'categoria_foro_institucion.codigo_categoria_foro')
+                ->on('categoria_foro_institucion.codigo_institucion', '=', 'foro_institucion.codigo_institucion')
+                ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->where('url_foro', '=', strtolower(trim($forum)));
 		return $query->first();
