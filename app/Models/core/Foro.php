@@ -140,7 +140,7 @@ class Foro extends Model {
                 ->on('categoria_foro_institucion.codigo_institucion', '=', 'foro_institucion.codigo_institucion')
                 ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
         })
-		
+
 		// Private forum group
 		->whereRaw('
 			(CASE
@@ -188,15 +188,11 @@ class Foro extends Model {
 						->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
 		  		})
 
-				// Private forum group
-				->whereRaw('
-					(CASE
-						WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
-							INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
-							WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
-						ELSE TRUE
-					END)'
-				)
+				->join('core.categoria_foro_institucion', function ($join) {
+		            $join->on('categoria_foro.codigo_categoria_foro', '=', 'categoria_foro_institucion.codigo_categoria_foro')
+		                ->on('categoria_foro_institucion.codigo_institucion', '=', 'foro_institucion.codigo_institucion')
+		                ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
+		        })
 				->count();
 
 			$object = new \stdClass();
