@@ -287,6 +287,11 @@ class Foro extends Model {
 					->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
       		})
+      		->join('core.categoria_foro_institucion', function ($join) {
+	            $join->on('categoria_foro.codigo_categoria_foro', '=', 'categoria_foro_institucion.codigo_categoria_foro')
+	                ->on('categoria_foro_institucion.codigo_institucion', '=', 'foro_institucion.codigo_institucion')
+	                ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
+	        })
       		// Forum user
   			->join('seguridad.usuario', 'foro.codigo_usuario', '=', 'usuario.codigo_usuario')
    			->orderBy('foro_institucion.contador_comentario','desc')
