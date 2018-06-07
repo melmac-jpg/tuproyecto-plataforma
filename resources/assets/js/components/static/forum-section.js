@@ -94,8 +94,8 @@ class ForumsSection extends Component {
         );
 
         return(
-            <div className="forums-summary-section panel-content with-title radius">
-                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+            <div className="forums-summary-section panel-content with-title radius-tablet-up">
+                <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
                     <span className="left">Foros</span>
                     <i className="mdi mdi-forum mdi-18 gray-light vcenter"></i>
                 </h6>

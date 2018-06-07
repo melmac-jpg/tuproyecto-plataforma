@@ -129019,7 +129019,7 @@ var ButtonPublishForum = function ButtonPublishForum(_ref) {
         ownerData = _ref.ownerData;
     return Object.keys(ownerData).length && ownerData.usuarioVerificado ? _react2.default.createElement(
         'div',
-        { id: 'panel-forum-publishing', className: 'panel-content radius' },
+        { id: 'panel-forum-publishing', className: 'panel-content radius-tablet-up' },
         _react2.default.createElement(
             'ul',
             { className: 'inline-list-grid vcenter' },
@@ -129051,7 +129051,7 @@ var ButtonPublishForum = function ButtonPublishForum(_ref) {
                                 publish: true
                             }
                         },
-                        className: 'button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light'
+                        className: 'button sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light'
                     },
                     'Crear un tema'
                 )
@@ -129394,8 +129394,7 @@ var renderCategories = function renderCategories(category) {
             filterData: {
                 url_categoria_foro: category.urlCategoriaForo
             }
-        }),
-        _react2.default.createElement('hr', { className: 'h-hollow-bottom' })
+        })
     );
 };
 
@@ -130228,7 +130227,7 @@ var ForumThemesList = function ForumThemesList(_ref2) {
         canLoadMore = _ref2.canLoadMore;
     return _react2.default.createElement(
         'div',
-        { className: 'forum-list-content panel-content radius' },
+        { className: 'forum-list-content panel-content radius-tablet-up' },
         _react2.default.createElement(
             _reactNoSsr2.default,
             { onSSR: _react2.default.createElement(WrapPreload, { count: 1 }) },
@@ -130506,11 +130505,16 @@ var ForumFilters = function ForumFilters(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content with-title radius' },
+        { className: 'panel-content with-title radius-tablet-up forum-filters' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Filtros'
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Filtros'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-tune mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             'ul',
@@ -130701,10 +130705,10 @@ var ForumsMoreCommented = function ForumsMoreCommented(_ref2) {
         isLoading = _ref2.isLoading;
     return _react2.default.createElement(
         'div',
-        { className: 'forums-more-commented-section panel-content with-title radius' },
+        { className: 'forums-more-commented-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -130870,10 +130874,10 @@ var LatestForums = function LatestForums(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'latest-forums-section panel-content with-title radius' },
+        { className: 'latest-forums-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -131002,10 +131006,10 @@ var RelatedThemes = function RelatedThemes(_ref2) {
         titleIcon = _ref2.titleIcon;
     return _react2.default.createElement(
         'div',
-        { className: 'related-forums-section panel-content with-title radius' },
+        { className: 'related-forums-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -132793,7 +132797,7 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content radius' },
+        { className: 'panel-content radius-tablet-up' },
         _react2.default.createElement(
             'p',
             null,
@@ -132965,10 +132969,10 @@ var ArticlesSection = function ArticlesSection(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'articles-summary-section panel-content with-title radius' },
+        { className: 'articles-summary-section panel-content with-title radius-tablet-up show-for-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -133171,13 +133175,18 @@ var ChannelsFilter = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'panel-content with-title radius', ref: function ref(node) {
+                { className: 'panel-content with-title radius-tablet-up channels-filter', ref: function ref(node) {
                         _this2.el = node;
                     } },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-                    'Canales'
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'left' },
+                        'Canales'
+                    ),
+                    _react2.default.createElement('i', { className: 'mdi mdi-file-tree mdi-18 gray-light vcenter' })
                 ),
                 _react2.default.createElement(
                     'ul',
@@ -133369,10 +133378,10 @@ var CoursesSection = function CoursesSection(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'courses-summary-section panel-content with-title radius' },
+        { className: 'courses-summary-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -133606,10 +133615,10 @@ var EventsSection = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'events-summary-section panel-content with-title radius' },
+                { className: 'events-summary-section panel-content with-title radius-tablet-up show-for-tablet-up' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
                     _react2.default.createElement(
                         'span',
                         { className: 'left' },
@@ -133881,10 +133890,10 @@ var ForumsSection = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'forums-summary-section panel-content with-title radius' },
+                { className: 'forums-summary-section panel-content with-title radius-tablet-up' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
                     _react2.default.createElement(
                         'span',
                         { className: 'left' },
@@ -134013,12 +134022,16 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'profile-completed-info panel-content with-title radius' },
+        { className: 'profile-completed-info panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Completa tu perfil',
-            _react2.default.createElement('span', { className: '' })
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Completa tu perfil'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-chart-pie mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             'div',
@@ -134036,7 +134049,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'T\xEDtulo profesional'
                     )
                 ),
@@ -134045,7 +134058,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Descripci\xF3n breve'
                     )
                 ),
@@ -134054,7 +134067,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Experiencia'
                     )
                 ),
@@ -134063,7 +134076,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Educaci\xF3n'
                     )
                 )
@@ -134470,7 +134483,7 @@ var ButtonPublishing = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { id: 'panel-wall-publishing', className: 'panel-content radius', ref: function ref(node) {
+                { id: 'panel-wall-publishing', className: 'panel-content radius-tablet-up', ref: function ref(node) {
                         _this2.element = node;
                     } },
                 _react2.default.createElement(
@@ -135441,11 +135454,16 @@ var FilterContent = function FilterContent(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content with-title radius' },
+        { className: 'panel-content with-title radius-tablet-up show-for-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Filtra por tipo de contenido'
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Filtra por tipo de contenido'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-tune mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             _filterData2.default,
@@ -141272,12 +141290,18 @@ var ForumBrowse = function ForumBrowse(_ref) {
             { className: 'row' },
             _react2.default.createElement(
                 'div',
-                { className: 'small-6 tablet-3 columns' },
+                { className: 'small-12 tablet-12 medium-3 columns' },
                 _react2.default.createElement(_forumFilters2.default, null)
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'small-6 tablet-6 columns' },
+                { className: 'small-12 tablet-4 tablet-push-8 medium-3 medium-push-6 columns show-for-tablet-up' },
+                _react2.default.createElement(_forumsMoreCommented2.default, { listId: _forum.MORE_COMMENTED_LIST_ID }),
+                _react2.default.createElement(_latestForums2.default, { listId: _forum.SHALLOW_LIST_ID })
+            ),
+            _react2.default.createElement(
+                'div',
+                { className: 'small-12 tablet-8 tablet-pull-4 medium-6 medium-pull-3 columns' },
                 _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:category?', component: _publishingForum2.default }),
                 _react2.default.createElement(
                     _reactRouterDom.Switch,
@@ -141293,12 +141317,6 @@ var ForumBrowse = function ForumBrowse(_ref) {
                         } }),
                     _react2.default.createElement(_reactRouterDom.Route, { path: match.url, component: _forumCategoriesBrowse2.default })
                 )
-            ),
-            _react2.default.createElement(
-                'div',
-                { className: 'tablet-3 columns' },
-                _react2.default.createElement(_forumsMoreCommented2.default, { listId: _forum.MORE_COMMENTED_LIST_ID }),
-                _react2.default.createElement(_latestForums2.default, { listId: _forum.SHALLOW_LIST_ID })
             )
         )
     );
@@ -141762,7 +141780,7 @@ var Wall = function Wall(props) {
             { className: 'row' },
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-3 columns' },
+                { className: 'mobile-12 tablet-5 large-4 xlarge-3 columns' },
                 _react2.default.createElement(
                     'aside',
                     { className: 'left-aside-wrapper' },
@@ -141774,12 +141792,12 @@ var Wall = function Wall(props) {
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-6 columns' },
+                { className: 'mobile-12 tablet-7 large-8 xlarge-6 columns' },
                 _react2.default.createElement(_wallEntries2.default, { listId: _wall.LIST_ID })
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-3 columns' },
+                { className: 'tablet-3 xlarge-3 show-for-xlarge-up columns' },
                 _react2.default.createElement(
                     'aside',
                     { className: 'right-aside-wrapper' },

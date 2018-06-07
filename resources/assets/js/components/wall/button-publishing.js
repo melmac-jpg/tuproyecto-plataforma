@@ -44,7 +44,7 @@ class ButtonPublishing extends Component {
         const currentChannel = channels.find(ch => ch.urlCanal === channelUrl);
 
         return(
-            <div id="panel-wall-publishing" className="panel-content radius" ref={node => { this.element = node; }}>
+            <div id="panel-wall-publishing" className="panel-content radius-tablet-up" ref={node => { this.element = node; }}>
                 <h5 className="dark-text bold-header">{ strToNickname( currentChannel ? currentChannel.nombreCanal : 'General', '#') }</h5>
 
                 <div>

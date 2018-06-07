@@ -53,8 +53,8 @@ const renderThemes = () => {
 };
 
 const ForumsMoreCommented = ({ location, results, isLoading }) => (
-    <div className="forums-more-commented-section panel-content with-title radius">
-        <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+    <div className="forums-more-commented-section panel-content with-title radius-tablet-up">
+        <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
             <span className="left">Temas más comentados</span>
             <i className="mdi mdi-comment-multiple-outline mdi-18 gray-light vcenter"></i>
         </h6>

@@ -41,12 +41,22 @@ const ForumBrowse = ({ match, location, history, queryParams={} }) => {
     return (
         <div id="forum-browse-wrap">
             <div className="row">
-                <div className="small-6 tablet-3 columns">
+
+
+                <div className="small-12 tablet-12 medium-3 columns">
                     {/* filters panel */}
                     <ForumFilters />
                 </div>
 
-                <div className="small-6 tablet-6 columns">
+
+                <div className="small-12 tablet-4 tablet-push-8 medium-3 medium-push-6 columns show-for-tablet-up">
+                    {/* static sections */}
+                    <ForumsMoreCommented listId={moreCommentedForumsListId} />
+                    <LatestForums listId={shallowForumListId} />
+                </div>
+
+
+                <div className="small-12 tablet-8 tablet-pull-4 medium-6 medium-pull-3 columns">
                     <Route path={`${match.url}/:category?`} component={PublishingForum} />
                     {/* forum browse */}
                     <Switch location={isModal ? previousLocation : location}>
@@ -64,11 +74,7 @@ const ForumBrowse = ({ match, location, history, queryParams={} }) => {
                     </Switch>
                 </div>
 
-                <div className="tablet-3 columns">
-                    {/* static sections */}
-                    <ForumsMoreCommented listId={moreCommentedForumsListId} />
-                    <LatestForums listId={shallowForumListId} />
-                </div>
+
             </div>
         </div>
     );
