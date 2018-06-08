@@ -1333,6 +1333,10 @@
 					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
 				</li>
 			<% } %>
+		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
+			<li>
+				<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Esperando confirmación</div>
+			</li>
 		<% } %>
 	</script>
 
