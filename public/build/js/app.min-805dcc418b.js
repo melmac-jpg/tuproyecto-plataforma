@@ -29913,7 +29913,7 @@ app || (app = {});
 
         /**
         * Constructor Method
-        */ 
+        */
         initialize : function(opts){
 
         	// Extend options parameters
@@ -29946,7 +29946,7 @@ app || (app = {});
 
             this.$containerMore = this.$('.container-more');
             this.$buttonsConnect = this.$('#buttons-contact-friendship');
-            
+
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.$buttonsConnect,
                 model: this.model,
@@ -29955,7 +29955,7 @@ app || (app = {});
                     'userprofile': this.model.get('seg_codigo_usuario')
                 }
             });
-            
+
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
 
@@ -30007,7 +30007,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 
@@ -30635,6 +30635,7 @@ app || (app = {});
     app.PendingFriendshipItemView = Backbone.View.extend({
 
         tagName: 'li',
+        className: 'card-data-info separator',
         template: _.template( ($('#pending-friendship-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'
@@ -30642,7 +30643,7 @@ app || (app = {});
 
         /**
         * Constructor Method
-        */ 
+        */
         initialize : function(opts){
 
         	// Extend options parameters
@@ -30675,16 +30676,16 @@ app || (app = {});
 
             this.$containerMore = this.$('.container-more');
             this.buttonsConnect = this.$('#buttons-contact-pending-friendship');
-            
+
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.model,
                 parameters: {
-                    'type_action': '',
+                    'type_action': 'arrow',
                     'userprofile': this.model.get('seg_codigo_usuario')
                 }
             });
-            
+
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
 
@@ -30736,7 +30737,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 
@@ -32993,7 +32994,7 @@ app || (app = {});
             'click .network-user': 'onNetworkUser',
             'click .cancel-network-user': 'onCancel',
             'click .hide-friendship-user': 'onHide',
-            'click .message-friendship-user': 'onMessage'
+            // 'click .message-friendship-user': 'onMessage'
         },
         parameters: {
             'type_action': '',
@@ -33018,7 +33019,7 @@ app || (app = {});
                 }
             });
 
-            this.userDiscussionModel = new app.UserDiscussionModel();
+            // this.userDiscussionModel = new app.UserDiscussionModel();
 
             this.$modalBase = $('#modal-base-message-tp');
             this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
@@ -33124,21 +33125,21 @@ app || (app = {});
         /**
         * Message contact user
         */
-        onMessage: function (e) {
+        // onMessage: function (e) {
 
-            if( e !== undefined)
-                e.preventDefault();
+        //     if( e !== undefined)
+        //         e.preventDefault();
 
-            var messageContact = new app.UserMessageContactView({
-                model:this.userDiscussionModel,
-                parameters: {
-                    'user': this.parameters['userprofile']
-                }
-            });
+        //     var messageContact = new app.UserMessageContactView({
+        //         model:this.userDiscussionModel,
+        //         parameters: {
+        //             'user': this.parameters['userprofile']
+        //         }
+        //     });
 
-            this.$modalBase.find('.content-modal').html( messageContact.render().el );
-            this.$modalBase.foundation('reveal', 'open');
-        }
+        //     this.$modalBase.find('.content-modal').html( messageContact.render().el );
+        //     this.$modalBase.foundation('reveal', 'open');
+        // }
     });
 
 })(jQuery, this, this.document);
@@ -53783,7 +53784,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.17|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.18|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );

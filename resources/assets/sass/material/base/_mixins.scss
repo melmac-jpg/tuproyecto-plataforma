@@ -189,3 +189,11 @@ $breakpoint-queries:
 		margin-top: rem-calc(20);
 	}
 }
+
+@mixin margin-item-bottom {
+	margin-bottom: rem-calc(10);
+
+	@media #{$xlarge-up} {
+		margin-bottom: rem-calc(20);
+	}
+}

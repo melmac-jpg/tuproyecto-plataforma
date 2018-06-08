@@ -7,7 +7,6 @@
 // 01. Styles link close inside content
 // 02. Styles for jQuery-ui
 // 05. Styles for stars rating
-// 08. Styles for user and data card
 // 09. Styles for share buttons
 // 10. Styles for calendars
 // 11. Styles for content notification
@@ -40,7 +39,8 @@ a:focus {
 
 .no-results-filter {
 	// margin-top: rem-calc(20);
-	padding: rem-calc(20 0);
+	@include margin-item-top;
+	@include margin-item-bottom;
 	font: {
 		family: $font-family-sanfrancisco;
 		style: italic;
@@ -337,77 +337,6 @@ a.content-close {
 				}
 			}
 		}
-	}
-}
-
-// =================================
-// 08. Styles for user and data card
-// =================================
-ul.card-user-detail {
-	margin: rem-calc(5 0);
-	list-style: outside none none;
-	background-color: $white;
-	display: inline-block;
-	width: auto;
-	@include box-shadow($box-shadow-item);
-
-	&.expand {
-		width: 100%;
-	}
-
-	> li {
-		display: inline-block;
-		vertical-align: middle;
-
-		img.author-image {
-			width: rem-calc(80);
-			height: rem-calc(80);
-		}
-
-		> ul {
-			margin: 0px;
-			padding: rem-calc(8 30 8 10);
-			list-style: outside none none;
-		}
-	}
-}
-
-.card-user-info, .card-data-info {
-	display: block;
-	padding: rem-calc(8 20);
-	@include transition(all 250ms ease-out);
-
-	&:hover, &:focus {
-		background-color: $gray-light-alt;
-		text-decoration: none;
-	}
-
-	&:hover, &:active, &.active {
-
-		.is-hovered {
-			&:not(.button):not(button){
-				color: $sky-blue;
-			}
-
-			&button, &.button {
-				color: $white;
-				background-color: $sky-blue;
-				border-color: $sky-blue;
-			}
-		}
-	}
-
-	p {
-		margin: 0;
-	}
-
-	&.separator:not(:last-of-type) {
-		border-bottom: 1px solid $hr-border-color;
-	}
-}
-.separator:not(:last-of-type) {
-	.card-user-info, .card-data-info {
-		border-bottom: 1px solid $hr-border-color;
 	}
 }
 

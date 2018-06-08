@@ -869,9 +869,9 @@
 		<% if( owner ){ %>
 			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 				<% if(state_friendship == 'friend'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-18 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
 							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 							<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
@@ -894,13 +894,12 @@
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-clock mdi-24 gray-light tip-bottom radius" title="Esperando aceptación" data-tooltip aria-haspopup="true"></i>
-							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-clock-outline mdi-18 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
 							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-clock mdi-16 vcenter"></i>
+								<i class="icon-btn mdi mdi-clock-outline mdi-16 vcenter"></i>
 								Esperando aceptación
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
@@ -917,12 +916,11 @@
 							</ul>
 					</li>
 				<% }else if(state_friendship == 'pending_confirm'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-21 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
+							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;"> <i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
 								Responder solicitud
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
@@ -947,7 +945,7 @@
 						</ul>
 					</li>
 				<% }else{ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
@@ -1001,7 +999,7 @@
 					<li>
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
 							<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>">
-								<i class="mdi mdi-clock mdi-21 icon-drop icon-left"></i>
+								<i class="mdi mdi-clock-outline mdi-21 icon-drop icon-left"></i>
 								<span>Por aprobación</span>
 								<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 							</a>
@@ -1013,7 +1011,7 @@
 								<div class="mobile-12 small-8 tablet-9 columns">
 									<ul class="inline-list-grid align-top">
 										<li class="has-image">
-											<i class="mdi mdi-clock mdi-42"></i>
+											<i class="mdi mdi-clock-outline mdi-42"></i>
 										</li>
 										<li>
 											<span class="dark-text bold-text text-md">Publicación de producto en proceso de aprobación</span>
@@ -1133,7 +1131,7 @@
 							<div class="mobile-12 small-8 tablet-8 columns">
 								<ul class="inline-list-grid align-top">
 									<li class="has-image">
-										<i class="mdi mdi-clock mdi-42"></i>
+										<i class="mdi mdi-clock-outline mdi-42"></i>
 									</li>
 									<li>
 										<span class="dark-text bold-text text-md">Publicación de artículo en proceso de aprobación</span>
