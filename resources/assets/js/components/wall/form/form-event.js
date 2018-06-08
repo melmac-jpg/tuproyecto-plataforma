@@ -10,6 +10,7 @@ import Misc, { strToNickname } from '../../../helpers/misc';
 import { getModule } from '../../../helpers/states';
 import { typeContent } from '../../../helpers/redux-utils';
 import NoSSR from 'react-no-ssr';
+import { formatMessage } from '../../../init-app';
 
 // app components
 import FormPublish from './form-publish';
@@ -132,10 +133,9 @@ class FormEvent extends Component {
                                 <SimpleEditor
                                     name="descripcion_evento"
                                     formCreate="#form_publish_event"
-                                    placeholder="Descripción del evento"
-                                    options={{ focus: false }}
-                                    required
+                                    placeholder={formatMessage('calendar/event/editor_content_placeholder')}
                                     defaultValue={props.record ? props.record.descripcionEvento : ''}
+                                    required
                                 />
                             </NoSSR>
                         </div>

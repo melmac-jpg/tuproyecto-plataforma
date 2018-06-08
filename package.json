@@ -150,7 +150,7 @@
     "socket.io": "^2.1.0",
     "socket.io-client": "^2.1.0",
     "stripe": "^4.24.0",
-    "summernote-cleaner": "git+https://github.com/DiemenDesign/summernote-cleaner.git",
+    "summernote-cleaner": "git+https://github.com/tuproyecto/summernote-cleaner.git",
     "uglify-js": "^3.3.15",
     "underscore": "^1.8.3",
     "wnumb": "^1.1.0"
