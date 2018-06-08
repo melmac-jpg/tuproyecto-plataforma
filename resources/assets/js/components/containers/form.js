@@ -91,6 +91,7 @@ class Form extends Component {
 
     resetFields() {
         const $formEl = $(this.formEl);
+        const { store } = this.context;
 
         if(this.formEl) {
             $(document).foundation('abide', 'reset', $formEl);
@@ -104,6 +105,12 @@ class Form extends Component {
             // reset selects
             this.formEl.reset();
             $formEl.find('select').val('').trigger('change.select2');
+
+            // if(this.formEl.id) {
+            //     store.dispatch(actionCreators.fillFormData({
+            //         [this.formEl.id]: this.state
+            //     }));
+            // }
         }
     }
 

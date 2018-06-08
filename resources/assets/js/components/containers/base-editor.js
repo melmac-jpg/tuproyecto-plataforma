@@ -88,7 +88,7 @@ class BaseEditor extends Component {
     handleChange(content) {
 
         // validate if the editor content is really empty
-        if(this.editor.isEmpty()) {
+        if(this.editor && this.editor.isEmpty()) {
             this.editor.replace('');
             this.writeValue('');
         }else {
@@ -103,7 +103,7 @@ class BaseEditor extends Component {
     * write value for state
     */
     writeValue(content) {
-        this.setState({value: content});
+        this.setState({ value: content });
     }
 
     /*
@@ -117,41 +117,51 @@ class BaseEditor extends Component {
     * @param files
     * images upload change
     */
-    imageUpload(files, editor, welEditable) {
-        var _this = this,
-            dataFile = files[0],
-            noteEditor = this.editor.find( '.note-editor' );
+    imageUpload(files) {
+        const dataFile = files[0];
+        const noteEditor = this.editor.noteEditable;
+        const {
+            paramsImageUpload,
+            imageInputName,
+            imageEndpoint = Misc.urlFull(route('file.upload'))
+        } = this.props;
 
-        // load spinner
-        setSpinner( noteEditor );
+        const data = new FormData();
+        for (let key in paramsImageUpload) {
+            data.append(key, paramsImageUpload[key]);
+        }
+        data.append(imageInputName, dataFile);
 
-        let data = new FormData();
-        data.append('file', dataFile);
-
-        var customHeaders = new Headers({
+        let customHeaders = new Headers({
             "X-Requested-With": "XMLHttpRequest",
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content'),
             "X-XSRF-TOKEN": getCsrf().getCookie('XSRF-TOKEN'),
         });
 
-        fetch( Misc.urlFull(route('file.upload')), {
+        // load spinner
+        setSpinner( noteEditor );
+
+        fetch(imageEndpoint, {
             method: "POST",
             credentials: "same-origin",
             headers: customHeaders,
             body: data
-        }).then( function(response) {
-            return response.json();
-        }).then( function(data) {
-            _this.editor.insertImage(data.file_path, welEditable);
+        }).then(
+            response => response.json()
+        ).then( data => {
+            this.editor.insertImage(data.file_path, function ($image) {
+                $image.css('width', '100%');
+                // $image.attr('data-filename', 'retriever');
+            });
 
             // remove spinner
             removeSpinner({
                 wrap: noteEditor,
                 direct: false
             });
-        }).catch( function() {
+        }).catch(err => ({
             infoStatus: 'error'
-        });
+        }));
     }
 
     render() {
@@ -160,16 +170,28 @@ class BaseEditor extends Component {
         let defaults = {
             lang: 'es-ES',
             minHeight: 50,
-            maxHeight: 350,
+            maxHeight: 400,
             dialogsInBody: true,
+            dialogsFade: true,
             placeholder: this.props.placeholder,
-            focus: true,
+            focus: this.props.autoFocus,
             toolbar: [
                 ['font', ['bold', 'italic', 'underline', 'strikethrough']],
                 ['para', ['ul', 'ol', 'paragraph']]
-            ]
+            ],
+            cleaner: {
+                action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+                newline: '<br>', // Summernote's default is to use '<p><br></p>'
+                keepHtml: true,
+                keepClasses: false, // Remove Classes
+                badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
+                badAttributes: ['style', 'start'], // Remove attributes from remaining tags
+                limitChars: false, // 0/false|# 0/false disables option
+                limitDisplay: '', // text|html|both
+                limitStop: false // true/false
+            }
         };
-        const { name, placeholder, required, value, defaultValue, options, onChange, editorRef, ...props } = this.props;
+        const { name, placeholder, autoFocus, required, value, defaultValue, options, onChange, editorRef, ...props } = this.props;
         const settings = {...defaults, ...options};
 
         if (this.state.canRender && ReactSummernote) {
@@ -203,6 +225,7 @@ class BaseEditor extends Component {
                         value={this.state.value}
                         required={required}
                         placeholder={placeholder}
+                        autoFocus={autoFocus}
                         onChange={e => { this.handleChange(e.target.value); }}
                         ref={node => { editorRef(node); }}
                     />
@@ -221,19 +244,26 @@ BaseEditor.propTypes = {
     value: PropTypes.string,
     className: PropTypes.string,
     required: PropTypes.bool,
+    autoFocus: PropTypes.bool,
     placeholder: PropTypes.string,
     options: PropTypes.object,
     onChange: PropTypes.func,
-    editorRef: PropTypes.func
+    editorRef: PropTypes.func,
+    imageInputName: PropTypes.string,
+    imageEndpoint: PropTypes.string,
+    paramsImageUpload: PropTypes.object
 };
 
 BaseEditor.defaultProps = {
     name: '',
     className: '',
     required: false,
+    autoFocus: false,
     placeholder: '',
     options: {},
-    editorRef: () => {}
+    editorRef: () => {},
+    imageInputName: 'file',
+    paramsImageUpload: {}
 };
 
 export default BaseEditor

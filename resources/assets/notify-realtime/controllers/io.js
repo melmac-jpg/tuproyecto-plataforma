@@ -15,6 +15,8 @@ const config           = require( getAssetsPath('config/config.json', __dirname)
 // Methods and attributes
 //
 const redis = new Redis(config.redis.port, config.redis.host);
+// Events handler to the connection Redis
+redis.on('error', console.error.bind(console, 'Redis connection error:'));
 const User = mongoose.model('User');
 const ioUsers = {};
 const hs = {};

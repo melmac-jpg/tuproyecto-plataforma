@@ -58,20 +58,20 @@ class MuroController extends Controller {
 		if ($request->ajax()) {
 			DB::beginTransaction();
         	try {
-        		$data = Input::all();
+        		$data = $request->all();
 	   			// Channel
-	   			if(Input::has('url_canal')) {
-	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   			if($request->has('url_canal')) {
+	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
-	   					throw new \Exception("No existe él canal ".Input::get('url_canal'));
+	   					throw new \Exception("No existe él canal ".$request->url_canal);
 	   				}
 					$data['codigo_canal'] = $channel->codigo_canal;
 	   			}
 
 				$data['codigo_modulo'] = Modulo::getModule('wall');
-	   			if(Input::has('srcparams-user')) {
+	   			if($request->has('srcparams-user')) {
 					// Decrypt src-params
-					list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+					list($codigo_usuario) = TuProyecto::decryptSrcParams($request->get('srcparams-user'));
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						App::abort(403);
 					}
@@ -178,7 +178,7 @@ class MuroController extends Controller {
 	   			}
 
 				$muro->fill($data);
-				$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
+				$muro->texto_muro = trim($muro->texto_muro);
 				$muro->save();
 
 				$response = new \stdClass();

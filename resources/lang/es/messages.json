@@ -18,7 +18,8 @@
 				"label_action": "Activar cuenta"
 			},
 			"confirm_delete_title": "Eliminar publicación",
-			"confirm_delete_message": "Esta publicación se eliminará y ya no podrás encontrarla."
+			"confirm_delete_message": "Esta publicación se eliminará y ya no podrás encontrarla.",
+			"editor_content_placeholder": "Escribe tu publicación"
 		},
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
@@ -99,7 +100,13 @@
 				"delete": "Eliminar"
 			},
 			"confirm_delete_title": "Eliminar tema de foro",
-			"confirm_delete_message": "Este tema se eliminará y ya no podrás encontrarlo."
+			"confirm_delete_message": "Este tema se eliminará y ya no podrás encontrarlo.",
+			"editor_content_placeholder": "Contenido del tema"
+		},
+		"calendar": {
+			"event": {
+				"editor_content_placeholder": "Descripción del evento"
+			}
 		}
 	},
 	"es-CO": {

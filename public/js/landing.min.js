@@ -1721,19 +1721,22 @@
 
         /**
         * Removes html tags
-        * @param String str
+        * @param str {String}
+        * @param tags {String} except tags eg. '<img><a><h1>'
         */
         ,   stripTags: function (str, tags) {
+            tags || (tags = '');
 
-            tags || (tags = 'a-z0-9');
-            if( str === null || str === undefined )
+            if( str === null || str === undefined ){
                 return str;
+            }
 
-            // var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;
+            var allowedTags = tags.split(/<([^>]+)\/?>/i).filter(function (val, indx) { return indx % 2 !== 0 }).join('|');
+            allowedTags || (allowedTags = '$');
 
-            var pattern = new RegExp('(<\\?['+tags+']*(\\s[^>]*)?\\?(>|$)|<!\\[['+tags+']*\\[|\\]\\]>|<!DOCTYPE[^>]*?(>|$)|<\\!\\-\\-[\\s\\S]*?(\\-\\->|$)|<['+tags+'\\?\\!\\/](['+tags+'\\_\\:\\.])*(\\s[^>]*)?(>|$))', 'gi');
+            var pattern = new RegExp('<(?!\\/?('+allowedTags+')\\s*\\/?)[^>]+>', 'gi');
 
-            return str.replace(pattern, "");
+            return str.replace(pattern, '');
         }
 
         /**

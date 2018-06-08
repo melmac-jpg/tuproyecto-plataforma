@@ -9,6 +9,7 @@ import Misc, { strToNickname } from '../../../helpers/misc';
 import { getModule } from '../../../helpers/states';
 import { typeContent } from '../../../helpers/redux-utils';
 import NoSSR from 'react-no-ssr';
+import { formatMessage } from '../../../init-app';
 
 // app components
 import FormPublish from './form-publish';
@@ -61,10 +62,9 @@ class FormForum extends Component {
                                 <SimpleEditor
                                     name="descripcion_foro"
                                     formCreate="#form_publish_forum"
-                                    placeholder="Contenido del tema"
-                                    options={{ focus: false }}
-                                    required
+                                    placeholder={formatMessage('forum/editor_content_placeholder')}
                                     defaultValue={props.record ? props.record.descripcionForo : ''}
+                                    required
                                 />
                             </NoSSR>
                         </div>

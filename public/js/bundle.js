@@ -113099,7 +113099,7 @@ return Snap;
     'en-US': {
       cleaner: {
         tooltip: 'Cleaner',
-        not: 'Text has been Cleaned!!!',
+        not: 'El texto ha sido limpiado!!!',
         limitText: 'Text',
         limitHTML: 'HTML'
       }
@@ -113185,7 +113185,7 @@ return Snap;
         });
       }
       this.events = {
-        'summernote.init':function () { 
+        'summernote.init':function () {
           if ($('.note-status-output').length < 1) {
             $('.note-statusbar').prepend('<output class="note-status-output"></output>');
             $("head").append('<style>.note-statusbar .note-status-output{display:block;padding-top:7px;width:100%;font-size:14px;line-height:1.42857143;height:25px;color:#000}.note-statusbar .pull-right{float:right!important}.note-statusbar .note-status-output .text-muted{color:#777}.note-statusbar .note-status-output .text-primary{color:#286090}.note-statusbar .note-status-output .text-success{color:#3c763d}.note-statusbar .note-status-output .text-info{color:#31708f}.note-statusbar .note-status-output .text-warning{color:#8a6d3b}.note-statusbar .note-status-output .text-danger{color:#a94442}.note-statusbar .alert{margin:-7px 0 0 0;padding:2px 10px;border:1px solid transparent;border-radius:0}.note-statusbar .alert .note-icon{margin-right:5px}.note-statusbar .alert-success{color:#3c763d!important;background-color: #dff0d8 !important;border-color:#d6e9c6}.note-statusbar .alert-info{color:#31708f;background-color:#d9edf7;border-color:#bce8f1}.note-statusbar .alert-warning{color:#8a6d3b;background-color:#fcf8e3;border-color:#faebcc}.note-statusbar .alert-danger{color:#a94442;background-color:#f2dede;border-color:#ebccd1}</style>');
@@ -113245,7 +113245,7 @@ return Snap;
             if (msie)
               var text = window.clipboardData.getData("Text");
             else
-              var text = e.originalEvent.clipboardData.getData(options.cleaner.keepHtml ? 'Text' : 'text/plain');
+              var text = e.originalEvent.clipboardData.getData(options.cleaner.keepHtml ? 'text/html' : 'text/plain');
             if (text) {
               if (msie || ffox)
                 setTimeout($note.summernote('pasteHTML', cleanText(text, options.cleaner.newline)), 1);
@@ -124789,23 +124789,23 @@ var BaseEditor = function (_Component) {
         _classCallCheck(this, BaseEditor);
 
         // initialize attributes
-        var _this2 = _possibleConstructorReturn(this, (BaseEditor.__proto__ || Object.getPrototypeOf(BaseEditor)).call(this, props));
+        var _this = _possibleConstructorReturn(this, (BaseEditor.__proto__ || Object.getPrototypeOf(BaseEditor)).call(this, props));
 
-        _this2.loadDependencies();
+        _this.loadDependencies();
 
         var data = props.formCreate ? (0, _misc.formToJson)(props.formCreate) : {};
-        _this2.defaultValue = props.value || props.defaultValue || data[props.name] || '';
+        _this.defaultValue = props.value || props.defaultValue || data[props.name] || '';
 
         // set default states
-        _this2.state = {
-            value: _this2.defaultValue,
+        _this.state = {
+            value: _this.defaultValue,
             canRender: false
         };
 
         // binding event handlers
-        _this2.handleChange = _this2.handleChange.bind(_this2);
-        _this2.imageUpload = _this2.imageUpload.bind(_this2);
-        return _this2;
+        _this.handleChange = _this.handleChange.bind(_this);
+        _this.imageUpload = _this.imageUpload.bind(_this);
+        return _this;
     }
 
     _createClass(BaseEditor, [{
@@ -124874,7 +124874,7 @@ var BaseEditor = function (_Component) {
         value: function handleChange(content) {
 
             // validate if the editor content is really empty
-            if (this.editor.isEmpty()) {
+            if (this.editor && this.editor.isEmpty()) {
                 this.editor.replace('');
                 this.writeValue('');
             } else {
@@ -124912,16 +124912,23 @@ var BaseEditor = function (_Component) {
 
     }, {
         key: 'imageUpload',
-        value: function imageUpload(files, editor, welEditable) {
-            var _this = this,
-                dataFile = files[0],
-                noteEditor = this.editor.find('.note-editor');
+        value: function imageUpload(files) {
+            var _this2 = this;
 
-            // load spinner
-            (0, _misc.setSpinner)(noteEditor);
+            var dataFile = files[0];
+            var noteEditor = this.editor.noteEditable;
+            var _props = this.props,
+                paramsImageUpload = _props.paramsImageUpload,
+                imageInputName = _props.imageInputName,
+                _props$imageEndpoint = _props.imageEndpoint,
+                imageEndpoint = _props$imageEndpoint === undefined ? _misc2.default.urlFull((0, _laroute.route)('file.upload')) : _props$imageEndpoint;
+
 
             var data = new FormData();
-            data.append('file', dataFile);
+            for (var key in paramsImageUpload) {
+                data.append(key, paramsImageUpload[key]);
+            }
+            data.append(imageInputName, dataFile);
 
             var customHeaders = new Headers({
                 "X-Requested-With": "XMLHttpRequest",
@@ -124929,7 +124936,10 @@ var BaseEditor = function (_Component) {
                 "X-XSRF-TOKEN": (0, _misc.getCsrf)().getCookie('XSRF-TOKEN')
             });
 
-            fetch(_misc2.default.urlFull((0, _laroute.route)('file.upload')), {
+            // load spinner
+            (0, _misc.setSpinner)(noteEditor);
+
+            fetch(imageEndpoint, {
                 method: "POST",
                 credentials: "same-origin",
                 headers: customHeaders,
@@ -124937,15 +124947,20 @@ var BaseEditor = function (_Component) {
             }).then(function (response) {
                 return response.json();
             }).then(function (data) {
-                _this.editor.insertImage(data.file_path, welEditable);
+                _this2.editor.insertImage(data.file_path, function ($image) {
+                    $image.css('width', '100%');
+                    // $image.attr('data-filename', 'retriever');
+                });
 
                 // remove spinner
                 (0, _misc.removeSpinner)({
                     wrap: noteEditor,
                     direct: false
                 });
-            }).catch(function () {
-                infoStatus: 'error';
+            }).catch(function (err) {
+                return {
+                    infoStatus: 'error'
+                };
             });
         }
     }, {
@@ -124958,23 +124973,36 @@ var BaseEditor = function (_Component) {
             var defaults = {
                 lang: 'es-ES',
                 minHeight: 50,
-                maxHeight: 350,
+                maxHeight: 400,
                 dialogsInBody: true,
+                dialogsFade: true,
                 placeholder: this.props.placeholder,
-                focus: true,
-                toolbar: [['font', ['bold', 'italic', 'underline', 'strikethrough']], ['para', ['ul', 'ol', 'paragraph']]]
+                focus: this.props.autoFocus,
+                toolbar: [['font', ['bold', 'italic', 'underline', 'strikethrough']], ['para', ['ul', 'ol', 'paragraph']]],
+                cleaner: {
+                    action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+                    newline: '<br>', // Summernote's default is to use '<p><br></p>'
+                    keepHtml: true,
+                    keepClasses: false, // Remove Classes
+                    badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
+                    badAttributes: ['style', 'start'], // Remove attributes from remaining tags
+                    limitChars: false, // 0/false|# 0/false disables option
+                    limitDisplay: '', // text|html|both
+                    limitStop: false // true/false
+                }
             };
 
-            var _props = this.props,
-                name = _props.name,
-                placeholder = _props.placeholder,
-                required = _props.required,
-                value = _props.value,
-                defaultValue = _props.defaultValue,
-                options = _props.options,
-                onChange = _props.onChange,
-                editorRef = _props.editorRef,
-                props = _objectWithoutProperties(_props, ['name', 'placeholder', 'required', 'value', 'defaultValue', 'options', 'onChange', 'editorRef']);
+            var _props2 = this.props,
+                name = _props2.name,
+                placeholder = _props2.placeholder,
+                autoFocus = _props2.autoFocus,
+                required = _props2.required,
+                value = _props2.value,
+                defaultValue = _props2.defaultValue,
+                options = _props2.options,
+                onChange = _props2.onChange,
+                editorRef = _props2.editorRef,
+                props = _objectWithoutProperties(_props2, ['name', 'placeholder', 'autoFocus', 'required', 'value', 'defaultValue', 'options', 'onChange', 'editorRef']);
 
             var settings = _extends({}, defaults, options);
 
@@ -125011,6 +125039,7 @@ var BaseEditor = function (_Component) {
                         value: this.state.value,
                         required: required,
                         placeholder: placeholder,
+                        autoFocus: autoFocus,
                         onChange: function onChange(e) {
                             _this3.handleChange(e.target.value);
                         },
@@ -125033,19 +125062,26 @@ BaseEditor.propTypes = {
     value: _propTypes2.default.string,
     className: _propTypes2.default.string,
     required: _propTypes2.default.bool,
+    autoFocus: _propTypes2.default.bool,
     placeholder: _propTypes2.default.string,
     options: _propTypes2.default.object,
     onChange: _propTypes2.default.func,
-    editorRef: _propTypes2.default.func
+    editorRef: _propTypes2.default.func,
+    imageInputName: _propTypes2.default.string,
+    imageEndpoint: _propTypes2.default.string,
+    paramsImageUpload: _propTypes2.default.object
 };
 
 BaseEditor.defaultProps = {
     name: '',
     className: '',
     required: false,
+    autoFocus: false,
     placeholder: '',
     options: {},
-    editorRef: function editorRef() {}
+    editorRef: function editorRef() {},
+    imageInputName: 'file',
+    paramsImageUpload: {}
 };
 
 exports.default = BaseEditor;
@@ -126017,6 +126053,8 @@ var Form = function (_Component) {
         key: 'resetFields',
         value: function resetFields() {
             var $formEl = (0, _jquery2.default)(this.formEl);
+            var store = this.context.store;
+
 
             if (this.formEl) {
                 (0, _jquery2.default)(document).foundation('abide', 'reset', $formEl);
@@ -126030,6 +126068,12 @@ var Form = function (_Component) {
                 // reset selects
                 this.formEl.reset();
                 $formEl.find('select').val('').trigger('change.select2');
+
+                // if(this.formEl.id) {
+                //     store.dispatch(actionCreators.fillFormData({
+                //         [this.formEl.id]: this.state
+                //     }));
+                // }
             }
         }
     }, {
@@ -127953,6 +127997,7 @@ var EditorPublishComment = function (_Component) {
 
             listActions.storeEntry(null, formData, addDirection).then(function (resp) {
                 if (resp.success) {
+                    _this2.Form.resetFields();
                     _this2.setState({ fieldText: '' });
                 }
             });
@@ -128013,7 +128058,9 @@ var EditorPublishComment = function (_Component) {
                         null,
                         _react2.default.createElement(
                             _form2.default,
-                            { onSubmit: this.handleSubmit, id: formId, className: 'form-discussion-comment', formRef: function formRef(node) {
+                            { onSubmit: this.handleSubmit, id: formId, className: 'form-discussion-comment', ref: function ref(node) {
+                                    _this3.Form = node;
+                                }, formRef: function formRef(node) {
                                     _this3.nodeForm = node;
                                 } },
                             _react2.default.createElement(
@@ -128355,9 +128402,8 @@ var FormForum = function (_Component) {
                                         name: 'descripcion_foro',
                                         formCreate: '#form_publish_forum',
                                         placeholder: 'Contenido del tema',
-                                        options: { focus: false },
-                                        required: true,
-                                        defaultValue: props.record ? props.record.descripcionForo : ''
+                                        defaultValue: props.record ? props.record.descripcionForo : '',
+                                        required: true
                                     })
                                 )
                             )
@@ -131778,10 +131824,8 @@ var defaults = {
     cleaner: {
         action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
         newline: '<br>', // Summernote's default is to use '<p><br></p>'
-        notStyle: 'position:absolute;top:0;left:0;right:0', // Position of Notification
-        icon: '<i class="note-icon">[Your Button]</i>',
         keepHtml: true, // Remove all Html formats
-        keepOnlyTags: ['<p>', '<br>', '<ul>', '<li>', '<b>', '<strong>', '<i>', '<a>', '<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'], // If keepHtml is true, remove all tags except these
+        keepOnlyTags: ['<p>', '<br>', '<ul>', '<ol>', '<li>', '<b>', '<strong>', '<i>', '<a>', '<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'], // If keepHtml is true, remove all tags except these
         keepClasses: false, // Remove Classes
         badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
         badAttributes: ['style', 'start'], // Remove attributes from remaining tags
@@ -134673,6 +134717,8 @@ var _reactNoSsr = require('react-no-ssr');
 
 var _reactNoSsr2 = _interopRequireDefault(_reactNoSsr);
 
+var _initApp = require('../../../init-app');
+
 var _formPublish = require('./form-publish');
 
 var _formPublish2 = _interopRequireDefault(_formPublish);
@@ -134903,10 +134949,9 @@ var FormEvent = function (_Component) {
                                     _react2.default.createElement(_simpleEditor2.default, {
                                         name: 'descripcion_evento',
                                         formCreate: '#form_publish_event',
-                                        placeholder: 'Descripci\xF3n del evento',
-                                        options: { focus: false },
-                                        required: true,
-                                        defaultValue: props.record ? props.record.descripcionEvento : ''
+                                        placeholder: (0, _initApp.formatMessage)('calendar/event/editor_content_placeholder'),
+                                        defaultValue: props.record ? props.record.descripcionEvento : '',
+                                        required: true
                                     })
                                 )
                             )
@@ -134945,7 +134990,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
-},{"../../../helpers/laroute":584,"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../stores/wall":616,"../../simple-editor":553,"./form-publish":575,"moment":231,"prop-types":246,"react":464,"react-no-ssr":390,"react-redux":400,"redux":478}],573:[function(require,module,exports){
+},{"../../../helpers/laroute":584,"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../init-app":588,"../../../stores/wall":616,"../../simple-editor":553,"./form-publish":575,"moment":231,"prop-types":246,"react":464,"react-no-ssr":390,"react-redux":400,"redux":478}],573:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134985,6 +135030,8 @@ var _reduxUtils = require('../../../helpers/redux-utils');
 var _reactNoSsr = require('react-no-ssr');
 
 var _reactNoSsr2 = _interopRequireDefault(_reactNoSsr);
+
+var _initApp = require('../../../init-app');
 
 var _formPublish = require('./form-publish');
 
@@ -135092,10 +135139,9 @@ var FormForum = function (_Component) {
                                     _react2.default.createElement(_simpleEditor2.default, {
                                         name: 'descripcion_foro',
                                         formCreate: '#form_publish_forum',
-                                        placeholder: 'Contenido del tema',
-                                        options: { focus: false },
-                                        required: true,
-                                        defaultValue: props.record ? props.record.descripcionForo : ''
+                                        placeholder: (0, _initApp.formatMessage)('forum/editor_content_placeholder'),
+                                        defaultValue: props.record ? props.record.descripcionForo : '',
+                                        required: true
                                     })
                                 )
                             )
@@ -135220,7 +135266,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":584,"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../stores/wall":616,"../../containers/tags-autosuggest":514,"../../simple-editor":553,"./form-publish":575,"prop-types":246,"react":464,"react-no-ssr":390,"react-redux":400,"redux":478}],574:[function(require,module,exports){
+},{"../../../helpers/laroute":584,"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../init-app":588,"../../../stores/wall":616,"../../containers/tags-autosuggest":514,"../../simple-editor":553,"./form-publish":575,"prop-types":246,"react":464,"react-no-ssr":390,"react-redux":400,"redux":478}],574:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135251,15 +135297,19 @@ var _states = require('../../../helpers/states');
 
 var _reduxUtils = require('../../../helpers/redux-utils');
 
+var _initApp = require('../../../init-app');
+
 var _formPublish = require('./form-publish');
 
 var _formPublish2 = _interopRequireDefault(_formPublish);
 
+var _baseEditor = require('../../containers/base-editor');
+
+var _baseEditor2 = _interopRequireDefault(_baseEditor);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
@@ -135290,10 +135340,9 @@ var FormPost = function (_Component) {
 
     _createClass(FormPost, [{
         key: 'handleChange',
-        value: function handleChange(e) {
-            if (e.target.name === 'texto_muro') {
-                this.parsedContent = this.parseContent(e.target.value);
-            }
+        value: function handleChange(content) {
+            this.parsedContent = this.parseContent(content);
+            // this.editor.replace(this.parsedContent);
         }
     }, {
         key: 'handleSubmit',
@@ -135307,14 +135356,15 @@ var FormPost = function (_Component) {
                 return updateEntry(this.nodeForm.id, { itemId: record.cod });
             }
 
-            return storeEntry(this.nodeForm.id, _defineProperty({}, this.nodeTxt.name, this.parsedContent));
+            return storeEntry(this.nodeForm.id, {
+                'texto_muro': this.parsedContent
+            });
         }
     }, {
         key: 'parseContent',
         value: function parseContent(content) {
-            content = (0, _misc.stripTags)(content, 'a');
-            content = content.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-            content = (0, _misc.urlWrapLink)(content);
+            // content = stripTags(content, '<br><p><a><img>')
+            // content = urlWrapLink( content );
 
             return content;
         }
@@ -135325,7 +135375,28 @@ var FormPost = function (_Component) {
 
             var rest = _objectWithoutProperties(this.props, []);
 
-            return _react2.default.createElement(_formPublish2.default, _extends({ id: 'form_publish_post', onSubmit: this.handleSubmit, onChange: this.handleChange, formRef: function formRef(node) {
+            var editorOptions = {
+                minHeight: 100,
+                toolbar: [['insert', ['picture', 'link']]],
+                popover: {
+                    image: [['remove', ['removeMedia']]],
+                    link: [['link', ['linkDialogShow', 'unlink']]]
+                },
+                cleaner: {
+                    action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+                    newline: '<br>',
+                    keepHtml: true, // Remove all Html formats
+                    keepOnlyTags: ['<p>', '<br>', '<a>', '<img>'], // If keepHtml is true, remove all tags except these
+                    keepClasses: false, // Remove Classes
+                    badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], // Remove full tags with contents
+                    badAttributes: ['style', 'start'], // Remove attributes from remaining tags
+                    limitChars: false, // 0/false|# 0/false disables option
+                    limitDisplay: '', // text|html|both
+                    limitStop: false // true/false
+                }
+            };
+
+            return _react2.default.createElement(_formPublish2.default, _extends({ id: 'form_publish_post', onSubmit: this.handleSubmit, formRef: function formRef(node) {
                     _this2.nodeForm = node;
                 }, type: (0, _reduxUtils.typeContent)((0, _states.getModule)('wall')) }, rest, { render: function render(props) {
                     return _react2.default.createElement(
@@ -135374,21 +135445,19 @@ var FormPost = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 columns' },
-                                _react2.default.createElement(
-                                    'div',
-                                    { className: 'textarea-panel' },
-                                    _react2.default.createElement('textarea', {
-                                        name: 'texto_muro',
-                                        rows: '3',
-                                        placeholder: 'Escribe tu publicaci\xF3n',
-                                        ref: function ref(node) {
-                                            _this2.nodeTxt = node;
-                                        },
-                                        required: true,
-                                        autoFocus: true,
-                                        defaultValue: props.record ? props.record.textoMuro : ''
-                                    })
-                                )
+                                _react2.default.createElement(_baseEditor2.default, {
+                                    name: 'texto_muro',
+                                    placeholder: (0, _initApp.formatMessage)('community/editor_content_placeholder'),
+                                    defaultValue: props.record ? props.record.textoMuro : '',
+                                    onChange: _this2.handleChange,
+                                    options: editorOptions,
+                                    editorRef: function editorRef(editor) {
+                                        _this2.editor = editor;
+                                    },
+                                    paramsImageUpload: { targ_w: 550 },
+                                    required: true,
+                                    autoFocus: true
+                                })
                             )
                         )
                     );
@@ -135417,7 +135486,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../stores/wall":616,"./form-publish":575,"prop-types":246,"react":464,"react-redux":400,"redux":478}],575:[function(require,module,exports){
+},{"../../../helpers/misc":585,"../../../helpers/redux-utils":586,"../../../helpers/states":587,"../../../init-app":588,"../../../stores/wall":616,"../../containers/base-editor":507,"./form-publish":575,"prop-types":246,"react":464,"react-redux":400,"redux":478}],575:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -136906,11 +136975,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         }
 
         /**
-          * Helps in the process of making a ajax requests
-          *
-          * @param { object } Options for configuring the ajax request
-          * @param { object } data object to be sent
-          */
+         * Helps in the process of making a ajax requests
+         *
+         * @param { object } Options for configuring the ajax request
+         * @param { object } data object to be sent
+         */
         , ajaxHandler: function ajaxHandler(options, data) {
 
             var result,
@@ -137385,7 +137454,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         *
         */
         , _closeModalWindow: function _closeModalWindow() {
-
             $('.box-modal-pqr .body').html('');
             $('.modal-over-screen').fadeOut();
             $('.box-modal-pqr').fadeOut();
@@ -137484,12 +137552,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         }
 
         /**
-            * random array
-            *
-            * @param { Array } the number to be changed
-            * @return { Array } the number with dots
-            *
-            */
+        * random array
+        *
+        * @param { Array } the number to be changed
+        * @return { Array } the number with dots
+        *
+        */
         , shuffle: function shuffle(array) {
             var j, temp;
             for (var i = array.length - 1; i > 0; i--) {
@@ -137763,6 +137831,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             return urlVideo;
         }
+
         /**
         * formatear fecha a lenguaje humano
         * @param { Object | String } date
@@ -137806,7 +137875,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
          * Build URI with route and base url
          */
         , urlFull: function urlFull(route) {
-            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.host : document.url;
+            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' && process.env.BASE_PATHNAME ? process.env.host /*+ process.env.BASE_PATHNAME*/ : process.env.host : document.url;
 
             if (!this.isUrl(baseUrl) || this.isUrl(route)) {
                 return route;
@@ -137978,18 +138047,24 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
         /**
         * Removes html tags
-        * @param String str
+        * @param str {String}
+        * @param tags {String} except tags eg. '<img><a><h1>'
         */
         , stripTags: function stripTags(str, tags) {
+            tags || (tags = '');
 
-            tags || (tags = 'a-z0-9');
-            if (str === null || str === undefined) return str;
+            if (str === null || str === undefined) {
+                return str;
+            }
 
-            // var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;
+            var allowedTags = tags.split(/<([^>]+)\/?>/i).filter(function (val, indx) {
+                return indx % 2 !== 0;
+            }).join('|');
+            allowedTags || (allowedTags = '$');
 
-            var pattern = new RegExp('(<\\?[' + tags + ']*(\\s[^>]*)?\\?(>|$)|<!\\[[' + tags + ']*\\[|\\]\\]>|<!DOCTYPE[^>]*?(>|$)|<\\!\\-\\-[\\s\\S]*?(\\-\\->|$)|<[' + tags + '\\?\\!\\/]([' + tags + '\\_\\:\\.])*(\\s[^>]*)?(>|$))', 'gi');
+            var pattern = new RegExp('<(?!\\/?(' + allowedTags + ')\\s*\\/?)[^>]+>', 'gi');
 
-            return str.replace(pattern, "");
+            return str.replace(pattern, '');
         }
 
         /**
@@ -138077,6 +138152,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             $moreLink.show();
             $lessLink.hide();
         }
+
         /**
         * link show more
         * @param Object options
@@ -138201,7 +138277,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         * get param (Default values)
         */
         , dv: function dv() {
-
             return {
                 'avatar': 'http://static.tuproyecto.com/images/svg/no-user-image.svg'
             };
@@ -140072,10 +140147,13 @@ var callApi = function callApi(_ref) {
 
     var setConfig = {
         cancelToken: meta && meta.cancelToken || source.token,
-        method: meta && meta.method || 'get',
-        params: data,
-        data: data
+        method: meta && meta.method || 'get'
     };
+    if (/^(PUT|POST|PATCH)$/i.test(meta && meta.method)) {
+        setConfig['data'] = data;
+    } else {
+        setConfig['params'] = data;
+    }
     // meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
     meta && meta.csrftoken && (httpApi.defaults.headers['X-CSRF-TOKEN'] = meta.csrftoken);
     httpApi.defaults.headers.post['Content-Type'] = "application/x-www-form-urlencoded; charset=UTF-8";
@@ -143928,8 +144006,6 @@ var actionCreators = {
             return promise.then(function (_ref2) {
                 var data = _ref2.data;
 
-
-                console.log('se actualiza foro::', data, itemId);
                 if (typeof data.success !== 'undefined' && !data.success) {
                     // set error message
                     var error = new _errorMessage.TypedError(data.errors, { type: 'alert' });
@@ -146492,7 +146568,8 @@ module.exports={
 				"label_action": "Activar cuenta"
 			},
 			"confirm_delete_title": "Eliminar publicación",
-			"confirm_delete_message": "Esta publicación se eliminará y ya no podrás encontrarla."
+			"confirm_delete_message": "Esta publicación se eliminará y ya no podrás encontrarla.",
+			"editor_content_placeholder": "Escribe tu publicación"
 		},
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
@@ -146573,7 +146650,13 @@ module.exports={
 				"delete": "Eliminar"
 			},
 			"confirm_delete_title": "Eliminar tema de foro",
-			"confirm_delete_message": "Este tema se eliminará y ya no podrás encontrarlo."
+			"confirm_delete_message": "Este tema se eliminará y ya no podrás encontrarlo.",
+			"editor_content_placeholder": "Contenido del tema"
+		},
+		"calendar": {
+			"event": {
+				"editor_content_placeholder": "Descripción del evento"
+			}
 		}
 	},
 	"es-CO": {
