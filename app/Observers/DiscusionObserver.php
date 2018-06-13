@@ -99,7 +99,7 @@ class DiscusionObserver
 					'title' => transtp('notifications.discussion.title.wall'),
 					'module' => Recurso::getResource('muro.gestion')
 				]);
-				$notifyParticipants = array_merge($dataNotification, [
+				$notifyParticipants = array_merge($dataParticipants, [
 					'title' => transtp('notifications.discussion.titleAlt.wall'),
 					'module' => Recurso::getResource('muro.gestion')
 				]);

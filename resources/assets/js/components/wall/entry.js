@@ -78,8 +78,8 @@ class Entry extends Component {
         const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(record.codigoModulo)}`;
         const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(record.codigoModulo)}`;
         const passData = {
-            content_type: record.codigoModulo,
-            content_cod: record.codigoRecursoModulo
+            codigo_modulo: record.codigoModulo,
+            codigo_recurso_modulo: record.codigoRecursoModulo
         };
 
         return(

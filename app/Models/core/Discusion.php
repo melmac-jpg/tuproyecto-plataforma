@@ -93,10 +93,10 @@ class Discusion extends Model
 		$object = new \stdClass();
 		$object->id_discucion = $discussion->codigo_discucion;
 		$object->codigo_discucion = TuProyecto::encryptSrcParams([$discussion->codigo_discucion]);
-		$object->codigo_usuario = $discussion->codigo_usuario;
 		$object->texto_discucion = $discussion->texto_discucion;
 		$object->codigo_modulo = $discussion->codigo_modulo;
 
+		$object->codigo_usuario = $discussion->codigo_usuario;
 		$object->nombre_usuario = $discussion->nombre_usuario;
 		$object->imagen_usuario = $discussion->imagen_usuario;
 		$object->nickname_usuario = $discussion->nickname_usuario;
@@ -115,6 +115,7 @@ class Discusion extends Model
 		    	$advice = Asesoria::find($discussion->codigo_asesoria);
 	   			$dataOrigin->nombre_origen = 'Mentoría';
 	   			$dataOrigin->codigo_origen = $advice->codigo_asesoria;
+	   			$dataOrigin->titulo_origen = '';
 	   			$dataOrigin->texto_origen = $advice->descripcion_asesoria;
 	   			$dataOrigin->usuario_origen = $advice->codigo_usuario;
 	   			$dataOrigin->url_origen = URL::route('mentoria.preguntas.show', ['preguntas' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)], false);
@@ -138,7 +139,7 @@ class Discusion extends Model
 	        	->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->first();
 
-	   			$dataOrigin->nombre_origen = 'Artículos';
+	   			$dataOrigin->nombre_origen = 'Artículo';
 	   			$dataOrigin->codigo_origen = $article->codigo_contenido;
 	   			$dataOrigin->titulo_origen = $article->nombre_contenido;
 	   			$dataOrigin->texto_origen = $article->resumen_contenido;
@@ -149,8 +150,9 @@ class Discusion extends Model
 
 	    	case 'wall':
 	    		$wall = Muro::find($discussion->codigo_muro);
-	    		$dataOrigin->nombre_origen = 'Publicación';
+	    		$dataOrigin->nombre_origen = 'Comunidades';
 	    		$dataOrigin->codigo_origen = $wall->codigo_muro;
+	   			$dataOrigin->titulo_origen = '';
 	   			$dataOrigin->texto_origen = $wall->texto_muro;
 	   			$dataOrigin->usuario_origen = $wall->codigo_usuario;
 	   			$dataOrigin->imagen_origen = '';
@@ -165,7 +167,7 @@ class Discusion extends Model
 	   			$dataOrigin->texto_origen = $event->resumen_evento;
 	   			$dataOrigin->imagen_origen = $event->imagen_evento;
 	   			$dataOrigin->usuario_origen = $event->codigo_usuario;
-	   			$dataOrigin->url_origen =URL::route('calendario.evento.show', ['evento' => $event->url_evento], false);
+	   			$dataOrigin->url_origen = URL::route('calendario.evento.show', ['evento' => $event->url_evento], false);
 	    	break;
 
 	    	case 'forum':
@@ -242,7 +244,7 @@ class Discusion extends Model
    	/**
    	 * Get discussions by content
    	 */
-   	public static function getDiscussions(Request $request)
+   	public static function getDiscussions(array $filters = [])
    	{
    		$discussions = [];
    		$total_entries = 0;
@@ -262,13 +264,16 @@ class Discusion extends Model
 		$query->where('discucion.codigo_estado', Estado::getState('active'));
 
 		// filters by content type
-		if($request->has('content_type') && $request->has('content_cod')) {
-			list($content_cod) = TuProyecto::decryptSrcParams($request->content_cod);
+		if(
+			isset($filters['codigo_modulo']) && !empty($filters['codigo_modulo']) &&
+			isset($filters['codigo_recurso_modulo']) && !empty($filters['codigo_recurso_modulo'])
+		) {
+			list($content_cod) = TuProyecto::decryptSrcParams($filters['codigo_recurso_modulo']);
 			if(!$content_cod || !is_numeric($content_cod)) {
                 abort(403);
             }
 
-			switch($request->content_type) {
+			switch($filters['codigo_modulo']) {
 				case Modulo::getModule('blog'):
 					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_contenido.fecha_discusion) as fecha_discusion");
 					$query->join('core.discusion_contenido', function($join) use($content_cod) {
@@ -304,26 +309,72 @@ class Discusion extends Model
 							->where('discucion_curso.codigo_curso', '=', $content_cod);
 					});
 					break;
+				case Modulo::getModule('mentoring'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_asesoria.fecha_discusion) as fecha_discusion");
+					$query->join('core.discusion_asesoria', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discusion_asesoria.codigo_discucion')
+							->where('discusion_asesoria.codigo_asesoria', '=', $content_cod);
+					});
+					break;
+				case Modulo::getModule('calls'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_convocatoria.fecha_discusion) as fecha_discusion");
+					$query->join('core.discusion_convocatoria', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discusion_convocatoria.codigo_discucion')
+							->where('discusion_convocatoria.codigo_convocatoria', '=', $content_cod);
+					});
+					break;
+				case Modulo::getModule('users'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_usuario.fecha_discusion) as fecha_discusion");
+					$query->join('core.discusion_usuario', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion')
+							->where('discusion_usuario.codigo_usuario', '=', $content_cod);
+					});
+					break;
+				case Modulo::getModule('marketplace'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discucion_producto.fecha_discusion) as fecha_discusion");
+					$query->join('core.discucion_producto', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion')
+							->where('discucion_producto.codigo_producto', '=', $content_cod);
+					});
+				case Modulo::getModule('agreements'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discucion_acuerdo_compra.fecha_discusion) as fecha_discusion");
+					$query->join('core.discucion_acuerdo_compra', function ($join) use($content_cod) {
+						$join->on('discucion.codigo_discucion', '=', 'discucion_acuerdo_compra.codigo_discucion')
+							->where('discucion_acuerdo_compra.codigo_acuerdo_compra', '=', $content_cod);
+					});
+					break;
 				default:
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discusion");
 					break;
 			}
+		}
 
-			// Get total posts
-			$query->select($selects);
-			$total_entries = $query->count();
-
+		// Get total posts
+		$query->select($selects);
+		$total_entries = $query->count();
+		$query->orderBy('discucion.codigo_discucion','desc');
+		if(
+			isset($filters['offset']) && is_int((int)$filters['offset']) &&
+			isset($filters['limit']) && is_int((int)$filters['offset'])
+		) {
 			// Get posts
-	   		$query->orderBy('discucion.codigo_discucion','desc');
-			$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+			$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
+   		}else{
+	   		$data = $query->get();
+   		}
 
-			if(count($data) > 0) {
-				foreach ($data as $discussion) {
-					$discussions[] = self::buildResults($discussion);
-				}
+   		if(isset($data) && count($data) > 0) {
+			foreach ($data as $discussion) {
+				$discussions[] = self::buildResults($discussion);
 			}
 		}
 
+		if(
+			!isset($filters['offset']) || !is_int((int)$filters['offset']) ||
+			!isset($filters['limit']) || !is_int((int)$filters['limit'])
+		) {
+			return $discussions;
+		}
 
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
@@ -341,7 +392,7 @@ class Discusion extends Model
 		$object->codigo_discucion = TuProyecto::encryptSrcParams([$discussion->codigo_discucion]);
 		$object->codigo_usuario = $discussion->codigo_usuario;
 		$object->texto_discucion = $discussion->texto_discucion;
-		$object->fecha_discucion = $discussion->fecha_discusion;
+		$object->fecha_discusion = $discussion->fecha_discusion;
 		$object->contador_like = $discussion->contador_like;
 		$object->contador_comentarios_discucion = $discussion->contador_comentarios_discucion;
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $discussion->codigo_usuario) ? true : false;
@@ -400,9 +451,9 @@ class Discusion extends Model
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
 
 		// Only discussion
-		if(isset($filters->discussion) && !empty($filters->discussion)) {
+		if(isset($filters['discussion']) && !empty($filters['discussion'])) {
             // Decrypt src-params
-            list($codigo_discusion) = TuProyecto::decryptSrcParams($filters->discussion);
+            list($codigo_discusion) = TuProyecto::decryptSrcParams($filters['discussion']);
             if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
                 abort(403);
             }
@@ -411,9 +462,9 @@ class Discusion extends Model
 		}
 
 		// All discussion sale agreement
-		if(isset($filters->sale_agreement) && !empty($filters->sale_agreement)) {
+		if(isset($filters['sale_agreement']) && !empty($filters['sale_agreement'])) {
             // Decrypt src-params
-            list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($filters->sale_agreement);
+            list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($filters['sale_agreement']);
             if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
                 abort(403);
             }
@@ -421,14 +472,13 @@ class Discusion extends Model
 		}
 
 		if(
-			isset($filters->offset) && !empty($filters->offset) &&
-			isset($filters->limit) && !empty($filters->limit)
+			isset($filters['offset']) && is_int((int)$filters['offset']) &&
+			isset($filters['limit']) && is_int((int)$filters['limit'])
 		) {
 			// Get total posts
-			$total_entries = $query->get()->count();
-
+			$total_entries = $query->count();
 			// Get posts
-			$data = $query->skip($filters->offset)->take($filters->limit)->get();
+			$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
    		}else{
 	   		$data = $query->get();
    		}
@@ -440,8 +490,8 @@ class Discusion extends Model
 		}
 
 		if(
-			!isset($filters->offset) || empty($filters->offset) ||
-			!isset($filters->limit) || empty($filters->limit)
+			!isset($filters['offset']) || !is_int((int)$filters['limit']) ||
+			!isset($filters['limit']) || !is_int((int)$filters['limit'])
 		) {
 			return $comments;
 		}

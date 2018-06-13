@@ -116,7 +116,6 @@
   // Create new project
 
   .user-project-create-new {
-		border-bottom: 1px solid $gainsboro;
   	margin-bottom: rem-calc(8);
 
   	.panel-content {
@@ -152,19 +151,23 @@
   // containers edit form
   #drop-edit-form, #drop-edit-form-alt { width: auto !important; }
 
-  #container-form-location {
-    width: rem-calc(500);
+  @media #{$tablet-up} {
+	  #container-form-location {
+	    width: rem-calc(500);
+	  }
+	  #container-form-name {
+	    width: rem-calc(500);
+	  }
+	  #container-form-rol {
+	    width: rem-calc(300);
+	  }
+	  // #container-form-basicdata {
+	  //   width: rem-calc(750);
+	  // }
+	  #container-form-socials {
+	    width: rem-calc(500);
+	  }
   }
-  #container-form-name {
-    width: rem-calc(500);
-  }
-  #container-form-rol {
-    width: rem-calc(300);
-  }
-  #container-form-basicdata {
-    width: rem-calc(750);
-  }
-  #container-form-socials {
-    width: rem-calc(500);
-  }
+
+
 }

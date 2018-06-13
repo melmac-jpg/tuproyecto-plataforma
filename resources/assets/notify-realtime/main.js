@@ -3,6 +3,7 @@
 import _ from 'underscore';
 import $ from 'jquery';
 import moment from 'moment';
+import momentDurationFormatSetup from 'moment-duration-format';
 import Backbone from 'backbone';
 import PageableCollection from'backbone.paginator';
 import io from 'socket.io-client';
@@ -30,6 +31,7 @@ $.ajaxSetup({
     }
 });
 
+momentDurationFormatSetup(moment);
 global._tp = _tp;
 global.Misc = Misc;
 global.Route = laroute;

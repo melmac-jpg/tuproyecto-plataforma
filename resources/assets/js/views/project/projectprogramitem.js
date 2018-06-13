@@ -29,14 +29,10 @@ app || (app = {});
         initialize: function(opts) {
         	_.bindAll(this, 'responseDataReview');
 
-        	this.setElement(this.el);
-
         	// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
+			if( opts !== undefined && _.isObject(opts.parameters) ) {
 				this.parameters = $.extend({},this.parameters, opts.parameters);
-
-            //Init Attributes
-            this.modelReviewSurvey = new app.SurveyModel();
+            }
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
@@ -128,13 +124,13 @@ app || (app = {});
 		* render review apply
 		*/
 		renderForm: function () {
-
 			var sendParams = {
 				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
-			this.modelReviewSurvey.idAttribute = 'url_encuesta';
-			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
+            var modelReviewSurvey = new app.SurveyModel();
+			modelReviewSurvey.idAttribute = 'url_encuesta';
+			modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
             // validate if is owner and also the time for editing is available, otherwise just preview
 			if( this.parameters.owner && this.model.get('edicion_formulario_registro') && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
@@ -144,7 +140,7 @@ app || (app = {});
 				}
 				this.surveyEditView = new app.SurveyView({
 					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
-					model: this.modelReviewSurvey,
+					model: modelReviewSurvey,
 					parameters: {
 						params: sendParams
 					}
@@ -156,7 +152,7 @@ app || (app = {});
 				}
 				this.surveyReviewView = new app.SurveyReview({
 					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
-					model: this.modelReviewSurvey,
+					model: modelReviewSurvey,
 					parameters: {
 						params: sendParams,
 						review: true
@@ -164,11 +160,12 @@ app || (app = {});
 				});
 			}
 
-			this.modelReviewSurvey.fetch({data: sendParams});
+			modelReviewSurvey.fetch({data: sendParams});
 		},
 
 		/**
-		*
+		* build chart for the program resume
+        * @param cdata { Object }
 		*/
 		buildCharts: function (cdata) {
 

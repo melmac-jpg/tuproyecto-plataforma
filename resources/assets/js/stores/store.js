@@ -6,27 +6,26 @@ import thunkMiddleware from 'redux-thunk';
 import apiMiddleware from '../middleware/api';
 import { initializeStore, middleware as paginateMiddleware } from '@orange-marmalade/paginate-this';
 
+//
+// Variables
+//
+let useStore = null;
 // compose
 const composeEnhancers = composeWithDevTools({});
 
 // define middlewares to pass when to create the store of redux
 const middlewares = [thunkMiddleware, apiMiddleware];
 
-if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
-    middlewares.push(paginateMiddleware.spill);
-}
-const mainMiddleware = midds => applyMiddleware.apply(null, midds);
-
-//
-// Variables
-//
-let useStore = null;
-
 //
 // Functions
 //
 export function attachReducers(newReducers = {}) {
     useStore.attachReducers(newReducers);
+}
+const mainMiddleware = midds => applyMiddleware.apply(null, midds);
+
+if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
+    middlewares.push(paginateMiddleware.spill);
 }
 
 //

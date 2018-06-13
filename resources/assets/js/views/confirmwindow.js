@@ -85,7 +85,7 @@ app || (app = {});
 					data: _.extend({ '_token': $('meta[name="csrf-token"]').attr('content')}, this.parameters.dataFilter),
 					success: function(model, resp) {
 
-						 // response success or error
+						// response success or error
 						var type = resp.success ? 'success' : 'alert',
 							text = resp.success ?
 								(resp.message !== undefined ? resp.message : '')

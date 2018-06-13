@@ -128,6 +128,7 @@
 	@import "material/base/utilities";
 // modules
 // -----------------------------
+	@import "material/module/type";
 	@import "material/module/grid";
 	@import "material/module/flexbox";
 	@import "material/module/block-grid";
@@ -152,7 +153,6 @@
 	@import "material/module/sidedata";
 	@import "material/module/slicks";
 	@import "material/module/dropdowns";
-	@import "material/module/type";
 	@import "material/module/modalforms";
 	@import "material/module/uploaders";
 	@import "material/module/tables";

@@ -77,7 +77,7 @@ class UsuarioController extends Controller {
 			]);
 
 			if($validator->fails()) {
-        		return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
+        		return redirect()->route('register')->withErrors($validator->errors())->withInput();
 			}
 
 			DB::beginTransaction();
@@ -100,10 +100,10 @@ class UsuarioController extends Controller {
 			}catch(\Exception $e) {
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'UsuarioController store', $e->getMessage()));
-				return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors(trans('app.exception'))->withInput();
+				return redirect()->route('register')->withErrors(trans('app.exception'))->withInput();
 			}
 		}
-		return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
+		return redirect()->route('register')->withErrors($user->errors)->withInput();
 	}
 
 	/**

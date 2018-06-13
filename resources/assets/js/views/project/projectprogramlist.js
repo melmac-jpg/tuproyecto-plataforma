@@ -1,16 +1,15 @@
 /**
-* Class ProjectProgramListView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina, @krobing
+* Class ProjectProgramListView extends of Backbone View
+* @author TuProyecto || Desarrolladores: @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
-//Global App Backbone
+// Global App Backbone
 app || (app = {});
 
 (function ($, window, document, undefined) {
 
 	app.ProjectProgramListView = Backbone.View.extend({
-
 		el: '#project-programs',
 		template: _.template( ($('#project-section-programs-tpl').html() || '') ),
 		events: {
@@ -27,8 +26,9 @@ app || (app = {});
 		initialize : function(opts){
 
 			// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({},this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) ) {
+				this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
 			//Init Attributes
 
@@ -44,9 +44,7 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
-
-			var attributes = {},
-				_this = this;
+			var attributes = {};
 
 			this.$el.html( this.template(attributes) );
 
@@ -70,7 +68,11 @@ app || (app = {});
 				$(document).foundation('tab', 'reflow');
 			}
 
-			$('.scrollspy').scrollSpy();
+            if( typeof window.initComponent.initTabs === 'function') {
+                window.initComponent.initTabs();
+            }
+
+			// this.$('.scrollspy').scrollSpy();
 		},
 
 		/**
@@ -79,7 +81,6 @@ app || (app = {});
 		* @param replace Boolean
 		*/
 		getFirstData: function  (dataFilter, replace) {
-
 			dataFilter || (dataFilter = {});
 			replace || (replace = false);
 
@@ -89,8 +90,7 @@ app || (app = {});
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
 
-			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-			this.pageOld = this.collection.state.currentPage;
+			this.collection.getFirstPage({ reset:true, data:_.clone(this.parameters.dataFilter) });
 		},
 
 		/**
@@ -112,12 +112,9 @@ app || (app = {});
 			this.$postsWrap.append( view.render().el );
 
 			// show the first program review
-			if( this.collection.indexOf(callModel) == 0 ) {
+			if( this.collection.indexOf(callModel) === 0 ) {
 				view.$('.to-open-review').trigger('click');
 			}
-
-			// fire when all already is loaded
-			this.ready();
 		},
 
 		/**

@@ -1,5 +1,6 @@
 // resources/assets/js/stores/discussion.js
 import laroute from '../helpers/laroute.js';
+import { deleteCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { dynamicRecipes as dynamicComments } from './discussion-comment';
 import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
@@ -40,7 +41,7 @@ export const dynamicRecipes = composeDynamicReducers({
             return createDiscussion({
                 listId: dynamicName,
                 locator: state => getProp(state, location)[dynamicName],
-                updaterCommentCounter: updateCounter(entry)
+                updaterDiscussionCounter: updateCounter(entry)
             });
         }
         return false;
@@ -57,6 +58,9 @@ export const actionTypes = {
     CREATE_DISCUSSION_REQUEST: '@@discussion/CREATE_DISCUSSION_REQUEST',
     CREATE_DISCUSSION_SUCCESS: '@@discussion/CREATE_DISCUSSION_SUCCESS',
     CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE',
+    REMOVE_DISCUSSION_REQUEST: '@@discusion/REMOVE_DISCUSSION_REQUEST',
+    REMOVE_DISCUSSION_SUCCESS: '@@discusion/REMOVE_DISCUSSION_SUCCESS',
+    REMOVE_DISCUSSION_FAILURE: '@@discusion/REMOVE_DISCUSSION_FAILURE',
     INCREMENT_DISCUSSION_COMMENT: '@@discussion/INCREMENT_DISCUSSION_COMMENT'
 };
 
@@ -101,8 +105,8 @@ export function actionCreators(config) {
             });
         },
         afterStore: (data) => (dispatch) => {
-            // update comment counter if, bound action creator exists
-            stateMap[listId].updaterCommentCounter && dispatch(stateMap[listId].updaterCommentCounter);
+            // update comment counter if bound action creator exists
+            stateMap[listId].updaterDiscussionCounter && dispatch(stateMap[listId].updaterDiscussionCounter(1));
 
             // create the discussion comments recipes reducer
             dynamicComments(data, { updateCounter: _actionCreators.updateCommentCounter });
@@ -120,6 +124,24 @@ export function actionCreators(config) {
             });
 
             return data;
+        },
+        deleteDiscussion: ({ itemId, discusion }) => (dispatch, getState) => {
+            const { session } = getState();
+
+            const deleteData = deleteCreator([
+                actionType(actionTypes.REMOVE_DISCUSSION_REQUEST, listId),
+                actionType(actionTypes.REMOVE_DISCUSSION_SUCCESS, listId),
+                actionType(actionTypes.REMOVE_DISCUSSION_FAILURE, listId)
+            ], params => laroute.route('discusion.destroy', params));
+
+            dispatch(pageActions.removeAsync(
+                itemId,
+                dispatch(deleteData({ discusion }, {_token: session.csrftoken})),
+                false
+            )).then(() => {
+                // update comment counter if bound action creator exists
+                stateMap[listId].updaterDiscussionCounter && dispatch(stateMap[listId].updaterDiscussionCounter(-1));
+            });
         },
         updateCommentCounter: (entryItem) => (dispatch, getState) => {
             const entry = getItem(getState(), listId, entryItem.cod);

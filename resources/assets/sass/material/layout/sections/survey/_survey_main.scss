@@ -214,19 +214,7 @@
 			> p { margin-bottom: rem-calc(5); }
 
 			.progress-bar {
-				width: rem-calc(400);
-			}
-
-			@media #{$mobile-only}, #{$small-only} {
-				.progress-bar {
-					width: rem-calc(130);
-				}
-			}
-
-			@media #{$tablet-only}, #{$medium-only} {
-				.progress-bar {
-					width: rem-calc(300);
-				}
+				width: 100%;
 			}
 		}
 	}

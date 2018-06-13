@@ -15,6 +15,8 @@ const config           = require( getAssetsPath('config/config.json', __dirname)
 // Methods and attributes
 //
 const redis = new Redis(config.redis.port, config.redis.host);
+// Events handler to the connection Redis
+redis.on('error', console.error.bind(console, 'Redis connection error:'));
 const User = mongoose.model('User');
 const ioUsers = {};
 const hs = {};
@@ -116,28 +118,21 @@ export default function (io, sessionStore) {
 											: urlNotify['default'](savedNotify.url) )
 							};
 
-                            if( Array.isArray(notify.receivedBy) ) {
+                            if( Array.isArray(savedNotify.receivedBy) ) {
                                 // Emit notifications for every participants
-                                notify.receivedBy.forEach(userCod => {
-                                    const client =  notifyio.to(host).connected[ioUsers[userCod]];
+                                savedNotify.receivedBy.forEach(user => {
+                                    const client =  notifyio.to(host).connected[ioUsers[user.cod]];
                                     if( client ) {
                                         client.emit(`${channel}:${message.event}`, paramNotify);
 
-                                        getUserFromHS(client.handshake, (err, user) => {
-                                            if(err) { console.error('Error getting user from getUserFromHS::', err); }
-
-                                            if(user) {
-                                                // refresh notification results
-                                                refreshNotifications(user, client);
-                                            }
-                                        });
-
+                                        // refresh notification results
+                                        refreshNotifications(user, client);
                                     }
                                 });
 
                             }else {
                                 // Emit notification
-                                const client = notifyio.to(host).connected[ioUsers[message.data.receivedBy]];
+                                const client = notifyio.to(host).connected[ioUsers[notify.receivedBy]];
                                 if( client ) {
                                     // get user that receive from handshake
                                     getUserFromHS( client.handshake, (err, user) => {

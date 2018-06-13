@@ -2,6 +2,12 @@
 	@include panel-base;
 	@include border-radius;
 
+	@media #{$mobile-only} {
+		@include border-radius(0);
+		border-left: 0;
+		border-right: 0;
+	}
+
 	&.fc-unthemed {
 		thead, td, th {
 			border-color: transparent;
@@ -34,6 +40,12 @@
 		.fc-left {
 			.fc-button:not(.fc-today-button) {
 				border: 0;
+			}
+
+			.fc-today-button {
+				@media only screen and (max-width: 400px)  {
+					margin-left: 0;
+				}
 			}
 
 			.fc-button-group {
