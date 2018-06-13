@@ -1696,4 +1696,19 @@ class Innpulsa
 			SendEmail::notification($data);
 		}
 	}
+
+	public static function getProyectEntity(Compra $purchase)
+	{
+		$query = Usuario::query();
+		$query->select('usuario.*');
+		$query->join('core.registro_convocatoria', 'usuario.codigo_usuario', '=', 'registro_convocatoria.codigo_usuario');
+		$query->join('core.registro_fase_usuario', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria');
+		$query->join('core.detalle_voucher', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'detalle_voucher.codigo_registro_fase_usuario');
+		$query->join('core.consumo_voucher', function($join) use($purchase){
+			$join->on('detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher')
+				->where('consumo_voucher.codigo_compra', '=', $purchase->codigo_compra);
+		});
+
+		return $query->first();
+	}
 }
