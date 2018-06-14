@@ -31,7 +31,7 @@ class DiscusionController extends Controller
 	public function index(Request $request)
 	{
 		if($request->ajax()) {
-			return response()->json(Discusion::getDiscussions($request));
+			return response()->json(Discusion::getDiscussions($request->all()));
 		}
 
 		abort(404);
@@ -77,7 +77,7 @@ class DiscusionController extends Controller
 					$discussion->codigo_estado = Estado::getState('active');
 					$discussion->codigo_usuario = Auth::user()->codigo_usuario;
 					$discussion->codigo_modulo = $module->codigo_modulo;
-					$discussion->fecha_discucion = date('Y-m-d H:m:s');
+					$discussion->fecha_discucion = date('Y-m-d H:i:s');
 					$discussion->save();
 
 					switch ($discussion->codigo_modulo) {
@@ -310,6 +310,10 @@ class DiscusionController extends Controller
 					// Set removed discussion
 					Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
 						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					// Update Discussion institution
+                    DiscusionInstitucion::where('codigo_discucion', $discussion->codigo_discucion)->where('codigo_institucion', RegistroSesion::getInstitution())
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
 
 					DB::commit();
 					return response()->json(['success' => true]);

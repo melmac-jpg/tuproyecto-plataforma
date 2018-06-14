@@ -748,14 +748,12 @@
                     <label for="codigo_ciudad">Ciudad</label>
 				</div>
 			</div>
-
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
-
 			<div class="row can-readonly-field">
 				<div class="tablet-12 columns input-field">
 					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate">
@@ -769,13 +767,13 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<div class="small-12 medium-3 medium-offset-5 columns">
+				<div class="small-12 medium-3 medium-offset-6 columns">
 					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-						<input class="button medium sky-blue expand btn-shadow radius on-remove-event" value="Eliminar">
+						<input type="button" class="button flat small close-reveal-modal btn-clean-margin on-remove-event" value="Eliminar">
 					<% }%>
 				</div>
 				<div class="small-12 medium-3 columns">
-					<input class="button medium sky-blue expand btn-shadow radius" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -871,9 +869,9 @@
 		<% if( owner ){ %>
 			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 				<% if(state_friendship == 'friend'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-18 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
 							<a class="action-friendship btn-friendship button button-outline xtiny radius btn-lowerc" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 							<i class="icon-btn mdi mdi-account-check mdi-16 vcenter"></i>
@@ -896,13 +894,12 @@
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-clock mdi-24 gray-light tip-bottom radius" title="Esperando aceptación" data-tooltip aria-haspopup="true"></i>
-							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-clock-outline mdi-18 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
 							<a class="action-friendship btn-friendship button button-outline xtiny btn-lowerc radius" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-clock mdi-16 vcenter"></i>
+								<i class="icon-btn mdi mdi-clock-outline mdi-16 vcenter"></i>
 								Esperando aceptación
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
@@ -919,12 +916,11 @@
 							</ul>
 					</li>
 				<% }else if(state_friendship == 'pending_confirm'){ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-21 vcenter icon-circle item-label"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-								<i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
+							<a class="action-friendship btn-friendship button xtiny radius btn-lowerc" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;"> <i class="icon-btn mdi mdi-account-plus mdi-16 vcenter"></i>
 								Responder solicitud
 								<i class="mdi mdi-menu-down mdi-16 vcenter"></i>
 							</a>
@@ -949,7 +945,7 @@
 						</ul>
 					</li>
 				<% }else{ %>
-					<li class="text-right">
+					<li class="tablet-text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
@@ -1003,7 +999,7 @@
 					<li>
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
 							<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>">
-								<i class="mdi mdi-clock mdi-21 icon-drop icon-left"></i>
+								<i class="mdi mdi-clock-outline mdi-21 icon-drop icon-left"></i>
 								<span>Por aprobación</span>
 								<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 							</a>
@@ -1015,7 +1011,7 @@
 								<div class="mobile-12 small-8 tablet-9 columns">
 									<ul class="inline-list-grid align-top">
 										<li class="has-image">
-											<i class="mdi mdi-clock mdi-42"></i>
+											<i class="mdi mdi-clock-outline mdi-42"></i>
 										</li>
 										<li>
 											<span class="dark-text bold-text text-md">Publicación de producto en proceso de aprobación</span>
@@ -1135,7 +1131,7 @@
 							<div class="mobile-12 small-8 tablet-8 columns">
 								<ul class="inline-list-grid align-top">
 									<li class="has-image">
-										<i class="mdi mdi-clock mdi-42"></i>
+										<i class="mdi mdi-clock-outline mdi-42"></i>
 									</li>
 									<li>
 										<span class="dark-text bold-text text-md">Publicación de artículo en proceso de aprobación</span>
@@ -1238,9 +1234,16 @@
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
 
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'removed'){ %>
 
-				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Compra cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
+				</li>
 
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
 				<li>
@@ -1248,7 +1251,7 @@
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-						<% if(state_purchase != 'finalized') { %>
+						<% if( state_purchase != 'finalized') { %>
 							<li>
 								<a class="deriverables-purchase">Revisar entregables</a>
 							</li>
@@ -1299,9 +1302,14 @@
 						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
 					</ul>
 				</li>
-			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+			<% }else if(state_purchase == 'cancelled'){ %>
 				<li>
-					<a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Venta cancelada</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="cancellation-reason">Motivo cancelación</a>
+						</li>
+					</ul>
 				</li>
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized') { %>
 				<li>
@@ -1325,6 +1333,10 @@
 					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
 				</li>
 			<% } %>
+		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
+			<li>
+				<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Esperando confirmación</div>
+			</li>
 		<% } %>
 	</script>
 

@@ -1,13 +1,3 @@
-const path = require('path');
-
-// define assets path for application
-// global._baseDir = __dirname +'/../';
-// global.getAssetsPath = (toPath, currentPath) => {
-//  currentPath || (currentPath = __dirname);
-//  return path.relative( currentPath, path.resolve(_baseDir, toPath) )
-//          .replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
-// };
-
 // Include dependencies
 const jQuery       = require('jquery');
 const _            = require('underscore');
@@ -26,10 +16,11 @@ const jsonEntryPreloader = require('./helpers/entry-shape-preloader.json');
 const jsonItemPreloader = require('./helpers/item-shape-preloader.json');
 let SvgEntryAnim = null;
 
-// load pependecies when window global scope is already
+// load dependencies when window global scope is already
 if(typeof window !== 'undefined') {
     window.$ = window.jQuery = jQuery;
 
+    // inputmask
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
@@ -793,7 +784,7 @@ function configDateFormatter() {
         monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
 
     if( moment !== undefined && moment !== null ){
-        moment.locale('es', {
+        moment.updateLocale('es', {
             months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
             monthsShort : function (m, format) {
                 if (/-MMM-/.test(format)) {
@@ -826,10 +817,10 @@ function configGlobalize () {
 }
 /**
  * format message for institution
- * @param message String
- * @param data Object
- * @param _locale String
- * @return formated message String
+ * @param message {String}
+ * @param data {Object}
+ * @param _locale {String}
+ * @return formated message {String}
  */
 const formatMessage = module.exports.formatMessage = (message, data, _locale) => {
 
@@ -841,6 +832,25 @@ const formatMessage = module.exports.formatMessage = (message, data, _locale) =>
 
     }catch(e) {
         return _Globalize.formatMessage(message, data);
+    }
+}
+
+/**
+ * message formatter for institution
+ * @param message {String}
+ * @param _locale {String}
+ * @return formatter {Function}, parameters: {object}
+ */
+const messageFormatter = module.exports.messageFormatter = (message, _locale)  => {
+
+    const _Globalize = _locale ? Globalize(_locale) : Globalize;
+    const slugInstitution = process.env.SLUG_INSTITUTION;
+
+    try {
+        return _Globalize.messageFormatter(`${slugInstitution ? slugInstitution +'/' : ''}${message}`);
+
+    }catch(e) {
+        return _Globalize.messageFormatter(message);
     }
 }
 
@@ -1080,7 +1090,7 @@ const noCloseModal = module.exports.noCloseModal = (element) => {
     });
 }
 const noScrollModal = module.exports.noScrollModal = (element) => {
-    const $selector = $(element).length ? $(element) : $('[data-reveal][data-noscroll]');
+    const $selector = $(element).length ? $(element) : '[data-reveal][data-noscroll]';
 
     const noScrolling = (event) => {
         if(event.namespace != 'fndtn.reveal') return;

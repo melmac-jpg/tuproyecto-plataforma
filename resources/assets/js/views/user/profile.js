@@ -17,7 +17,7 @@ app || (app = {});
         templateDeskNotify: _.template( ($('#desktop-notify-permission-tpl').html() || '') ),
         events: {
             'click .get-databasic-user': 'onGetDataBasic',
-            'click .get-wall-user': 'onGetWall',
+            // 'click .get-wall-user': 'onGetWall',
             'click .get-projects-user': 'onGetProjects',
             'click .get-calendar-user': 'onGetCalendar',
             'click .get-preferences-user': 'onGetPreferences',
@@ -51,7 +51,7 @@ app || (app = {});
             this.$imgCropUser = $('#image-user-tocrop');
             this.$modalImageCrop = $('#modal-chage-avatar');
 
-            this.wallPostList = new app.WallPostList();
+            // this.wallPostList = new app.WallPostList();
             this.projectList = new app.ProjectUserList();
             this.teamList = new app.TeamList();
             // this.surveysList = new app.SurveysList();
@@ -62,7 +62,6 @@ app || (app = {});
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
 
             this.userNetworkModel = new app.UserNetworkModel();
-            this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
             this.marketPlaceList = new app.MarketPlaceList();
@@ -186,26 +185,26 @@ app || (app = {});
                     });
 
                     // user wall
-                    this.wallPostCreate = new app.PostCreateView({
-                        el: this.el,
-                        collection: this.wallPostList,
-                        events: {
-                            'submit #form-post-wall-user': 'onStore'
-                        },
-                        attributes: {
-                            'srcparams-user': this.model.get('srcparams'),
-                            'formCreate': '#form-post-wall-user'
-                        }
-                    });
-                    window.app.AppRouter.previewPost.trigger('reassign');
-                    // user wall post list
-                    this.wallPostListView = new app.UserWallPostListView({
-                        collection: this.wallPostList,
-                        attributes: {
-                            'srcparams-user': this.model.get('srcparams')
-                        }
-                    });
-                    this.wallPostListView['wallPostCreate'] = this.wallPostCreate;
+                    // this.wallPostCreate = new app.PostCreateView({
+                    //     el: this.el,
+                    //     collection: this.wallPostList,
+                    //     events: {
+                    //         'submit #form-post-wall-user': 'onStore'
+                    //     },
+                    //     attributes: {
+                    //         'srcparams-user': this.model.get('srcparams'),
+                    //         'formCreate': '#form-post-wall-user'
+                    //     }
+                    // });
+                    // window.app.AppRouter.previewPost.trigger('reassign');
+                    // // user wall post list
+                    // this.wallPostListView = new app.UserWallPostListView({
+                    //     collection: this.wallPostList,
+                    //     attributes: {
+                    //         'srcparams-user': this.model.get('srcparams')
+                    //     }
+                    // });
+                    // this.wallPostListView['wallPostCreate'] = this.wallPostCreate;
 
                     // user calendar
                     this.calendar = new app.UserCalendarView();
@@ -338,9 +337,9 @@ app || (app = {});
         stuffTab: function ( tab ) {
             var _this = this,
                 stuffTab = {
-                    'comunidad' : function() {
-                        _this.onGetWall();
-                    },
+                    // 'comunidad' : function() {
+                    //     _this.onGetWall();
+                    // },
                     'basico' : function() {
                         _this.onGetDataBasic();
                     },
@@ -369,7 +368,7 @@ app || (app = {});
                         _this.onGetProducts();
                     },
                     'default': function () {
-                        _this.onGetWall();
+                        _this.onGetDataBasic();
                     }
                 };
 
@@ -614,19 +613,19 @@ app || (app = {});
         /**
         * Event to show user wall
         */
-        onGetWall: function (e) {
-            // if( e !== undefined )
-            //     e.preventDefault();
+        // onGetWall: function (e) {
+        //     // if( e !== undefined )
+        //     //     e.preventDefault();
 
-            this.wallPostListView.trigger('getdata');
+        //     this.wallPostListView.trigger('getdata');
 
-            // set route
-            if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'comunidad'}), {trigger: false, replace: true} );
-            }
+        //     // set route
+        //     if(!this.isDefault){
+        //         app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'comunidad'}), {trigger: false, replace: true} );
+        //     }
 
-            this.parameters.tab = 'comunidad';
-        },
+        //     this.parameters.tab = 'comunidad';
+        // },
 
         /**
         * switch content on tabs with another action

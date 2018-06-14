@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseThemeItemView = app.CourseThemeBase.extend({
-
         tagName: 'dd',
         className: 'accordion-navigation-theme',
         template: _.template( ($('#course-theme-item-list-tpl').html() || '') ),

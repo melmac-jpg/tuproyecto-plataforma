@@ -11,10 +11,6 @@ app || (app = {});
 
     app.AppRouter = new( Backbone.Router.extend({
         routes : {
-            'foro(/)': 'getForumMain',
-            'foro/:category': 'getPostsCategory',
-            'foro/:category/:forum': 'getForum',
-            'comunidad(/)': 'getWallMain',
             'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
@@ -97,9 +93,6 @@ app || (app = {});
             this.breadcrumbView = new app.BreadcrumbView( {model: this.breadcrumbModel} );
             $( '.navegation-bc' ).html( this.breadcrumbView.render().el );
 
-            this.forumTagCloud = new app.ForumTagCloudModel();
-            this.tagCloudView = new app.TagCloudView( {model: this.forumTagCloud} );
-
             /*Middleware Resources*/
             this.userModel = new app.UserModel();
             this.verifyAccount = new app.VerifyAccountView( );
@@ -108,25 +101,9 @@ app || (app = {});
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
             $('#main-wrap').prepend( this.eventModal.render().el );
 
-            /*Forum Resources*/
-            // this.forumTitleView = new app.ForumTitleView();
-
-            this.forumCategoryList = new app.ForumCategoryList();
-            this.forumCreate = new app.ForumCreateView( {collection: this.forumCategoryList} );
-            this.forumListCategory = new app.ForumListCategoryView({
-                collection: this.forumCategoryList,
-                attributes: {
-                }
-            });
-            this.forumList = new app.ForumList();
-            this.forumResultsList = new app.ForumResultsView( {collection: this.forumList} );
-
             /*Wall Resources*/
             this.urlMetaDataModel = new app.UrlMetaDataModel();
             this.previewPost = new app.PreviewPostView( {model: this.urlMetaDataModel} );
-
-            this.wallPostList = new app.WallPostList();
-            this.wallPostCreate = new app.PostCreateView( {collection: this.wallPostList} );
 
             /*Mentoring Resources*/
             this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
@@ -179,8 +156,7 @@ app || (app = {});
             this.on('route', this.checkSection );
             // this.on('route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCreateProject route:getCallMain route:getCall route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
             /*handlers*/
-            this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
-            this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
+            this.on('route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
             this.on('route:getMarketPlaceMain route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain route:getEvaluationProjectsMain', this.filterMenu);
         },
 
@@ -207,7 +183,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.17|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.18|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -303,13 +279,6 @@ app || (app = {});
             $('.hide-fx-left-btn, .hide-fx-right-btn').toggleClass('on', this.isOpenedMenu);
         },
 
-        /*
-        * Fetch Tags of model
-        */
-        fetchTags: function () {
-            this.forumTagCloud.fetch();
-        },
-
         /**
         * Trigger Title
         */
@@ -340,51 +309,6 @@ app || (app = {});
                                    .parents('.has-dropdown')
                                        .find('> a').addClass('active');
             }
-        },
-
-        /**
-        * get themes most recent
-        */
-        getForumMain : function() {
-            this.forumListCategory.render();
-            this.forumCategoryList.fetch( {reset:true} );
-        },
-
-        /**
-        * get themes Category
-        * @param String category
-        */
-        getPostsCategory: function (category) {
-            this.forumListCategory.render();
-            this.forumCategoryList.trigger('pull', category);
-        },
-
-        /**
-        * get Theme Forum
-        * @param String category
-        * @param String forum
-        */
-        getForum: function (category, forum) {
-
-            this.modelForum = new app.ForumModel();
-
-            this.modelForum.url = function () {
-                return window.Misc.urlFull( Route.route('foro.categoria.tema', {category: category, theme: forum}) );
-            };
-
-            if ( this.forumView instanceof Backbone.View ){
-                this.forumView.stopListening();
-                this.forumView.undelegateEvents();
-            }
-
-            this.forumView = new app.ForumView( {model: this.modelForum} );
-        },
-
-        /**
-        * Init Main Wall
-        */
-        getWallMain: function () {
-            this.wallPostListView = new app.WallPostListView( {collection: this.wallPostList} );
         },
 
         /**

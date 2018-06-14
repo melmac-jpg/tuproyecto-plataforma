@@ -119,7 +119,7 @@ class FileController extends Controller {
 							// Local file
 							$input_file_path = sprintf('%s/temp/%s', public_path(), Input::get('file_name'));
 							if(!File::exists($input_file_path)) {
-								throw new \Exception('file crop is undefined');
+								throw new \Exception('file to crop did not found');
 							}
 							// open file a image resource
 							$img = Image::make($input_file_path);
@@ -138,7 +138,7 @@ class FileController extends Controller {
 							throw new \Exception('crop type is undefined');
 					}
 				}else{
-					throw new \Exception('file crop is undefined');
+					throw new \Exception('file to crop is undefined');
 				}
 
 				// crop image
@@ -147,7 +147,7 @@ class FileController extends Controller {
 					// now you are able to resize the instance
 					$img->resize(Input::get('targ_w'), Input::get('targ_h'));
 				}
-				$img->save($output_file_path, 100);
+				$img->save($output_file_path, 90);
 
 				// Upload File
 				$result = Adjunto::upload($output_file_path, $file_name, 'image');
@@ -213,7 +213,34 @@ class FileController extends Controller {
 			if (Request::hasFile('file')) {
 				try {
 					$file = Request::file('file');
-					$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+					$mimeType = $file->getMimeType();
+					list($fileType) = explode('/', $mimeType);
+					$file_name = $file->getClientOriginalName();
+					$file_path = $file->getRealPath();
+					$document_type = 'document';
+
+					// check out if is image for resize it
+					if($fileType === 'image') {
+						$file_path = sprintf('%s/temp/%s', public_path(), rand().'.jpg');
+						$file_name = rand().'.jpg';
+						$img = Image::make($file);
+						$document_type = 'image';
+
+						if(Input::has('targ_w') || Input::has('targ_h')) {
+							$img->resize(Input::get('targ_w'), Input::get('targ_h'), function($constraint) {
+								$constraint->aspectRatio();
+								$constraint->upsize();
+							});
+						}
+						$img->save($file_path, 85);
+					}
+
+					$result = Adjunto::upload($file_path, $file_name, $document_type);
+					if(is_object($result) && $result->success === true) {
+						if(File::exists($file_path)) {
+							File::delete($file_path);
+						}
+					}
 					return Response::json(['success' => true, 'file_path' => $result->file_path]);
 				} catch (\Exception $e) {
 					Log::error($e->getMessage());

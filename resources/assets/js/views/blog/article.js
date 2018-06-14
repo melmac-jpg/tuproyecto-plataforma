@@ -31,7 +31,7 @@ app || (app = {});
 			this.mostViewedArticlesList = new app.MostViewedArticlesList();
 			this.likeList = new window.app.LikeList();
 			this.$modalBase = $('#modal-base-material');
-			this.discussionBlogList = new app.DiscussionBlogList();
+			this.discussionList = new app.DiscussionList();
 			this.$modalImageCrop = $('#modal-image-article');
 			this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -99,11 +99,15 @@ app || (app = {});
 			}
 
 			// instance of discussion view
-			this.discussionListView = new app.ArticleDiscussionListView({
+			this.discussionListView = new app.DiscussionListView({
 				el: this.$wrapperDiscussion,
-				collection: this.discussionBlogList,
+				collection: this.discussionList,
 				parameters: {
-					'article': this.model.get('url_contenido')
+                    'formDiscussion': '#form-discussion-article',
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_contenido'),
+                        'codigo_modulo': window._tp.getModule('blog')
+                    }
 				}
 			});
 

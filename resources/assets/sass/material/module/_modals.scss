@@ -431,13 +431,15 @@ $modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-pa
 }
 
 // Styles modal jQuery.ui
-// ----------------------
+// ----------------------////////////////////----------------------////////////////////----------------------////////////////////----------------------////////////////////----------------------////////////////////----------------------////////////////////----------------------////////////////////
 .modal-basic-jq {
 	// position: fixed;
-	z-index: 1010;
+	z-index: 1005;
 	padding: 0px;
-	border-radius: 0px;
+	@include border-radius($global-radius);
 	border: none;
+
+
 
 	img.image-to-crop {
 		margin: 0 auto;
@@ -452,22 +454,35 @@ $modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-pa
 		}
 	}
 
-	.ui-dialog-titlebar{
-		border-radius: 0px;
-		border: none;
-		@extend %inst-bgcolor-body;
+	.ui-dialog-titlebar {
+		@include border-top-radius($reveal-radius);
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+    // @extend .content-header-panel;
+    background-color: $gray-light-alt;
+    padding: $reveal-modal-padding;
+		border-top: 0;
+		border-right: 0;
+		border-left: 0;
+    border-bottom: 1px solid $hr-border-color;
 
-		.ui-dialog-title{
-			@extend %inst-color-body;
-			font: {
-				family: $font-family-sanfrancisco;
-				size: rem-calc(14);
-				weight: 600;
-			}
-			text-transform: uppercase;
+		.ui-dialog-title {
+			margin: 0;
+      color: $modal-text-color;
+      font: {
+      	weight: $font-weight-bold;
+      }
+      text-align: center;
+      font-size: rem-calc(26);
+			font-family: "San Francisco";
+      width: auto;
+      display: block;
+      float: none;
 		}
 
-		.ui-dialog-titlebar-close{
+
+
+		.ui-dialog-titlebar-close {
 			background: transparent;
 			border-radius: 0px;
 			border: none;
@@ -487,6 +502,17 @@ $modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-pa
 					color: scale-color($color-alt-form, $lightness: 20%);
 				}
 			}
+
+			.ui-icon-closethick, .ui-icon {
+				background-image: none;
+			}
+		}
+	}
+
+	.ui-dialog-content {
+		input {
+			font-family: "San Francisco";
+			width: 100%;
 		}
 	}
 

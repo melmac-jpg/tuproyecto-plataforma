@@ -57,11 +57,11 @@
 											<% } %>
 
 											<div id="user-biography-container" class="editable-item">
-												<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="biography">
+												<div class="field-for-edit edit-field clearfix" data-edit-template="biography">
 													<ul class="inline-list-grid align-top">
 														<% if(biografia_usuario) { %>
 															<li>
-																<p class="block-text-medium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
+																<p class="user-bio-text"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
 															</li>
 														<% } %>
 														<li class="has-image">
@@ -177,6 +177,9 @@
 								<a href="#user-calendar" title="Calendario" class="get-calendar-user" aria-controls="user-calendar">Calendario</a>
 							</li>
 						<% } %>
+						<!-- <li class="tab-title  <%- tab=='mentor' ? 'active' : '' %>">
+							<a href="#user-mentor" title="Mentor" class="profile-user-mentor mdi mdi-teach mdi-16 white-text vcenter tab-icon-left" aria-controls="user-mentor">Mentor</a>
+						</li> -->
 					</ul>
 				</div>
 			</div>
@@ -194,11 +197,18 @@
 							<div class="small-12 columns">
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-											<div id="user-basic-container" class="editable-item clearfix">
+										<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+
+											<div id="" class="editable-item clearfix">
 												<h4 class="title-panel text-left">
-													<span class="field-text">Datos</span>
-													<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
+													<ul class="inline-list-grid align-top no-bullet">
+														<li class="field-text">Datos</li>
+														<li class="has-image">
+															<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic">
+																<i class="mdi mdi-pencil"></i>
+															</button>
+														</li>
+													</ul>
 												</h4>
 											</div>
 											<ul class="data-basic-profile mobile-block-grid-1 small-block-grid-1 tablet-block-grid-2">
@@ -283,12 +293,26 @@
 								<% if ( (!_.isUndefined(experiencia_usuario) && !_.isNull(experiencia_usuario) && experiencia_usuario.length) || owner ) { %>
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-												<div id="user-experience-container" class="editable-item" >
+											<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-experience-container" class="editable-item clearfix">
+
 													<h4 class="title-panel text-left">
-														<span class="field-text">Experiencia</span>
-														<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
+														<ul class="inline-list-grid align-top no-bullet">
+															<li class="field-text">Experiencia</li>
+															<li class="has-image">
+																<button class="edit-field-button edit-field right" data-edit-template="experience">
+																	<i class="mdi mdi-pencil"></i>
+																</button>
+															</li>
+														</ul>
 													</h4>
+
+													{{-- <h4 class="title-panel text-left">
+														<span class="field-text">Experiencia</span>
+														<button class="edit-field-button right edit-field" data-edit-template="experience">
+														<i class="mdi mdi-pencil"></i>
+														</button>
+													</h4> --}}
 													<div class="content-experience-profile field-for-edit edit-field clearfix wrap-text" data-edit-template="experience">
 														<div class="text-md"><%= experiencia_usuario %></div>
 													</div>
@@ -304,12 +328,22 @@
 								@if (Auth::check())
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-												<div id="user-education-container" class="editable-item">
+											<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-education-container" class="editable-item clearfix">
 													<h4 class="title-panel text-left">
+														<ul class="inline-list-grid align-top no-bullet">
+															<li class="field-text">Educación</li>
+															<li class="has-image">
+																<button class="edit-field-button edit-field right" data-edit-template="education">
+																	<i class="mdi mdi-pencil"></i>
+																</button>
+															</li>
+														</ul>
+													</h4>
+													{{-- <h4 class="title-panel text-left">
 														<span class="field-text">Educación</span>
 														<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
-													</h4>
+													</h4> --}}
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -323,12 +357,22 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-												<div id="user-reasons-container" class="editable-item">
+											<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-reasons-container" class="editable-item clearfix">
 													<h4 class="title-panel text-left">
+														<ul class="inline-list-grid align-top no-bullet">
+															<li class="field-text">Razones</li>
+															<li class="has-image">
+																<button class="edit-field-button edit-field right" data-edit-template="reasons">
+																	<i class="mdi mdi-pencil"></i>
+																</button>
+															</li>
+														</ul>
+													</h4>
+													{{-- <h4 class="title-panel text-left">
 														<span class="field-text">Razones</span>
 														<button class="edit-field-button right edit-field" data-edit-template="reasons"><i class="mdi mdi-pencil"></i></button>
-													</h4>
+													</h4> --}}
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -343,12 +387,22 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-												<div id="user-specialities-container" class="editable-item" >
+											<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-specialities-container" class="editable-item clearfix">
 													<h4 class="title-panel text-left">
+														<ul class="inline-list-grid align-top no-bullet">
+															<li class="field-text">Especialidades</li>
+															<li class="has-image">
+																<button class="edit-field-button edit-field right" data-edit-template="specialities">
+																	<i class="mdi mdi-pencil"></i>
+																</button>
+															</li>
+														</ul>
+													</h4>
+													{{-- <h4 class="title-panel text-left">
 														<span class="field-text">Especialidades</span>
 														<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
-													</h4>
+													</h4> --}}
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -362,12 +416,22 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
-												<div id="user-interests-container" class="editable-item">
+											<div class="panel-info radius-tablet-up with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-interests-container" class="editable-item clearfix">
 													<h4 class="title-panel text-left">
+														<ul class="inline-list-grid align-top no-bullet">
+															<li class="field-text">Sectores económicos de interés</li>
+															<li class="has-image">
+																<button class="edit-field-button edit-field right" data-edit-template="interests">
+																	<i class="mdi mdi-pencil"></i>
+																</button>
+															</li>
+														</ul>
+													</h4>
+													{{-- <h4 class="title-panel text-left">
 														<span class="field-text">Sectores económicos de interés</span>
 														<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-													</h4>
+													</h4> --}}
 													<div class="field-editing content-form-editing">
 														{{-- Render template edit form--}}
 													</div>
@@ -411,114 +475,6 @@
 								</div>
 							</div>
 						</div>
-
-					</div>
-
-					{{-- Content user contacts --}}
-					<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
-
-						<% if(owner) { %>
-						<div id="pending-users-confirm">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info radius with-title content-requests-contacts">
-											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
-											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
-												{{-- Render contact list --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<% } %>
-
-						<div id="contacts-users-friendship">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info radius with-title ">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Red de contactos</span>
-												<a href="<%- window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
-											</h5>
-											<div class="section-events-filter">
-												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
-													<div class="row">
-														<div class="small-4 columns input-field">
-															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Selecciona una ciudad", 'placeholder' => "Selecciona una ciudad"] )!!}
-															<label>Ciudad:</label>
-														</div>
-														<div class="small-4 columns input-field">
-															{!! Form::text('username', null,
-																array(
-																	'id' => 'username',
-																	'pattern' => '^(.){2,}[^\s]*',
-																	'class' => 'validate'
-																))
-															!!}
-															<label for="username">Escribe un nombre</label>
-														</div>
-													</div>
-												{!! Form::close() !!}
-												</a>
-											</div>
-											@include('public.noresults', ['message' => 'No hay contactos'])
-											<ul id="user-network-wrap" class="tablet-block-grid-2">
-												{{-- Render contacs list --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					{{-- Content user Messages --}}
-					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
-						<div class="row">
-							<div class="small-12 columns">
-								<div id="wrapper-messages-profile" class="panel-info radius with-title ">
-									<h5 class="title-panel text-left">Tus mensajes</h5>
-
-									{{-- messages lists --}}
-									<div id="container-messages-profile">
-											<div class="row collapse">
-												<div class="small-4 columns">
-													<div id="content-users-message" class="scroll-general-v">
-														@include('public.noresults', ['message' => 'No hay mensajes'])
-														<ul id="user-message-wrap" class="list-separator no-bullet">
-															{{-- Render contacs list --}}
-													</ul>
-												</div>
-											</div>
-											<div class="small-8 columns">
-												<div id="user-discussion-message-wrap">
-													{{-- Render contacs list --}}
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					{{-- Content user calendar --}}
-					<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
-						<div class="row">
-							<div class="small-12 columns">
-								{{-- <div class="row">
-									<div class="small-12 medium-6 columns">
-										<select id="chosen-calendar" class="chosen-select" data-placeholder="Seleccione calendario...">
-											<option value=""></option>
-										</select>
-									</div>
-								</div> --}}
-								<div id="calendar-user" class="calendar-user"></div>
-							</div>
-						</div>
 					</div>
 
 					{{-- Content user product --}}
@@ -551,6 +507,377 @@
 						</div>
 					</div>
 
+					{{-- Content user contacts --}}
+					<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
+						<div id="contacts-users-friendship">
+							<div class="row">
+
+
+								<div class="mobile-12 medium-4 medium-push-8 large-3 large-push-9 columns">
+									<div id="pending-contacts-wrap">
+										<div class="panel-info radius-tablet-up with-title content-requests-contacts">
+											<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+												<span class="left">Solicitudes de contacto</span>
+												<i class="mdi mdi-human-greeting mdi-18 gray-light vcenter"></i>
+											</h6>
+											<% if(owner) { %>
+											<div id="pending-users-confirm">
+												@include('public.noresults', ['message' => 'No tienes solicitudes de contacto'])
+												<ul id="pending-friendship-wrap" class="no-bullet">
+													{{-- Render contact list --}}
+												</ul>
+											</div>
+											<% } %>
+										</div>
+									</div>
+								</div>
+
+
+								<div class="mobile-12 medium-8 medium-pull-4 large-9 large-pull-3 xlarge-3 xlarge-pull-3 columns">
+									<div class="panel-info radius-tablet-up with-title search-contacts-wrap">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Filtros</span>
+											<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+										</h6>
+										<div class="section-events-filter">
+											{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+												<div>
+													<div class="input-field">
+														{!! Form::text('username', null,
+															array(
+																'id' => 'username',
+																'pattern' => '^(.){2,}[^\s]*',
+																'class' => 'validate',
+																'placeholder' => 'Busca un contacto'
+															))
+														!!}
+														<i class="right mdi mdi-magnify mdi-21 vcenter item-label search-contacts-input-icon"></i>
+													</div>
+													<div class="input-field">
+														{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Selecciona una ciudad", 'placeholder' => "Selecciona una ciudad"] )!!}
+													</div>
+												</div>
+											{!! Form::close() !!}
+											</a>
+										</div>
+										<a href="<%- window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="text-xmd">Buscar más contactos</a>
+									</div>
+								</div>
+
+
+								<div class="mobile-12 medium-8 medium-pull-4 large-9 large-pull-3 xlarge-6 xlarge-pull-3 columns">
+									<div class="panel-info radius-tablet-up with-title">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Contactos</span>
+											<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
+										</h6>
+										@include('public.noresults', ['message' => 'No hay contactos'])
+										<ul id="user-network-wrap" class="tablet-block-grid-2 no-bullet">
+													{{-- Render contacs list --}}
+										</ul>
+									</div>
+								</div>
+
+
+							</div>
+						</div>
+					</div>
+
+					{{-- Content user calendar --}}
+					<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="calendar-user" class="calendar-user"></div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content user mentor --}}
+					<div class="content <%- tab=='mentor' ? 'active' : '' %>" id="user-mentor">
+						<div id="profile-user-mentor">
+							<div class="row">
+
+
+								{{-- <div class="mobile-12 columns">
+									<div class="panel-content radius-tablet-up">
+										Aún no eres mentor <a href="">(conviértete en mentor y obtén beneficios ayudando a otros a lograr sus objetivos, haz clic aquí)</a>
+									</div>
+								</div>
+								<div class="mobile-12 columns">
+									<div class="panel-info radius-tablet-up with-title user-mentor-become-request">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Solicitud enviada</span>
+											{{-- <i class="mdi mdi-clock mdi-18 gray-light vcenter"></i>
+										</h6>
+
+										<ul class="inline-list-grid align-top no-bullet">
+											<li class="has-image">
+												<i class="mdi mdi-clock-outline mdi-24 vtop icon-circle gutter-right item-label gray-light"></i>
+											</li>
+
+											<li>
+												<ul class="becoming-mentor-actions">
+													<li>Espera a que tu solicitud de mentor sea aceptada</li>
+													<li class="text-xsm light-text">hace 2 meses</li>
+													<li class="mentor-request-action">
+														<a href="" class="btn-friendship button button-outline xtiny btn-lowerc radius"><i class="icon-btn mdi mdi-close mdi-16 vcenter"></i>Cancelar solictud</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</div> --}}
+
+
+								<div class="mobile-12 medium-12 xlarge-3 columns">
+									<div id="mentor-active-process" class="panel-info radius-tablet-up with-title">
+
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Tienes 1 proceso activos</span>
+											<i class="mdi mdi-cogs mdi-18 gray-light vcenter"></i>
+										</h6>
+
+										<div class="content-data-list">
+											@include('public.noresults', ['message' => 'No tienes procesos activos'])
+
+											<ul class="no-bullet">
+
+												<li class="card-data-info separator">
+													<div class="row valign-middle">
+														<div class="small-12 columns">
+															<ul class="inline-list-grid card-data-item align-top no-bullet">
+																<li class="has-image">
+																	<a href="" class="post-avatar" title="<%- nombre_usuario %>">
+																		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" class="rounded-img size35">
+																	</a>
+																</li>
+																<li>
+																	<a href="" title="" class="name-mentor-process text-sm">
+																		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+																	</a>
+																	<span class="text-xsm process-time">Hace 3 horas</span>
+																</li>
+
+																<li>
+																	<ul class="align-top no-bullet card-options-button">
+																		<li class="tablet-text-right">
+																			<a class="action-mentoring-process" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-18 vcenter icon-circle item-label"></i></a>
+																		</li>
+																	</ul>
+																</li>
+															</ul>
+														</div>
+													</div>
+
+
+
+												</li>
+
+												{{-- <li class="card-data-info separator">
+													<ul class="inline-list-grid card-data-item align-top no-bullet">
+														<li class="has-image">
+															<a href="" class="post-avatar" title="<%- nombre_usuario %>">
+																<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" class="rounded-img size35">
+															</a>
+														</li>
+														<li>
+															<a href="" title="" class="name-mentor-process text-sm">
+																<p>Vivamus convallis augue non.</p>
+															</a>
+															<span class="text-xsm process-time">Hace 12 horas</span>
+														</li>
+														<li>
+															<ul class="align-top no-bullet card-options-button">
+																<li class="tablet-text-right">
+																	<a class="action-mentoring-process" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-18 vcenter icon-circle item-label"></i></a>
+																</li>
+															</ul>
+														</li>
+													</ul>
+												</li> --}}
+
+											</ul>
+										</div>
+
+									</div>
+								</div>
+
+
+								<div class="mobile-12 tablet-5 tablet-push-7 medium-4 medium-push-8 xlarge-3 xlarge-push-6 columns">
+
+									<div id="mentoring-process-requests" class="panel-info radius-tablet-up with-title">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Solicitudes de mentoría</span>
+											<i class="mdi mdi-teach mdi-18 gray-light vcenter"></i>
+										</h6>
+										<div>
+											<p class="light-text text-sm">Aún no tienes solicitudes de mentorías, <a class="lighter-text" href="">prueba buscar proyectos que podrían necesitar tu ayuda</a></p>
+										</div>
+									</div>
+
+									<div id="mentoring-process-requests" class="panel-info radius-tablet-up with-title">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Solicitudes de mentoría</span>
+											<i class="mdi mdi-teach mdi-18 gray-light vcenter"></i>
+										</h6>
+										<div class="mentoring-process-request-item">
+											<ul class="no-bullet">
+												<li class="card-data-info separator">
+													<div class="row valign-middle">
+														<div class="small-12 columns">
+															<ul class="inline-list-grid card-data-item align-top no-bullet">
+																<li class="has-image">
+																	<a href="" class="post-avatar" title="<%- nombre_usuario %>">
+																		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" class="rounded-img size35">
+																	</a>
+																</li>
+																<li>
+																	<a href="" title="" class="text-sm request-user-name">
+																		<p>Nombre usuario</p>
+																	</a>
+																	<p class="light-text text-sm request-issue">Fusce imperdiet posuere turpis vel sagittis. Vivamus viverra finibus quam, eget auctor nu...</p>
+																	<span class="text-xsm request-time">Hace 3 horas</span>
+																</li>
+																<li>
+																	<ul class="align-top no-bullet card-options-button">
+																		<li class="tablet-text-right">
+																			<a class="action-mentoring-process" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-dots-vertical mdi-18 vcenter icon-circle item-label"></i></a>
+																		</li>
+																	</ul>
+																</li>
+															</ul>
+														</div>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+
+									<div class="panel-info radius-tablet-up with-title mentor-profile-improve">
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+											<span class="left">Completa tu perfil mentor</span>
+											<i class="mdi mdi-chart-donut mdi-18 gray-light vcenter"></i>
+										</h6>
+										<div class="user-mentoring-process-item">
+											<ul class="inline-list-grid user-mentoring-process-card align-top">
+												<li class="has-image">
+													<i class="mdi mdi-paperclip mdi-18 gray-light vcenter"></i>
+												</li>
+												<li>
+													<a class="text-sm" href="">Adjunta tu hoja de vida</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+
+
+								{{-- mentor skills --}}
+								<div class="mobile-12 tablet-7 tablet-pull-5 medium-8 medium-pull-4 xlarge-6 xlarge-pull-3 columns">
+									<div class="panel-info radius-tablet-up with-title editable mentor-skills">
+
+										<div class="mentor-skills-content-item">
+											<div id="" class="editable-item clearfix">
+												<h4 class="title-panel text-left">
+													<ul class="inline-list-grid align-top no-bullet">
+														<li>En qué puedo ayudar</li>
+														<li class="has-image">
+															<button class="edit-field-button edit-field right">
+																<i class="mdi mdi-pencil"></i>
+															</button>
+														</li>
+													</ul>
+												</h4>
+											</div>
+
+											<ul class="user-mentor-content-list  mobile-block-grid-1 small-block-grid-1 tablet-block-grid-1">
+												<li class="text-xmd">
+													· Acceso a contenidos e información sobre emprendimiento.
+												</li>
+												<li class="text-xmd">
+													· Encontrar opciones de capacitación.
+												</li>
+												<li class="text-xmd">
+													· Asesoría en la creación de un plan de negocios.
+												</li>
+												<li class="text-xmd">
+													· Conocer programas y organizaciones de ayuda al emprendedor.
+												</li>
+											</ul>
+										</div>
+
+										<hr>
+
+										<div class="mentor-skills-content-item">
+											<div id="" class="editable-item clearfix">
+												<h4 class="title-panel text-left">
+													<ul class="inline-list-grid align-top no-bullet">
+														<li>Especialidades (áreas de experiencia)</li>
+														<li class="has-image">
+															<button class="edit-field-button edit-field right">
+																<i class="mdi mdi-pencil"></i>
+															</button>
+														</li>
+													</ul>
+												</h4>
+											</div>
+
+											<ul class="user-mentor-content-list  mobile-block-grid-1 small-block-grid-1 tablet-block-grid-1">
+												<li class="text-xmd">
+													· Acceso a contenidos e información sobre emprendimiento.
+												</li>
+												<li class="text-xmd">
+													· Encontrar opciones de capacitación.
+												</li>
+												<li class="text-xmd">
+													· Asesoría en la creación de un plan de negocios.
+												</li>
+												<li class="text-xmd">
+													· Conocer programas y organizaciones de ayuda al emprendedor.
+												</li>
+											</ul>
+										</div>
+
+										<hr>
+
+										<div class="mentor-skills-content-item">
+											<div id="" class="editable-item clearfix">
+												<h4 class="title-panel text-left">
+													<ul class="inline-list-grid align-top no-bullet">
+														<li>Mi experiencia</li>
+														<li class="has-image">
+															<button class="edit-field-button edit-field right">
+																<i class="mdi mdi-pencil"></i>
+															</button>
+														</li>
+													</ul>
+												</h4>
+											</div>
+
+											<ul class="user-mentor-content-list  mobile-block-grid-1 small-block-grid-1 tablet-block-grid-1">
+												<li class="text-xmd">
+													· Acceso a contenidos e información sobre emprendimiento.
+												</li>
+												<li class="text-xmd">
+													· Encontrar opciones de capacitación.
+												</li>
+												<li class="text-xmd">
+													· Asesoría en la creación de un plan de negocios.
+												</li>
+												<li class="text-xmd">
+													· Conocer programas y organizaciones de ayuda al emprendedor.
+												</li>
+											</ul>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
 					{{-- Content user preferences --}}
 					<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
 						<div class="small-12 columns">
@@ -574,42 +901,6 @@
 						</div>
 					</div>
 
-					{{-- Content user teams --}}
-					<!-- <div class="content content-data-list <%- tab=='grupos' ? 'active' : '' %>" id="user-teams">
-						<div class="row collapse">
-							<div class="small-12 columns wrap-pagination">
-								{{-- Render Pagination--}}
-							</div>
-						</div>
-						<ul class="small-block-grid-2 medium-block-grid-3 browse-list-data browse-list-teams">
-							{{-- Render team list --}}
-						</ul>
-						@include('public.noresults')
-					</div> -->
-
-					{{-- Content user surveys --}}
-					<!-- <div class="content content-surveys-list <%- tab=='encuestas' ? 'active' : '' %>" id="user-surveys">
-						<div class="row">
-							<div class="small-12 columns">
-								<div class="row collapse">
-									<div class="small-12 columns wrap-pagination">
-										{{-- Render Pagination--}}
-									</div>
-								</div>
-								<div id="content-surveys-list" class="content-data-list">
-									@include('public.noresults')
-									<ul class="small-block-grid-1 browse-list-piece browse-list-surveys">
-										{{-- Render team list --}}
-									</ul>
-								</div>
-								<div class="row collapse">
-									<div class="small-12 columns wrap-pagination">
-										{{-- Render Pagination--}}
-									</div>
-								</div>
-							</div>
-						</div>
-					</div> -->
 					@endif
 
 				</div>
@@ -728,38 +1019,36 @@
 <script type="text/template" id="user-network-item-tpl">
 	@if (Auth::check())
 		<div class="user-network-item">
-			<div class="row collapse">
+
+			<div class="row valign-middle">
 				<div class="small-12 columns">
-					<ul class="inline-list-grid network-user-card align-top">
+					<ul class="inline-list-grid card-data-item network-user-card align-center no-bullet">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
 							</a>
+
 						</li>
 						<li>
-							<ul class="no-bullet">
-								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- nombre_usuario %>
-									</a>
-								</li>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-sm">
+								<%- nombre_usuario%>
+							</a>
+							<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
+							<p class="light-text text-xsm">
+									<span><%- profesion_usuario %></span>
+							</p>
+							<% } %>
+						</li>
+						<li>
+							<ul id="buttons-contact-friendship" class="align-top no-bullet card-options-button">
+								{{-- Render buttoms follows --}}
 							</ul>
 						</li>
 					</ul>
-					<ul id="buttons-contact-friendship" class="stages-friendship-user">
-						{{-- Render buttoms follows --}}
-					</ul>
 				</div>
 			</div>
+
+
 		</div>
 	@endif
 </script>
@@ -767,40 +1056,44 @@
 {{-- Pending Friendship template --}}
 <script type="text/template" id="pending-friendship-item-tpl">
 	@if (Auth::check())
-		<div class="row valign-middle">
-			<div class="small-8 columns">
-				<ul class="inline-list-grid pending-user-card align-top no-bullet">
-					<li class="has-image">
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-						</a>
-					</li>
-					<li>
-						<ul class="no-bullet">
-							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-									<%- nombre_usuario%>
-								</a>
-							</li>
-							<li>
-								<span class="light-text text-sm">
-									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-									<% } %>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-									</a>
-								</span>
-							</li>
-						</ul>
-					</li>
-				</ul>
-			</div>
-			<div class="small-4 columns">
-				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right no-bullet">
-					{{-- Render buttoms follows --}}
-				</ul>
+
+		<div class="pending-friendship-item">
+			<div class="row valign-middle">
+				<div class="small-12 columns">
+
+
+					<ul class="inline-list-grid card-data-item align-center no-bullet">
+						<li class="has-image">
+
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+							</a>
+
+						</li>
+						<li>
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-sm">
+								<%- nombre_usuario%>
+							</a>
+							<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
+							<p class="light-text text-xsm">
+
+									<span><%- profesion_usuario %></span>
+							</p>
+							<% } %>
+						</li>
+
+						<li>
+							<ul id="buttons-contact-pending-friendship" class="{{-- stages-friendship-user --}} align-top no-bullet card-options-button">
+								{{-- Render buttoms follows --}}
+							</ul>
+						</li>
+					</ul>
+
+
+				</div>
 			</div>
 		</div>
+
 	@endif
 </script>
 
@@ -810,13 +1103,13 @@
 	<div id="content-user-results-search">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<div id="" class="panel-info radius with-title content-contacts-list content-data-list block-filters-choice">
+				<div id="" class="panel-info radius-tablet-up with-title content-contacts-list content-data-list block-filters-choice">
 					<h5 class="title-panel text-left">Filtros de usuario</h5>
 					<div class="section-events-filter">
 						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 							<div class="row">
 								<div class="small-12 columns">
-									<label>Ciudad:</label>
+
 									<select name="city" class="browser-default choice-select change-choice" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCitiesList() as $key => $value)
@@ -826,11 +1119,11 @@
 								</div>
 								<div class="small-12 columns input-field">
 									<input type="text" name="user" id="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
-									<label for="user">Nombre de usuario:</label>
+
 								</div>
 								<div class="small-12 columns input-field">
 									<input type="text" name="nickname" id="nickname" value="<%- dataFilter.nickname %>" placeholder="Escribe un nickname" class="keyup-search" pattern="^(.){2,}[^\s]*">
-									<label for="nickname">Nickname de usuario:</label>
+
 								</div>
 							</div>
 						{!! Form::close() !!}
@@ -838,7 +1131,7 @@
 				</div>
 			</div>
 			<div class="tablet-9 columns">
-				<div id="list-result-users" class="panel-info radius with-title content-data-list">
+				<div id="list-result-users" class="panel-info radius-tablet-up with-title content-data-list">
 					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet">
@@ -855,7 +1148,7 @@
 <script type="text/template" id="find-friends-tpl">
 	@if (Auth::check())
 		<div class="row valign-middle">
-			<div class="small-9 columns">
+			<div class="small-12 columns">
 				<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -879,12 +1172,10 @@
 								</span>
 							</li>
 						</ul>
+						<ul id="buttons-connect-friendship" class="stages-friendship-user no-bullet">
+							{{-- Render buttons follows --}}
+						</ul>
 					</li>
-				</ul>
-			</div>
-			<div class="small-3 columns">
-				<ul id="buttons-connect-friendship" class="stages-friendship-user right no-bullet">
-					{{-- Render buttons follows --}}
 				</ul>
 			</div>
 		</div>

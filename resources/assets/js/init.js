@@ -45,6 +45,7 @@ var app = app || {};
             // this.validateFormForEdit();
             this.autoOpenModal();
             this.noCloseModal();
+            this.noScrollModal();
             this.initModalForm();
             this.configModalJq();
             // this.linkShowMore();
@@ -759,7 +760,7 @@ var app = app || {};
                 monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
 
             if( moment !== undefined && moment !== null ){
-                moment.locale('es', {
+                moment.updateLocale('es', {
                     months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
                     monthsShort : function (m, format) {
                         if (/-MMM-/.test(format)) {
@@ -1203,6 +1204,30 @@ var app = app || {};
         },
 
         /**
+        * doesn't allow scroll to window, when modal is open
+        */
+        noScrollModal: function () {
+            var selector = '[data-reveal][data-noscroll]';
+
+            var noScrolling = function(event) {
+                if(event.namespace != 'fndtn.reveal') return;
+
+                document.body.style.overflow = 'hidden';
+            }
+            var scrolling = function(event) {
+                if(event.namespace != 'fndtn.reveal') return;
+
+                document.body.style.overflow = 'auto';
+            }
+
+            $(document).off('open.fndtn.reveal', selector, noScrolling);
+            $(document).on('open.fndtn.reveal', selector, noScrolling);
+
+            $(document).off('closed.fndtn.reveal', selector, scrolling);
+            $(document).on('closed.fndtn.reveal', selector, scrolling);
+        },
+
+        /**
         * Init settings forms modal
         */
         initModalForm: function  () {
@@ -1495,7 +1520,15 @@ var app = app || {};
                                      .siblings('.content').removeClass('active');
                     }
                 }
+            });
 
+            $('[data-tab].table-of-contents').off('toggled');
+            $('[data-tab].table-of-contents').on('toggled', function(event, tab) {
+                var $elTab = $(event.currentTarget),
+                    $linkActive = $elTab.find('dd.active a, .tab-title.active a');
+
+                $elTab.find('dd a, .tab-title a').removeClass('active');
+                $linkActive.addClass('active');
             });
 
             // event close tabs

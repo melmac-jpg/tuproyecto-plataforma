@@ -284,7 +284,7 @@ $hr-margin: rem-calc(20);
 
 // We use these to style lists
 // $list-font-family: $paragraph-font-family;
-// $list-font-size: $paragraph-font-size;
+$list-font-size: 1em; // $paragraph-font-size;
 // $list-line-height: $paragraph-line-height;
 $list-margin-bottom: 0;//$paragraph-margin-bottom;
 // $list-style-position: outside;
@@ -299,7 +299,7 @@ $list-nested-margin: 1rem; // rem-calc(20);
 // We use these to style blockquotes
 // $blockquote-font-color: scale-color($header-font-color, $lightness: 35%);
 // $blockquote-padding: rem-calc(9 20 0 19);
-// $blockquote-border: 1px solid $gainsboro;
+$blockquote-border: 2px solid $gainsboro;
 // $blockquote-cite-font-size: rem-calc(13);
 // $blockquote-cite-font-color: scale-color($header-font-color, $lightness: 23%);
 // $blockquote-cite-link-color: $blockquote-cite-font-color;
@@ -908,7 +908,7 @@ $tabbar-menu-icon-color: $monsoon;
 // $off-canvas-overlay-background-hover: rgba($white, 0.05);
 
 // Transition Variables
-// $menu-slide: "transform 500ms ease";
+$menu-slide: "transform 300ms ease";
 
 // 19. Orbit
 // - - - - - - - - - - - - - - - - - - - - - - - - -

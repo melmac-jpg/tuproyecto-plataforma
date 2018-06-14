@@ -108,32 +108,48 @@ app || (app = {});
             var _this = this;
 
             var toRenderView = {
-                'infobasic' : function() {
-                    _this.renderViewToEdit('infobasic', {
-                        parameters: {
-                            'dropdown': _this.editForms['infobasic'].renderTo
-                        }
-                    });
-                },
-                'summary' : function() {
-                    _this.renderViewToEdit('summary');
-                },
-                infolocation: function () {
-                	_this.renderViewToEdit('infolocation');
-                },
-                'infoclassification' : function() {
-                    _this.renderViewToEdit('infoclassification', {
-                        parameters: {
-                            'dropdown': _this.editForms['infoclassification'].renderTo
-                        }
-                    });
-                },
+                // 'infobasic' : function() {
+                //     _this.renderViewToEdit('infobasic', {
+                //         parameters: {
+                //             'dropdown': _this.editForms['infobasic'].renderTo
+                //         }
+                //     });
+                // },
+                // 'summary' : function() {
+                //     _this.renderViewToEdit('summary');
+                // },
+                // infolocation: function () {
+                // 	_this.renderViewToEdit('infolocation');
+                // },
+                // 'infoclassification' : function() {
+                //     _this.renderViewToEdit('infoclassification', {
+                //         parameters: {
+                //             'dropdown': _this.editForms['infoclassification'].renderTo
+                //         }
+                //     });
+                // },
                 'infodescription' : function() {
                     _this.renderViewToEdit('infodescription', {
                         parameters: {
                             'dropdown': _this.editForms['infodescription'].renderTo
                         }
                     });
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                       content: _this.model,
+                       formCreate: nameForm,
+                       value: _this.model.get('descripcion_producto'),
+                       name: "descripcion_producto",
+                       options: {
+                           placeholder: 'Ingresa una descripción',
+                           toolbar: [
+                               ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                               ['para', ['ul', 'ol', 'paragraph', 'height']],
+                               ['insert', ['link']]
+                           ]
+                       }
+                    }, null), document.getElementById('form-product-editor'));
                 },
                 'default' : function() {
                     //

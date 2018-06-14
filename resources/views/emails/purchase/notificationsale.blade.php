@@ -22,6 +22,8 @@
 		<span class="dark-text text-lg">{{{ $_shipping }}}</span>
 
 		<h3 class="clean-header sky-blue-text">Comprador</h3>
+		<span class="dark-text text-lg">{{{ $_name_entity_user_action }}}</span>
+		<br>
 		<span class="dark-text text-lg">{{{ $_name_user_action }}}</span>
 		<br>
 		<span class="dark-text text-lg">{{{ $_email_purchaser }}}</span>

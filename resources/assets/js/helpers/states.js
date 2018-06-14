@@ -45,9 +45,11 @@
                     'learn': 24,
                     'marketplace': 25,
                     'calls': 26,
+                    'discussion': 27,
                     'register': 29,
-                    'discussion': 30,
-                    'comment': 31
+                    'comment': 31,
+                    'agreements': 52,
+                    'phases': 53
                 };
 
                 return moduleTypes[module];
@@ -239,7 +241,8 @@
                 'general': 1,
                 'friendship': 2,
                 'like': 3,
-                'favorite': 4
+                'favorite': 4,
+                'discussion': 5
             },
 
             getTypePayment: {
@@ -342,7 +345,7 @@
         });
     }
     else if (typeof module === 'object' && module.exports){
-        module.exports = _tp;
+        module.exports = exports.default = _tp;
     }
     else {
         window._tp = _tp;

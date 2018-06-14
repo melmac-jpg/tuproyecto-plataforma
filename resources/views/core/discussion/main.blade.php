@@ -15,14 +15,14 @@
 
 							<div class="detail-content-discussion panel-content radius">
 								<label class="label single text-md lighter-text gray-dark-text">
-									Esta discusión se generó en: <a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="" class="inst-color-secondary"><i class=""></i><%- origin.nombre_origen %></a>
+									Esta discusión se generó en: <a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="<%- origin.titulo_origen %>" class="inst-color-secondary"><i class=""></i><%- origin.nombre_origen %></a>
 								</label>
 
 								<div class="info-detail-discussion">
 									<ul class="inline-list-grid align-top">
 										<% if(origin.imagen_origen) { %>
 											<li class="has-image">
-												<a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="">
+												<a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="<%- origin.titulo_origen %>">
 													<img src="<%- origin.imagen_origen %>" alt="<%- origin.titulo_origen %>" class="image-info-discussion">
 												</a>
 											</li>
@@ -32,7 +32,7 @@
 												<% if( origin.titulo_origen && origin.titulo_origen.length ) { %>
 													<h6 class="bold-header gray-dark-text"> <%- origin.titulo_origen %></h6>
 												<% } %>
-												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%- origin.texto_origen %></p>
+												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%= origin.texto_origen %></p>
 											</div>
 										</li>
 									</ul>

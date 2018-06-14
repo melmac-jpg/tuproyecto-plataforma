@@ -4,7 +4,37 @@
 
 	// contacts search
 	#content-user-results-search {
-		margin-top: rem-calc(20);
+		@include margin-item-top;
+
+		#friends-wrap {
+			> li {
+				&:first-child {
+					border-top: 1px solid $gris;
+				}
+			}
+
+			.filter-result-user-card {
+				> li {
+					position: relative;
+
+					#buttons-connect-friendship {
+						margin: {
+							top: rem-calc(8);
+							bottom: rem-calc(5);
+						}
+						display: inline;
+						width: auto;
+
+						@media #{$tablet-up} {
+							position: absolute;
+							right: 0;
+							top: 50%;
+							margin-top: rem-calc(-14);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	// header profile
@@ -31,14 +61,6 @@
 		}
 
 		.profile-info-detail {
-
-			// span {
-			// 	// line-height: 1;
-			// 	vertical-align: middle;
-			// 	font: {
-			// 		weight: $font-weight-normal;
-			// 	}
-			// }
 
 			.name-user-profile {
 				margin: 0;
@@ -72,11 +94,42 @@
 				color: $sky-blue;
 			}
 
-			.content-description-profile {
+			.user-bio-text {
 				p {
+					font-size: rem-calc(15);
 					margin: {
 						top: rem-calc(7);
 						bottom: rem-calc(20);
+					}
+				}
+			}
+
+			.profile-info-container {
+				@media #{$mobile-only}, #{$small-only} {
+					#user-name-container, #user-location-container {
+						margin-bottom: rem-calc(8);
+					}
+
+					#user-sector-container {
+						margin-bottom: rem-calc(11);
+					}
+				}
+
+				@media #{$mobile-only} {
+					.name-user-profile {
+						font-size: rem-calc(18);
+					}
+
+					.nickname-user-profile, .text-location {
+						font-size: rem-calc(13);
+					}
+
+					.sector-user-profile {
+						font-size: rem-calc(13);
+					}
+
+					.user-bio-text {
+						font-size: rem-calc(13);
 					}
 				}
 			}
@@ -142,34 +195,151 @@
 		}
 	}
 
-	// content profile
+	// general user profile content styles
 	#user-profile-content {
 
-		#user-data, #user-contacts, #user-calendar, #user-preferences {
+		a, a > p {
+			font-weight: 600;
+		}
+
+		.card-user-info, .card-data-info {
+			&:hover {
+				background-color: transparent;
+			}
+
+			padding: {
+				top: rem-calc(15);
+				bottom: rem-calc(15);
+			}
+
+			&.separator {
+				border-bottom-color: $gris;
+
+				&:first-of-type {
+					border-top: 1px solid $gris;
+				}
+
+				&:last-of-type {
+					border-bottom: 1px solid $gris;
+				}
+			}
+		}
+
+		#user-data, #user-contacts, #user-calendar, #user-preferences, #user-mentor {
 			@include margin-item-top;
 		}
 
-		.content-data-list {
-			ul.browse-list-mask {
+		.editable-item {
+			.title-panel {
+				padding-top: rem-calc(20);
+				margin-bottom: rem-calc(20);
+			}
+		}
 
-		  	@media #{$mobile-only}, #{$small-only} {
+
+
+		@media #{$mobile-only}, #{$small-only} {
+
+			.content-data-list {
+				ul.browse-list-mask {
 		  		margin: 0;
 
 		  		> li {
 		  			padding: 0 !important;
 		  		}
-		  	}
+				}
+			}
+			.panel-content {
+				margin-left: 0;
+				margin-right: 0;
+			}
+		}
+	}
+
+	// mentor user content
+	#profile-user-mentor {
+		.user-mentor-become-request {
+			.becoming-mentor-actions {
+				position: relative;
+
+				> li {
+					margin-bottom: rem-calc(6);
+
+					> a {
+						margin-bottom: 0;
+					}
+				}
+
+				@media #{$tablet-up} {
+					.mentor-request-action {
+						position: absolute;
+				    right: 0;
+				    top: 0;
+					}
+				}
+			}
+		}
+
+		.mentor-skills-content-item {
+
+			.user-mentor-content-list {
+				> li {
+					color: $monsoon;
+				}
+			}
+		}
+
+		#mentor-active-process {
+			.name-mentor-process {
+				margin-top: rem-calc(-3);
+			}
+
+			.process-time {
+				color: $aluminum;
+			}
+		}
+
+		.user-mentoring-process-item {
+			position: relative;
+		}
+
+		#mentoring-process-requests {
+			.mentoring-process-request-item {
+				.request-user-name {
+					margin-top: rem-calc(-3);
+				}
+
+				.request-issue {
+					margin-bottom: rem-calc(6);
+				}
+
+				.request-time {
+					color: $aluminum;
+				}
 			}
 		}
 	}
 
 	// content user contacts
 	#user-contacts {
-		.link-search-friends {
-			i {
-				margin: {
-					right: rem-calc(7);
+		#form-conctacts-filter {
+			> div {
+				> div {
+					position: relative;
+					margin-bottom: rem-calc(20);
 				}
+			}
+
+			#username {
+				margin-bottom: 0;
+			}
+
+			.search-contacts-input-icon {
+				position: absolute;
+				right: 0;
+				top: 50%;
+				margin-top: rem-calc(-11);
+				color: $iron;
 			}
 		}
 	}
@@ -235,76 +405,114 @@
 		}
 	}
 
-	// list pending user and list network user
-	ul#pending-friendship-wrap, ul#user-network-wrap, ul#friends-wrap {
-		> li {
-			.list-circles-entrepreneurship {
-				> li {
-					&:not(:first-child) {
-						margin: {
-							left: rem-calc(2);
-						}
-					}
-				}
-			}
-		}
-	}
-	// list pending user
-	ul#pending-friendship-wrap {
-		> li {
-			&:first-child {
-				padding: {
-					top: 0;
-				}
-			}
-		}
-	}
 	// list network user
 	ul#user-network-wrap {
-		@include redefine-padding-gb($padding: rem-calc(0 10 0));
 		margin: {
-			top: rem-calc(10);
+			right: rem-calc(-20);
+			left: rem-calc(-20);
+		}
+
+		p {
+			margin-bottom: 0;
 		}
 
 		> li {
-
-			&:hover {
-				background-color: $vapor;
+			padding: {
+				top: rem-calc(15);
+				bottom: rem-calc(15);
 			}
-			.user-network-item {
-				position: relative;
-				padding: rem-calc(12 0);
-				border-bottom: 1px solid $hr-border-color;
+			border-bottom: 1px solid $gris;
+			padding: {
+				left: rem-calc(20);
+				right: rem-calc(20);
+			}
 
-				#buttons-contact-friendship {
-					width: auto;
-					position: absolute;
-					top: 0px;
-					right: 0px;
+			&:first-child {
+				border-top: 1px solid $gris;
+			}
 
-					.action-friendship {
-						visibility: hidden;
-						@include opacity(0);
+			@media #{$tablet-up} {
+
+				&:nth-child(odd) {
+					padding-left: rem-calc(20);
+					border-right: 1px solid $gris;
+				}
+
+				&:nth-child(even) {
+					padding-right: rem-calc(20);
+					padding-left: rem-calc(10);
+
+					.stages-friendship-user {
+						right: rem-calc(-5) !important;
 					}
 				}
 
-				&:hover {
+				&:nth-child(2) {
+					border-top: 1px solid $gris;
+				}
+			}
+
+			&:hover {
+				.user-network-item {
 					#buttons-contact-friendship {
 						.action-friendship {
-							visibility: visible;
-							@include opacity(1);
+							> i {
+								color: $monsoon;
+								background-color: $vapor;
+							}
 						}
 					}
 				}
 			}
 		}
+
+		.user-network-item {
+			position: relative;
+
+			.card-data-item {
+				> li:nth-child(2) {
+					line-height: 16px;
+
+					> a {
+						margin-bottom: rem-calc(6);
+		    		display: block;
+					}
+
+					@media #{$mobile-only}, #{$small-only} {
+						padding-right: rem-calc(30);
+					}
+				}
+			}
+
+			#buttons-contact-friendship {
+				@media #{$tablet-up} {
+					margin-right: rem-calc(-5);
+				}
+
+				@media #{$mobile-only}, #{$small-only} {
+					position: absolute;
+			    right: rem-calc(5);
+			    top: 50%;
+			    margin-top: -15px;
+				}
+
+				.action-friendship {
+					> i {
+						background-color: transparent;
+						color: $aluminum;
+					}
+				}
+			}
+		}
+
+
 	}
 
 	ul.pending-user-card, ul.network-user-card, ul.filter-result-user-card {
 		> li {
 			&:not(:last-of-type) {
 				padding: {
-					right: rem-calc(15);
+					right: rem-calc(10);
 				}
 			}
 		}

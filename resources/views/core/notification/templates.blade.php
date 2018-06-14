@@ -7,7 +7,7 @@
 		<ul class="inline-list-grid valign-top">
 			<li class="has-image">
 				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: _.flatten([deliveredBy])[0].nickname})) %>" title="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="toNotifyLink">
-					<img src="<%- _.flatten([deliveredBy])[0].avatar %>" alt="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
+					<img src="<%- _.flatten([deliveredBy])[0].avatar %>" alt="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="rounded-img size45" onerror="imageDefault(this, window._tp.thumbs.avatar())">
 				</a>
 			</li>
 			<li>
@@ -20,12 +20,15 @@
 </script>
 <script type="text/template" id="general-notification-tpl">
 	<div class="item-notify">
-		<a href="<%- url %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
+		<a href="<%- window.Misc.urlFull(url) %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
 			<ul class="card-info-notify inline-list-grid valign-top">
 				<li class="has-image">
-					<img src="<%- image %>" alt="<%- title %>" class="image-item-notify">
+					<img src="<%- image %>" alt="<%- title %>" class="image-item-notify" onerror="imageDefault(this, window._tp.thumbs.global())">
 				</li>
 				<li>
+					<% if(title) { %>
+						<span class="text-xmd dark-text normal-text linear-span"><%- title %></span>
+					<% } %>
 					<div class="description-item-notify text-xmd gray-dark-text"><%- content %></div>
 					<ul class="sub-items-notification inline-list-items">
 						<li><i class="mdi mdi-clipboard-text mdi-16 sky-blue vcenter"></i></li>
@@ -39,10 +42,10 @@
 </script>
 <script type="text/template" id="like-notification-tpl">
 	<div class="item-notify">
-		<a href="<%- url %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
+		<a href="<%- window.Misc.urlFull(url) %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
 			<ul class="card-info-notify inline-list-grid valign-top">
 				<li class="has-image">
-					<img src="<%- _.flatten([deliveredBy])[0].avatar %>" alt="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
+					<img src="<%- _.flatten([deliveredBy])[0].avatar %>" alt="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="rounded-img size45" onerror="imageDefault(this, window._tp.thumbs.avatar())">
 				</li>
 				<li>
 					<span class="text-xmd dark-text normal-text linear-span"><%- title %></span>

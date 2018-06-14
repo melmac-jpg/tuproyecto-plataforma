@@ -11,7 +11,7 @@
 				<div class="small-12 tablet-4 columns">
 					<div class="registration-process-border">
 						<div class="reg-process-info-box">
-							<small class="reg-process-info-steps">PASO 2 DE 4</small>
+							<small class="reg-process-info-steps">PASO 2 DE {{ !in_array(App\RegistroSesion::getInstitution(), [51]) ? '4' : '2' }} </small>
 							<h5 class="reg-process-info-title">Datos generales</h5>
 							<p class="reg-process-info-text">Completa los siguientes datos para continuar con el proceso de registro.</p>
 							<div id="step-profile-main-image" class="upload-profile-img-main">

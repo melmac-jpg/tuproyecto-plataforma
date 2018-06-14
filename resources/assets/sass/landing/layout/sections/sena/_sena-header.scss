@@ -2,8 +2,42 @@
 	#{$header-land}{
 		background-color: $white;
 
-		#search-txt, .icon-search {
-			color: $aluminum;
+		#nav-header {
+			.top-bar-section {
+				.icon-search {
+					color: $sena-bright-green-color;
+				}
+			}
+		}
+
+		#nav-menus-grid {
+			.right-top-menu {
+				.singin-buttons-top-menu {
+					> li {
+						&:first-child {
+							> a {
+								color: $sena-bright-green-color;
+							}
+						}
+					}
+				}
+
+				> li {
+					.has-icon-help {
+						> span {
+							i {
+								color: $sena-bright-green-color;
+							}
+						}
+					}
+				}
+
+				.menu-icon-custom {
+					.md-hamburger__layer {
+						background-color: $sena-bright-green-color;
+					}
+				}
+			}
 		}
 	}
 }

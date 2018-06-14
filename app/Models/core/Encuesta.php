@@ -183,6 +183,7 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', function($join) {
 					$join->on('pregunta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 					$join->on('pregunta.codigo_version_encuesta', '=', 'ver_preg_encuesta.codigo_version_encuesta');
+					$join->where('pregunta.codigo_estado', '=', Estado::getState('active'));
 		        });
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 

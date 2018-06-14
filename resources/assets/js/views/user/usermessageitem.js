@@ -27,13 +27,6 @@ app || (app = {});
             this.$modalBase = $('#modal-base-tp');
 
             // Init Attributes
-            this.confirmHide = new app.ConfirmRemoveDiscussionView({
-                model:this.model,
-                parameters: {
-                    //
-                }
-            });
-
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -70,6 +63,18 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
+
+            this.confirmHide = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    titleConfirm: 'Eliminar mensaje',
+                    template: _.template( ($('#confirm-remove-discussion-tpl').html() || '') ),
+                    dataFilter: {
+                        'codigo_discucion': this.model.get('codigo_discucion'),
+                        'codigo_comentario': this.model.get('codigo_comentario')
+                    }
+                }
+            });
             this.confirmHide.render();
         },
 

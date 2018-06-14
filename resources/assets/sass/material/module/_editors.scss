@@ -88,6 +88,10 @@ $editor-icon-color: $gray-base !default;
       }
     }
 
+    &.invalid + label:after {
+		  top: 44px;
+    }
+
 		&:focus {
 			background-color: $white;
 		}
@@ -428,5 +432,13 @@ $editor-icon-color: $gray-base !default;
 			weight: $tooltip-font-weight;
 		}
 		@include border-radius($tooltip-radius);
+	}
+}
+.note-modal {
+	.note-group-image-url {
+		display: none;
+		position: absolute;
+		left: -99999px;
+		height: 0px;
 	}
 }

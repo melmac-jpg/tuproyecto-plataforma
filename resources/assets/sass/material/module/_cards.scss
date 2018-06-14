@@ -133,3 +133,128 @@
 		padding: rem-calc(20 10);
 	}
 }
+
+// =================================
+// 08. Styles for user and data card
+// =================================
+ul.card-user-detail {
+	margin: rem-calc(5 0);
+	list-style: outside none none;
+	background-color: $white;
+	display: inline-block;
+	width: auto;
+	@include box-shadow($box-shadow-item);
+
+	&.expand {
+		width: 100%;
+	}
+
+	> li {
+		display: inline-block;
+		vertical-align: middle;
+
+		img.author-image {
+			width: rem-calc(80);
+			height: rem-calc(80);
+		}
+
+		> ul {
+			margin: 0px;
+			padding: rem-calc(8 30 8 10);
+			list-style: outside none none;
+		}
+	}
+}
+
+.card-user-info, .card-data-info {
+	display: block;
+	padding: rem-calc(8 20);
+	@include transition(all 250ms ease-out);
+
+	&:hover, &:focus {
+		background-color: $gray-light-alt;
+		text-decoration: none;
+
+		> ul {
+			> li {
+				position: relative;
+			}
+		}
+
+		.card-options-button {
+			> li {
+				> a {
+					> i {
+						color: $monsoon;
+						background-color: $vapor;
+					}
+				}
+			}
+		}
+	}
+
+	&:hover, &:active, &.active {
+
+		.is-hovered {
+			&:not(.button):not(button){
+				color: $sky-blue;
+			}
+
+			&button, &.button {
+				color: $white;
+				background-color: $sky-blue;
+				border-color: $sky-blue;
+			}
+		}
+	}
+
+	.card-data-item {
+		> li:nth-child(2) {
+			line-height: 16px;
+
+			> a {
+				margin-bottom: rem-calc(6);
+    		display: block;
+			}
+
+			@media #{$mobile-only}, #{$small-only} {
+				padding-right: rem-calc(30);
+			}
+		}
+	}
+
+	.card-options-button {
+		@media #{$tablet-up} {
+			margin-right: rem-calc(-5);
+		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			position: absolute;
+	    right: rem-calc(5);
+	    top: 50%;
+	    margin-top: -15px;
+		}
+
+		> li {
+			> a {
+				> i {
+					background-color: transparent;
+					color: $aluminum;
+				}
+			}
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+
+	&.separator:not(:last-of-type) {
+		border-bottom: 1px solid $hr-border-color;
+	}
+}
+.separator:not(:last-of-type) {
+	.card-user-info, .card-data-info {
+		border-bottom: 1px solid $hr-border-color;
+	}
+}

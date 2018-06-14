@@ -88,7 +88,7 @@ app || (app = {});
             if( this.model.changed.codigo_encuesta !== undefined ) {
 
                 this.model.idAttribute = 'codigo_encuesta';
-                this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
+                this.model.set({ 'codigo_encuesta': this.model.get('codigo_encuesta') }, {'silent':true} );
 
                 // redefine the URI
                 this.model.returnToUrlRoot();
@@ -133,7 +133,6 @@ app || (app = {});
             var text = !resp.success ? resp.errors: resp.message || '',
                 type = resp.success ? 'success' : 'alert';
 
-
             if( _.isObject(resp.errors) ) {
 
                 var listError = '<ul>';
@@ -149,13 +148,13 @@ app || (app = {});
             var config = {
                 'text': text,
                 'type': type
-
             }, conf = $.extend({}, this.configAlert, config );
 
             // complete proccess
-            if( resp.success != undefined ){
-                if( !resp.success )
+            if( resp.success != undefined ) {
+                if( !resp.success ) {
                     window.Misc.showAlertBox( conf );
+                }
             }
         }
     });

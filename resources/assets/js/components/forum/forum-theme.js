@@ -76,8 +76,8 @@ class ForumTheme extends Component {
         }
 
         const passData = {
-            content_type: getModule('forum'),
-            content_cod: record.codigoForo
+            codigo_modulo: getModule('forum'),
+            codigo_recurso_modulo: record.codigoForo
         };
 
         return (

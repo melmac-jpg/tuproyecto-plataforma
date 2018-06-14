@@ -53,14 +53,11 @@ $panel-padding: rem-calc(25 20);
 		}
 	}
 
-	.panel-content:not(.radius):not(.round),
-		.panel-info:not(.radius):not(.round),
-			.panel-detail:not(.radius):not(.round) {
-
-				.title-panel {
-					@include side-radius(top, 0px);
-				}
-			}
+	.panel-content:not(.radius):not(.round), .panel-info:not(.radius):not(.round), .panel-detail:not(.radius):not(.round) {
+		.title-panel {
+			@include side-radius(top, 0px);
+		}
+	}
 
 	.title-panel {
 		@include box-sizing(content-box);
@@ -86,6 +83,12 @@ $panel-padding: rem-calc(25 20);
 			&:not(i){
 				background-color: $iron;
 			}
+		}
+
+		> div:not(.icon-title) {
+			display: inline-block;
+			vertical-align: middle;
+			width: 100%;
 		}
 	}
 
@@ -176,13 +179,32 @@ $panel-padding: rem-calc(25 20);
 	// styles for list types for panels
 	.list-separator, .list-highlighted {
 
-		@media #{$mobile-only}, #{$small-only}{
-			margin: {
-				left: -#{nth($panel-padding, 2)};
-				right: -#{nth($panel-padding, 2)};
+		> li {
+			@media #{$mobile-only}, #{$small-only} {
+				margin: {
+					left: -#{nth($panel-padding, 2)};
+					right: -#{nth($panel-padding, 2)};
+				}
+				padding: {
+					left: nth($panel-padding, 2);
+					right: nth($panel-padding, 2);
+				}
 			}
 		}
 	}
+
+	@media #{$mobile-only}, #{$small-only} {
+
+		@include box-shadow(none);
+		margin: {
+			left: rem-calc(-10);
+			right: rem-calc(-10);
+		}
+		border-bottom: 1px solid $gainsboro;
+		border-top: 1px solid $gainsboro;
+	}
+
+	@include margin-item-bottom;
 }
 
 // panel for info
@@ -196,7 +218,6 @@ $panel-padding: rem-calc(25 20);
 	.title-panel {
 		.edit-field-button {
 			margin: {
-				top: rem-calc(16);
 				right: 0;
 			}
 		}
@@ -276,7 +297,7 @@ $panel-padding: rem-calc(25 20);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
-	z-index: 80;
+	z-index: 1;
 
 	&:not(.no-shadow) {
 		@include box-shadow(0px 1px 6px rgba($black, .2));
