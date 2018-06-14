@@ -62,8 +62,5 @@
 			{{-- Google Analytics API --}}
 			@include('public.googleanalytics')
 		@endif
-
-		{{-- Userguiding SDK --}}
-		@include('public.userguiding')
 	</body>
 </html>

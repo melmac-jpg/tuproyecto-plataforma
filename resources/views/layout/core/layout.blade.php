@@ -107,9 +107,11 @@
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
+		
+		@if( in_array(Request::segment(1), ['comunidad']) )	
+			{{-- Userguiding SDK --}}
+			@include('public.userguiding')
+		@endif
 	@endif
-
-	{{-- Userguiding SDK --}}
-	@include('public.userguiding')
 </body>
 </html>
