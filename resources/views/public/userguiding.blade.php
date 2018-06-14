@@ -1,5 +1,5 @@
 {{--*/ $userGuidingCode = App\RegistroSesion::institution()->codigo_userguiding /*--}}
-@if(isset($userGuidingCode) && !is_null($userGuidingCode) && !empty($userGuidingCode))
+{{-- @if(isset($userGuidingCode) && !is_null($userGuidingCode) && !empty($userGuidingCode)) --}}
 	<script>
 		(function (u, s, e, r, g) { 
 		    u[r] = u[r] || [];
@@ -14,4 +14,4 @@
 		    f.parentNode.insertBefore(j, f);
 		})(window, document, 'script', 'userGuidingLayer', '{{ $userGuidingCode }}');
 	</script>
-@endif
+{{-- @endif --}}

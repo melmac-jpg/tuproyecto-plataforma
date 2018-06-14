@@ -108,10 +108,10 @@
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
 		
-		{{-- @if( in_array(Request::segment(1), ['comunidad']) )	 --}}
+		@if( in_array(Request::segment(1), ['comunidad']) )	
 			{{-- Userguiding SDK --}}
 			@include('public.userguiding')
-		{{-- @endif --}}
+		@endif
 	@endif
 </body>
 </html>
