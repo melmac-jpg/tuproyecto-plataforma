@@ -123875,13 +123875,18 @@ module.exports={
 	},
 	"secure": false,
 	"loginsecure": false,
-	"key": "",
-	"cert": "",
 	"sentry": "dsn",
 	"assetsPath": "/resources/assets",
 	"publicPath": "/public",
 	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public"
+	"BASE_PATHNAME": "/plataforma/public",
+	"certs": [
+		{
+			"domain": "redcoomeva.com",
+			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt"
+		}
+	]
 }
 
 },{}],501:[function(require,module,exports){
@@ -136598,10 +136603,11 @@ var WallEntries = function (_Component) {
                 location = _props.location,
                 isLoading = _props.isLoading,
                 isAdding = _props.isAdding,
-                shouldUpdate = _props.shouldUpdate;
+                shouldUpdate = _props.shouldUpdate,
+                ownerData = _props.ownerData;
 
 
-            return !(0, _lodash.isEqual)(this.state.ids, nextState.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || location !== nextProps.location;
+            return !(0, _lodash.isEqual)(this.state.ids, nextState.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || location !== nextProps.location || ownerData !== nextProps.ownerData;
         }
     }, {
         key: 'refreshResults',

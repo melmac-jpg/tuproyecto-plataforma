@@ -63294,13 +63294,18 @@ module.exports={
 	},
 	"secure": false,
 	"loginsecure": false,
-	"key": "",
-	"cert": "",
 	"sentry": "dsn",
 	"assetsPath": "/resources/assets",
 	"publicPath": "/public",
 	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public"
+	"BASE_PATHNAME": "/plataforma/public",
+	"certs": [
+		{
+			"domain": "redcoomeva.com",
+			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt"
+		}
+	]
 }
 
 },{}],211:[function(require,module,exports){
