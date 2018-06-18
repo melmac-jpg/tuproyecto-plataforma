@@ -19,7 +19,7 @@ if(Array.isArray(config.certs)) {
     });
 }
 
-export default async function (app) {
+export default function (app) {
 	// Secure options server
 	const secureOpts = {
         SNICallback: (hostname, cb) => {
@@ -40,10 +40,10 @@ export default async function (app) {
 	const serverssl = https.Server(secureOpts, app);
 
 	// get notifications application
-	const notification = await ( await import(getAssetsPath('notify-realtime/notification', __dirname)) ).default(app);
+	const notification = require(getAssetsPath('notify-realtime/notification', __dirname))(app);
 
 	// use websokect with socket.io
-    (await import('./io')).default(serverssl, notification.sessionStore);
+    require('./io')(serverssl, notification.sessionStore);
 
 	// Server ssl listening on port 8443
 	serverssl.listen(config.port, err => {
