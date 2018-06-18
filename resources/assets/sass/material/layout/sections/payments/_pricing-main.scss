@@ -168,9 +168,9 @@
 						.accordion-plans-head-list {
 							.accordion-plans-head-item {
 								.accordion-plan-more {
-									&:after {
-										@extend .mdi-rotate-90;
-									}
+									@extend .mdi-rotate-90;
+									// &:after {
+									// }
 								}
 							}
 						}

@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Custom\Innpulsa;
+
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input, Session, App, Validator;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
 
 class ConfirmarCompraController extends Controller
 {
@@ -193,6 +195,17 @@ class ConfirmarCompraController extends Controller
 				$data['_template'] = 'emails.purchase.notificationsale';
 
 				// Data Template
+				switch (RegistroSesion::getInstitution()) {
+					case Institucion::getInstitution('innpulsa'):
+						$proyectEntity = Innpulsa::getProyectEntity($purchase);
+						$data['_name_entity_user_action'] = $proyectEntity->nombre_usuario;
+					break;
+					default:
+						$data['_name_entity_user_action'] = '';
+					break;
+				}
+
+				$data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
 				$data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
 				$data['_url_user_action'] = $purchase->purchaser->getProfileUrl();
 				$data['_to'] = $purchase->seller->correo_electronico;
