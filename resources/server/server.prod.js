@@ -3,7 +3,7 @@
 import fs from 'fs';
 import https from 'https';
 import config from '../assets/config/config.json';
-import { getCredentialsContext } from '../assets/js/helpers/node-utils';
+const { getCredentialsContext } = require( getAssetsPath('js/helpers/node-utils', __dirname) );
 
 let certs = {};
 
