@@ -3,7 +3,7 @@
 import fs from 'fs';
 import https from 'https';
 import config from '../assets/config/config.json';
-const { getCredentialsContext } = require( getAssetsPath('js/helpers/node-utils', __dirname) );
+import { getCredentialsContext } from '../assets/js/helpers/node-utils';
 
 let certs = {};
 
@@ -19,7 +19,7 @@ if(Array.isArray(config.certs)) {
     });
 }
 
-export default function (app) {
+export default async function (app) {
 	// Secure options server
 	const secureOpts = {
         SNICallback: (hostname, cb) => {
@@ -40,10 +40,10 @@ export default function (app) {
 	const serverssl = https.Server(secureOpts, app);
 
 	// get notifications application
-	const notification = require(getAssetsPath('notify-realtime/notification', __dirname))(app);
+	const notification = await ( await import(getAssetsPath('notify-realtime/notification', __dirname)) ).default(app);
 
 	// use websokect with socket.io
-    require('./io')(serverssl, notification.sessionStore);
+    (await import('./io')).default(serverssl, notification.sessionStore);
 
 	// Server ssl listening on port 8443
 	serverssl.listen(config.port, err => {
