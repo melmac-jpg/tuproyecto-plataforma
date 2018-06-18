@@ -7,20 +7,22 @@ import { getCredentialsContext } from '../assets/js/helpers/node-utils';
 
 let certs = {};
 
-config.certs.forEach(cer => {
-    let passCert = {
-        key: cer.key,
-        cert: cer.cert
-    };
-    if(cer.ca) { passCert.ca = cer.ca; }
+if(Array.isArray(config.certs)) {
+    config.certs.forEach(cer => {
+        let passCert = {
+            key: cer.key,
+            cert: cer.cert
+        };
+        if(cer.ca) { passCert.ca = cer.ca; }
 
-    certs[cer.domain] = getCredentialsContext(passCert);
-});
+        certs[cer.domain] = getCredentialsContext(passCert);
+    });
+}
 
 export default async function (app) {
 	// Secure options server
 	const secureOpts = {
-        SNICallback: function(hostname, cb) {
+        SNICallback: (hostname, cb) => {
             const passCheck = config.certs.find(cer => cer.domain === hostname);
 
             if(!passCheck) {
