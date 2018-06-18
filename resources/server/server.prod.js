@@ -47,7 +47,7 @@ export default async function (app) {
 
 	// Server ssl listening on port 8443
 	serverssl.listen(config.port, err => {
-		if (err) throw err;
+		if (err) { throw err; }
 
 		console.log( 'Servidor SSL corriendo en '+ config.host +':'+ serverssl.address().port );
 	});

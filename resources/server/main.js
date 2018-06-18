@@ -25,7 +25,7 @@ app.use( express.static('../../public') );
 require('./ssrender')(app);
 
 if (process.env.NODE_ENV === 'production') {
-    require('./server.prod').default(app);
+    require('./server.prod')(app);
 } else {
     require('./server.dev')(app);
 }
