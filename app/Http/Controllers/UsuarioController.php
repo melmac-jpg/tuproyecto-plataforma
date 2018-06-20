@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 
 use Artisaninweb\SoapWrapper\SoapWrapper;
 
-use Custom\RedCoomeva;
+use Custom\RedCoomeva, Custom\Andi;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal;
 
@@ -384,6 +384,10 @@ class UsuarioController extends Controller {
 			case Institucion::getInstitution('redcoo'):
 				$data['custom'] = true;
 				$data['response'] = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+			break;
+			case Institucion::getInstitution('andi'):
+				$data['custom'] = true;
+				$data['response'] = Andi::verifyaccount(Auth::user());
 			break;
 		}
 		return view('core.user.verify', $data);
