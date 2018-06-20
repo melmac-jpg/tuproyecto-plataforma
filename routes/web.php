@@ -110,7 +110,7 @@ Route::group(['middleware' => 'auth'], function()
 |--------------------------------------------------------------------------
 | Prefix User
 */
-Route::group(['prefix' => 'usuario'], function()
+Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -120,42 +120,42 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
-	Route::patch('socialnetworks/{usuario}', ['as' => 'usuario.socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
+	Route::patch('socialnetworks/{usuario}', ['as' => 'socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
 
-	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
-	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
-	Route::get('usernameavailable', ['as' => 'usuario.usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
+	Route::get('auth', ['as' => 'auth', 'uses' => 'UsuarioController@auth']);
+	Route::get('confirmdeactivation', ['as' => 'confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
+	Route::get('usernameavailable', ['as' => 'usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
 
 	/*
 	| Prefix Verify email user
 	*/
-	Route::get('valid', ['as' => 'usuario.valid.email', 'uses' => 'UsuarioController@verifyEmail']);
+	Route::get('valid', ['as' => 'valid.email', 'uses' => 'UsuarioController@verifyEmail']);
 
 	/*
 	| Prefix Confirmar Email
 	*/
-	Route::group(['prefix' => 'confirmacion'], function()
+	Route::group(['prefix' => 'confirmacion', 'as' => 'confirmacion.'], function()
 	{
-		Route::get('confirmar', ['as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
+		Route::get('confirmar', ['as' => 'confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
 
-		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
-		Route::get('{email}', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
+		Route::post('correo', ['as' => 'confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::get('{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 	});
 
 	/*
 	| Prefix team
 	*/
-	Route::group(['prefix' => 'equipo'], function()
+	Route::group(['prefix' => 'equipo', 'as' => 'equipo.'], function()
 	{
 		Route::get('confirmar', ['as' => 'usuario.equipo.confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index', 'store', 'show', 'destroy']]);
 
-	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('{nickname}', ['as' => 'nickname', 'uses' => 'UsuarioController@showUrl']);
+	Route::get('{nickname}/{tab?}', ['as' => 'nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('deactivation', ['as' => 'deactivation', 'uses' => 'UsuarioController@deactivation']);
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
-Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
 | Prefix VerifyAccount
@@ -491,8 +491,8 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 /*
 | Prefix Api
 */
-Route::group(['prefix' => 'api'], function() {
-	Route::group(['prefix' => 'convocatoria'], function() {
+Route::group(['prefix' => 'api', 'as' => 'api.'], function() {
+	Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function() {
 		Route::resource('informe', 'Api\Convocatoria\InformeController', ['only' => ['show']]);
 	});
 

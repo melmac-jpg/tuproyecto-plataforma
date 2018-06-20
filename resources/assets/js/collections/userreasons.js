@@ -12,10 +12,10 @@ app || (app = {});
     app.UserReasonList = Backbone.Collection.extend({
 
         url: function () {
-            return window.Misc.urlFull( Route.route('usuario.razones.index') );
+            return window.Misc.urlFull( Route.route('razones.index') );
         },
         model: app.UserReasonModel,
-        
+
         /**
         * Constructor Method
         */

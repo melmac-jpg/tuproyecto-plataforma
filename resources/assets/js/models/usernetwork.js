@@ -12,11 +12,11 @@ app || (app = {});
     app.UserNetworkModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('usuario.redusuario.index') );
+            return window.Misc.urlFull( Route.route('redusuario.index') );
         },
         idAttribute: 'seg_codigo_usuario',
         defaults: {
-            'state_friendship': '', 
+            'state_friendship': '',
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
@@ -24,14 +24,14 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'rol_usuario_institucion': '',
-            'owner': false        
+            'owner': false
         },
 
         /**
         * Constructor Method
         */
         initialize: function(attrs, opts){
-            
+
         }
     });
 

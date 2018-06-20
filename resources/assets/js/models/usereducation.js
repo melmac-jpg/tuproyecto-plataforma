@@ -12,7 +12,7 @@ app || (app = {});
     app.UserEducationModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('usuario.educaciones.index') );
+            return window.Misc.urlFull( Route.route('educaciones.index') );
         },
         idAttribute: 'codigo_nivel_educacion_usuario',
         defaults: {
@@ -36,7 +36,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 

@@ -12,10 +12,10 @@ app || (app = {});
     app.UserEducationList = Backbone.Collection.extend({
 
         url: function () {
-            return window.Misc.urlFull( Route.route('usuario.educaciones.index') );
+            return window.Misc.urlFull( Route.route('educaciones.index') );
         },
         model: app.UserEducationModel,
-        
+
         /**
         * Constructor Method
         */

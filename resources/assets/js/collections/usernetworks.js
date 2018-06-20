@@ -13,7 +13,7 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('usuario.redusuario.index') );
+           return window.Misc.urlFull( Route.route('redusuario.index') );
         },
         model: app.UserNetworkModel,
 

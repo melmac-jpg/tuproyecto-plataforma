@@ -61,7 +61,7 @@ app || (app = {});
 			this.discussionList = new app.DiscussionList();
 			this.callList = new app.CallList();
 			this.callList.url = function () {
-				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+				return window.Misc.urlFull( Route.route('convocatorias.index') );
 			};
 
 			this.interestsList = new app.UserInterestsList();
