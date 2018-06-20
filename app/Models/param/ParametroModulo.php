@@ -34,7 +34,7 @@ class ParametroModulo extends Model {
 		$query->where('parametro_modulo.codigo_institucion', RegistroSesion::getInstitution());
    		$query->orderBy('parametro_modulo.codigo_modulo','asc');
    		$query->orderBy('parametro_modulo.codigo_parametro','asc');
-		return $query->lists('valor_parametro_modulo', 'nombre_parametro');
+		return $query->pluck('valor_parametro_modulo', 'nombre_parametro')->toArray();
 	}
 
    	/**

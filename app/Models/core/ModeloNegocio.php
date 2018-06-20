@@ -59,7 +59,7 @@ class ModeloNegocio extends Model {
 	      	});
 
 			$query->orderby('nombre_modelo_negocio','asc');
-			return $query->lists('nombre_modelo_negocio', 'codigo_modelo_negocio')->toArray();      
+			return $query->pluck('nombre_modelo_negocio', 'codigo_modelo_negocio')->toArray();      
         // });
 	}
 }

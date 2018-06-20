@@ -49,7 +49,7 @@ class EtapaProyecto extends Model {
             $query->where('codigo_estado', Estado::getState('active'));
             $query->where('codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('codigo_etapa_proyecto','asc');
-            return $query->lists('nombre_etapa_proyecto','codigo_etapa_proyecto');
+            return $query->pluck('nombre_etapa_proyecto','codigo_etapa_proyecto')->toArray();
         });
     }
 }

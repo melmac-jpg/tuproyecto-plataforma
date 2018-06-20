@@ -14,7 +14,6 @@ Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@lan
 Route::get('login', ['as' => 'login', 'uses' => 'Auth\LoginController@showLoginForm']);
 Route::post('login', ['uses' => 'Auth\LoginController@login']);
 
-// Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\LoginController@logout']);
 /*
 | Prefix Password
 */
@@ -29,13 +28,13 @@ Route::post('login', ['uses' => 'Auth\LoginController@login']);
 /*
 | Prefix Auth
 */
-// Route::group(['prefix' => 'auth'], function()
-// {
+Route::group(['prefix' => 'auth'], function()
+{
 // 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 // 	/*
 // 	| Used to start session with email and password
 // 	*/
-// 	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
+	// Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
 // 	/*
 // 	| Used to start session with Twitter
 // 	*/
@@ -44,7 +43,7 @@ Route::post('login', ['uses' => 'Auth\LoginController@login']);
 // 	| Used to start session with Linkedin and Facebook
 // 	*/
 // 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
-// });
+});
 // Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
 Route::get('register', ['as' => 'register', 'uses' => 'Auth\LoginController@showLoginForm']);
 
@@ -57,8 +56,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	// Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
-	
+	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\LoginController@logout']);
 	/*
 	| Prefix Comunidad
 	*/
@@ -99,9 +97,9 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'file'], function()
 	{
-		Route::post('temp', ['as' => 'file.temp', 'uses' => 'FileController@temp']);
-		Route::post('crop', ['as' => 'file.crop', 'uses' => 'FileController@crop']);
-		Route::post('upload', ['as' => 'file.upload', 'uses' => 'FileController@upload']);
+		Route::post('temp', ['uses' => 'FileController@temp']);
+		Route::post('crop', ['uses' => 'FileController@crop']);
+		Route::post('upload', ['uses' => 'FileController@upload']);
 	});
 
 });
@@ -378,7 +376,7 @@ Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => [
 /*
 | Prefix Attached
 */
-Route::group(['prefix' => 'adjunto'], function()
+Route::group(['prefix' => 'adjunto', 'as' => 'adjunto.'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
 	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
@@ -469,12 +467,12 @@ Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeCon
 /*
 | Middlewares
 */
-Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
+Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], function()
 {
-	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'UsuarioController@confirmprofile']);
-	Route::get('canales', ['as' => 'step.canales', 'uses' => 'UsuarioController@channelschoice']);
-	Route::get('entidad', ['as' => 'step.entidad', 'uses' => 'UsuarioController@createentity']);
+	Route::get('confirmar', ['uses' => 'UsuarioController@confirm']);
+	Route::get('perfil', ['uses' => 'UsuarioController@confirmprofile']);
+	Route::get('canales', ['uses' => 'UsuarioController@channelschoice']);
+	Route::get('entidad', ['uses' => 'UsuarioController@createentity']);
 
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);

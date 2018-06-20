@@ -27,7 +27,7 @@ class IvaProducto extends Model {
             $query = IvaProducto::query();
             $query->select('codigo_iva_producto', 'valor_iva_producto');  
             $query->orderby('valor_iva_producto','asc');
-            return $query->lists('valor_iva_producto', 'codigo_iva_producto')->toArray(); 
+            return $query->pluck('valor_iva_producto', 'codigo_iva_producto')->toArray(); 
         });
     }
 }

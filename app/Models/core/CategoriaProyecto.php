@@ -31,7 +31,7 @@ class CategoriaProyecto extends Model {
             $query->where('codigo_estado', Estado::getState('active'));
             $query->where('codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('nombre_categoria_proyecto','asc');
-        	return $query->lists('nombre_categoria_proyecto', 'codigo_categoria_proyecto')->toArray();
+        	return $query->pluck('nombre_categoria_proyecto', 'codigo_categoria_proyecto')->toArray();
         });
     }
 
