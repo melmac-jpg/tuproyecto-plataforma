@@ -8,19 +8,19 @@
 						<li>
 							<a href="auth/facebook" class="login_facebook button xmedium expand social-btn-facebook btn-lowerc radius btn-shadow social-btn-register text-left">
 								Facebook
-								<i class="right mdi mdi-facebook icon-btn"></i>
+								<i class="right mdi mdi-facebook icon-btn mdi-16"></i>
 							</a>
 						</li>
 						<li>
 							<a href="auth/linkedin" class="login_linkedin button xmedium expand social-btn-linkedin btn-lowerc radius btn-shadow social-btn-register text-left">
 								Linkedin
-								<i class="right mdi mdi-linkedin-box icon-btn"></i>
+								<i class="right mdi mdi-linkedin-box icon-btn mdi-16"></i>
 							</a>
 						</li>
 						<li>
 							<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button xmedium expand btn-lowerc radius btn-shadow social-btn-twitter social-btn-register text-left">
 								Twitter
-								<i class="right mdi mdi-twitter icon-btn"></i>
+								<i class="right mdi mdi-twitter icon-btn mdi-16"></i>
 							</a>
 						</li>
 					</ul>

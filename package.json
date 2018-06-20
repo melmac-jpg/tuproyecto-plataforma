@@ -9,7 +9,7 @@
   "author": {
     "name": "Robinson Perdomo (@krobing)",
     "email": "linkrobin1024@gmail.com",
-    "url": "http://coposoftware.com"
+    "url": "https://coposoftware.com"
   },
   "browserify": {
     "transform": [

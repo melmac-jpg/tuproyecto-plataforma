@@ -70,6 +70,8 @@ const initApp = module.exports = exports = function () {
     initConfigForm();
     noCloseModal();
     noScrollModal();
+    stopPreloaderScreen();
+    initTabs();
     (new InitAnimated()).initialize();
 }
 // Initialize methods immediately
@@ -99,6 +101,13 @@ const dolarCurrencyF = module.exports.dolarCurrencyF = wNumb({
     prefix: 'USD ',
     negativeBefore: '- '
 });
+
+// Stop preloader screen
+function stopPreloaderScreen () {
+    setTimeout(() => {
+        $('body').addClass('loaded');
+    }, 100);
+}
 
 /**
  * Initialize foundation
@@ -1108,4 +1117,79 @@ const noScrollModal = module.exports.noScrollModal = (element) => {
 
     $(document).off('closed.fndtn.reveal', $selector, scrolling);
     $(document).on('closed.fndtn.reveal', $selector, scrolling);
+}
+
+/**
+ * init tab config
+ */
+const initTabs = module.exports.initTabs = (element) => {
+    const altSelector = (altSel) => $(element).length ? element : altSel;
+
+    $(altSelector('[data-tab].tabs-route, [data-tab].tabs-progress-bar, [data-tab].slick-tabs')).off('toggled');
+    $(altSelector('[data-tab]')).filter('.tabs-route').on('toggled', function(event, tab) {
+        var $elTab = $(event.currentTarget),
+            $linkActive = $elTab.find('dd.active a, .tab-title.active a'),
+            refTab = $linkActive.attr('aria-controls');
+
+        var settings = $elTab.data(Foundation.libs.tab.attr_name(true) + '-init') || {};
+
+        // if it's url to go there
+        if( settings.is_hover && Modernizr.touch && Misc.isUrl($linkActive.attr('href')) ) {
+
+            Misc.redirect($linkActive.attr('href'));
+
+            if( refTab != '' ) {
+                $('#'+refTab).addClass('active')
+                             .siblings('.content').removeClass('active');
+            }
+
+        }else if( Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+            Misc.redirect($linkActive.attr('href'));
+
+        }else {
+            if( refTab != '' ) {
+                $('#'+refTab).addClass('active')
+                             .siblings('.content').removeClass('active');
+            }
+        }
+    });
+
+    $(altSelector('[data-tab]')).filter('.table-of-contents').off('toggled');
+    $(altSelector('[data-tab]')).filter('.table-of-contents').on('toggled', function(event, tab) {
+        var $elTab = $(event.currentTarget),
+            $linkActive = $elTab.find('dd.active a, .tab-title.active a');
+
+        $elTab.find('dd a, .tab-title a').removeClass('active');
+        $linkActive.addClass('active');
+    });
+
+    // event close tabs
+    $(document).on('click', '.tabs-content .content > .close', function (event) {
+        event.preventDefault();
+
+        var idContent = $(event.currentTarget).parents('.content')
+                                                .removeClass('active').attr('id');
+
+        $('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
+                                                 .parent().removeClass('active');
+    });
+
+    // event progress bar completed
+    $(altSelector('[data-tab]')).filter('.tabs-progress-bar').on('toggled', function (event, tab) {
+
+        var $elTab = $(event.currentTarget),
+            $tabChildren = $elTab.find('dd, .tab-title'),
+            $barProgress = $elTab.find('.bar__fill');
+
+        // calculate percentage of progress bar
+        var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
+        $barProgress.css({'width': percentageBar + '%' });
+    });
+
+    window.setTimeout(function () {
+        $(altSelector('[data-tab]')).filter('.tabs-progress-bar').trigger('toggled');
+    }, 1500);
+
+    // init materialize tabs
+    // $('ul.tabs-sub-nav').tabs();
 }
