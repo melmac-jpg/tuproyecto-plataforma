@@ -44,7 +44,7 @@ class UserEventListener
             });
             $query->where('aceptacion_terminos.codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion);
             $query->where('terminos_condiciones.codigo_estado', Estado::getState('active'));
-            $terms = $query->lists('tipo_terminos')->toArray();
+            $terms = $query->pluck('tipo_terminos')->toArray();
 
             session(['_acceptance_terms' => false]);
             if(in_array(TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(TerminosCondiciones::getTypeTerms('privacy'), $terms)){

@@ -42,7 +42,7 @@
 				<div class="text-center">
 					<label class="label title text-center text-md gray-base-text gray-dark-text">Ingresa con tu e-mail y contraseña</label>
 				</div>
-				{!! Form::open(['route' => 'auth.login', 'id' => 'form-login-email', 'name' => 'form-login-email', 'data-abide' => '']) !!}
+				{!! Form::open(['route' => 'login', 'id' => 'form-login-email', 'name' => 'form-login-email', 'data-abide' => '']) !!}
 					<div class="row">
 						<div class="small-12 columns input-field">
 							<i class="mdi mdi-email prefix"></i>

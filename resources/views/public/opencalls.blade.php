@@ -1,4 +1,4 @@
-{{--*/ $openCalls = App\Convocatoria::getOpenCalls(); /*--}}
+@php $openCalls = App\Convocatoria::getOpenCalls(); @endphp
 @if(count($openCalls) >0)
 	<div class="ad-aside no-border-aside">
 		<div class="title-section text-center">

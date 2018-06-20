@@ -1,4 +1,4 @@
-{{--*/ $events = App\Evento::getEvents(2); /*--}}
+@php $events = App\Evento::getEvents(2); @endphp
 <div class="next-events-top-section">
 	<table class="data-info-events">
 		<thead>

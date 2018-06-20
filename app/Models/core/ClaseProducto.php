@@ -45,7 +45,7 @@ class ClaseProducto extends Model {
             $query = ClaseProducto::query();
             $query->select('codigo_clase_producto', 'nombre_clase_producto');
             $query->orderby('nombre_clase_producto', 'asc');
-            return $query->lists('nombre_clase_producto','codigo_clase_producto')->toArray();    
+            return $query->pluck('nombre_clase_producto','codigo_clase_producto')->toArray();    
         });
     }
 
