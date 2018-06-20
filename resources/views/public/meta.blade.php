@@ -1,5 +1,5 @@
-{{--*/ $institution = App\Institucion::getInstitutionSlug(App\Institucion::getInstitutionHost()); /*--}}
-{{--*/ $meta_tags = App\Institucion::getMetaTags($institution->codigo_institucion); /*--}}
+@php $institution = App\Institucion::getInstitutionSlug(App\Institucion::getInstitutionHost()); @endphp
+@php $meta_tags = App\Institucion::getMetaTags($institution->codigo_institucion); @endphp
 
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">

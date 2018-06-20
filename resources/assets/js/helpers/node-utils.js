@@ -2,6 +2,8 @@
 // include dependencies
 // - - - - - - - - - -
 const path = require('path');
+const fs = require('fs');
+const tls = require('tls');
 
 // Globalize
 let locale = 'es-CO';
@@ -71,4 +73,34 @@ const messageFormatter = exports.messageFormatter = (message, _locale)  => {
     }catch(e) {
         return _Globalize.messageFormatter(message);
     }
+}
+
+/**
+ * (multiple certs in one file) into an array exploded by the -END CERTIFICATE- line
+ * @param {String} Bundle path
+ * @return {Array} ca
+ */
+const getCABundle = exports.getCABundle = (Bundle) => {
+    let ca = [];
+    let cert = [];
+    const chain = fs.readFileSync(Bundle, 'utf8').split('\n');
+
+    for(let line in chain) {
+        if(line.length > 0) {
+            cert.push(chain[line]);
+            if(chain[line].match(/-END CERTIFICATE-/)){
+                ca.push(cert.join("\n"));
+                cert = [];
+            }
+        }
+    }
+    return ca;
+}
+
+const getCredentialsContext = exports.getCredentialsContext = (cer) => {
+    return tls.createSecureContext({
+        key:  fs.readFileSync(cer.key),
+        cert: fs.readFileSync(cer.cert),
+        ca: getCABundle(cer.ca)
+    });
 }

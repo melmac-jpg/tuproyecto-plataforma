@@ -22478,7 +22478,7 @@ form input[type="checkbox"].md-radio + label:before,
     transform: rotate(45deg); }
 
 /* line 30, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-rotate-90, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more:after {
+.mdi-rotate-90, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more {
   /*
   // Not included in production
   &.mdi-flip-h:before {
@@ -22496,7 +22496,7 @@ form input[type="checkbox"].md-radio + label:before,
   }
   */ }
   /* line 31, ../../resources/assets/libs/mdi/scss/_extras.scss */
-  .mdi-rotate-90:before {
+  .mdi-rotate-90:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more:before {
     -webkit-transform: rotate(90deg);
     -ms-transform: rotate(90deg);
     transform: rotate(90deg); }

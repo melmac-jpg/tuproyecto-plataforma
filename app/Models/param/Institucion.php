@@ -287,7 +287,7 @@ class Institucion extends Model {
 					->where('param.meta_institucion.codigo_estado', '=', Estado::getState('active'));
 	        })
 	     	->select('meta_institucion.valor_meta_institucion', 'meta.nombre_meta')
-	   		->lists('valor_meta_institucion', 'nombre_meta');
+	   		->pluck('valor_meta_institucion', 'nombre_meta')->toArray();
 	}
 
 	public static function getSocialLinks($codigo_institucion)
