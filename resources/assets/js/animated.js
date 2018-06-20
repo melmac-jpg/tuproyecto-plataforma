@@ -33,6 +33,7 @@
 			this.toggleMainMenu();
 			this.slidingDropdown();
 			this.toggleSignUp();
+            this.preloadTolink();
 		},
 
 		/**
@@ -241,7 +242,16 @@
 
 				$('.strip-sign-up-mobile').slideToggle('fast');
 			});
-		}
+		},
+
+        /**
+         * when the link was clicked in the main menu options, start preload
+         */
+        preloadTolink: function () {
+            $(document).on('click', '.load-when-linking', function (event) {
+                $('body').removeClass('loaded');
+            });
+        }
 	};
 
 	/**

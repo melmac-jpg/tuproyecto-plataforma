@@ -26,9 +26,9 @@ const assetsBaseDir = `${__dirname}/../../../assets/`;
 
 /**
  * get a built path from the assets location
- * @param topath {String}
- * @param currentPath {String}, eg. __dirname from module to resolve
- * @return path to assets module {String}
+ * @param {String} topath
+ * @param {String} currentPath, eg. __dirname from module to resolve
+ * @return {String} path to assets module
  */
 const getAssetsPath = exports.getAssetsPath = (topath, currentPath) => {
     currentPath || (currentPath = process.env.NODE_PATH || __dirname);
@@ -38,10 +38,10 @@ const getAssetsPath = exports.getAssetsPath = (topath, currentPath) => {
 
 /**
  * format message for institution
- * @param message {String}
- * @param data {Object}
- * @param _locale {String}
- * @return formated message {String}
+ * @param {String} message
+ * @param {Object} data
+ * @param {String} _locale
+ * @return {String} formated message
  */
 const formatMessage = exports.formatMessage = (message, data, _locale) => {
 
@@ -58,9 +58,9 @@ const formatMessage = exports.formatMessage = (message, data, _locale) => {
 
 /**
  * message formatter for institution
- * @param message {String}
- * @param _locale {String}
- * @return formatter {Function}, parameters: {object}
+ * @param {String} message
+ * @param {String} _locale
+ * @return {Function} formatter, parameters: {Object}
  */
 const messageFormatter = exports.messageFormatter = (message, _locale)  => {
 

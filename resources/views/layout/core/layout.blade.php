@@ -27,7 +27,7 @@
 	<script>
 		/**
 		* default image
-		* @parem imgEl Element
+		* @param imgEl Element
 		* @param imgDefault String default image url
 		*/
 		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
