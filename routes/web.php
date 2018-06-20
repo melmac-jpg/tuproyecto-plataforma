@@ -1,48 +1,52 @@
 <?php
 /*
 |--------------------------------------------------------------------------
-| Application Routes
+| Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register all of the routes for an application.
-| It's a breeze. Simply tell Laravel the URIs it should respond to
-| and give it the Closure to execute when that URI is requested.
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
 |
 */
 Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@language']);
 
+Route::get('login', ['as' => 'login', 'uses' => 'Auth\LoginController@showLoginForm']);
+Route::post('login', ['uses' => 'Auth\LoginController@login']);
+
+// Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\LoginController@logout']);
 /*
 | Prefix Password
 */
-Route::group(['prefix' => 'password'], function() {
-	Route::get('email', 'Auth\PasswordController@getEmail');
-	Route::post('email', 'Auth\PasswordController@postEmail');
+// Route::group(['prefix' => 'password'], function() {
+// 	Route::get('email', 'Auth\PasswordController@getEmail');
+// 	Route::post('email', 'Auth\PasswordController@postEmail');
 
-	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
-	Route::post('reset', 'Auth\PasswordController@postReset');
-});
+// 	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
+// 	Route::post('reset', 'Auth\PasswordController@postReset');
+// });
 
 /*
 | Prefix Auth
 */
-Route::group(['prefix' => 'auth'], function()
-{
-	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
-	/*
-	| Used to start session with email and password
-	*/
-	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
-	/*
-	| Used to start session with Twitter
-	*/
-	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'AuthController@loginTwitter']);
-	/*
-	| Used to start session with Linkedin and Facebook
-	*/
-	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
-});
-Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
-Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
+// Route::group(['prefix' => 'auth'], function()
+// {
+// 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
+// 	/*
+// 	| Used to start session with email and password
+// 	*/
+// 	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
+// 	/*
+// 	| Used to start session with Twitter
+// 	*/
+	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'Auth\LoginController@showLoginForm']);
+// 	/*
+// 	| Used to start session with Linkedin and Facebook
+// 	*/
+// 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
+// });
+// Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
+Route::get('register', ['as' => 'register', 'uses' => 'Auth\LoginController@showLoginForm']);
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +57,8 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
+	// Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
+	
 	/*
 	| Prefix Comunidad
 	*/

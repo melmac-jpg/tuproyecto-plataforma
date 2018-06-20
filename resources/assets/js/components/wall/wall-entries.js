@@ -77,12 +77,13 @@ class WallEntries extends Component {
     }
 
     shouldComponentUpdate(nextProps, nextState) {
-        const { location, isLoading, isAdding, shouldUpdate } = this.props;
+        const { location, isLoading, isAdding, shouldUpdate, ownerData } = this.props;
 
         return (!isEqual(this.state.ids, nextState.ids) ||
             isLoading !== nextProps.isLoading ||
             isAdding !== nextProps.isAdding ||
-            location !== nextProps.location);
+            location !== nextProps.location ||
+            ownerData !== nextProps.ownerData);
     }
 
     refreshResults(location, timeout = 0) {

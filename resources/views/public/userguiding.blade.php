@@ -1,4 +1,4 @@
-{{--*/ $userGuidingCode = App\RegistroSesion::institution()->codigo_userguiding /*--}}
+@php $userGuidingCode = App\RegistroSesion::institution()->codigo_userguiding @endphp
 @if(isset($userGuidingCode) && !is_null($userGuidingCode) && !empty($userGuidingCode))
 	<script>
 		(function (u, s, e, r, g) { 
