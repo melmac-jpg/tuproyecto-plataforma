@@ -63271,10 +63271,10 @@ $$1.summernote = $$1.extend($$1.summernote, {
 
 },{}],210:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "production",
-	"TEST": false,
-	"port": 8443,
-	"host": "https://coposoftware.com",
+	"NODE_ENV": "development",
+	"TEST": true,
+	"port": 3001,
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",
