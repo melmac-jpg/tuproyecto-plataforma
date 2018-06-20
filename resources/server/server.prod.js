@@ -23,7 +23,7 @@ export default async function (app) {
 	// Secure options server
 	const secureOpts = {
         SNICallback: (hostname, cb) => {
-            const passCheck = config.certs.find(cer => cer.domain === hostname);
+            const passCheck = config.certs.find(cer => cer.domain.toLowerCase() === hostname);
 
             if(!passCheck) {
                 cb(new Error('domain not allowed'));
