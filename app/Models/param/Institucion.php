@@ -262,7 +262,7 @@ class Institucion extends Model {
 	{
 		$query = ValidacionEstadoLogin::query();
 		$query->where('codigo_institucion', $codigo_institucion);
-		return $query->lists('codigo_estado');
+		return $query->pluck('codigo_estado')->toArray();
 	}
 
 	public static function getColor($codigo_institucion)
@@ -275,7 +275,7 @@ class Institucion extends Model {
 	        })
 			->select(DB::raw("COALESCE(valor_parametro, '".Config::get('tuproyecto.color')."') AS color_institucion"))
 			->where('param.parametro_institucion.codigo_institucion', '=', $codigo_institucion)
-		   	->pluck('color_institucion');
+		   	->value('color_institucion');
 	}
 
 	public static function getMetaTags($codigo_institucion)
@@ -287,7 +287,7 @@ class Institucion extends Model {
 					->where('param.meta_institucion.codigo_estado', '=', Estado::getState('active'));
 	        })
 	     	->select('meta_institucion.valor_meta_institucion', 'meta.nombre_meta')
-	   		->lists('valor_meta_institucion', 'nombre_meta');
+	   		->pluck('valor_meta_institucion', 'nombre_meta')->toArray();
 	}
 
 	public static function getSocialLinks($codigo_institucion)
@@ -298,7 +298,7 @@ class Institucion extends Model {
 					->where('param.red_social_instituci.codigo_institucion', '=', $codigo_institucion);
 	        })
 	     	->select('red_social_instituci.valor_red_social_institucion', 'red_social.nombre_red_social')
-	   		->lists('valor_red_social_institucion', 'nombre_red_social');
+	   		->pluck('valor_red_social_institucion', 'nombre_red_social')->toArray();
 	}
 
     /**

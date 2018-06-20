@@ -22,7 +22,7 @@
 									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
 								</div>
 								<div class="small-3 columns">
-									{!! Form::select("category",['' => ''] + App\TipoEvento::getTypes()->lists('nombre_tipo_evento', 'codigo_tipo_evento')->toArray(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )!!}
+									{!! Form::select("category",['' => ''] + App\TipoEvento::getTypes()->pluck('nombre_tipo_evento', 'codigo_tipo_evento')->toArray(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )!!}
 								</div>
 							</div>
 						{!! Form::close() !!}

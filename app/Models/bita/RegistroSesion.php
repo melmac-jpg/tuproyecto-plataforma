@@ -14,7 +14,7 @@ class RegistroSesion extends Model {
 	 *
 	 * @var string
 	 */
-	protected $table = 'bita.session';
+	protected $table = 'bita.sessions';
 
 	// Cookies prepare
 	public static function dataPrepare(Institucion $institution)
