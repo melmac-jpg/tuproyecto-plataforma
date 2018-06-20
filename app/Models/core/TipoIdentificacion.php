@@ -40,6 +40,6 @@ class TipoIdentificacion extends Model
 	        });
 		}
 
-		return $identification->lists('nombre_tipo_identificacion', 'codigo_tipo_identificacion')->toArray();
+		return $identification->pluck('nombre_tipo_identificacion', 'codigo_tipo_identificacion')->toArray();
 	}
 }

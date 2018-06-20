@@ -49,8 +49,8 @@ class Especialidad extends Model {
 			return $specialties->filter(function ($item) use($other)
 	        {
 	            return $item->codigo_especialidad != $other;
-	        })->lists('nombre_especialidad', 'codigo_especialidad');
+	        })->pluck('nombre_especialidad', 'codigo_especialidad')->toArray();
 		}
-		return $specialties->lists('nombre_especialidad', 'codigo_especialidad')->toArray();
+		return $specialties->pluck('nombre_especialidad', 'codigo_especialidad')->toArray();
     }
 }

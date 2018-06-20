@@ -64,7 +64,7 @@ class VinculoCanal extends Model
 		});
 			
 		if( $person->codigo_profesion_persona || $person->codigo_ocupacion_persona || $person->codigo_nivel_educacion) {
-			$suggestions = $query->lists('codigo_canal')->toArray();
+			$suggestions = $query->pluck('codigo_canal')->toArray();
 		}
 
 		return $suggestions;

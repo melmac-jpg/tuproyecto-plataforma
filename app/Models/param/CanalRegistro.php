@@ -21,6 +21,6 @@ class CanalRegistro extends Model {
 		$query = CanalRegistro::query();
 		$query->where('codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->orderBy('nombre_canal_registro', 'asc');
-		return $query->lists('nombre_canal_registro', 'codigo_canal_registro');
+		return $query->pluck('nombre_canal_registro', 'codigo_canal_registro')->toArray();
     }
 }

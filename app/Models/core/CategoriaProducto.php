@@ -36,7 +36,7 @@ class CategoriaProducto extends Model {
 			});
 		}		
 		
-		return $categories->lists('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
+		return $categories->pluck('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
 	}
 
 	public static function getCategoryProduct($category)

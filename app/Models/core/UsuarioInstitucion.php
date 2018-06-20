@@ -5,7 +5,6 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 use Laravel\Cashier\Billable;
-use Laravel\Cashier\Contracts\Billable as BillableContract;
 
 use App\Models;
 
@@ -13,7 +12,8 @@ use App\RegistroSesion, App\Rol, App\Estado, App\TerminosCondiciones, App\Acepta
 
 use Auth;
 
-class UsuarioInstitucion extends Model implements BillableContract {
+class UsuarioInstitucion extends Model {
+	
 	use Billable;
 
 	/**
