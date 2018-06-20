@@ -63272,7 +63272,7 @@ $$1.summernote = $$1.extend($$1.summernote, {
 },{}],210:[function(require,module,exports){
 module.exports={
 	"NODE_ENV": "development",
-	"TEST": true,
+	"TEST": false,
 	"port": 3001,
 	"host": "http://localhost",
 	"db": {

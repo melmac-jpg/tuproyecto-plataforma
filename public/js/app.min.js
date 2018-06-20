@@ -57396,7 +57396,7 @@ var app = app || {};
     function stopPreloaderScreen () {
         setTimeout(function(){
             $('body').addClass('loaded');
-        }, 500);
+        }, 100);
     }
 
     InitComponent.prototype.validateFormForEdit.call(new InitComponent);
@@ -57668,6 +57668,7 @@ var app = app || {};
 			this.toggleMainMenu();
 			this.slidingDropdown();
 			this.toggleSignUp();
+            this.preloadTolink();
 		},
 
 		/**
@@ -57876,7 +57877,16 @@ var app = app || {};
 
 				$('.strip-sign-up-mobile').slideToggle('fast');
 			});
-		}
+		},
+
+        /**
+         * when the link was clicked in the main menu options, start preload
+         */
+        preloadTolink: function () {
+            $(document).on('click', '.load-when-linking', function (event) {
+                $('body').removeClass('loaded');
+            });
+        }
 	};
 
 	/**

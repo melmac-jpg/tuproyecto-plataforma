@@ -21,7 +21,7 @@
 	<script>
 		/**
 		* default image
-		* @parem imgEl Element
+		* @param imgEl Element
 		* @param imgDefault String default image url
 		*/
 		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
@@ -31,6 +31,9 @@
 	<!--[if lt IE 9]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->
+
+	{{-- preloader full screen --}}
+	@include('layout.preloader')
 
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
@@ -80,7 +83,7 @@
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
 
-		@if( in_array(Request::segment(1), ['comunidad']) )	
+		@if( in_array(Request::segment(1), ['comunidad']) )
 			{{-- Userguiding SDK --}}
 			@include('public.userguiding')
 		@endif

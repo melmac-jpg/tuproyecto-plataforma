@@ -123853,7 +123853,7 @@ var FormatOptions = [
 },{}],500:[function(require,module,exports){
 module.exports={
 	"NODE_ENV": "development",
-	"TEST": true,
+	"TEST": false,
 	"port": 3001,
 	"host": "http://localhost",
 	"db": {
@@ -123962,6 +123962,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 			this.toggleMainMenu();
 			this.slidingDropdown();
 			this.toggleSignUp();
+			this.preloadTolink();
 		},
 
 		/**
@@ -124164,6 +124165,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 				event.preventDefault();
 
 				$('.strip-sign-up-mobile').slideToggle('fast');
+			});
+		},
+
+		/**
+   * when the link was clicked in the main menu options, start preload
+   */
+		preloadTolink: function preloadTolink() {
+			$(document).on('click', '.load-when-linking', function (event) {
+				$('body').removeClass('loaded');
 			});
 		}
 	};
@@ -139094,6 +139104,8 @@ var initApp = module.exports = exports = function exports() {
     initConfigForm();
     noCloseModal();
     noScrollModal();
+    stopPreloaderScreen();
+    initTabs();
     new InitAnimated().initialize();
 };
 // Initialize methods immediately
@@ -139123,6 +139135,13 @@ var dolarCurrencyF = module.exports.dolarCurrencyF = wNumb({
     prefix: 'USD ',
     negativeBefore: '- '
 });
+
+// Stop preloader screen
+function stopPreloaderScreen() {
+    setTimeout(function () {
+        $('body').addClass('loaded');
+    }, 100);
+}
 
 /**
  * Initialize foundation
@@ -140095,6 +140114,77 @@ var noScrollModal = module.exports.noScrollModal = function (element) {
 
     $(document).off('closed.fndtn.reveal', $selector, scrolling);
     $(document).on('closed.fndtn.reveal', $selector, scrolling);
+};
+
+/**
+ * init tab config
+ */
+var initTabs = module.exports.initTabs = function (element) {
+    var altSelector = function altSelector(altSel) {
+        return $(element).length ? element : altSel;
+    };
+
+    $(altSelector('[data-tab].tabs-route, [data-tab].tabs-progress-bar, [data-tab].slick-tabs')).off('toggled');
+    $(altSelector('[data-tab]')).filter('.tabs-route').on('toggled', function (event, tab) {
+        var $elTab = $(event.currentTarget),
+            $linkActive = $elTab.find('dd.active a, .tab-title.active a'),
+            refTab = $linkActive.attr('aria-controls');
+
+        var settings = $elTab.data(Foundation.libs.tab.attr_name(true) + '-init') || {};
+
+        // if it's url to go there
+        if (settings.is_hover && Modernizr.touch && Misc.isUrl($linkActive.attr('href'))) {
+
+            Misc.redirect($linkActive.attr('href'));
+
+            if (refTab != '') {
+                $('#' + refTab).addClass('active').siblings('.content').removeClass('active');
+            }
+        } else if (Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect')) {
+            Misc.redirect($linkActive.attr('href'));
+        } else {
+            if (refTab != '') {
+                $('#' + refTab).addClass('active').siblings('.content').removeClass('active');
+            }
+        }
+    });
+
+    $(altSelector('[data-tab]')).filter('.table-of-contents').off('toggled');
+    $(altSelector('[data-tab]')).filter('.table-of-contents').on('toggled', function (event, tab) {
+        var $elTab = $(event.currentTarget),
+            $linkActive = $elTab.find('dd.active a, .tab-title.active a');
+
+        $elTab.find('dd a, .tab-title a').removeClass('active');
+        $linkActive.addClass('active');
+    });
+
+    // event close tabs
+    $(document).on('click', '.tabs-content .content > .close', function (event) {
+        event.preventDefault();
+
+        var idContent = $(event.currentTarget).parents('.content').removeClass('active').attr('id');
+
+        $('[aria-controls="' + idContent + '"]').attr('aria-selected', false).parent().removeClass('active');
+    });
+
+    // event progress bar completed
+    $(altSelector('[data-tab]')).filter('.tabs-progress-bar').on('toggled', function (event, tab) {
+
+        var $elTab = $(event.currentTarget),
+            $tabChildren = $elTab.find('dd, .tab-title'),
+            $barProgress = $elTab.find('.bar__fill');
+
+        // calculate percentage of progress bar
+        var percentageBar = $tabChildren.index($tabChildren.filter('.active')) / ($tabChildren.length - 1) * 100;
+        $barProgress.css({ 'width': percentageBar + '%' });
+    });
+
+    window.setTimeout(function () {
+        $(altSelector('[data-tab]')).filter('.tabs-progress-bar').trigger('toggled');
+    }, 1500);
+
+    // init materialize tabs
+    // $('ul.tabs-sub-nav').tabs();
 };
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
@@ -144127,7 +144217,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     },
     pageParams: {
         endpoint: function endpoint(params) {
-            return _laroute2.default.route('comunidad.index', params);
+            return _laroute2.default.route('api.comunidad.index', params);
         },
         loadTypes: [actionTypes.ENTRIES_REQUEST, actionTypes.ENTRIES_SUCCESS, actionTypes.ENTRIES_FAILURE],
         cancelFetch: cancelFetch
