@@ -74367,9 +74367,9 @@ ul.drop-opt-create, ul.drop-opt-md {
     transform: scale(1); } }
 /* line 381, ../../resources/assets/sass/material/state/_animated.scss */
 .progress-preloader .determinate {
-  -moz-animation: preload-determinate 5s linear infinite;
-  -webkit-animation: preload-determinate 5s linear infinite;
-  animation: preload-determinate 5s linear infinite; }
+  -moz-animation: preload-determinate 6s linear;
+  -webkit-animation: preload-determinate 6s linear;
+  animation: preload-determinate 6s linear; }
 
 @-moz-keyframes preload-determinate {
   from {

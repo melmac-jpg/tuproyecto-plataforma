@@ -379,7 +379,7 @@ ul.drop-opt-create, ul.drop-opt-md {
 // progress preloader
 .progress-preloader {
 	.determinate {
-		@include animation(preload-determinate 5.0s linear infinite);
+		@include animation(preload-determinate 6.0s linear);
 	}
 }
 @include keyframes(preload-determinate) {
