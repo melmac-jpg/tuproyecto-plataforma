@@ -72,13 +72,6 @@
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
 	@endif
 
-	{{-- Facebook SDK --}}
-	@include('public.initfacebook')
-    {{-- Twitter SDK --}}
-	@include('public.inittwitter')
-	{{-- Linkedin SDK --}}
-	@include('public.initlinkedin')
-
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')

@@ -77,12 +77,9 @@ app || (app = {});
             this.route(/^proyecto\/(empresas|proyectos|grupos|micontenido)\??(.*)?/, 'getProjectMain');
 
             /*Login Resources*/
-            this.socialLoginView = new app.SocialLoginView({
-                model: new app.SocialLoginModel()
-            });
-            this.socialRegisterView = new app.SocialLoginView({
-                el: $('#register-section'),
-                model: new app.SocialLoginModel()
+            this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
+            this.socialRegisterView = new app.GoogleRecaptchaView({
+                el: $('#register-section')
             });
             this.userSingUpView = new app.UserSingUpView({});
 

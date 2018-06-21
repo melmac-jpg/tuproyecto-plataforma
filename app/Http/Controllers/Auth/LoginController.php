@@ -128,6 +128,38 @@ class LoginController extends Controller
     }
 
     /**
+     * Used to start session with Twitter.
+     *
+     * @param  \Illuminate\Http\Request  $reques
+     * @return \Illuminate\Http\Response
+     */
+    public function handleProviderCallback($provider)
+    {
+        try{
+            $user = Socialite::with($provider)->user();
+            if(is_object($user) && isset($user->id)) {  
+                $data['correo_electronico'] = $user->getEmail() ?: '';
+                $data['tipo_credencial'] = $provider;
+                $data['credencial'] = $user->id;
+                $data['nombre_usuario'] = $user->name;
+                $data['primer_apellido_persona'] = '-';
+                $data['nickname_usuario'] = $user->nickname ?: '';
+                $data['imagen_usuario'] = $user->getAvatar() ?: '';
+
+                $user = $this->socialAuth($data);
+                if(isset($user['success']) && $user['success'] == true) {
+                    return redirect()->intended(RegistroSesion::getInstitutionHome());
+                }
+                Log::error($user);
+                return redirect()->route('login')->with(['login_error' => $user['errors']]);
+            }
+        }catch(\Exception $e){
+            Log::error($e->getMessage());
+            abort(500);
+        } 
+    }
+
+    /**
      * Used to start session with Twitter, Linkedin and Facebook.
      *
      * @param  array $data
@@ -160,6 +192,10 @@ class LoginController extends Controller
             }
         }else{
             $user = Usuario::find($credential->codigo_usuario);
+            if(isset($data['imagen_usuario']) && !empty($data['imagen_usuario']) && $data['imagen_usuario'] != $user->imagen_usuario) {
+                $user->imagen_usuario = $data['imagen_usuario'];
+                $user->save();
+            }
         }
 
         // Evaluate credencial
@@ -199,54 +235,5 @@ class LoginController extends Controller
     public function redirectToProvider($provider)
     {
         return Socialite::driver($provider)->redirect();
-    }
-
-    /**
-     * Used to start session with Twitter.
-     *
-     * @param  \Illuminate\Http\Request  $reques
-     * @return \Illuminate\Http\Response
-     */
-    public function handleTwitterCallback(Request $request)
-    {
-        try{
-            // If code is provided get user data and sign in
-            if ($request->has('oauth_token') && $request->has('oauth_verifier'))
-            {
-                $user = Socialite::with('twitter')->user();
-                if(is_object($user) && isset($user->id)) {
-                    $data['tipo_credencial'] = 'twitter';
-                    $data['credencial'] = $user->id;
-                    $data['nombre_usuario'] = $user->name;
-                    $data['primer_apellido_persona'] = '-';
-                    $data['nickname_usuario'] = $user->nickname ?: '';
-                    $data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
-                    $data['biografia_usuario'] = $user->user['description'] ?: '';
-
-                    $user = $this->socialAuth($data);
-                    if(isset($user['success']) && $user['success'] == true) {
-                        return redirect()->intended(RegistroSesion::getInstitutionHome());
-                    }
-                    Log::error($user);
-                    return redirect()->route('login')->with(['login_error' => $user['errors']]);
-                }
-            }
-            throw new \Exception('Error recuperando información twitter.');
-        }catch(\Exception $e){
-            Log::error($e->getMessage());
-            abort(500);
-        } 
-    }
-
-    /**
-     * Used to start session with Facebook.
-     * Redirect to facebook login url
-     *
-     * @param  \Illuminate\Http\Request  $reques
-     * @return \Illuminate\Http\Response
-     */
-    public function redirectToFacebook(Request $request)
-    {
-        return Socialite::driver('facebook')->redirect();
     }
 }
