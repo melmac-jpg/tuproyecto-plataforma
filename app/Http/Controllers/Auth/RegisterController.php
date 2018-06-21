@@ -83,26 +83,6 @@ class RegisterController extends Controller
     }
 
     /**
-     * Used to start session with Linkedin and Facebook.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function LoginSocial(Request $request)
-    {
-        dd('Login social');
-        // if (Request::ajax()) {
-        //     try{
-        //         return Response::json( $this->socialAuth(Input::all()) );
-        //     }catch(\Exception $e){
-        //         Log::error($e->getMessage());
-        //         return Response::json(array('success' => false, 'errors' => trans('app.exception')));
-        //     }
-        // }
-        // abort(404);
-    }
-
-    /**
      * Validation email registration
      *
      * @return \Illuminate\Http\Response

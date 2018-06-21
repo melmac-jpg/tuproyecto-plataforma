@@ -52,12 +52,7 @@ class RegistroSesion extends Model {
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 
-		Session::put('_facebook_api_key', $institution->facebook_api_key);
-		Session::put('_linkedin_api_key', $institution->linkedin_api_key);
         Session::put('_google_analytics', $institution->google_analytics);
-
-        Session::put('_twitter_api_key', $institution->twitter_api_key);
-        Session::put('_twitter_secret_key', $institution->twitter_secret_key);
         Session::put('_login_social', $institution->login_social);
 	}
 
@@ -117,25 +112,9 @@ class RegistroSesion extends Model {
 		return Session::get( '_inst_init_state', Estado::getState('pending') );
 	}
 
-	public static function getFacebookApiKey() {
-		return session('_facebook_api_key', config('tuproyecto.facebook_api_key'));
-	}
-
-	public static function getLinkedinApiKey() {
-		return session('_linkedin_api_key', config('tuproyecto.linkedin_api_key'));
-	}
-
 	public static function getGoogleAnalytics() {
 		return session('_google_analytics', config('tuproyecto.google_analytics'));
 	}
-
-    public static function getTwitterApiKey() {
-    	return session('_twitter_api_key', config('services.twitter.client_id'));
-    }
-
-    public static function getTwitterSecretKey() {
-    	return session('_twitter_secret_key', config('services.twitter.client_secret'));
-    }
 
     public static function getLoginSocial() {
     	return session('_login_social', true);

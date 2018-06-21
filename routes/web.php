@@ -32,10 +32,8 @@ Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 	/*
 	| Used to start session social with Twitter, Linkedin and Facebook
 	*/
-	Route::get('social/{provider}', ['as' => 'social', 'uses' => 'Auth\LoginController@redirectToProvider']);
-	Route::get('twitter/callback', ['as' => 'twitter.callback', 'uses' => 'Auth\LoginController@handleTwitterCallback']);
-	Route::get('facebook/callback', ['as' => 'facebook.callback', 'uses' => 'Auth\LoginController@handleFacebookCallback']);
-	Route::get('linkedin/callback', ['as' => 'linkedin.callback', 'uses' => 'Auth\LoginController@handleLinkedinCallback']);
+	Route::get('{provider}', ['as' => 'provider', 'uses' => 'Auth\LoginController@redirectToProvider']);
+	Route::get('{provider}/callback', ['as' => 'provider.callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
 
 	/*
 	| Used to start session

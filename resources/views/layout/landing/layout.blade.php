@@ -51,13 +51,6 @@
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 
-		{{-- Facebook SDK --}}
-		@include('public.initfacebook')
-	    {{-- Twitter SDK --}}
-		@include('public.inittwitter')
-		{{-- Linkedin SDK --}}
-		@include('public.initlinkedin')
-
 		@if ($app->environment('production'))
 			{{-- Google Analytics API --}}
 			@include('public.googleanalytics')
