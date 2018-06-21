@@ -15,7 +15,7 @@ app || (app = {});
             return window.Misc.urlFull( Route.route('usuario.especialidades.index') );
         },
         model: app.UserSpecialityModel,
-        
+
         /**
         * Constructor Method
         */

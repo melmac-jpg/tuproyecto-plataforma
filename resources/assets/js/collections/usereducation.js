@@ -15,7 +15,7 @@ app || (app = {});
             return window.Misc.urlFull( Route.route('usuario.educaciones.index') );
         },
         model: app.UserEducationModel,
-        
+
         /**
         * Constructor Method
         */

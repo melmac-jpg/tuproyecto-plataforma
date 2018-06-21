@@ -53,7 +53,7 @@
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Strip for login and register buttons --}}
 			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-				@include('public.login.stripsignup')
+				@include('auth.stripsignup')
 			@endif
 
 			{{-- Main Content Site --}}
@@ -96,13 +96,6 @@
 		{{-- Realtime script --}}
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
 	@endif
-
-	{{-- Facebook SDK --}}
-	@include('public.initfacebook')
-    {{-- Twitter SDK --}}
-	@include('public.inittwitter')
-	{{-- Linkedin SDK --}}
-	@include('public.initlinkedin')
 
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}

@@ -171,7 +171,7 @@
 
 						{{-- Show for mobiles device only --}}
 						<ul class="right-top-menu off-canvas-list inline-list-grid hide-for-medium-up scroll-general-v">
-							{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+							@php $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); @endphp
 							@foreach ($parents as $parent)
 								<li>
 									<label>
@@ -183,7 +183,7 @@
 										</ul>
 									</label>
 								</li>
-								{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+								@php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); @endphp
 								@foreach ($children as $son)
 									<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 								@endforeach
