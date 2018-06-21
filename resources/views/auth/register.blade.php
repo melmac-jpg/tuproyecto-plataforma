@@ -47,7 +47,7 @@
 								<div class="small-12 tablet-11 tablet-centered columns">
 									<div class="tabs-content">
 										<section class="content active" id="content-logindefault">
-											@include ('public.login.registerdefault')
+											@include ('auth.registerdefault')
 										</section>
 									</div>
 								</div>

@@ -50,8 +50,31 @@ class HomeController extends Controller {
 			return view('public.landing.landing', $data);
 		}
 		abort(404);
-	}
+	}	
 
+	public function show($slug)
+	{
+		$institution = Institucion::getInstitutionSlug($slug);
+		if($institution instanceof Institucion) {
+			// Compile style institution
+			Institucion::compileStyleLanding($institution);
+
+	   		// Data prepare
+	   		RegistroSesion::dataPrepare($institution);
+
+			$data = Institucion::getLandingData($institution);
+
+			// Landing page personalization
+			if($institution->personalizacion_landing) {
+				return view("public.landing.institutions.{$institution->slug_institucion}", $data);
+			}
+
+			// Default Landing page
+			return view('public.landing.landing', $data);
+		}
+		App::abort(404);
+	}
+	
 	public function breadcrumb()
 	{
 		if (Request::ajax()) {

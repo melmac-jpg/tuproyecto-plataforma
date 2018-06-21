@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\User;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
+
+use App\Institucion, App\RegistroSesion;
 
 class RegisterController extends Controller
 {
@@ -40,6 +42,17 @@ class RegisterController extends Controller
     }
 
     /**
+     * Show the application registration form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function showRegistrationForm()
+    {
+        $institution = Institucion::findOrFail(RegistroSesion::getInstitution());
+        return view('auth.register', compact('institution'));
+    }
+
+    /**
      * Get a validator for an incoming registration request.
      *
      * @param  array  $data
@@ -67,5 +80,56 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
         ]);
+    }
+
+    /**
+     * Used to start session with Linkedin and Facebook.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function LoginSocial(Request $request)
+    {
+        dd('Login social');
+        // if (Request::ajax()) {
+        //     try{
+        //         return Response::json( $this->socialAuth(Input::all()) );
+        //     }catch(\Exception $e){
+        //         Log::error($e->getMessage());
+        //         return Response::json(array('success' => false, 'errors' => trans('app.exception')));
+        //     }
+        // }
+        // abort(404);
+    }
+
+    /**
+     * Validation email registration
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function validateEmail()
+    {
+        dd('validateEmail');
+        // if (Request::ajax()) {
+        //     try {
+        //         if(Input::has('correo_electronico'))
+        //         {
+        //             $user = Usuario::getUserMail(Input::get('correo_electronico'));
+        //             if($user instanceof Usuario) {
+        //                 $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+        //                 if($userInstitution instanceof UsuarioInstitucion){
+        //                     return Response::json(['success' => true, 'isvalid' => true, 'isjoin' => true, 'labelbtn' => trans('app.login')]);
+        //                 }
+        //                 return Response::json(['success' => true, 'isvalid' => true, 'isjoin' => false, 'message' => trans('user.join.login'), 'labelbtn' => trans('app.login.join')]);
+        //             }
+        //             return Response::json(['success' => true, 'isvalid' => false, 'labelbtn' => trans('app.login')]);
+        //         }
+        //         return Response::json(['success' => true, 'isvalid' => false, 'labelbtn' => trans('app.login')]);
+        //     }catch(\Exception $e){
+        //         Log::error($e->getMessage());
+        //         return Response::json(['success' => false, 'errors' => trans('app.exception'), 'labelbtn' => trans('app.login')]);
+        //     }
+        // }
+        // abort(404);
     }
 }

@@ -8,9 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Validation\ValidationException;
 
-use App\Usuario, App\UsuarioInstitucion, App\Estado;
+use App\Usuario, App\UsuarioInstitucion, App\Estado, App\RegistroSesion, App\Institucion, App\Credencial, App\TipoCredencial;
 
-use Auth;
+use Auth, Socialite, Log;
 
 class LoginController extends Controller
 {
@@ -125,5 +125,128 @@ class LoginController extends Controller
     public function username()
     {
         return 'correo_electronico';
+    }
+
+    /**
+     * Used to start session with Twitter, Linkedin and Facebook.
+     *
+     * @param  array $data
+     * @return array $response
+     */
+    public function socialAuth($data)
+    {
+        $states = Institucion::getStateValidation(RegistroSesion::getInstitution());
+        // Evaluate credencial
+        $credential = Credencial::where('credencial', '=', $data['credencial'])
+            ->where('codigo_tipo_credencial', '=', TipoCredencial::getType($data['tipo_credencial']))
+            ->first();
+        // Credential
+        if(!$credential instanceof Credencial) {
+            // Get user
+            $user = Usuario::getUserMail(isset($data['correo_electronico']) ? $data['correo_electronico']: '');
+            if(!$user instanceof Usuario) {
+                $user = Usuario::store($data);
+                // Different state depending on whether the mail is empty
+                if( empty($user->correo_electronico) ) {
+                    $user->codigo_estado = Estado::getState('confirm');
+                }
+                // Nickname twitter default
+                if( (TipoCredencial::getType($data['tipo_credencial']) == TipoCredencial::getType('twitter')) && (isset($data['nickname_usuario'])) ) {
+                    if(!Usuario::getUser($data['nickname_usuario']) instanceof Usuario){
+                        $user->nickname_usuario = $data['nickname_usuario'];
+                    }
+                }
+                $user->save();
+            }
+        }else{
+            $user = Usuario::find($credential->codigo_usuario);
+        }
+
+        // Evaluate credencial
+        $credential = Credencial::where('credencial', '=', $data['credencial'])
+            ->where('codigo_tipo_credencial', '=', TipoCredencial::getType($data['tipo_credencial']))
+            ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+            ->first();
+        if(!$credential instanceof Credencial) {
+            $credential = new Credencial();
+            $credential->codigo_institucion = RegistroSesion::getInstitution();
+            $credential->codigo_tipo_credencial = TipoCredencial::getType($data['tipo_credencial']);
+            $credential->codigo_usuario = $user->codigo_usuario;
+            $credential->codigo_estado = Estado::getState('active');
+            $credential->credencial = $data['credencial'];
+            $credential->save();
+        }
+
+        // User institution
+        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        if($userInstitution instanceof UsuarioInstitucion) {
+            if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
+                Auth::loginUsingId($userInstitution->codigo_usuario);
+                return ['success' => true, 'codigo_credencial' => $credential->codigo_credencial, 'redirect' => session('url.intended', url(RegistroSesion::getInstitutionHome()))];
+            }
+            return ['success' => false, 'errors' => trans('app.error.user.locked')];
+        }
+        return ['success' => false, 'errors' => trans('app.error.userinstitution')];
+    }
+
+    /**
+     * Used to start social session.
+     * Redirect to Twitter, Linkedin and Facebook url.
+     *
+     * @param  \Illuminate\Http\Request  $reques
+     * @return \Illuminate\Http\Response
+     */
+    public function redirectToProvider($provider)
+    {
+        return Socialite::driver($provider)->redirect();
+    }
+
+    /**
+     * Used to start session with Twitter.
+     *
+     * @param  \Illuminate\Http\Request  $reques
+     * @return \Illuminate\Http\Response
+     */
+    public function handleTwitterCallback(Request $request)
+    {
+        try{
+            // If code is provided get user data and sign in
+            if ($request->has('oauth_token') && $request->has('oauth_verifier'))
+            {
+                $user = Socialite::with('twitter')->user();
+                if(is_object($user) && isset($user->id)) {
+                    $data['tipo_credencial'] = 'twitter';
+                    $data['credencial'] = $user->id;
+                    $data['nombre_usuario'] = $user->name;
+                    $data['primer_apellido_persona'] = '-';
+                    $data['nickname_usuario'] = $user->nickname ?: '';
+                    $data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
+                    $data['biografia_usuario'] = $user->user['description'] ?: '';
+
+                    $user = $this->socialAuth($data);
+                    if(isset($user['success']) && $user['success'] == true) {
+                        return redirect()->intended(RegistroSesion::getInstitutionHome());
+                    }
+                    Log::error($user);
+                    return redirect()->route('login')->with(['login_error' => $user['errors']]);
+                }
+            }
+            throw new \Exception('Error recuperando información twitter.');
+        }catch(\Exception $e){
+            Log::error($e->getMessage());
+            abort(500);
+        } 
+    }
+
+    /**
+     * Used to start session with Facebook.
+     * Redirect to facebook login url
+     *
+     * @param  \Illuminate\Http\Request  $reques
+     * @return \Illuminate\Http\Response
+     */
+    public function redirectToFacebook(Request $request)
+    {
+        return Socialite::driver('facebook')->redirect();
     }
 }
