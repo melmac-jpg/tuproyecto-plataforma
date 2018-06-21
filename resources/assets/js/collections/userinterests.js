@@ -12,7 +12,7 @@ app || (app = {});
     app.UserInterestsList = Backbone.Collection.extend({
 
         url: function () {
-            return window.Misc.urlFull( Route.route('intereses.index') );
+            return window.Misc.urlFull( Route.route('usuario.intereses.index') );
         },
         model: app.UserInterestModel,
 

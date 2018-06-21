@@ -110,7 +110,8 @@ Route::group(['middleware' => 'auth'], function()
 |--------------------------------------------------------------------------
 | Prefix User
 */
-Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
+// Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
+Route::name('usuario.')->group(function ()
 {
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -136,9 +137,9 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	*/
 	Route::group(['prefix' => 'confirmacion', 'as' => 'confirmacion.'], function()
 	{
-		Route::get('confirmar', ['as' => 'confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
+		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'RedUsuarioController@confirm']);
 
-		Route::post('correo', ['as' => 'confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::post('correo', ['as' => 'email', 'uses' => 'UsuarioController@sendMailConfirmation']);
 		Route::get('{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 	});
 
@@ -147,7 +148,7 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	*/
 	Route::group(['prefix' => 'equipo', 'as' => 'equipo.'], function()
 	{
-		Route::get('confirmar', ['as' => 'usuario.equipo.confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
+		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index', 'store', 'show', 'destroy']]);
 

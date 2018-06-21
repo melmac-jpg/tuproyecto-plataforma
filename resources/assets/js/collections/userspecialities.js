@@ -12,7 +12,7 @@ app || (app = {});
     app.UserSpecialitiesList = Backbone.Collection.extend({
 
         url: function () {
-            return window.Misc.urlFull( Route.route('especialidades.index') );
+            return window.Misc.urlFull( Route.route('usuario.especialidades.index') );
         },
         model: app.UserSpecialityModel,
 

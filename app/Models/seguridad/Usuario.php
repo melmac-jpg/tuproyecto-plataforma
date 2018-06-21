@@ -107,7 +107,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$rules = array(
 			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
 			'nickname_usuario' => 'max:15|unique:pgsql.seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
-			'fecha_nacimiento_usuario' => 'date_format:Y-m-d'
+			'fecha_nacimiento_usuario' => 'date:Y-m-d'
 		);
 
 		$validator = Validator::make($data, $rules);

@@ -95,7 +95,7 @@ class SectorInteresUsuarioController extends Controller {
 			if(!$sector instanceof SectorInteres) {
 				App::abort(404);
 			}
-			
+
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -147,7 +147,7 @@ class SectorInteresUsuarioController extends Controller {
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				App::abort(403);
 			}
-			
+
 			try {
 				// Set removed state
 				SectorInteresUsuario::where('codigo_sector_interes', '=', $id)->where('codigo_usuario', '=', $codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);

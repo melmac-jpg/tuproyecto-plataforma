@@ -12,7 +12,7 @@ app || (app = {});
     app.UserSpecialityModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('especialidades.index') );
+            return window.Misc.urlFull( Route.route('usuario.especialidades.index') );
         },
         idAttribute: 'codigo_especialidad',
         defaults: {

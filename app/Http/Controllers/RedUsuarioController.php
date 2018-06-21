@@ -42,7 +42,7 @@ class RedUsuarioController extends Controller {
                 if(!$user instanceof Usuario) {
                     abort(404);
                 }
-                return response()->json(RedUsuario::getNetworkUsers($user->codigo_usuario));
+                return response()->json(RedUsuario::getNetworkUsers( $request->all(), $user ));
             }
         }
         abort(404);
@@ -144,7 +144,7 @@ class RedUsuarioController extends Controller {
 			        	RedUsuario::cancelFriendship($user);
 			        break;
 				}
-				
+
 				// Commit Transaction
 				DB::commit();
 				return response()->json(['success' => true, 'state_friendship' => $state_friendship]);

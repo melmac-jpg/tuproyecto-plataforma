@@ -12,7 +12,7 @@ app || (app = {});
     app.UserReasonModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('razones.index') );
+            return window.Misc.urlFull( Route.route('usuario.razones.index') );
         },
         idAttribute: 'codigo_razon_registro',
         defaults: {

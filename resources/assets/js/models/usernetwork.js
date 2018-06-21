@@ -12,7 +12,7 @@ app || (app = {});
     app.UserNetworkModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('redusuario.index') );
+            return window.Misc.urlFull( Route.route('usuario.redusuario.index') );
         },
         idAttribute: 'seg_codigo_usuario',
         defaults: {
