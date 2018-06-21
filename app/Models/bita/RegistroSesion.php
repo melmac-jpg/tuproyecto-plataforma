@@ -34,12 +34,6 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_youtube', $social_links->youtube ? $social_links->youtube : Config::get('tuproyecto.social_youtube')));
 		}
 
-		// Auth user used Commetchat and Broadcast events
-		if(Auth::check()) {
-			Cookie::queue(Cookie::forever('_inst_id', $institution->codigo_institucion));
-			Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario));
-		}
-
 		// Session prepare
 		Session::put('_inst_key', $institution->codigo_institucion);
 		Session::put('_inst_privacy', $institution->privacidad_institucion);

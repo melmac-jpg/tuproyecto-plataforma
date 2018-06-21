@@ -13,12 +13,14 @@ class UserEventListener
     /**
      * Handle user login events.
      */
-    public function onUserLogin($user)
+    public function onUserLogin($event)
     {
         try {
-            $institution = Institucion::findOrFail( RegistroSesion::getInstitution() );
+            // Get user
+            $user = $event->user;
 
             // Compile style institution
+            $institution = RegistroSesion::institution();
             Institucion::compileStyle($institution);
 
             // Data prepare
@@ -60,17 +62,6 @@ class UserEventListener
     }
 
     /**
-     * Handle user logout events.
-     */
-    public function onUserLogout($user) {
-        // Remove cookie
-        Cookie::queue(Cookie::forget('_user_id'));
-
-        // Flush session
-        Session::flush();
-    }
-
-    /**
      * Register the listeners for the subscriber.
      *
      * @param  Illuminate\Events\Dispatcher  $events
@@ -78,7 +69,6 @@ class UserEventListener
      */
     public function subscribe($events)
     {
-        $events->listen('auth.login', 'App\Listeners\UserEventListener@onUserLogin');
-        $events->listen('auth.logout', 'App\Listeners\UserEventListener@onUserLogout');
+        $events->listen('Illuminate\Auth\Events\Login', 'App\Listeners\UserEventListener@onUserLogin');
     }
 }
