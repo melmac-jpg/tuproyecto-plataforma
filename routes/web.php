@@ -9,8 +9,6 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@language']);
-
 Route::get('login', ['as' => 'login', 'uses' => 'Auth\LoginController@showLoginForm']);
 Route::post('login', ['uses' => 'Auth\LoginController@login']);
 
@@ -28,24 +26,23 @@ Route::post('login', ['uses' => 'Auth\LoginController@login']);
 /*
 | Prefix Auth
 */
-Route::group(['prefix' => 'auth'], function()
+Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 {
-// 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
-// 	/*
-// 	| Used to start session with email and password
-// 	*/
-	// Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
-// 	/*
-// 	| Used to start session with Twitter
-// 	*/
-	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'Auth\LoginController@showLoginForm']);
-// 	/*
-// 	| Used to start session with Linkedin and Facebook
-// 	*/
-// 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
+	Route::get('exist', ['as' => 'valid.exist', 'uses' => 'Auth\RegisterController@validateEmail']);
+	/*
+	| Used to start session social with Twitter, Linkedin and Facebook
+	*/
+	Route::get('social/{provider}', ['as' => 'social', 'uses' => 'Auth\LoginController@redirectToProvider']);
+	Route::get('twitter/callback', ['as' => 'twitter.callback', 'uses' => 'Auth\LoginController@handleTwitterCallback']);
+	Route::get('facebook/callback', ['as' => 'facebook.callback', 'uses' => 'Auth\LoginController@handleFacebookCallback']);
+	Route::get('linkedin/callback', ['as' => 'linkedin.callback', 'uses' => 'Auth\LoginController@handleLinkedinCallback']);
+
+	/*
+	| Used to start session
+	*/
+	// Route::post('social', ['as' => 'auth.social', 'uses' => 'Auth\RegisterController@LoginSocial']);
 });
-// Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
-Route::get('register', ['as' => 'register', 'uses' => 'Auth\LoginController@showLoginForm']);
+Route::get('register', ['as' => 'register', 'uses' => 'Auth\RegisterController@showRegistrationForm']);
 
 /*
 |--------------------------------------------------------------------------
@@ -110,8 +107,7 @@ Route::group(['middleware' => 'auth'], function()
 |--------------------------------------------------------------------------
 | Prefix User
 */
-// Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
-Route::name('usuario.')->group(function ()
+Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -210,8 +206,7 @@ Route::group(['prefix' => 'foro'], function()
 /*
 | Prefix Project
 */
-Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
-Route::group(['prefix' => 'proyecto'], function()
+Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
 {
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
@@ -227,12 +222,13 @@ Route::group(['prefix' => 'proyecto'], function()
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
 
-	Route::get('{type}', ['as' => 'proyecto.tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
-	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
+	Route::get('{proyecto}', ['as' => 'proyecto', 'uses' => 'ProyectoController@showUrl']);
 
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
-	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
+	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
 });
+Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
 
 /*
 | Prefix Group
@@ -251,13 +247,13 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 /*
 | Prefix Calls
 */
-Route::group(['prefix' => 'convocatoria'], function()
+Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 {
-	Route::get('aplicar/validacion', ['as' => 'convocatoria.aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
-	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'convocatoria.aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
+	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
+	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
-	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
+	Route::get('{convocatoria}', ['as' => 'convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
 
@@ -321,7 +317,7 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 /*
 | Prefix Marketplace
 */
-Route::group(['prefix' => 'marketplace'], function()
+Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
@@ -470,23 +466,14 @@ Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeCon
 */
 Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], function()
 {
-	Route::get('confirmar', ['uses' => 'UsuarioController@confirm']);
-	Route::get('perfil', ['uses' => 'UsuarioController@confirmprofile']);
-	Route::get('canales', ['uses' => 'UsuarioController@channelschoice']);
-	Route::get('entidad', ['uses' => 'UsuarioController@createentity']);
+	Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::get('perfil', ['as' => 'perfil', 'uses' => 'UsuarioController@confirmprofile']);
+	Route::get('canales', ['as' => 'canales', 'uses' => 'UsuarioController@channelschoice']);
+	Route::get('entidad', ['as' => 'entidad', 'uses' => 'UsuarioController@createentity']);
 
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
-});
-
-/*
-| Middlewares person and entity
-*/
-Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
-{
-	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
-	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
 });
 
 /*
@@ -507,4 +494,4 @@ Route::group(['prefix' => 'api', 'as' => 'api.'], function() {
 /*
 | Auth Landing
 */
-Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);
+Route::get('{slug}', ['as' => 'landing', 'uses' => 'HomeController@show']);

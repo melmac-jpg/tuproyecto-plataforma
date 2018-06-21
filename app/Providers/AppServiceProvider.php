@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
                     $app['request'], new TwitterServer([
                         'identifier' => RegistroSesion::getTwitterApiKey(),
                         'secret' =>  RegistroSesion::getTwitterSecretKey(),
-                        'callback_uri' => route('auth.twitter', ['typeuser' =>  $app['request']->typeuser])
+                        'callback_uri' => route('auth.twitter.callback')
                     ])
                 );
             }

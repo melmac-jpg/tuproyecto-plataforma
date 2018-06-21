@@ -53,7 +53,7 @@
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Strip for login and register buttons --}}
 			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-				@include('public.login.stripsignup')
+				@include('auth.stripsignup')
 			@endif
 
 			{{-- Main Content Site --}}
