@@ -10,32 +10,6 @@ use App\Usuario, App\Institucion, App\Curso;
 
 class Andi
 {
-	public static function soapConsultarAsociadoVida(Usuario $user, SoapWrapper $soapWrapper)
-	{
-		$context = stream_context_create([
-			// set some SSL/TLS specific options
-			'ssl' => [
-				'verify_peer' => false,
-				'verify_peer_name' => false,
-				'allow_self_signed' => true
-			]
-		]);
-		$soapWrapper->add('RedCoomeva', function ($service) use($context) {
-			$service->wsdl('https://secure.coomeva.com.co/WsAsociado/services/datosAsociadoVida?wsdl')
-			->options([ 'stream_context' => $context ]);
-		});
-
-		// Without classmap
-		$response = $soapWrapper->call('RedCoomeva.consultarAsociadoVida', [
-			// 'identificacion' => '31264675',
-			// 'identificacion' => '94412240',
-			// 'identificacion' => '1023878024',
-			'identificacion' => $user->identificacion_usuario,
-			'tipDocumento' => $user->tipo_identificacion_usuario
-		]);
-	
-		return $response;
-	}
 
    	/**
 	 * Custom actions register user.
@@ -67,17 +41,16 @@ class Andi
 		$response->link = null;
 
 		try {
-			// Evaluate status
-			
-			$response->message = "Para verificar tu cuenta te invitamos a compartirnos tus datos para que un asesor te contacte y puedas aprovechar este y otros beneficios.";
-			$response->link = "https://secure.coomeva.com.co/digautogestion/vinculacion/";
+			// Evaluate status			
+			$response->message = "Para postularte como miembro de la ANDI del futuro te invitamos a postularte en el siguiente link.";
+			$response->link = "http://andidelfuturo.com/convocatoria/aplicacion-andi-del-futuro";
 			
 		}catch(\Exception $e) {
-			Log::error(sprintf('%s:%s', 'RedCoomeva verifyaccount', $e->getMessage()));
+			Log::error(sprintf('%s:%s', 'ANDI del futuro verifyaccount', $e->getMessage()));
 
 			$response->success = false;
 			$response->button = "INTERTARLO DE NUEVO";
-			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la Coomeva, puedes intentarlo de nuevo.";
+			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la ANDI del futuro, puedes intentarlo de nuevo.";
 		} finally {
 			return $response;
 		}
