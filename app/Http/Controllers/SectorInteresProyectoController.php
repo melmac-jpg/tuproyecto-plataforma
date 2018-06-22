@@ -30,7 +30,7 @@ class SectorInteresProyectoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(SectorInteresProyecto::getInterests());
+            return response()->json(SectorInteresProyecto::getInterests( $request->all() ));
         }
         abort(404);
     }

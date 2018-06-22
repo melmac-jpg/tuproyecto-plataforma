@@ -130,11 +130,11 @@ class Like extends Model {
 
    		// Gamification (Depending of resource)
 		$objResource = null;
-		if($id_recurso === Recurso::getResource('muro.gestion')){
+		if($id_recurso === Recurso::getResource('muro.gestion')) {
 			// Comentario Muro
 			$objResource = Muro::find($codigo_recurso_modulo);
 			if(!$objResource instanceof Muro) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource wall']));
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso: does not exist the resource wall']));
 			}
 			$object->gamification_class = 'muro.gestion.like';
 
@@ -142,7 +142,7 @@ class Like extends Model {
 			// Entrada Foro
 			$objResource = Foro::find($codigo_recurso_modulo);
 			if(!$objResource instanceof Foro) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource forum']));
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso does not exist resource forum']));
 			}
 			$object->gamification_class = 'foro.gestion.like';
 
@@ -193,6 +193,25 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource product']));
 			}
 			$object->gamification_class = 'marketplace.gestion.like';
+
+		}elseif ($id_recurso === Recurso::getResource('convocatoria.gestion')) {
+			// Programs
+			$objResource = Convocatoria::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Convocatoria) {
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso ']));
+			}
+		}elseif ($id_recurso === Recurso::getResource('eventos.gestion')) {
+			// Events
+			$objResource = Evento::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Evento) {
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso ']));
+			}
+		}elseif ($id_recurso === Recurso::getResource('aprende.gestion')) {
+			// Learn
+			$objResource = Curso::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Curso) {
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso ']));
+			}
 		}
 
 		if(!is_null($objResource)) {

@@ -87,25 +87,6 @@ export default function () {
 			openedBy: { $nin: [user] }
 		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
-
-		// Notification.aggregate([
-		// 	{ $match: { $or: [{"receivedBy": mongoose.Types.ObjectId(user.id)}, {isGlobal:true}], deletedBy: { $nin: [mongoose.Types.ObjectId(user.id)] } } },
-		// 		{
-		// 			$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, deliveredBy: 1, read: {
-		//    			$anyElementTrue: [ {$ifNull: [{ $map: { "input": "$readBy", "as": "el", "in": { $eq: [ "$$el", mongoose.Types.ObjectId(user.id)] }} }, [false]]} ]
-		//    			}
-		// 			}
-		// 		}
-		// ]).exe(function (err, nots) {
-		//     if (err) {
-		//         console.log(err);
-		//         return;
-		//     }
-		//     console.log(nots);
-		// });
-
-		// return [notificationsUser, notifyCount];
-
 		// Get notifications quantity
 		countQuery.where({ readBy: { $nin: [user] }}).count((err, count) => {
 			if(!err) {

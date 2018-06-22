@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Input, App;
+use App;
 
 class SectorInteresProyecto extends Model
 {
@@ -21,8 +21,8 @@ class SectorInteresProyecto extends Model
 
 	public $timestamps = false;
 
-	
-	public static function getInterests()
+
+	public static function getInterests(array $filters = [])
 	{
 		$reasons = [];
 		$query = SectorInteresProyecto::query();
@@ -30,9 +30,9 @@ class SectorInteresProyecto extends Model
 		$query->join('core.sector_interes', 'sector_interes_proyecto.codigo_sector_interes', '=', 'sector_interes.codigo_sector_interes');
 		$query->where('sector_interes_proyecto.codigo_estado', '=', Estado::getState('active'));
 
-		if(Input::has('codigo_proyecto')) {
+		if(isset($filters['codigo_proyecto']) && !empty($filters['codigo_proyecto'])) {
 			// Decrypt src-params
-			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+			list($codigo_proyecto) = TuProyecto::decryptSrcParams($filters['codigo_proyecto']);
 			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
 				App::abort(403);
 			}
@@ -51,4 +51,3 @@ class SectorInteresProyecto extends Model
         return $this->hasOne('App\SectorInteres','codigo_sector_interes','codigo_sector_interes');
     }
 }
-

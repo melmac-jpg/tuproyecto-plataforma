@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 
-use Input, Auth, DB, URL;
+use Auth, DB, URL;
 
 use TuProyecto, Custom\Innpulsa;
 
@@ -22,7 +22,7 @@ class AsignacionJurado extends Model
 
 	public $timestamps = false;
 
-	public static function getProjectsEvaluation()
+	public static function getProjectsEvaluation(array $filters = [])
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
@@ -55,27 +55,27 @@ class AsignacionJurado extends Model
         $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
 
         // Filters
-        if(Input::has('state')) {
-			$query->where('asignacion_jurado.codigo_estado', Input::get('state'));
+        if(isset($filters['state']) && !empty($filters['state'])) {
+			$query->where('asignacion_jurado.codigo_estado', $filters['state']);
 
 		}else{
 			$query->where('asignacion_jurado.codigo_estado', Estado::getState('active'));
 		}
 
-		if(Input::has('industry')){
-			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('industry'));
+		if(isset($filters['industry']) && !empty($filters['industry'])){
+			$query->where('dato_entidad.codigo_categoria_proyecto', $filters['industry']);
 		}
 
-		if(Input::has('program')){
-			$query->where('convocatoria.codigo_convocatoria', Input::get('program'));
+		if(isset($filters['program']) && !empty($filters['program'])){
+			$query->where('convocatoria.codigo_convocatoria', $filters['program']);
 		}
 
-		if(Input::has('entrepreneurship')) {
-            $query->whereRaw("usuario.nombre_usuario ilike '%".Input::get('entrepreneurship')."%'");
+		if(isset($filters['entrepreneurship']) && !empty($filters['entrepreneurship'])) {
+            $query->whereRaw("usuario.nombre_usuario ilike '%".$filters['entrepreneurship']."%'");
         }
 
-       	if(Input::has('code')){
-			$query->where('registro_convocatoria.numero_registro_convocatoria', Input::get('code'));
+       	if(isset($filters['code']) && !empty($filters['code'])){
+			$query->where('registro_convocatoria.numero_registro_convocatoria', $filters['code']);
 		}
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 
@@ -85,7 +85,7 @@ class AsignacionJurado extends Model
 		// Get posts
    		$query->orderBy('registro_fase_usuario.fecha_registro_fase_usuario', 'asc');
    		$query->orderBy('registro_fase_usuario.hora_registro_fase_usuario', 'asc');
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $project) {

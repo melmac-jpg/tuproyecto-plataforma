@@ -158,7 +158,8 @@ export default function (io, sessionStore) {
 						if(err) { return console.error('Error to leave notification: the user that was passed does not exist::', err); }
 
 						let leaveNotify = message.data || {};
-						leaveNotify.user = user;
+                        leaveNotify.user = user;
+                        leaveNotify.institution || (leaveNotify.institution = hs[user.cod].session['inst_id']);
 
 						// remove user from the notification
 						Notifications.removeNotificationUser(leaveNotify, (err, removedNotify) => {

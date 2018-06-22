@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Input, App, Log;
+use App, Log;
 
 class SectorEconomicoPersona extends Model
 {
@@ -21,7 +21,7 @@ class SectorEconomicoPersona extends Model
 
 	public $timestamps = false;
 
-	public static function getEconomicSector()
+	public static function getEconomicSector(array $filters = [])
 	{
 		$economicSector = [];
 		$query = SectorEconomicoPersona::query();
@@ -32,7 +32,7 @@ class SectorEconomicoPersona extends Model
 		if(Input::has('codigo_persona')) {
 
 			// Decrypt src-params
-			list($codigo_persona) = TuProyecto::decryptSrcParams(Input::get('codigo_persona'));
+			list($codigo_persona) = TuProyecto::decryptSrcParams($filters['codigo_persona']);
 			if(!$codigo_persona || !is_numeric($codigo_persona)) {
 				App::abort(403);
 			}
