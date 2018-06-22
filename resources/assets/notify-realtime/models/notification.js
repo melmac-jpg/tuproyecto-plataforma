@@ -11,11 +11,11 @@ export default function () {
 		title: { type: String, trim: true },
 		content: { type: String, trim: true },
 		image: String,
-		receivedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
-		deliveredBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
-		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
-		deletedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
-		openedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
+		receivedBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+		deliveredBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+		readBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+		deletedBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+		openedBy: [{ type: Schema.Types.ObjectId, ref: 'User' }],
 		// read: { type: Boolean, 'default': false },
 		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() },
@@ -139,6 +139,11 @@ export default function () {
 
 		return _return;
 	};
+
+    // stablish hooks for methods
+    notificationSchema.post('save', async function (doc) {
+        await doc.populate('receivedBy', 'name nickname avatar cod').execPopulate();
+    });
 
 	const Notification = mongoose.model('Notification', notificationSchema);
 };

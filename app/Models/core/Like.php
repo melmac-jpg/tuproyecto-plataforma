@@ -138,14 +138,6 @@ class Like extends Model {
 			}
 			$object->gamification_class = 'muro.gestion.like';
 
-		}elseif ($id_recurso === Recurso::getResource('muro.comentario')) {
-			// Comentario Entrada Muro
-			$objResource = Comentario::find($codigo_recurso_modulo);
-			if(!$objResource instanceof Comentario) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment wall']));
-			}
-			$object->gamification_class = 'muro.comentario.like';
-
 		}elseif ($id_recurso === Recurso::getResource('foro.gestion')) {
 			// Entrada Foro
 			$objResource = Foro::find($codigo_recurso_modulo);
@@ -153,14 +145,6 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource forum']));
 			}
 			$object->gamification_class = 'foro.gestion.like';
-
-		}elseif ($id_recurso === Recurso::getResource('foro.comentario')) {
-			// Comentario Entrada Foro
-			$objResource = RespuestaForo::find($codigo_recurso_modulo);
-			if(!$objResource instanceof RespuestaForo) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource answer forum']));
-			}
-			$object->gamification_class = 'foro.comentario.like';
 
 		}elseif ($id_recurso === Recurso::getResource('mentoria.gestion')) {
 			// Entrada Mentoria
@@ -178,14 +162,6 @@ class Like extends Model {
 			}
 			$object->gamification_class = 'proyectos.gestion.like';
 
-		}elseif ($id_recurso === Recurso::getResource('proyectos.comentario')) {
-			// Comentario Proyecto
-			$objResource = Comentario::find($codigo_recurso_modulo);
-			if(!$objResource instanceof Comentario) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment project']));
-			}
-			$object->gamification_class = 'proyectos.comentario.like';
-
 		}elseif ($id_recurso === Recurso::getResource('blog.gestion')) {
 			// Blog
 			$objResource = Contenido::find($codigo_recurso_modulo);
@@ -193,15 +169,6 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource blog']));
 			}
 			$object->gamification_class = 'blog.gestion.like';
-
-		}elseif ($id_recurso === Recurso::getResource('blog.comentario')) {
-			// Comentario Blog
-			$objResource = Comentario::find($codigo_recurso_modulo);
-			if(!$objResource instanceof Comentario) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment blog']));
-			}
-			$object->gamification_class = 'blog.comentario.like';
-
 
 		}elseif ($id_recurso === Recurso::getResource('discusion.gestion')) {
 			// Discussion

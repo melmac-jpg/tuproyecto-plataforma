@@ -35,6 +35,10 @@ class LikeObserver
 					$url = route('marketplace.show', ['marketplace' => $objResource->resource->url_producto]);
 					$receivedBy = $objResource->resource->codigo_usuario;
 				break;
+
+				case Recurso::getResource('muro.gestion'):
+
+				break;
 			}
 
 			// Only send notification $url and $receivedBy != null
