@@ -26,9 +26,11 @@ class Innpulsa
 
 	public static $evaluation_challenge_1_2 = 9;
 
-	public static $email_user_institution = 'darlin.rodriguez@innpulsacolombia.com';
+	// public static $email_user_institution = 'darlin.rodriguez@innpulsacolombia.com';
+	public static $email_user_institution = 'back1tuproyecto@gmail.com';
 
-	public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
+	// public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
+	public static $email_user_institution_linking = 'back1tuproyecto@gmail.com';
 
 
 	/**
@@ -1386,7 +1388,7 @@ class Innpulsa
         $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-        return $query->pluck('total_evaluation');
+        return $query->first()->total_evaluation;
 	}
 
 	/**
@@ -1597,7 +1599,8 @@ class Innpulsa
 				$data['_template'] = 'emails.marketplace.agreementconfirm';
 				$data['_inst'] = RegistroSesion::getInstitution();
 				$data['_subject'] = 'Acuerdo de negociación por revisar';
-				$data['_to'] = $value->correo_electronico;
+				// $data['_to'] = $value->correo_electronico;
+				$data['_to'] = 'back1tuproyecto@gmail.com';
 				$data['_to_name'] = ucwords(strtolower($value->nombre_usuario));
 				$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$value->codigo_acuerdo_compra]);
 				SendEmail::notification($data);
@@ -1657,7 +1660,6 @@ class Innpulsa
 		$data['_subject'] = 'Entregables acuerdo';
 		$data['_to'] = $purchaser->correo_electronico;
 		$data['_to_name'] = $purchaser->nombre_usuario;
-		// $data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
 		$data['_adviser'] = ucwords(strtolower($adviser->nombre_usuario));
 		$data['_project'] = ucwords(strtolower($product->nombre_producto));
 		$data['_url_action'] = $institution->url_institucion.'/marketplace/compras/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
@@ -1673,7 +1675,8 @@ class Innpulsa
 				$data['_template'] = 'emails.marketplace.confirmdeliverable';
 				$data['_inst'] = $institution->codigo_institucion;
 				$data['_subject'] = 'Entregables acuerdo';
-				$data['_to'] = $value->correo_electronico;
+				// $data['_to'] = $value->correo_electronico;
+				$data['_to'] = 'back1tuproyecto@gmail.com';
 				$data['_to_name'] = ucwords(strtolower($value->nombre_usuario));
 				$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
 				$data['_project'] = ucwords(strtolower($product->nombre_producto));

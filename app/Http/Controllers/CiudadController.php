@@ -27,10 +27,9 @@ class CiudadController extends Controller
 
 			if($request->dep == "true" || ($request->dataId && !is_numeric($request->dataId))){
 				$query = Ciudad::query();
-				$query->select(DB::raw('DISTINCT(distrito_ciudad) as id'),
-				DB::raw("trim( COALESCE(initcap(distrito_ciudad), '') || ' - ' || COALESCE(pais.codigo_pais, '')) as text") );
+				$query->select(DB::raw('DISTINCT distrito_ciudad as id'),
+					DB::raw("trim( COALESCE(initcap(distrito_ciudad), '') || ' - ' || COALESCE(pais.codigo_pais, '')) as text") );
 				$query->join('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
 				$query->join('core.pais_institucion', function($join) {
 					$join->on('pais.codigo_pais', '=', 'pais_institucion.codigo_pais')
 					->where('pais_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -45,8 +44,7 @@ class CiudadController extends Controller
 					$query->whereNotNull('distrito_ciudad');
 					$query->whereRaw("distrito_ciudad != ''");
 					$query->where('ciudad.codigo_estado', Estado::getState('active'));
-                    $query->orderby('nombre_ciudad','asc');
-                    $query->orderby('distrito_ciudad','asc');
+                    $query->orderby('text','asc');
 					$data = $query->limit( 50 )->get();
 					return response()->json($data);
 				}
