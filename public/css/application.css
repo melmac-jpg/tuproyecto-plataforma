@@ -22478,7 +22478,7 @@ form input[type="checkbox"].md-radio + label:before,
     transform: rotate(45deg); }
 
 /* line 30, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-rotate-90, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more:after {
+.mdi-rotate-90, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more {
   /*
   // Not included in production
   &.mdi-flip-h:before {
@@ -22496,7 +22496,7 @@ form input[type="checkbox"].md-radio + label:before,
   }
   */ }
   /* line 31, ../../resources/assets/libs/mdi/scss/_extras.scss */
-  .mdi-rotate-90:before {
+  .mdi-rotate-90:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.active .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more:before {
     -webkit-transform: rotate(90deg);
     -ms-transform: rotate(90deg);
     transform: rotate(90deg); }
@@ -29038,13 +29038,13 @@ hr.gray-dark {
   [class*="block-grid-"]:not(.slick-slider):before, [class*="block-grid-"]:not(.slick-slider):after {
     display: none; }
 
-/* line 14, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 15, ../../resources/assets/sass/material/module/_spinners.scss */
 .wrapper-spinner {
   position: relative;
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
   min-height: 3.125rem; }
-  /* line 20, ../../resources/assets/sass/material/module/_spinners.scss */
+  /* line 21, ../../resources/assets/sass/material/module/_spinners.scss */
   .wrapper-spinner .inner-spinner {
     display: block;
     position: absolute;
@@ -29059,7 +29059,7 @@ hr.gray-dark {
     -ms-transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%); }
-    /* line 32, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 33, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner .loader {
       background-color: transparent;
       margin: 0px auto;
@@ -29078,7 +29078,7 @@ hr.gray-dark {
       -moz-transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d; }
-      /* line 46, ../../resources/assets/sass/material/module/_spinners.scss */
+      /* line 47, ../../resources/assets/sass/material/module/_spinners.scss */
       .wrapper-spinner .inner-spinner .loader, .wrapper-spinner .inner-spinner .loader:after {
         width: 2em;
         height: 2em;
@@ -29110,19 +29110,19 @@ hr.gray-dark {
     -ms-transform: rotate(360deg);
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg); } }
-    /* line 63, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 64, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner.tiny .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.tiny .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.tiny .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.tiny .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.tiny .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader {
       font-size: .9em; }
-    /* line 66, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 67, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner.small .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.small .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.small .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.small .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.small .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.small .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.small .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.small .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.small .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .note-modal-content .inner-spinner.note-btn .loader, .note-modal-content .wrapper-spinner .inner-spinner.note-btn .loader {
       font-size: 1.1em; }
-    /* line 69, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 70, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner.medium .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.medium .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.medium .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.medium .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.medium .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.medium .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.medium .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.medium .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.medium .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader {
       font-size: 1.3em; }
-    /* line 72, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 73, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner.large .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.large .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.large .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.large .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.large .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.large .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.large .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.large .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.large .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader {
       font-size: 1.6em; }
-    /* line 75, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 76, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner.xlarge .loader {
       font-size: 1.9em; }
 
@@ -29132,52 +29132,72 @@ hr.gray-dark {
   width: 9.375rem;
   height: 9.375rem; }
 
-/* line 87, ../../resources/assets/sass/material/module/_spinners.scss */
-.double-bounce1, .double-bounce2 {
-  position: absolute;
+/* line 89, ../../resources/assets/sass/material/module/_spinners.scss */
+#preloader-wrapper {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background-color: #FFFFFF;
-  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=60);
-  opacity: 0.6;
-  -moz-animation: sk-bounce 2s infinite ease-in-out;
-  -webkit-animation: sk-bounce 2s infinite ease-in-out;
-  animation: sk-bounce 2s infinite ease-in-out; }
+  z-index: 1007;
+  -moz-transform: translateY(0);
+  -ms-transform: translateY(0);
+  -webkit-transform: translateY(0);
+  transform: translateY(0); }
+  /* line 98, ../../resources/assets/sass/material/module/_spinners.scss */
+  #preloader-wrapper #preloader {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9.375rem;
+    height: 9.375rem;
+    margin: -4.6875rem 0 0 -4.6875rem;
+    z-index: 1008; }
+  /* line 109, ../../resources/assets/sass/material/module/_spinners.scss */
+  #preloader-wrapper .preloader-diagonal-wrap {
+    position: absolute;
+    left: -50%;
+    top: -100%;
+    right: -50%;
+    bottom: -100%;
+    -moz-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg); }
+  /* line 118, ../../resources/assets/sass/material/module/_spinners.scss */
+  #preloader-wrapper .preloader-section {
+    width: 100%;
+    min-height: 50%;
+    background-color: #2C3E50;
+    z-index: 1007;
+    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=85);
+    opacity: 0.85;
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    -webkit-transform: translateY(0);
+    transform: translateY(0); }
 
-/* line 100, ../../resources/assets/sass/material/module/_spinners.scss */
-.double-bounce2 {
-  -moz-animation-delay: -1s;
-  -webkit-animation-delay: -1s;
-  animation-delay: -1s; }
+/* line 130, ../../resources/assets/sass/material/module/_spinners.scss */
+.progress-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  margin: 0px;
+  border: none;
+  height: 4px;
+  filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
+  opacity: 1;
+  clip: rect(0px, auto, auto, 0px);
+  -moz-transition: all 0.5ms ease;
+  -o-transition: all 0.5ms ease;
+  -webkit-transition: all 0.5ms ease;
+  transition: all 0.5ms ease; }
+  /* line 143, ../../resources/assets/sass/material/module/_spinners.scss */
+  .progress-preloader .indeterminate, .progress-preloader .determinate {
+    background-color: #000000; }
 
-@-moz-keyframes sk-bounce {
-  0%, 100% {
-    -moz-transform: scale(0);
-    transform: scale(0); }
-  50% {
-    -moz-transform: scale(1);
-    transform: scale(1); } }
-@-webkit-keyframes sk-bounce {
-  0%, 100% {
-    -webkit-transform: scale(0);
-    transform: scale(0); }
-  50% {
-    -webkit-transform: scale(1);
-    transform: scale(1); } }
-@keyframes sk-bounce {
-  0%, 100% {
-    -moz-transform: scale(0);
-    -ms-transform: scale(0);
-    -webkit-transform: scale(0);
-    transform: scale(0); }
-  50% {
-    -moz-transform: scale(1);
-    -ms-transform: scale(1);
-    -webkit-transform: scale(1);
-    transform: scale(1); } }
 /* line 13, ../../resources/assets/sass/material/module/_buttons.scss */
 button, .button {
   -webkit-appearance: none;
@@ -51328,7 +51348,11 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
+<<<<<<< HEAD
   /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 372e79b768d92c9d2b54e763397a0544061d564c
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51338,7 +51362,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 372e79b768d92c9d2b54e763397a0544061d564c
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51348,7 +51376,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 372e79b768d92c9d2b54e763397a0544061d564c
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51358,7 +51390,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 372e79b768d92c9d2b54e763397a0544061d564c
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -53165,7 +53201,6 @@ ul.list-info-editing:not(:last-of-type) {
     width: 100%;
     height: auto;
     padding: 0.9375rem 1.25rem;
-    padding-top: 1.875rem;
     color: #5c5c5c; }
   /* line 94, ../../resources/assets/sass/material/module/_modals.scss */
   .footer-modal, .reveal-modal-form .footer-modal, .note-modal-content .note-modal-footer {
@@ -54526,10 +54561,17 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
+<<<<<<< HEAD
       /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
       /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #000000; }
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> 372e79b768d92c9d2b54e763397a0544061d564c
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 233, ../../resources/assets/sass/material/module/_editors.scss */
@@ -54688,6 +54730,13 @@ ul.list-info-editing:not(:last-of-type) {
   -moz-border-radius: 4px;
   -webkit-border-radius: 4px;
   border-radius: 4px; }
+
+/* line 438, ../../resources/assets/sass/material/module/_editors.scss */
+.note-modal .note-group-image-url {
+  display: none;
+  position: absolute;
+  left: -99999px;
+  height: 0px; }
 
 /* line 5, ../../resources/assets/sass/material/module/_sidedata.scss */
 .data-aside {
@@ -74025,7 +74074,7 @@ body {
                 -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 32, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
   -ms-transform: scale(45, 45);
@@ -74038,7 +74087,7 @@ body {
   -webkit-transition: all 0.5s ease-out;
   transition: all 0.5s ease-out; }
 
-/* line 46, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 47, ../../resources/assets/sass/material/state/_animated.scss */
 .md-hamburger__icon.active .md-hamburger__layer, .md-hamburger__icon.open .md-hamburger__layer {
   -moz-animation-name: md-hamburger__icon--slide;
   -webkit-animation-name: md-hamburger__icon--slide;
@@ -74046,7 +74095,7 @@ body {
   -moz-animation-fill-mode: forwards;
   -webkit-animation-fill-mode: forwards;
   animation-fill-mode: forwards; }
-  /* line 49, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 50, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger__icon.active .md-hamburger__layer:before, .md-hamburger__icon.open .md-hamburger__layer:before {
     -moz-animation-name: md-hamburger__icon--slide-before;
     -webkit-animation-name: md-hamburger__icon--slide-before;
@@ -74054,7 +74103,7 @@ body {
     -moz-animation-fill-mode: forwards;
     -webkit-animation-fill-mode: forwards;
     animation-fill-mode: forwards; }
-  /* line 54, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 55, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger__icon.active .md-hamburger__layer:after, .md-hamburger__icon.open .md-hamburger__layer:after {
     -moz-animation-name: md-hamburger__icon--slide-after;
     -webkit-animation-name: md-hamburger__icon--slide-after;
@@ -74062,17 +74111,17 @@ body {
     -moz-animation-fill-mode: forwards;
     -webkit-animation-fill-mode: forwards;
     animation-fill-mode: forwards; }
-/* line 62, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 63, ../../resources/assets/sass/material/state/_animated.scss */
 .md-hamburger__icon.no-active .md-hamburger__layer {
   -moz-animation-name: md-hamburger__icon--slide-from;
   -webkit-animation-name: md-hamburger__icon--slide-from;
   animation-name: md-hamburger__icon--slide-from; }
-  /* line 65, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 66, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger__icon.no-active .md-hamburger__layer:before {
     -moz-animation-name: md-hamburger__icon--slide-before-from;
     -webkit-animation-name: md-hamburger__icon--slide-before-from;
     animation-name: md-hamburger__icon--slide-before-from; }
-  /* line 69, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 70, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger__icon.no-active .md-hamburger__layer:after {
     -moz-animation-name: md-hamburger__icon--slide-after-from;
     -webkit-animation-name: md-hamburger__icon--slide-after-from;
@@ -74186,7 +74235,7 @@ body {
     transform: rotate(-45deg);
     margin: -10% 49%;
     width: 60%; } }
-/* line 136, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 137, ../../resources/assets/sass/material/state/_animated.scss */
 .md-hamburger-close__icon.active .md-hamburger__layer, .md-hamburger-close__icon.open .md-hamburger__layer {
   -moz-animation-name: md-hamburger-close__icon--slide;
   -webkit-animation-name: md-hamburger-close__icon--slide;
@@ -74194,7 +74243,7 @@ body {
   -moz-animation-fill-mode: forwards;
   -webkit-animation-fill-mode: forwards;
   animation-fill-mode: forwards; }
-  /* line 139, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 140, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger-close__icon.active .md-hamburger__layer:before, .md-hamburger-close__icon.open .md-hamburger__layer:before {
     -moz-animation-name: md-hamburger-close__icon--slide-before;
     -webkit-animation-name: md-hamburger-close__icon--slide-before;
@@ -74202,7 +74251,7 @@ body {
     -moz-animation-fill-mode: forwards;
     -webkit-animation-fill-mode: forwards;
     animation-fill-mode: forwards; }
-  /* line 144, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 145, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger-close__icon.active .md-hamburger__layer:after, .md-hamburger-close__icon.open .md-hamburger__layer:after {
     -moz-animation-name: md-hamburger-close__icon--slide-after;
     -webkit-animation-name: md-hamburger-close__icon--slide-after;
@@ -74210,17 +74259,17 @@ body {
     -moz-animation-fill-mode: forwards;
     -webkit-animation-fill-mode: forwards;
     animation-fill-mode: forwards; }
-/* line 152, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 153, ../../resources/assets/sass/material/state/_animated.scss */
 .md-hamburger-close__icon.no-active .md-hamburger__layer {
   -moz-animation-name: md-hamburger-close__icon--slide-from;
   -webkit-animation-name: md-hamburger-close__icon--slide-from;
   animation-name: md-hamburger-close__icon--slide-from; }
-  /* line 155, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 156, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger-close__icon.no-active .md-hamburger__layer:before {
     -moz-animation-name: md-hamburger-close__icon--slide-before-from;
     -webkit-animation-name: md-hamburger-close__icon--slide-before-from;
     animation-name: md-hamburger-close__icon--slide-before-from; }
-  /* line 159, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 160, ../../resources/assets/sass/material/state/_animated.scss */
   .md-hamburger-close__icon.no-active .md-hamburger__layer:after {
     -moz-animation-name: md-hamburger-close__icon--slide-after-from;
     -webkit-animation-name: md-hamburger-close__icon--slide-after-from;
@@ -74300,30 +74349,30 @@ body {
     -ms-transform: rotate(-45deg) translate(0.2em, -0.25em);
     -webkit-transform: rotate(-45deg) translate(0.2em, -0.25em);
     transform: rotate(-45deg) translate(0.2em, -0.25em); } }
-/* line 221, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 222, ../../resources/assets/sass/material/state/_animated.scss */
 .md-plus__icon.bubbleback:before {
   background-color: #FFFFFF;
   z-index: 0;
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=80);
   opacity: 0.8; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 221, ../../resources/assets/sass/material/state/_animated.scss */
+    /* line 222, ../../resources/assets/sass/material/state/_animated.scss */
     .md-plus__icon.bubbleback:before {
       z-index: -1; } }
-/* line 234, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 235, ../../resources/assets/sass/material/state/_animated.scss */
 .md-plus__icon.active .md-plus__layer:before, .md-plus__icon.open .md-plus__layer:before {
   -moz-transform: rotate(135deg);
   -ms-transform: rotate(135deg);
   -webkit-transform: rotate(135deg);
   transform: rotate(135deg); }
-/* line 237, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 238, ../../resources/assets/sass/material/state/_animated.scss */
 .md-plus__icon.active .md-plus__layer:after, .md-plus__icon.open .md-plus__layer:after {
   -moz-transform: rotate(45deg);
   -ms-transform: rotate(45deg);
   -webkit-transform: rotate(45deg);
   transform: rotate(45deg); }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 244, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 245, ../../resources/assets/sass/material/state/_animated.scss */
   .md-plus__icon.active.bubbleback:before, .md-plus__icon.open.bubbleback:before {
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=80);
     opacity: 0.8;
@@ -74336,30 +74385,30 @@ body {
     -webkit-transition: none;
     transition: none; } }
 
-/* line 260, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 261, ../../resources/assets/sass/material/state/_animated.scss */
 .content-data-list ul[class*=browse-list-] > li > [class*=item-], .content-data-list ul[class*=browse-list-] > li .item-wrap-list {
   -moz-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   -o-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   -webkit-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   transition: box-shadow 250ms ease-out, background-color 250ms ease-out; }
-  /* line 263, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 264, ../../resources/assets/sass/material/state/_animated.scss */
   .content-data-list ul[class*=browse-list-] > li > [class*=item-]:hover, .content-data-list ul[class*=browse-list-] > li .item-wrap-list:hover {
     -moz-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
     -webkit-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
     box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3); }
-/* line 269, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 270, ../../resources/assets/sass/material/state/_animated.scss */
 .content-data-list ul[class*=browse-list-] .item-wrap-list {
   -moz-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   -o-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   -webkit-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
   transition: box-shadow 250ms ease-out, background-color 250ms ease-out; }
-  /* line 272, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 273, ../../resources/assets/sass/material/state/_animated.scss */
   .content-data-list ul[class*=browse-list-] .item-wrap-list:hover {
     -moz-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
     -webkit-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
     box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3); }
 
-/* line 284, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 285, ../../resources/assets/sass/material/state/_animated.scss */
 ul.drop-opt-create, ul.drop-opt-md {
   max-height: 1px;
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -74380,13 +74429,13 @@ ul.drop-opt-create, ul.drop-opt-md {
   -o-transition-delay: 0s;
   -webkit-transition-delay: 0s;
   transition-delay: 0s; }
-  /* line 292, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 293, ../../resources/assets/sass/material/state/_animated.scss */
   ul.drop-opt-create.active, ul.drop-opt-create.open, ul.drop-opt-md.active, ul.drop-opt-md.open {
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1;
     max-height: 31.25rem; }
 
-/* line 298, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 299, ../../resources/assets/sass/material/state/_animated.scss */
 .dd {
   position: absolute;
   top: -9999px;
@@ -74397,7 +74446,7 @@ ul.drop-opt-create, ul.drop-opt-md {
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
   opacity: 0; }
 
-/* line 304, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 305, ../../resources/assets/sass/material/state/_animated.scss */
 .dropdown-transition-md {
   position: relative;
   filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
@@ -74411,13 +74460,13 @@ ul.drop-opt-create, ul.drop-opt-md {
   -webkit-transition: -webkit-transform 400ms, opacity 400ms;
   transition: transform 400ms, opacity 400ms; }
 
-/* line 315, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 316, ../../resources/assets/sass/material/state/_animated.scss */
 .content-panels .panel-item {
   -moz-transition: all 200ms ease-out;
   -o-transition: all 200ms ease-out;
   -webkit-transition: all 200ms ease-out;
   transition: all 200ms ease-out; }
-  /* line 318, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 319, ../../resources/assets/sass/material/state/_animated.scss */
   .content-panels .panel-item:hover {
     -moz-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
     -webkit-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
@@ -74425,7 +74474,7 @@ ul.drop-opt-create, ul.drop-opt-md {
     border-top-color: #000000;
     background-color: #FFFFFF; }
 
-/* line 329, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 330, ../../resources/assets/sass/material/state/_animated.scss */
 #topmenu-main-options {
   -moz-transition-property: all;
   -o-transition-property: all;
@@ -74447,7 +74496,7 @@ ul.drop-opt-create, ul.drop-opt-md {
   left: auto;
   width: 0px;
   height: 0px; }
-  /* line 340, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 341, ../../resources/assets/sass/material/state/_animated.scss */
   #topmenu-main-options.show-topmenu-options {
     width: 100%;
     height: 100%;
@@ -74455,61 +74504,82 @@ ul.drop-opt-create, ul.drop-opt-md {
     -webkit-border-radius: 0px;
     border-radius: 0px; }
 
-/* line 350, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 351, ../../resources/assets/sass/material/state/_animated.scss */
 .wrapper-side-nav {
   -moz-transition: all 300ms ease-out;
   -o-transition: all 300ms ease-out;
   -webkit-transition: all 300ms ease-out;
   transition: all 300ms ease-out; }
 
-/* line 357, ../../resources/assets/sass/material/state/_animated.scss */
-#preloader-wrapper {
-  position: fixed;
+/* line 359, ../../resources/assets/sass/material/state/_animated.scss */
+.double-bounce1, .double-bounce2 {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1007;
-  -moz-transform: translateY(0);
-  -ms-transform: translateY(0);
-  -webkit-transform: translateY(0);
-  transform: translateY(0); }
-  /* line 366, ../../resources/assets/sass/material/state/_animated.scss */
-  #preloader-wrapper #preloader {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 9.375rem;
-    height: 9.375rem;
-    margin: -4.6875rem 0 0 -4.6875rem;
-    z-index: 1008; }
-  /* line 377, ../../resources/assets/sass/material/state/_animated.scss */
-  #preloader-wrapper .preloader-diagonal-wrap {
-    position: absolute;
-    left: -50%;
-    top: -100%;
-    right: -50%;
-    bottom: -100%;
-    -moz-transform: rotate(45deg);
-    -ms-transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
-    transform: rotate(45deg); }
-  /* line 386, ../../resources/assets/sass/material/state/_animated.scss */
-  #preloader-wrapper .preloader-section {
-    width: 100%;
-    min-height: 50%;
-    background-color: #2C3E50;
-    z-index: 1007;
-    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=85);
-    opacity: 0.85;
-    -moz-transform: translateY(0);
-    -ms-transform: translateY(0);
-    -webkit-transform: translateY(0);
-    transform: translateY(0); }
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=60);
+  opacity: 0.6;
+  -moz-animation: sk-bounce 2s infinite ease-in-out;
+  -webkit-animation: sk-bounce 2s infinite ease-in-out;
+  animation: sk-bounce 2s infinite ease-in-out; }
 
+/* line 371, ../../resources/assets/sass/material/state/_animated.scss */
+.double-bounce2 {
+  -moz-animation-delay: -1s;
+  -webkit-animation-delay: -1s;
+  animation-delay: -1s; }
+
+@-moz-keyframes sk-bounce {
+  0%, 100% {
+    -moz-transform: scale(0);
+    transform: scale(0); }
+  50% {
+    -moz-transform: scale(1);
+    transform: scale(1); } }
+@-webkit-keyframes sk-bounce {
+  0%, 100% {
+    -webkit-transform: scale(0);
+    transform: scale(0); }
+  50% {
+    -webkit-transform: scale(1);
+    transform: scale(1); } }
+@keyframes sk-bounce {
+  0%, 100% {
+    -moz-transform: scale(0);
+    -ms-transform: scale(0);
+    -webkit-transform: scale(0);
+    transform: scale(0); }
+  50% {
+    -moz-transform: scale(1);
+    -ms-transform: scale(1);
+    -webkit-transform: scale(1);
+    transform: scale(1); } }
+/* line 381, ../../resources/assets/sass/material/state/_animated.scss */
+.progress-preloader .determinate {
+  -moz-animation: preload-determinate 6s linear;
+  -webkit-animation: preload-determinate 6s linear;
+  animation: preload-determinate 6s linear; }
+
+@-moz-keyframes preload-determinate {
+  from {
+    width: 0%; }
+  to {
+    width: 100%; } }
+@-webkit-keyframes preload-determinate {
+  from {
+    width: 0%; }
+  to {
+    width: 100%; } }
+@keyframes preload-determinate {
+  from {
+    width: 0%; }
+  to {
+    width: 100%; } }
 /* Loaded */
-/* line 398, ../../resources/assets/sass/material/state/_animated.scss */
+/* line 393, ../../resources/assets/sass/material/state/_animated.scss */
 .loaded #preloader-wrapper {
   visibility: hidden;
   -moz-transform: translateY(-100%);
@@ -74521,7 +74591,7 @@ ul.drop-opt-create, ul.drop-opt-md {
   -webkit-transition: all 0.3s ease-out;
   -webkit-transition-delay: 1s;
   transition: all 0.3s ease-out 1s; }
-  /* line 404, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 399, ../../resources/assets/sass/material/state/_animated.scss */
   .loaded #preloader-wrapper .preloader-section.loader-section-0 {
     -moz-transform: translateY(-100%);
     -ms-transform: translateY(-100%);
@@ -74532,7 +74602,7 @@ ul.drop-opt-create, ul.drop-opt-md {
     -webkit-transition: all 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
     -webkit-transition-delay: 0.3s;
     transition: all 0.7s cubic-bezier(0.645, 0.045, 0.355, 1) 0.3s; }
-  /* line 409, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 404, ../../resources/assets/sass/material/state/_animated.scss */
   .loaded #preloader-wrapper .preloader-section.loader-section-1 {
     -moz-transform: translateY(100%);
     -ms-transform: translateY(100%);
@@ -74543,7 +74613,7 @@ ul.drop-opt-create, ul.drop-opt-md {
     -webkit-transition: all 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
     -webkit-transition-delay: 0.3s;
     transition: all 0.7s cubic-bezier(0.645, 0.045, 0.355, 1) 0.3s; }
-  /* line 414, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 409, ../../resources/assets/sass/material/state/_animated.scss */
   .loaded #preloader-wrapper #preloader {
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
     opacity: 0;
@@ -74551,7 +74621,7 @@ ul.drop-opt-create, ul.drop-opt-md {
     -o-transition: all 0.3s ease-out;
     -webkit-transition: all 0.3s ease-out;
     transition: all 0.3s ease-out; }
-  /* line 419, ../../resources/assets/sass/material/state/_animated.scss */
+  /* line 414, ../../resources/assets/sass/material/state/_animated.scss */
   .loaded #preloader-wrapper .preloader-diagonal-wrap {
     visibility: hidden;
     -moz-transform: translate(-100%);
@@ -74563,6 +74633,11 @@ ul.drop-opt-create, ul.drop-opt-md {
     -webkit-transition: all 0.3s ease-out;
     -webkit-transition-delay: 1s;
     transition: all 0.3s ease-out 1s; }
+/* line 422, ../../resources/assets/sass/material/state/_animated.scss */
+.loaded .progress-preloader {
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
+  opacity: 0;
+  clip: rect(0px, auto, auto, 3000px); }
 
 /* line 3, ../../resources/assets/sass/material/state/_states.scss */
 .disabled {

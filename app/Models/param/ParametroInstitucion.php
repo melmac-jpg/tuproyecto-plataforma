@@ -23,7 +23,7 @@ class ParametroInstitucion extends Model {
 		$query->where('parametro_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('parametro_institucion.codigo_institucion', RegistroSesion::getInstitution());
 		$query->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('landing'));
-		return $query->lists('valor_parametro', 'nombre_parametro');
+		return $query->pluck('valor_parametro', 'nombre_parametro')->toArray();
 	}
 
    	/**

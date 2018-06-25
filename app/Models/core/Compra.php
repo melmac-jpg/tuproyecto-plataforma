@@ -96,7 +96,7 @@ class Compra extends Model
 				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 				$query->where('compra.seg_codigo_usuario', Auth::user()->codigo_usuario);
-				$query->whereIn('compra.codigo_estado', [Estado::getState('finalized'), Estado::getState('confirm'), Estado::getState('confirmed'), Estado::getState('cancelled'), Estado::getState('offer')]);
+				$query->whereIn('compra.codigo_estado', [Estado::getState('finalized'), Estado::getState('confirm'), Estado::getState('confirmed'), Estado::getState('cancelled'), Estado::getState('offer'), Estado::getState('pending')]);
 	    	break;
 
 		    case Compra::getTypeUser('purchaser'):

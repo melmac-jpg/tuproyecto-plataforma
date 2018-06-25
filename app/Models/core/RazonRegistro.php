@@ -28,7 +28,7 @@ class RazonRegistro extends Model {
             $query = RazonRegistro::query();
             $query->select('codigo_razon_registro', 'nombre_razon_registro');
             $query->orderby('nombre_razon_registro', 'asc');
-            return $query->lists('nombre_razon_registro', 'codigo_razon_registro')->toArray();  
+            return $query->pluck('nombre_razon_registro', 'codigo_razon_registro')->toArray();  
         });
     }
 }

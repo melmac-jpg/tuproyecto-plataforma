@@ -15,7 +15,7 @@ app || (app = {});
             return window.Misc.urlFull( Route.route('usuario.razones.index') );
         },
         model: app.UserReasonModel,
-        
+
         /**
         * Constructor Method
         */

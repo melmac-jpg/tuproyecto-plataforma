@@ -2,11 +2,11 @@
 	<ul class="breadcrumbs">
 		<li><a href="{{{ $url }}}">inicio</a></li>
 		@foreach ($breadcrumbs as $breadcrumb)
-        	{{--*/ $url .= $breadcrumb /*--}}
+        	@php $url .= $breadcrumb @endphp
         	@if ($breadcrumb)
 				<li><a href="{{{ $url }}}">{{{ $breadcrumb }}}</a></li>
         	@endif
-       		{{--*/ $url .= '/' /*--}}
+       		@php $url .= '/' @endphp
         @endforeach
     </ul>
 @endif

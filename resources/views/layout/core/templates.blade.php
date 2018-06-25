@@ -724,7 +724,7 @@
 				<div class="small-12 columns input-field">
 					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento">
 						<option value="" disabled selected>Elige un tipo evento</option>
-						@foreach( App\TipoEvento::getTypes('user')->lists('nombre_tipo_evento', 'codigo_tipo_evento')->toArray() as $key => $value)
+						@foreach( App\TipoEvento::getTypes('user')->pluck('nombre_tipo_evento', 'codigo_tipo_evento')->toArray() as $key => $value)
 							<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 						@endforeach
 					</select>
@@ -1333,6 +1333,10 @@
 					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
 				</li>
 			<% } %>
+		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
+			<li>
+				<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Esperando confirmación</div>
+			</li>
 		<% } %>
 	</script>
 

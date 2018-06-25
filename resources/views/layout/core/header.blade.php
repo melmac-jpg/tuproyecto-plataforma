@@ -207,7 +207,7 @@
 </nav>
 <aside id="bottom-offcanvas-menu" class="bottom-off-canvas-menu scroll-general-v">
 	<ul class="off-canvas-list">
-		{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+		@php $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); @endphp
 		<li><a href="{{ route('comunidad.index') }}">{{ trans('app.home') }}</a></li>
 		@foreach ($parents as $parent)
 			<li>
@@ -220,7 +220,7 @@
 					</ul>
 				</label>
 			</li>
-			{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+			@php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); @endphp
 			@foreach ($children as $son)
 				<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}" class="{{ $son->clase_item_menu ? $son->clase_item_menu : '' }}">{{ $son->nombre_item_menu }}</a></li>
 			@endforeach

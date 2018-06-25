@@ -23,15 +23,9 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
             //Init Attributes
-            this.confirmRemove = new app.ConfirmRemoveEventView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminar este evento?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
 
             // Init Attributes
@@ -203,9 +197,16 @@ app || (app = {});
         * destroy event
         */
         onRemove: function (e) {
-
             e.preventDefault();
-            this.confirmRemove.render();
+
+            var confirmRemove = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    template: _.template( ($('#event-confirm-remove-tpl').html() || '') ),
+                    titleConfirm: '¿Estás seguro que quieres eliminar este evento?'
+                }
+            });
+            confirmRemove.render();
         },
 
         removeEvent: function (model, opts) {

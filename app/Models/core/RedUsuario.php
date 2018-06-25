@@ -9,7 +9,7 @@ use App\Models\mongodb\Notificacion as MDBNotificacion;
 
 use App\Models;
 
-use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
+use TuProyecto, DB, Auth, Lang, URL, SendEmail, Log;
 
 class RedUsuario extends Model
 {
@@ -36,7 +36,7 @@ class RedUsuario extends Model
 			WHEN ( (invitation.codigo_estado is null or COALESCE(invitation.codigo_estado, 0) = 13) and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13) or (COALESCE(invitation.codigo_estado, 0) = 13 or COALESCE(answer.codigo_estado, 0) = 13) ) THEN \'invitation\'
 		END)';
 
-	public static function getNetworkUsers($user)
+	public static function getNetworkUsers(array $filters = [], Usuario $user)
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
@@ -61,19 +61,19 @@ class RedUsuario extends Model
         // State friendship
         $query->leftjoin('core.red_usuario as invitation', function($join)  use($user) {
 			$join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
-				->where('invitation.codigo_usuario', '=', $user)
+				->where('invitation.codigo_usuario', '=', $user->codigo_usuario)
 				->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 
         $query->leftjoin('core.red_usuario as answer', function($join)  use($user) {
 			$join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
-				->where('answer.seg_codigo_usuario', '=', $user)
+				->where('answer.seg_codigo_usuario', '=', $user->codigo_usuario)
 				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 
-		$query->where('usuario.codigo_usuario', '!=', $user);
+		$query->where('usuario.codigo_usuario', '!=', $user->codigo_usuario);
 
-		$friendship = Input::has('friendship') ? Input::get('friendship') : 'friend';
+		$friendship = isset($filters['friendship']) && !empty($filters['friendship']) ? $filters['friendship'] : 'friend';
 		if ($friendship) {
 			switch ($friendship) {
 
@@ -91,20 +91,19 @@ class RedUsuario extends Model
 		}
 
 		// Filters
-		if(Input::has('city')) {
-	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
+		if(isset($filters['city']) && !empty($filters['city'])) {
+	 		$query->where('usuario.codigo_ciudad', $filters['city']);
  		}
 
- 		if(Input::has('rol')) {
+ 		if(isset($filters['rol']) && !empty($filters['rol'])) {
  			$query->whereRaw("trim(usuario_institucion.rol_usuario_institucion) != ''");
 			$query->whereNotNull('usuario_institucion.rol_usuario_institucion');
-			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY['".Input::get('rol')."']::integer[] = true");
+			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY['".$filters['rol']."']::integer[] = true");
 	    }
 
-	    if(Input::has('username')) {
-			$query->whereRaw("nombre_usuario ilike '%".Input::get('username')."%'");
+	    if(isset($filters['username']) && !empty($filters['username'])) {
+			$query->whereRaw("nombre_usuario ilike '%".$filters['username']."%'");
  		}
-
 
 		// Get count posts
 		$total_entries = $query->count();
@@ -114,7 +113,7 @@ class RedUsuario extends Model
 		$query->orderBy('usuario.nombre_usuario', 'asc');
 
 		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $userNetwork) {

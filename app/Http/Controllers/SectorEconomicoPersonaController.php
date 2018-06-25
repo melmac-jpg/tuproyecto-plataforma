@@ -17,7 +17,7 @@ class SectorEconomicoPersonaController extends Controller
     /**
      * Instantiate a new SectorEconomicoPersonaController instance.
      */
-    public function __construct() 
+    public function __construct()
     {
         $this->middleware('auth', ['except' => ['index']]);
     }
@@ -27,10 +27,10 @@ class SectorEconomicoPersonaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request) 
+    public function index(Request $request)
     {
         if($request->ajax()){
-            return response()->json(SectorEconomicoPersona::getEconomicSector());
+            return response()->json(SectorEconomicoPersona::getEconomicSector( $request->all() ));
         }
         abort(404);
     }
@@ -142,7 +142,7 @@ class SectorEconomicoPersonaController extends Controller
                 if(!$user instanceof Usuario) {
                     abort(404);
                 }
-               
+
                 // Set removed state
                 SectorEconomicoPersona::where('codigo_sector_economico', '=', $id)->where('codigo_persona', '=', $user->persona->codigo_persona)->update(['codigo_estado' => Estado::getState('removed')]);
 

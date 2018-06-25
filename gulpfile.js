@@ -93,13 +93,11 @@ var PATHS = {
 			'helpers/innpulsa-colombia-map.js',
 
 			// Models landing
-			'models/sociallogin.js',
 			'models/callstageuser.js',
 			'models/project.js',
 
 			// Views landing
 			'views/login/usersignup.js',
-			'views/login/sociallogin.js',
 			'views/project/form/projectcreate.js',
 
 			// Route landing
@@ -245,11 +243,10 @@ var PATHS = {
 			'helpers/mep-woopranalytics.js',
 			'helpers/image-uploader-crop.js',
 			'views/login/usersignup.js',
-			'views/login/sociallogin.js',
+			'views/login/googlerecaptcha.js',
 
 			// Models application
 			'models/basemodel.js',
-			'models/sociallogin.js',
 			'models/breadcrumb.js',
 			'models/urlmetadata.js',
 			'models/user.js',
@@ -471,7 +468,6 @@ var PATHS = {
 			'views/user/usercalendar.js',
 			'views/user/confirmmentoring.js',
 			'views/user/usercreateevent.js',
-			'views/user/confirmremoveevent.js',
 			'views/user/requestmentoring.js',
 			'views/user/userreasonitem.js',
 			'views/user/usereducationitem.js',
@@ -489,7 +485,6 @@ var PATHS = {
 			'views/user/usermessage.js',
 			'views/user/usermessagelist.js',
 			'views/user/usermessageitem.js',
-			'views/user/confirmremovediscussion.js',
 			'views/user/userproductlist.js',
 			'views/user/userproductitem.js',
 			'views/user/form/editprofile.js',

@@ -5,9 +5,9 @@ namespace App\Providers;
 use Illuminate\Contracts\Events\Dispatcher as DispatcherContract;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
-use App\Observers\LikeObserver, App\Observers\DiscusionObserver, App\Observers\DiscusionContenidoObserver, App\Observers\DiscusionAsesoriaObserver, App\Observers\ComentarioDiscusionObserver;
+use App\Observers\LikeObserver, App\Observers\DiscusionObserver, App\Observers\ComentarioDiscusionObserver;
 
-use App\Like, App\DiscusionInstitucion, App\DiscusionContenido, App\DiscusionAsesoria, App\ComentarioDiscusion;
+use App\Like, App\DiscusionInstitucion, App\ComentarioDiscusion;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -28,17 +28,16 @@ class EventServiceProvider extends ServiceProvider
 	];
 
 	/**
-	 * Register any other events for your application.
-	 *
-	 * @param  \Illuminate\Contracts\Events\Dispatcher  $events
-	 * @return void
-	 */
-	public function boot(DispatcherContract $events)
-	{
-		parent::boot($events);
+     * Register any events for your application.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        parent::boot();
 
 		Like::observe(new LikeObserver);
 		DiscusionInstitucion::observe(new DiscusionObserver);
 		ComentarioDiscusion::observe(new ComentarioDiscusionObserver);
-	}
+    }
 }

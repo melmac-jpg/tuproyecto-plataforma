@@ -1,48 +1,46 @@
 <?php
 /*
 |--------------------------------------------------------------------------
-| Application Routes
+| Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register all of the routes for an application.
-| It's a breeze. Simply tell Laravel the URIs it should respond to
-| and give it the Closure to execute when that URI is requested.
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@language']);
+Route::get('login', ['as' => 'login', 'uses' => 'Auth\LoginController@showLoginForm']);
+Route::post('login', ['uses' => 'Auth\LoginController@login']);
 
 /*
 | Prefix Password
 */
-Route::group(['prefix' => 'password'], function() {
-	Route::get('email', 'Auth\PasswordController@getEmail');
-	Route::post('email', 'Auth\PasswordController@postEmail');
+// Route::group(['prefix' => 'password'], function() {
+// 	Route::get('email', 'Auth\PasswordController@getEmail');
+// 	Route::post('email', 'Auth\PasswordController@postEmail');
 
-	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
-	Route::post('reset', 'Auth\PasswordController@postReset');
-});
+// 	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
+// 	Route::post('reset', 'Auth\PasswordController@postReset');
+// });
 
 /*
 | Prefix Auth
 */
-Route::group(['prefix' => 'auth'], function()
+Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 {
-	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
+	Route::get('exist', ['as' => 'valid.exist', 'uses' => 'Auth\RegisterController@validateEmail']);
 	/*
-	| Used to start session with email and password
+	| Used to start session social with Twitter, Linkedin and Facebook
 	*/
-	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
+	Route::get('{provider}', ['as' => 'provider', 'uses' => 'Auth\LoginController@redirectToProvider']);
+	Route::get('{provider}/callback', ['as' => 'provider.callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
+
 	/*
-	| Used to start session with Twitter
+	| Used to start session
 	*/
-	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'AuthController@loginTwitter']);
-	/*
-	| Used to start session with Linkedin and Facebook
-	*/
-	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
+	// Route::post('social', ['as' => 'auth.social', 'uses' => 'Auth\RegisterController@LoginSocial']);
 });
-Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
-Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
+Route::get('register', ['as' => 'register', 'uses' => 'Auth\RegisterController@showRegistrationForm']);
 
 /*
 |--------------------------------------------------------------------------
@@ -53,9 +51,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
 	Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
-
 	/*
 	| Prefix Comunidad
 	*/
@@ -109,7 +105,7 @@ Route::group(['middleware' => 'auth'], function()
 |--------------------------------------------------------------------------
 | Prefix User
 */
-Route::group(['prefix' => 'usuario'], function()
+Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -119,42 +115,42 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
-	Route::patch('socialnetworks/{usuario}', ['as' => 'usuario.socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
+	Route::patch('socialnetworks/{usuario}', ['as' => 'socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
 
-	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
-	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
-	Route::get('usernameavailable', ['as' => 'usuario.usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
+	Route::get('auth', ['as' => 'auth', 'uses' => 'UsuarioController@auth']);
+	Route::get('confirmdeactivation', ['as' => 'confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
+	Route::get('usernameavailable', ['as' => 'usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
 
 	/*
 	| Prefix Verify email user
 	*/
-	Route::get('valid', ['as' => 'usuario.valid.email', 'uses' => 'UsuarioController@verifyEmail']);
+	Route::get('valid', ['as' => 'valid.email', 'uses' => 'UsuarioController@verifyEmail']);
 
 	/*
 	| Prefix Confirmar Email
 	*/
-	Route::group(['prefix' => 'confirmacion'], function()
+	Route::group(['prefix' => 'confirmacion', 'as' => 'confirmacion.'], function()
 	{
-		Route::get('confirmar', ['as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
+		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'RedUsuarioController@confirm']);
 
-		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
-		Route::get('{email}', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
+		Route::post('correo', ['as' => 'email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::get('{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 	});
 
 	/*
 	| Prefix team
 	*/
-	Route::group(['prefix' => 'equipo'], function()
+	Route::group(['prefix' => 'equipo', 'as' => 'equipo.'], function()
 	{
-		Route::get('confirmar', ['as' => 'usuario.equipo.confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
+		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index', 'store', 'show', 'destroy']]);
 
-	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('{nickname}', ['as' => 'nickname', 'uses' => 'UsuarioController@showUrl']);
+	Route::get('{nickname}/{tab?}', ['as' => 'nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('deactivation', ['as' => 'deactivation', 'uses' => 'UsuarioController@deactivation']);
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
-Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
 | Prefix VerifyAccount
@@ -208,8 +204,7 @@ Route::group(['prefix' => 'foro'], function()
 /*
 | Prefix Project
 */
-Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
-Route::group(['prefix' => 'proyecto'], function()
+Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
 {
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
@@ -225,12 +220,13 @@ Route::group(['prefix' => 'proyecto'], function()
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
 
-	Route::get('{type}', ['as' => 'proyecto.tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
-	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
+	Route::get('{proyecto}', ['as' => 'proyecto', 'uses' => 'ProyectoController@showUrl']);
 
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
-	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
+	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
 });
+Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
 
 /*
 | Prefix Group
@@ -249,26 +245,26 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 /*
 | Prefix Calls
 */
-Route::group(['prefix' => 'convocatoria'], function()
+Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 {
-	Route::get('aplicar/validacion', ['as' => 'convocatoria.aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
-	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'convocatoria.aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
+	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
+	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
-	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
+	Route::get('{convocatoria}', ['as' => 'convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
 
 /*
 | Prefix Learn
 */
-Route::group(['prefix' => 'aprende'], function()
+Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 {
-	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
@@ -290,7 +286,7 @@ Route::group(['prefix' => 'aprende'], function()
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 
 //Prefix Discusion
-Route::group(['prefix' => 'discusion'], function()
+Route::group(['prefix' => 'discusion', 'as' => 'discusion.'], function()
 {
 	Route::resource('participantes', 'ParticipanteDiscusionController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store','destroy']]);
@@ -319,32 +315,32 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 /*
 | Prefix Marketplace
 */
-Route::group(['prefix' => 'marketplace'], function()
+Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
-	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
 
 	// Marketplace deliberables agreement purchase
-	Route::get('{tab}/entregables/{purchase}', ['as' => 'marketplace.entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
+	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
 
 	//Prefix Seller
-	Route::group(['prefix' => 'ventas'], function()
+	Route::group(['prefix' => 'ventas', 'as' => 'ventas.'], function()
 	{
-		Route::group(['prefix' => 'acuerdo'], function()
+		Route::group(['prefix' => 'acuerdo', 'as' => 'acuerdo.'], function()
 		{
-			Route::get('create/{venta}', ['as' => 'marketplace.ventas.acuerdo.create', 'uses' => 'AcuerdoController@create']);
+			Route::get('create/{venta}', ['as' => 'create', 'uses' => 'AcuerdoController@create']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
 	//Prefix Purchaser
-	Route::group(['prefix' => 'compras'], function()
+	Route::group(['prefix' => 'compras', 'as' => 'compras.'], function()
 	{
-		Route::group(['prefix' => 'acuerdo'], function()
+		Route::group(['prefix' => 'acuerdo', 'as' => 'acuerdo.'], function()
 		{
-			Route::post('confirmar', ['as' => 'marketplace.compras.acuerdo.confirmar', 'uses' => 'AcuerdoController@confirmar']);
+			Route::post('confirmar', ['as' => 'confirmar', 'uses' => 'AcuerdoController@confirmar']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
 
@@ -352,12 +348,12 @@ Route::group(['prefix' => 'marketplace'], function()
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
-		Route::get('success/{purchase}', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
-		Route::get('validvoucher/{purchase}', ['as' => 'marketplace.compras.validvoucher', 'uses' => 'CompraController@validVoucher']);
+		Route::get('success/{purchase}', ['as' => 'success', 'uses' => 'ConfirmarCompraController@success']);
+		Route::get('validvoucher/{purchase}', ['as' => 'validvoucher', 'uses' => 'CompraController@validVoucher']);
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 
-	Route::get('{tab}', ['as' => 'marketplace.tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
+	Route::get('{tab}', ['as' => 'tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
 Route::resource('marketplace', 'ProductoController', ['except' => ['edit']]);
 
@@ -375,7 +371,7 @@ Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => [
 /*
 | Prefix Attached
 */
-Route::group(['prefix' => 'adjunto'], function()
+Route::group(['prefix' => 'adjunto', 'as' => 'adjunto.'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
 	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
@@ -388,7 +384,7 @@ Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 /*
 | Prefix Faq
 */
-Route::group(['prefix' => 'faq'], function()
+Route::group(['prefix' => 'faq', 'as' => 'faq.'], function()
 {
 	Route::resource('faqconvocatoria', 'FaqConvocatoriaController', ['only' => ['index']]);
 });
@@ -466,12 +462,12 @@ Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeCon
 /*
 | Middlewares
 */
-Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
+Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], function()
 {
-	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'UsuarioController@confirmprofile']);
-	Route::get('canales', ['as' => 'step.canales', 'uses' => 'UsuarioController@channelschoice']);
-	Route::get('entidad', ['as' => 'step.entidad', 'uses' => 'UsuarioController@createentity']);
+	Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::get('perfil', ['as' => 'perfil', 'uses' => 'UsuarioController@confirmprofile']);
+	Route::get('canales', ['as' => 'canales', 'uses' => 'UsuarioController@channelschoice']);
+	Route::get('entidad', ['as' => 'entidad', 'uses' => 'UsuarioController@createentity']);
 
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);
@@ -479,19 +475,10 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 });
 
 /*
-| Middlewares person and entity
-*/
-Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
-{
-	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
-	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
-});
-
-/*
 | Prefix Api
 */
-Route::group(['prefix' => 'api'], function() {
-	Route::group(['prefix' => 'convocatoria'], function() {
+Route::group(['prefix' => 'api', 'as' => 'api.'], function() {
+	Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function() {
 		Route::resource('informe', 'Api\Convocatoria\InformeController', ['only' => ['show']]);
 	});
 
@@ -505,4 +492,4 @@ Route::group(['prefix' => 'api'], function() {
 /*
 | Auth Landing
 */
-Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);
+Route::get('{slug}', ['as' => 'landing', 'uses' => 'HomeController@show']);

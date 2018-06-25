@@ -40,6 +40,7 @@ class EditorPublishComment extends Component {
 
         listActions.storeEntry(null, formData, addDirection).then(resp => {
             if(resp.success) {
+                this.Form.resetFields();
                 this.setState({ fieldText: '' });
             }
         });
@@ -72,7 +73,7 @@ class EditorPublishComment extends Component {
                         </li>
                     )}
                     <li>
-                        <Form onSubmit={this.handleSubmit} id={formId} className="form-discussion-comment" formRef={node => { this.nodeForm = node; }}>
+                        <Form onSubmit={this.handleSubmit} id={formId} className="form-discussion-comment" ref={node => { this.Form = node; }} formRef={node => { this.nodeForm = node; }}>
                             <ul className="inline-list-grid align-bottom">
                                 <li>
                                     <textarea onChange={this.handleChange} name={name} id={id || name} cols={cols} rows={rows} className="materialize-textarea validate" placeholder={placeholder} required autoFocus={autoFocus} value={this.state.fieldText} />

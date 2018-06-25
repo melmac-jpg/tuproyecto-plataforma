@@ -78,9 +78,8 @@ class FormForum extends Component {
                                     name="descripcion_foro"
                                     formCreate="#form_publish_forum"
                                     placeholder="Contenido del tema"
-                                    options={{ focus: false }}
-                                    required
                                     defaultValue={props.record ? props.record.descripcionForo : ''}
+                                    required
                                 />
                             </NoSSR>
                         </div>

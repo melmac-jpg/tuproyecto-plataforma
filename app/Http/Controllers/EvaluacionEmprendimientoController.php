@@ -31,7 +31,7 @@ class EvaluacionEmprendimientoController extends Controller
 	public function index(Request $request)
 	{
 		if($request->ajax()) {
-            return response()->json(AsignacionJurado::getProjectsEvaluation());
+            return response()->json(AsignacionJurado::getProjectsEvaluation( $request->all() ));
         }
 		return view('core.evaluator.main');
 	}

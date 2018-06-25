@@ -2382,7 +2382,7 @@ var app = app || {};
     function stopPreloaderScreen () {
         setTimeout(function(){
             $('body').addClass('loaded');
-        }, 500);
+        }, 100);
     }
 
     InitComponent.prototype.validateFormForEdit.call(new InitComponent);

@@ -37,7 +37,7 @@ class Patrocinador extends Model {
             $query = Patrocinador::query();
             $query->select('codigo_patrocinador', 'nombre_patrocinador');
             $query->orderby('nombre_patrocinador', 'asc');
-            return $query->lists('nombre_patrocinador', 'codigo_patrocinador')->toArray();  
+            return $query->pluck('nombre_patrocinador', 'codigo_patrocinador')->toArray();  
         });
     }
 }

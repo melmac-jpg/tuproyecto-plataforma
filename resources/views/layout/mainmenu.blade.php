@@ -15,7 +15,7 @@
 					</li>
 				</ul>
 			</div>
-			{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+			@php $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); @endphp
 			<ul class="wrapper-item-options mobile-block-grid-2 tablet-block-grid-3 medium-block-grid-4">
 				@foreach ($parents as $parent)
 					<li>
@@ -27,7 +27,7 @@
 								</ul>
 							</h4>
 							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
-								{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+								@php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); @endphp
 								@foreach ($children as $son)
 									<li class="tab-title {{ $son->clase_item_menu ? $son->clase_item_menu : '' }}">
 										<a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}" aria-controls="opt-{{ $son->codigo_menu_institucion }}">{{ $son->nombre_item_menu }}</a>
@@ -50,7 +50,7 @@
 					</div>
 				</div>
 				@foreach ($parents as $parent)
-					{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+					@php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); @endphp
 					@foreach ($children as $son)
 						<div id="opt-{{ $son->codigo_menu_institucion }}" class="content option-description inst-bgcolor-secondary landing-bgcolor-secondary">
 							<div class="row">

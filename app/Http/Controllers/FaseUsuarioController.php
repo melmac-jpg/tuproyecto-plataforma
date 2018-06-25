@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Lang, Log, DB, Input, Auth, Validator;
+use Request, View, Response, Lang, Log, DB, Input, Auth, Validator;
 
 use App\RegistroFaseUsuario, App\Estado, App\Fase, App\Convocatoria, App\Usuario, App\OrientacionConvocatoria;
 
@@ -39,7 +39,7 @@ class FaseUsuarioController extends Controller {
                 return Response::json(RegistroFaseUsuario::getParticipants($program));
             }
         }
-        App::abort(404);
+        abort(404);
 	}
 
 

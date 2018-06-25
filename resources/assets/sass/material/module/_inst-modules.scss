@@ -22,6 +22,7 @@
 // 15. Sidenavs
 // 16. Editors
 // 17. Calendar
+// 18. Spinners
 
 //
 // Variables
@@ -1066,5 +1067,14 @@ ul.tags-icon-list {
 				}
 			}
 		}
+	}
+}
+
+// 18. Spinners
+// ------------
+// progress preloader
+.progress-preloader {
+	.indeterminate, .determinate {
+		background-color: #{$background-header};
 	}
 }

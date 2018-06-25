@@ -35,10 +35,13 @@ export const sourceCancel = source.cancel;
 const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
     let setConfig = {
         cancelToken: (meta && meta.cancelToken) || source.token,
-        method: (meta && meta.method) || 'get',
-        params: data,
-        data
+        method: (meta && meta.method) || 'get'
     };
+    if(/^(PUT|POST|PATCH)$/i.test(meta && meta.method)) {
+        setConfig['data'] = data;
+    }else {
+        setConfig['params'] = data;
+    }
     // meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
     meta && meta.csrftoken && (httpApi.defaults.headers['X-CSRF-TOKEN'] = meta.csrftoken);
     httpApi.defaults.headers.post['Content-Type'] = "application/x-www-form-urlencoded; charset=UTF-8";

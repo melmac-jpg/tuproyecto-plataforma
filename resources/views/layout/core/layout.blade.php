@@ -8,7 +8,6 @@
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 	<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
-
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
 	@if (Auth::check() && $app->environment('production'))
@@ -27,7 +26,7 @@
 	<script>
 		/**
 		* default image
-		* @parem imgEl Element
+		* @param imgEl Element
 		* @param imgDefault String default image url
 		*/
 		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
@@ -53,7 +52,7 @@
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Strip for login and register buttons --}}
 			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-				@include('public.login.stripsignup')
+				@include('auth.stripsignup')
 			@endif
 
 			{{-- Main Content Site --}}
@@ -92,17 +91,10 @@
 	<script src="{{ elixir('js/component.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
 
-	@if (Auth::check() && $app->environment('production'))
+	{{-- @if (Auth::check() && $app->environment('production')) --}}
 		{{-- Realtime script --}}
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
-	@endif
-
-	{{-- Facebook SDK --}}
-	@include('public.initfacebook')
-    {{-- Twitter SDK --}}
-	@include('public.inittwitter')
-	{{-- Linkedin SDK --}}
-	@include('public.initlinkedin')
+	{{-- @endif --}}
 
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}

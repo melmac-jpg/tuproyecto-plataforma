@@ -71,7 +71,7 @@ class Muro extends Model {
 				throw new \Exception($muro->errors);
 			}
 			$muro->fill($data);
-			$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
+			$muro->texto_muro = trim($muro->texto_muro);
 			$muro->visibilidad_muro = self::getVisibility('public');
 			$muro->codigo_estado = Estado::getState('active');
 			$muro->codigo_usuario = Auth::user()->codigo_usuario;
