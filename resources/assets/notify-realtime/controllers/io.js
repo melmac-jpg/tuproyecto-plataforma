@@ -122,6 +122,7 @@ export default function (io, sessionStore) {
                                 // Emit notifications for every participants
                                 savedNotify.receivedBy.forEach(user => {
                                     const client =  notifyio.to(host).connected[ioUsers[user.cod]];
+
                                     if( client ) {
                                         client.emit(`${channel}:${message.event}`, paramNotify);
 
@@ -138,7 +139,7 @@ export default function (io, sessionStore) {
                                     getUserFromHS( client.handshake, (err, user) => {
                                         if(err) { console.error('Error getting user from getUserFromHS::', err); }
 
-                                        // console.log( 'send socket::', client );
+                                        console.log( 'send socket::', client );
         								notifyio.to(host).connected[ioUsers[user.cod]].emit(`${channel}:${message.event}`, paramNotify);
 
     									if(user) {
@@ -157,7 +158,8 @@ export default function (io, sessionStore) {
 						if(err) { return console.error('Error to leave notification: the user that was passed does not exist::', err); }
 
 						let leaveNotify = message.data || {};
-						leaveNotify.user = user;
+                        leaveNotify.user = user;
+                        leaveNotify.institution || (leaveNotify.institution = hs[user.cod].session['inst_id']);
 
 						// remove user from the notification
 						Notifications.removeNotificationUser(leaveNotify, (err, removedNotify) => {

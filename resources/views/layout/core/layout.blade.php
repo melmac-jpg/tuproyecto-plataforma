@@ -8,7 +8,6 @@
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 	<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
-
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
 	@if (Auth::check() && $app->environment('production'))

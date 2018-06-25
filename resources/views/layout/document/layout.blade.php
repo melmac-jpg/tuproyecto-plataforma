@@ -67,10 +67,10 @@
 	<script src="{{ elixir('js/vendor/third-party.js') }}"></script>
 	<script src="{{ elixir('js/bundle.js') }}"></script>
 
-	@if (Auth::check() && $app->environment('production'))
+	{{-- @if (Auth::check() && $app->environment('production')) --}}
 		{{-- Realtime script --}}
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
-	@endif
+	{{-- @endif --}}
 
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}

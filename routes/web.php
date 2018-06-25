@@ -9,19 +9,25 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('login', ['as' => 'login', 'uses' => 'Auth\LoginController@showLoginForm']);
-Route::post('login', ['uses' => 'Auth\LoginController@login']);
+/*
+| Authentication Routes
+*/
+Route::get('login', 'Auth\LoginController@showLoginForm')->name('login');
+Route::post('login', 'Auth\LoginController@login');
+Route::get('logout', 'Auth\LoginController@logout')->name('logout');
+/*
+| Registration Routes
+*/
+Route::get('register', 'Auth\RegisterController@showRegistrationForm')->name('register');
+Route::post('register', 'Auth\RegisterController@register');
 
 /*
-| Prefix Password
+| Password Reset Routes
 */
-// Route::group(['prefix' => 'password'], function() {
-// 	Route::get('email', 'Auth\PasswordController@getEmail');
-// 	Route::post('email', 'Auth\PasswordController@postEmail');
-
-// 	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
-// 	Route::post('reset', 'Auth\PasswordController@postReset');
-// });
+Route::get('password/email', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
+Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
+Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+Route::post('password/reset', 'Auth\ResetPasswordController@reset');
 
 /*
 | Prefix Auth
@@ -34,11 +40,6 @@ Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 	*/
 	Route::get('{provider}', ['as' => 'provider', 'uses' => 'Auth\LoginController@redirectToProvider']);
 	Route::get('{provider}/callback', ['as' => 'provider.callback', 'uses' => 'Auth\LoginController@handleProviderCallback']);
-
-	/*
-	| Used to start session
-	*/
-	// Route::post('social', ['as' => 'auth.social', 'uses' => 'Auth\RegisterController@LoginSocial']);
 });
 Route::get('register', ['as' => 'register', 'uses' => 'Auth\RegisterController@showRegistrationForm']);
 
@@ -51,7 +52,6 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\LoginController@logout']);
 	/*
 	| Prefix Comunidad
 	*/
@@ -120,6 +120,7 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	Route::get('auth', ['as' => 'auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 	Route::get('usernameavailable', ['as' => 'usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
+	Route::get('confirmacion/{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 
 	/*
 	| Prefix Verify email user
@@ -132,9 +133,7 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	Route::group(['prefix' => 'confirmacion', 'as' => 'confirmacion.'], function()
 	{
 		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'RedUsuarioController@confirm']);
-
 		Route::post('correo', ['as' => 'email', 'uses' => 'UsuarioController@sendMailConfirmation']);
-		Route::get('{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 	});
 
 	/*

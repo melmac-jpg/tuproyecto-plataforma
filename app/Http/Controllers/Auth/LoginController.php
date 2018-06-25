@@ -123,17 +123,15 @@ class LoginController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    // public function logout(Request $request)
-    // {
-    //     // Remove cookie
-    //     Cookie::queue(Cookie::forget('_user_id'));
+    public function logout(Request $request)
+    {
+        // Remove cookie
+        Cookie::queue(Cookie::forget('_user_id'));
 
-    //     $this->guard()->logout();
+        $this->guard()->logout();
 
-    //     $request->session()->invalidate();
-
-    //     return redirect('/');
-    // }
+        return redirect('/');
+    }
 
     /**
      * Get the login username to be used by the controller.

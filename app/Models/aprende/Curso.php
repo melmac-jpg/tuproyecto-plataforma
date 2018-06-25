@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use DB, Input, Auth, Cookie;
+use DB, Auth, Cookie;
 
 class Curso extends Model {
 
@@ -110,7 +110,7 @@ class Curso extends Model {
 			->where('url_curso', '=', strtolower(trim($course)))->first();
 	}
 
-   	public static function getCourses()
+   	public static function getCourses(array $filters = [])
    	{
    		$courses = [];
 		$query = Curso::query();
@@ -138,7 +138,7 @@ class Curso extends Model {
 	        });
 	    }
 
-		$typeCourse = Input::has('typeCourse') ? Input::get('typeCourse') : 'course';
+		$typeCourse = isset($filters['typeCourse']) && !empty($filters['typeCourse']) ? $filters['typeCourse'] : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
 			    case 'course':
@@ -159,22 +159,22 @@ class Curso extends Model {
 		}
 
 		// Filter channel
-		if (Input::has('url_canal')) {
+		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
 			$query->join('core.contenido_canal', function($join) {
 	            $join->on('curso.codigo_curso', '=', 'contenido_canal.codigo_recurso_modulo')
 	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('learn'))
 	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
 	        });
 
-	        $query->join('core.canal', function($join) {
+	        $query->join('core.canal', function($join) use($filters){
 	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
-	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+	                ->where('canal.url_canal', '=', $filters['url_canal'])
 					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
 	        });
 		}
 
-		if(Input::has('category')) {
-			$category = Input::get('category');
+		if(isset($filters['category']) && !empty($filters['category'])) {
+			$category = $filters['category'];
  			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");
  		}
 
@@ -194,7 +194,7 @@ class Curso extends Model {
 
 		// Get posts
 		$query->orderBy('curso.codigo_curso', 'desc');
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $course) {
@@ -252,7 +252,7 @@ class Curso extends Model {
 		return $object;
    	}
 
-   	public function parseExternalURL() 
+   	public function parseExternalURL()
    	{
 		if($this->codigo_orientacion_curso == self::getOrientation('external') && $this->integracion_inicio_sesion && Auth::check()) {
 			switch ($this->codigo_patrocinador) {

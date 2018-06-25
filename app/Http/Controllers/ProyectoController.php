@@ -156,7 +156,7 @@ class ProyectoController extends Controller {
 
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error(sprintf('%s:%s', 'ProyectoController store', $e->getMessage()));
+					Log::error(sprintf('%s:%s', 'ProyectoController:store', $e->getMessage()));
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
@@ -289,6 +289,7 @@ class ProyectoController extends Controller {
 					$user->save();
 
 					// Tags user
+                    $inputTags = [];
 			   		if(Input::get('update_tags')){
 			   			$inputTags = explode(',', Input::get('tags_usuario'));
 						$tags = $user->tags()->get();
@@ -318,7 +319,7 @@ class ProyectoController extends Controller {
 					return Response::json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'ProyectoController:update', $e->getMessage()));
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}

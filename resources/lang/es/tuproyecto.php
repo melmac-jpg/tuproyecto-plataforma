@@ -197,7 +197,17 @@ return [
 		'like' => [
 			'title' => [
 				'general' => 'gusta tu publicación.',
-				'product' => 'gusta tu producto.'
+				'product' => 'gusta tu producto.',
+				'wall' => 'gusta una publicación tuya en comunidades.',
+				'article' => 'gusta tu artículo.',
+				'event' => 'gusta tu evento.',
+				'forum' => 'gusta tu tema en el foro.',
+				'mentoring' => 'gusta tu pregunta en una asesoría.',
+				'call' => 'gusta tu convocatoria.',
+				'entity' => 'gusta tu emprendimiento.',
+				'course' => 'gusta tu curso.',
+				'discussion' => 'gusta tu discusión',
+				'discussion_comment' => 'gusta tu comentario de discusión'
 			]
 		],
 		'discussion' => [

@@ -51,7 +51,6 @@ class ComentarioDiscusion extends Model
 		return $query->first();
    	}
 
-
    	public static function getLastComment($codigo_discusion)
    	{
    		$query = ComentarioDiscusion::query();
