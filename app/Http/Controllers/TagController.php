@@ -20,7 +20,7 @@ class TagController extends Controller {
 	public function index()
 	{
 		if (Request::ajax()) {
-			return Response::json(Tag::getTags());
+			return Response::json(Tag::getTags( Request::all() ));
 		}
 		abort(404);
 	}

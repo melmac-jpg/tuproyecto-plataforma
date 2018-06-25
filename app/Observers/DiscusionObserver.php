@@ -7,7 +7,7 @@ use App\Events\LeaveNotification;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 use App\Models\mongodb\Usuario as MDBUsuario;
 
-use App\Discusion, App\Modulo, App\Recurso;
+use App\Discusion, App\Modulo, App\Recurso, App\Estado;
 
 use MongoDB\BSON\ObjectID;
 use Log, Auth, TuProyecto;

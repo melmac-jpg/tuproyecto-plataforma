@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Redirect, Auth, Input, App, DB, Log, Lang, URL;
+use Request, Response, Redirect, Auth, Input, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
@@ -29,11 +29,11 @@ class GrupoUsuarioController extends Controller {
 	{
 		if(Request::ajax()){
 			if(Input::get('list')){
-				return Response::json(GrupoUsuario::getWorkTeam());
+				return Response::json(GrupoUsuario::getWorkTeam( Request::all() ));
 			}
-			return Response::json(GrupoUsuario::getUsersTeamGroup());
+			return Response::json(GrupoUsuario::getUsersTeamGroup( Request::all() ));
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -59,18 +59,18 @@ class GrupoUsuarioController extends Controller {
 			// Decrypt src-params
 	        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-	            App::abort(403);
+	            abort(403);
 	        }
 
 			// Valid user
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
 			if(!$entity instanceof Entidad) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$data = Input::all();
@@ -80,7 +80,7 @@ class GrupoUsuarioController extends Controller {
 
 	        		$rol = RolUsuarioGrupo::getRolUserGroup(Input::get('codigo_rol_usuario_grupo_insti'));
 	        		if(!$rol instanceof RolUsuarioGrupo) {
-						App::abort(403);
+						abort(403);
 					}
 	        		// Mail notification
 				    $data = [];
@@ -117,7 +117,7 @@ class GrupoUsuarioController extends Controller {
 			}
 			return Response::json(['success' => false, 'errors' => $grupousuario->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -132,7 +132,7 @@ class GrupoUsuarioController extends Controller {
 		if(Request::ajax()){
 			return Response::json( GrupoUsuario::buildUserWorkTeam(GrupoUsuario::getUserWorkTeam($id)) );
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -173,16 +173,16 @@ class GrupoUsuarioController extends Controller {
 			// Decrypt src-params
 	        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-	            App::abort(403);
+	            abort(403);
 	        }
 			$groupUser = GrupoUsuario::where('codigo_usuario', '=', $codigo_usuario)->where('seg_codigo_usuario', '=', Input::get('seg_codigo_usuario'))->first();
 
 			if(!$groupUser instanceof GrupoUsuario) {
-				App::abort(404);
+				abort(404);
 			}
 			$user = Usuario::find($groupUser->codigo_usuario);
 			if(!$user instanceof Usuario) {
-				App::abort(404);
+				abort(404);
 			}
 			if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))
 			{
@@ -200,9 +200,9 @@ class GrupoUsuarioController extends Controller {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			App::abort(403);
+			abort(403);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 	/**
@@ -215,24 +215,24 @@ class GrupoUsuarioController extends Controller {
 		// Decrypt src-params
 		list($correo_electronico) = TuProyecto::decryptSrcParams(Input::get('m'));
 		if(!$correo_electronico || !is_string($correo_electronico)) {
-			App::abort(403);
+			abort(403);
 		}
 
 		list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
 		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			App::abort(403);
+			abort(403);
 		}
 
         // User entity
 		$user = Usuario::find($codigo_usuario);
 		if(!$user instanceof Usuario) {
-			App::abort(403);
+			abort(403);
 		}
 
         // Entity user
 		$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
 		if(!$entity instanceof Entidad) {
-			App::abort(403);
+			abort(403);
 		}
 
 		DB::beginTransaction();
@@ -274,7 +274,7 @@ class GrupoUsuarioController extends Controller {
 		}catch(\Exception $e){
 			DB::rollback();
     		Log::error(sprintf('%s:%s', 'GrupoUsuarioController:confirmar', $e->getMessage()));
-    		App::abort(500);
+    		abort(500);
 		}
 	}
 }

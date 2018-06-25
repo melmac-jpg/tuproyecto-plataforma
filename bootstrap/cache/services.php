@@ -22,14 +22,14 @@
     18 => 'Illuminate\\Translation\\TranslationServiceProvider',
     19 => 'Illuminate\\Validation\\ValidationServiceProvider',
     20 => 'Illuminate\\View\\ViewServiceProvider',
-    21 => 'Intervention\\Image\\ImageServiceProvider',
-    22 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    23 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    24 => 'Laravel\\Cashier\\CashierServiceProvider',
-    25 => 'Collective\\Html\\HtmlServiceProvider',
-    26 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    27 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    28 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
+    21 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    22 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    23 => 'Intervention\\Image\\ImageServiceProvider',
+    24 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    25 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
+    26 => 'Laravel\\Cashier\\CashierServiceProvider',
+    27 => 'Collective\\Html\\HtmlServiceProvider',
+    28 => 'Laravel\\Socialite\\SocialiteServiceProvider',
     29 => 'App\\Providers\\AppServiceProvider',
     30 => 'App\\Providers\\AuthServiceProvider',
     31 => 'App\\Providers\\EventServiceProvider',
@@ -44,9 +44,8 @@
     40 => 'Aws\\Laravel\\AwsServiceProvider',
     41 => 'Zizaco\\Entrust\\EntrustServiceProvider',
     42 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    43 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    44 => 'Laravel\\Cashier\\CashierServiceProvider',
-    45 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    43 => 'Laravel\\Cashier\\CashierServiceProvider',
+    44 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'eager' => 
   array (
@@ -59,11 +58,11 @@
     6 => 'Illuminate\\Pagination\\PaginationServiceProvider',
     7 => 'Illuminate\\Session\\SessionServiceProvider',
     8 => 'Illuminate\\View\\ViewServiceProvider',
-    9 => 'Intervention\\Image\\ImageServiceProvider',
-    10 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    11 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    12 => 'Laravel\\Cashier\\CashierServiceProvider',
-    13 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    9 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    10 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    11 => 'Intervention\\Image\\ImageServiceProvider',
+    12 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    13 => 'Laravel\\Cashier\\CashierServiceProvider',
     14 => 'App\\Providers\\AppServiceProvider',
     15 => 'App\\Providers\\AuthServiceProvider',
     16 => 'App\\Providers\\EventServiceProvider',
@@ -74,9 +73,8 @@
     21 => 'Lord\\Laroute\\LarouteServiceProvider',
     22 => 'Zizaco\\Entrust\\EntrustServiceProvider',
     23 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    24 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    25 => 'Laravel\\Cashier\\CashierServiceProvider',
-    26 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    24 => 'Laravel\\Cashier\\CashierServiceProvider',
+    25 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'deferred' => 
   array (
@@ -222,13 +220,13 @@
     'Illuminate\\Validation\\ValidationServiceProvider' => 
     array (
     ),
+    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
+    array (
+    ),
     'Collective\\Html\\HtmlServiceProvider' => 
     array (
     ),
     'Laravel\\Socialite\\SocialiteServiceProvider' => 
-    array (
-    ),
-    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
     array (
     ),
     'App\\Providers\\PasswordResetServiceProvider' => 

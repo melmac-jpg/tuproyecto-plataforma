@@ -80,7 +80,6 @@ class ComentarioDiscusionController extends Controller
 
                 DB::beginTransaction();
                 try {
-
                     // Discusion
                     $comentario = new Comentario;
                     $comentario->texto_comentario = $request->texto_comentario_discucion;

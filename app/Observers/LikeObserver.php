@@ -7,7 +7,7 @@ use App\Events\LeaveNotification;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 use App\Models\mongodb\Usuario as MDBUsuario;
 
-use App\Like, App\Recurso, App\Estado, App\RegistroSesion;
+use App\Like, App\Recurso, App\Estado;
 
 use MongoDB\BSON\ObjectID;
 use Log, Auth;
@@ -56,7 +56,7 @@ class LikeObserver
 				case Recurso::getResource('mentoria.gestion'):
 					$title = transtp('notifications.like.title.mentoring');
 					$content = $objResource->resource->descripcion_asesoria;
-					$url = route('preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $$objResource->resource->codigo_asesoria)]);
+					$url = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $$objResource->resource->codigo_asesoria)]);
 					$receivedBy = $objResource->resource->codigo_usuario;
 				break;
 
@@ -86,8 +86,8 @@ class LikeObserver
 
 				case Recurso::getResource('discusion.comentario'):
 					$title = transtp('notifications.like.title.discussion_comment');
-					$cotent = $objResource->resource->texto_comentario;
-					$url = route('discusion.show', ['discusion' => sprintf("%s-%s", 'discusion', $objResource->resource->codigo_discucion)]);
+					$content = $objResource->resource->texto_comentario;
+					$url = route('discusion.show', ['discusion' => sprintf("%s-%s", 'discusion', $objResource->resource->discusion->codigo_discucion)]);
 					$receivedBy = $objResource->resource->codigo_usuario;
 				break;
 
@@ -101,7 +101,7 @@ class LikeObserver
 				case Recurso::getResource('eventos.gestion'):
 					$title = transtp('notifications.like.title.event');
 					$content = $objResource->resource->nombre_evento;
-					$url = route('evento.show', ['evento' => $objResource->resource->url_evento]);
+					$url = route('calendario.evento.show', ['evento' => $objResource->resource->url_evento]);
 					$receivedBy = $objResource->resource->codigo_usuario;
 				break;
 

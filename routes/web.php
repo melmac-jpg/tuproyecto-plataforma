@@ -92,9 +92,9 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'file'], function()
 	{
-		Route::post('temp', ['uses' => 'FileController@temp']);
-		Route::post('crop', ['uses' => 'FileController@crop']);
-		Route::post('upload', ['uses' => 'FileController@upload']);
+		Route::post('temp', ['as' => 'file.temp', 'uses' => 'FileController@temp']);
+		Route::post('crop', ['as' => 'file.crop', 'uses' => 'FileController@crop']);
+		Route::post('upload', ['as' => 'file.upload', 'uses' => 'FileController@upload']);
 	});
 
 });
@@ -258,13 +258,13 @@ Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']])
 /*
 | Prefix Learn
 */
-Route::group(['prefix' => 'aprende'], function()
+Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 {
-	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
@@ -286,7 +286,7 @@ Route::group(['prefix' => 'aprende'], function()
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 
 //Prefix Discusion
-Route::group(['prefix' => 'discusion'], function()
+Route::group(['prefix' => 'discusion', 'as' => 'discusion.'], function()
 {
 	Route::resource('participantes', 'ParticipanteDiscusionController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store','destroy']]);
@@ -319,28 +319,28 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
-	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
 
 	// Marketplace deliberables agreement purchase
-	Route::get('{tab}/entregables/{purchase}', ['as' => 'marketplace.entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
+	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
 
 	//Prefix Seller
-	Route::group(['prefix' => 'ventas'], function()
+	Route::group(['prefix' => 'ventas', 'as' => 'ventas.'], function()
 	{
-		Route::group(['prefix' => 'acuerdo'], function()
+		Route::group(['prefix' => 'acuerdo', 'as' => 'acuerdo.'], function()
 		{
-			Route::get('create/{venta}', ['as' => 'marketplace.ventas.acuerdo.create', 'uses' => 'AcuerdoController@create']);
+			Route::get('create/{venta}', ['as' => 'create', 'uses' => 'AcuerdoController@create']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
 	//Prefix Purchaser
-	Route::group(['prefix' => 'compras'], function()
+	Route::group(['prefix' => 'compras', 'as' => 'compras.'], function()
 	{
-		Route::group(['prefix' => 'acuerdo'], function()
+		Route::group(['prefix' => 'acuerdo', 'as' => 'acuerdo.'], function()
 		{
-			Route::post('confirmar', ['as' => 'marketplace.compras.acuerdo.confirmar', 'uses' => 'AcuerdoController@confirmar']);
+			Route::post('confirmar', ['as' => 'confirmar', 'uses' => 'AcuerdoController@confirmar']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
 
@@ -348,12 +348,12 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
-		Route::get('success/{purchase}', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
-		Route::get('validvoucher/{purchase}', ['as' => 'marketplace.compras.validvoucher', 'uses' => 'CompraController@validVoucher']);
+		Route::get('success/{purchase}', ['as' => 'success', 'uses' => 'ConfirmarCompraController@success']);
+		Route::get('validvoucher/{purchase}', ['as' => 'validvoucher', 'uses' => 'CompraController@validVoucher']);
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 
-	Route::get('{tab}', ['as' => 'marketplace.tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
+	Route::get('{tab}', ['as' => 'tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
 Route::resource('marketplace', 'ProductoController', ['except' => ['edit']]);
 
@@ -384,7 +384,7 @@ Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 /*
 | Prefix Faq
 */
-Route::group(['prefix' => 'faq'], function()
+Route::group(['prefix' => 'faq', 'as' => 'faq.'], function()
 {
 	Route::resource('faqconvocatoria', 'FaqConvocatoriaController', ['only' => ['index']]);
 });

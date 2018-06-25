@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, Auth, App;
+use Request, Response, Auth;
 
 use App\Curso, App\InscripcionCurso;
 
@@ -28,7 +28,7 @@ class CursoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
-			return Response::json(Curso::getCourses());
+			return Response::json(Curso::getCourses( Request::all() ));
 		}
 		return view('core/learn/main');
 	}
@@ -113,7 +113,7 @@ class CursoController extends Controller {
 	{
 		$course = Curso::getCourseUrl($course);
 		if(!$course instanceof Curso) {
-            App::abort(404);
+            abort(404);
 		}
 		if (Request::ajax()) {
 			return Response::json(Curso::buildCourse($course));
