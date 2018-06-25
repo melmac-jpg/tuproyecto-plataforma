@@ -20,13 +20,10 @@
 		"lord/laroute": "2.*",
 		"predis/predis": "^1.0",
         "barryvdh/laravel-dompdf": "^0.8.2",
-<<<<<<< HEAD
 		"arielcr/numero-a-letras": "dev-master",
         "artisaninweb/laravel-soap": "0.3.*"
-=======
 		"zizaco/entrust": "5.2.x-dev",
 		"jenssegers/mongodb": "^3.0"
->>>>>>> d6801b750b4b7e2bce9c3b884463afe5cd9d033b
 	},
 	"require-dev": {
 		"filp/whoops": "~2.0",
