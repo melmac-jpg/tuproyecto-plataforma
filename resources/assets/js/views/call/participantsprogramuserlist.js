@@ -24,7 +24,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts){ 
+        initialize : function(opts){
             _.bindAll(this, 'showMore');
 
             // Extend options parameters
@@ -68,7 +68,7 @@ app || (app = {});
         * @param Object CallStageUserModel Model instance
         */
         addOne: function (CallStageUserModel) {
-            
+
             var view = new app.ParticipantsProgramUserItemView({
                 model: CallStageUserModel,
                 parameters: {
@@ -116,7 +116,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
 
         },
 
@@ -133,5 +133,3 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
-
-

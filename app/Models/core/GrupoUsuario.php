@@ -7,7 +7,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Validator, DB, Input, Auth, App;
+use Validator, DB, Auth;
 
 use App\Estado;
 
@@ -55,10 +55,10 @@ class GrupoUsuario extends Model {
 		return false;
 	}
 
-	public static function getUsersTeamGroup()
+	public static function getUsersTeamGroup(array $filters = [])
    	{
    		$users = [];
-   		if(Input::has('codigo_usuario')) {
+   		if(isset($filters['codigo_usuario']) && !empty($filters['codigo_usuario'])) {
 			$query = GrupoUsuario::query();
 			$query->select('grupo_usuario.codigo_usuario as owner','grupo_usuario.codigo_usuario as codigo_usuario','grupo_usuario.codigo_rol_usuario_grupo_insti','administracion_grupo_usuario','fecha_hora_grupo_usuario','imagen_usuario','nombre_usuario','nombre_rol_usuario_grupo',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
@@ -74,9 +74,9 @@ class GrupoUsuario extends Model {
 			$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
 			// Decrypt src-params
-			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$query->where('grupo_usuario.codigo_usuario', $codigo_usuario);
@@ -86,7 +86,7 @@ class GrupoUsuario extends Model {
 			$total_entries = $query->count();
 
 			// Get posts
-			$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+			$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
 
 			if(count($data) > 0) {
 				foreach ($data as $usersTeams) {
@@ -102,15 +102,15 @@ class GrupoUsuario extends Model {
 		return $users;
    	}
 
-	public static function getWorkTeam()
+	public static function getWorkTeam(array $filters = [])
    	{
    		$users = [];
-   		if(Input::has('codigo_usuario')) {
+   		if(isset($filters['codigo_usuario']) && !empty($filters['codigo_usuario'])) {
 
 			// Decrypt src-params
-			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(500);
+				abort(500);
 			}
 
 			$query = GrupoUsuario::query();
@@ -118,6 +118,10 @@ class GrupoUsuario extends Model {
 
 			$query->join('core.entidad', 'grupo_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 			$query->join('seguridad.usuario', 'grupo_usuario.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+
+			if(isset($filters['q']) && !empty($filters['q'])){
+				$query->whereRaw("nombre_usuario ilike '%".trim($filters['q'])."%'");
+			}
 
 			$query->where('grupo_usuario.codigo_usuario', $codigo_usuario);
 			$query->where('grupo_usuario.codigo_estado', Estado::getState('active'));
