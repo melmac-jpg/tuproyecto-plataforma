@@ -88,7 +88,7 @@ $modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-pa
 		width: 100%;
 		height: auto;
 		padding: $reveal-modal-padding;
-		padding-top: rem-calc(30);
+		// padding-top: rem-calc(30);
 		color: $gray-dark;
 	}
 	@at-root .footer-modal {

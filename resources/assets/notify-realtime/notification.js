@@ -38,6 +38,7 @@ export default async function (app) {
         },
         store: memoryStore
     };
+
     if(app.get('env') === 'production') {
         sessConfig.cookie.secure = true;
     }
