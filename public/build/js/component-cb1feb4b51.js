@@ -63277,13 +63277,13 @@ module.exports={
 	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
-		"host": "172.31.44.90",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"host": "localhost",
+		"username": "",
+		"password": ""
 	},
 	"redis": {
 		"port": 6379,
-		"host": "172.31.44.90"
+		"host": "localhost"
 	},
 	"session": {
 		"secret": "TuProyecto",
