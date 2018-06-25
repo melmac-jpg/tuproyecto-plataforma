@@ -1291,7 +1291,6 @@
 								<a href="#" class="cancel-sale">Cancelar venta</a>
 							</li>
 						<% } %>
-						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>

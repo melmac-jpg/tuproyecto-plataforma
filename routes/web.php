@@ -148,9 +148,9 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 
 	Route::get('{nickname}', ['as' => 'nickname', 'uses' => 'UsuarioController@showUrl']);
 	Route::get('{nickname}/{tab?}', ['as' => 'nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
-	Route::get('deactivation', ['as' => 'deactivation', 'uses' => 'UsuarioController@deactivation']);
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
+Route::get('deactivation', ['as' => 'deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
 | Prefix VerifyAccount
@@ -194,7 +194,6 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-
 Route::resource('foro', 'ForoController', ['only' => ['index','show','store','update','destroy']]);
 Route::group(['prefix' => 'foro'], function()
 {
@@ -265,21 +264,21 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('curso/{curso}', ['as' => 'curso', 'uses' => 'CursoController@showUrl']);
 
 	//Prefix Curso
-	Route::group(['prefix' => 'curso'], function()
+	Route::group(['prefix' => 'curso', 'as' => 'curso.'], function()
 	{
 		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
 
 		//Prefix Curso
-		Route::group(['prefix' => 'tema'], function()
+		Route::group(['prefix' => 'tema', 'as' => 'tema.'], function()
 		{
 			Route::resource('adjunto', 'AdjuntoTemaController', ['only' => ['index', 'update']]);
 		});
 		Route::resource('tema', 'TemaCursoController', ['only' => ['index']]);
-		Route::get('{curso}', array('as' => 'aprende.curso.curso', 'uses' => 'CursoController@showUrl'));
 	});
 	Route::resource('curso', 'CursoController', ['only' => ['index', 'update']]);
 });
@@ -306,7 +305,7 @@ Route::group(['prefix' => 'blog'], function()
 /*
 | Prefix Calendar
 */
-Route::group(['prefix' => 'calendario'], function()
+Route::group(['prefix' => 'calendario', 'as' => 'calendario.'], function()
 {
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });

@@ -377,7 +377,7 @@ class CompraController extends Controller
 
 				// Validate payment type
 				$payment = null;
-				if($request->has('payment')) {
+				if($request->has('payment') && !empty($request->payment)) {
 					$payment = TipoPagoInstitucion::join('core.tipo_pago', 'tipo_pago_institucion.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago')
 						->where('tipo_pago_institucion.codigo_tipo_pago', '=', $request->payment)
 						->where('tipo_pago_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
