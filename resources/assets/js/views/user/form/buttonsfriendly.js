@@ -16,7 +16,7 @@ app || (app = {});
             'click .network-user': 'onNetworkUser',
             'click .cancel-network-user': 'onCancel',
             'click .hide-friendship-user': 'onHide',
-            'click .message-friendship-user': 'onMessage'
+            // 'click .message-friendship-user': 'onMessage'
         },
         parameters: {
             'type_action': '',
@@ -41,7 +41,7 @@ app || (app = {});
                 }
             });
 
-            this.userDiscussionModel = new app.UserDiscussionModel();
+            // this.userDiscussionModel = new app.UserDiscussionModel();
 
             this.$modalBase = $('#modal-base-message-tp');
             this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
@@ -147,21 +147,21 @@ app || (app = {});
         /**
         * Message contact user
         */
-        onMessage: function (e) {
+        // onMessage: function (e) {
 
-            if( e !== undefined)
-                e.preventDefault();
+        //     if( e !== undefined)
+        //         e.preventDefault();
 
-            var messageContact = new app.UserMessageContactView({
-                model:this.userDiscussionModel,
-                parameters: {
-                    'user': this.parameters['userprofile']
-                }
-            });
+        //     var messageContact = new app.UserMessageContactView({
+        //         model:this.userDiscussionModel,
+        //         parameters: {
+        //             'user': this.parameters['userprofile']
+        //         }
+        //     });
 
-            this.$modalBase.find('.content-modal').html( messageContact.render().el );
-            this.$modalBase.foundation('reveal', 'open');
-        }
+        //     this.$modalBase.find('.content-modal').html( messageContact.render().el );
+        //     this.$modalBase.foundation('reveal', 'open');
+        // }
     });
 
 })(jQuery, this, this.document);

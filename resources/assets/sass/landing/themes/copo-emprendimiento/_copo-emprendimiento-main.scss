@@ -1,0 +1,16 @@
+#{$wrapper-land}.wrapper-copo {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+
+	@extend %copo-emprendimiento-header !optional;
+	@extend %copo-emprendimiento-banner !optional;
+
+	#{$main-land} {
+
+	}
+}

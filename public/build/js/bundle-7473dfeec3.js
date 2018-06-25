@@ -124744,19 +124744,19 @@ var FormatOptions = [
 
 },{}],503:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": true,
-	"port": 3001,
-	"host": "http://localhost",
+	"NODE_ENV": "production",
+	"TEST": false,
+	"port": 8443,
+	"host": "https://coposoftware.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"redis": {
-		"port": 3001,
-		"host": "127.0.0.1"
+		"port": 6379,
+		"host": "172.31.44.90"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -124786,10 +124786,8 @@ var _config2 = _interopRequireDefault(_config);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
-    for (var k in _config2.default) {
-        process.env[k] = _config2.default[k];
-    }
+for (var k in _config2.default) {
+    process.env[k] = _config2.default[k];
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))
@@ -124969,6 +124967,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
+
+					document.body.style.overflow = 'hidden';
 				}
 			});
 
@@ -124981,6 +124981,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 				$btnToggle.removeClass('active');
 				$btnToggle.addClass('no-active');
+
+				document.body.style.overflow = 'auto';
 			});
 		},
 
@@ -125095,6 +125097,7 @@ preloadedState = (0, _reduxUtils.recipesToImmutable)(preloadedState);
 
 // set environment variables of preloaded state
 if (preloadedState.session) {
+    if (preloadedState.session.rootUrl) process.env.host = preloadedState.session.rootUrl;
     if (preloadedState.session.slugInstitution) process.env.SLUG_INSTITUTION = preloadedState.session.slugInstitution;
 }
 
@@ -128298,6 +128301,10 @@ var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
+var _reactRedux = require('react-redux');
+
+var _redux = require('redux');
+
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
@@ -128312,6 +128319,8 @@ var _moment2 = _interopRequireDefault(_moment);
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
+var _discussion = require('../../stores/discussion');
+
 var _discussionComment = require('../../stores/discussion-comment');
 
 var _like = require('../../stores/like');
@@ -128320,6 +128329,8 @@ var _states = require('../../helpers/states');
 
 var _reduxUtils = require('../../helpers/redux-utils');
 
+var _initApp = require('../../init-app');
+
 var _discussionCommentList = require('./discussion-comment-list');
 
 var _discussionCommentList2 = _interopRequireDefault(_discussionCommentList);
@@ -128327,6 +128338,14 @@ var _discussionCommentList2 = _interopRequireDefault(_discussionCommentList);
 var _like2 = require('../like/like');
 
 var _like3 = _interopRequireDefault(_like2);
+
+var _spinnerLoader = require('../spinner-loader');
+
+var _spinnerLoader2 = _interopRequireDefault(_spinnerLoader);
+
+var _confirmWindow = require('../confirm-window');
+
+var _confirmWindow2 = _interopRequireDefault(_confirmWindow);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -128362,10 +128381,14 @@ var DiscussionItem = function (_Component) {
 
         // initial state
         _this.state = {
-            toggleComments: false
+            toggleComments: false,
+            confirmingDelete: false
 
             // binding event handlers
         };_this.handleComments = _this.handleComments.bind(_this);
+        _this.handleDelete = _this.handleDelete.bind(_this);
+        _this.confirmDelete = _this.confirmDelete.bind(_this);
+        _this.confirmClosed = _this.confirmClosed.bind(_this);
         return _this;
     }
 
@@ -128388,13 +128411,40 @@ var DiscussionItem = function (_Component) {
             }));
         }
     }, {
+        key: 'handleDelete',
+        value: function handleDelete(e) {
+            e.preventDefault();
+
+            this.setState({ confirmingDelete: true });
+        }
+    }, {
+        key: 'confirmDelete',
+        value: function confirmDelete() {
+            var _props = this.props,
+                deleteDiscussion = _props.deleteDiscussion,
+                itemId = _props.itemId,
+                record = _props.record;
+
+
+            deleteDiscussion({
+                itemId: itemId,
+                discusion: record.codigoDiscucion
+            });
+        }
+    }, {
+        key: 'confirmClosed',
+        value: function confirmClosed() {
+            this.setState({ confirmingDelete: false });
+        }
+    }, {
         key: 'render',
         value: function render() {
             var _this2 = this;
 
-            var _props = this.props,
-                record = _props.record,
-                props = _objectWithoutProperties(_props, ['record']);
+            var _props2 = this.props,
+                record = _props2.record,
+                removing = _props2.removing,
+                props = _objectWithoutProperties(_props2, ['record', 'removing']);
 
             var listIdDiscussionCommentNamed = _discussionComment.LIST_ID + '_' + record.cod;
             var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.gestion'), true);
@@ -128439,7 +128489,7 @@ var DiscussionItem = function (_Component) {
                                 _react2.default.createElement(
                                     'span',
                                     { className: 'text-sm light-text' },
-                                    (0, _moment2.default)([record.fechaDiscucion].join(' ')).format("MMMM DD [de] YYYY, h:mm a")
+                                    (0, _moment2.default)([record.fechaDiscusion].join(' ')).format("MMMM DD [de] YYYY, h:mm a")
                                 )
                             )
                         ),
@@ -128493,7 +128543,26 @@ var DiscussionItem = function (_Component) {
                             filterValue: record.codigoDiscucion
                         })
                     )
-                )
+                ),
+                record.owner && _react2.default.createElement(
+                    'a',
+                    { href: '#', onClick: this.handleDelete, className: 'close content-close discussion-post-hide', title: 'Remover discusi\xF3n' },
+                    '\xD7'
+                ),
+                this.state.confirmingDelete && _react2.default.createElement(_confirmWindow2.default, {
+                    onConfirm: this.confirmDelete,
+                    onClosed: this.confirmClosed,
+                    className: 'xtiny',
+                    title: (0, _initApp.formatMessage)('discussion/confirm_delete_title'),
+                    render: function render() {
+                        return _react2.default.createElement(
+                            'span',
+                            null,
+                            (0, _initApp.formatMessage)('discussion/confirm_delete_message')
+                        );
+                    }
+                }),
+                removing && _react2.default.createElement(_spinnerLoader2.default, { text: (0, _initApp.formatMessage)('deleting_text') })
             );
         }
     }]);
@@ -128503,21 +128572,30 @@ var DiscussionItem = function (_Component) {
 
 DiscussionItem.propTypes = {
     listId: _propTypes2.default.string.isRequired,
+    itemId: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.number]).isRequired,
     record: _propTypes2.default.object.isRequired,
     updating: _propTypes2.default.bool,
-    removing: _propTypes2.default.bool
+    removing: _propTypes2.default.bool,
+    deleteDiscussion: _propTypes2.default.func
 };
 
 DiscussionItem.defaultProps = {
     listId: '',
     record: {},
     updating: false,
-    removing: false
+    removing: false,
+    deleteDiscussion: function deleteDiscussion() {}
 };
 
-exports.default = _paginateThis.decorators.withRecordProps(DiscussionItem);
+var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
+    return (0, _redux.bindActionCreators)({
+        deleteDiscussion: (0, _discussion.actionCreators)(ownProps).deleteDiscussion
+    }, dispatch);
+};
 
-},{"../../helpers/laroute":587,"../../helpers/misc":588,"../../helpers/redux-utils":589,"../../helpers/states":590,"../../stores/discussion-comment":606,"../../stores/like":613,"../like/like":545,"./discussion-comment-list":527,"@orange-marmalade/paginate-this":33,"moment":231,"prop-types":246,"react":466}],529:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(_paginateThis.decorators.withRecordProps(DiscussionItem));
+
+},{"../../helpers/laroute":587,"../../helpers/misc":588,"../../helpers/redux-utils":589,"../../helpers/states":590,"../../init-app":591,"../../stores/discussion":607,"../../stores/discussion-comment":606,"../../stores/like":613,"../confirm-window":509,"../like/like":545,"../spinner-loader":557,"./discussion-comment-list":527,"@orange-marmalade/paginate-this":33,"moment":231,"prop-types":246,"react":466,"react-redux":400,"redux":480}],529:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128614,8 +128692,8 @@ var DiscussionList = function DiscussionList(_ref) {
         props = _objectWithoutProperties(_ref, ['className', 'listId', 'isLoading', 'isAdding', 'pageActions', 'listActions', 'ids', 'results', 'filterData']);
 
     var passFields = {
-        'codigo_modulo': filterData.content_type,
-        'codigo_recurso_modulo': filterData.content_cod
+        'codigo_modulo': filterData.codigo_modulo,
+        'codigo_recurso_modulo': filterData.codigo_recurso_modulo
     };
 
     return _react2.default.createElement(
@@ -128941,7 +129019,7 @@ var ButtonPublishForum = function ButtonPublishForum(_ref) {
         ownerData = _ref.ownerData;
     return Object.keys(ownerData).length && ownerData.usuarioVerificado ? _react2.default.createElement(
         'div',
-        { id: 'panel-forum-publishing', className: 'panel-content radius' },
+        { id: 'panel-forum-publishing', className: 'panel-content radius-tablet-up' },
         _react2.default.createElement(
             'ul',
             { className: 'inline-list-grid vcenter' },
@@ -128973,7 +129051,7 @@ var ButtonPublishForum = function ButtonPublishForum(_ref) {
                                 publish: true
                             }
                         },
-                        className: 'button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light'
+                        className: 'button sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light'
                     },
                     'Crear un tema'
                 )
@@ -129316,8 +129394,7 @@ var renderCategories = function renderCategories(category) {
             filterData: {
                 url_categoria_foro: category.urlCategoriaForo
             }
-        }),
-        _react2.default.createElement('hr', { className: 'h-hollow-bottom' })
+        })
     );
 };
 
@@ -129959,8 +130036,8 @@ var ForumTheme = function (_Component) {
             }
 
             var passData = {
-                content_type: (0, _states.getModule)('forum'),
-                content_cod: record.codigoForo
+                codigo_modulo: (0, _states.getModule)('forum'),
+                codigo_recurso_modulo: record.codigoForo
             };
 
             return _react2.default.createElement(
@@ -130150,7 +130227,7 @@ var ForumThemesList = function ForumThemesList(_ref2) {
         canLoadMore = _ref2.canLoadMore;
     return _react2.default.createElement(
         'div',
-        { className: 'forum-list-content panel-content radius' },
+        { className: 'forum-list-content panel-content radius-tablet-up' },
         _react2.default.createElement(
             _reactNoSsr2.default,
             { onSSR: _react2.default.createElement(WrapPreload, { count: 1 }) },
@@ -130428,11 +130505,16 @@ var ForumFilters = function ForumFilters(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content with-title radius' },
+        { className: 'panel-content with-title radius-tablet-up forum-filters' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Filtros'
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Filtros'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-tune mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             'ul',
@@ -130623,10 +130705,10 @@ var ForumsMoreCommented = function ForumsMoreCommented(_ref2) {
         isLoading = _ref2.isLoading;
     return _react2.default.createElement(
         'div',
-        { className: 'forums-more-commented-section panel-content with-title radius' },
+        { className: 'forums-more-commented-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -130792,10 +130874,10 @@ var LatestForums = function LatestForums(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'latest-forums-section panel-content with-title radius' },
+        { className: 'latest-forums-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -130924,10 +131006,10 @@ var RelatedThemes = function RelatedThemes(_ref2) {
         titleIcon = _ref2.titleIcon;
     return _react2.default.createElement(
         'div',
-        { className: 'related-forums-section panel-content with-title radius' },
+        { className: 'related-forums-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -132715,7 +132797,7 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content radius' },
+        { className: 'panel-content radius-tablet-up' },
         _react2.default.createElement(
             'p',
             null,
@@ -132887,10 +132969,10 @@ var ArticlesSection = function ArticlesSection(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'articles-summary-section panel-content with-title radius' },
+        { className: 'articles-summary-section panel-content with-title radius-tablet-up show-for-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -133093,13 +133175,18 @@ var ChannelsFilter = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'panel-content with-title radius', ref: function ref(node) {
+                { className: 'panel-content with-title radius-tablet-up channels-filter', ref: function ref(node) {
                         _this2.el = node;
                     } },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-                    'Canales'
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'left' },
+                        'Canales'
+                    ),
+                    _react2.default.createElement('i', { className: 'mdi mdi-file-tree mdi-18 gray-light vcenter' })
                 ),
                 _react2.default.createElement(
                     'ul',
@@ -133291,10 +133378,10 @@ var CoursesSection = function CoursesSection(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'courses-summary-section panel-content with-title radius' },
+        { className: 'courses-summary-section panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
             _react2.default.createElement(
                 'span',
                 { className: 'left' },
@@ -133528,10 +133615,10 @@ var EventsSection = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'events-summary-section panel-content with-title radius' },
+                { className: 'events-summary-section panel-content with-title radius-tablet-up show-for-tablet-up' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
                     _react2.default.createElement(
                         'span',
                         { className: 'left' },
@@ -133803,10 +133890,10 @@ var ForumsSection = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'forums-summary-section panel-content with-title radius' },
+                { className: 'forums-summary-section panel-content with-title radius-tablet-up' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
                     _react2.default.createElement(
                         'span',
                         { className: 'left' },
@@ -133935,12 +134022,16 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'profile-completed-info panel-content with-title radius' },
+        { className: 'profile-completed-info panel-content with-title radius-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Completa tu perfil',
-            _react2.default.createElement('span', { className: '' })
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Completa tu perfil'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-chart-pie mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             'div',
@@ -133958,7 +134049,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'T\xEDtulo profesional'
                     )
                 ),
@@ -133967,7 +134058,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Descripci\xF3n breve'
                     )
                 ),
@@ -133976,7 +134067,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Experiencia'
                     )
                 ),
@@ -133985,7 +134076,7 @@ var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
                     null,
                     _react2.default.createElement(
                         'span',
-                        { className: 'gray-dark-text' },
+                        { className: 'gray-base-text text-xsm' },
                         'Educaci\xF3n'
                     )
                 )
@@ -134392,7 +134483,7 @@ var ButtonPublishing = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { id: 'panel-wall-publishing', className: 'panel-content radius', ref: function ref(node) {
+                { id: 'panel-wall-publishing', className: 'panel-content radius-tablet-up', ref: function ref(node) {
                         _this2.element = node;
                     } },
                 _react2.default.createElement(
@@ -135052,8 +135143,8 @@ var Entry = function (_Component) {
             var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)(record.codigoModulo);
             var listIdLikeNamed = _like.LIST_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)(record.codigoModulo);
             var passData = {
-                content_type: record.codigoModulo,
-                content_cod: record.codigoRecursoModulo
+                codigo_modulo: record.codigoModulo,
+                codigo_recurso_modulo: record.codigoRecursoModulo
             };
 
             return _react2.default.createElement(
@@ -135363,11 +135454,16 @@ var FilterContent = function FilterContent(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content with-title radius' },
+        { className: 'panel-content with-title radius-tablet-up show-for-tablet-up' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Filtra por tipo de contenido'
+            { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Filtra por tipo de contenido'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-tune mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             _filterData2.default,
@@ -137477,7 +137573,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             absolute: false,
             rootUrl: 'http://localhost',
-            routes: [{ "host": null, "methods": ["GET", "HEAD"], "uri": "language\/{lang}", "name": "language", "action": "App\Http\Controllers\AuthController@language" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getEmail" }, { "host": null, "methods": ["POST"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/reset\/{token}", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getReset" }, { "host": null, "methods": ["POST"], "uri": "password\/reset", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postReset" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/exist", "name": "auth.valid.exist", "action": "App\Http\Controllers\AuthController@validateEmail" }, { "host": null, "methods": ["POST"], "uri": "auth\/login", "name": "auth.login", "action": "App\Http\Controllers\Auth\AuthController@postLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/twitter", "name": "auth.twitter", "action": "App\Http\Controllers\AuthController@loginTwitter" }, { "host": null, "methods": ["POST"], "uri": "auth\/social", "name": "auth.social", "action": "App\Http\Controllers\AuthController@LoginSocial" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "login", "name": "login", "action": "App\Http\Controllers\Auth\AuthController@getLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "register", "name": "register", "action": "App\Http\Controllers\AuthController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "\/", "name": "home", "action": "App\Http\Controllers\HomeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "logout", "name": "logout", "action": "App\Http\Controllers\Auth\AuthController@getLogout" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.index", "action": "App\Http\Controllers\CanalUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.store", "action": "App\Http\Controllers\CanalUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": "comunidad.canalusuario.update", "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": null, "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{canal}\/create", "name": "comunidad.create", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad", "name": "comunidad.index", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad", "name": "comunidad.store", "action": "App\Http\Controllers\MuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{comunidad}", "name": "comunidad.show", "action": "App\Http\Controllers\MuroController@show" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/{comunidad}", "name": "comunidad.update", "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/{comunidad}", "name": null, "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["DELETE"], "uri": "comunidad\/{comunidad}", "name": "comunidad.destroy", "action": "App\Http\Controllers\MuroController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.index", "action": "App\Http\Controllers\DiscusionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/discusion", "name": "mentoria.preguntas.discusion.store", "action": "App\Http\Controllers\DiscusionAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "mentoria\/preguntas\/discusion\/{discusion}", "name": "mentoria.preguntas.discusion.destroy", "action": "App\Http\Controllers\DiscusionAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/rechazar\/{asesoria}", "name": "mentoria.preguntas.rechazar", "action": "App\Http\Controllers\AsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/aceptar\/{asesoria}", "name": "mentoria.preguntas.aceptar", "action": "App\Http\Controllers\AsesoriaController@aceptar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.index", "action": "App\Http\Controllers\EvaluacionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.store", "action": "App\Http\Controllers\EvaluacionAsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}", "name": "mentoria.preguntas.evaluacion.mentor.create", "action": "App\Http\Controllers\EvaluacionAsesoriaController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.index", "action": "App\Http\Controllers\AsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.store", "action": "App\Http\Controllers\AsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/{preguntas}", "name": "mentoria.preguntas.show", "action": "App\Http\Controllers\AsesoriaController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.index", "action": "App\Http\Controllers\MentorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/create", "name": "mentoria.mentores.create", "action": "App\Http\Controllers\MentorController@create" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.store", "action": "App\Http\Controllers\MentorController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.show", "action": "App\Http\Controllers\MentorController@show" }, { "host": null, "methods": ["PUT"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.update", "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["PATCH"], "uri": "mentoria\/mentores\/{mentores}", "name": null, "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria", "name": "mentoria.index", "action": "App\Http\Controllers\MentoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "file\/temp", "name": "file.temp", "action": "App\Http\Controllers\FileController@temp" }, { "host": null, "methods": ["POST"], "uri": "file\/crop", "name": "file.crop", "action": "App\Http\Controllers\FileController@crop" }, { "host": null, "methods": ["POST"], "uri": "file\/upload", "name": "file.upload", "action": "App\Http\Controllers\FileController@upload" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/economicos", "name": "usuario.economicos.index", "action": "App\Http\Controllers\SectorEconomicoPersonaController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.update", "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/economicos\/{economicos}", "name": null, "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.destroy", "action": "App\Http\Controllers\SectorEconomicoPersonaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/razones", "name": "usuario.razones.index", "action": "App\Http\Controllers\RazonRegistroUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.update", "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/razones\/{razones}", "name": null, "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.destroy", "action": "App\Http\Controllers\RazonRegistroUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/especialidades", "name": "usuario.especialidades.index", "action": "App\Http\Controllers\EspecialidadUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.update", "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/especialidades\/{especialidades}", "name": null, "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.destroy", "action": "App\Http\Controllers\EspecialidadUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/intereses", "name": "usuario.intereses.index", "action": "App\Http\Controllers\SectorInteresUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.update", "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.destroy", "action": "App\Http\Controllers\SectorInteresUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.index", "action": "App\Http\Controllers\NivelEducacionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.store", "action": "App\Http\Controllers\NivelEducacionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/educaciones\/{educaciones}", "name": "usuario.educaciones.destroy", "action": "App\Http\Controllers\NivelEducacionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.index", "action": "App\Http\Controllers\RedUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.store", "action": "App\Http\Controllers\RedUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.show", "action": "App\Http\Controllers\RedUsuarioController@show" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.update", "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/redusuario\/{redusuario}", "name": null, "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/conceptos", "name": "usuario.conceptos.index", "action": "App\Http\Controllers\ConceptoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/discusion", "name": "usuario.discusion.index", "action": "App\Http\Controllers\DiscusionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/discusion", "name": "usuario.discusion.store", "action": "App\Http\Controllers\DiscusionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/discusion\/{discusion}", "name": "usuario.discusion.destroy", "action": "App\Http\Controllers\DiscusionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/convocatorias", "name": "usuario.convocatorias.index", "action": "App\Http\Controllers\RegistroFaseUsuarioController@index" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/socialnetworks\/{usuario}", "name": "usuario.socialnetworks", "action": "AppHttpControllersUsuarioController@socialNetworks" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/auth", "name": "usuario.auth", "action": "AppHttpControllersUsuarioController@auth" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmdeactivation", "name": "usuario.confirmdeactivation", "action": "AppHttpControllersUsuarioController@confirmdeactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/usernameavailable", "name": "usuario.usernameavailable", "action": "AppHttpControllersUsuarioController@usernameAvailable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/valid", "name": "usuario.valid.email", "action": "AppHttpControllersUsuarioController@verifyEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/confirmar", "name": "usuario.confirmacion.confirmar", "action": "App\Http\Controllers\RedUsuarioController@confirm" }, { "host": null, "methods": ["POST"], "uri": "usuario\/confirmacion\/correo", "name": "usuario.confirmacion.email", "action": "AppHttpControllersUsuarioController@sendMailConfirmation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/{email}", "name": "usuario.confirmacion", "action": "AppHttpControllersUsuarioController@confirmAccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/confirmar", "name": "usuario.equipo.confirmar", "action": "App\Http\Controllers\GrupoUsuarioController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo", "name": "usuario.equipo.index", "action": "App\Http\Controllers\GrupoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/equipo", "name": "usuario.equipo.store", "action": "App\Http\Controllers\GrupoUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.show", "action": "App\Http\Controllers\GrupoUsuarioController@show" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.destroy", "action": "App\Http\Controllers\GrupoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}", "name": "usuario.nickname", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}\/{tab?}", "name": "usuario.nickname.tab", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario", "name": "usuario.index", "action": "AppHttpControllersUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario", "name": "usuario.store", "action": "AppHttpControllersUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/{usuario}", "name": "usuario.update", "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/{usuario}", "name": null, "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/{usuario}", "name": "usuario.destroy", "action": "AppHttpControllersUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "deactivation", "name": "usuario.deactivation", "action": "AppHttpControllersUsuarioController@deactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount\/{user}", "name": "verify.account.mail", "action": "AppHttpControllersUsuarioController@verifyaccountmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount", "name": "verify.account", "action": "AppHttpControllersUsuarioController@verifyaccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ciudades", "name": "ciudades.index", "action": "App\Http\Controllers\CiudadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "profesiones", "name": "profesiones.index", "action": "App\Http\Controllers\ProfesionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ocupaciones", "name": "ocupaciones.index", "action": "App\Http\Controllers\OcupacionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like", "name": "like.index", "action": "App\Http\Controllers\LikeController@index" }, { "host": null, "methods": ["POST"], "uri": "like", "name": "like.store", "action": "App\Http\Controllers\LikeController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like\/{like}", "name": "like.show", "action": "App\Http\Controllers\LikeController@show" }, { "host": null, "methods": ["DELETE"], "uri": "like\/{like}", "name": "like.destroy", "action": "App\Http\Controllers\LikeController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "fav", "name": "fav.index", "action": "App\Http\Controllers\FavController@index" }, { "host": null, "methods": ["POST"], "uri": "fav", "name": "fav.store", "action": "App\Http\Controllers\FavController@store" }, { "host": null, "methods": ["PUT"], "uri": "fav\/{fav}", "name": "fav.update", "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["PATCH"], "uri": "fav\/{fav}", "name": null, "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "tag", "name": "tag.index", "action": "App\Http\Controllers\TagController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro", "name": "foro.index", "action": "App\Http\Controllers\ForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro", "name": "foro.store", "action": "App\Http\Controllers\ForoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{foro}", "name": "foro.show", "action": "App\Http\Controllers\ForoController@show" }, { "host": null, "methods": ["PUT"], "uri": "foro\/{foro}", "name": "foro.update", "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "foro\/{foro}", "name": null, "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "foro\/{foro}", "name": "foro.destroy", "action": "App\Http\Controllers\ForoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{category}\/{theme}", "name": "foro.categoria.tema", "action": "App\Http\Controllers\ForoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto", "name": "proyecto.index", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/create", "name": "proyecto.create", "action": "App\Http\Controllers\ProyectoController@create" }, { "host": null, "methods": ["POST"], "uri": "proyecto", "name": "proyecto.store", "action": "App\Http\Controllers\ProyectoController@store" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/{proyecto}", "name": "proyecto.update", "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/{proyecto}", "name": null, "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/{proyecto}", "name": "proyecto.destroy", "action": "App\Http\Controllers\ProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/intereses", "name": "proyecto.intereses.index", "action": "App\Http\Controllers\SectorInteresProyectoController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.update", "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.destroy", "action": "App\Http\Controllers\SectorInteresProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/patrocinador", "name": "proyecto.patrocinador.index", "action": "App\Http\Controllers\PatrocinadorEntidadController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.update", "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": null, "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.destroy", "action": "App\Http\Controllers\PatrocinadorEntidadController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/categoriaclase\/{categoriaclase}", "name": "proyecto.categoriaclase.show", "action": "App\Http\Controllers\CategoriaClaseEspacioController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/modelodenegocio", "name": "proyecto.modelodenegocio.index", "action": "App\Http\Controllers\ModeloNegocioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento\/confirmar", "name": "proyecto.mentoremprendimiento.confirmar", "action": "App\Http\Controllers\MentorEmprendimientoController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.index", "action": "App\Http\Controllers\MentorEmprendimientoController@index" }, { "host": null, "methods": ["POST"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.store", "action": "App\Http\Controllers\MentorEmprendimientoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{type}", "name": "proyecto.tipo", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}", "name": "proyecto.proyecto", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{tab?}", "name": "proyecto.proyecto.tab", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{privadetab?}", "name": "proyecto.proyecto.privadetab", "action": "App\Http\Controllers\ProyectoController@showPrivadeUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/equipo", "name": "grupo.equipo.index", "action": "App\Http\Controllers\GrupoEquipoController@index" }, { "host": null, "methods": ["POST"], "uri": "grupo\/equipo", "name": "grupo.equipo.store", "action": "App\Http\Controllers\GrupoEquipoController@store" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/equipo\/{equipo}", "name": "grupo.equipo.update", "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/equipo\/{equipo}", "name": null, "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/cluster", "name": "grupo.cluster.index", "action": "App\Http\Controllers\AgrupacionProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}", "name": "grupo.grupo", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}\/{tab?}", "name": "grupo.grupo.tab", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo", "name": "grupo.index", "action": "App\Http\Controllers\GrupoController@index" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/{grupo}", "name": "grupo.update", "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/{grupo}", "name": null, "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.index", "action": "App\Http\Controllers\DiscusionConvocatoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "convocatoria\/discusion", "name": "convocatoria.discusion.store", "action": "App\Http\Controllers\DiscusionConvocatoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "convocatoria\/discusion\/{discusion}", "name": "convocatoria.discusion.destroy", "action": "App\Http\Controllers\DiscusionConvocatoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/aplicar\/validacion", "name": "convocatoria.aplicar.validacion", "action": "App\Http\Controllers\ConvocatoriaController@validApply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}\/aplicar\/{step}", "name": "convocatoria.aplicar", "action": "App\Http\Controllers\ConvocatoriaController@apply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/usuario", "name": "convocatoria.usuario.index", "action": "App\Http\Controllers\FaseUsuarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}", "name": "convocatoria.convocatoria", "action": "App\Http\Controllers\ConvocatoriaController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria", "name": "convocatoria.index", "action": "App\Http\Controllers\ConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}", "name": "aprende.curso.tema.clase", "action": "App\Http\Controllers\AprendeController@showCourseThemeClass" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido", "name": "aprende.contenido", "action": "App\Http\Controllers\AprendeController@showContentCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}", "name": "aprende.categoria.curso", "action": "App\Http\Controllers\AprendeController@showCategoryCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}", "name": "aprende.categoria", "action": "App\Http\Controllers\AprendeController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}", "name": "aprende.tipo", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.index", "action": "App\Http\Controllers\InscripcionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.store", "action": "App\Http\Controllers\InscripcionCursoController@store" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.update", "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": null, "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.destroy", "action": "App\Http\Controllers\InscripcionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/adjunto", "name": "aprende.curso.adjunto.index", "action": "App\Http\Controllers\AdjuntoCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.index", "action": "App\Http\Controllers\NotaUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.store", "action": "App\Http\Controllers\NotaUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/notausuario\/{notausuario}", "name": "aprende.curso.notausuario.destroy", "action": "App\Http\Controllers\NotaUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.index", "action": "App\Http\Controllers\DiscusionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/discusion", "name": "aprende.curso.discusion.store", "action": "App\Http\Controllers\DiscusionCursoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/discusion\/{discusion}", "name": "aprende.curso.discusion.destroy", "action": "App\Http\Controllers\DiscusionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema\/adjunto", "name": "aprende.curso.tema.adjunto.index", "action": "App\Http\Controllers\AdjuntoTemaController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": "aprende.curso.tema.adjunto.update", "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": null, "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema", "name": "aprende.curso.tema.index", "action": "App\Http\Controllers\TemaCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.curso", "action": "App\Http\Controllers\CursoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso", "name": "aprende.curso.index", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.update", "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/{curso}", "name": null, "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende", "name": "aprende.index", "action": "App\Http\Controllers\AprendeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/participantes", "name": "discusion.participantes.index", "action": "App\Http\Controllers\ParticipanteDiscusionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/comentario", "name": "discusion.comentario.index", "action": "App\Http\Controllers\ComentarioDiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion\/comentario", "name": "discusion.comentario.store", "action": "App\Http\Controllers\ComentarioDiscusionController@store" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/comentario\/{comentario}", "name": "discusion.comentario.destroy", "action": "App\Http\Controllers\ComentarioDiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion", "name": "discusion.index", "action": "App\Http\Controllers\DiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion", "name": "discusion.store", "action": "App\Http\Controllers\DiscusionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/{discusion}", "name": "discusion.show", "action": "App\Http\Controllers\DiscusionController@show" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/{discusion}", "name": "discusion.destroy", "action": "App\Http\Controllers\DiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog", "name": "blog.index", "action": "App\Http\Controllers\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/create", "name": "blog.create", "action": "App\Http\Controllers\BlogController@create" }, { "host": null, "methods": ["POST"], "uri": "blog", "name": "blog.store", "action": "App\Http\Controllers\BlogController@store" }, { "host": null, "methods": ["PUT"], "uri": "blog\/{blog}", "name": "blog.update", "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["PATCH"], "uri": "blog\/{blog}", "name": null, "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/discusion", "name": "blog.discusion.index", "action": "App\Http\Controllers\DiscusionContenidoController@index" }, { "host": null, "methods": ["POST"], "uri": "blog\/discusion", "name": "blog.discusion.store", "action": "App\Http\Controllers\DiscusionContenidoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "blog\/discusion\/{discusion}", "name": "blog.discusion.destroy", "action": "App\Http\Controllers\DiscusionContenidoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}", "name": "blog.categoria", "action": "App\Http\Controllers\BlogController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}\/{article}", "name": "blog.categoria.articulo", "action": "App\Http\Controllers\BlogController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento", "name": "calendario.evento.index", "action": "App\Http\Controllers\EventoController@index" }, { "host": null, "methods": ["POST"], "uri": "calendario\/evento", "name": "calendario.evento.store", "action": "App\Http\Controllers\EventoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.show", "action": "App\Http\Controllers\EventoController@show" }, { "host": null, "methods": ["PUT"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.update", "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "calendario\/evento\/{evento}", "name": null, "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.destroy", "action": "App\Http\Controllers\EventoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario", "name": "calendario.index", "action": "App\Http\Controllers\CalendarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.index", "action": "App\Http\Controllers\DiscusionProductoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/discusion", "name": "marketplace.discusion.store", "action": "App\Http\Controllers\DiscusionProductoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/discusion\/{discusion}", "name": "marketplace.discusion.destroy", "action": "App\Http\Controllers\DiscusionProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.index", "action": "App\Http\Controllers\EvaluacionCompraController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.store", "action": "App\Http\Controllers\EvaluacionCompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/evaluacion\/{purchase}", "name": "marketplace.evaluacion.purchase", "action": "App\Http\Controllers\EvaluacionCompraController@evaluate" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/entregables\/{purchase}", "name": "marketplace.entregables.purchase", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.index", "action": "App\Http\Controllers\DiscusionAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo\/discusion", "name": "marketplace.ventas.acuerdo.discusion.store", "action": "App\Http\Controllers\DiscusionAcuerdoController@store" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/ventas\/acuerdo\/discusion\/{discusion}", "name": "marketplace.ventas.acuerdo.discusion.destroy", "action": "App\Http\Controllers\DiscusionAcuerdoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/create\/{venta}", "name": "marketplace.ventas.acuerdo.create", "action": "App\Http\Controllers\AcuerdoController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.index", "action": "App\Http\Controllers\AcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.store", "action": "App\Http\Controllers\AcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}\/edit", "name": "marketplace.ventas.acuerdo.edit", "action": "App\Http\Controllers\AcuerdoController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.update", "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": null, "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.index", "action": "App\Http\Controllers\VendedorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/create", "name": "marketplace.ventas.create", "action": "App\Http\Controllers\VendedorController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.store", "action": "App\Http\Controllers\VendedorController@store" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/acuerdo\/confirmar", "name": "marketplace.compras.acuerdo.confirmar", "action": "App\Http\Controllers\AcuerdoController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/acuerdo\/{acuerdo}", "name": "marketplace.compras.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.index", "action": "App\Http\Controllers\OfertaController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.store", "action": "App\Http\Controllers\OfertaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/shipping\/{shipping}\/edit", "name": "marketplace.compras.shipping.edit", "action": "App\Http\Controllers\EnvioCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": "marketplace.compras.shipping.update", "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": null, "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/payment\/{payment}\/edit", "name": "marketplace.compras.payment.edit", "action": "App\Http\Controllers\PagoCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/payment\/{payment}", "name": "marketplace.compras.payment.update", "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/payment\/{payment}", "name": null, "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/confirm\/{confirm}\/edit", "name": "marketplace.compras.confirm.edit", "action": "App\Http\Controllers\ConfirmarCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": "marketplace.compras.confirm.update", "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": null, "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/success\/{purchase}", "name": "marketplace.compras.success", "action": "App\Http\Controllers\ConfirmarCompraController@success" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/validvoucher\/{purchase}", "name": "marketplace.compras.validvoucher", "action": "App\Http\Controllers\CompraController@validVoucher" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras", "name": "marketplace.compras.index", "action": "App\Http\Controllers\CompraController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/create", "name": "marketplace.compras.create", "action": "App\Http\Controllers\CompraController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras", "name": "marketplace.compras.store", "action": "App\Http\Controllers\CompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.show", "action": "App\Http\Controllers\CompraController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.update", "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/{compras}", "name": null, "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}", "name": "marketplace.tab", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace", "name": "marketplace.index", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/create", "name": "marketplace.create", "action": "App\Http\Controllers\ProductoController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace", "name": "marketplace.store", "action": "App\Http\Controllers\ProductoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{marketplace}", "name": "marketplace.show", "action": "App\Http\Controllers\ProductoController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/{marketplace}", "name": "marketplace.update", "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/{marketplace}", "name": null, "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/{marketplace}", "name": "marketplace.destroy", "action": "App\Http\Controllers\ProductoController@destroy" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/categoria\/{entity}", "name": "evaluacion.categoria", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@entity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/terminos\/{assignment}", "name": "evaluacion.terminos", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion", "name": "evaluacion.index", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.show", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@show" }, { "host": null, "methods": ["PUT"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.update", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/{evaluacion}", "name": null, "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.destroy", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/producto", "name": "adjunto.producto.index", "action": "App\Http\Controllers\AdjuntoProductoController@index" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.update", "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/producto\/{producto}", "name": null, "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.destroy", "action": "App\Http\Controllers\AdjuntoProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.index", "action": "App\Http\Controllers\AdjuntoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.store", "action": "App\Http\Controllers\AdjuntoUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.update", "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/usuario\/{usuario}", "name": null, "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.destroy", "action": "App\Http\Controllers\AdjuntoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.index", "action": "App\Http\Controllers\AdjuntoAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.store", "action": "App\Http\Controllers\AdjuntoAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/asesoria\/{asesoria}", "name": "adjunto.asesoria.destroy", "action": "App\Http\Controllers\AdjuntoAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.index", "action": "App\Http\Controllers\AdjuntoEncuestaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.store", "action": "App\Http\Controllers\AdjuntoEncuestaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.index", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.store", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto", "name": "adjunto.index", "action": "App\Http\Controllers\AdjuntoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq\/faqconvocatoria", "name": "faq.faqconvocatoria.index", "action": "App\Http\Controllers\FaqConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq", "name": "faq.index", "action": "App\Http\Controllers\PreguntaFrecuenteController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/register", "name": "encuesta.register", "action": "App\Http\Controllers\EncuestaController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/aplicar\/{encuesta}\/{usuario}", "name": "encuesta.aplicar", "action": "App\Http\Controllers\EncuestaController@aplicar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/revision\/{encuesta}\/{usuario}", "name": "encuesta.revision", "action": "App\Http\Controllers\EncuestaController@revision" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/cancelar\/{encuesta}", "name": "encuesta.cancelar", "action": "App\Http\Controllers\EncuestaController@cancelar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/informe", "name": "encuesta.informe", "action": "App\Http\Controllers\EncuestaController@informe" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta", "name": "encuesta.index", "action": "App\Http\Controllers\EncuestaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/{encuesta}", "name": "encuesta.show", "action": "App\Http\Controllers\EncuestaController@show" }, { "host": null, "methods": ["PUT"], "uri": "encuesta\/{encuesta}", "name": "encuesta.update", "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "encuesta\/{encuesta}", "name": null, "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "messaging", "name": "messaging.index", "action": "App\Http\Controllers\MessagingController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "precios", "name": "precios", "action": "App\Http\Controllers\PaymentsController@pricing" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comprar", "name": "comprar.index", "action": "App\Http\Controllers\PaymentsController@index" }, { "host": null, "methods": ["POST"], "uri": "comprar", "name": "comprar.store", "action": "App\Http\Controllers\PaymentsController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "voto\/confirmar\/{srcparams}\/{user}", "name": "voto.confirmar", "action": "App\Http\Controllers\VotoController@confirmVote" }, { "host": null, "methods": ["POST"], "uri": "voto\/voto", "name": "voto.voto.store", "action": "App\Http\Controllers\VotoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "recomendacion", "name": "recomendacion.index", "action": "App\Http\Controllers\RecomendacionController@index" }, { "host": null, "methods": ["POST"], "uri": "recomendacion", "name": "recomendacion.store", "action": "App\Http\Controllers\RecomendacionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "search", "name": "search.index", "action": "App\Http\Controllers\SearchController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "live", "name": "live.index", "action": "App\Http\Controllers\LiveController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "enlaconversa", "name": "enlaconversa.index", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "laconversa", "name": "laconversa", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "notificaciones", "name": "notificaciones.index", "action": "App\Http\Controllers\NotificacionesController@index" }, { "host": null, "methods": ["PUT"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.update", "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["PATCH"], "uri": "notificaciones\/{notificaciones}", "name": null, "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["DELETE"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.destroy", "action": "App\Http\Controllers\NotificacionesController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas", "name": "caracteristicas.index", "action": "App\Http\Controllers\CaracteristicasController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas\/{caracteristicas}", "name": "caracteristicas.show", "action": "App\Http\Controllers\CaracteristicasController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "breadcrumb", "name": "breadcrumb", "action": "App\Http\Controllers\HomeController@breadcrumb" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos", "name": "terminos", "action": "App\Http\Controllers\HomeController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "privacidad", "name": "privacidad", "action": "App\Http\Controllers\HomeController@privacidad" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "politicaventas", "name": "politicaventas", "action": "App\Http\Controllers\HomeController@politicaventas" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos-mentoria", "name": "terminos-mentoria", "action": "App\Http\Controllers\HomeController@terminosmentoria" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/confirmar", "name": "step.confirmar", "action": "AppHttpControllersUsuarioController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/perfil", "name": "step.perfil", "action": "AppHttpControllersUsuarioController@confirmprofile" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/canales", "name": "step.canales", "action": "AppHttpControllersUsuarioController@channelschoice" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/entidad", "name": "step.entidad", "action": "AppHttpControllersUsuarioController@createentity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/terminos", "name": "step.terminos.index", "action": "App\Http\Controllers\TerminosController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/terminos", "name": "step.terminos.store", "action": "App\Http\Controllers\TerminosController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/politicaventas", "name": "step.politicaventas.index", "action": "App\Http\Controllers\PoliticaVentasController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/politicaventas", "name": "step.politicaventas.store", "action": "App\Http\Controllers\PoliticaVentasController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso", "name": "step.compromiso.index", "action": "App\Http\Controllers\CartaCompromisoController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/compromiso", "name": "step.compromiso.store", "action": "App\Http\Controllers\CartaCompromisoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}", "name": "step.compromiso.show", "action": "App\Http\Controllers\CartaCompromisoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}\/edit", "name": "step.compromiso.edit", "action": "App\Http\Controllers\CartaCompromisoController@edit" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/persona\/{user}", "name": "confirmar.persona", "action": "App\Http\Controllers\AuthController@profilePerson" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/entidad\/{user}", "name": "confirmar.entidad", "action": "App\Http\Controllers\AuthController@profileEntity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/convocatoria\/informe\/{informe}", "name": "api.convocatoria.informe.show", "action": "App\Http\Controllers\Api\Convocatoria\InformeController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/comunidad", "name": "api.comunidad.index", "action": "App\Http\Controllers\Api\ComunidadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/curso", "name": "api.curso.index", "action": "App\Http\Controllers\Api\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/blog", "name": "api.blog.index", "action": "App\Http\Controllers\Api\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/evento", "name": "api.evento.index", "action": "App\Http\Controllers\Api\EventoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro", "name": "api.foro.index", "action": "App\Http\Controllers\Api\ForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro\/{foro}", "name": "api.foro.show", "action": "App\Http\Controllers\Api\ForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "{slug}", "name": "landing", "action": "App\Http\Controllers\AuthController@show" }],
+            routes: [{ "host": null, "methods": ["GET", "HEAD"], "uri": "language\/{lang}", "name": "language", "action": "App\Http\Controllers\AuthController@language" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getEmail" }, { "host": null, "methods": ["POST"], "uri": "password\/email", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "password\/reset\/{token}", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@getReset" }, { "host": null, "methods": ["POST"], "uri": "password\/reset", "name": null, "action": "App\Http\Controllers\Auth\PasswordController@postReset" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/exist", "name": "auth.valid.exist", "action": "App\Http\Controllers\AuthController@validateEmail" }, { "host": null, "methods": ["POST"], "uri": "auth\/login", "name": "auth.login", "action": "App\Http\Controllers\Auth\AuthController@postLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "auth\/twitter", "name": "auth.twitter", "action": "App\Http\Controllers\AuthController@loginTwitter" }, { "host": null, "methods": ["POST"], "uri": "auth\/social", "name": "auth.social", "action": "App\Http\Controllers\AuthController@LoginSocial" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "login", "name": "login", "action": "App\Http\Controllers\Auth\AuthController@getLogin" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "register", "name": "register", "action": "App\Http\Controllers\AuthController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "\/", "name": "home", "action": "App\Http\Controllers\HomeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "logout", "name": "logout", "action": "App\Http\Controllers\Auth\AuthController@getLogout" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.index", "action": "App\Http\Controllers\CanalUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad\/canalusuario", "name": "comunidad.canalusuario.store", "action": "App\Http\Controllers\CanalUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": "comunidad.canalusuario.update", "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/canalusuario\/{canalusuario}", "name": null, "action": "App\Http\Controllers\CanalUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{canal}\/create", "name": "comunidad.create", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad", "name": "comunidad.index", "action": "App\Http\Controllers\MuroController@index" }, { "host": null, "methods": ["POST"], "uri": "comunidad", "name": "comunidad.store", "action": "App\Http\Controllers\MuroController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comunidad\/{comunidad}", "name": "comunidad.show", "action": "App\Http\Controllers\MuroController@show" }, { "host": null, "methods": ["PUT"], "uri": "comunidad\/{comunidad}", "name": "comunidad.update", "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["PATCH"], "uri": "comunidad\/{comunidad}", "name": null, "action": "App\Http\Controllers\MuroController@update" }, { "host": null, "methods": ["DELETE"], "uri": "comunidad\/{comunidad}", "name": "comunidad.destroy", "action": "App\Http\Controllers\MuroController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/rechazar\/{asesoria}", "name": "mentoria.preguntas.rechazar", "action": "App\Http\Controllers\AsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/aceptar\/{asesoria}", "name": "mentoria.preguntas.aceptar", "action": "App\Http\Controllers\AsesoriaController@aceptar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.index", "action": "App\Http\Controllers\EvaluacionAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas\/evaluacion\/mentor", "name": "mentoria.preguntas.evaluacion.mentor.store", "action": "App\Http\Controllers\EvaluacionAsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}", "name": "mentoria.preguntas.evaluacion.mentor.create", "action": "App\Http\Controllers\EvaluacionAsesoriaController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.index", "action": "App\Http\Controllers\AsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/preguntas", "name": "mentoria.preguntas.store", "action": "App\Http\Controllers\AsesoriaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/preguntas\/{preguntas}", "name": "mentoria.preguntas.show", "action": "App\Http\Controllers\AsesoriaController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.index", "action": "App\Http\Controllers\MentorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/create", "name": "mentoria.mentores.create", "action": "App\Http\Controllers\MentorController@create" }, { "host": null, "methods": ["POST"], "uri": "mentoria\/mentores", "name": "mentoria.mentores.store", "action": "App\Http\Controllers\MentorController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.show", "action": "App\Http\Controllers\MentorController@show" }, { "host": null, "methods": ["PUT"], "uri": "mentoria\/mentores\/{mentores}", "name": "mentoria.mentores.update", "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["PATCH"], "uri": "mentoria\/mentores\/{mentores}", "name": null, "action": "App\Http\Controllers\MentorController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "mentoria", "name": "mentoria.index", "action": "App\Http\Controllers\MentoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "file\/temp", "name": "file.temp", "action": "App\Http\Controllers\FileController@temp" }, { "host": null, "methods": ["POST"], "uri": "file\/crop", "name": "file.crop", "action": "App\Http\Controllers\FileController@crop" }, { "host": null, "methods": ["POST"], "uri": "file\/upload", "name": "file.upload", "action": "App\Http\Controllers\FileController@upload" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/economicos", "name": "usuario.economicos.index", "action": "App\Http\Controllers\SectorEconomicoPersonaController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.update", "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/economicos\/{economicos}", "name": null, "action": "App\Http\Controllers\SectorEconomicoPersonaController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/economicos\/{economicos}", "name": "usuario.economicos.destroy", "action": "App\Http\Controllers\SectorEconomicoPersonaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/razones", "name": "usuario.razones.index", "action": "App\Http\Controllers\RazonRegistroUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.update", "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/razones\/{razones}", "name": null, "action": "App\Http\Controllers\RazonRegistroUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/razones\/{razones}", "name": "usuario.razones.destroy", "action": "App\Http\Controllers\RazonRegistroUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/especialidades", "name": "usuario.especialidades.index", "action": "App\Http\Controllers\EspecialidadUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.update", "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/especialidades\/{especialidades}", "name": null, "action": "App\Http\Controllers\EspecialidadUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/especialidades\/{especialidades}", "name": "usuario.especialidades.destroy", "action": "App\Http\Controllers\EspecialidadUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/intereses", "name": "usuario.intereses.index", "action": "App\Http\Controllers\SectorInteresUsuarioController@index" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.update", "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/intereses\/{intereses}", "name": "usuario.intereses.destroy", "action": "App\Http\Controllers\SectorInteresUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.index", "action": "App\Http\Controllers\NivelEducacionUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/educaciones", "name": "usuario.educaciones.store", "action": "App\Http\Controllers\NivelEducacionUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/educaciones\/{educaciones}", "name": "usuario.educaciones.destroy", "action": "App\Http\Controllers\NivelEducacionUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.index", "action": "App\Http\Controllers\RedUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/redusuario", "name": "usuario.redusuario.store", "action": "App\Http\Controllers\RedUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.show", "action": "App\Http\Controllers\RedUsuarioController@show" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/redusuario\/{redusuario}", "name": "usuario.redusuario.update", "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/redusuario\/{redusuario}", "name": null, "action": "App\Http\Controllers\RedUsuarioController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/conceptos", "name": "usuario.conceptos.index", "action": "App\Http\Controllers\ConceptoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/convocatorias", "name": "usuario.convocatorias.index", "action": "App\Http\Controllers\RegistroFaseUsuarioController@index" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/socialnetworks\/{usuario}", "name": "usuario.socialnetworks", "action": "AppHttpControllersUsuarioController@socialNetworks" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/auth", "name": "usuario.auth", "action": "AppHttpControllersUsuarioController@auth" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmdeactivation", "name": "usuario.confirmdeactivation", "action": "AppHttpControllersUsuarioController@confirmdeactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/usernameavailable", "name": "usuario.usernameavailable", "action": "AppHttpControllersUsuarioController@usernameAvailable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/valid", "name": "usuario.valid.email", "action": "AppHttpControllersUsuarioController@verifyEmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/confirmar", "name": "usuario.confirmacion.confirmar", "action": "App\Http\Controllers\RedUsuarioController@confirm" }, { "host": null, "methods": ["POST"], "uri": "usuario\/confirmacion\/correo", "name": "usuario.confirmacion.email", "action": "AppHttpControllersUsuarioController@sendMailConfirmation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/confirmacion\/{email}", "name": "usuario.confirmacion", "action": "AppHttpControllersUsuarioController@confirmAccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/confirmar", "name": "usuario.equipo.confirmar", "action": "App\Http\Controllers\GrupoUsuarioController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo", "name": "usuario.equipo.index", "action": "App\Http\Controllers\GrupoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario\/equipo", "name": "usuario.equipo.store", "action": "App\Http\Controllers\GrupoUsuarioController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.show", "action": "App\Http\Controllers\GrupoUsuarioController@show" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/equipo\/{equipo}", "name": "usuario.equipo.destroy", "action": "App\Http\Controllers\GrupoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}", "name": "usuario.nickname", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario\/{nickname}\/{tab?}", "name": "usuario.nickname.tab", "action": "AppHttpControllersUsuarioController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "usuario", "name": "usuario.index", "action": "AppHttpControllersUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "usuario", "name": "usuario.store", "action": "AppHttpControllersUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "usuario\/{usuario}", "name": "usuario.update", "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "usuario\/{usuario}", "name": null, "action": "AppHttpControllersUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "usuario\/{usuario}", "name": "usuario.destroy", "action": "AppHttpControllersUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "deactivation", "name": "usuario.deactivation", "action": "AppHttpControllersUsuarioController@deactivation" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount\/{user}", "name": "verify.account.mail", "action": "AppHttpControllersUsuarioController@verifyaccountmail" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "verifyaccount", "name": "verify.account", "action": "AppHttpControllersUsuarioController@verifyaccount" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ciudades", "name": "ciudades.index", "action": "App\Http\Controllers\CiudadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "profesiones", "name": "profesiones.index", "action": "App\Http\Controllers\ProfesionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "ocupaciones", "name": "ocupaciones.index", "action": "App\Http\Controllers\OcupacionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like", "name": "like.index", "action": "App\Http\Controllers\LikeController@index" }, { "host": null, "methods": ["POST"], "uri": "like", "name": "like.store", "action": "App\Http\Controllers\LikeController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "like\/{like}", "name": "like.show", "action": "App\Http\Controllers\LikeController@show" }, { "host": null, "methods": ["DELETE"], "uri": "like\/{like}", "name": "like.destroy", "action": "App\Http\Controllers\LikeController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "fav", "name": "fav.index", "action": "App\Http\Controllers\FavController@index" }, { "host": null, "methods": ["POST"], "uri": "fav", "name": "fav.store", "action": "App\Http\Controllers\FavController@store" }, { "host": null, "methods": ["PUT"], "uri": "fav\/{fav}", "name": "fav.update", "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["PATCH"], "uri": "fav\/{fav}", "name": null, "action": "App\Http\Controllers\FavController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "tag", "name": "tag.index", "action": "App\Http\Controllers\TagController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro", "name": "foro.index", "action": "App\Http\Controllers\ForoController@index" }, { "host": null, "methods": ["POST"], "uri": "foro", "name": "foro.store", "action": "App\Http\Controllers\ForoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{foro}", "name": "foro.show", "action": "App\Http\Controllers\ForoController@show" }, { "host": null, "methods": ["PUT"], "uri": "foro\/{foro}", "name": "foro.update", "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "foro\/{foro}", "name": null, "action": "App\Http\Controllers\ForoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "foro\/{foro}", "name": "foro.destroy", "action": "App\Http\Controllers\ForoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "foro\/{category}\/{theme}", "name": "foro.categoria.tema", "action": "App\Http\Controllers\ForoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto", "name": "proyecto.index", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/create", "name": "proyecto.create", "action": "App\Http\Controllers\ProyectoController@create" }, { "host": null, "methods": ["POST"], "uri": "proyecto", "name": "proyecto.store", "action": "App\Http\Controllers\ProyectoController@store" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/{proyecto}", "name": "proyecto.update", "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/{proyecto}", "name": null, "action": "App\Http\Controllers\ProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/{proyecto}", "name": "proyecto.destroy", "action": "App\Http\Controllers\ProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/intereses", "name": "proyecto.intereses.index", "action": "App\Http\Controllers\SectorInteresProyectoController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.update", "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/intereses\/{intereses}", "name": null, "action": "App\Http\Controllers\SectorInteresProyectoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/intereses\/{intereses}", "name": "proyecto.intereses.destroy", "action": "App\Http\Controllers\SectorInteresProyectoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/patrocinador", "name": "proyecto.patrocinador.index", "action": "App\Http\Controllers\PatrocinadorEntidadController@index" }, { "host": null, "methods": ["PUT"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.update", "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["PATCH"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": null, "action": "App\Http\Controllers\PatrocinadorEntidadController@update" }, { "host": null, "methods": ["DELETE"], "uri": "proyecto\/patrocinador\/{patrocinador}", "name": "proyecto.patrocinador.destroy", "action": "App\Http\Controllers\PatrocinadorEntidadController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/categoriaclase\/{categoriaclase}", "name": "proyecto.categoriaclase.show", "action": "App\Http\Controllers\CategoriaClaseEspacioController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/modelodenegocio", "name": "proyecto.modelodenegocio.index", "action": "App\Http\Controllers\ModeloNegocioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento\/confirmar", "name": "proyecto.mentoremprendimiento.confirmar", "action": "App\Http\Controllers\MentorEmprendimientoController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.index", "action": "App\Http\Controllers\MentorEmprendimientoController@index" }, { "host": null, "methods": ["POST"], "uri": "proyecto\/mentoremprendimiento", "name": "proyecto.mentoremprendimiento.store", "action": "App\Http\Controllers\MentorEmprendimientoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{type}", "name": "proyecto.tipo", "action": "App\Http\Controllers\ProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}", "name": "proyecto.proyecto", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{tab?}", "name": "proyecto.proyecto.tab", "action": "App\Http\Controllers\ProyectoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "proyecto\/{proyecto}\/{privadetab?}", "name": "proyecto.proyecto.privadetab", "action": "App\Http\Controllers\ProyectoController@showPrivadeUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/equipo", "name": "grupo.equipo.index", "action": "App\Http\Controllers\GrupoEquipoController@index" }, { "host": null, "methods": ["POST"], "uri": "grupo\/equipo", "name": "grupo.equipo.store", "action": "App\Http\Controllers\GrupoEquipoController@store" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/equipo\/{equipo}", "name": "grupo.equipo.update", "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/equipo\/{equipo}", "name": null, "action": "App\Http\Controllers\GrupoEquipoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/cluster", "name": "grupo.cluster.index", "action": "App\Http\Controllers\AgrupacionProyectoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}", "name": "grupo.grupo", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo\/{grupo}\/{tab?}", "name": "grupo.grupo.tab", "action": "App\Http\Controllers\GrupoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "grupo", "name": "grupo.index", "action": "App\Http\Controllers\GrupoController@index" }, { "host": null, "methods": ["PUT"], "uri": "grupo\/{grupo}", "name": "grupo.update", "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "grupo\/{grupo}", "name": null, "action": "App\Http\Controllers\GrupoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/aplicar\/validacion", "name": "convocatoria.aplicar.validacion", "action": "App\Http\Controllers\ConvocatoriaController@validApply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}\/aplicar\/{step}", "name": "convocatoria.aplicar", "action": "App\Http\Controllers\ConvocatoriaController@apply" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/usuario", "name": "convocatoria.usuario.index", "action": "App\Http\Controllers\FaseUsuarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria\/{convocatoria}", "name": "convocatoria.convocatoria", "action": "App\Http\Controllers\ConvocatoriaController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "convocatoria", "name": "convocatoria.index", "action": "App\Http\Controllers\ConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}", "name": "aprende.curso.tema.clase", "action": "App\Http\Controllers\AprendeController@showCourseThemeClass" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}\/contenido", "name": "aprende.contenido", "action": "App\Http\Controllers\AprendeController@showContentCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}\/{course}", "name": "aprende.categoria.curso", "action": "App\Http\Controllers\AprendeController@showCategoryCourse" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}\/{category}", "name": "aprende.categoria", "action": "App\Http\Controllers\AprendeController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/{type}", "name": "aprende.tipo", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.index", "action": "App\Http\Controllers\InscripcionCursoController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/inscripcioncurso", "name": "aprende.curso.inscripcioncurso.store", "action": "App\Http\Controllers\InscripcionCursoController@store" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.update", "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": null, "action": "App\Http\Controllers\InscripcionCursoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/inscripcioncurso\/{inscripcioncurso}", "name": "aprende.curso.inscripcioncurso.destroy", "action": "App\Http\Controllers\InscripcionCursoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/adjunto", "name": "aprende.curso.adjunto.index", "action": "App\Http\Controllers\AdjuntoCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.index", "action": "App\Http\Controllers\NotaUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "aprende\/curso\/notausuario", "name": "aprende.curso.notausuario.store", "action": "App\Http\Controllers\NotaUsuarioController@store" }, { "host": null, "methods": ["DELETE"], "uri": "aprende\/curso\/notausuario\/{notausuario}", "name": "aprende.curso.notausuario.destroy", "action": "App\Http\Controllers\NotaUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema\/adjunto", "name": "aprende.curso.tema.adjunto.index", "action": "App\Http\Controllers\AdjuntoTemaController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": "aprende.curso.tema.adjunto.update", "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/tema\/adjunto\/{adjunto}", "name": null, "action": "App\Http\Controllers\AdjuntoTemaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/tema", "name": "aprende.curso.tema.index", "action": "App\Http\Controllers\TemaCursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.curso", "action": "App\Http\Controllers\CursoController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende\/curso", "name": "aprende.curso.index", "action": "App\Http\Controllers\CursoController@index" }, { "host": null, "methods": ["PUT"], "uri": "aprende\/curso\/{curso}", "name": "aprende.curso.update", "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "aprende\/curso\/{curso}", "name": null, "action": "App\Http\Controllers\CursoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "aprende", "name": "aprende.index", "action": "App\Http\Controllers\AprendeController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/participantes", "name": "discusion.participantes.index", "action": "App\Http\Controllers\ParticipanteDiscusionController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/comentario", "name": "discusion.comentario.index", "action": "App\Http\Controllers\ComentarioDiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion\/comentario", "name": "discusion.comentario.store", "action": "App\Http\Controllers\ComentarioDiscusionController@store" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/comentario\/{comentario}", "name": "discusion.comentario.destroy", "action": "App\Http\Controllers\ComentarioDiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion", "name": "discusion.index", "action": "App\Http\Controllers\DiscusionController@index" }, { "host": null, "methods": ["POST"], "uri": "discusion", "name": "discusion.store", "action": "App\Http\Controllers\DiscusionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "discusion\/{discusion}", "name": "discusion.show", "action": "App\Http\Controllers\DiscusionController@show" }, { "host": null, "methods": ["DELETE"], "uri": "discusion\/{discusion}", "name": "discusion.destroy", "action": "App\Http\Controllers\DiscusionController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog", "name": "blog.index", "action": "App\Http\Controllers\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/create", "name": "blog.create", "action": "App\Http\Controllers\BlogController@create" }, { "host": null, "methods": ["POST"], "uri": "blog", "name": "blog.store", "action": "App\Http\Controllers\BlogController@store" }, { "host": null, "methods": ["PUT"], "uri": "blog\/{blog}", "name": "blog.update", "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["PATCH"], "uri": "blog\/{blog}", "name": null, "action": "App\Http\Controllers\BlogController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}", "name": "blog.categoria", "action": "App\Http\Controllers\BlogController@filterCategory" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "blog\/{category}\/{article}", "name": "blog.categoria.articulo", "action": "App\Http\Controllers\BlogController@showUrl" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento", "name": "calendario.evento.index", "action": "App\Http\Controllers\EventoController@index" }, { "host": null, "methods": ["POST"], "uri": "calendario\/evento", "name": "calendario.evento.store", "action": "App\Http\Controllers\EventoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.show", "action": "App\Http\Controllers\EventoController@show" }, { "host": null, "methods": ["PUT"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.update", "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "calendario\/evento\/{evento}", "name": null, "action": "App\Http\Controllers\EventoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "calendario\/evento\/{evento}", "name": "calendario.evento.destroy", "action": "App\Http\Controllers\EventoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "calendario", "name": "calendario.index", "action": "App\Http\Controllers\CalendarioController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.index", "action": "App\Http\Controllers\EvaluacionCompraController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/evaluacion", "name": "marketplace.evaluacion.store", "action": "App\Http\Controllers\EvaluacionCompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/evaluacion\/{purchase}", "name": "marketplace.evaluacion.purchase", "action": "App\Http\Controllers\EvaluacionCompraController@evaluate" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}\/entregables\/{purchase}", "name": "marketplace.entregables.purchase", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/create\/{venta}", "name": "marketplace.ventas.acuerdo.create", "action": "App\Http\Controllers\AcuerdoController@create" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.index", "action": "App\Http\Controllers\AcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas\/acuerdo", "name": "marketplace.ventas.acuerdo.store", "action": "App\Http\Controllers\AcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}\/edit", "name": "marketplace.ventas.acuerdo.edit", "action": "App\Http\Controllers\AcuerdoController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": "marketplace.ventas.acuerdo.update", "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/ventas\/acuerdo\/{acuerdo}", "name": null, "action": "App\Http\Controllers\AcuerdoController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.index", "action": "App\Http\Controllers\VendedorController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/ventas\/create", "name": "marketplace.ventas.create", "action": "App\Http\Controllers\VendedorController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/ventas", "name": "marketplace.ventas.store", "action": "App\Http\Controllers\VendedorController@store" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/acuerdo\/confirmar", "name": "marketplace.compras.acuerdo.confirmar", "action": "App\Http\Controllers\AcuerdoController@confirmar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/acuerdo\/{acuerdo}", "name": "marketplace.compras.acuerdo.show", "action": "App\Http\Controllers\AcuerdoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.index", "action": "App\Http\Controllers\OfertaController@index" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras\/offer", "name": "marketplace.compras.offer.store", "action": "App\Http\Controllers\OfertaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/shipping\/{shipping}\/edit", "name": "marketplace.compras.shipping.edit", "action": "App\Http\Controllers\EnvioCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": "marketplace.compras.shipping.update", "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/shipping\/{shipping}", "name": null, "action": "App\Http\Controllers\EnvioCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/payment\/{payment}\/edit", "name": "marketplace.compras.payment.edit", "action": "App\Http\Controllers\PagoCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/payment\/{payment}", "name": "marketplace.compras.payment.update", "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/payment\/{payment}", "name": null, "action": "App\Http\Controllers\PagoCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/confirm\/{confirm}\/edit", "name": "marketplace.compras.confirm.edit", "action": "App\Http\Controllers\ConfirmarCompraController@edit" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": "marketplace.compras.confirm.update", "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/confirm\/{confirm}", "name": null, "action": "App\Http\Controllers\ConfirmarCompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/success\/{purchase}", "name": "marketplace.compras.success", "action": "App\Http\Controllers\ConfirmarCompraController@success" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/validvoucher\/{purchase}", "name": "marketplace.compras.validvoucher", "action": "App\Http\Controllers\CompraController@validVoucher" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras", "name": "marketplace.compras.index", "action": "App\Http\Controllers\CompraController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/create", "name": "marketplace.compras.create", "action": "App\Http\Controllers\CompraController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace\/compras", "name": "marketplace.compras.store", "action": "App\Http\Controllers\CompraController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.show", "action": "App\Http\Controllers\CompraController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/compras\/{compras}", "name": "marketplace.compras.update", "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/compras\/{compras}", "name": null, "action": "App\Http\Controllers\CompraController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{tab}", "name": "marketplace.tab", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace", "name": "marketplace.index", "action": "App\Http\Controllers\ProductoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/create", "name": "marketplace.create", "action": "App\Http\Controllers\ProductoController@create" }, { "host": null, "methods": ["POST"], "uri": "marketplace", "name": "marketplace.store", "action": "App\Http\Controllers\ProductoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "marketplace\/{marketplace}", "name": "marketplace.show", "action": "App\Http\Controllers\ProductoController@show" }, { "host": null, "methods": ["PUT"], "uri": "marketplace\/{marketplace}", "name": "marketplace.update", "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "marketplace\/{marketplace}", "name": null, "action": "App\Http\Controllers\ProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "marketplace\/{marketplace}", "name": "marketplace.destroy", "action": "App\Http\Controllers\ProductoController@destroy" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/categoria\/{entity}", "name": "evaluacion.categoria", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@entity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/terminos\/{assignment}", "name": "evaluacion.terminos", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion", "name": "evaluacion.index", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.show", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@show" }, { "host": null, "methods": ["PUT"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.update", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "evaluacion\/{evaluacion}", "name": null, "action": "App\Http\Controllers\EvaluacionEmprendimientoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "evaluacion\/{evaluacion}", "name": "evaluacion.destroy", "action": "App\Http\Controllers\EvaluacionEmprendimientoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/producto", "name": "adjunto.producto.index", "action": "App\Http\Controllers\AdjuntoProductoController@index" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.update", "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/producto\/{producto}", "name": null, "action": "App\Http\Controllers\AdjuntoProductoController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/producto\/{producto}", "name": "adjunto.producto.destroy", "action": "App\Http\Controllers\AdjuntoProductoController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.index", "action": "App\Http\Controllers\AdjuntoUsuarioController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/usuario", "name": "adjunto.usuario.store", "action": "App\Http\Controllers\AdjuntoUsuarioController@store" }, { "host": null, "methods": ["PUT"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.update", "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["PATCH"], "uri": "adjunto\/usuario\/{usuario}", "name": null, "action": "App\Http\Controllers\AdjuntoUsuarioController@update" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/usuario\/{usuario}", "name": "adjunto.usuario.destroy", "action": "App\Http\Controllers\AdjuntoUsuarioController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.index", "action": "App\Http\Controllers\AdjuntoAsesoriaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/asesoria", "name": "adjunto.asesoria.store", "action": "App\Http\Controllers\AdjuntoAsesoriaController@store" }, { "host": null, "methods": ["DELETE"], "uri": "adjunto\/asesoria\/{asesoria}", "name": "adjunto.asesoria.destroy", "action": "App\Http\Controllers\AdjuntoAsesoriaController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.index", "action": "App\Http\Controllers\AdjuntoEncuestaController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/encuesta", "name": "adjunto.encuesta.store", "action": "App\Http\Controllers\AdjuntoEncuestaController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.index", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@index" }, { "host": null, "methods": ["POST"], "uri": "adjunto\/entregable", "name": "adjunto.entregable.store", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "adjunto", "name": "adjunto.index", "action": "App\Http\Controllers\AdjuntoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq\/faqconvocatoria", "name": "faq.faqconvocatoria.index", "action": "App\Http\Controllers\FaqConvocatoriaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "faq", "name": "faq.index", "action": "App\Http\Controllers\PreguntaFrecuenteController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/register", "name": "encuesta.register", "action": "App\Http\Controllers\EncuestaController@register" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/aplicar\/{encuesta}\/{usuario}", "name": "encuesta.aplicar", "action": "App\Http\Controllers\EncuestaController@aplicar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/revision\/{encuesta}\/{usuario}", "name": "encuesta.revision", "action": "App\Http\Controllers\EncuestaController@revision" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/cancelar\/{encuesta}", "name": "encuesta.cancelar", "action": "App\Http\Controllers\EncuestaController@cancelar" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/informe", "name": "encuesta.informe", "action": "App\Http\Controllers\EncuestaController@informe" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta", "name": "encuesta.index", "action": "App\Http\Controllers\EncuestaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "encuesta\/{encuesta}", "name": "encuesta.show", "action": "App\Http\Controllers\EncuestaController@show" }, { "host": null, "methods": ["PUT"], "uri": "encuesta\/{encuesta}", "name": "encuesta.update", "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["PATCH"], "uri": "encuesta\/{encuesta}", "name": null, "action": "App\Http\Controllers\EncuestaController@update" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "messaging", "name": "messaging.index", "action": "App\Http\Controllers\MessagingController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "precios", "name": "precios", "action": "App\Http\Controllers\PaymentsController@pricing" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "comprar", "name": "comprar.index", "action": "App\Http\Controllers\PaymentsController@index" }, { "host": null, "methods": ["POST"], "uri": "comprar", "name": "comprar.store", "action": "App\Http\Controllers\PaymentsController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "voto\/confirmar\/{srcparams}\/{user}", "name": "voto.confirmar", "action": "App\Http\Controllers\VotoController@confirmVote" }, { "host": null, "methods": ["POST"], "uri": "voto\/voto", "name": "voto.voto.store", "action": "App\Http\Controllers\VotoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "recomendacion", "name": "recomendacion.index", "action": "App\Http\Controllers\RecomendacionController@index" }, { "host": null, "methods": ["POST"], "uri": "recomendacion", "name": "recomendacion.store", "action": "App\Http\Controllers\RecomendacionController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "search", "name": "search.index", "action": "App\Http\Controllers\SearchController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "live", "name": "live.index", "action": "App\Http\Controllers\LiveController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "enlaconversa", "name": "enlaconversa.index", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "laconversa", "name": "laconversa", "action": "App\Http\Controllers\EnLaConversaController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "notificaciones", "name": "notificaciones.index", "action": "App\Http\Controllers\NotificacionesController@index" }, { "host": null, "methods": ["PUT"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.update", "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["PATCH"], "uri": "notificaciones\/{notificaciones}", "name": null, "action": "App\Http\Controllers\NotificacionesController@update" }, { "host": null, "methods": ["DELETE"], "uri": "notificaciones\/{notificaciones}", "name": "notificaciones.destroy", "action": "App\Http\Controllers\NotificacionesController@destroy" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas", "name": "caracteristicas.index", "action": "App\Http\Controllers\CaracteristicasController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "caracteristicas\/{caracteristicas}", "name": "caracteristicas.show", "action": "App\Http\Controllers\CaracteristicasController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "breadcrumb", "name": "breadcrumb", "action": "App\Http\Controllers\HomeController@breadcrumb" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos", "name": "terminos", "action": "App\Http\Controllers\HomeController@terminos" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "privacidad", "name": "privacidad", "action": "App\Http\Controllers\HomeController@privacidad" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "politicaventas", "name": "politicaventas", "action": "App\Http\Controllers\HomeController@politicaventas" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "terminos-mentoria", "name": "terminos-mentoria", "action": "App\Http\Controllers\HomeController@terminosmentoria" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/confirmar", "name": "step.confirmar", "action": "AppHttpControllersUsuarioController@confirm" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/perfil", "name": "step.perfil", "action": "AppHttpControllersUsuarioController@confirmprofile" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/canales", "name": "step.canales", "action": "AppHttpControllersUsuarioController@channelschoice" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/entidad", "name": "step.entidad", "action": "AppHttpControllersUsuarioController@createentity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/terminos", "name": "step.terminos.index", "action": "App\Http\Controllers\TerminosController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/terminos", "name": "step.terminos.store", "action": "App\Http\Controllers\TerminosController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/politicaventas", "name": "step.politicaventas.index", "action": "App\Http\Controllers\PoliticaVentasController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/politicaventas", "name": "step.politicaventas.store", "action": "App\Http\Controllers\PoliticaVentasController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso", "name": "step.compromiso.index", "action": "App\Http\Controllers\CartaCompromisoController@index" }, { "host": null, "methods": ["POST"], "uri": "step\/compromiso", "name": "step.compromiso.store", "action": "App\Http\Controllers\CartaCompromisoController@store" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}", "name": "step.compromiso.show", "action": "App\Http\Controllers\CartaCompromisoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "step\/compromiso\/{compromiso}\/edit", "name": "step.compromiso.edit", "action": "App\Http\Controllers\CartaCompromisoController@edit" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/persona\/{user}", "name": "confirmar.persona", "action": "App\Http\Controllers\AuthController@profilePerson" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "confirmar\/entidad\/{user}", "name": "confirmar.entidad", "action": "App\Http\Controllers\AuthController@profileEntity" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/convocatoria\/informe\/{informe}", "name": "api.convocatoria.informe.show", "action": "App\Http\Controllers\Api\Convocatoria\InformeController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/comunidad", "name": "api.comunidad.index", "action": "App\Http\Controllers\Api\ComunidadController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/curso", "name": "api.curso.index", "action": "App\Http\Controllers\Api\CursoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/blog", "name": "api.blog.index", "action": "App\Http\Controllers\Api\BlogController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/evento", "name": "api.evento.index", "action": "App\Http\Controllers\Api\EventoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro", "name": "api.foro.index", "action": "App\Http\Controllers\Api\ForoController@index" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "api\/foro\/{foro}", "name": "api.foro.show", "action": "App\Http\Controllers\Api\ForoController@show" }, { "host": null, "methods": ["GET", "HEAD"], "uri": "{slug}", "name": "landing", "action": "App\Http\Controllers\AuthController@show" }],
             prefix: '',
 
             route: function route(name, parameters, _route) {
@@ -138620,7 +138716,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
          * Build URI with route and base url
          */
         , urlFull: function urlFull(route) {
-            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
+            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.host : document.url;
 
             if (!this.isUrl(baseUrl) || this.isUrl(route)) {
                 return route;
@@ -139295,8 +139391,10 @@ function fromJSIterable(js) {
  * @return {Object}
  */
 function recipesToImmutable(preState) {
+    var keyRecipes = 'recipes';
+
     return (0, _lodash.mapValues)(preState, function (obj, key) {
-        if (obj instanceof Object && (key.toLowerCase() === 'recipes' || 'recipes' in obj)) {
+        if (obj instanceof Object && (key.indexOf(keyRecipes) === 0 || key.toLowerCase().lastIndexOf(keyRecipes) === key.length - keyRecipes.length || 'recipes' in obj)) {
             return recipesToImmutable(obj);
         }
 
@@ -139349,7 +139447,7 @@ function versioningLocation(location) {
     }
 }
 /**
- * function compose to build a dynamic reducer
+ * function compose to build dynamic reducers
  * @param { Object } options
  * @return { Function } to be pass those parameters: entries { Array|Object }, options ({ location, updateCounter, dynamicName })
  */
@@ -139446,9 +139544,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     'learn': 24,
                     'marketplace': 25,
                     'calls': 26,
+                    'discussion': 27,
                     'register': 29,
-                    'discussion': 30,
-                    'comment': 31
+                    'comment': 31,
+                    'agreements': 52,
+                    'phases': 53
                 };
 
                 return moduleTypes[module];
@@ -140787,7 +140887,7 @@ var noCloseModal = module.exports.noCloseModal = function (element) {
     });
 };
 var noScrollModal = module.exports.noScrollModal = function (element) {
-    var $selector = $(element).length ? $(element) : $('[data-reveal][data-noscroll]');
+    var $selector = $(element).length ? $(element) : '[data-reveal][data-noscroll]';
 
     var noScrolling = function noScrolling(event) {
         if (event.namespace != 'fndtn.reveal') return;
@@ -141190,12 +141290,18 @@ var ForumBrowse = function ForumBrowse(_ref) {
             { className: 'row' },
             _react2.default.createElement(
                 'div',
-                { className: 'small-6 tablet-3 columns' },
+                { className: 'small-12 tablet-12 medium-3 columns' },
                 _react2.default.createElement(_forumFilters2.default, null)
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'small-6 tablet-6 columns' },
+                { className: 'small-12 tablet-4 tablet-push-8 medium-3 medium-push-6 columns show-for-tablet-up' },
+                _react2.default.createElement(_forumsMoreCommented2.default, { listId: _forum.MORE_COMMENTED_LIST_ID }),
+                _react2.default.createElement(_latestForums2.default, { listId: _forum.SHALLOW_LIST_ID })
+            ),
+            _react2.default.createElement(
+                'div',
+                { className: 'small-12 tablet-8 tablet-pull-4 medium-6 medium-pull-3 columns' },
                 _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:category?', component: _publishingForum2.default }),
                 _react2.default.createElement(
                     _reactRouterDom.Switch,
@@ -141211,12 +141317,6 @@ var ForumBrowse = function ForumBrowse(_ref) {
                         } }),
                     _react2.default.createElement(_reactRouterDom.Route, { path: match.url, component: _forumCategoriesBrowse2.default })
                 )
-            ),
-            _react2.default.createElement(
-                'div',
-                { className: 'tablet-3 columns' },
-                _react2.default.createElement(_forumsMoreCommented2.default, { listId: _forum.MORE_COMMENTED_LIST_ID }),
-                _react2.default.createElement(_latestForums2.default, { listId: _forum.SHALLOW_LIST_ID })
             )
         )
     );
@@ -141680,7 +141780,7 @@ var Wall = function Wall(props) {
             { className: 'row' },
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-3 columns' },
+                { className: 'mobile-12 tablet-5 large-4 xlarge-3 columns' },
                 _react2.default.createElement(
                     'aside',
                     { className: 'left-aside-wrapper' },
@@ -141692,12 +141792,12 @@ var Wall = function Wall(props) {
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-6 columns' },
+                { className: 'mobile-12 tablet-7 large-8 xlarge-6 columns' },
                 _react2.default.createElement(_wallEntries2.default, { listId: _wall.LIST_ID })
             ),
             _react2.default.createElement(
                 'div',
-                { className: 'tablet-3 columns' },
+                { className: 'tablet-3 xlarge-3 show-for-xlarge-up columns' },
                 _react2.default.createElement(
                     'aside',
                     { className: 'right-aside-wrapper' },
@@ -142282,6 +142382,8 @@ var _laroute = require('../helpers/laroute.js');
 
 var _laroute2 = _interopRequireDefault(_laroute);
 
+var _api = require('../middleware/api');
+
 var _paginator = require('./paginator');
 
 var _paginator2 = _interopRequireDefault(_paginator);
@@ -142339,7 +142441,7 @@ var dynamicRecipes = exports.dynamicRecipes = (0, _reduxUtils.composeDynamicRedu
                 locator: function locator(state) {
                     return (0, _lodash.get)(state, location)[dynamicName];
                 },
-                updaterCommentCounter: updateCounter(entry)
+                updaterDiscussionCounter: updateCounter(entry)
             });
         }
         return false;
@@ -142356,6 +142458,9 @@ var actionTypes = exports.actionTypes = {
     CREATE_DISCUSSION_REQUEST: '@@discussion/CREATE_DISCUSSION_REQUEST',
     CREATE_DISCUSSION_SUCCESS: '@@discussion/CREATE_DISCUSSION_SUCCESS',
     CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE',
+    REMOVE_DISCUSSION_REQUEST: '@@discusion/REMOVE_DISCUSSION_REQUEST',
+    REMOVE_DISCUSSION_SUCCESS: '@@discusion/REMOVE_DISCUSSION_SUCCESS',
+    REMOVE_DISCUSSION_FAILURE: '@@discusion/REMOVE_DISCUSSION_FAILURE',
     INCREMENT_DISCUSSION_COMMENT: '@@discussion/INCREMENT_DISCUSSION_COMMENT'
 };
 
@@ -142402,8 +142507,8 @@ function actionCreators(config) {
         },
         afterStore: function afterStore(data) {
             return function (dispatch) {
-                // update comment counter if, bound action creator exists
-                stateMap[listId].updaterCommentCounter && dispatch(stateMap[listId].updaterCommentCounter);
+                // update comment counter if bound action creator exists
+                stateMap[listId].updaterDiscussionCounter && dispatch(stateMap[listId].updaterDiscussionCounter(1));
 
                 // create the discussion comments recipes reducer
                 (0, _discussionComment.dynamicRecipes)(data, { updateCounter: _actionCreators.updateCommentCounter });
@@ -142421,6 +142526,23 @@ function actionCreators(config) {
                 });
 
                 return data;
+            };
+        },
+        deleteDiscussion: function deleteDiscussion(_ref2) {
+            var itemId = _ref2.itemId,
+                discusion = _ref2.discusion;
+            return function (dispatch, getState) {
+                var _getState = getState(),
+                    session = _getState.session;
+
+                var deleteData = (0, _api.deleteCreator)([(0, _reduxUtils.buildActionType)(actionTypes.REMOVE_DISCUSSION_REQUEST, listId), (0, _reduxUtils.buildActionType)(actionTypes.REMOVE_DISCUSSION_SUCCESS, listId), (0, _reduxUtils.buildActionType)(actionTypes.REMOVE_DISCUSSION_FAILURE, listId)], function (params) {
+                    return _laroute2.default.route('discusion.destroy', params);
+                });
+
+                dispatch(pageActions.removeAsync(itemId, dispatch(deleteData({ discusion: discusion }, { _token: session.csrftoken })), false)).then(function () {
+                    // update comment counter if bound action creator exists
+                    stateMap[listId].updaterDiscussionCounter && dispatch(stateMap[listId].updaterDiscussionCounter(-1));
+                });
             };
         },
         updateCommentCounter: function updateCommentCounter(entryItem) {
@@ -142485,7 +142607,7 @@ function reducer() {
     return state;
 }
 
-},{"../helpers/laroute.js":587,"../helpers/redux-utils":589,"../helpers/states":590,"./discussion-comment":606,"./like":613,"./paginator":615,"@orange-marmalade/paginate-this":33,"lodash":229}],608:[function(require,module,exports){
+},{"../helpers/laroute.js":587,"../helpers/redux-utils":589,"../helpers/states":590,"../middleware/api":592,"./discussion-comment":606,"./like":613,"./paginator":615,"@orange-marmalade/paginate-this":33,"lodash":229}],608:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -142758,8 +142880,7 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 var initialState = {
     forum: {},
     category: {},
-    categories: [],
-    recipes: {}
+    categories: []
 };
 
 // set constants to define the list id name
@@ -142778,7 +142899,7 @@ var MORE_COMMENTED_LIST_ID = exports.MORE_COMMENTED_LIST_ID = 'recipeMoreComment
  * @param { Object } options
  */
 var dynamicRecipes = (0, _reduxUtils.composeDynamicReducers)({
-    location: 'forum.recipes',
+    location: 'forumRecipes',
     nameReducer: function nameReducer(c) {
         return LIST_ID + '_' + c.urlCategoriaForo;
     },
@@ -142838,7 +142959,8 @@ var actionTypes = exports.actionTypes = {
     REMOVE_FORUM_REQUEST: '@@forum/REMOVE_FORUM_REQUEST',
     REMOVE_FORUM_SUCCESS: '@@forum/REMOVE_FORUM_SUCCESS',
     REMOVE_FORUM_FAILURE: '@@forum/REMOVE_FORUM_FAILURE',
-    FILL_FORUM: '@@forum/FILL_FORUM'
+    FILL_FORUM: '@@forum/FILL_FORUM',
+    UPDATE_FORUM_COMMENT_COUNTER: '@@forum/UPDATE_FORUM_COMMENT_COUNTER'
 };
 
 // ---------------
@@ -143006,6 +143128,18 @@ var actionCreators = {
                 };
             });
         };
+    },
+    updateDiscussionCounter: function updateDiscussionCounter() {
+        var mount = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+        return function (dispatch, getState) {
+            var forum = getState().forum.forum;
+
+
+            dispatch({
+                type: actionTypes.UPDATE_FORUM_COMMENT_COUNTER,
+                payload: { contadorComentario: forum.contadorComentario + mount }
+            });
+        };
     }
 };
 
@@ -143100,7 +143234,8 @@ var recipeForumDiscussion = exports.recipeForumDiscussion = (0, _discussion.crea
     initialSettings: {
         initialized: true,
         pageSize: 10
-    }
+    },
+    updaterDiscussionCounter: actionCreators.updateDiscussionCounter
 });
 
 function reducer() {
@@ -143114,6 +143249,12 @@ function reducer() {
 
     if (type === actionTypes.FILL_FORUM) {
         return _extends({}, state, { forum: payload });
+    }
+
+    if (type === actionTypes.UPDATE_FORUM_COMMENT_COUNTER) {
+        return _extends({}, state, { forum: _extends({}, state.forum, {
+                contadorComentario: payload.contadorComentario
+            }) });
     }
 
     return state;
@@ -144434,24 +144575,16 @@ var _paginateThis = require('@orange-marmalade/paginate-this');
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// compose
+//
+// Variables
+//
 // resources/assets/js/stores/store.js
+var useStore = null;
+// compose
 var composeEnhancers = (0, _developmentOnly.composeWithDevTools)({});
 
 // define middlewares to pass when to create the store of redux
 var middlewares = [_reduxThunk2.default, _api2.default];
-
-if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
-    middlewares.push(_paginateThis.middleware.spill);
-}
-var mainMiddleware = function mainMiddleware(midds) {
-    return _redux.applyMiddleware.apply(null, midds);
-};
-
-//
-// Variables
-//
-var useStore = null;
 
 //
 // Functions
@@ -144460,6 +144593,13 @@ function attachReducers() {
     var newReducers = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
     useStore.attachReducers(newReducers);
+}
+var mainMiddleware = function mainMiddleware(midds) {
+    return _redux.applyMiddleware.apply(null, midds);
+};
+
+if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
+    middlewares.push(_paginateThis.middleware.spill);
 }
 
 //
@@ -144579,7 +144719,7 @@ var actionCreators = {
                 (0, _discussion.dynamicRecipes)(resp.data.items, {
                     dynamicName: dynamicName,
                     location: 'wall.discussion',
-                    updateCounter: actionCreators.updateCommentCounter
+                    updateCounter: actionCreators.updateDiscussionCounter
                 });
 
                 // create the like recipes reducer
@@ -144642,7 +144782,7 @@ var actionCreators = {
                 (0, _discussion.dynamicRecipes)(data, {
                     dynamicName: dynamicName,
                     location: 'wall.discussion',
-                    updateCounter: actionCreators.updateCommentCounter
+                    updateCounter: actionCreators.updateDiscussionCounter
                 });
 
                 // create the like recipes reducer
@@ -144771,11 +144911,14 @@ var actionCreators = {
             return promise;
         };
     },
-    updateCommentCounter: function updateCommentCounter(entryItem) {
-        return function (dispatch, getState) {
-            var entry = (0, _paginateThis.getItem)(getState(), LIST_ID, entryItem.cod);
+    updateDiscussionCounter: function updateDiscussionCounter(entryItem) {
+        return function () {
+            var mount = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+            return function (dispatch, getState) {
+                var entry = (0, _paginateThis.getItem)(getState(), LIST_ID, entryItem.cod);
 
-            dispatch(pageActions.updateItem(entry.get('cod'), { contadorComentario: entry.get('contadorComentario') + 1 }));
+                dispatch(pageActions.updateItem(entry.get('cod'), { contadorComentario: entry.get('contadorComentario') + mount }));
+            };
         };
     }
 };
@@ -147254,7 +147397,9 @@ module.exports={
 				"one {Los usuarios {firstName}, {secondName} y alguien más están participando en}",
 				"other {Los usuarios {firstName}, {secondName} y # más están participando en}",
 				"} {lastConcat}"
-			]
+			],
+			"confirm_delete_title": "Eliminar discusión",
+			"confirm_delete_message": "Recuerda: Una vez eliminada esta discusión, ya no podrás encontrarla."
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"

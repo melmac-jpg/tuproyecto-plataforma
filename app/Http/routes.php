@@ -54,6 +54,8 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 Route::group(['middleware' => 'auth'], function()
 {
 	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
+	Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
+
 	/*
 	| Prefix Comunidad
 	*/

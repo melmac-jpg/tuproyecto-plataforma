@@ -61333,13 +61333,17 @@ ul.format-countdown > li {
     padding-left: 20px;
     padding-right: 20px; }
   /* line 122, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .list-separatror > li {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem; }
+  /* line 129, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label {
     color: #999999;
     background-color: #FFFFFF; }
-    /* line 126, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    /* line 133, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
     #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label.wallet-balance {
       color: #14ce00; }
-  /* line 131, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 138, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .ballance-number {
     color: #14ce00; }
 
@@ -66783,13 +66787,24 @@ ul.format-countdown > li {
 #confirm-profile-entity-section.wrapper-signin [type="submit"] {
   margin-top: 2.5rem; }
 
-/* line 7, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+#remind-account.wrapper-signin #remind-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+    #remind-account.wrapper-signin #remind-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+    #remind-account.wrapper-signin #remind-account-content {
+      margin-top: 1.25rem; } }
+/* line 12, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .wrap-icon-remind-account {
   margin-bottom: 2.1875rem; }
-/* line 13, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 18, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .description-info {
   margin-bottom: 1.875rem; }
-/* line 19, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 24, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .remind-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66843,10 +66858,10 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 28, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 33, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .notice-box-tp {
   margin-top: 0.9375rem; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 39, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 
@@ -66918,9 +66933,20 @@ ul.format-countdown > li {
   margin-top: 0.9375rem; }
 
 /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+#deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+      margin-top: 1.25rem; } }
+/* line 13, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .wrap-icon-deactivation-account {
   margin-bottom: 2.1875rem; }
-/* line 15, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 19, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .deactivation-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66974,19 +67000,27 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 24, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 28, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .content-deactivation-inner {
   padding: 1.25rem 0 0.9375rem; }
-/* line 32, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin #deactivation-account-content {
-  margin-top: 4.0625rem; }
-/* line 38, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account.wrapper-signin #deactivation-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account.wrapper-signin #deactivation-account-content {
+      margin-top: 1.25rem; } }
+/* line 40, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .title-info {
   margin-bottom: 1.875rem; }
-/* line 44, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 46, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .wrap-icon-deactivation-account {
   margin-bottom: 2.5rem; }
-/* line 50, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 52, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .deactivation-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -67041,7 +67075,7 @@ ul.format-countdown > li {
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 62, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 64, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #modal-confirm-deactivation .confirm-deactivation-circle {
   min-width: 1em;
   min-height: 1em;
@@ -67096,7 +67130,7 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 75, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 77, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #modal-confirm-deactivation [type="submit"] {
   margin-top: 3.75rem; }
 
@@ -72249,6 +72283,10 @@ ul.format-countdown > li {
     #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a:hover {
       text-decoration: none; }
 
+/* line 2, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-title {
+  color: red; }
+
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {
   background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/errores-bg.jpg") center/cover no-repeat;
@@ -73670,6 +73708,12 @@ body {
   /**
   * ================
   * Styles for forum
+  * ================
+  */
+  /**
+  * ================
+  * Styles for help
+  * ================
   */ }
   /* line 108, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #blog-wrapper #blog-content {

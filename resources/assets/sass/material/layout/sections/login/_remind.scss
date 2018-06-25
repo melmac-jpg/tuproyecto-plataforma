@@ -4,6 +4,11 @@
 %remind-form {
 
 	&#remind-account {
+
+		#remind-account-content {
+			@include margin-item-top;
+		}
+
 		.wrap-icon-remind-account {
 			margin: {
 				bottom: rem-calc(35);
