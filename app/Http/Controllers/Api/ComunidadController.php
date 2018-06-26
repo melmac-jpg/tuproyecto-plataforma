@@ -19,7 +19,7 @@ class ComunidadController extends Controller
     public function index(Request $request)
     {
 		if($request->ajax()){
-			return response()->json(Muro::search());
+			return response()->json(Muro::search( $request->all() ));
 		}
 		abort(404);
     }

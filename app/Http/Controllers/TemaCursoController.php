@@ -17,18 +17,18 @@ class TemaCursoController extends Controller {
 	 * @return Response
 	 */
 	public function index()
-	{
+	{dd('entra');
 		if(Input::has('course'))
-		{ 
+		{
 			$course = Curso::getCourseUrl(Input::get('course'));
 			if(!$course instanceof Curso) {
-	            App::abort(404);
+	            abort(404);
 			}
 			if (Request::ajax()) {
 				return Response::json(TemaCurso::getThemesCourse($course->codigo_curso));
 			}
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 

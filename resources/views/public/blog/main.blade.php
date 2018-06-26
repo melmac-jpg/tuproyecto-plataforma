@@ -486,9 +486,11 @@
 	<script type="text/template" id="edit-article-description-form-tpl">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-article') ) !!}
 			<div class="row">
-				<div class="mobile-12 columns">
-					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required  class="validate"><%- texto_contenido %></textarea>
-					<label for="texto_contenido" data-error="El campo esta vacío"></label>
+				<div class="mobile-9 small-9 tablet-10 columns input-field">
+					<section id="form-project-editor">
+						{{-- Render component pulse-editor --}}
+						<input type="hidden" name="texto_contenido" value="<%- texto_contenido %>" required >
+					</section>
 				</div>
 			</div>
 			<div class="row">
