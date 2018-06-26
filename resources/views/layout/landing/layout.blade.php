@@ -49,7 +49,6 @@
 			{{-- Realtime script --}}
 			<script src="{{ elixir('js/realtime.app.js') }}"></script>
 		@endif
-		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 
 		@if ($app->environment('production'))
 			{{-- Google Analytics API --}}

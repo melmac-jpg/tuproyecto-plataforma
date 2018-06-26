@@ -60,7 +60,7 @@ class MuroController extends Controller {
         	try {
         		$data = $request->all();
 	   			// Channel
-	   			if($request->has('url_canal')) {
+	   			if($request->has('url_canal') && !empty($request->url_canal)) {
 	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
 	   					throw new \Exception("No existe él canal ".$request->url_canal);
@@ -69,7 +69,7 @@ class MuroController extends Controller {
 	   			}
 
 				$data['codigo_modulo'] = Modulo::getModule('wall');
-	   			if($request->has('srcparams-user')) {
+	   			if($request->has('srcparams-user') && !empty($request->url_canal)) {
 					// Decrypt src-params
 					list($codigo_usuario) = TuProyecto::decryptSrcParams($request->get('srcparams-user'));
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -169,7 +169,7 @@ class MuroController extends Controller {
 			try {
 				// Channel
 				$data['codigo_canal'] = null;
-	   			if($request->has('url_canal')) {
+	   			if($request->has('url_canal') && !empty($request->url_canal)) {
 	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
 	   					throw new \Exception("No existe él canal ".$request->url_canal);

@@ -27,4 +27,9 @@ class Comentario extends Model {
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
+
+    public function discusion()
+    {
+    	return $this->hasOne('App\ComentarioDiscusion', 'codigo_comentario', 'codigo_comentario');
+    }
 }

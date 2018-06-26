@@ -68,7 +68,7 @@
 						</div>
 					</div>
 
-					@if($errors->any())
+					@if(isset($errors) && $errors->any())
 						<br>
 						<div class="row">
 							<div class="small-12 columns">
