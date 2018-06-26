@@ -2,9 +2,13 @@
 // ----------------------
 
 %deactivation-account-form {
-	
+
 	// content deactivation account confirm
 	&#deactivation-account-confirm {
+
+		#deactivation-account-content {
+			@include margin-item-top;
+		}
 
 		.wrap-icon-deactivation-account {
 			margin: {
@@ -25,14 +29,12 @@
 			padding: rem-calc(20 0 15);
 		}
 	}
-	
+
 	// content deactivation account
 	&#deactivation-account {
 
 		#deactivation-account-content {
-			margin: {
-				top: rem-calc(65);
-			}
+			@include margin-item-top;
 		}
 
 		.title-info {
@@ -71,7 +73,7 @@
 			bottom: rem-calc(35);
 		}
 	}
-	
+
 	[type="submit"] {
 		margin: {
 			top: rem-calc(60);

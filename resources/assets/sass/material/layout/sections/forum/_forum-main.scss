@@ -1,6 +1,19 @@
 // Styles for forum main
 %forum-main {
-	margin-top: rem-calc(20);
+	@include margin-item-top;
+
+
+	@media #{$mobile-only}, #{$small-only} {
+		.forum-filters {
+			margin-top: 0;
+			border-top: none;
+		}
+
+		#forum-categories-browse {
+			margin-top: rem-calc(15);
+		}
+	}
+
 
 	.forum-theme-user-info {
 		margin: rem-calc(20 0 15);
@@ -19,5 +32,14 @@
 	// style for forum static data
 	.related-forums-section {
 		padding-bottom: 0px;
+	}
+
+	.no-results-filter {
+		> p {
+			color: $dark-silver;
+			padding-top: rem-calc(20);
+			padding-bottom: rem-calc(20);
+
+		}
 	}
 }

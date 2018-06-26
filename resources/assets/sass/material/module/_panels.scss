@@ -19,7 +19,15 @@ $panel-padding: rem-calc(25 20);
 @mixin panel-base($args...) {
 	@include panel($args...);
 	@include box-shadow($panel-shadow);
+	@include margin-item-bottom;
 	position: relative;
+
+	@media #{$mobile-only}, #{$small-only} {
+		@include box-shadow(none);
+		margin: rem-calc(3 -10 3 -10);
+		border-bottom: 1px solid $gainsboro;
+		border-top: 1px solid $gainsboro;
+	}
 
 	&.with-title {
 		padding: {
@@ -192,19 +200,6 @@ $panel-padding: rem-calc(25 20);
 			}
 		}
 	}
-
-	@media #{$mobile-only}, #{$small-only} {
-
-		@include box-shadow(none);
-		margin: {
-			left: rem-calc(-10);
-			right: rem-calc(-10);
-		}
-		border-bottom: 1px solid $gainsboro;
-		border-top: 1px solid $gainsboro;
-	}
-
-	@include margin-item-bottom;
 }
 
 // panel for info
