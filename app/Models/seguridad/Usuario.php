@@ -9,6 +9,7 @@ use Illuminate\Auth\Authenticatable;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
+use Illuminate\Notifications\Notifiable;
 
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 
@@ -19,7 +20,7 @@ use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log
 use App\Models;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
-	use Authenticatable, CanResetPassword, EntrustUserTrait;
+	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
 
 	/**
 	 * The database table used by the model.

@@ -91,10 +91,10 @@
 	<script src="{{ elixir('js/component.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
 
-	{{-- @if (Auth::check() && $app->environment('production')) --}}
+	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
-	{{-- @endif --}}
+	@endif
 
 	@if ($app->environment('production'))
 		{{-- Google Analytics API --}}
