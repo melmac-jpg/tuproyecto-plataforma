@@ -404,7 +404,7 @@
 							</li>
 							<li>
 								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
-									<i class="mdi mdi-youtube-play"></i>
+									<i class="mdi mdi-youtube"></i>
 								</a>
 							</li>
 						</ul>

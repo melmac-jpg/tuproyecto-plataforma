@@ -50213,6 +50213,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function() {
+            //
         },
 
         /**
@@ -50260,8 +50261,11 @@ app || (app = {});
                 	renderTemplate: renderTemplate
                 }
             });
-
             this.$wrapperData.append( view.render().el );
+
+            if(this.collection.indexOf(notificationModel) >= (this.collection.length-1) ) {
+                this.ready();
+            }
         },
 
         /**
@@ -50314,11 +50318,12 @@ app || (app = {});
         ready: function () {
 
             // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
-            if( typeof window.initComponent.initConfigForm == 'function' )
+            if( typeof window.initComponent.initConfigForm == 'function' ){
                 window.initComponent.initConfigForm();
+            }
+            if( typeof window.initComponent.configEllipsis === 'function' && _.has($.fn, 'dotdotdot') ) {
+                window.initComponent.configEllipsis();
+            }
         },
 
         /**

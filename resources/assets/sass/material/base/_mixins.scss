@@ -183,6 +183,11 @@ $breakpoint-queries:
 // margins and paddings general items
 
 @mixin margin-item-top {
+
+	@media #{$mobile-only} {
+		margin-top: 0;
+	}
+
 	margin-top: rem-calc(10);
 
 	@media #{$xlarge-up} {

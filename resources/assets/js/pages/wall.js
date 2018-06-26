@@ -21,7 +21,7 @@ const Wall = (props) => {
     return (
         <section id="wall-wrapper">
             <div className="row">
-                <div className="tablet-3 columns">
+                <div className="mobile-12 tablet-5 large-4 xlarge-3 columns">
                     {/* Show static sections */}
                     <aside className="left-aside-wrapper">
                         <ChannelsFilter />
@@ -31,12 +31,12 @@ const Wall = (props) => {
                     </aside>
                 </div>
 
-                <div className="tablet-6 columns">
+                <div className="mobile-12 tablet-7 large-8 xlarge-6 columns">
                     {/* Render wall posts components */}
                     <WallEntries listId={listIdWall} />
                 </div>
 
-                <div className="tablet-3 columns">
+                <div className="tablet-3 xlarge-3 show-for-xlarge-up columns">
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
                         <ProfileCompletedInfo />

@@ -1,6 +1,8 @@
 @extends('layout.landing.layout')
 @section('content')
-	<div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
+
+
+<div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
 		<header id="header-land" class="fixed header">
 			<div class="contain-top-bar sticky-top-menu">
 				<nav class="top-bar" data-topbar role="navigation">
@@ -78,7 +80,7 @@
 						          	<li class="item-social">
 						          		<a class="item-social-anchor" href="#">
 						          			<span class="item-social-circle icon-circle small icon-16">
-						          				<i class="mdi mdi-youtube-play"></i>
+						          				<i class="mdi mdi-youtube"></i>
 						          			</span>
 						          		</a>
 						          	</li>
@@ -582,7 +584,7 @@
 							</li>
 							<li>
 								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-									<i class="mdi mdi-youtube-play"></i>
+									<i class="mdi mdi-youtube"></i>
 								</a>
 							</li>
 							<li>
@@ -596,4 +598,80 @@
 			</div>
 		</footer>
 	</div>
+
+{{-- <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
+
+	<header id="copo-emprendimiento-header-land" class="fixed header">
+		<div class="contain-top-bar sticky-top-menu">
+			<nav class="top-bar" data-topbar role="navigation">
+			  	<ul class="title-area">
+			    	<li class="name">
+			    		<h1 class="hide-for-medium-up">
+			    			<a class="copo-inst-logo" href="#">
+			      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimientos-logo.png" alt="">
+			      			</a>
+			    		</h1>
+			    	</li>
+			    	<li class="toggle-topbar menu-icon"><a href="#"><span></span></a></li>
+			  	</ul>
+			 	<section class="left top-bar-section">
+			    	<ul class="inline-list-grid no-spacing clearfix">
+			    		<li class="show-for-medium-up">
+				    		<div>
+				      			<a class="copo-inst-logo" href="#">
+				      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimientos-logo.png" alt="">
+				      			</a>
+				    		</div>
+			    		</li>
+			    		<li class="copo-menu">
+			    			<ul class="copo-menu-list inline-list-grid no-spacing clearfix">
+						      	<li class="item-list active">
+						      		<a href="#">Sobre nosotros</a>
+						      	</li>
+						      	<li class="item-list">
+						      		<a href="#">Emprendimientos</a>
+						      	</li>
+						      	<li class="item-list">
+						      		<a href="#">Soluciones</a>
+						      	</li>
+						      	<li class="item-list">
+						      		<a href="#">Servicios</a>
+						      	</li>
+						      	<li class="item-list">
+						      		<a href="#">Escríbenos</a>
+						      	</li>
+					    	</ul>
+			    		</li>
+			    	</ul>
+			  	</section>
+			</nav>
+		</div>
+	</header>
+
+
+	banner
+	<section id="copo-emprendimiento-banner">
+		<figure class="content-image-banner">
+
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-banner-img.jpg" alt="">
+
+			<div class="banner-content-main">
+				<div class="row collapse align-middle">
+					<div class="mobile-12 small-6 large-7 columns end">
+						<div class="banner-content">
+							<h2 class="banner-title-1">¡Adiós a la gestión desarticulada</h2>
+							<p class="banner-title-2">Copo software es una plataforma diseñada para impulsar, acompañar y fortalecer las iniciativas de emprendimiento, innovación y desarrollo empresarial de tu compañía.</p>
+
+							<div class="flex-video widescreen copo-emprendimiento-about-video radius ">
+								<iframe width="560" height="315" src="https://www.youtube.com/embed/o6UfXHMDEns" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</figure>
+	</section>
+</div> --}}
+
 @stop

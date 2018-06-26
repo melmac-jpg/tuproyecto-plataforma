@@ -954,9 +954,7 @@ ul.tags-icon-list {
 
 .side-nav-slide {
 	> li {
-		&:hover, &:focus, &:active, &.active {
-			background-color: #{$secondary-bg-color};
-
+		&.active {
 			a {
 				background-color: #{$secondary-bg-color};
 			}

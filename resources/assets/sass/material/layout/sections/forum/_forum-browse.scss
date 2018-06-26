@@ -25,6 +25,12 @@
 			}
 
 			a {
+				font-size: rem-calc(11);
+
+				@media #{$medium-up} {
+					font-size: rem-calc(13);
+				}
+
 				&:hover {
 					text-decoration: none;
 				}
