@@ -31797,7 +31797,7 @@ img.no-image {
     -webkit-border-radius: 50%;
     border-radius: 50%; }
 
-/* line 212, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 207, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-info {
   border-style: none;
   border-width: 0;
@@ -31808,8 +31808,8 @@ img.no-image {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  position: relative;
-  margin-bottom: 0.625rem; }
+  margin-bottom: 0.625rem;
+  position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-info > :first-child {
     margin-top: 0; }
@@ -31826,10 +31826,23 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-info h1.subheader, .panel-info h2.subheader, .panel-info h3.subheader, .panel-info h4.subheader, .panel-info h5.subheader, .panel-info h6.subheader {
       line-height: 1.4; }
-  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
+  @media only screen and (min-width: 75.0625em) {
+    /* line 207, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-info {
+      margin-bottom: 1.25rem; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 207, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-info {
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem;
+      border-bottom: 1px solid #DDDDDD;
+      border-top: 1px solid #DDDDDD; } }
+  /* line 32, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.with-title {
     padding-top: 0; }
-  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 39, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.with-header .content-header-panel {
     position: relative;
     top: -1.5625rem;
@@ -31838,35 +31851,35 @@ img.no-image {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 56, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 57, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .panel-content:not(.radius):not(.round) .title-panel, .panel-info .panel-info:not(.radius):not(.round) .title-panel, .panel-info .panel-detail:not(.radius):not(.round) .title-panel {
     -webkit-top-left-radius: 0px;
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 62, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 70, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -31881,18 +31894,18 @@ img.no-image {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     margin-top: 0px; }
-    /* line 79, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 87, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .title-panel .icon-title {
       margin-right: 0.625rem; }
-      /* line 83, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 91, ../../resources/assets/sass/material/module/_panels.scss */
       .panel-info .title-panel .icon-title:not(i) {
         background-color: #CCCCCC; }
-    /* line 88, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .title-panel > div:not(.icon-title) {
       display: inline-block;
       vertical-align: middle;
       width: 100%; }
-  /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 104, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .panel-actions {
     display: block;
     border-top: 1px solid #cfcfcf;
@@ -31901,77 +31914,63 @@ img.no-image {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
     margin-bottom: -1.5625rem; }
-    /* line 107, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 115, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .panel-actions.top-pos {
       border: none;
       border-bottom: 1px solid #cfcfcf; }
-  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 122, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .discussion-wrapper {
     border-top: 1px solid #cfcfcf;
     padding: 0 1.25rem 0;
     margin-top: 0.9375rem;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 125, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 133, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .side-navigation {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 132, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .side-navigation > li a:not(.button), .panel-info .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .panel-info .side-navigation > li a:not(.button) {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-    /* line 139, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 147, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 146, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 154, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .side-nav-slide {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 153, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 161, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .side-nav-slide > li {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-  /* line 163, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .content-data-list > ul[class*="browse-list"], .panel-info.content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 172, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .card-data-info, .panel-info .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 182, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 190, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .list-separator > li, .panel-info .list-highlighted > li {
       margin-left: -1.25rem;
       margin-right: -1.25rem;
       padding-left: 1.25rem;
       padding-right: 1.25rem; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 212, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-info {
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none;
-      margin-left: -0.625rem;
-      margin-right: -0.625rem;
-      border-bottom: 1px solid #DDDDDD;
-      border-top: 1px solid #DDDDDD; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 212, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-info {
-      margin-bottom: 1.25rem; } }
-  /* line 219, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 214, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel .edit-field-button {
     margin-right: 0; }
-  /* line 226, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 221, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel-single {
     margin-bottom: 1.5625rem;
     font-weight: 600; }
 
-/* line 236, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 231, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-content {
   border-style: none;
   border-width: 0;
@@ -31982,8 +31981,8 @@ img.no-image {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  position: relative;
-  margin-bottom: 0.625rem; }
+  margin-bottom: 0.625rem;
+  position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-content > :first-child {
     margin-top: 0; }
@@ -32000,10 +31999,23 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-content h1.subheader, .panel-content h2.subheader, .panel-content h3.subheader, .panel-content h4.subheader, .panel-content h5.subheader, .panel-content h6.subheader {
       line-height: 1.4; }
-  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
+  @media only screen and (min-width: 75.0625em) {
+    /* line 231, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content {
+      margin-bottom: 1.25rem; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 231, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content {
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem;
+      border-bottom: 1px solid #DDDDDD;
+      border-top: 1px solid #DDDDDD; } }
+  /* line 32, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.with-title {
     padding-top: 0; }
-  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 39, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.with-header .content-header-panel {
     position: relative;
     top: -1.5625rem;
@@ -32012,35 +32024,35 @@ img.no-image {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 56, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 57, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .panel-content:not(.radius):not(.round) .title-panel, .panel-content .panel-info:not(.radius):not(.round) .title-panel, .panel-content .panel-detail:not(.radius):not(.round) .title-panel {
     -webkit-top-left-radius: 0px;
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 62, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 70, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -32055,18 +32067,18 @@ img.no-image {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     margin-top: 0px; }
-    /* line 79, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 87, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel .icon-title {
       margin-right: 0.625rem; }
-      /* line 83, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 91, ../../resources/assets/sass/material/module/_panels.scss */
       .panel-content .title-panel .icon-title:not(i) {
         background-color: #CCCCCC; }
-    /* line 88, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel > div:not(.icon-title) {
       display: inline-block;
       vertical-align: middle;
       width: 100%; }
-  /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 104, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .panel-actions {
     display: block;
     border-top: 1px solid #cfcfcf;
@@ -32075,76 +32087,62 @@ img.no-image {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
     margin-bottom: -1.5625rem; }
-    /* line 107, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 115, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .panel-actions.top-pos {
       border: none;
       border-bottom: 1px solid #cfcfcf; }
-  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 122, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .discussion-wrapper {
     border-top: 1px solid #cfcfcf;
     padding: 0 1.25rem 0;
     margin-top: 0.9375rem;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 125, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 133, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .side-navigation {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 132, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .side-navigation > li a:not(.button), .panel-content .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .panel-content .side-navigation > li a:not(.button) {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-    /* line 139, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 147, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 146, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 154, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .side-nav-slide {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 153, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 161, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .side-nav-slide > li {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-  /* line 163, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .content-data-list > ul[class*="browse-list"], .panel-content.content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 172, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .card-data-info, .panel-content .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 182, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 190, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .list-separator > li, .panel-content .list-highlighted > li {
       margin-left: -1.25rem;
       margin-right: -1.25rem;
       padding-left: 1.25rem;
       padding-right: 1.25rem; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 236, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-content {
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none;
-      margin-left: -0.625rem;
-      margin-right: -0.625rem;
-      border-bottom: 1px solid #DDDDDD;
-      border-top: 1px solid #DDDDDD; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 236, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-content {
-      margin-bottom: 1.25rem; } }
-  /* line 242, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 237, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .title-panel {
     color: #444444; }
-    /* line 245, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 240, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel .icon-title {
       color: #FFFFFF; }
 
-/* line 253, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 248, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-detail {
   border-style: none;
   border-width: 0;
@@ -32155,8 +32153,8 @@ img.no-image {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  position: relative;
-  margin-bottom: 0.625rem; }
+  margin-bottom: 0.625rem;
+  position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-detail > :first-child {
     margin-top: 0; }
@@ -32173,10 +32171,23 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-detail h1.subheader, .panel-detail h2.subheader, .panel-detail h3.subheader, .panel-detail h4.subheader, .panel-detail h5.subheader, .panel-detail h6.subheader {
       line-height: 1.4; }
-  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
+  @media only screen and (min-width: 75.0625em) {
+    /* line 248, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-detail {
+      margin-bottom: 1.25rem; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 248, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-detail {
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem;
+      border-bottom: 1px solid #DDDDDD;
+      border-top: 1px solid #DDDDDD; } }
+  /* line 32, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.with-title {
     padding-top: 0; }
-  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 39, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.with-header .content-header-panel {
     position: relative;
     top: -1.5625rem;
@@ -32185,35 +32196,35 @@ img.no-image {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 56, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 57, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .panel-content:not(.radius):not(.round) .title-panel, .panel-detail .panel-info:not(.radius):not(.round) .title-panel, .panel-detail .panel-detail:not(.radius):not(.round) .title-panel {
     -webkit-top-left-radius: 0px;
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 62, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 70, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -32228,18 +32239,18 @@ img.no-image {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     margin-top: 0px; }
-    /* line 79, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 87, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .title-panel .icon-title {
       margin-right: 0.625rem; }
-      /* line 83, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 91, ../../resources/assets/sass/material/module/_panels.scss */
       .panel-detail .title-panel .icon-title:not(i) {
         background-color: #CCCCCC; }
-    /* line 88, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .title-panel > div:not(.icon-title) {
       display: inline-block;
       vertical-align: middle;
       width: 100%; }
-  /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 104, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .panel-actions {
     display: block;
     border-top: 1px solid #cfcfcf;
@@ -32248,86 +32259,72 @@ img.no-image {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
     margin-bottom: -1.5625rem; }
-    /* line 107, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 115, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .panel-actions.top-pos {
       border: none;
       border-bottom: 1px solid #cfcfcf; }
-  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 122, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .discussion-wrapper {
     border-top: 1px solid #cfcfcf;
     padding: 0 1.25rem 0;
     margin-top: 0.9375rem;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 125, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 133, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .side-navigation {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 132, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .side-navigation > li a:not(.button), .panel-detail .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .panel-detail .side-navigation > li a:not(.button) {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-    /* line 139, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 147, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 146, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 154, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .side-nav-slide {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 153, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 161, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .side-nav-slide > li {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-  /* line 163, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .content-data-list > ul[class*="browse-list"], .panel-detail.content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 172, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .card-data-info, .panel-detail .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 182, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 190, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .list-separator > li, .panel-detail .list-highlighted > li {
       margin-left: -1.25rem;
       margin-right: -1.25rem;
       padding-left: 1.25rem;
       padding-right: 1.25rem; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 253, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-detail {
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none;
-      margin-left: -0.625rem;
-      margin-right: -0.625rem;
-      border-bottom: 1px solid #DDDDDD;
-      border-top: 1px solid #DDDDDD; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 253, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-detail {
-      margin-bottom: 1.25rem; } }
-  /* line 260, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 255, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .title-panel {
     color: #444444; }
 
-/* line 268, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 263, ../../resources/assets/sass/material/module/_panels.scss */
 .content-panels {
   margin-bottom: 0.625rem; }
-  /* line 273, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 268, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 274, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 269, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-  /* line 276, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 271, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels .panel-item {
     border-style: solid;
     border-width: 1px;
@@ -32359,11 +32356,11 @@ img.no-image {
       /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
       .content-panels .panel-item h1.subheader, .content-panels .panel-item h2.subheader, .content-panels .panel-item h3.subheader, .content-panels .panel-item h4.subheader, .content-panels .panel-item h5.subheader, .content-panels .panel-item h6.subheader {
         line-height: 1.4; }
-    /* line 284, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 279, ../../resources/assets/sass/material/module/_panels.scss */
     .content-panels .panel-item:not(:nth-last-of-type(1)) {
       margin-bottom: 1.25rem; }
 
-/* line 293, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 288, ../../resources/assets/sass/material/module/_panels.scss */
 .content-header-panel {
   display: block;
   position: relative;
@@ -32372,45 +32369,45 @@ img.no-image {
   width: 100%;
   border-bottom: 10px solid #FBFBFB;
   z-index: 1; }
-  /* line 302, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 297, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel:not(.no-shadow) {
     -moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2); }
-  /* line 305, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 300, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.no-border {
     border: none; }
-  /* line 309, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 304, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .hpanel-title {
     padding: 0;
     font-size: 1.625rem;
     color: #FFFFFF; }
-    /* line 316, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 311, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .hpanel-title .icon-hpanel {
       margin-left: 0.9375rem;
       background-color: rgba(255, 255, 255, 0.1); }
-      /* line 320, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 315, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title .icon-hpanel.is-right {
         float: right;
         margin-top: -0.50313em; }
-  /* line 327, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 322, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-top {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
-  /* line 331, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 326, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-bottom {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-  /* line 335, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 330, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.header-section {
     padding-top: 1.5625rem;
     padding-bottom: 1.5625rem;
     border-bottom: none; }
-  /* line 343, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 338, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .circle-icon-hpanel {
     min-width: 1em;
     min-height: 1em;
@@ -32474,10 +32471,10 @@ img.no-image {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-    /* line 359, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 354, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .circle-icon-hpanel:not(.no-border) {
       border: 7px solid transparent; }
-      /* line 362, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 357, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel:not(.no-border):after {
         content: '';
         position: absolute;
@@ -32492,19 +32489,19 @@ img.no-image {
         -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 293, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 288, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel {
       padding: 1.25rem 1.25rem; }
-      /* line 381, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 376, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title {
         font-size: 1.625rem; }
-      /* line 385, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 380, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .icon-hpanel {
         display: none; }
-      /* line 389, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 384, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel.header-section {
         padding: 0.9375rem 0.625rem; }
-      /* line 393, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 388, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel {
         min-width: 1em;
         min-height: 1em;
@@ -32562,37 +32559,64 @@ img.no-image {
 
 /* line 11, ../../resources/assets/sass/material/module/_cards.scss */
 .card-panel {
-  -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  border-radius: 4px; }
+  border-radius: 0; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 11, ../../resources/assets/sass/material/module/_cards.scss */
+    .card-panel {
+      margin-left: -0.625rem;
+      margin-right: -0.625rem; } }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 11, ../../resources/assets/sass/material/module/_cards.scss */
+    .card-panel {
+      -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      border-top: 1px solid rgba(160, 160, 160, 0.2);
+      border-bottom: 1px solid rgba(160, 160, 160, 0.2); } }
 
-/* line 17, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 29, ../../resources/assets/sass/material/module/_cards.scss */
 .card, .card-published-entry, .card-form {
-  -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  border-radius: 4px;
+  border-radius: 0;
   position: relative; }
-  /* line 23, ../../resources/assets/sass/material/module/_cards.scss */
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 29, ../../resources/assets/sass/material/module/_cards.scss */
+    .card, .card-published-entry, .card-form {
+      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem; } }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 29, ../../resources/assets/sass/material/module/_cards.scss */
+    .card, .card-published-entry, .card-form {
+      -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      margin-bottom: 0.625rem;
+      border-top: 1px solid rgba(160, 160, 160, 0.2);
+      border-bottom: 1px solid rgba(160, 160, 160, 0.2); } }
+  @media only screen and (min-width: 40.0625em) and (min-width: 75.0625em) {
+    /* line 29, ../../resources/assets/sass/material/module/_cards.scss */
+    .card, .card-published-entry, .card-form {
+      margin-bottom: 1.25rem; } }
+
+  /* line 46, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-image img, .card-published-entry .card-image img, .card-form .card-image img {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
-  /* line 28, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 51, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-content, .card-published-entry .card-content, .card-form .card-content, .card-published-entry .card-content-entry {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-  /* line 32, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 55, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-action, .card-published-entry .card-action, .card-form .card-action, .card-published-entry .card-action-entry {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-    /* line 35, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
     .card .card-action .icon-circle-active, .card-published-entry .card-action .icon-circle-active, .card-form .card-action .icon-circle-active, .card-published-entry .card-action-entry .icon-circle-active {
       min-width: 1em;
       min-height: 1em;
@@ -32713,65 +32737,70 @@ img.no-image {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 46, ../../resources/assets/sass/material/module/_cards.scss */
+      /* line 69, ../../resources/assets/sass/material/module/_cards.scss */
       .card .card-action .icon-circle-active:hover, .card-published-entry .card-action .icon-circle-active:hover, .card-form .card-action .icon-circle-active:hover, .card-published-entry .card-action-entry .icon-circle-active:hover {
         background-color: #EEEEEE; }
 
-/* line 54, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry {
-  margin-bottom: 1.25rem; }
-  /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-user-entry {
-    margin-bottom: 0.9375rem; }
-  /* line 62, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-content-entry {
-    padding: 0.9375rem; }
-    /* line 66, ../../resources/assets/sass/material/module/_cards.scss */
-    .card-published-entry .card-content-entry p {
-      margin-bottom: 5px; }
-  /* line 71, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .discussion-wrapper {
-    border-top: 1px solid rgba(160, 160, 160, 0.2);
-    padding: 0 0.9375rem 0.9375rem; }
-    /* line 75, ../../resources/assets/sass/material/module/_cards.scss */
-    .card-published-entry .discussion-wrapper .discussion-post-box {
-      padding-top: 0.3125rem;
-      padding-bottom: 0.3125rem;
-      border: none; }
-    /* line 83, ../../resources/assets/sass/material/module/_cards.scss */
-    .card-published-entry .discussion-wrapper .post-footer-box {
-      padding-left: 0;
-      padding-right: 0; }
-  /* line 91, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-action-entry {
-    padding: 0.625rem 0.9375rem 0.625rem; }
-    /* line 95, ../../resources/assets/sass/material/module/_cards.scss */
-    .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-floating) {
-      margin-right: 0; }
-    /* line 99, ../../resources/assets/sass/material/module/_cards.scss */
-    .card-published-entry .card-action-entry .discussion-wrapper {
-      padding-bottom: 0;
-      margin-top: 0.625rem;
-      margin-left: -0.9375rem;
-      margin-right: -0.9375rem; }
-  /* line 109, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-tags-entry {
-    margin-top: 0.9375rem; }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+  /* line 77, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry {
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border-top: 1px solid #DDDDDD;
+    border-bottom: 1px solid #DDDDDD; } }
+/* line 86, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry .card-user-entry {
+  margin-bottom: 0.9375rem; }
+/* line 90, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry .card-content-entry {
+  padding: 0.9375rem; }
+  /* line 94, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-content-entry p {
+    margin-bottom: 5px; }
+/* line 99, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry .discussion-wrapper {
+  border-top: 1px solid rgba(160, 160, 160, 0.2);
+  padding: 0 0.9375rem 0.9375rem; }
+  /* line 103, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .discussion-wrapper .discussion-post-box {
+    padding-top: 0.3125rem;
+    padding-bottom: 0.3125rem;
+    border: none; }
+  /* line 111, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .discussion-wrapper .post-footer-box {
+    padding-left: 0;
+    padding-right: 0; }
+/* line 119, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry .card-action-entry {
+  padding: 0.625rem 0.9375rem 0.625rem; }
+  /* line 123, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-floating) {
+    margin-right: 0; }
+  /* line 127, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-action-entry .discussion-wrapper {
+    padding-bottom: 0;
+    margin-top: 0.625rem;
+    margin-left: -0.9375rem;
+    margin-right: -0.9375rem; }
+/* line 137, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry .card-tags-entry {
+  margin-top: 0.9375rem; }
 
-/* line 118, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 146, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .card-content, .card-form .card-published-entry .card-content-entry, .card-published-entry .card-form .card-content-entry {
   padding-top: 0.9375rem;
   padding-bottom: 0.9375rem; }
-/* line 124, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 152, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .card-action, .card-form .card-published-entry .card-action-entry, .card-published-entry .card-form .card-action-entry {
   padding-top: 0.625rem;
   padding-bottom: 0.625rem; }
-/* line 131, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 159, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .panel-section-form {
   margin-bottom: 0.625rem;
   padding: 1.25rem 0.625rem; }
 
-/* line 140, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 168, ../../resources/assets/sass/material/module/_cards.scss */
 ul.card-user-detail {
   margin: 0.3125rem 0;
   list-style: outside none none;
@@ -32781,24 +32810,24 @@ ul.card-user-detail {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-  /* line 148, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 176, ../../resources/assets/sass/material/module/_cards.scss */
   ul.card-user-detail.expand {
     width: 100%; }
-  /* line 152, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_cards.scss */
   ul.card-user-detail > li {
     display: inline-block;
     vertical-align: middle; }
-    /* line 156, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 184, ../../resources/assets/sass/material/module/_cards.scss */
     ul.card-user-detail > li img.author-image {
       width: 5rem;
       height: 5rem; }
-    /* line 161, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 189, ../../resources/assets/sass/material/module/_cards.scss */
     ul.card-user-detail > li > ul {
       margin: 0px;
       padding: 0.5rem 1.875rem 0.5rem 0.625rem;
       list-style: outside none none; }
 
-/* line 169, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 197, ../../resources/assets/sass/material/module/_cards.scss */
 .card-user-info, .card-data-info {
   display: block;
   padding: 0.5rem 1.25rem;
@@ -32806,59 +32835,59 @@ ul.card-user-detail {
   -o-transition: all 250ms ease-out;
   -webkit-transition: all 250ms ease-out;
   transition: all 250ms ease-out; }
-  /* line 174, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 202, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover, .card-user-info:focus, .card-data-info:hover, .card-data-info:focus {
     background-color: #F7F7F7;
     text-decoration: none; }
-    /* line 179, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 207, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info:hover > ul > li, .card-user-info:focus > ul > li, .card-data-info:hover > ul > li, .card-data-info:focus > ul > li {
       position: relative; }
-    /* line 187, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 215, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info:hover .card-options-button > li > a > i, .card-user-info:hover .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info:hover .card-options-button > li > a > i, .card-user-info:focus .card-options-button > li > a > i, .card-user-info:focus .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info:focus .card-options-button > li > a > i, .card-data-info:hover .card-options-button > li > a > i, .card-data-info:hover .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info:hover .card-options-button > li > a > i, .card-data-info:focus .card-options-button > li > a > i, .card-data-info:focus .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info:focus .card-options-button > li > a > i {
       color: #777777;
       background-color: #F6F6F6; }
-  /* line 199, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 227, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover .is-hovered:not(.button):not(button), .card-user-info:active .is-hovered:not(.button):not(button), .card-user-info.active .is-hovered:not(.button):not(button), .card-data-info:hover .is-hovered:not(.button):not(button), .card-data-info:active .is-hovered:not(.button):not(button), .card-data-info.active .is-hovered:not(.button):not(button) {
     color: #000000; }
-  /* line 203, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 231, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover .is-hoveredbutton, .card-user-info:hover .is-hovered.button, .card-user-info:active .is-hoveredbutton, .card-user-info:active .is-hovered.button, .card-user-info.active .is-hoveredbutton, .card-user-info.active .is-hovered.button, .card-data-info:hover .is-hoveredbutton, .card-data-info:hover .is-hovered.button, .card-data-info:active .is-hoveredbutton, .card-data-info:active .is-hovered.button, .card-data-info.active .is-hoveredbutton, .card-data-info.active .is-hovered.button {
     color: #FFFFFF;
     background-color: #000000;
     border-color: #000000; }
-  /* line 212, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info .card-data-item > li:nth-child(2), .card-data-info .card-data-item > li:nth-child(2) {
     line-height: 16px; }
-    /* line 215, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 243, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-data-item > li:nth-child(2) > a, .card-user-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-item > li:nth-child(2) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info .card-data-item > li:nth-child(2) > a, .card-data-info .card-data-item > li:nth-child(2) > a, .card-data-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-item > li:nth-child(2) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info .card-data-item > li:nth-child(2) > a {
       margin-bottom: 0.375rem;
       display: block; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 212, ../../resources/assets/sass/material/module/_cards.scss */
+      /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
       .card-user-info .card-data-item > li:nth-child(2), .card-data-info .card-data-item > li:nth-child(2) {
         padding-right: 1.875rem; } }
   @media only screen and (min-width: 40.0625em) {
-    /* line 226, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 254, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-options-button, .card-data-info .card-options-button {
       margin-right: -0.3125rem; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 226, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 254, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-options-button, .card-data-info .card-options-button {
       position: absolute;
       right: 0.3125rem;
       top: 50%;
       margin-top: -15px; } }
-  /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 268, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info .card-options-button > li > a > i, .card-user-info .discussion-post-box .post-content-box .text-description-post .card-options-button > li > a > i, .discussion-post-box .post-content-box .text-description-post .card-user-info .card-options-button > li > a > i, .card-user-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info .card-options-button > li > a > i, .card-data-info .card-options-button > li > a > i, .card-data-info .discussion-post-box .post-content-box .text-description-post .card-options-button > li > a > i, .discussion-post-box .post-content-box .text-description-post .card-data-info .card-options-button > li > a > i, .card-data-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info .card-options-button > li > a > i {
     background-color: transparent;
     color: #999999; }
-  /* line 248, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 276, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info p, .card-data-info p {
     margin: 0; }
-  /* line 252, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 280, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info.separator:not(:last-of-type), .card-data-info.separator:not(:last-of-type) {
     border-bottom: 1px solid #cfcfcf; }
 
-/* line 257, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 285, ../../resources/assets/sass/material/module/_cards.scss */
 .separator:not(:last-of-type) .card-user-info, .separator:not(:last-of-type) .card-data-info {
   border-bottom: 1px solid #cfcfcf; }
 
@@ -57209,11 +57238,12 @@ ul.tags-icon-list {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  position: relative;
   margin-bottom: 0.625rem;
+  position: relative;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
-  border-radius: 5px; }
+  border-radius: 5px;
+  border: 0; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   #calendar-user > :first-child {
     margin-top: 0; }
@@ -57230,10 +57260,23 @@ ul.tags-icon-list {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     #calendar-user h1.subheader, #calendar-user h2.subheader, #calendar-user h3.subheader, #calendar-user h4.subheader, #calendar-user h5.subheader, #calendar-user h6.subheader {
       line-height: 1.4; }
-  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
+  @media only screen and (min-width: 75.0625em) {
+    /* line 1, ../../resources/assets/sass/material/module/_calendar.scss */
+    #calendar-user {
+      margin-bottom: 1.25rem; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 1, ../../resources/assets/sass/material/module/_calendar.scss */
+    #calendar-user {
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem;
+      border-bottom: 1px solid #DDDDDD;
+      border-top: 1px solid #DDDDDD; } }
+  /* line 32, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user.with-title {
     padding-top: 0; }
-  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 39, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user.with-header .content-header-panel {
     position: relative;
     top: -1.5625rem;
@@ -57242,35 +57285,35 @@ ul.tags-icon-list {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 56, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 57, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .panel-content:not(.radius):not(.round) .title-panel, #calendar-user .panel-info:not(.radius):not(.round) .title-panel, #calendar-user .panel-detail:not(.radius):not(.round) .title-panel {
     -webkit-top-left-radius: 0px;
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 62, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 70, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -57285,18 +57328,18 @@ ul.tags-icon-list {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     margin-top: 0px; }
-    /* line 79, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 87, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .title-panel .icon-title {
       margin-right: 0.625rem; }
-      /* line 83, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 91, ../../resources/assets/sass/material/module/_panels.scss */
       #calendar-user .title-panel .icon-title:not(i) {
         background-color: #CCCCCC; }
-    /* line 88, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .title-panel > div:not(.icon-title) {
       display: inline-block;
       vertical-align: middle;
       width: 100%; }
-  /* line 96, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 104, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .panel-actions {
     display: block;
     border-top: 1px solid #cfcfcf;
@@ -57305,68 +57348,54 @@ ul.tags-icon-list {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
     margin-bottom: -1.5625rem; }
-    /* line 107, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 115, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .panel-actions.top-pos {
       border: none;
       border-bottom: 1px solid #cfcfcf; }
-  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 122, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .discussion-wrapper {
     border-top: 1px solid #cfcfcf;
     padding: 0 1.25rem 0;
     margin-top: 0.9375rem;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 125, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 133, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .side-navigation {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 132, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .side-navigation > li a:not(.button) {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-    /* line 139, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 147, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 146, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 154, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .side-nav-slide {
     padding: 0;
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-    /* line 153, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 161, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .side-nav-slide > li {
       padding-left: 1.25rem;
       padding-right: 1.25rem; }
-  /* line 163, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .content-data-list > ul[class*="browse-list"], #calendar-user.content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 172, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_panels.scss */
   #calendar-user .card-data-info, #calendar-user .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 182, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 190, ../../resources/assets/sass/material/module/_panels.scss */
     #calendar-user .list-separator > li, #calendar-user .list-highlighted > li {
       margin-left: -1.25rem;
       margin-right: -1.25rem;
       padding-left: 1.25rem;
       padding-right: 1.25rem; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 1, ../../resources/assets/sass/material/module/_calendar.scss */
-    #calendar-user {
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none;
-      margin-left: -0.625rem;
-      margin-right: -0.625rem;
-      border-bottom: 1px solid #DDDDDD;
-      border-top: 1px solid #DDDDDD; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 1, ../../resources/assets/sass/material/module/_calendar.scss */
-    #calendar-user {
-      margin-bottom: 1.25rem; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 1, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user {
@@ -57375,35 +57404,35 @@ ul.tags-icon-list {
       border-radius: 0;
       border-left: 0;
       border-right: 0; } }
-  /* line 12, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 13, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user.fc-unthemed thead, #calendar-user.fc-unthemed td, #calendar-user.fc-unthemed th {
     border-color: transparent; }
-  /* line 16, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 17, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user.fc-unthemed .fc-today:not(.fc-day-number) {
     background-color: rgba(0, 0, 0, 0.04); }
-  /* line 21, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 22, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user.fc-unthemed .fc-agendaDay-view .fc-today {
     background-color: transparent; }
-  /* line 29, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 30, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-toolbar .fc-center > h2 {
     color: #777777;
     font-size: 1.375rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 29, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 30, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-center > h2 {
         margin-top: 1.875rem; } }
-  /* line 41, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 42, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-toolbar .fc-left .fc-button:not(.fc-today-button) {
     border: 0; }
   @media only screen and (max-width: 400px) {
-    /* line 45, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 46, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-left .fc-today-button {
       margin-left: 0; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 51, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 52, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-left .fc-button-group {
       margin-left: 0; } }
-  /* line 58, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 59, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-toolbar .fc-button {
     background-image: none;
     background-color: #FFFFFF;
@@ -57413,155 +57442,155 @@ ul.tags-icon-list {
     text-transform: lowercase;
     font-size: 0.875rem;
     color: #777777; }
-    /* line 68, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 69, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-button:disabled {
       opacity: 1; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 72, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 73, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button.fc-nextYear-button, #calendar-user .fc-toolbar .fc-button.fc-prevYear-button {
         display: none; } }
-    /* line 78, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 79, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-button.fc-state-active, #calendar-user .fc-toolbar .fc-button.fc-state-disabled {
       box-shadow: none;
       background-color: #888888;
       border-color: #888888;
       color: #FFFFFF; }
-    /* line 85, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 86, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-button.fc-state-active:hover, #calendar-user .fc-toolbar .fc-button.fc-state-disabled:hover {
       cursor: default; }
-    /* line 89, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 90, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-button:hover:not(.fc-state-active):not(.fc-state-disabled) {
       color: #888888; }
-      /* line 92, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 93, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button:hover:not(.fc-state-active):not(.fc-state-disabled) .fc-icon {
         color: #888888; }
-    /* line 97, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 98, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-toolbar .fc-button .fc-icon {
       color: #BBBBBB; }
-      /* line 101, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 102, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button .fc-icon:after {
         top: -5px;
         left: auto;
         font-size: 1.5rem; }
-      /* line 108, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 109, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button .fc-icon.fc-icon-left-double-arrow:after {
         content: "\F13D"; }
-      /* line 114, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 115, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button .fc-icon.fc-icon-right-double-arrow:after {
         content: "\F13E"; }
-      /* line 120, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 121, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button .fc-icon.fc-icon-left-single-arrow:after {
         content: "\F141"; }
-      /* line 126, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 127, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-toolbar .fc-button .fc-icon.fc-icon-right-single-arrow:after {
         content: "\F142"; }
-  /* line 135, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 136, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-head {
     background-color: transparent; }
-    /* line 138, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 139, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-head table {
       background: transparent; }
-      /* line 141, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 142, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-head table thead {
         background: transparent; }
-    /* line 146, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 147, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-head .fc-day-header {
       font-size: 0.75rem; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 146, ../../resources/assets/sass/material/module/_calendar.scss */
+        /* line 147, ../../resources/assets/sass/material/module/_calendar.scss */
         #calendar-user .fc-view-container .fc-head .fc-day-header {
           text-align: left; } }
-  /* line 156, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 157, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-body table {
     background: transparent; }
-    /* line 159, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 160, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body table thead {
       background: transparent; }
-  /* line 164, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 165, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-body .fc-day-grid-container {
     -moz-border-radius: 5px;
     -webkit-border-radius: 5px;
     border-radius: 5px;
     border: 1px solid #E6E6E6; }
-    /* line 168, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 169, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day-number {
       text-align: left;
       padding: 0.5rem 0.5rem 0.5rem 0.8125rem;
       font-size: 0.875rem;
       font-weight: 300;
       color: #777777; }
-      /* line 175, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 176, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day-number:hover {
         cursor: pointer; }
-      /* line 179, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 180, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day-number.fc-today {
         color: #888888; }
-    /* line 184, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 185, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day {
       border: 1px solid #E6E6E6; }
-      /* line 187, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 188, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day:hover {
         cursor: pointer; }
-      /* line 191, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 192, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day.fc-other-month {
         background-color: #F6F6F6;
         border: 1px solid #FFFFFF; }
-        /* line 195, ../../resources/assets/sass/material/module/_calendar.scss */
+        /* line 196, ../../resources/assets/sass/material/module/_calendar.scss */
         #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day.fc-other-month:last-child {
           border-right: 1px solid #E6E6E6; }
-      /* line 200, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 201, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-day.fc-today {
         background-color: rgba(0, 0, 0, 0.04); }
-    /* line 206, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 207, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton:hover {
       cursor: pointer; }
-    /* line 212, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 213, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton table tbody tr {
       background-color: transparent; }
-    /* line 219, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 220, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-event, #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-day-grid-event {
       background-color: rgba(255, 255, 255, 0.5);
       border-color: #888888; }
-      /* line 223, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 224, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-event .fc-content, #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-day-grid-event .fc-content {
         padding-left: 0.125rem; }
-        /* line 226, ../../resources/assets/sass/material/module/_calendar.scss */
+        /* line 227, ../../resources/assets/sass/material/module/_calendar.scss */
         #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-event .fc-content > span, #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-day-grid-event .fc-content > span {
           color: #777777; }
-    /* line 235, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 236, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-body .fc-day-grid-container .fc-highlight-skeleton .fc-highlight {
       background-color: rgba(0, 0, 0, 0.2); }
-  /* line 246, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 247, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-month-view .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-event, #calendar-user .fc-view-container .fc-month-view .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-day-grid-event {
     background-color: #888888;
     border-color: #888888; }
-    /* line 252, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 253, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-month-view .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-event .fc-content > span, #calendar-user .fc-view-container .fc-month-view .fc-day-grid-container .fc-content-skeleton .fc-event-container .fc-day-grid-event .fc-content > span {
       color: #FFFFFF; }
-  /* line 265, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 266, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container table tr, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container table tr {
     background-color: transparent;
     border-bottom: 1px solid #E6E6E6; }
-  /* line 272, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 273, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event {
     background-color: #FFFFFF;
     border-color: #888888; }
-    /* line 274, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 275, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event margin, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event margin {
       left: rewm-calc(0);
       right: rewm-calc(0); }
-    /* line 280, ../../resources/assets/sass/material/module/_calendar.scss */
+    /* line 281, ../../resources/assets/sass/material/module/_calendar.scss */
     #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event .fc-content, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event .fc-content {
       padding-left: 0.3125rem;
       padding-top: 0.3125rem; }
-      /* line 286, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 287, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-time, #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-title, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-time, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-title {
         color: #777777;
         font-size: 0.8125rem; }
-      /* line 291, ../../resources/assets/sass/material/module/_calendar.scss */
+      /* line 292, ../../resources/assets/sass/material/module/_calendar.scss */
       #calendar-user .fc-view-container .fc-agendaWeek-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-time, #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event .fc-content .fc-time {
         margin-bottom: 0.3125rem; }
-  /* line 303, ../../resources/assets/sass/material/module/_calendar.scss */
+  /* line 304, ../../resources/assets/sass/material/module/_calendar.scss */
   #calendar-user .fc-view-container .fc-agendaDay-view .fc-time-grid-container .fc-event-container .fc-event {
     background-color: rgba(0, 0, 0, 0.06); }
 
@@ -57601,6 +57630,10 @@ a:focus, .discussion-post-box .post-content-box .text-description-post a:focus, 
   font-size: 0.875rem;
   text-align: center;
   color: #666666; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 40, ../../resources/assets/sass/material/base/_global.scss */
+    .no-results-filter {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 40, ../../resources/assets/sass/material/base/_global.scss */
     .no-results-filter {
@@ -59015,6 +59048,10 @@ ul.format-countdown > li {
 /* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
 #main-wrap #blog-wrapper {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+    #main-wrap #blog-wrapper {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
     #main-wrap #blog-wrapper {
@@ -61322,13 +61359,17 @@ ul.format-countdown > li {
     padding-left: 20px;
     padding-right: 20px; }
   /* line 122, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .list-separatror > li {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem; }
+  /* line 129, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label {
     color: #999999;
     background-color: #FFFFFF; }
-    /* line 126, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    /* line 133, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
     #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label.wallet-balance {
       color: #14ce00; }
-  /* line 131, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 138, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .ballance-number {
     color: #14ce00; }
 
@@ -62128,6 +62169,10 @@ ul.format-countdown > li {
 /* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
 #main-wrap #calendar-wrapper {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
+    #main-wrap #calendar-wrapper {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
     #main-wrap #calendar-wrapper {
@@ -62414,6 +62459,10 @@ ul.format-countdown > li {
 /* line 6, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
 #main-wrap #user-wrapper #user-content #content-user-results-search {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 6, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
+    #main-wrap #user-wrapper #user-content #content-user-results-search {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 6, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
     #main-wrap #user-wrapper #user-content #content-user-results-search {
@@ -62568,6 +62617,10 @@ ul.format-countdown > li {
 /* line 228, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
 #main-wrap #user-wrapper #user-content #user-profile-content #user-data, #main-wrap #user-wrapper #user-content #user-profile-content #user-contacts, #main-wrap #user-wrapper #user-content #user-profile-content #user-calendar, #main-wrap #user-wrapper #user-content #user-profile-content #user-preferences, #main-wrap #user-wrapper #user-content #user-profile-content #user-mentor {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 228, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
+    #main-wrap #user-wrapper #user-content #user-profile-content #user-data, #main-wrap #user-wrapper #user-content #user-profile-content #user-contacts, #main-wrap #user-wrapper #user-content #user-profile-content #user-calendar, #main-wrap #user-wrapper #user-content #user-profile-content #user-preferences, #main-wrap #user-wrapper #user-content #user-profile-content #user-mentor {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 228, ../../resources/assets/sass/material/layout/sections/profile/_profile-user.scss */
     #main-wrap #user-wrapper #user-content #user-profile-content #user-data, #main-wrap #user-wrapper #user-content #user-profile-content #user-contacts, #main-wrap #user-wrapper #user-content #user-profile-content #user-calendar, #main-wrap #user-wrapper #user-content #user-profile-content #user-preferences, #main-wrap #user-wrapper #user-content #user-profile-content #user-mentor {
@@ -63672,6 +63725,10 @@ ul.format-countdown > li {
 /* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .top-nav-mentoring {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    #main-wrap #mentoring-wrapper .top-nav-mentoring {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper .top-nav-mentoring {
@@ -63690,6 +63747,10 @@ ul.format-countdown > li {
   background-color: #FFFFFF;
   padding: 0.3125rem 1.5625rem 1.5625rem;
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 25, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    #main-wrap #mentoring-wrapper #container-sections-mentoring {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 25, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper #container-sections-mentoring {
@@ -65422,6 +65483,10 @@ ul.format-countdown > li {
 /* line 4, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-evaluation-mentor.scss */
 #main-wrap #mentoring-wrapper #mentoring-content #becoming-mentor-section {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 4, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-evaluation-mentor.scss */
+    #main-wrap #mentoring-wrapper #mentoring-content #becoming-mentor-section {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 4, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-evaluation-mentor.scss */
     #main-wrap #mentoring-wrapper #mentoring-content #becoming-mentor-section {
@@ -66748,13 +66813,24 @@ ul.format-countdown > li {
 #confirm-profile-entity-section.wrapper-signin [type="submit"] {
   margin-top: 2.5rem; }
 
-/* line 7, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+#remind-account.wrapper-signin #remind-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+    #remind-account.wrapper-signin #remind-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+    #remind-account.wrapper-signin #remind-account-content {
+      margin-top: 1.25rem; } }
+/* line 12, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .wrap-icon-remind-account {
   margin-bottom: 2.1875rem; }
-/* line 13, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 18, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .description-info {
   margin-bottom: 1.875rem; }
-/* line 19, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 24, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .remind-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66808,10 +66884,10 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 28, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 33, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin .notice-box-tp {
   margin-top: 0.9375rem; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
+/* line 39, ../../resources/assets/sass/material/layout/sections/login/_remind.scss */
 #remind-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 
@@ -66883,9 +66959,20 @@ ul.format-countdown > li {
   margin-top: 0.9375rem; }
 
 /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+#deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 9, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account-confirm.wrapper-signin #deactivation-account-content {
+      margin-top: 1.25rem; } }
+/* line 13, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .wrap-icon-deactivation-account {
   margin-bottom: 2.1875rem; }
-/* line 15, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 19, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .deactivation-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66939,19 +67026,27 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 24, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 28, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account-confirm.wrapper-signin .content-deactivation-inner {
   padding: 1.25rem 0 0.9375rem; }
-/* line 32, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin #deactivation-account-content {
-  margin-top: 4.0625rem; }
-/* line 38, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account.wrapper-signin #deactivation-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 36, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+    #deactivation-account.wrapper-signin #deactivation-account-content {
+      margin-top: 1.25rem; } }
+/* line 40, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .title-info {
   margin-bottom: 1.875rem; }
-/* line 44, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 46, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .wrap-icon-deactivation-account {
   margin-bottom: 2.5rem; }
-/* line 50, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 52, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #deactivation-account.wrapper-signin .deactivation-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -67006,7 +67101,7 @@ ul.format-countdown > li {
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 62, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 64, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #modal-confirm-deactivation .confirm-deactivation-circle {
   min-width: 1em;
   min-height: 1em;
@@ -67061,7 +67156,7 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 75, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
+/* line 77, ../../resources/assets/sass/material/layout/sections/login/_deactivation.scss */
 #modal-confirm-deactivation [type="submit"] {
   margin-top: 3.75rem; }
 
@@ -67182,6 +67277,10 @@ ul.format-countdown > li {
 /* line 3, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
 #main-wrap #search-wrapper {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 3, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    #main-wrap #search-wrapper {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 3, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper {
@@ -67246,6 +67345,10 @@ ul.format-countdown > li {
 /* line 3, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
 #main-wrap #calls-wrapper {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 3, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+    #main-wrap #calls-wrapper {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 3, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
     #main-wrap #calls-wrapper {
@@ -68137,6 +68240,10 @@ ul.format-countdown > li {
 #main-wrap #content-form-survey, #main-wrap #content-review-survey {
   opacity: .99;
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 4, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+    #main-wrap #content-form-survey, #main-wrap #content-review-survey {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 4, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
     #main-wrap #content-form-survey, #main-wrap #content-review-survey {
@@ -68299,6 +68406,10 @@ ul.format-countdown > li {
 /* line 11, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
 #main-wrap #project-wrapper #content-create-entity-form {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 11, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+    #main-wrap #project-wrapper #content-create-entity-form {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 11, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
     #main-wrap #project-wrapper #content-create-entity-form {
@@ -71117,6 +71228,10 @@ ul.format-countdown > li {
 /* line 1, ../../resources/assets/sass/material/layout/sections/notification/_notification-main.scss */
 #main-wrap #notification-wrapper {
   margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 1, ../../resources/assets/sass/material/layout/sections/notification/_notification-main.scss */
+    #main-wrap #notification-wrapper {
+      margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
     /* line 1, ../../resources/assets/sass/material/layout/sections/notification/_notification-main.scss */
     #main-wrap #notification-wrapper {
@@ -71665,14 +71780,30 @@ ul.format-countdown > li {
 
 /* line 1, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
 #main-wrap #wall-wrapper {
-  margin-top: 1.25rem; }
-  /* line 10, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 1, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+    #main-wrap #wall-wrapper {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 1, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+    #main-wrap #wall-wrapper {
+      margin-top: 1.25rem; } }
+  /* line 4, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  #main-wrap #wall-wrapper .channels-filter {
+    border-top: 0;
+    margin-top: 0; }
+  /* line 15, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper #panel-wall-publishing {
     padding: 0.9375rem; }
-  /* line 16, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 15, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+      #main-wrap #wall-wrapper #panel-wall-publishing {
+        margin-top: 0; } }
+  /* line 25, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .content-chosen-publishing a:hover, #main-wrap #wall-wrapper .content-chosen-publishing a:focus {
     text-decoration: none; }
-  /* line 22, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  /* line 31, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .publishing-type-actions .choice-publishing-type {
     position: relative;
     display: block;
@@ -71684,19 +71815,19 @@ ul.format-countdown > li {
     -webkit-border-radius: 4px;
     border-radius: 4px;
     border: 1px solid #F7F7F7; }
-    /* line 32, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+    /* line 41, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
     #main-wrap #wall-wrapper .publishing-type-actions .choice-publishing-type > span {
       display: inline-block;
       width: 100%;
       margin-top: 15px; }
-    /* line 38, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+    /* line 47, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
     #main-wrap #wall-wrapper .publishing-type-actions .choice-publishing-type:hover, #main-wrap #wall-wrapper .publishing-type-actions .choice-publishing-type.active {
       background-color: #F7F7F7;
       color: #5c5c5c; }
-  /* line 48, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  /* line 57, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .profile-completed-info ul.profile-completed-info-list {
     margin-bottom: 0.9375rem; }
-  /* line 59, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  /* line 68, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .articles-summary-section .panel-action,
   #main-wrap #wall-wrapper .events-summary-section .panel-action,
   #main-wrap #wall-wrapper .courses-summary-section .panel-action,
@@ -72120,17 +72251,38 @@ ul.format-countdown > li {
 
 /* line 2, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
 #main-wrap #forum-wrapper {
-  margin-top: 1.25rem; }
-  /* line 5, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 2, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+    #main-wrap #forum-wrapper {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 2, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+    #main-wrap #forum-wrapper {
+      margin-top: 1.25rem; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 7, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+    #main-wrap #forum-wrapper .forum-filters {
+      margin-top: 0;
+      border-top: none; }
+    /* line 12, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+    #main-wrap #forum-wrapper #forum-categories-browse {
+      margin-top: 0.9375rem; } }
+  /* line 18, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
   #main-wrap #forum-wrapper .forum-theme-user-info {
     margin: 1.25rem 0 0.9375rem; }
-  /* line 11, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+  /* line 24, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
   #main-wrap #forum-wrapper .forums-section-list .card-forum-info {
     padding-top: 0.9375rem;
     padding-bottom: 0.9375rem; }
-  /* line 20, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+  /* line 33, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
   #main-wrap #forum-wrapper .related-forums-section {
     padding-bottom: 0px; }
+  /* line 38, ../../resources/assets/sass/material/layout/sections/forum/_forum-main.scss */
+  #main-wrap #forum-wrapper .no-results-filter > p {
+    color: #BBBBBB;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem; }
 
 /* line 6, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
 #main-wrap #forum-wrapper #forum-browse-wrap .forum-list-content {
@@ -72146,9 +72298,20 @@ ul.format-countdown > li {
 #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing {
   padding-top: 1.125rem;
   padding-bottom: 1.125rem; }
-  /* line 28, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
-  #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a:hover {
-    text-decoration: none; }
+  /* line 27, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+  #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a {
+    font-size: 0.6875rem; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 27, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+      #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a {
+        font-size: 0.8125rem; } }
+    /* line 34, ../../resources/assets/sass/material/layout/sections/forum/_forum-browse.scss */
+    #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a:hover {
+      text-decoration: none; }
+
+/* line 2, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-title {
+  color: red; }
 
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {
@@ -73421,22 +73584,23 @@ ul.format-countdown > li {
           font-size: inherit; }
       /* line 556, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts.active {
+        border-color: #FFFFFF;
         background-color: #FFFFFF;
         -moz-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         -webkit-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3); }
-      /* line 561, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 562, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts {
         list-style: none none outside;
         margin: 0; }
-        /* line 565, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 566, ../../resources/assets/sass/material/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li {
           color: #444444; }
-          /* line 568, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 569, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:focus {
             color: #000000;
             text-decoration: none; }
-          /* line 572, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 573, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a {
             color: inherit;
             font-size: 0.9375rem; }
@@ -73570,6 +73734,12 @@ body {
   /**
   * ================
   * Styles for forum
+  * ================
+  */
+  /**
+  * ================
+  * Styles for help
+  * ================
   */ }
   /* line 108, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #blog-wrapper #blog-content {

@@ -12,7 +12,7 @@ const ActiveAccount = ({ text }, { store }) => {
     }
 
     return(
-        <div className="panel-content radius">
+        <div className="panel-content radius-tablet-up">
             <p>{text}</p>
             <a href={`${session.rootUrl}${laroute.route('verify.account')}`} className="button small sky-blye radius btn-lowerc bold-text">{ formatMessage('community/verify_account/label_action') }</a>
         </div>

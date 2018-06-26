@@ -6,8 +6,12 @@ import { getModule } from '../../../helpers/states';
 import FilterData from '../../containers/filter-data';
 
 const FilterContent = ({ listId, ...props }) => (
-    <div className="panel-content with-title radius">
-        <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Filtra por tipo de contenido</h6>
+    <div className="panel-content with-title radius-tablet-up show-for-tablet-up">
+        <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+            <span className="left">Filtra por tipo de contenido</span>
+            <i className="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+        </h6>
+
         <FilterData id={`form_filter_content`} listId={listId}>
             <ul className="side-nav-slide">
                 <li>

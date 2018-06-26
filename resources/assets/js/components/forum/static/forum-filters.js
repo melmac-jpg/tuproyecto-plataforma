@@ -28,8 +28,12 @@ const ForumFilters = ({ categories, match, location }) => {
     };
 
     return(
-        <div className="panel-content with-title radius">
-            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Filtros</h6>
+        <div className="panel-content with-title radius-tablet-up forum-filters">
+            <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+                <span className="left">Filtros</span>
+                <i className="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+            </h6>
+
             <ul className="side-navigation">
                 <ItemNavLink
                     to={{ pathname: location.pathname }}

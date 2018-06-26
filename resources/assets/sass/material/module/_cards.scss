@@ -9,15 +9,38 @@
 
 // card panel
 .card-panel {
-	@include box-shadow($panel-shadow);
-	@include radius;
+	@include radius(0);
+
+	@media #{$mobile-only}, #{$small-only} {
+		margin-left: rem-calc(-10);
+		margin-right: rem-calc(-10);
+	}
+
+	@media #{$tablet-up} {
+		@include box-shadow($panel-shadow);
+		@include radius;
+		border-top: 1px solid $h-separate-materialize;
+		border-bottom: 1px solid $h-separate-materialize;
+
+	}
 }
 
 // Styles for general card
 .card {
-	@include box-shadow($panel-shadow);
-	@include radius;
+	@include radius(0);
 	position: relative;
+
+	@media #{$mobile-only}, #{$small-only} {
+		margin: rem-calc(3 -10 3 -10);
+	}
+
+	@media #{$tablet-up} {
+		@include box-shadow($panel-shadow);
+		@include radius;
+		@include margin-item-bottom;
+		border-top: 1px solid $h-separate-materialize;
+		border-bottom: 1px solid $h-separate-materialize;
+	}
 
 	.card-image {
 		img {
@@ -53,7 +76,12 @@
 // Styles for publishing card
 .card-published-entry {
 	@extend .card;
-	margin-bottom: rem-calc(20);
+
+	@media #{$mobile-only}, #{$small-only} {
+		@include box-shadow(none);
+		border-top: 1px solid $gainsboro;
+		border-bottom: 1px solid $gainsboro;
+	}
 
 	.card-user-entry {
 		margin-bottom: rem-calc(15);

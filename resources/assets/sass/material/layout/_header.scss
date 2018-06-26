@@ -554,6 +554,7 @@
 				}
 
 				&:hover, &.active {
+					border-color: $white;
 					background-color: $white;
 					@include box-shadow( 2px 2px 15px rgba($black,.3) );
 				}

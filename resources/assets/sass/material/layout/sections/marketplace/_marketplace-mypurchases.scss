@@ -118,6 +118,13 @@
 		}
 
 		.user-wallet {
+			.list-separatror {
+				> li {
+					margin-left: rem-calc(-20);
+					margin-right: rem-calc(-20);
+				}
+			}
+
 			.wallet-item {
 				.item-label {
 					color: $aluminum;

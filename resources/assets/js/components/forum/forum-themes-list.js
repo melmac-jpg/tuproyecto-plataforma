@@ -30,7 +30,7 @@ const renderThemes = (listId) => {
 const WrapPreload = ({ count=0 }) => (<ul className="forums-section-list no-bullet">{renderPreload(count)}</ul>);
 
 const ForumThemesList = ({ listId, ids, isLoading, canLoadMore }) => (
-    <div className="forum-list-content panel-content radius">
+    <div className="forum-list-content panel-content radius-tablet-up">
         <NoSSR onSSR={ <WrapPreload count={1} /> }>
             <ul className="forums-section-list no-bullet">
                 {/* Render themes item */}
