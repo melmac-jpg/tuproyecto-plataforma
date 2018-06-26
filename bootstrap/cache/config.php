@@ -183,7 +183,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'file',
+    'default' => 'redis',
     'stores' => 
     array (
       'apc' => 
@@ -406,19 +406,26 @@
   ),
   'mail' => 
   array (
-    'driver' => 'smtp',
+    'driver' => 'ses',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
     array (
       'address' => 'info@tuproyecto.com',
-      'name' => 'TuProyecto',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
     'password' => 'Tupr0y3ct0!.co13',
     'sendmail' => '/usr/sbin/sendmail -bs',
-    'pretend' => true,
+    'markdown' => 
+    array (
+      'theme' => 'default',
+      'paths' => 
+      array (
+        0 => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/resources/views/vendor/mail',
+      ),
+    ),
   ),
   'queue' => 
   array (
@@ -494,9 +501,9 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => 'us-east-1',
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (
