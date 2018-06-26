@@ -952,6 +952,24 @@ ul.tags-icon-list {
 	}
 }
 
+.side-nav-slide {
+	> li {
+		&:hover, &:focus, &:active, &.active {
+			background-color: #{$secondary-bg-color};
+
+			a {
+				background-color: #{$secondary-bg-color};
+			}
+		}
+
+		a:not(.button) {
+			&:hover, &:focus, &:active, &.active {
+				background-color: #{$secondary-bg-color};
+			}
+		}
+	}
+}
+
 // 16. Editors
 // -----------
 .note-btn {

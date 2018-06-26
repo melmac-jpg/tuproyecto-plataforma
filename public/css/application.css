@@ -58584,76 +58584,78 @@ ul.format-countdown > li {
         .content-notifications ul.notifications-list > li .item-notify .description-item-notify {
           line-height: normal;
           margin-bottom: 0.1875rem;
-          word-break: break-word; }
-          /* line 761, ../../resources/assets/sass/material/base/_global.scss */
+          word-break: break-word;
+          overflow: hidden;
+          max-height: 36px; }
+          /* line 763, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .description-item-notify p {
             margin-bottom: 0; }
-        /* line 769, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 771, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify > li:not(:last-child) {
           padding-right: 0.625rem !important; }
-        /* line 774, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 776, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify .image-item-notify {
           width: 100%;
           height: auto;
           min-width: 3.125rem; }
-        /* line 783, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 785, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.sub-items-notification > li:not(:first-of-type) {
           margin-left: 0.3125rem; }
-        /* line 791, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 793, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify {
           display: block;
           padding: 0 0.9375rem 0 0 !important;
           margin: 0 !important; }
-          /* line 796, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 798, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:hover, .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:focus {
             text-decoration: none; }
-  /* line 804, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 806, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication, .content-notifications .settings-bottom-notificication {
     position: absolute;
     width: 100%;
     margin: 0;
     padding: 0 0.625rem; }
-    /* line 810, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 812, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li, .content-notifications .settings-bottom-notificication li {
       list-style: outside none none;
       width: 100%;
       line-height: 1; }
-      /* line 815, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 817, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a, .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a {
         display: inline-block;
         padding: 0 !important;
         height: auto !important;
         text-transform: none; }
-        /* line 821, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 823, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-bottom-notificication li a:hover, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a:hover {
           text-decoration: underline !important;
           border-bottom: none !important; }
-  /* line 829, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 831, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication {
     top: 0px;
     height: 1.875rem !important;
     border-bottom: 1px solid #cfcfcf; }
-    /* line 834, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 836, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li {
       height: 100%; }
-      /* line 836, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 838, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a {
         line-height: 1.8125rem !important; }
-  /* line 841, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 843, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-bottom-notificication {
     bottom: 0px;
     height: 1.875rem !important; }
-    /* line 846, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 848, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-bottom-notificication li {
       height: 100%; }
-      /* line 848, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 850, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a {
         line-height: 1.8125rem !important; }
 
-/* line 858, ../../resources/assets/sass/material/base/_global.scss */
+/* line 860, ../../resources/assets/sass/material/base/_global.scss */
 .preloader-shape {
   width: 100%; }
-  /* line 861, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 863, ../../resources/assets/sass/material/base/_global.scss */
   .preloader-shape > svg {
     width: 100%; }
 

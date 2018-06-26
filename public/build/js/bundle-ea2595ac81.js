@@ -146692,10 +146692,10 @@ module.exports={
 			"no_results": "Inicia una discusión",
 			"discussedBy": [
 				"{count, plural, offset:2",
-				"=1 {El usuario {firstName} inicio}",
-				"=2 {Los usuarios {firstName} y {secondName} están participando en}",
-				"one {Los usuarios {firstName}, {secondName} y alguien más están participando en}",
-				"other {Los usuarios {firstName}, {secondName} y # más están participando en}",
+				"=1 {El usuario {firstName} creó}",
+				"=2 {Los usuarios {firstName} y {secondName} crearón}",
+				"one {Los usuarios {firstName}, {secondName} y alguien más, crearón}",
+				"other {Los usuarios {firstName}, {secondName} y # más, crearón}",
 				"} {lastConcat}"
 			],
 			"confirm_delete_title": "Eliminar discusión",
