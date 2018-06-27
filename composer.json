@@ -21,9 +21,9 @@
 		"predis/predis": "^1.0",
         "barryvdh/laravel-dompdf": "^0.8.2",
 		"arielcr/numero-a-letras": "dev-master",
-        "artisaninweb/laravel-soap": "0.3.*"
-		"zizaco/entrust": "5.2.x-dev",
-		"jenssegers/mongodb": "^3.0"
+		"jenssegers/mongodb": "^3.0",
+        "artisaninweb/laravel-soap": "0.3.*",
+		"zizaco/entrust": "5.2.x-dev"		
 	},
 	"require-dev": {
 		"filp/whoops": "~2.0",
