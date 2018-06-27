@@ -25,7 +25,7 @@ const ButtonPublishForum = ({ match, ownerData }) => (
                             publish: true
                         }
                     }}
-                    className="button sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light"
+                    className="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light"
                     >Crear un tema</Link>
                 </li>
             </ul>

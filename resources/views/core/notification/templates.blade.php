@@ -23,15 +23,21 @@
 		<a href="<%- window.Misc.urlFull(url) %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
 			<ul class="card-info-notify inline-list-grid valign-top">
 				<li class="has-image">
-					<img src="<%- image %>" alt="<%- title %>" class="image-item-notify" onerror="imageDefault(this, window._tp.thumbs.global())">
+					<img src="<%- image %>" alt="<%- title %>" class="image-item-notify" onerror="imageDefault(this, window._tp.thumbs.global())" />
 				</li>
 				<li>
 					<% if(title) { %>
 						<span class="text-xmd dark-text normal-text linear-span"><%- title %></span>
 					<% } %>
-					<div class="description-item-notify text-xmd gray-dark-text"><%- content %></div>
+					<div class="description-item-notify text-xmd gray-dark-text ellipsis"><%- window.Misc.stripTags(content) %></div>
 					<ul class="sub-items-notification inline-list-items">
-						<li><i class="mdi mdi-clipboard-text mdi-16 sky-blue vcenter"></i></li>
+						<li>
+						<% if(type === window._tp.typeNotify['discussion']) { %>
+							<i class="mdi mdi-comment-text mdi-16 sky-blue vcenter"></i>
+						<% } else { %>
+							<i class="mdi mdi-clipboard-text mdi-16 sky-blue vcenter"></i>
+						<% } %>
+						</li>
 						<li><span class="text-sm gray-base-text thin-text"><%- window.moment(created).fromNow() %></span></li>
 					</ul>
 				</li>
@@ -49,7 +55,7 @@
 				</li>
 				<li>
 					<span class="text-xmd dark-text normal-text linear-span"><%- title %></span>
-					<div class="description-item-notify text-xmd gray-dark-text"><%- content %></div>
+					<div class="description-item-notify text-xmd gray-dark-text ellipsis"><%- window.Misc.stripTags(content) %></div>
 					<ul class="sub-items-notification inline-list-items">
 						<% if(type == window._tp.typeNotify['like']) { %>
 							<li><i class="mdi mdi-thumb-up mdi-16 sky-blue vcenter"></i></li>

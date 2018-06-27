@@ -19,7 +19,7 @@ class CursoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()){
-			return response()->json(Curso::getCourses());
+			return response()->json(Curso::getCourses( $request->all() ));
 		}
 		abort(404);
     }

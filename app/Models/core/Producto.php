@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, Input, Auth, DB, Lang, App;
+use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
@@ -151,7 +151,7 @@ class Producto extends BaseModel {
 		    case 'user':
 		    	list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		            App::abort(403);
+		            abort(403);
 		        }
 
      			$query->where('producto.codigo_usuario', $codigo_usuario);
@@ -166,7 +166,7 @@ class Producto extends BaseModel {
 		    	// Decrypt src-params
 		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		            App::abort(403);
+		            abort(403);
 		        }
 
 	            $query->where('producto.codigo_usuario',$codigo_usuario);

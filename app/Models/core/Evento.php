@@ -87,7 +87,7 @@ class Evento extends Model {
 		return $query->first();
 	}
 
-	public static function getEvents($limit = null)
+	public static function getEvents(array $filters = [])
    	{
    		$events = [];
 		$query = Evento::query();
@@ -105,44 +105,44 @@ class Evento extends Model {
 		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
 
 		// Filter channel
-		if (Input::has('url_canal')) {
+		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
 			$query->join('core.contenido_canal', function($join) {
 	            $join->on('evento.codigo_evento', '=', 'contenido_canal.codigo_recurso_modulo')
 	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('calendar'))
 	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
 	        });
 
-	        $query->join('core.canal', function($join) {
+	        $query->join('core.canal', function($join) use($filters){
 	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
-	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+	                ->where('canal.url_canal', '=', $filters['url_canal'])
 					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
 	        });
 		}
 
 		// Filters
-		switch (Input::get('type')) {
+		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
 
 			// Case calendar module
 		    case 'calendar':
 				// Filter event now without year and month
-				if(!Input::has('year') && !Input::has('month')) {
+				if(empty($filters['year']) && empty($filters['month'])) {
 		            $query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
 				}
 
-     			if(Input::has('month')) {
-					$month = Input::get('month');
+     			if(!empty($filters['month'])) {
+					$month = $filters['month'];
 			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
 		 		}
-		 		if(Input::has('year')) {
-					$year = Input::get('year');
+		 		if(!empty($filters['year'])) {
+					$year = $filters['year'];
 			 		$query->whereRaw("EXTRACT(year from fecha_evento) = $year");
 		 		}
 
-		 		if(Input::has('city')) {
-			 		$query->where('evento.codigo_ciudad', Input::get('city'));
+		 		if(!empty($filters['city'])) {
+			 		$query->where('evento.codigo_ciudad', $filters['city']);
 		 		}
 
-		 		if(Input::has('category')) {
+		 		if(!empty($filters['category'])) {
 			 		$query->where('tipo_evento_calendario.codigo_tipo_evento', Input::get('category'));
 		 		}
 		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
@@ -152,7 +152,7 @@ class Evento extends Model {
 
 				$query->orderBy('evento.fecha_evento','asc');
 				$query->orderBy('evento.hora_inicio_evento','asc');
-		   		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+		   		$query->skip($filters['offset'])->take($filters['limit']);
 				$data = $query->get();
 		        break;
 
@@ -162,10 +162,10 @@ class Evento extends Model {
 		    	$query->where(function ($query) {
 					$query->where('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
 				    // Decrypt src-params
-			    	if(Input::has('codigo_usuario')){
-						list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			    	if(!empty($filters['codigo_usuario'])){
+						list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
 						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-							App::abort(403);
+							abort(403);
 						}
 				    	$query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);
 					}else{
@@ -173,10 +173,10 @@ class Evento extends Model {
 					}
 				});
 
-				if(Input::has('event') && Input::get('event') == 'mentoring') {
+				if(!empty($filters['event']) && $filters['event'] == 'mentoring') {
 					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
 				}
-				$query->whereBetween('fecha_evento',[Input::get('start'), Input::get('end')]);
+				$query->whereBetween('fecha_evento',[$filters['start'], $filters['end']]);
 				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));
 		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('user'));
 		  		$data = $query->get();
@@ -193,7 +193,7 @@ class Evento extends Model {
 				$query->orderBy('evento.hora_inicio_evento','asc');
 
 		        // Get posts
-				$data = $query->take($limit)->get();
+				$data = $query->take($filters['limit'])->get();
 				break;
 		}
 
@@ -202,7 +202,7 @@ class Evento extends Model {
 	   			$object = new \stdClass();
 		    	$object->codigo_evento = \TuProyecto::encryptSrcParams([$event->codigo_evento]);
 
-				switch (Input::get('type')) {
+				switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
 					// Case schedule
 				    case 'schedule':
 			    		$object->id = $event->codigo_evento;
@@ -243,7 +243,7 @@ class Evento extends Model {
 	   		}
 	   	}
 
-		switch (Input::get('type')) {
+		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
 			// Case calendar module
 		    case 'calendar':
      			$response = new \stdClass();
@@ -323,7 +323,7 @@ class Evento extends Model {
    	{
 		$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution(Input::get('codigo_tipo_evento'));
 		if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
-			App::abort(403);
+			abort(403);
 		}
 
 		$data = Input::all();

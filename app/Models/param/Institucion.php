@@ -128,7 +128,7 @@ class Institucion extends Model {
 						$articles = Contenido::getLastArticles(true);
 						break;
 					case 'eventos':
-						$events = Evento::getEvents(10);
+						$events = Evento::getEvents(['limit' => 10]);
 						break;
 					case 'convocatorias':
 						$programs = Convocatoria::getOpenCalls();
