@@ -151,7 +151,7 @@ function sendNotification(msgAttr) {
 		});
 
 		notifyEl.onshow = () => {
-			setTimeout(() => { notifyEl.close(); }, 10000);
+			// setTimeout(() => { notifyEl.close(); }, 10000);
 		}
 
 		notifyEl.onclick = () => {

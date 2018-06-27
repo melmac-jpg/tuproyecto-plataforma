@@ -355,7 +355,7 @@ class Discusion extends Model
 		$query->orderBy('discucion.codigo_discucion','desc');
 		if(
 			isset($filters['offset']) && is_int((int)$filters['offset']) &&
-			isset($filters['limit']) && is_int((int)$filters['offset'])
+			isset($filters['limit']) && is_int((int)$filters['limit'])
 		) {
 			// Get posts
 			$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
@@ -490,7 +490,7 @@ class Discusion extends Model
 		}
 
 		if(
-			!isset($filters['offset']) || !is_int((int)$filters['limit']) ||
+			!isset($filters['offset']) || !is_int((int)$filters['offset']) ||
 			!isset($filters['limit']) || !is_int((int)$filters['limit'])
 		) {
 			return $comments;

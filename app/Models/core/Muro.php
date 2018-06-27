@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use DB, Input, Auth, Validator, URL, Lang, Log;
+use DB, Auth, Validator, URL, Lang, Log;
 
 use TuProyecto, SendEmail;
 
@@ -95,6 +95,7 @@ class Muro extends Model {
 
 	/**
 	 * Search posts wall.
+	 * @param {array} $filters
 	 */
    	public static function search(array $filters = [])
    	{
@@ -223,8 +224,7 @@ class Muro extends Model {
 						$query->whereRaw('(muro.codigo_usuario = '.$codigo_usuario.' OR ((muro.codigo_modulo = '.Modulo::getModule('users').'  AND muro.codigo_recurso_modulo = '.$codigo_usuario.')))');
 					}
 					abort(403);
-
-			        break;
+			    break;
 			}
         }
 
