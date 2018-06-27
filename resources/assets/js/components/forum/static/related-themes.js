@@ -34,8 +34,8 @@ const renderThemes = (listId) => {
 };
 
 const RelatedThemes = ({ isLoading, ids, listId, title, titleIcon }) => (
-    <div className="related-forums-section panel-content with-title radius">
-        <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+    <div className="related-forums-section panel-content with-title radius-tablet-up">
+        <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
             <span className="left">{typeof title === 'function' ? title() : title}</span>
             <i className={`mdi ${titleIcon} mdi-21 gray-light vcenter`}></i>
         </h6>

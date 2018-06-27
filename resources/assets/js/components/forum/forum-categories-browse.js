@@ -19,7 +19,6 @@ const renderCategories = (category) => (
             }}
         />
 
-        <hr className="h-hollow-bottom" />
     </dd>
 );
 

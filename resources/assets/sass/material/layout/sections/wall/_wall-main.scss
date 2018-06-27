@@ -1,14 +1,23 @@
 %wall-main {
-	margin-top: rem-calc(20);
+	@include margin-item-top;
+
+	.channels-filter {
+		border-top: 0;
+		margin-top: 0;
+	}
 
 	// wrapper entries list
-	#wrapper-wall-entries {
+	// #wrapper-wall-entries {
 
-	}
+	// }
 
 	// section to publishing
 	#panel-wall-publishing {
 		padding: rem-calc(15);
+
+		@media #{$mobile-only}, #{$small-only} {
+			margin-top: 0;
+		}
 	}
 
 	.content-chosen-publishing {

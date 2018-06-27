@@ -364,6 +364,10 @@
 	@import "landing/layout/sections/sena/sena-news-land";
 	@import "landing/layout/sections/sena/sena-programs-land";
 
+	//copo emprendimieto
+	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-header";
+	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-banner";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -432,3 +436,6 @@
 
 	// sena
 	@import "landing/themes/sena/sena-main";
+
+	// copo emprendimiento
+	@import "landing/themes/copo-emprendimiento/copo-emprendimiento-main";

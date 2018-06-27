@@ -65,8 +65,13 @@ class ChannelsFilter extends Component {
         const { channels, categories, location } = this.props;
 
         return(
-            <div className="panel-content with-title radius" ref={node => { this.el = node; }}>
-                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Canales</h6>
+            <div className="panel-content with-title radius-tablet-up channels-filter" ref={node => { this.el = node; }}>
+
+                <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+                    <span className="left">Canales</span>
+                    <i className="mdi mdi-file-tree mdi-18 gray-light vcenter"></i>
+                </h6>
+
                 <ul className="side-navigation" data-collapsible="expandable">
                     <ItemNavLink
                         key={0}

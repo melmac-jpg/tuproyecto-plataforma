@@ -293,10 +293,19 @@ body {
 	/**
 	* ================
 	* Styles for forum
+	* ================
 	*/
 	#forum-wrapper {
 		@extend %forum-main !optional;
 		@extend %forum-browse !optional;
+	}
+	/**
+	* ================
+	* Styles for help
+	* ================
+	*/
+	#help-wrapper {
+		@extend %help-main !optional;
 	}
 
 	@extend %app-errors !optional;

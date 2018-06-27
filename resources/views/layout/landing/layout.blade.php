@@ -13,7 +13,7 @@
 		@if( $institution->fuentes_personalizadas )
 			{!! HTML::style('css/institution/fonts/'.$institution->slug_institucion.'.css') !!}
 		@endif
-				
+
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
 
@@ -49,7 +49,6 @@
 			{{-- Realtime script --}}
 			<script src="{{ elixir('js/realtime.app.js') }}"></script>
 		@endif
-		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 
 		@if ($app->environment('production'))
 			{{-- Google Analytics API --}}

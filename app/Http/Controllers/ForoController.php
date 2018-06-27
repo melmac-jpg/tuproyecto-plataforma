@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-
-use DB, Input, Lang, Log, Auth, App, URL;
+use DB, Lang, Log, Auth, App, URL;
 
 use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
@@ -54,12 +52,12 @@ class ForoController extends Controller {
 	public function store(Request $request)
 	{
 		if ($request->ajax()) {
-			$data = Input::all();
+			$data = $request->all();
 			$foro = new Foro;
 
 			if ($foro->isValid($data)) {
 				// Validate unique url
-				$seo_url = TuProyecto::seoUrl(Input::get('titulo_foro'));
+				$seo_url = TuProyecto::seoUrl($request->titulo_foro);
 				$objForo = Foro::getForum($seo_url);
 				if($objForo instanceof Foro) {
 					$forum_url = URL::route('foro.categoria.tema', array('category' => $objForo->url_categoria_foro, 'theme' => $objForo->url_foro));
@@ -68,7 +66,7 @@ class ForoController extends Controller {
 
 				DB::beginTransaction();
 	        	try {
-	        		$category = CategoriaForo::find(Input::get('codigo_categoria_foro'));
+	        		$category = CategoriaForo::find($request->codigo_categoria_foro);
 					if(!$category instanceof CategoriaForo) {
 			           	throw new \Exception("No existe la categoría");
 					}
@@ -83,7 +81,7 @@ class ForoController extends Controller {
 		   			$foro->save();
 
 	   				// Tags forum
-		   			$inputTags = explode(',', Input::get('tags_foro'));
+		   			$inputTags = explode(',', $request->tags_foro);
 					$tags = $foro->tags()->get();
 					// foreach ($tags as $tag) {
 					// 	if(!in_array($tag->texto_tag, $inputTags)) {
@@ -91,7 +89,7 @@ class ForoController extends Controller {
 					// 	}
 					// }
 
-					if(Input::has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
+					if($request->has('tags_foro') && !empty($request->tags_foro) && is_array($inputTags) && count($inputTags) > 0) {
 				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
@@ -111,10 +109,10 @@ class ForoController extends Controller {
 
 		   			// Channel
 		   			$channel = null;
-		   			if(Input::has('url_canal')) {
-		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   			if($request->has('url_canal') && !empty($request->url_canal)) {
+		   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 		   				if(!$channel instanceof Canal) {
-		   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+		   					throw new \Exception("No existe el canal ".$request->url_canal);
 		   				}
 
 		   				$cchannel = new ContenidoCanal;
@@ -126,7 +124,7 @@ class ForoController extends Controller {
 		   			}
 
 		   			$response = new \stdClass();
-		   			switch (Input::has('action')) {
+		   			switch ($request->has('action')) {
 		   				case 'wall':
 		   					// Prepare data wall
 							$data = [];
@@ -239,7 +237,7 @@ class ForoController extends Controller {
 						$foro->tags()->detach($tag);
 					}
 				}
-				if($request->has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
+				if($request->has('tags_foro') && !empty($request->tags_foro) && is_array($inputTags) && count($inputTags) > 0) {
 			   		foreach($inputTags as $item) {
 						if(!$tags->contains('texto_tag', $item)) {
 	   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
@@ -253,7 +251,7 @@ class ForoController extends Controller {
 
 				// Channel
 	   			$channel = null;
-	   			if($request->has('url_canal')) {
+	   			if($request->has('url_canal') && !empty($request->url_canal)) {
 	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
 	   					throw new \Exception("No existe el canal ".$request->url_canal);
@@ -343,7 +341,7 @@ class ForoController extends Controller {
 	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 	/**

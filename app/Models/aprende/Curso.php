@@ -194,7 +194,7 @@ class Curso extends Model {
 
 		// Get posts
 		$query->orderBy('curso.codigo_curso', 'desc');
-		$data = $query->skip($filters['offset'])->take($filters['limit'])->get();
+		$data = $query->skip(isset($filters['offset']) && !empty($filters['offset']) ? $filters['offset'] : '')->take($filters['limit'])->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $course) {

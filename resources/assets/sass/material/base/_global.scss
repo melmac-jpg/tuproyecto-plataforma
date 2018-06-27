@@ -757,6 +757,8 @@ ul.format-countdown {
 					line-height: normal;
 					margin-bottom: rem-calc(3);
 					word-break: break-word;
+					overflow: hidden;
+					max-height: 36px;
 
 					p {
 						margin-bottom: 0;

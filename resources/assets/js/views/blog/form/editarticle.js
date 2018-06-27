@@ -80,11 +80,23 @@ app || (app = {});
                     });
                 },
                 'infodescription' : function() {
-                    _this.renderViewToEdit('infodescription', {
-                        parameters: {
-                            'dropdown': _this.editForms['infodescription'].renderTo
+                    _this.renderViewToEdit('infodescription');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('texto_contenido'),
+                        name: "texto_contenido",
+                        options: {
+                            placeholder: 'Agrega un contenido',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
                         }
-                    });
+                    }, null), document.getElementById('form-project-editor'));
                 },
                 'default' : function() {
                     //

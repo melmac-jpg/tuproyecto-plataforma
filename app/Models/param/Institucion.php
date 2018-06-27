@@ -128,7 +128,7 @@ class Institucion extends Model {
 						$articles = Contenido::getLastArticles(true);
 						break;
 					case 'eventos':
-						$events = Evento::getEvents(10);
+						$events = Evento::getEvents(['limit' => 10]);
 						break;
 					case 'convocatorias':
 						$programs = Convocatoria::getOpenCalls();
@@ -238,17 +238,6 @@ class Institucion extends Model {
 				$sass_params .= trim($param->valor_parametro);
 			}
 			$sass_params .= ';';
-		}
-
-		// Prepare style roles
-		$roles = $colors = [];
-		foreach (RolInstitucion::getRoles() as $rol) {
-			$roles[] = $rol->codigo_rol;
-			$colors[] = $rol->color_rol;
-		}
-		if(count($roles) > 0){
-			$sass_params .= sprintf('$roles:%s;', implode(',', $roles));
-			$sass_params .= sprintf('$roles-color:%s;', implode(',', $colors));
 		}
 
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/assets/sass/institution.scss');

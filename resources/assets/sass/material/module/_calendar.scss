@@ -1,6 +1,7 @@
 #calendar-user {
 	@include panel-base;
 	@include border-radius;
+	border: 0;
 
 	@media #{$mobile-only} {
 		@include border-radius(0);

@@ -101,6 +101,10 @@ window.app || (window.app = {});
 		*/
 		ready: function () {
 
+            // refresh plugins
+            if(window.initComponent && typeof window.initComponent.configEllipsis === 'function' && _.has($.fn, 'dotdotdot')) {
+                window.initComponent.configEllipsis();
+            }
 		},
 
 		/**
@@ -121,8 +125,11 @@ window.app || (window.app = {});
 					renderTemplate: renderTemplate
 				}
 			});
-
 			this.$wrapperData.append( view.render().el );
+
+            if(this.collection.indexOf(notificationModel) >= (this.collection.length-1) ) {
+                this.ready();
+            }
 		},
 
 		/**

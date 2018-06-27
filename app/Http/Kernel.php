@@ -15,6 +15,9 @@ class Kernel extends HttpKernel
     */
     protected $middleware = [
         \Illuminate\Foundation\Http\Middleware\CheckForMaintenanceMode::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \App\Http\Middleware\Institution::class
     ];
 
     /**
@@ -26,10 +29,7 @@ class Kernel extends HttpKernel
         'web' => [
             \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
-            \Illuminate\Session\Middleware\StartSession::class,
-            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
-            \App\Http\Middleware\Institution::class,
             \App\Http\Middleware\Terms::class,
             \App\Http\Middleware\Email::class,
             \App\Http\Middleware\Confirm::class,
@@ -37,7 +37,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\Commitment::class
         ],
         'api' => [
-            'throttle:60,1',
+            // 'throttle:60,1',
         ],
     ];
 

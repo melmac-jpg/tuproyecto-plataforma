@@ -13,101 +13,93 @@ use App\TerminosCondiciones, App\RegistroSesion, App\Institucion;
 
 class HomeController extends Controller {
 
-	/*
-	|--------------------------------------------------------------------------
-	| Default Home Controller
-	|--------------------------------------------------------------------------
-	|
-	| You may wish to use controllers instead of, or in addition to, Closure
-	| based routes. That's great! Here is an example controller method to
-	| get you started. To route to this controller, just add the route:
-	|
-	*/
+    /*
+    |--------------------------------------------------------------------------
+    | Default Home Controller
+    |--------------------------------------------------------------------------
+    |
+    | You may wish to use controllers instead of, or in addition to, Closure
+    | based routes. That's great! Here is an example controller method to
+    | get you started. To route to this controller, just add the route:
+    |
+    */
 
-	/**
-	 * Display a listing of the resource.
-	 *
-	 * @return Response
-	 */
-	public function index()
-	{
-		$institution = Institucion::find(RegistroSesion::getInstitution());
-		if($institution instanceof Institucion) {
-			// Compile style institution
-			Institucion::compileStyleLanding($institution);
+    /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    public function index()
+    {
+        $institution = Institucion::find(RegistroSesion::getInstitution());
+        if($institution instanceof Institucion) {
+            // Compile style institution
+            Institucion::compileStyleLanding($institution);
 
-	   		// Data prepare
-	   		RegistroSesion::dataPrepare($institution);
+            // Data prepare
+            RegistroSesion::dataPrepare($institution);
 
-			$data = Institucion::getLandingData($institution);
+            $data = Institucion::getLandingData($institution);
 
-			// Landing page personalization
-			if($institution->personalizacion_landing) {
-				return view("public.landing.institutions.{$institution->slug_institucion}", $data);
-			}
+            // Landing page personalization
+            if($institution->personalizacion_landing) {
+                return view("public.landing.institutions.{$institution->slug_institucion}", $data);
+            }
 
-			// Default Landing page
-			return view('public.landing.landing', $data);
-		}
-		abort(404);
-	}
+            // Default Landing page
+            return view('public.landing.landing', $data);
+        }
+        abort(404);
+    }
 
-	public function show($slug)
-	{
-		$institution = Institucion::getInstitutionSlug($slug);
-		if($institution instanceof Institucion) {
-			// Compile style institution
-			Institucion::compileStyleLanding($institution);
+    public function show($slug)
+    {
+        $institution = Institucion::getInstitutionSlug($slug);
+        if($institution instanceof Institucion) {
+            // Compile style institution
+            Institucion::compileStyleLanding($institution);
 
-	   		// Data prepare
-	   		RegistroSesion::dataPrepare($institution);
+            // Data prepare
+            RegistroSesion::dataPrepare($institution);
 
-			$data = Institucion::getLandingData($institution);
+            $data = Institucion::getLandingData($institution);
 
-			// Landing page personalization
-			if($institution->personalizacion_landing) {
-				return view("public.landing.institutions.{$institution->slug_institucion}", $data);
-			}
+            // Landing page personalization
+            if($institution->personalizacion_landing) {
+                return view("public.landing.institutions.{$institution->slug_institucion}", $data);
+            }
 
-			// Default Landing page
-			return view('public.landing.landing', $data);
-		}
-		abort(404);
-	}
+            // Default Landing page
+            return view('public.landing.landing', $data);
+        }
+        abort(404);
+    }
 
-	public function breadcrumb()
-	{
-		if (Request::ajax()) {
-			$path = Input::has('path') ? Input::get('path'): null;
-			return Response::json(['breadcrumbs' => TuProyecto::breadcrumb($path)]);
-		}
-	}
+    public function terminos()
+    {
+        $data = [];
+        $data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
+        return View::make('public/terms', $data);
+    }
 
-	public function terminos()
-	{
-		$data = [];
-		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-		return View::make('public/terms', $data);
-	}
+    public function privacidad()
+    {
+        $data = [];
+        $data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
+        return View::make('public/terms', $data);
+    }
 
-	public function privacidad()
-	{
-		$data = [];
-		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
-		return View::make('public/terms', $data);
-	}
+    public function politicaventas()
+    {
+        $data = [];
+        $data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
+        return View::make('public/terms', $data);
+    }
 
-	public function politicaventas()
-	{
-		$data = [];
-		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
-		return View::make('public/terms', $data);
-	}
-
-	public function terminosmentoria()
-	{
-		$data = [];
-		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
-		return View::make('public/terms', $data);
-	}
+    public function terminosmentoria()
+    {
+        $data = [];
+        $data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+        return View::make('public/terms', $data);
+    }
 }

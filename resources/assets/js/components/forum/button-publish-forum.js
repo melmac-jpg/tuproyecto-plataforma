@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 
 const ButtonPublishForum = ({ match, ownerData }) => (
     Object.keys(ownerData).length && ownerData.usuarioVerificado ? (
-        <div id="panel-forum-publishing" className="panel-content radius">
+        <div id="panel-forum-publishing" className="panel-content radius-tablet-up">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
                     <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size35" />

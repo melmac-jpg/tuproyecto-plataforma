@@ -10,7 +10,7 @@ use Illuminate\Validation\ValidationException;
 
 use App\Usuario, App\UsuarioInstitucion, App\Estado, App\RegistroSesion, App\Institucion, App\Credencial, App\TipoCredencial;
 
-use Auth, Socialite, Log;
+use Auth, Socialite, Log, Cookie;
 
 class LoginController extends Controller
 {
@@ -115,6 +115,22 @@ class LoginController extends Controller
             'password' => 'required|string',
             'g-recaptcha-response'=>'required|recaptcha'
         ]);
+    }
+
+    /**
+     * Log the user out of the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function logout(Request $request)
+    {
+        // Remove cookie
+        Cookie::queue(Cookie::forget('_user_id'));
+
+        $this->guard()->logout();
+
+        return redirect('/');
     }
 
     /**

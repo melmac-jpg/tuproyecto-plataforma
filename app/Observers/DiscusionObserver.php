@@ -7,7 +7,7 @@ use App\Events\LeaveNotification;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 use App\Models\mongodb\Usuario as MDBUsuario;
 
-use App\Discusion, App\Modulo, App\Recurso, App\Estado;
+use App\Discusion, App\Modulo, App\Estado;
 
 use MongoDB\BSON\ObjectID;
 use Log, Auth, TuProyecto;
@@ -60,9 +60,6 @@ class DiscusionObserver
 	private function prepareNotification($model) {
 		// Default values
 		$title = transtp('notifications.discussion.title.general');
-		$notifyOwner = array();
-		$notifyParticipants = array();
-		$participants = array();
 
 		// get type content data from discussion
 		$discussion = Discusion::getDataDiscussion($model->codigo_discucion);
@@ -73,118 +70,71 @@ class DiscusionObserver
 		$participants = Discusion::getContentParticipants($discussion->codigo_modulo, $discussion->origin);
 
 		// prepare notification data
-		$dataNotification = [
+		$notifyOwner = [
 			'type' => MDBNotificacion::getType('discussion'),
 			'url' => route('discusion.show', ['discusion' => $discussion->url_discusion])
 		];
-		$dataParticipants = [
+		$notifyParticipants = [
 			'type' => MDBNotificacion::getType('discussion'),
 			'receivedBy' => $participants
 		];
 		if( !empty($discussion->origin) ) {
-			$dataNotification['receivedBy'] = $discussion->origin->usuario_origen;
-			$dataNotification['resource'] = $dataParticipants['resource'] = $discussion->origin->codigo_origen;
-			$dataNotification['content'] = $dataParticipants['content'] = $discussion->origin->titulo_origen ?: $discussion->origin->texto_origen;
+			$notifyOwner['receivedBy'] = $discussion->origin->usuario_origen;
+			$notifyOwner['content'] = $notifyParticipants['content'] = $discussion->origin->titulo_origen ?: $discussion->origin->texto_origen;
+			$notifyOwner['module'] = $notifyParticipants['module'] = $discussion->codigo_modulo;
+			$notifyOwner['resource'] = $notifyParticipants['resource'] = $discussion->origin->codigo_origen;
 
-			$dataParticipants['url'] = $discussion->origin->url_origen ?: route('discusion.show', ['discusion' => $discussion->url_discusion]);
+			$notifyParticipants['url'] = $discussion->origin->url_origen ?: route('discusion.show', ['discusion' => $discussion->url_discusion]);
 
 			if( !empty($discussion->origin->imagen_origen) ) {
-				$dataNotification['image'] = $dataParticipants['image'] = $discussion->origin->imagen_origen;
+				$notifyOwner['image'] = $notifyParticipants['image'] = $discussion->origin->imagen_origen;
 			}
 		}
 
 		switch ($discussion->codigo_modulo) {
 			case Modulo::getModule('wall'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.wall'),
-					'module' => Recurso::getResource('muro.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.wall'),
-					'module' => Recurso::getResource('muro.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.wall');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.wall');
 			break;
 
 			case Modulo::getModule('forum'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.forum'),
-					'module' => Recurso::getResource('foro.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.forum'),
-					'module' => Recurso::getResource('foro.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.forum');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.forum');
 			break;
 
 			case Modulo::getModule('blog'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.article'),
-					'module' => Recurso::getResource('blog.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.article'),
-					'module' => Recurso::getResource('blog.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.article');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.article');
 			break;
 
 			case Modulo::getModule('calendar'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.event'),
-					'module' => Recurso::getResource('eventos.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.event'),
-					'module' => Recurso::getResource('eventos.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.event');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.event');
 			break;
 
 			case Modulo::getModule('calls'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.call'),
-					'module' => Recurso::getResource('convocatoria.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.call'),
-					'module' => Recurso::getResource('convocatoria.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.call');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.call');
 			break;
 
 			case Modulo::getModule('mentoring'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.mentoring'),
-					'module' => Recurso::getResource('mentoria.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.mentoring'),
-					'module' => Recurso::getResource('mentoria.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.mentoring');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.mentoring');
 			break;
 
 			case Modulo::getModule('users'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.entity'),
-					'module' => Recurso::getResource('proyectos.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.entity');
 				$notifyParticipants = [];
 			break;
 
 			case Modulo::getModule('marketplace'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.marketplace'),
-					'module' => Recurso::getResource('producto.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.marketplace');
 				$notifyParticipants = [];
 			break;
 
 			case Modulo::getModule('learn'):
-				$notifyOwner = array_merge($dataNotification, [
-					'title' => transtp('notifications.discussion.title.course'),
-					'module' => Recurso::getResource('aprende.gestion')
-				]);
-				$notifyParticipants = array_merge($dataParticipants, [
-					'title' => transtp('notifications.discussion.titleAlt.course'),
-					'module' => Recurso::getResource('aprende.gestion')
-				]);
+				$notifyOwner['title'] = transtp('notifications.discussion.title.course');
+				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.course');
 			break;
 
 			default:
@@ -193,7 +143,7 @@ class DiscusionObserver
 					'resource' => $discussion->id_discucion,
 					'receivedBy' => $discussion->codigo_usuario,
 					'content' => $discussion->texto_discucion,
-					'module' => Recurso::getResource('discusion.gestion')
+					'module' => Modulo::getModule('discussion')
 				]);
 			break;
 		}
