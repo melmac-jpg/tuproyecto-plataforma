@@ -4,11 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-
 use Lang;
 
 use App\Foro;
@@ -30,15 +28,15 @@ class ForoController extends Controller
 					if(!$request->has('url_foro')) {
 						$response = array('success' => false, 'errors' => "Necesita pasar el parametro 'url_foro'");
 					}else{
-						$response = Foro::getRelatedThemes(Foro::getForum($request->url_foro));
+						$response = Foro::getRelatedThemes(Foro::getForum($request->url_foro), $request->all());
 					}
 					break;
 
 				case 'author':
-					if(!$request->has('nickname')) {
+					if(!$request->has('nickname') || empty($request->nickname)) {
 						$response = array('success' => false, 'errors' => "Necesita pasar el parametro 'nickname'");
 					}else{
-						$response = Foro::themesByAuthor($request->nickname);
+						$response = Foro::themesByAuthor($request->all());
 					}
 					break;
 
@@ -51,7 +49,7 @@ class ForoController extends Controller
 					break;
 
 				default:
-					$response = Foro::getPosts();
+					$response = Foro::getPosts($request->all());
 					break;
 			}
 
@@ -120,7 +118,7 @@ class ForoController extends Controller
 	 * @param  int  $id
 	 * @return \Illuminate\Http\Response
 	 */
-	public function edit($id)
+	public function edit(Request $request, $id)
 	{
 		//
 	}
@@ -143,7 +141,7 @@ class ForoController extends Controller
 	 * @param  int  $id
 	 * @return \Illuminate\Http\Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
 		//
 	}

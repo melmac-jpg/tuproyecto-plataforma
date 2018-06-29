@@ -13,6 +13,19 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:api');
+// Route::get('/user', function (Request $request) {
+//     return $request->user();
+// })->middleware('auth:api');
+
+/*
+| Prefix Api
+*/
+Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function() {
+	Route::resource('informe', 'Convocatoria\InformeController', ['only' => ['show']]);
+});
+
+Route::resource('comunidad', 'ComunidadController', ['only' => ['index']]);
+Route::resource('curso', 'CursoController', ['only' => ['index']]);
+Route::resource('blog', 'BlogController', ['only' => ['index']]);
+Route::resource('evento', 'EventoController', ['only' => ['index']]);
+Route::resource('foro', 'ForoController', ['only' => ['index','show']]);

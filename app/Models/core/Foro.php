@@ -202,9 +202,10 @@ class Foro extends Model {
 	}
 
 	/**
+	 * @param {array} $filters
 	 * forum posts
 	 */
-	public static function getPosts($limit = null)
+	public static function getPosts(array $filters = [])
 	{
 		$forums = [];
 		$query = Foro::query();
@@ -229,12 +230,12 @@ class Foro extends Model {
                 ->on('categoria_foro_institucion.codigo_institucion', '=', 'foro_institucion.codigo_institucion')
                 ->where('categoria_foro_institucion.codigo_estado', '=', Estado::getState('active'));
         });
-        
+
   		// Forum user
   		$query->join('seguridad.usuario', 'foro.codigo_usuario', '=', 'usuario.codigo_usuario');
 
 		// Filter by channel
-		if(Input::has('url_canal')) {
+		if( isset($filters['url_canal']) && !empty($filters['url_canal']) ) {
 			$query->join('core.contenido_canal', function($join) {
 	            $join->on('foro.codigo_foro', '=', 'contenido_canal.codigo_recurso_modulo')
 	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('forum'))
@@ -243,28 +244,30 @@ class Foro extends Model {
 
 	        $query->join('core.canal', function($join) {
 	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
-	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+	                ->where('canal.url_canal', '=', $filters['url_canal'])
 					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
 	        });
 		}
 		// Filter by category
-		if(Input::has('url_categoria_foro')) {
-			$query->where('categoria_foro.url_categoria_foro', '=', Input::get('url_categoria_foro'));
+		if( isset($filters['url_categoria_foro']) && !empty($filters['url_categoria_foro']) ) {
+			$query->where('categoria_foro.url_categoria_foro', '=', $filters['url_categoria_foro']);
 		}
 
 		// Get total posts count
 		$total_entries = $query->count();
 
 		// Filter by
-		switch (Input::has('filterBy')) {
-			case 'more-commented':
-				$query->orderBy('foro_institucion.contador_comentario','desc');
-				break;
+		if(isset($filters['filterBy'])) {
+			switch ($filters['filterBy']) {
+				case 'more-commented':
+					$query->orderBy('foro_institucion.contador_comentario','desc');
+					break;
+			}
 		}
 
 		$query->orderBy('core.foro.fecha_apertura_foro','desc');
 		$query->orderBy('core.foro.hora_apertura_foro','desc');
-		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+		$query->skip($filters['offset'])->take($filters['limit']);
 		$results = $query->get();
 
    		if(isset($results) && count($results) > 0) {
@@ -305,9 +308,11 @@ class Foro extends Model {
 
    	/**
 	 * get related topics by one theme
-	 * @param $forum {Foro}
+	 * @param {Foro} $forum
+	 * @param {array} $filters
+	 * @return {stdClass} $response
    	 */
-   	public static function getRelatedThemes($forum)
+   	public static function getRelatedThemes($forum, array $filters = [])
    	{
    		if(!$forum instanceof Foro) {
    			abort(404);
@@ -341,7 +346,13 @@ class Foro extends Model {
 
    		$query->orderBy('foro.fecha_apertura_foro', 'desc');
    		$query->orderBy('foro_institucion.contador_like', 'desc');
-   		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+   		if(
+			isset($filters['offset']) && is_int((int)$filters['offset']) &&
+			isset($filters['limit']) && is_int((int)$filters['limit'])
+		) {
+			$query->skip($filters['offset'])->take($filters['limit']);
+   		}
+   		// Get posts
 		$results = $query->get();
 
    		$forums = [];
@@ -359,11 +370,12 @@ class Foro extends Model {
 
    	/**
 	 * get related forum themes by author
-	 * @param $nickname {String}
+	 * @param {array} filters
+	 * @return {stdClass} $response
    	 */
-   	public static function themesByAuthor($nickname)
+   	public static function themesByAuthor(array $filters = [])
    	{
-   		if(!isset($nickname)) {
+   		if(!isset($filters['nickname'])) {
    			abort(404);
    		}
    		$query = Foro::query();
@@ -376,15 +388,15 @@ class Foro extends Model {
    		});
 
    		// themes by author
-		$usuario = Usuario::getUser($nickname);
+		$usuario = Usuario::getUser($filters['nickname']);
 		if(!$usuario instanceof Usuario) {
-			return array('success' => false, 'errors' => "El usuario con el nickname '$nickname' no se encuentra");
+			return array('success' => false, 'errors' => "El usuario con el nickname '".$filters['nickname']."' no se encuentra");
 		}
 		$query->where('foro.codigo_usuario', '=', $usuario->codigo_usuario);
 
    		// unlike current forum
-   		if(Input::has('url_foro')) {
-   			$forum = Foro::getForum(Input::get('url_foro'));
+   		if(isset($filters['url_foro']) && !empty($filters['url_foro'])) {
+   			$forum = Foro::getForum($filters['url_foro']);
 
    			if($forum instanceof Foro) {
    				$query->where('foro.codigo_foro', '!=', $forum->codigo_foro);
@@ -396,7 +408,14 @@ class Foro extends Model {
 
    		$query->orderBy('foro.fecha_apertura_foro', 'desc');
    		$query->orderBy('foro_institucion.contador_like', 'desc');
-   		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+
+   		if(
+			isset($filters['offset']) && is_int((int)$filters['offset']) &&
+			isset($filters['limit']) && is_int((int)$filters['limit'])
+		) {
+			$query->skip($filters['offset'])->take($filters['limit']);
+   		}
+		// Get posts
 		$results = $query->get();
 
    		$forums = [];

@@ -332,14 +332,14 @@ class Evento extends Model {
 			$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 
    			// Date start event
-			if(Input::has('fecha_inicio')) {
+			if( Input::has('fecha_inicio') && !empty(Input::get('fecha_inicio')) ) {
 				list($date, $time) = explode(' ', Input::get('fecha_inicio'));
 	   			$event->fecha_evento = $date;
 				$event->hora_inicio_evento = $time;
 			}
 
    			// Date end event
-			if(Input::has('fecha_fin')) {
+			if( Input::has('fecha_fin') && !empty(Input::get('fecha_fin')) ) {
 				list($date, $time) = explode(' ', Input::get('fecha_fin'));
 	   			$event->fecha_fin_evento = $date;
 				$event->hora_fin_evento = $time;

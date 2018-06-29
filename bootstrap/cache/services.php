@@ -35,17 +35,19 @@
     31 => 'App\\Providers\\AuthServiceProvider',
     32 => 'App\\Providers\\EventServiceProvider',
     33 => 'App\\Providers\\RouteServiceProvider',
-    34 => 'App\\Providers\\ValidationServiceProvider',
-    35 => 'App\\Providers\\PdfServiceProvider',
-    36 => 'Collective\\Html\\HtmlServiceProvider',
-    37 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    38 => 'Intervention\\Image\\ImageServiceProvider',
-    39 => 'Lord\\Laroute\\LarouteServiceProvider',
-    40 => 'Aws\\Laravel\\AwsServiceProvider',
-    41 => 'Zizaco\\Entrust\\EntrustServiceProvider',
-    42 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    43 => 'Laravel\\Cashier\\CashierServiceProvider',
-    44 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    34 => 'App\\Providers\\PasswordResetServiceProvider',
+    35 => 'App\\Providers\\ValidationServiceProvider',
+    36 => 'App\\Providers\\PdfServiceProvider',
+    37 => 'Collective\\Html\\HtmlServiceProvider',
+    38 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    39 => 'Intervention\\Image\\ImageServiceProvider',
+    40 => 'Lord\\Laroute\\LarouteServiceProvider',
+    41 => 'Aws\\Laravel\\AwsServiceProvider',
+    42 => 'Zizaco\\Entrust\\EntrustServiceProvider',
+    43 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    44 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    45 => 'Laravel\\Cashier\\CashierServiceProvider',
+    46 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'eager' => 
   array (
@@ -74,8 +76,9 @@
     22 => 'Lord\\Laroute\\LarouteServiceProvider',
     23 => 'Zizaco\\Entrust\\EntrustServiceProvider',
     24 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    25 => 'Laravel\\Cashier\\CashierServiceProvider',
-    26 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    25 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    26 => 'Laravel\\Cashier\\CashierServiceProvider',
+    27 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'deferred' => 
   array (
@@ -169,8 +172,8 @@
     'queue.connection' => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     'redis' => 'Illuminate\\Redis\\RedisServiceProvider',
     'redis.connection' => 'Illuminate\\Redis\\RedisServiceProvider',
-    'auth.password' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
-    'auth.password.broker' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
+    'auth.password' => 'App\\Providers\\PasswordResetServiceProvider',
+    'auth.password.broker' => 'App\\Providers\\PasswordResetServiceProvider',
     'translator' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'translation.loader' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
@@ -228,6 +231,9 @@
     array (
     ),
     'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
+    array (
+    ),
+    'App\\Providers\\PasswordResetServiceProvider' => 
     array (
     ),
     'Aws\\Laravel\\AwsServiceProvider' => 

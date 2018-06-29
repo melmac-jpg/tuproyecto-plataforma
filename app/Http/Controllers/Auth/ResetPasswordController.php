@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 
 class ResetPasswordController extends Controller
@@ -25,7 +26,7 @@ class ResetPasswordController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/comunidad';
 
     /**
      * Create a new controller instance.
@@ -49,5 +50,18 @@ class ResetPasswordController extends Controller
             'correo_electronico' => 'required|email',
             'password' => 'required|confirmed|min:4',
         ];
+    }
+
+    /**
+     * Get the password reset credentials from the request.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    protected function credentials(Request $request)
+    {
+        return $request->only(
+            'correo_electronico', 'password', 'password_confirmation', 'token'
+        );
     }
 }

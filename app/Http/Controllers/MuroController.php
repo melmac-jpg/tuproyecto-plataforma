@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
@@ -234,6 +233,6 @@ class MuroController extends Controller {
 	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 }

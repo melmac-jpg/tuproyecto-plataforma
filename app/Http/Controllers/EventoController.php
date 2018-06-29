@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-
-use DB, Request, View, Response, Auth, Input, Log, Lang, App;
+use DB, Auth, Log, Lang, App;
 
 use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
@@ -26,14 +25,15 @@ class EventoController extends Controller {
 	/**
 	 * Display a listing of the resource.
 	 *
+	 * @param  Request  $request
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
-			return Response::json(Evento::getEvents( Request::all() ));
+		if($request->ajax()){
+			return response()->json(Evento::getEvents( $request->all() ));
 		}
-		return View::make('public/calendar/main');
+		return view('public/calendar/main');
 	}
 
 	/**
@@ -49,16 +49,17 @@ class EventoController extends Controller {
 	/**
 	 * Store a newly created resource in storage.
 	 *
+	 * @param  Request  $request
 	 * @return Response
 	 */
-	public function store()
+	public function store(Request $request)
 	{
-		if (Request::ajax()) {
-			$data = Input::all();
+		if ($request->ajax()) {
+			$data = $request->all();
 
-			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution(Input::get('codigo_tipo_evento'));
+			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$event = new Evento;
@@ -73,15 +74,15 @@ class EventoController extends Controller {
 					$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 
 		   			// Date start event
-   					if(Input::has('fecha_inicio')) {
-						list($date, $time) = explode(' ', Input::get('fecha_inicio'));
+   					if($request->has('fecha_inicio') && !empty($request->fecha_inicio)) {
+						list($date, $time) = explode(' ', $request->fecha_inicio);
 			   			$event->fecha_evento = $date;
 						$event->hora_inicio_evento = $time;
 					}
 
 		   			// Date end event
-					if(Input::has('fecha_fin')) {
-						list($date, $time) = explode(' ', Input::get('fecha_fin'));
+					if($request->has('fecha_fin') && !empty($request->fecha_fin)) {
+						list($date, $time) = explode(' ', $request->fecha_fin);
 			   			$event->fecha_fin_evento = $date;
 						$event->hora_fin_evento = $time;
 					}
@@ -98,10 +99,10 @@ class EventoController extends Controller {
 
 		   			// Channel
 		   			$channel = null;
-		   			if(Input::has('url_canal')) {
-		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   			if($request->has('url_canal') && !empty($request->url_canal)) {
+		   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 		   				if(!$channel instanceof Canal) {
-		   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+		   					throw new \Exception("No existe el canal ".$request->url_canal);
 		   				}
 
 		   				$cchannel = new ContenidoCanal;
@@ -114,7 +115,7 @@ class EventoController extends Controller {
 
 					// Prepare response
 					$response = new \stdClass();
-					switch (Input::has('action')) {
+					switch ($request->has('action')) {
 						case 'wall':
 							// Prepare data wall
 							$data = [];
@@ -143,33 +144,34 @@ class EventoController extends Controller {
 
 					// Commit Transaction
 					DB::commit();
-					return Response::json($response);
+					return response()->json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error(sprintf('%s:%s', 'EventoController store', $e->getMessage()));
-					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $event->errors));
+			return response()->json(array('success' => false, 'errors' => $event->errors));
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 	/**
 	 * Display the specified resource.
 	 *
+	 * @param  Request  $request
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function show($id)
+	public function show(Request $request, $id)
 	{
 		// Filters
-		switch (Input::has('type')) {
+		switch ($request->has('type')) {
 		    case 'encrypt':
 				// Decrypt src-params
 				list($codigo_evento) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_evento || !is_numeric($codigo_evento)) {
-					App::abort(403);
+					abort(403);
 		 		}
 		 		$event = Evento::getEvent($codigo_evento);
 		        break;
@@ -179,24 +181,25 @@ class EventoController extends Controller {
 		}
 
 		if(!$event instanceof Evento) {
-            App::abort(404);
+            abort(404);
 		}
 
-		if (Request::ajax()) {
-			return Response::json(Evento::buildEvent($event));
+		if ($request->ajax()) {
+			return response()->json(Evento::buildEvent($event));
 		}
 
 		$data['event'] = $event;
-		return View::make('public/calendar/main', $data);
+		return view('public/calendar/main', $data);
 	}
 
 	/**
 	 * Show the form for editing the specified resource.
 	 *
+	 * @param  Request  $request
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function edit($id)
+	public function edit(Request $request, $id)
 	{
 		//
 	}
@@ -204,23 +207,24 @@ class EventoController extends Controller {
 	/**
 	 * Update the specified resource in storage.
 	 *
+	 * @param  Request  $request
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
+	public function update(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_evento) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_evento || !is_numeric($codigo_evento)) {
-				App::abort(403);
+				abort(403);
 			}
 
-			$data = Input::all();
+			$data = $request->all();
 
 			$event = Evento::find($codigo_evento);
 			if(!$event instanceof Evento) {
-				App::abort(404);
+				abort(404);
 			}
 
 			$message = '';
@@ -228,10 +232,10 @@ class EventoController extends Controller {
 			try {
 				// Channel
 	   			$channel = null;
-	   			if(Input::has('url_canal')) {
-	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   			if($request->has('url_canal') && !empty($request->url_canal)) {
+	   				$channel = Canal::where('url_canal', $request->url_canal)->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 	   				if(!$channel instanceof Canal) {
-	   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+	   					throw new \Exception("No existe el canal ".$request->url_canal);
 	   				}
 
 	   				$cchannel = ContenidoCanal::where('codigo_modulo', Modulo::getModule('calendar'))->where('codigo_recurso_modulo', $event->codigo_evento)->first();
@@ -245,7 +249,7 @@ class EventoController extends Controller {
 	   				$cchannel->save();
 	   			}
 
-				switch (Input::get('action')) {
+				switch ($request->has('action')) {
 					case 'schedule-mentoring':
 						$message = Evento::scheduleMentoring($event);
 						break;
@@ -255,15 +259,15 @@ class EventoController extends Controller {
 					case 'edit-event':
 						$event->fill($data);
 						// Date start event
-						if(Input::has('fecha_evento')) {
-							list($date, $time) = explode(' ', Input::get('fecha_evento'));
+						if($request->has('fecha_evento') && !empty($request->fecha_evento)) {
+							list($date, $time) = explode(' ', $request->fecha_evento);
 				   			$event->fecha_evento = $date;
 							$event->hora_inicio_evento = $time;
 						}
 
 			   			// Date end event
-						if(Input::has('fecha_fin_evento')) {
-							list($date, $time) = explode(' ', Input::get('fecha_fin_evento'));
+						if($request->has('fecha_fin_evento') && !empty($request->fecha_fin_evento)) {
+							list($date, $time) = explode(' ', $request->fecha_fin_evento);
 				   			$event->fecha_fin_evento = $date;
 							$event->hora_fin_evento = $time;
 						}
@@ -275,11 +279,11 @@ class EventoController extends Controller {
 
 						// Commit Transaction
 						DB::commit();
-						return Response::json($response);
+						return response()->json($response);
 						break;
 					case 'wall':
 						// get reference to wall entry
-						$muro = Muro::find(Input::get('codigo_muro'));
+						$muro = Muro::find($request->codigo_muro);
 						if(!$muro instanceof Muro) {
 							throw new \Exception("Error actualizando post muro");
 						}
@@ -297,7 +301,7 @@ class EventoController extends Controller {
 
 						// Commit Transaction
 						DB::commit();
-						return Response::json($response);
+						return response()->json($response);
 						break;
 					default:
 						$message = Evento::updateEvent($event);
@@ -312,38 +316,39 @@ class EventoController extends Controller {
 
 						// Commit Transaction
 						DB::commit();
-						return Response::json($response);
+						return response()->json($response);
 				}
 
 				// Commit Transaction
 				DB::commit();
-				return Response::json(['success' => true, 'message' => $message]);
+				return response()->json(['success' => true, 'message' => $message]);
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error(sprintf('%s:%s', 'EventoController:update', $e->getMessage()));
-				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 	/**
 	 * Remove the specified resource from storage.
 	 *
+	 * @param  Request  $request
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_evento) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_evento || !is_numeric($codigo_evento)) {
-				App::abort(403);
+				abort(403);
 			}
 			$event = Evento::find($codigo_evento);
 			if(!$event instanceof Evento) {
-				App::abort(404);
+				abort(404);
 			}
 			// Validate user update event
 			if(Auth::user()->codigo_usuario == $event->codigo_usuario) {
@@ -358,15 +363,15 @@ class EventoController extends Controller {
 						->update(['codigo_estado' => Estado::getState('removed')]);
 
 					DB::commit();
-					return Response::json(array('success' => true));
+					return response()->json(array('success' => true));
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return response()->json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			App::abort(403);
+			abort(403);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 }

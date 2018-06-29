@@ -448,26 +448,22 @@
 							<div class="bottom-item-list content-bottom-item-roster">
 								<ul class="inline-list-grid align-center">
 									<li>
-										<ul class="social-box-icons">
+										<ul class="social-box-icons text-xmd gray-base-text">
 											<li>
 												<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 													<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
 												</a>
 											</li>
-											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li><span class="vertical-separator">&bull;</span></li>
 											<li>
-												<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+												<span>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 											</li>
-											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li><span class="vertical-separator">&bull;</span></li>
 											<li>
-												<span class="text-sm">
-													<span class="gray-light-text is-hovered">
-														<a href="#" class="show-participants-program-list" title="Participantes">
-															<i class="mdi mdi-account-multiple mdi-24 vbottom gray-light is-hovered"></i>
-															<span class="gray-base-text is-hovered"><%- contador_inscritos %> participantes </span>
-														</a>
-													</span>
-												</span>
+												<a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
+													<i class="mdi mdi-account-multiple mdi-24 vcenter is-hovered"></i>
+													<%- contador_inscritos %> participantes
+												</a>
 											</li>
 										</ul>
 									</li>
@@ -478,7 +474,7 @@
 												<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
 												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
-													<i class="mdi mdi-login vtop icon-btn"></i>
+													<i class="mdi mdi-login icon-btn"></i>
 													{{ transtp('programs.apply') }}
 												</a>
 											<% } %>

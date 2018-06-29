@@ -5,10 +5,10 @@
 			<div class="small-12 columns">
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 					<div class="panel-content with-title content-detail-survey">
-						<div class="title-panel">
+						<div class="title-panel" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
 							<div class="row collapse">
 								<div class="columns mobile-8">
-									<ul class="inline-list-grid align-center no-spacing white-text" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
+									<ul class="inline-list-grid align-center no-spacing white-text">
 										<li class="short-col"><i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i></li>
 										<li><h4 class="bold-header clean-header"><%- nombre_encuesta %></h4></li>
 									</ul>
