@@ -17,7 +17,7 @@ class TemaCursoController extends Controller {
 	 * @return Response
 	 */
 	public function index()
-	{dd('entra');
+	{
 		if(Input::has('course'))
 		{
 			$course = Curso::getCourseUrl(Input::get('course'));

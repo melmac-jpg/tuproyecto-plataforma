@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use App, Log;
+use Log;
 
 class SectorEconomicoPersona extends Model
 {
@@ -29,12 +29,12 @@ class SectorEconomicoPersona extends Model
 		$query->join('core.sector_economico', 'sector_economico_persona.codigo_sector_economico', '=', 'sector_economico.codigo_sector_economico');
 		$query->where('sector_economico_persona.codigo_estado', '=', Estado::getState('active'));
 
-		if(Input::has('codigo_persona')) {
+		if(isset($filters['codigo_persona']) && !empty($filters['codigo_persona'])) {
 
 			// Decrypt src-params
 			list($codigo_persona) = TuProyecto::decryptSrcParams($filters['codigo_persona']);
 			if(!$codigo_persona || !is_numeric($codigo_persona)) {
-				App::abort(403);
+				abort(403);
 			}
 			$query->where('sector_economico_persona.codigo_persona', '=', $codigo_persona);
 
