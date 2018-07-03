@@ -83,9 +83,10 @@
 
 			<div class="tablet-6 columns">
 				<label for="resumen_producto">Descripción Detallada</label>
-				<div class="textarea-post-discussion">
-					<textarea name="descripcion_producto" rows="2" placeholder="Descripción" pattern="max_char_textarea" class="wysiwyg-single-without-link"></textarea>
-				</div>
+				<section id="form-product-editor">
+					{{-- Render component pulse-editor --}}
+					<input type="hidden" name="descripcion_producto">
+				</section>
 			</div>
 		</div>
 

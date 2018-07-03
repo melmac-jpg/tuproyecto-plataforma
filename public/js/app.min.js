@@ -40817,14 +40817,14 @@ app || (app = {});
 		*/
 		render: function(){
 
-			var attributes = {};
+			var _this = this,
+                attributes = {};
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
 			this.$formCreate = this.$('#form-create-product');
 			this.$galleryEdit = this.$('#product-gallery-edit');
-			this.$wysiwygCreate = this.$('.wysiwyg-single-without-link');
 
 			if( this.model.changed.codigo_producto !== undefined ){
 				// instance gallery view
@@ -40844,8 +40844,22 @@ app || (app = {});
 
 			this.gallery.reset();
 
-			// trigger wysiwyg
-			this.wysiwygTrigger();
+            // React component simple-editor
+            ReactDOM.render(React.createElement(SimpleEditor, {
+                content: _this.model,
+                formCreate: _this.$formCreate,
+                value: _this.model.get('descripcion_producto'),
+                name: "descripcion_producto",
+                options: {
+                    placeholder: 'Descripción',
+                    toolbar: [
+                        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                        ['para', ['ul', 'ol', 'paragraph', 'height']],
+                        ['insert', ['link']]
+                    ]
+                }
+            }, null), document.getElementById('form-product-editor'));
+
 			this.renderMainImage();
 		},
 
@@ -40978,14 +40992,6 @@ app || (app = {});
 					}
 				})(this.configAlert, resp, this.$formCreate)
 			});
-		},
-
-		/**
-		* Trigger wysiwyg
-		*/
-		wysiwygTrigger:  function () {
-
-			window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygCreate);
 		},
 
 		/**
