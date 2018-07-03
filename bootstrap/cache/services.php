@@ -23,29 +23,30 @@
     19 => 'Illuminate\\Translation\\TranslationServiceProvider',
     20 => 'Illuminate\\Validation\\ValidationServiceProvider',
     21 => 'Illuminate\\View\\ViewServiceProvider',
-    22 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    23 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    24 => 'Intervention\\Image\\ImageServiceProvider',
-    25 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    26 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
-    27 => 'Laravel\\Cashier\\CashierServiceProvider',
-    28 => 'Collective\\Html\\HtmlServiceProvider',
-    29 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    22 => 'Intervention\\Image\\ImageServiceProvider',
+    23 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    24 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    25 => 'Laravel\\Cashier\\CashierServiceProvider',
+    26 => 'Collective\\Html\\HtmlServiceProvider',
+    27 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    28 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    29 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     30 => 'App\\Providers\\AppServiceProvider',
     31 => 'App\\Providers\\AuthServiceProvider',
     32 => 'App\\Providers\\EventServiceProvider',
     33 => 'App\\Providers\\RouteServiceProvider',
-    34 => 'App\\Providers\\ValidationServiceProvider',
-    35 => 'App\\Providers\\PdfServiceProvider',
-    36 => 'Collective\\Html\\HtmlServiceProvider',
-    37 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    38 => 'Intervention\\Image\\ImageServiceProvider',
-    39 => 'Lord\\Laroute\\LarouteServiceProvider',
-    40 => 'Aws\\Laravel\\AwsServiceProvider',
-    41 => 'Zizaco\\Entrust\\EntrustServiceProvider',
-    42 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    43 => 'Laravel\\Cashier\\CashierServiceProvider',
-    44 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    34 => 'App\\Providers\\PasswordResetServiceProvider',
+    35 => 'App\\Providers\\ValidationServiceProvider',
+    36 => 'App\\Providers\\PdfServiceProvider',
+    37 => 'Collective\\Html\\HtmlServiceProvider',
+    38 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    39 => 'Intervention\\Image\\ImageServiceProvider',
+    40 => 'Lord\\Laroute\\LarouteServiceProvider',
+    41 => 'Aws\\Laravel\\AwsServiceProvider',
+    42 => 'Zizaco\\Entrust\\EntrustServiceProvider',
+    43 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    44 => 'Laravel\\Cashier\\CashierServiceProvider',
+    45 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'eager' => 
   array (
@@ -59,11 +60,11 @@
     7 => 'Illuminate\\Pagination\\PaginationServiceProvider',
     8 => 'Illuminate\\Session\\SessionServiceProvider',
     9 => 'Illuminate\\View\\ViewServiceProvider',
-    10 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    11 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    12 => 'Intervention\\Image\\ImageServiceProvider',
-    13 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    14 => 'Laravel\\Cashier\\CashierServiceProvider',
+    10 => 'Intervention\\Image\\ImageServiceProvider',
+    11 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    12 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    13 => 'Laravel\\Cashier\\CashierServiceProvider',
+    14 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
     15 => 'App\\Providers\\AppServiceProvider',
     16 => 'App\\Providers\\AuthServiceProvider',
     17 => 'App\\Providers\\EventServiceProvider',
@@ -169,8 +170,8 @@
     'queue.connection' => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     'redis' => 'Illuminate\\Redis\\RedisServiceProvider',
     'redis.connection' => 'Illuminate\\Redis\\RedisServiceProvider',
-    'auth.password' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
-    'auth.password.broker' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
+    'auth.password' => 'App\\Providers\\PasswordResetServiceProvider',
+    'auth.password.broker' => 'App\\Providers\\PasswordResetServiceProvider',
     'translator' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'translation.loader' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
@@ -221,13 +222,16 @@
     'Illuminate\\Validation\\ValidationServiceProvider' => 
     array (
     ),
-    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
-    array (
-    ),
     'Collective\\Html\\HtmlServiceProvider' => 
     array (
     ),
     'Laravel\\Socialite\\SocialiteServiceProvider' => 
+    array (
+    ),
+    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
+    array (
+    ),
+    'App\\Providers\\PasswordResetServiceProvider' => 
     array (
     ),
     'Aws\\Laravel\\AwsServiceProvider' => 

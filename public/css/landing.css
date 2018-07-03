@@ -30197,7 +30197,7 @@ button, .button {
   /* line 200, ../../resources/assets/sass/material/module/_buttons.scss */
   button .icon-btn, .button .icon-btn {
     vertical-align: middle;
-    font-size: 1.4em;
+    font-size: 1.2em;
     margin-right: 0.3125rem; }
   /* line 209, ../../resources/assets/sass/material/module/_buttons.scss */
   button.close-reveal-modal, .reveal-modal-form button.close-reveal-modal, .note-modal-content button.close, .button.close-reveal-modal, .note-modal-content .button.close {
@@ -48668,10 +48668,10 @@ ul.social-box-icons {
   /* line 1456, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.social-box-icons > li {
     display: inline-block;
-    vertical-align: top; }
+    vertical-align: middle; }
     /* line 1460, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.social-box-icons > li:not(:first-child) {
-      margin-left: 0.625rem; }
+      margin-left: 0.375rem; }
     /* line 1464, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.social-box-icons > li a {
       display: inline-block;
@@ -49422,14 +49422,10 @@ form select {
   form select:focus {
     outline: none; }
 <<<<<<< HEAD
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
-<<<<<<< HEAD
   /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 05e07b57612e0fbb48225a6f3daab5d3d32b8037
->>>>>>> 40e5ee751c68c03f8e0570dddc9a4c4aeb8abf59
+>>>>>>> dc07bf7eed44c96bef8a7cde9b024c75b91e2713
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49440,14 +49436,10 @@ form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
-<<<<<<< HEAD
   /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 05e07b57612e0fbb48225a6f3daab5d3d32b8037
->>>>>>> 40e5ee751c68c03f8e0570dddc9a4c4aeb8abf59
+>>>>>>> dc07bf7eed44c96bef8a7cde9b024c75b91e2713
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49458,14 +49450,10 @@ form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
-<<<<<<< HEAD
   /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 05e07b57612e0fbb48225a6f3daab5d3d32b8037
->>>>>>> 40e5ee751c68c03f8e0570dddc9a4c4aeb8abf59
+>>>>>>> dc07bf7eed44c96bef8a7cde9b024c75b91e2713
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49476,14 +49464,10 @@ form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
-<<<<<<< HEAD
   /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 05e07b57612e0fbb48225a6f3daab5d3d32b8037
->>>>>>> 40e5ee751c68c03f8e0570dddc9a4c4aeb8abf59
+>>>>>>> dc07bf7eed44c96bef8a7cde9b024c75b91e2713
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54124,14 +54108,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
 <<<<<<< HEAD
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
-<<<<<<< HEAD
     /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> 05e07b57612e0fbb48225a6f3daab5d3d32b8037
->>>>>>> 40e5ee751c68c03f8e0570dddc9a4c4aeb8abf59
+>>>>>>> dc07bf7eed44c96bef8a7cde9b024c75b91e2713
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 

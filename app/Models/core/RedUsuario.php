@@ -198,12 +198,12 @@ class RedUsuario extends Model
    	{
    		$seg_user = Usuario::find($seg_usuario->codigo_usuario);
         if(!$seg_user instanceof Usuario) {
-			App::abort(403);
+			abort(403);
 		}
 
 		$user = Usuario::find($codigo_usuario);
         if(!$user instanceof Usuario) {
-			App::abort(403);
+			abort(403);
 		}
 
 		$invitation_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();

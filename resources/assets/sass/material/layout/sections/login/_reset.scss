@@ -4,6 +4,11 @@
 %reset-form {
 
 	&#reset-account {
+
+		#reset-account-content {
+			@include margin-item-top;
+		}
+
 		.wrap-icon-reset-account {
 			margin: {
 				bottom: rem-calc(35);
