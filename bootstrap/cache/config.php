@@ -14,7 +14,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'o8ZoWHjxfACoxDZ35ENf2yIt6B6yjSPz',
+    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -183,7 +183,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'array',
+    'default' => 'redis',
     'stores' => 
     array (
       'apc' => 
@@ -203,7 +203,7 @@
       'file' => 
       array (
         'driver' => 'file',
-        'path' => '/opt/lampp/htdocs/plataforma/storage/framework/cache',
+        'path' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/cache',
       ),
       'memcached' => 
       array (
@@ -244,7 +244,7 @@
       'sqlite' => 
       array (
         'driver' => 'sqlite',
-        'database' => '/opt/lampp/htdocs/plataforma/storage/database.sqlite',
+        'database' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/database.sqlite',
         'prefix' => '',
       ),
       'mysql' => 
@@ -312,10 +312,10 @@
     'orientation' => 'portrait',
     'defines' => 
     array (
-      'DOMPDF_FONT_DIR' => '/opt/lampp/htdocs/plataforma/storage/fonts/',
-      'DOMPDF_FONT_CACHE' => '/opt/lampp/htdocs/plataforma/storage/fonts/',
-      'DOMPDF_TEMP_DIR' => '/opt/lampp/htdocs/plataforma/storage/temp/',
-      'DOMPDF_CHROOT' => '/opt/lampp/htdocs/plataforma',
+      'DOMPDF_FONT_DIR' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/fonts/',
+      'DOMPDF_FONT_CACHE' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/fonts/',
+      'DOMPDF_TEMP_DIR' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/temp/',
+      'DOMPDF_CHROOT' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma',
       'DOMPDF_UNICODE_ENABLED' => true,
       'DOMPDF_ENABLE_FONT_SUBSETTING' => false,
       'DOMPDF_PDF_BACKEND' => 'CPDF',
@@ -360,7 +360,7 @@
       'local' => 
       array (
         'driver' => 'local',
-        'root' => '/opt/lampp/htdocs/plataforma/storage/app',
+        'root' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/app',
       ),
       'ftp' => 
       array (
@@ -406,13 +406,13 @@
   ),
   'mail' => 
   array (
-    'driver' => 'log',
+    'driver' => 'ses',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
     array (
-      'address' => 'hello@example.com',
-      'name' => 'Example',
+      'address' => 'info@tuproyecto.com',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -423,7 +423,7 @@
       'theme' => 'default',
       'paths' => 
       array (
-        0 => '/opt/lampp/htdocs/plataforma/resources/views/vendor/mail',
+        0 => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/resources/views/vendor/mail',
       ),
     ),
   ),
@@ -501,15 +501,15 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => NULL,
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (
       'model' => 'App\\Usuario',
-      'key' => NULL,
-      'secret' => NULL,
+      'key' => 'pk_test_PusmBBxmdVmMBWs42wQvDa2q',
+      'secret' => 'sk_test_QppK8z53FGHgPxlYfYUZKMnO',
     ),
     'twitter' => 
     array (
@@ -536,7 +536,7 @@
     'lifetime' => 1440,
     'expire_on_close' => false,
     'encrypt' => false,
-    'files' => '/opt/lampp/htdocs/plataforma/storage/framework/sessions',
+    'files' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/sessions',
     'connection' => 'pgsql',
     'table' => 'bita.sessions',
     'lottery' => 
@@ -609,8 +609,8 @@
   array (
     'paths' => 
     array (
-      0 => '/opt/lampp/htdocs/plataforma/resources/views',
+      0 => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/resources/views',
     ),
-    'compiled' => '/opt/lampp/htdocs/plataforma/storage/framework/views',
+    'compiled' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/views',
   ),
 );

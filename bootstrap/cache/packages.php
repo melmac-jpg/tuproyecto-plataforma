@@ -1,4 +1,26 @@
 <?php return array (
+  'intervention/image' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Intervention\\Image\\ImageServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Image' => 'Intervention\\Image\\Facades\\Image',
+    ),
+  ),
+  'artisaninweb/laravel-soap' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
+    ),
+  ),
   'barryvdh/laravel-dompdf' => 
   array (
     'providers' => 
@@ -29,28 +51,6 @@
       'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
-  'intervention/image' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Image' => 'Intervention\\Image\\Facades\\Image',
-    ),
-  ),
-  'artisaninweb/laravel-soap' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
-    ),
-  ),
   'laravel/socialite' => 
   array (
     'providers' => 
@@ -62,11 +62,12 @@
       'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
     ),
   ),
-  'nesbot/carbon' => 
+  'jenssegers/mongodb' => 
   array (
     'providers' => 
     array (
-      0 => 'Carbon\\Laravel\\ServiceProvider',
+      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     ),
   ),
 );
