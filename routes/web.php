@@ -79,8 +79,8 @@ Route::group(['middleware' => 'auth'], function()
 			// Evaluation
 			Route::group(['prefix' => 'evaluacion', 'as' => 'evaluacion.'], function()
 			{
-				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index','store']]);
 				Route::get('mentor/create/{user}', ['as' => 'mentor.create', 'uses' => 'EvaluacionAsesoriaController@create']);
+				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index', 'store']]);
 			});
 		});
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show','store']]);
@@ -264,12 +264,6 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
-
-	// Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
-	// Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	// Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	// Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	// Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso', 'as' => 'curso.'], function()
