@@ -46,17 +46,18 @@
       23 => 'App\\Providers\\AuthServiceProvider',
       24 => 'App\\Providers\\EventServiceProvider',
       25 => 'App\\Providers\\RouteServiceProvider',
-      26 => 'App\\Providers\\ValidationServiceProvider',
-      27 => 'App\\Providers\\PdfServiceProvider',
-      28 => 'Collective\\Html\\HtmlServiceProvider',
-      29 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-      30 => 'Intervention\\Image\\ImageServiceProvider',
-      31 => 'Lord\\Laroute\\LarouteServiceProvider',
-      32 => 'Aws\\Laravel\\AwsServiceProvider',
-      33 => 'Zizaco\\Entrust\\EntrustServiceProvider',
-      34 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      35 => 'Laravel\\Cashier\\CashierServiceProvider',
-      36 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      26 => 'App\\Providers\\PasswordResetServiceProvider',
+      27 => 'App\\Providers\\ValidationServiceProvider',
+      28 => 'App\\Providers\\PdfServiceProvider',
+      29 => 'Collective\\Html\\HtmlServiceProvider',
+      30 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+      31 => 'Intervention\\Image\\ImageServiceProvider',
+      32 => 'Lord\\Laroute\\LarouteServiceProvider',
+      33 => 'Aws\\Laravel\\AwsServiceProvider',
+      34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
+      35 => 'Barryvdh\\DomPDF\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -410,14 +411,21 @@
     'port' => '587',
     'from' => 
     array (
-      'address' => 'info@tuproyecto.com',
-      'name' => 'TuProyecto',
+      'address' => 'hello@example.com',
+      'name' => 'Example',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
     'password' => 'Tupr0y3ct0!.co13',
     'sendmail' => '/usr/sbin/sendmail -bs',
-    'pretend' => true,
+    'markdown' => 
+    array (
+      'theme' => 'default',
+      'paths' => 
+      array (
+        0 => '/opt/lampp/htdocs/plataforma/resources/views/vendor/mail',
+      ),
+    ),
   ),
   'queue' => 
   array (
@@ -495,7 +503,7 @@
     array (
       'key' => NULL,
       'secret' => NULL,
-      'region' => 'us-east-1',
+      'region' => NULL,
     ),
     'stripe' => 
     array (

@@ -66893,13 +66893,24 @@ ul.format-countdown > li {
 #remind-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 
-/* line 7, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+#reset-account.wrapper-signin #reset-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+    #reset-account.wrapper-signin #reset-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+    #reset-account.wrapper-signin #reset-account-content {
+      margin-top: 1.25rem; } }
+/* line 12, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .wrap-icon-reset-account {
   margin-bottom: 2.1875rem; }
-/* line 13, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 18, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .description-info {
   margin-bottom: 1.875rem; }
-/* line 19, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 24, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .reset-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66953,10 +66964,10 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 28, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 33, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .notice-box-tp {
   margin-top: 0.9375rem; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 39, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 
