@@ -34,7 +34,6 @@ Route::post('password/reset', 'Auth\ResetPasswordController@reset');
 */
 Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 {
-	Route::get('exist', ['as' => 'valid.exist', 'uses' => 'Auth\RegisterController@validateEmail']);
 	/*
 	| Used to start session social with Twitter, Linkedin and Facebook
 	*/

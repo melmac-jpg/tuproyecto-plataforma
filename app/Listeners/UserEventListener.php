@@ -53,6 +53,9 @@ class UserEventListener
                 session(['_acceptance_terms' => true]);
             }
 
+            // Log activity
+            // activity()->causedBy($user)->log('Login successful');
+
             // CheckUser on Broadcast
             event(new CheckUser($user));
 
