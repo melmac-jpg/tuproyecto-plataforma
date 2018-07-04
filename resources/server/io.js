@@ -1,4 +1,4 @@
-// file: resources/server/io.mjs
+// file: resources/server/io.js
 // require dependencies for realtime
 import { parseCookies } from '../assets/js/helpers/misc';
 import Server from 'socket.io';

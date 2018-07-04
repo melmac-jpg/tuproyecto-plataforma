@@ -139,7 +139,7 @@ export default function (io, sessionStore) {
                                     getUserFromHS( client.handshake, (err, user) => {
                                         if(err) { console.error('Error getting user from getUserFromHS::', err); }
 
-                                        console.log( 'send socket::', client );
+                                        // console.log( 'send socket::', client );
         								notifyio.to(host).connected[ioUsers[user.cod]].emit(`${channel}:${message.event}`, paramNotify);
 
     									if(user) {
