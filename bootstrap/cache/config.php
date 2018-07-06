@@ -417,7 +417,7 @@
   ),
   'mail' => 
   array (
-    'driver' => 'ses',
+    'driver' => 'log',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
