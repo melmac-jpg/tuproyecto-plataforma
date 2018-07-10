@@ -56,6 +56,7 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/dropdown.js',
 		 	libsPath +'/Materialize/js/character_counter.js',
 		 	libsPath +'/Materialize/js/forms.js',
+		 	libsPath +'/Materialize/js/collapsible.js',
 			libsPath +'/foundation/js/foundation/foundation.js',
 		 	libsPath +'/foundation/js/foundation/foundation.abide.js',
 		 	libsPath +'/foundation/js/foundation/foundation.accordion.js',
