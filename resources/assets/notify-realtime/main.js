@@ -60,8 +60,6 @@ ioNotify.on('connect',() => {
 ioNotify.on("notification-channel:App\\Events\\Notification", message => {
     // increase the power everytime we load test route
 
-    // console.log( 'notificación enviada::', message );
-
     sendNotification(message);
 });
 
@@ -151,7 +149,7 @@ function sendNotification(msgAttr) {
 		});
 
 		notifyEl.onshow = () => {
-			setTimeout(() => { notifyEl.close(); }, 10000);
+			// setTimeout(() => { notifyEl.close(); }, 10000);
 		}
 
 		notifyEl.onclick = () => {

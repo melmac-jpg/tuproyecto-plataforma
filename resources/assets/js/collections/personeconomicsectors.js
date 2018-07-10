@@ -12,7 +12,7 @@ app || (app = {});
     app.PersonEconomicSectorList = Backbone.Collection.extend({
 
         url: function () {
-            return window.Misc.urlFull( Route.route('economicos.index') );
+            return window.Misc.urlFull( Route.route('usuario.economicos.index') );
         },
         model: app.PersonEconomicSectorModel,
 

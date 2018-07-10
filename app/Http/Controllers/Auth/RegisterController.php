@@ -81,35 +81,4 @@ class RegisterController extends Controller
             'password' => bcrypt($data['password']),
         ]);
     }
-
-    /**
-     * Validation email registration
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function validateEmail()
-    {
-        dd('validateEmail');
-        // if (Request::ajax()) {
-        //     try {
-        //         if(Input::has('correo_electronico'))
-        //         {
-        //             $user = Usuario::getUserMail(Input::get('correo_electronico'));
-        //             if($user instanceof Usuario) {
-        //                 $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
-        //                 if($userInstitution instanceof UsuarioInstitucion){
-        //                     return Response::json(['success' => true, 'isvalid' => true, 'isjoin' => true, 'labelbtn' => trans('app.login')]);
-        //                 }
-        //                 return Response::json(['success' => true, 'isvalid' => true, 'isjoin' => false, 'message' => trans('user.join.login'), 'labelbtn' => trans('app.login.join')]);
-        //             }
-        //             return Response::json(['success' => true, 'isvalid' => false, 'labelbtn' => trans('app.login')]);
-        //         }
-        //         return Response::json(['success' => true, 'isvalid' => false, 'labelbtn' => trans('app.login')]);
-        //     }catch(\Exception $e){
-        //         Log::error($e->getMessage());
-        //         return Response::json(['success' => false, 'errors' => trans('app.exception'), 'labelbtn' => trans('app.login')]);
-        //     }
-        // }
-        // abort(404);
-    }
 }

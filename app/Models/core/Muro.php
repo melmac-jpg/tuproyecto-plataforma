@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use DB, Input, Auth, Validator, URL, Lang, Log;
+use DB, Auth, Validator, URL, Lang, Log;
 
 use TuProyecto, SendEmail;
 
@@ -95,8 +95,9 @@ class Muro extends Model {
 
 	/**
 	 * Search posts wall.
+	 * @param {array} $filters
 	 */
-   	public static function search()
+   	public static function search(array $filters = [])
    	{
         $query = Muro::query();
 		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
@@ -211,38 +212,37 @@ class Muro extends Model {
 
 		// Dynamic Filters
      	// Get posts wall (all, institution, friends, important, user). Default option 'all'
-		if (Input::has('wall')) {
-			switch (Input::get('wall')) {
+		if (isset($filters['wall']) && !empty($filters['wall'])) {
+			switch ($filters['wall']) {
 				case 'user':
 					// Decrypt src-params
-					if(!Input::has('srcparams-user')){
-						App::abort(403);
+					if(isset($filters['srcparams-user']) && !empty($filters['srcparams-user'])){
+						list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['srcparams-user']);
+						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+							abort(403);
+						}
+						$query->whereRaw('(muro.codigo_usuario = '.$codigo_usuario.' OR ((muro.codigo_modulo = '.Modulo::getModule('users').'  AND muro.codigo_recurso_modulo = '.$codigo_usuario.')))');
 					}
-
-					list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
-					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-						App::abort(403);
-					}
-         			$query->whereRaw('(muro.codigo_usuario = '.$codigo_usuario.' OR ((muro.codigo_modulo = '.Modulo::getModule('users').'  AND muro.codigo_recurso_modulo = '.$codigo_usuario.')))');
-			        break;
+					abort(403);
+			    break;
 			}
         }
 
         // filter by content
-        if (Input::has('filter_content')) {
-        	$query->whereIn('muro.codigo_modulo', explode(',', Input::get('filter_content')));
+        if (isset($filters['filter_content']) && !empty($filters['filter_content'])) {
+        	$query->whereIn('muro.codigo_modulo', explode(',', $filters['filter_content']));
         }
 
         // Get filter posts wall
-		if (Input::has('filter')) {
-         	$query->where('muro.texto_muro', 'ilike', '%'.Input::get('filter').'%');
+		if (isset($filters['filter']) && !empty($filters['filter'])) {
+         	$query->where('muro.texto_muro', 'ilike', '%'.$filters['filter'].'%');
 		}
 
 		// Filter channel
-		if (Input::has('url_canal')) {
+		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
 			$query->join('core.canal', 'muro.codigo_canal', '=', 'canal.codigo_canal');
 			$query->where('canal.codigo_institucion', RegistroSesion::getInstitution());
-			$query->where('canal.url_canal', Input::get('url_canal'));
+			$query->where('canal.url_canal', $filters['url_canal']);
 		}else{
 			$query->whereNull('muro.codigo_canal');
 		}
@@ -257,7 +257,7 @@ class Muro extends Model {
    		$query->orderBy('muro.hora_muro','desc');
 
    		// Get posts
-   		$posts = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+   		$posts = $query->skip($filters['offset'])->take($filters['limit'])->get();
 
 		$data = array();
 		if(count($posts) > 0) {

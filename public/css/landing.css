@@ -30282,7 +30282,7 @@ button, .button {
   /* line 200, ../../resources/assets/sass/material/module/_buttons.scss */
   button .icon-btn, .button .icon-btn {
     vertical-align: middle;
-    font-size: 1.4em;
+    font-size: 1.2em;
     margin-right: 0.3125rem; }
   /* line 209, ../../resources/assets/sass/material/module/_buttons.scss */
   button.close-reveal-modal, .reveal-modal-form button.close-reveal-modal, .note-modal-content button.close, .button.close-reveal-modal, .note-modal-content .button.close {
@@ -48753,10 +48753,10 @@ ul.social-box-icons {
   /* line 1456, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.social-box-icons > li {
     display: inline-block;
-    vertical-align: top; }
+    vertical-align: middle; }
     /* line 1460, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.social-box-icons > li:not(:first-child) {
-      margin-left: 0.625rem; }
+      margin-left: 0.375rem; }
     /* line 1464, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.social-box-icons > li a {
       display: inline-block;
@@ -53994,76 +53994,78 @@ ul.format-countdown > li {
         .content-notifications ul.notifications-list > li .item-notify .description-item-notify {
           line-height: normal;
           margin-bottom: 0.1875rem;
-          word-break: break-word; }
-          /* line 761, ../../resources/assets/sass/material/base/_global.scss */
+          word-break: break-word;
+          overflow: hidden;
+          max-height: 36px; }
+          /* line 763, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .description-item-notify p {
             margin-bottom: 0; }
-        /* line 769, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 771, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify > li:not(:last-child) {
           padding-right: 0.625rem !important; }
-        /* line 774, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 776, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify .image-item-notify {
           width: 100%;
           height: auto;
           min-width: 3.125rem; }
-        /* line 783, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 785, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.sub-items-notification > li:not(:first-of-type) {
           margin-left: 0.3125rem; }
-        /* line 791, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 793, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify {
           display: block;
           padding: 0 0.9375rem 0 0 !important;
           margin: 0 !important; }
-          /* line 796, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 798, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:hover, .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:focus {
             text-decoration: none; }
-  /* line 804, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 806, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication, .content-notifications .settings-bottom-notificication {
     position: absolute;
     width: 100%;
     margin: 0;
     padding: 0 0.625rem; }
-    /* line 810, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 812, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li, .content-notifications .settings-bottom-notificication li {
       list-style: outside none none;
       width: 100%;
       line-height: 1; }
-      /* line 815, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 817, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-bottom-notificication li a {
         display: inline-block;
         padding: 0 !important;
         height: auto !important;
         text-transform: none; }
-        /* line 821, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 823, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-bottom-notificication li a:hover {
           text-decoration: underline !important;
           border-bottom: none !important; }
-  /* line 829, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 831, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication {
     top: 0px;
     height: 1.875rem !important;
     border-bottom: 1px solid #DDDDDD; }
-    /* line 834, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 836, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li {
       height: 100%; }
-      /* line 836, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 838, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a {
         line-height: 1.8125rem !important; }
-  /* line 841, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 843, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-bottom-notificication {
     bottom: 0px;
     height: 1.875rem !important; }
-    /* line 846, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 848, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-bottom-notificication li {
       height: 100%; }
-      /* line 848, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 850, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-bottom-notificication li a {
         line-height: 1.8125rem !important; }
 
-/* line 858, ../../resources/assets/sass/material/base/_global.scss */
+/* line 860, ../../resources/assets/sass/material/base/_global.scss */
 .preloader-shape {
   width: 100%; }
-  /* line 861, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 863, ../../resources/assets/sass/material/base/_global.scss */
   .preloader-shape > svg {
     width: 100%; }
 
@@ -68671,17 +68673,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       height: auto; }
       /* line 129, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img.tools {
-        width: 218px; }
+        width: 218px;
+        margin-top: -7px; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
         /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img {
           width: 120px;
           height: auto;
           margin-bottom: 1.25rem; }
-          /* line 138, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+          /* line 139, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
           #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img.tools {
-            width: 128px;
-            margin-top: -16px; } }
+            width: 128px; } }
     @media only screen and (min-width: 64.0625em) {
       /* line 146, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover {
@@ -79125,35 +79127,32 @@ ul.drop-opt-create, ul.drop-opt-md {
   * General styles
   * =========================
   */ }
-  /* line 13, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-  #wrapper-land.wrapper-copo #main-land {
-    z-index: -1; }
-    /* line 16, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-    #wrapper-land.wrapper-copo #main-land .section-title {
-      color: #7F3C73;
-      font-weight: 700; }
-    /* line 21, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-    #wrapper-land.wrapper-copo #main-land .section-subtitle {
-      color: #727272;
-      font-weight: 700;
-      position: relative;
-      margin-bottom: 1.375rem;
-      padding-bottom: 1.375rem; }
-      /* line 28, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-      #wrapper-land.wrapper-copo #main-land .section-subtitle:after {
-        position: absolute;
-        content: '';
-        height: 2px;
-        background-color: #CCCCCC;
-        width: 50px;
-        bottom: 0;
-        left: 50%;
-        margin-left: -25px; }
-    /* line 40, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-    #wrapper-land.wrapper-copo #main-land .section-header-text {
-      font-size: 0.875rem; }
-    /* line 44, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
-    #wrapper-land.wrapper-copo #main-land .section-header-text {
-      color: #727272; }
+  /* line 15, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
+  #wrapper-land.wrapper-copo #main-land .section-title {
+    color: #7F3C73;
+    font-weight: 700; }
+  /* line 20, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
+  #wrapper-land.wrapper-copo #main-land .section-subtitle {
+    color: #727272;
+    font-weight: 700;
+    position: relative;
+    margin-bottom: 1.375rem;
+    padding-bottom: 1.375rem; }
+    /* line 27, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
+    #wrapper-land.wrapper-copo #main-land .section-subtitle:after {
+      position: absolute;
+      content: '';
+      height: 2px;
+      background-color: #CCCCCC;
+      width: 50px;
+      bottom: 0;
+      left: 50%;
+      margin-left: -25px; }
+  /* line 39, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
+  #wrapper-land.wrapper-copo #main-land .section-header-text {
+    font-size: 0.875rem; }
+  /* line 43, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
+  #wrapper-land.wrapper-copo #main-land .section-header-text {
+    color: #727272; }
 
 /*# sourceMappingURL=landing.css.map */

@@ -18,7 +18,7 @@ return [
     'sent' => 'Hemos enviado por correo electrónico el enlace para restablecer contraseña!',
     'token' => 'Este token de restablecimiento de contraseña no es válido.',
     'user' => "No podemos encontrar un usuario con ese e-mail.",
-   
+
     'mail.subject' => 'Restablecer contraseña',
     'mail.body' => 'Recientemente, alguien solicitó cambiar la contraseña de tu cuenta. Si fuiste tú, haz clic en el siguiente enlace para definir una nueva contraseña.',
     'mail.view' => 'Restaurar contraseña',

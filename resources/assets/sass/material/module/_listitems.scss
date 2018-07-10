@@ -1455,10 +1455,10 @@ ul.list-circles-entrepreneurship {
 
 	> li {
 		display: inline-block;
-		vertical-align: top;
+		vertical-align: middle;
 
 		&:not(:first-child) {
-			margin-left: rem-calc(10);
+			margin-left: rem-calc(6);
 		}
 
 		a {

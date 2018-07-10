@@ -47,7 +47,7 @@ app || (app = {});
             this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
- 
+
                 render();
 
                 _this.trigger('afterRender');
@@ -124,10 +124,42 @@ app || (app = {});
 
                 'assistance' : function() {
                     _this.renderViewToEdit('assistance');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('forma_ayuda_mentoria'),
+                        name: "forma_ayuda_mentoria",
+                        options: {
+                            placeholder: 'En qué puedo ayudar',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-mentor-help-editor'));
                 },
 
                 'experience' : function() {
                     _this.renderViewToEdit('experience');
+
+                    // React component simple-editor
+                    ReactDOM.render(React.createElement(SimpleEditor, {
+                        content: _this.model,
+                        formCreate: nameForm,
+                        value: _this.model.get('experiencia_usuario'),
+                        name: "experiencia_usuario",
+                        options: {
+                            placeholder: 'Ingresa tu experiencia',
+                            toolbar: [
+                                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                                ['para', ['ul', 'ol', 'paragraph', 'height']],
+                                ['insert', ['link']]
+                            ]
+                        }
+                    }, null), document.getElementById('form-project-editor'));
                 },
 
                 'expertise' : function() {

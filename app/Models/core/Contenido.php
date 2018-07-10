@@ -204,12 +204,12 @@ class Contenido extends Model {
 			}
 		});
 
-		if(Input::has('category')) {
+		if( Input::has('category') && !empty(Input::get('category')) ) {
 			$category = Input::get('category');
  			$query->whereRaw("trim(lower(url_tipo_contenido)) = trim(lower('$category'))");
  		}
 
- 		if(Input::has('article')) {
+ 		if(Input::has('article') && !empty(Input::get('article'))) {
 			$article = Input::get('article');
  			$query->whereRaw("trim(lower(url_contenido)) = trim(lower('$article'))");
  		}
@@ -219,7 +219,7 @@ class Contenido extends Model {
 		]);
 
  		// Filters
-		switch (Input::get('typeData')) {
+		switch (Input::has('typeData')) {
 		    case 'mostViewed':
      			$query->where(function($query)
 		        {
@@ -246,7 +246,7 @@ class Contenido extends Model {
 		}
 
         // Data
-		switch (Input::get('typeData')) {
+		switch (Input::has('typeData')) {
 		    case 'mostViewed':
      			$data = $query->take(10)->get();
 
@@ -291,7 +291,7 @@ class Contenido extends Model {
 			}
 		}
 
-		switch (Input::get('typeData')) {
+		switch (Input::has('typeData')) {
 		    case 'mostViewed':
      			return $articles;
 		    default:

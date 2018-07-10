@@ -213,11 +213,11 @@ return [
 		'discussion' => [
 			'title' => [
 				'general' => 'una discusión.',
-				'wall' => 'una discusión para una publicación que creaste.',
-				'article' => 'una discusión para un artículo que creaste.',
-				'event' => 'una discusión para un evento que creaste.',
-				'forum' => 'una discusión para un foro que creaste.',
-				'mentoring' => 'una discusión para una mentoría que creaste.',
+				'wall' => 'una discusión para una publicación tuya.',
+				'article' => 'una discusión para un artículo tuyo.',
+				'event' => 'una discusión para un evento tuyo.',
+				'forum' => 'una discusión para un foro tuyo.',
+				'mentoring' => 'una discusión para una mentoría tuya.',
 				'call' => 'una discusión para una convocatoria.',
 				'entity' => 'una discusión para un emprendimiento tuyo.',
 				'marketplace' => 'una discusión para un producto tuyo en marketplace.',
@@ -238,7 +238,10 @@ return [
 		],
 		'discussion_comment' => [
 			'title' => [
-				'general' => 'un comentario de una discusión.'
+				'general' => 'un comentario para una discusión tuya.'
+			],
+			'titleAlt' => [
+				'general' => 'un comentario para una discusión en la que participaste.'
 			]
 		]
 	],

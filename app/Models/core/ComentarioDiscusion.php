@@ -78,6 +78,7 @@ class ComentarioDiscusion extends Model
 		$object->nickname_usuario = $comment->nickname_usuario;
 		$object->contador_like = $comment->contador_like;
 		$object->nombre_usuario = $comment->nombre_usuario;
+		$object->codigo_usuario = $comment->codigo_usuario;
 
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;

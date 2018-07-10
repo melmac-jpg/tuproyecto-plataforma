@@ -34,17 +34,18 @@
     30 => 'App\\Providers\\AuthServiceProvider',
     31 => 'App\\Providers\\EventServiceProvider',
     32 => 'App\\Providers\\RouteServiceProvider',
-    33 => 'App\\Providers\\ValidationServiceProvider',
-    34 => 'App\\Providers\\PdfServiceProvider',
-    35 => 'Collective\\Html\\HtmlServiceProvider',
-    36 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    37 => 'Intervention\\Image\\ImageServiceProvider',
-    38 => 'Lord\\Laroute\\LarouteServiceProvider',
-    39 => 'Aws\\Laravel\\AwsServiceProvider',
-    40 => 'Zizaco\\Entrust\\EntrustServiceProvider',
-    41 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    42 => 'Laravel\\Cashier\\CashierServiceProvider',
-    43 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    33 => 'App\\Providers\\PasswordResetServiceProvider',
+    34 => 'App\\Providers\\ValidationServiceProvider',
+    35 => 'App\\Providers\\PdfServiceProvider',
+    36 => 'Collective\\Html\\HtmlServiceProvider',
+    37 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    38 => 'Intervention\\Image\\ImageServiceProvider',
+    39 => 'Lord\\Laroute\\LarouteServiceProvider',
+    40 => 'Aws\\Laravel\\AwsServiceProvider',
+    41 => 'Zizaco\\Entrust\\EntrustServiceProvider',
+    42 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    43 => 'Laravel\\Cashier\\CashierServiceProvider',
+    44 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'eager' => 
   array (
@@ -168,8 +169,8 @@
     'queue.connection' => 'Illuminate\\Queue\\QueueServiceProvider',
     'redis' => 'Illuminate\\Redis\\RedisServiceProvider',
     'redis.connection' => 'Illuminate\\Redis\\RedisServiceProvider',
-    'auth.password' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
-    'auth.password.broker' => 'Illuminate\\Auth\\Passwords\\PasswordResetServiceProvider',
+    'auth.password' => 'App\\Providers\\PasswordResetServiceProvider',
+    'auth.password.broker' => 'App\\Providers\\PasswordResetServiceProvider',
     'translator' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'translation.loader' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
@@ -224,6 +225,9 @@
     array (
     ),
     'Collective\\Html\\HtmlServiceProvider' => 
+    array (
+    ),
+    'App\\Providers\\PasswordResetServiceProvider' => 
     array (
     ),
     'Aws\\Laravel\\AwsServiceProvider' => 

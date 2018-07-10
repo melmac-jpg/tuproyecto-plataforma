@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use App\Muro;
@@ -19,7 +18,7 @@ class ComunidadController extends Controller
     public function index(Request $request)
     {
 		if($request->ajax()){
-			return response()->json(Muro::search());
+			return response()->json(Muro::search( $request->all() ));
 		}
 		abort(404);
     }
@@ -51,7 +50,7 @@ class ComunidadController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
         //
     }
@@ -62,7 +61,7 @@ class ComunidadController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
         //
     }
@@ -85,7 +84,7 @@ class ComunidadController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         //
     }
