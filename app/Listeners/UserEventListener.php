@@ -54,7 +54,7 @@ class UserEventListener
             }
 
             // Log activity
-            activity()->causedBy($user)->log('Login successful');
+            // activity()->causedBy($user)->log('Login successful');
 
             // CheckUser on Broadcast
             event(new CheckUser($user));
