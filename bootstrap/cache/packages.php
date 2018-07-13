@@ -1,24 +1,9 @@
 <?php return array (
-  'intervention/image' => 
+  'nesbot/carbon' => 
   array (
     'providers' => 
     array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Image' => 'Intervention\\Image\\Facades\\Image',
-    ),
-  ),
-  'artisaninweb/laravel-soap' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
+      0 => 'Carbon\\Laravel\\ServiceProvider',
     ),
   ),
   'barryvdh/laravel-dompdf' => 
@@ -32,23 +17,33 @@
       'PDF' => 'Barryvdh\\DomPDF\\Facade',
     ),
   ),
+  'artisaninweb/laravel-soap' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
+    ),
+  ),
+  'intervention/image' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Intervention\\Image\\ImageServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Image' => 'Intervention\\Image\\Facades\\Image',
+    ),
+  ),
   'laravel/cashier' => 
   array (
     'providers' => 
     array (
       0 => 'Laravel\\Cashier\\CashierServiceProvider',
-    ),
-  ),
-  'laravelcollective/html' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
   'laravel/socialite' => 
@@ -62,26 +57,16 @@
       'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
     ),
   ),
-  'jenssegers/mongodb' => 
+  'laravelcollective/html' => 
   array (
     'providers' => 
     array (
-      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
+      0 => 'Collective\\Html\\HtmlServiceProvider',
     ),
-  ),
-  'nesbot/carbon' => 
-  array (
-    'providers' => 
+    'aliases' => 
     array (
-      0 => 'Carbon\\Laravel\\ServiceProvider',
-    ),
-  ),
-  'spatie/laravel-activitylog' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
 );
