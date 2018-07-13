@@ -1,5 +1,7 @@
 <?php
 
+use App\Classes\ActivityLogger;
+
 function transtp($keyname, $parameters = [], $domain = 'messages', $locale = null)
 {
 	$localKey = sprintf('%s.%s', App\RegistroSesion::getInstitutionSlug(), $keyname);
@@ -60,4 +62,13 @@ function slugtp($string, $table, $field, $institution = false, $contador = 0)
 	}
 
 	return $slug;
+}
+
+if (! function_exists('activity')) {
+    function activity(string $logName = null): ActivityLogger
+    {
+        $defaultLogName = config('activitylog.default_log_name');
+
+        return app(ActivityLogger::class)->useLog($logName ?? $defaultLogName);
+    }
 }
