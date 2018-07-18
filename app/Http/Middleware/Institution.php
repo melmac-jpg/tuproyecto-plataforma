@@ -17,7 +17,7 @@ class Institution
      */
     public function handle($request, Closure $next)
     {   
-        dd( RegistroSesion::getInstitution() );
+        \Log::info( RegistroSesion::getInstitution() );
         if( !is_numeric(RegistroSesion::getInstitution()) ) {
             
             $institution = Institucion::getInstitutionSlug( Institucion::getInstitutionHost() );
