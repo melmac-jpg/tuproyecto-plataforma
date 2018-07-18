@@ -11,7 +11,7 @@ use Custom\RedCoomeva;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal;
 
-use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
+use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config, DateTime;
 
 class UsuarioController extends Controller {
 
@@ -144,6 +144,17 @@ class UsuarioController extends Controller {
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				abort(403);
 			}
+
+			// if(Input::has('fecha_nacimiento_usuario')){
+			// 	$from = new DateTime(Input::get('fecha_nacimiento_usuario'));
+			// 	$to   = new DateTime('today');
+			//
+			// 	$interval = $from->diff($to);
+			//
+			// 	if($interval->format('%y') < '18'){
+			// 		return Response::json(['success' => false, 'errors' => 'El tipo d']);
+			// 	}
+			// }
 
 			// User
 			$user = Usuario::find($codigo_usuario);

@@ -52,7 +52,9 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-            data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
+            if(!_.isEmpty(data.year) && !_.isEmpty(data.month) && !_.isEmpty(data.day)){
+                data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
+            }
             this.model.save(data, {patch:true, wait:true});
         },
 
@@ -71,9 +73,9 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true
-            }); 
+            });
 
-            if( this.parameters['dropdown'] !== false )           
+            if( this.parameters['dropdown'] !== false )
                 $(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
         }
     });

@@ -17,7 +17,7 @@ app || (app = {});
 
         },
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -40,11 +40,11 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            
             this.$el.html( this.template(attributes) );
 
-            if( _.has($.fn, 'foundation') )
+            if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
+            }
 
             return this;
         }
