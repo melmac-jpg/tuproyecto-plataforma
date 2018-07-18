@@ -22,6 +22,7 @@ class Institucion extends Model {
 
 	public static function getInstitutionHost()
 	{
+		dd(Request::getHost());
 		if (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
 			return 'redemprendedoresbavaria';
   		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
