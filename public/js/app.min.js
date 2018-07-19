@@ -10345,7 +10345,7 @@ app || (app = {});
         tagName: 'tr',
         template: _.template( ($('#mentoring-question-tpl').html() || '') ),
         events: {
-
+            'click .tp_link-title': 'onValidateTitle'
         },
         parameters: {
             //
@@ -10360,6 +10360,13 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
             }
+
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
@@ -10378,6 +10385,21 @@ app || (app = {});
             }
 
             return this;
+        },
+
+        onValidateTitle: function (e) {
+            e.preventDefault();
+
+            if(this.model.get('codigo_estado') != window._tp.getState['pending']){
+                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
+            }else{
+                var conf = {
+                    text: 'La solicitud de asesoría no se ha aprobado.',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }
         }
 
     });
@@ -10400,10 +10422,10 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#mentoring-question-list-tpl').html() || '') ),
         events: {
-
+            'click .tp_link-title': 'onValidateTitle'
         },
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -10416,6 +10438,13 @@ app || (app = {});
                 _.extend(this.parameters, opts.parameters);
             }
 
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
             // Events Listener
             this.listenTo( this.model, "change", this.render );
         },
@@ -10426,18 +10455,34 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            
+
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') )
                 $(document).foundation('dropdown', 'reflow');
 
             return this;
+        },
+
+        onValidateTitle: function (e) {
+            e.preventDefault();
+
+            if(this.model.get('codigo_estado') != window._tp.getState['pending']){
+                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
+            }else{
+                var conf = {
+                    text: 'La solicitud de asesoría no se ha aprobado.',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }
         }
 
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class MentoringQuestionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
@@ -10454,6 +10499,7 @@ app || (app = {});
         el: '#mentoring-questions',
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
         events: {
+            //
         },
         parameters: {
             dataFilter: {}
@@ -10468,13 +10514,6 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend( this.parameters, opts.parameters );
             }
-            //Init Attributes
-            // this.configAlert = {
-            //     'wrapper': '#main-wrap',
-            //     'closeTime': 6000,
-            //     'speedOpen': 500,
-            //     'speedClose': 500
-            // };
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -57250,7 +57289,7 @@ var app = app || {};
                 'singleText': /[^\s](.|[\n\r])*/i,
                 'longText': /[^\s](.[\n\r]*?)*/i,
                 'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
-                'password_valid': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$/
+                'password_valid': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#.@:%_\-\*+~=¿?()<>&])([A-Za-z\d$¡!#.@:%_\-\*+~=¿?()<>&]){0,128}$/
             },
             validators: {
                 maxLength: function(el, required, parent) {
