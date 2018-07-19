@@ -213,7 +213,7 @@
       'file' => 
       array (
         'driver' => 'file',
-        'path' => '/opt/lampp/htdocs/plataforma/storage/framework/cache',
+        'path' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/cache',
       ),
       'memcached' => 
       array (
@@ -254,7 +254,7 @@
       'sqlite' => 
       array (
         'driver' => 'sqlite',
-        'database' => '/opt/lampp/htdocs/plataforma/storage/database.sqlite',
+        'database' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/database.sqlite',
         'prefix' => '',
       ),
       'mysql' => 
@@ -294,8 +294,8 @@
       array (
         'driver' => 'mongodb',
         'host' => 'localhost',
-        'port' => '27017',
-        'database' => 'tuproyecto',
+        'port' => 27017,
+        'database' => NULL,
         'username' => NULL,
         'password' => NULL,
         'options' => 
@@ -322,10 +322,10 @@
     'orientation' => 'portrait',
     'defines' => 
     array (
-      'DOMPDF_FONT_DIR' => '/opt/lampp/htdocs/plataforma/storage/fonts/',
-      'DOMPDF_FONT_CACHE' => '/opt/lampp/htdocs/plataforma/storage/fonts/',
-      'DOMPDF_TEMP_DIR' => '/opt/lampp/htdocs/plataforma/storage/temp/',
-      'DOMPDF_CHROOT' => '/opt/lampp/htdocs/plataforma',
+      'DOMPDF_FONT_DIR' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/fonts/',
+      'DOMPDF_FONT_CACHE' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/fonts/',
+      'DOMPDF_TEMP_DIR' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/temp/',
+      'DOMPDF_CHROOT' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma',
       'DOMPDF_UNICODE_ENABLED' => true,
       'DOMPDF_ENABLE_FONT_SUBSETTING' => false,
       'DOMPDF_PDF_BACKEND' => 'CPDF',
@@ -370,7 +370,7 @@
       'local' => 
       array (
         'driver' => 'local',
-        'root' => '/opt/lampp/htdocs/plataforma/storage/app',
+        'root' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/app',
       ),
       'ftp' => 
       array (
@@ -416,7 +416,7 @@
   ),
   'mail' => 
   array (
-    'driver' => 'smtp',
+    'driver' => 'log',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
@@ -433,7 +433,7 @@
       'theme' => 'default',
       'paths' => 
       array (
-        0 => '/opt/lampp/htdocs/plataforma/resources/views/vendor/mail',
+        0 => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/resources/views/vendor/mail',
       ),
     ),
   ),
@@ -546,7 +546,7 @@
     'lifetime' => 1440,
     'expire_on_close' => false,
     'encrypt' => false,
-    'files' => '/opt/lampp/htdocs/plataforma/storage/framework/sessions',
+    'files' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/sessions',
     'connection' => 'pgsql',
     'table' => 'bita.sessions',
     'lottery' => 
@@ -619,8 +619,8 @@
   array (
     'paths' => 
     array (
-      0 => '/opt/lampp/htdocs/plataforma/resources/views',
+      0 => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/resources/views',
     ),
-    'compiled' => '/opt/lampp/htdocs/plataforma/storage/framework/views',
+    'compiled' => '/Applications/XAMPP/xamppfiles/htdocs/plataforma/storage/framework/views',
   ),
 );
