@@ -32,12 +32,12 @@ class TipoIdentificacion extends Model
 
 	public static function identificationType(array $filters = [])
 	{
-		$identificationType = [];
-		$cache = sprintf('_%s_%s', '_identification_type_institution', RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            $identificationType = Cache::get($cache);
-        }else{
-			$identificationType = Cache::rememberForever($cache, function() use($filters){
+		// $identificationType = [];
+		// $cache = sprintf('_%s_%s', '_identification_type_institution', RegistroSesion::getInstitution());
+  //       if (Cache::has($cache)) {
+  //           $identificationType = Cache::get($cache);
+  //       }else{
+		// 	$identificationType = Cache::rememberForever($cache, function() use($filters){
 				$institution = Institucion::find(RegistroSesion::getInstitution());
 
 				$query = TipoIdentificacion::query();
@@ -67,10 +67,10 @@ class TipoIdentificacion extends Model
 
 				$query->orderby('nombre_tipo_identificacion', 'asc');
 				return $query->get();
-			});
-		}
+			// });
+		// }
 
-		return $identificationType;
+		// return $identificationType;
 	}
 
 	public static function getIdentificationType()
