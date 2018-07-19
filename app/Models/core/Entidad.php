@@ -211,7 +211,7 @@ class Entidad extends BaseModel {
  				// Decrypt src-params
 		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		            App::abort(403);
+		            abort(403);
 		        }
 
 				$query->where('entidad.seg_codigo_usuario', '=', $codigo_usuario);

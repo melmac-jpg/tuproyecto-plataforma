@@ -73,7 +73,7 @@ class AsesoriaController extends Controller {
             }
 
             $user_mentoring = Usuario::find(Auth::user()->codigo_usuario);
-            if(!$user instanceof Usuario) {
+            if(!$user_mentoring instanceof Usuario) {
                 abort(404);
             }
 

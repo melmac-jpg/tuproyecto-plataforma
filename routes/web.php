@@ -107,6 +107,7 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
+	Route::resource('identificacion', 'TipoIdentificacionController', ['only' => ['index']]);
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
