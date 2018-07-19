@@ -45,6 +45,7 @@ class EvaluacionAsesoriaController extends Controller
         if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
             abort(403);
         }
+
         $advisory = Asesoria::getMentoring($codigo_asesoria);
         if(!$advisory instanceof Asesoria) {
             abort(404);
@@ -55,7 +56,7 @@ class EvaluacionAsesoriaController extends Controller
 			return redirect()->route('mentoria.index');
 		}
 
-        if($request->ajax()){
+        if($request->ajax()){return $codigo_asesoria;
             return response()->json(Asesoria::buildAdvice($advisory));
         }
 

@@ -124,7 +124,7 @@ class ProyectoController extends Controller {
 
 					$classEntrepreneurship = ClaseEmprendimientoInstitucion::find($entity->codigo_clase_empre_insti);
 					if(!$classEntrepreneurship instanceof ClaseEmprendimientoInstitucion) {
-			            App::abort(404);
+			            abort(404);
 					}
 
 		   			switch ($classEntrepreneurship->codigo_clase_emprendimiento) {
@@ -162,7 +162,7 @@ class ProyectoController extends Controller {
 			}
 			return Response::json(array('success' => false, 'errors' => $entity->errors));
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -178,11 +178,11 @@ class ProyectoController extends Controller {
 			$question = Entidad::getEntityUrl($url);
 
 			if(!$question instanceof Entidad) {
-	            App::abort(404);
+	            abort(404);
 			}
 			return Response::json(Entidad::buildEntity($question));
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -215,7 +215,7 @@ class ProyectoController extends Controller {
 
             $entity = Entidad::find($codigo_entidad);
 			if(!$entity instanceof Entidad) {
-	            App::abort(404);
+	            abort(404);
 			}
 			$user = Usuario::find($entity->codigo_usuario);
 			if(!$user instanceof Usuario) {
@@ -345,13 +345,13 @@ class ProyectoController extends Controller {
             }
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-	            App::abort(404);
+	            abort(404);
 			}
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario',$user->codigo_usuario)->where('codigo_institucion',RegistroSesion::getInstitution())->first();
 
 			if(!$userInstitution instanceof UsuarioInstitucion) {
-				App::abort(404);
+				abort(404);
 			}
 
 			DB::beginTransaction();
@@ -369,7 +369,7 @@ class ProyectoController extends Controller {
 				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 	/**
@@ -400,7 +400,7 @@ class ProyectoController extends Controller {
 		}
 
 		if(!$user instanceof Entidad) {
-            App::abort(404);
+            abort(404);
 		}
 		if (Request::ajax()) {
 			return Response::json(Entidad::buildEntity($user));
@@ -440,7 +440,7 @@ class ProyectoController extends Controller {
 		}
 
 		if(!$user instanceof Entidad) {
-            App::abort(404);
+            abort(404);
 		}
 		if (Request::ajax()) {
 			return Response::json(Entidad::buildEntity($user));

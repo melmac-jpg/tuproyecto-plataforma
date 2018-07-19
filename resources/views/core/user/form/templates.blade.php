@@ -91,30 +91,7 @@
 				<label for="pagina_web_usuario">Página web</label>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<div class="small-4 columns">
-					<select name="year" class="" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-						@foreach( TuProyecto::getPastYears() as $key => $value)
-							<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-						@endforeach
-					</select>
-				</div>
-				<div class="small-5 columns">
-					<select name="month" class="" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-						@foreach( TuProyecto::getMonths() as $key => $value)
-							<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M')  == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-						@endforeach
-					</select>
-				</div>
-				<div class="small-3 columns">
-					<select name="day" class="" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-						@for($i = 1; $i <= 31; $i++)
-							<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%> >{{ $i }}</option>
-						@endfor
-					</select>
-				</div>
+				<label><%- window.moment(fecha_nacimiento_usuario).format('D MMMM YYYY') %></label>
 				<label class="active">Fecha de nacimiento</label>
 			</div>
 		</div>
