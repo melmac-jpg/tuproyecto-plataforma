@@ -89,7 +89,7 @@
 						@if($institution->identificacion_registro)
 							<div class="row">
 								<div class="tablet-6 columns input-field">
-									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>" data-param="" data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>" data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 									</select>
 									<!-- <select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
 										<option value="" disabled selected>Seleccione</option> -->

@@ -1,4 +1,14 @@
 <?php return array (
+  'activitylog' => 
+  array (
+    'enabled' => true,
+    'delete_records_older_than_days' => 365,
+    'default_log_name' => 'platform',
+    'default_auth_driver' => NULL,
+    'subject_returns_soft_deleted_models' => false,
+    'activity_model' => 'Spatie\\Activitylog\\Models\\Activity',
+    'table_name' => 'bita.activity_log',
+  ),
   'algolia' => 
   array (
     'id' => 'CDVN7BI554',
@@ -406,7 +416,7 @@
   ),
   'mail' => 
   array (
-    'driver' => 'log',
+    'driver' => 'smtp',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 

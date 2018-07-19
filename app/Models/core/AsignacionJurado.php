@@ -222,8 +222,10 @@ class AsignacionJurado extends Model
 		$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_encuesta', $evaluation->codigo_encuesta);
-		$query->where('respuesta_encuesta.codigo_usuario', $evaluation->seg_codigo_usuario);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $evaluation->codigo_usuario_encuesta);
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+
+
 		$answers = $query->get();
 
 		// Groups Item Evaluation

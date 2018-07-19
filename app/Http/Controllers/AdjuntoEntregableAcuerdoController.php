@@ -15,6 +15,14 @@ use App\Adjunto, App\EntregableAcuerdo, App\TipoAdjunto, App\Compra;
 
 class AdjuntoEntregableAcuerdoController extends Controller
 {
+    /**
+     * Instantiate a new AdjuntoEntregableAcuerdoController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+    
 	/**
 	 * Display a listing of the resource.
 	 *

@@ -105,6 +105,8 @@ app || (app = {});
                     this.renderLevelProfessions();
                 }
 
+                this.onChangeDate(this.model.get('fecha_nacimiento_usuario'));
+
                 if( !_.isUndefined(this.model.get('tipo_identificacion_usuario')) && !_.isNull(this.model.get('tipo_identificacion_usuario')) ){
                     this.validateInputIdentity( this.model.get('tipo_identificacion_usuario') );
                 }else{
@@ -478,8 +480,16 @@ app || (app = {});
 
         onChangeDate: function (e) {
             var fecha_nacimiento_usuario = [$('#year').val(), $('#month').val(), $('#day').val()].join('-');
+            this.onValidateType(fecha_nacimiento_usuario);
+        },
 
-            $('#tipo_identificacion_usuario').attr('data-param', fecha_nacimiento_usuario);
+        onValidateType: function (param) {
+            var typeIdentification = this.$('#tipo_identificacion_usuario');
+
+            typeIdentification.removeData('param');
+            typeIdentification.find('option:selected').remove().end().trigger('change.select2');
+
+            typeIdentification.attr('data-param', param);
         }
    });
 

@@ -15,6 +15,9 @@ class TipoIdentificacionController extends Controller
 	 */
 	public function index(Request $request)
 	{
-		return $request->all();
+		if($request->ajax()){
+			return response()->json( TipoIdentificacion::identificationType( $request->all() ) );
+		}
+		abort(404);
 	}
 }

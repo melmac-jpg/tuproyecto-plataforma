@@ -34,7 +34,6 @@ Route::post('password/reset', 'Auth\ResetPasswordController@reset');
 */
 Route::group(['prefix' => 'auth', 'as' => 'auth.'], function()
 {
-	Route::get('exist', ['as' => 'valid.exist', 'uses' => 'Auth\RegisterController@validateEmail']);
 	/*
 	| Used to start session social with Twitter, Linkedin and Facebook
 	*/
@@ -108,11 +107,7 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
-	/*
-	| Prefix Tipo identification
-	*/
 	Route::resource('identificacion', 'TipoIdentificacionController', ['only' => ['index']]);
-
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
