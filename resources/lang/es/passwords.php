@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'password' => 'La contraseña debe contener al menos una mayúscula (A - Z), una minúscula (a - z), un dígito (0 - 9) y un carácter como: exclamación, (¡!), peso ($) o de almohadilla (#).',
+    'password' => 'La contraseña debe contener al menos una mayúscula (A - Z), una minúscula (a - z), un dígito (0 - 9) y un carácter especial, el cual puede ser $¡!#.@:%_-*+~=¿?()<>',
     'reset' => 'La contraseña se ha restablecido!',
     'sent' => 'Hemos enviado por correo electrónico el enlace para restablecer contraseña!',
     'token' => 'Este token de restablecimiento de contraseña no es válido.',

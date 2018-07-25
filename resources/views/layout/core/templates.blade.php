@@ -1216,20 +1216,22 @@
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 					</ul>
 				</li>
-			<% }else if(state_purchase == 'confirm') { %>
-				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-							<a href="#" class="confirm-purchase <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Compra realizada</a>
-						</li>
-						<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
-							<li>
-								<a href="#" class="cancel-purchase">Cancelar compra</a>
+			<% }else if( state_purchase == 'confirm' ) { %>
+				<% if( acuerdo_servicios_marketplace === false || (acuerdo_servicios_marketplace === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'])) { %>
+					<li>
+						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
+						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+							<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
+								<a href="#" class="confirm-purchase">Compra realizada</a>
 							</li>
-						<% } %>
-					</ul>
-				</li>
+							<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
+								<li>
+									<a href="#" class="cancel-purchase">Cancelar compra</a>
+								</li>
+							<% } %>
+						</ul>
+					</li>
+				<% } %>
 			<% }else if(state_purchase == 'offered'){ %>
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
@@ -1277,22 +1279,24 @@
 	<script type="text/template" id="buttons-sales-tpl">
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase !== 'pending' ){ %>
 			<% if(state_purchase == 'confirm'){ %>
-				<li>
-					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
-						 Confirmar Venta
-					</a>
-					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-							<a href="#" class="confirm-sale <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Finalizar transacción</a>
-						</li>
-
-						<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
-							<li>
-								<a href="#" class="cancel-sale">Cancelar venta</a>
+				<% if( acuerdo_servicios_marketplace === false || (acuerdo_servicios_marketplace === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'])) { %>
+					<li>
+						<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
+							 Confirmar Venta
+						</a>
+						<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+							<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
+								<a href="#" class="confirm-sale">Finalizar transacción</a>
 							</li>
-						<% } %>
-					</ul>
-				</li>
+
+							<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
+								<li>
+									<a href="#" class="cancel-sale">Cancelar venta</a>
+								</li>
+							<% } %>
+						</ul>
+					</li>
+				<% } %>
 			<% }else if(state_purchase == 'offered'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-offer-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Ofertado</a>

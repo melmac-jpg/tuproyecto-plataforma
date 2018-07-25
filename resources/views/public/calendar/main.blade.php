@@ -498,7 +498,7 @@
 
 
 
-					<div class="mobile-12 columns">
+					{{-- <div class="mobile-12 columns">
 						<dl class="define-summary-event">
 							<% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %>
 							<dd>
@@ -510,7 +510,7 @@
 							</dd>
 							<% } %>
 						</dl>
-					</div>
+					</div> --}}
 
 				</div>
 
