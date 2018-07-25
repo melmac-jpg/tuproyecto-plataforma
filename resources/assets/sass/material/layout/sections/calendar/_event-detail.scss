@@ -8,55 +8,147 @@
 		}
 
 		.wrapper-summary-event{
+			background-color: $white;
+			margin: {
+				bottom: rem-calc(20);
+			}
+			@include box-shadow($box-shadow-item);
 
-			.define-summary-event {
-				background-color: $white;
-				padding: rem-calc(10 30 30);
-				margin: {
-					bottom: rem-calc(20);
+			@media #{$tablet-up} {
+				padding: rem-calc(40 0);
+			}
+
+			.event-img {
+				position: relative;
+		    display: block;
+		    width: 100%;
+		    overflow: hidden;
+		    @include border-radius($global-radius);
+		    height: 200px;
+
+		    @media #{$tablet-up} {
+		    	height: 170px;
+		    }
+
+		    > img {
+		    	position: absolute;
+					width: auto;
+					max-width: none;
+					height: 100%;
+					top: 0px;
+					left: -100%;
+					right: -100%;
+					margin: 0 auto !important;
+					@include translate(0, 0);
+		    }
+
+		    .date-on-image {
+		    	position: absolute;
+		    	left: 23px;
+		    	top: 23px;
+		    	background-color: $white;
+		    	font-size: rem-calc(19);
+		    	@include border-radius(8px);
+		    	padding: rem-calc(10);
+		    	color: $aluminum;
+		    	text-transform: uppercase;
+
+		    	> em {
+		    		font-style: normal;
+		    		font-weight: 700;
+		    		color: #0380dc;
+		    	}
+		    }
+			}
+
+			.event-title {
+				font-size: rem-calc(32);
+				font-weight: 700;
+				line-height: 0.1;
+				margin-bottom: rem-calc(10);
+			}
+
+			.event-main-info {
+				margin-bottom: rem-calc(10);
+				span {
+					font-size: rem-calc(14);
 				}
-				@include box-shadow($box-shadow-item);
+			}
 
-				> dd, li {
-					padding: rem-calc(15 0);
-					border-bottom: 1px solid $hr-border-color;
-
-					.icon-event-detail {
-						vertical-align: middle;
-						margin: {
-							right: rem-calc(5);
-						}
-						font-size: rem-calc(24);
-					}
+			.info-basic-event {
+				display: block;
+				width: 100%;
+				font: {
+					size: rem-calc(20);
+					weight: 900;
+				}
+				text-transform: uppercase;
+				color: $light-purple-blue;
+				padding: {
+					bottom: rem-calc(15);
 				}
 
-				.info-basic-event {
-					display: block;
-					width: 100%;
+				> span {
 					font: {
-						size: rem-calc(20);
-						weight: 900;
-					}
-					text-transform: uppercase;
-					color: $light-purple-blue;
-					padding: {
-						bottom: rem-calc(15);
-					}
-
-					> span {
-						font: {
-							size: inherit;
-							weight: 300;
-						}
+						size: inherit;
+						weight: 300;
 					}
 				}
 			}
+
+			.event-user-card {
+				margin-bottom: rem-calc(10);
+
+				.event-user-text {
+					line-height: 1.1;
+				}
+			}
+
+			ul.event-social {
+		    margin: 0;
+		    vertical-align: middle;
+
+		    > li {
+		      display: inline-block;
+		      vertical-align: middle;
+
+		      &:not(:first-of-type) {
+		        margin: {
+		          left: rem-calc(10);
+		        }
+		      }
+
+		      a {
+		        color: $iron;
+		        font-size: rem-calc(26);
+		        vertical-align: middle;
+		    		line-height: 1px;
+		      }
+		    }
+
+		    .circle-outline {
+					@include icon-circle(
+						$bgcolor: transparent,
+						$sizes-custom: true
+					);
+
+					color: $gainsboro;
+					border-color: $gainsboro;
+				}
+
+				.icon-active {
+					&.circle-outline {
+						border-color: $iron;
+					}
+				}
+
+				.edit-field-button {
+					margin-top: rem-calc(2);
+				}
+		  }
 		}
 
 		.schedule-description-event {
-			background-color: $white;
-			padding: rem-calc(30);
-			@include box-shadow($box-shadow-item);
 
 			.sponsors-event {
 				margin: {
