@@ -442,7 +442,7 @@
 
 
 
-						<ul class="inline-list-grid align-center no-spacing event-user-card">
+						<ul class="inline-list-grid align-top no-spacing event-user-card">
 							<li class="has-image">
 								<a href="" class="rounded-thumb no-outline">
 									<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
@@ -450,45 +450,63 @@
 							</li>
 							<li class="event-user-text">
 								<span class="text-xsm gray-light-text">Creado por</span><br>
-								<a href="" class="bold-text text-sm">Alberto Sánchez</a>
+								<a href="" class="bold-text text-sm black-text">Alberto Sánchez</a>
 							</li>
 							<li class="right">
-								<% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %>
+								{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
 									<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
-								<% } %>
+								{{-- <% } %> --}}
 							</li>
 						</ul>
 
 
-						<ul class="event-social">
-							<li>
-								<a href="#" title="Twitter" class="" target="_blank">
-									<i class="mdi mdi-twitter mdi-16 icon-circle circle-outline tiny "></i>
-								</a>
-							</li>
-							<li>
-								<a href="#" title="Facebook" class="" target="_blank">
-									<i class="mdi mdi-facebook mdi-16 icon-circle circle-outline tiny >"></i>
-								</a>
-							</li>
-							<li>
-								<a href="#" title="Linkedin" class="" target="_blank">
-									<i class="mdi mdi-linkedin mdi-16 icon-circle circle-outline tiny >" ></i>
-								</a>
-							</li>
-							<li>
-								<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-							</li>
-							{{-- @if (Auth::check())
-								<% if(owner) { %>
-									<li>
-										<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
-											<i class="mdi mdi-settings mdi-16 icon-circle vcenter"></i>
-											Ajustes
-										</a>
-									</li>
-								<% } %>
-							@endif --}}
+						<ul class="event-social align-middle">
+							<ul class="inline-list-grid article-icons-shared social-box-icons">
+								<li>
+									<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
+										<li class="text-center">
+											<label class="label single gray-base-text">Compartir en redes:</label>
+											<ul class="inline-list-grid align-top">
+												<li class="text-center">
+													<a href="#" title="Compartir en facebook" class="tp_facebook_share">
+														<i class="mdi mdi-facebook mdi-21 facebook"></i>
+													</a>
+													{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
+												</li>
+												<li class="text-center">
+													<a href="#" title="Compartir en linkedin" class="tp_linkedin_share">
+														<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+													</a>
+													{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
+												</li>
+												<li class="text-center">
+													<a href="#" class="">
+														<i class="mdi mdi-twitter mdi-21 twitter"></i>
+													</a>
+													{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
+												</li>
+											</ul>
+										</li>
+									</ul>
+									<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
+										<i class="mdi mdi-share-variant mdi-21"></i>
+									</a>
+								</li>
+								{{-- <li>
+									<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+										<li class="left">
+											<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+									</ul>
+									<a class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
+										<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+										<span class="data-count-likes text-xmd">5</span>
+									</a>
+								</li> --}}
+								<li class="event-url">
+									<a class="text-sm ellipsis" href="#"><i class="mdi mdi-16 mdi-link vcenter gray-light gutter-right"></i>http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez...</a>
+								</li>
+							</ul>
 						</ul>
 
 
@@ -550,15 +568,167 @@
 				</div>
 
 				<div class="mobile-4 columns">
-					<div class="panel-content radius-tablet-up">
-						organizadores
+
+
+					<div class="panel-info radius-tablet-up with-title event-organizers">
+						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+							<span class="left">Organizadores</span>
+							<i class="mdi mdi-book mdi-18 gray-light vcenter"></i>
+						</h6>
+
+						<div id="event-organizers-wrap">
+
+							<ul id="event-organizers-list" class="no-bullet">
+								<li class="card-data-info separator">
+									<div class="organizer-item">
+										<div class="row valign-middle">
+											<div class="small-12 columns">
+												<ul>
+													<li>
+														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li class="card-data-info separator">
+									<div class="organizer-item">
+										<div class="row valign-middle">
+											<div class="small-12 columns">
+												<ul>
+													<li>
+														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li class="card-data-info separator">
+									<div class="organizer-item">
+										<div class="row valign-middle">
+											<div class="small-12 columns">
+												<ul>
+													<li>
+														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+
 					</div>
+
 				</div>
 
 				<div class="mobile-4 columns">
-					<div class="panel-content radius-tablet-up">
-						paerticipantes
+
+					<div class="panel-info radius-tablet-up with-title event-participants">
+						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+							<span class="left">Participantes</span>
+							<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
+						</h6>
+
+						<div id="event-participants-wrap">
+
+							<ul id="event-participants-list" class="no-bullet">
+
+								<li class="card-data-info separator">
+
+									<div class="pending-friendship-item">
+										<div class="row valign-middle">
+											<div class="small-12 columns">
+
+
+												<ul class="inline-list-grid card-data-item align-center no-bullet">
+													<li class="has-image">
+
+														<a href="" class="rounded-thumb no-outline post-avatar">
+															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+														</a>
+													</li>
+
+													<li>
+														<a href="" class="name-user text-sm">
+															Ricardo Sánchez
+														</a>
+
+														<p class="light-text text-xsm">
+															<span>Ingeniería de sistemas</span>
+														</p>
+													</li>
+
+													<li>
+														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
+															<li class="tablet-text-right">
+																<a class="action-friendship" href="#">
+																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
+																</a>
+															</li>
+														</ul>
+													</li>
+												</ul>
+
+
+											</div>
+										</div>
+									</div>
+
+								</li>
+
+								<li class="card-data-info separator">
+
+									<div class="pending-friendship-item">
+										<div class="row valign-middle">
+											<div class="small-12 columns">
+
+
+												<ul class="inline-list-grid card-data-item align-center no-bullet">
+													<li class="has-image">
+
+														<a href="" class="rounded-thumb no-outline post-avatar">
+															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+														</a>
+													</li>
+
+													<li>
+														<a href="" class="name-user text-sm">
+															Alfonso Suárez
+														</a>
+
+														<p class="light-text text-xsm">
+															<span>Finanzas</span>
+														</p>
+													</li>
+
+													<li>
+														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
+															<li class="tablet-text-right">
+																<a class="action-friendship" href="#">
+																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
+																</a>
+															</li>
+														</ul>
+													</li>
+												</ul>
+
+
+											</div>
+										</div>
+									</div>
+
+								</li>
+
+
+							</ul>
+						</div>
+
 					</div>
+
 				</div>
 			</div>
 		</div>
@@ -567,7 +737,7 @@
 	{{-- template edit event title --}}
 	<script type="text/template" id="event-title-tpl">
 		<h2 class="event-title">
-			<span class="field-text"><%- nombre_evento %></span>
+			<span class="field-text black-text"><%- nombre_evento %></span>
 			<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
 		</h2>
 	</script>
@@ -649,7 +819,18 @@
 
 	{{-- Info Description event template --}}
 	<script type="text/template" id="info-description-event-tpl">
-		<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
+		<div id="" class="editable-item clearfix">
+			<h4 class="title-panel text-left">
+				<ul class="inline-list-grid align-top no-bullet">
+					<li class="field-text black-text">Detalles</li>
+					<li class="has-image">
+						<button class="edit-field-button edit-field right" data-edit-template="infodescription">
+							<i class="mdi mdi-pencil"></i>
+						</button>
+					</li>
+				</ul>
+			</h4>
+		</div>
 
 		<div class="content-description-event field-for-edit edit-field clearfix wrap-text" data-edit-template="infodescription">
 			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_evento) ? descripcion_evento : '' %><%= !window.Misc.stripTags(descripcion_evento) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>

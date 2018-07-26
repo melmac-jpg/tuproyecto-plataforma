@@ -3,10 +3,11 @@
 %events-browse {
 
 	#content-calendar-events {
+		@include margin-item-top;
 
-		#panel-event-publishing {
+		// #panel-event-publishing {
 
-		}
+		// }
 
 		#events-wall-browse {
 

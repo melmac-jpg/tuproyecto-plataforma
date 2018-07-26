@@ -520,14 +520,13 @@
 												<span class="left">Solicitudes de contacto</span>
 												<i class="mdi mdi-human-greeting mdi-18 gray-light vcenter"></i>
 											</h6>
-											<% if(owner) { %>
+
 											<div id="pending-users-confirm">
-												@include('public.noresults', ['message' => 'No tienes solicitudes de contacto'])
+												@include('public.noresults', ['message' => 'Aún no hay participantes en este evento'])
 												<ul id="pending-friendship-wrap" class="no-bullet">
 													{{-- Render contact list --}}
 												</ul>
 											</div>
-											<% } %>
 										</div>
 									</div>
 								</div>

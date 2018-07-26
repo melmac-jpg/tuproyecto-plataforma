@@ -49,7 +49,7 @@
 		    	background-color: $white;
 		    	font-size: rem-calc(19);
 		    	@include border-radius(8px);
-		    	padding: rem-calc(10);
+		    	padding: rem-calc(5 10);
 		    	color: $aluminum;
 		    	text-transform: uppercase;
 
@@ -62,10 +62,22 @@
 			}
 
 			.event-title {
-				font-size: rem-calc(32);
 				font-weight: 700;
 				line-height: 0.1;
 				margin-bottom: rem-calc(10);
+				font-size: rem-calc(21);
+
+				@media #{$tablet-only} {
+					font-size: rem-calc(26);
+				}
+
+				@media #{$medium-only}, #{$large-only} {
+					font-size: rem-calc(28);
+				}
+
+				@media #{$xlarge-up} {
+					font-size: rem-calc(32);
+				}
 			}
 
 			.event-main-info {
@@ -97,7 +109,13 @@
 			}
 
 			.event-user-card {
-				margin-bottom: rem-calc(10);
+				margin-bottom: rem-calc(15);
+
+				.rounded-thumb {
+					> img {
+						margin-top: 1px;
+					}
+				}
 
 				.event-user-text {
 					line-height: 1.1;
@@ -105,40 +123,26 @@
 			}
 
 			ul.event-social {
-		    margin: 0;
-		    vertical-align: middle;
+				margin-left: 0;
 
-		    > li {
-		      display: inline-block;
-		      vertical-align: middle;
-
-		      &:not(:first-of-type) {
-		        margin: {
-		          left: rem-calc(10);
-		        }
-		      }
-
-		      a {
-		        color: $iron;
-		        font-size: rem-calc(26);
-		        vertical-align: middle;
-		    		line-height: 1px;
-		      }
-		    }
-
-		    .circle-outline {
-					@include icon-circle(
-						$bgcolor: transparent,
-						$sizes-custom: true
-					);
-
-					color: $gainsboro;
-					border-color: $gainsboro;
+				ul#drop-shared-social-article {
+					> li {
+						padding-left: rem-calc(20);
+						padding-right: rem-calc(20);
+					}
 				}
 
-				.icon-active {
-					&.circle-outline {
-						border-color: $iron;
+
+				.event-url {
+					@media #{$tablet-up} {
+						float: right;
+					}
+
+					> a {
+						color: #0380dc;
+						padding: 5px 11px;
+				    border: 1px solid $gainsboro;
+				    border-radius: 15px;
 					}
 				}
 
@@ -148,38 +152,38 @@
 		  }
 		}
 
-		.schedule-description-event {
+		.card-data-info {
+			&:hover {
+				background-color: transparent;
+			}
 
-			.sponsors-event {
-				margin: {
-					top: rem-calc(50);
+			padding: {
+				top: rem-calc(15);
+				bottom: rem-calc(15);
+			}
+
+			&.separator {
+				border-bottom-color: $gris;
+
+				&:first-of-type {
+					border-top: 1px solid $gris;
 				}
 
-				.list-sponsors-event {
-					list-style: outside none none;
-					margin: {
-						top: rem-calc(20);
-						left: 0;
-					}
-
-					> li {
-						display: inline-block;
-						vertical-align: middle;
-
-						&:not(:first-child){
-							margin: {
-								left: rem-calc(30);
-							}
-						}
-
-						img {
-							width: auto;
-							height: auto;
-							max-height: rem-calc(100);
-						}
-					}
+				&:last-of-type {
+					border-bottom: 1px solid $gris;
 				}
 			}
 		}
+
+		// .event-organizers {
+
+		// 	#event-organizers-list {
+
+		// 	}
+		// }
+
+		// .event-participants {
+
+		// }
 	}
 }
