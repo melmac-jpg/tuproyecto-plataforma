@@ -409,11 +409,10 @@
 		<% } %>
 		<div id="content-detail-event" class="content-detail-event">
 
-
 			<div class="wrapper-summary-event">
 
 				<div class="row">
-
+					{{-- imagen evento  --}}
 					<div class="mobile-12 tablet-3 columns">
 						<div class="event-img">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-1.jpg" alt="">
@@ -421,97 +420,168 @@
 						</div>
 					</div>
 
-
+					{{-- main info  --}}
 					<div class="mobile-12 tablet-9 columns">
 						<div id="event-title-main"></div>
 						<div class="event-main-info">
-							<span id="event-date-main"></span>
-							<span class="vertical-separator">·</span>
-							<span><i class="mdi mdi-16 mdi-map-marker vcenter gray-light gutter-right"></i><%- lugar_evento %></span>
-							<span class="vertical-separator">·</span>
-							<span id="event-city-main"></span>
-							<br>
-							<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
-									<i class="mdi mdi-16 mdi-clock-outline vcenter gray-light gutter-right"></i>
-									<span>
-										<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
-										<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
-									</span>
-							<% } %>
+
+							<div>
+								<i class="mdi mdi-calendar vcenter gutter-right"></i>
+								<span class="date"> {{-- fecha --}}
+									<%- window.moment(fecha_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
+										<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
+										 	- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
+									<% } %>
+								</span>
+							</div>
+
+							<div>
+								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
+								<span class="vertical-separator show-for-tablet-up">·</span>
+								<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
+
+								<span class="time"> {{-- hora --}}
+									<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
+									<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
+								</span>
+								<% } %>
+							</div>
+
+							<div>
+
+								<span class="vertical-separator show-for-tablet-up">·</span>
+								<i class="mdi mdi-map-marker vcenter gutter-right"></i>
+								<span class="place"><%- lugar_evento %></span> {{-- direccion --}}
+
+								<span class="city"><%- nombre_ciudad %>,</span> {{-- ciudad --}}
+								<span class="year"><%- window.moment(fecha_evento).format('YYYY') %></span> {{-- año --}}
+
+								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
+
+							</div>
+
+
+						{{-- 	<script type="text/template" id="event-date-tpl">
+								<i class="mdi mdi-16 mdi-calendar vcenter gray-light gutter-right"></i>
+								<span class="even-date"><%- window.moment(fecha_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
+									<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
+										- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
+										<% } %>
+								</span>
+							</script>
+ --}}
+
+
+
+
+							{{-- <div>
+								<span id="event-date-main"></span>
+								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
+										<i class="mdi mdi-16 mdi-clock-outline vcenter gray-light gutter-right "></i>
+										<span>
+											<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
+											<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
+										</span>
+								<% } %>
+							</div>
+
+							<div>
+								<span><i class="mdi mdi-16 mdi-map-marker vcenter gray-light gutter-right"></i><%- lugar_evento %></span><span class="vertical-separator show-for-tablet-up">·</span>
+							</div>
+
+							<div>
+								<span id="event-city-main"></span>
+							</div> --}}
+
+
+
 						</div>
 
 
 
-						<ul class="inline-list-grid align-top no-spacing event-user-card">
-							<li class="has-image">
-								<a href="" class="rounded-thumb no-outline">
-									<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-								</a>
-							</li>
-							<li class="event-user-text">
-								<span class="text-xsm gray-light-text">Creado por</span><br>
-								<a href="" class="bold-text text-sm black-text">Alberto Sánchez</a>
-							</li>
-							<li class="right">
-								{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
-									<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
-								{{-- <% } %> --}}
-							</li>
-						</ul>
+						<div class="row">
+
+							<div class="mobile-12 tablet-9 columns">
+
+								<div class="event-owner">
+									<ul class="inline-list-grid align-top no-spacing event-user-card">
+										<li class="has-image">
+											<a href="" class="rounded-thumb no-outline">
+												<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+											</a>
+										</li>
+										<li class="event-user-text">
+											<span class="text-xsm gray-light-text">Creado por</span><br>
+											<a href="" class="bold-text text-sm black-text">Alberto Sánchez</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+
+							<div class="mobile-12 tablet-3 columns">
+								<div class="participate-button-action">
+									{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
+										<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
+									{{-- <% } %> --}}
+								</div>
+							</div>
+
+							<div class="mobile-12 tablet-10 tablet-push-2 columns">
+								<span class="event-url">
+									<a class="text-sm ellipsis" href="#"><i class="mdi mdi-18 mdi-link vcenter gray-light gutter-right"></i>http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez...</a>
+								</span>
+							</div>
 
 
-						<ul class="event-social align-middle">
-							<ul class="inline-list-grid article-icons-shared social-box-icons">
-								<li>
-									<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
-										<li class="text-center">
-											<label class="label single gray-base-text">Compartir en redes:</label>
-											<ul class="inline-list-grid align-top">
+							<div class="mobile-2 mobile-centered tablet-2 tablet-pull-10 tablet-uncentered columns">
+
+								<div class="event-social">
+									<ul class="inline-list-grid article-icons-shared social-box-icons">
+										<li>
+											<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 												<li class="text-center">
-													<a href="#" title="Compartir en facebook" class="tp_facebook_share">
-														<i class="mdi mdi-facebook mdi-21 facebook"></i>
-													</a>
-													{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
-												</li>
-												<li class="text-center">
-													<a href="#" title="Compartir en linkedin" class="tp_linkedin_share">
-														<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
-													</a>
-													{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
-												</li>
-												<li class="text-center">
-													<a href="#" class="">
-														<i class="mdi mdi-twitter mdi-21 twitter"></i>
-													</a>
-													{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
+													<label class="label single gray-base-text">Compartir en redes:</label>
+													<ul class="inline-list-grid align-top">
+														<li class="text-center">
+															<a href="#" title="Compartir en facebook" class="tp_facebook_share">
+																<i class="mdi mdi-facebook mdi-21 facebook"></i>
+															</a>
+															{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
+														</li>
+														<li class="text-center">
+															<a href="#" title="Compartir en linkedin" class="tp_linkedin_share">
+																<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+															</a>
+															{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
+														</li>
+														<li class="text-center">
+															<a href="#" class="">
+																<i class="mdi mdi-twitter mdi-21 twitter"></i>
+															</a>
+															{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
+														</li>
+													</ul>
 												</li>
 											</ul>
+											<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
+												<i class="mdi mdi-share-variant mdi-21"></i>
+											</a>
 										</li>
+										{{-- <li>
+											<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+												<li class="left">
+													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+												</li>
+											</ul>
+											<a class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
+												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+												<span class="data-count-likes text-xmd">5</span>
+											</a>
+										</li> --}}
 									</ul>
-									<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
-										<i class="mdi mdi-share-variant mdi-21"></i>
-									</a>
-								</li>
-								{{-- <li>
-									<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-										<li class="left">
-											<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-										</li>
-									</ul>
-									<a class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
-										<i class="mdi mdi-thumb-up-outline mdi-21"></i>
-										<span class="data-count-likes text-xmd">5</span>
-									</a>
-								</li> --}}
-								<li class="event-url">
-									<a class="text-sm ellipsis" href="#"><i class="mdi mdi-16 mdi-link vcenter gray-light gutter-right"></i>http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez...</a>
-								</li>
-							</ul>
-						</ul>
-
-
-
-
+								</div>
+							</div>
+						</div>
 					</div>
 
 
@@ -537,12 +607,12 @@
 
 
 
-
 			<div class="row">
-				<div class="mobile-8 columns">
+
+				<div class="mobile-12 tablet-8 columns">
 					<div class="panel-content radius-tablet-up">
 						<div id="event-infodescription-container" class="editable-item">
-							{{-- Render info description--}}
+							{{-- Render info description --}}
 						</div>
 						<% if(organizadores.length) { %>
 							<div class="sponsors-event">
@@ -563,13 +633,10 @@
 								</ul>
 							</div>
 						<% } %>
-
 					</div>
 				</div>
 
-				<div class="mobile-4 columns">
-
-
+				<div class="mobile-12 tablet-4 columns">
 					<div class="panel-info radius-tablet-up with-title event-organizers">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Organizadores</span>
@@ -625,9 +692,9 @@
 
 				</div>
 
-				<div class="mobile-4 columns">
+				<div class="mobile-12 tablet-4 columns">
 
-					<div class="panel-info radius-tablet-up with-title event-participants">
+					<div id="event-participants" class="panel-info radius-tablet-up with-title">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Participantes</span>
 							<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
@@ -638,12 +705,9 @@
 							<ul id="event-participants-list" class="no-bullet">
 
 								<li class="card-data-info separator">
-
 									<div class="pending-friendship-item">
 										<div class="row valign-middle">
 											<div class="small-12 columns">
-
-
 												<ul class="inline-list-grid card-data-item align-center no-bullet">
 													<li class="has-image">
 
@@ -672,21 +736,15 @@
 														</ul>
 													</li>
 												</ul>
-
-
 											</div>
 										</div>
 									</div>
-
 								</li>
 
 								<li class="card-data-info separator">
-
 									<div class="pending-friendship-item">
 										<div class="row valign-middle">
 											<div class="small-12 columns">
-
-
 												<ul class="inline-list-grid card-data-item align-center no-bullet">
 													<li class="has-image">
 
@@ -715,12 +773,9 @@
 														</ul>
 													</li>
 												</ul>
-
-
 											</div>
 										</div>
 									</div>
-
 								</li>
 
 
@@ -760,12 +815,12 @@
 	</script>
 
 	{{-- template edit event city --}}
-	<script type="text/template" id="event-city-tpl">
+	{{-- <script type="text/template" id="event-city-tpl">
 		<span><%- nombre_ciudad %>
 			<span><%- window.moment(fecha_evento).format('YYYY') %></span>
 			<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 		</span>
-	</script>
+	</script> --}}
 
 	<script type="text/template" id="edit-event-city-form-tpl">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-event-city') ) !!}
@@ -808,7 +863,7 @@
 	</script>
 
 	{{-- template edit event date --}}
-	<script type="text/template" id="event-date-tpl">
+	{{-- <script type="text/template" id="event-date-tpl">
 		<i class="mdi mdi-16 mdi-calendar vcenter gray-light gutter-right"></i>
 		<span class="even-date"><%- window.moment(fecha_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
 			<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
@@ -816,7 +871,7 @@
 				<% } %>
 		</span>
 	</script>
-
+ --}}
 	{{-- Info Description event template --}}
 	<script type="text/template" id="info-description-event-tpl">
 		<div id="" class="editable-item clearfix">
