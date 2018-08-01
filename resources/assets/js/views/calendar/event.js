@@ -123,6 +123,10 @@ app || (app = {});
 			if( typeof window.initComponent.initConfigForm == 'function' ) {
 				window.initComponent.initConfigForm();
             }
+
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') ) {
+                window.initComponent.configEllipsis();
+            }
 		},
 
         /**

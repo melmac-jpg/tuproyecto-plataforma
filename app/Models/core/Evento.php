@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, Auth, Validator, Queue, Lang, App;
+use Input, Auth, Validator, Queue, Lang, App, DB;
 
 class Evento extends Model {
 
@@ -53,7 +53,9 @@ class Evento extends Model {
     public static function getUrlEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'imagen_usuario', 'nickname_usuario',
+			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario")
+		);
 
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
@@ -61,6 +63,9 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+
+		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query->whereRaw("trim(lower(url_evento)) = trim(lower('$event'))");
 		$query->whereRaw("trim(lower(url_evento)) != ''");
@@ -91,7 +96,9 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-		$query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur');
+		$query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento',
+			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario")
+		);
 		$query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 
 		$query->join('core.evento_institucion', function($join) {
@@ -100,6 +107,11 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+
+		$query->join('core.tipo_evento', 'tipo_evento_calendario.codigo_tipo_evento', '=', 'tipo_evento.codigo_tipo_evento');
+
+		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		// Left join mentoring
 		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
@@ -124,11 +136,6 @@ class Evento extends Model {
 
 			// Case calendar module
 		    case 'calendar':
-				// Filter event now without year and month
-				if(empty($filters['year']) && empty($filters['month'])) {
-		            $query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
-				}
-
      			if(!empty($filters['month'])) {
 					$month = $filters['month'];
 			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
@@ -142,16 +149,17 @@ class Evento extends Model {
 			 		$query->where('evento.codigo_ciudad', $filters['city']);
 		 		}
 
-		 		if(!empty($filters['category'])) {
-			 		$query->where('tipo_evento_calendario.codigo_tipo_evento', Input::get('category'));
-		 		}
+				if(isset($filters['categories']) && !empty($filters['categories'])){
+					$query->whereIn('tipo_evento_calendario.codigo_tipo_evento', is_array($filters['categories']) ? $filters['categories'] : [$filters['categories']]);
+				}
+
 		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
 
 		        // Get posts
 		 		$total_entries = $query->count();
 
-				$query->orderBy('evento.fecha_evento','asc');
-				$query->orderBy('evento.hora_inicio_evento','asc');
+				$query->orderBy('evento.fecha_evento','desc');
+				$query->orderBy('evento.hora_inicio_evento','desc');
 		   		$query->skip($filters['offset'])->take($filters['limit']);
 				$data = $query->get();
 		        break;
@@ -237,6 +245,10 @@ class Evento extends Model {
 						$object->hora_inicio_evento = $event->hora_inicio_evento;
 						$object->hora_fin_evento = $event->hora_fin_evento;
 						$object->nombre_ciudad = $event->nombre_ciudad;
+						$object->nombre_usuario = $event->nombre_usuario;
+						$object->nickname_usuario = $event->nickname_usuario;
+						$object->imagen_usuario = $event->imagen_usuario;
+						$object->icono_tipo_evento = $event->icono_tipo_evento;
 					break;
 				}
 				$events[] = $object;
@@ -276,6 +288,9 @@ class Evento extends Model {
 		$object->fecha_fin_evento = $event->fecha_fin_evento;
 		$object->hora_inicio_evento = $event->hora_inicio_evento;
 		$object->hora_fin_evento = $event->hora_fin_evento;
+		$object->nombre_usuario = isset($event->nombre_usuario) ? $event->nombre_usuario : '';
+		$object->nickname_usuario = isset($event->nickname_usuario) ? $event->nickname_usuario : '';
+		$object->imagen_usuario = isset($event->imagen_usuario) ? $event->imagen_usuario : '';
 		$object->fecha_label_evento = TuProyecto::dateFormat($event->fecha_evento, 'short');
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;

@@ -32,7 +32,7 @@ class TipoEvento extends Model {
         }
         return Cache::rememberForever($cache, function() use($class) {
             $query = TipoEvento::query();
-            $query->select('nombre_tipo_evento', 'tipo_evento.codigo_tipo_evento');
+            $query->select('nombre_tipo_evento', 'tipo_evento.codigo_tipo_evento', 'icono_tipo_evento');
             $query->join('core.tipo_evento_calendario', 'tipo_evento.codigo_tipo_evento', '=', 'tipo_evento_calendario.codigo_tipo_evento');
             $query->join('core.calendario', 'tipo_evento_calendario.codigo_calendario', '=', 'calendario.codigo_calendario');
 

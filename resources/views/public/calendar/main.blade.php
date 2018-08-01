@@ -8,129 +8,51 @@
 		<div id="content-calendar-events">
 			<div class="row">
 				<div class="small-12 tablet-12 medium-3 columns">
-					<div class="panel-content with-title radius-tablet-up events-filters show-for-tablet-up">
-						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-							<span class="left">Filtros</span>
-								<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
-						</h6>
+					{!! Form::open(array('route' => null, 'id' => 'form-events-filter')) !!}
+						<div class="panel-content with-title radius-tablet-up events-filters show-for-tablet-up">
+							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+								<span class="left">Filtros</span>
+									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+							</h6>
 
-						<div class="section-events-filter">
-							{!! Form::open(array('route' => null, 'id' => 'form-events-filter')) !!}
-
-									<div class="">
-										{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
-									</div>
-									<div class="">
-										{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
-									</div>
-									<div class="">
-										{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
-									</div>
-									<div class="">
-										{!! Form::select("category",['' => ''] + App\TipoEvento::getTypes()->pluck('nombre_tipo_evento', 'codigo_tipo_evento')->toArray(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )!!}
-									</div>
-
-							{!! Form::close() !!}
+							<div class="section-events-filter">
+								<div class="">
+									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
+								</div>
+								<div class="">
+									{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
+								</div>
+								<div class="">
+									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
+								</div>
+							</div>
 						</div>
-					</div>
 
-					<div class="panel-content with-title radius-tablet-up events-filters-category show-for-tablet-up">
-
-						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-							<span class="left">Filtrar por categorías</span>
-							<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
-						</h6>
-
-						<ul class="side-nav-slide">
-			                <li>
-			                    <input type="checkbox" id="filter_conference_content">
-			                    <label for="filter_conference_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-microphone-variant mdi-16 vcenter gray-light gutter-right"></i>
-			                            Conferencia
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_diplomat_content">
-			                    <label for="filter_diplomat_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-certificate mdi-16 vcenter gray-light gutter-right"></i>
-			                            Diplomado
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_forum_content">
-			                    <label for="filter_forum_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-forum mdi-16 vcenter gray-light gutter-right"></i>
-			                            Foro
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_festival_content">
-			                    <label for="filter_festival_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-flag-triangle mdi-16 vcenter gray-light gutter-right"></i>
-			                            Festival
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_networking_content">
-			                    <label for="filter_networking_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-share-variant mdi-16 vcenter gray-light gutter-right"></i>
-			                     		Networking
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_seminar_content">
-			                    <label for="filter_seminar_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-presentation mdi-16 vcenter gray-light gutter-right"></i>
-			                            Seminario
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_symposium_content">
-			                    <label for="filter_symposium_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-account-group mdi-16 vcenter gray-light gutter-right"></i>
-			                            Simposio
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_workshop_content">
-			                    <label for="filter_workshop_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-toolbox mdi-16 vcenter gray-light gutter-right"></i>
-			                            Taller
-			                        </span>
-			                    </label>
-			                </li>
-			                <li>
-			                    <input type="checkbox" id="filter_webinar_content">
-			                    <label for="filter_webinar_content" class="check-right">
-			                        <span class="text-md">
-			                            <i class="mdi mdi-microphone mdi-16 vcenter gray-light gutter-right"></i>
-			                            Webinar
-			                        </span>
-			                    </label>
-			                </li>
-			            </ul>
-					</div>
-
+						<div class="panel-content with-title radius-tablet-up events-filters-category show-for-tablet-up">
+							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+								<span class="left">Filtrar por categorías</span>
+								<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+							</h6>
+							<ul class="side-nav-slide">
+								@foreach(App\TipoEvento::getTypes() as $value)
+					                <li>
+					                    <input type="checkbox" id="filter_{{ strtolower($value->nombre_tipo_evento) }}" name="categories" class="filters-categories" value="{{ $value->codigo_tipo_evento }}">
+					                    <label for="filter_{{ strtolower($value->nombre_tipo_evento) }}" class="check-right">
+					                        <span class="text-md">
+					                            <i class="{{ $value->icono_tipo_evento }} mdi-16 vcenter gray-light gutter-right"></i>
+					                            {{ $value->nombre_tipo_evento }}
+					                        </span>
+					                    </label>
+					                </li>
+								@endforeach
+				            </ul>
+						</div>
+					{!! Form::close() !!}
 				</div>
 
 				<div class="small-12 tablet-12 medium-9 columns">
 
-					<div id="panel-event-publishing" class="panel-content radius-tablet-up">
+					{{--<div id="panel-event-publishing" class="panel-content radius-tablet-up">
 			            <ul class="inline-list-grid vcenter">
 			                <li class="has-image">
 			                    <img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
@@ -142,258 +64,88 @@
 			                    <a class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Crear un tema</a>
 			                </li>
 			            </ul>
-			        </div>
+			        </div>--}}
 
 			        <div id="events-wall-browse">
-			        	<div>
-
-			        		{{-- date item  --}}
-			        		<div class="events-wall-date actual-date">
-			        			<span class="date">Junio <em>20</em></span>
-			        		</div>
-							<div class="events-content panel-content radius-tablet-up">
-								<ul class="mobile-block-grid-1 browse-list-mask {{-- browse-list-events --}} adaptive-images events-list">
-
-
-									<li class="separator">
-										<div class="card-event-info card-data-info">
-											<div class="row collapse col-equal-height">
-												<div class="mobile-3 tablet-4 medium-3 columns">
-													<div class="top-item-list no-border">
-														<a href="" class="item-thumb">
-															<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-1.jpg" alt="">
-														</a>
-													</div>
-												</div>
-
-												<div class="mobile-9 tablet-8 medium-9 columns">
-													<div class="content-item-list content-roster-list">
-														<h4 class="title-item-list is-hovered ellipsis">
-															<a class="black-text" href="">Quinto Meetup de Blockchain NEM en Bogotá</a>
-														</h4>
-
-														<ul class="no-bullet show-for-tablet-up">
-															<li class="event-place text-sm gray-text">
-																<span>Carrera 7 # 116 50</span>
-																<span class="vertical-separator">·</span>
-																<span>Bogotá</span>
-															</li>
-
-															<li class="event-date-time text-sm gray-text">
-																<span>miércoles,</span>
-																<span>20 de junio de 2018</span>
-																<span class="vertical-separator">·</span>
-																<span>17:30 hasta 19:00</span>
-															</li>
-														</ul>
-
-														<div class="bottom-item-list">
-															<ul class="card-user-entry inline-list-grid align-center no-spacing">
-																<li class="has-image">
-																	<a href="" class="rounded-thumb no-outline">
-																		<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-																	</a>
-																</li>
-																<li>
-																	<a href="" class="bold-text text-sm">Patricia fernandez</a>
-																</li>
-																<li class="right">
-																	 <i class="mdi mdi-microphone mdi-21 vcenter gray-light gutter-right"></i>
-																</li>
-															</ul>
-
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</li>
-
-
-									<li class="separator">
-										<div class="card-event-info card-data-info">
-											<div class="row collapse col-equal-height">
-												<div class="mobile-3 tablet-4 medium-3 columns">
-													<div class="top-item-list no-border">
-														<a href="" class="item-thumb">
-															<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-2.jpg" alt="">
-														</a>
-													</div>
-												</div>
-
-												<div class="mobile-9 tablet-8 medium-9 columns">
-													<div class="content-item-list content-roster-list">
-														<h4 class="title-item-list is-hovered ellipsis">
-															<a class="black-text" href="">Bogotech #38 - 21 de Junio</a>
-														</h4>
-
-														<ul class="no-bullet show-for-tablet-up">
-															<li class="event-place text-sm gray-text">
-																<span>Calle 98 # 18 - 71 Piso 2</span>
-																<span class="vertical-separator">·</span>
-																<span>Bogotá</span>
-															</li>
-
-															<li class="event-date-time text-sm gray-text">
-																<span>jueves,</span>
-																<span>21 de junio de 2018</span>
-																<span class="vertical-separator">·</span>
-																<span>17:30 hasta 19:00</span>
-															</li>
-														</ul>
-
-														<div class="bottom-item-list">
-															<ul class="card-user-entry inline-list-grid align-center no-spacing">
-																<li class="has-image">
-																	<a href="" class="rounded-thumb no-outline">
-																		<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-																	</a>
-																</li>
-																<li>
-																	<a href="" class="bold-text text-sm">Alberto Sánchez</a>
-																</li>
-																<li class="right">
-																	 <i class="mdi mdi-certificate mdi-21 vcenter gray-light gutter-right"></i>
-																</li>
-															</ul>
-
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</li>
-								</ul>
-							</div>
-
-
-
-
-							{{-- date item  --}}
-			        		<div class="events-wall-date">
-			        			<span class="date">Junio <em>20</em></span>
-			        		</div>
-							<div class="events-content panel-content radius-tablet-up">
-								<ul class="mobile-block-grid-1 browse-list-mask {{-- browse-list-events --}} adaptive-images events-list">
-
-
-									<li class="separator">
-										<div class="card-event-info card-data-info">
-											<div class="row collapse col-equal-height">
-												<div class="mobile-3 tablet-4 medium-3 columns">
-													<div class="top-item-list no-border">
-														<a href="" class="item-thumb">
-															<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg" alt="">
-														</a>
-													</div>
-												</div>
-
-												<div class="mobile-9 tablet-8 medium-9 columns">
-													<div class="content-item-list content-roster-list">
-														<h4 class="title-item-list is-hovered ellipsis">
-															<a class="black-text" href="">Ethereum. Aprende Desarrollo de Smart Contracts</a>
-														</h4>
-
-														<ul class="no-bullet show-for-tablet-up">
-															<li class="event-place text-sm gray-text">
-																<span>Carrera 7 # 116 50</span>
-																<span class="vertical-separator">·</span>
-																<span>Bogotá</span>
-															</li>
-
-															<li class="event-date-time text-sm gray-text">
-																<span>miércoles,</span>
-																<span>20 de junio de 2018</span>
-																<span class="vertical-separator">·</span>
-																<span>17:30 hasta 19:00</span>
-															</li>
-														</ul>
-
-														<div class="bottom-item-list">
-															<ul class="card-user-entry inline-list-grid align-center no-spacing">
-																<li class="has-image">
-																	<a href="" class="rounded-thumb no-outline">
-																		<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-																	</a>
-																</li>
-																<li>
-																	<a href="" class="bold-text text-sm">Sergio Hernández</a>
-																</li>
-																<li class="right">
-																	 <i class="mdi mdi-microphone mdi-21 vcenter gray-light gutter-right"></i>
-																</li>
-															</ul>
-
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</li>
-
-
-									<li class="separator">
-										<div class="card-event-info card-data-info">
-											<div class="row collapse col-equal-height">
-												<div class="mobile-3 tablet-4 medium-3 columns">
-													<div class="top-item-list no-border">
-														<a href="" class="item-thumb">
-															<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-4.jpg" alt="">
-														</a>
-													</div>
-												</div>
-
-												<div class="mobile-9 tablet-8 medium-9 columns">
-													<div class="content-item-list content-roster-list">
-														<h4 class="title-item-list is-hovered ellipsis">
-															<a class="black-text" href="">Blockchain Colombia</a>
-														</h4>
-
-														<ul class="no-bullet show-for-tablet-up">
-															<li class="event-place text-sm gray-text">
-																<span>Calle 98 # 18 - 71 Piso 2</span>
-																<span class="vertical-separator">·</span>
-																<span>Bogotá</span>
-															</li>
-
-															<li class="event-date-time text-sm gray-text">
-																<span>jueves,</span>
-																<span>21 de junio de 2018</span>
-																<span class="vertical-separator">·</span>
-																<span>17:30 hasta 19:00</span>
-															</li>
-														</ul>
-
-														<div class="bottom-item-list">
-															<ul class="card-user-entry inline-list-grid align-center no-spacing">
-																<li class="has-image">
-																	<a href="" class="rounded-thumb no-outline">
-																		<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-																	</a>
-																</li>
-																<li>
-																	<a href="" class="bold-text text-sm">Alberto Sánchez</a>
-																</li>
-																<li class="right">
-																	 <i class="mdi mdi-certificate mdi-21 vcenter gray-light gutter-right"></i>
-																</li>
-															</ul>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</li>
-
-								</ul>
-
-							</div>
-
-			        	</div>
+						@include('public.noresults')
+						{{-- Render template id="events-wall-browse-tpl" --}}
 			        </div>
+				</div>
+			</div>
+		</div>
+	</script>
 
+	<script type="text/template" id="events-wall-browse-tpl">
+		<div id="events-content-<%- id %>">
+			{{-- date item  --}}
+			<div id="date-events-<%- id %>" class="date-events-content">
+				{{-- Render template id="date-events-content-tpl" --}}
+			</div>
+			<div id="content-events-list-<%- id %>" class="events-content panel-content radius-tablet-up">
+				<ul id="calendar-events-list-<%- id %>" class="mobile-block-grid-1 browse-list-mask browse-list-events adaptive-images events-list">
+					{{-- Render Template id="calendar-item-event-tpl" --}}
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="date-events-content-tpl">
+		<div class="events-wall-date">
+			<span class="date"><%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format("DD")%></em></span>
+		</div>
+	</script>
+
+	<script type="text/template" id="calendar-item-event-tpl">
+		<div class="card-event-info card-data-info">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-3 tablet-4 medium-3 columns">
+					<div class="top-item-list no-border">
+						<a href="" class="item-thumb">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg" alt="">
+						</a>
+					</div>
 				</div>
 
+				<div class="mobile-9 tablet-8 medium-9 columns">
+					<div class="content-item-list content-roster-list">
+						<h4 class="title-item-list is-hovered ellipsis">
+							<a class="black-text" href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>"><%- window.Misc.maxLen(nombre_evento, 65) %></a>
+						</h4>
+
+						<ul class="no-bullet show-for-tablet-up">
+							<li class="event-place text-sm gray-text">
+								<span><%- window.Misc.maxLen(lugar_evento, 25) %></span>
+								<span class="vertical-separator">·</span>
+								<span><%- nombre_ciudad %></span>
+							</li>
+
+							<li class="event-date-time text-sm gray-text">
+								<span><%- window.moment(fecha_evento).format("dddd DD [{{ Lang::get('app.of') }}] MMMM [{{ Lang::get('app.of') }}] YYYY") %></span>
+								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
+									<span>, <%- window.moment(fecha_fin_evento).format("dddd DD [{{ Lang::get('app.of') }}] MMMM [{{ Lang::get('app.of') }}] YYYY") %></span>
+								<% } %>
+								<span class="vertical-separator">·</span>
+								<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+							</li>
+						</ul>
+
+						<div class="bottom-item-list">
+							<ul class="card-user-entry inline-list-grid align-center no-spacing">
+								<li class="has-image">
+									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+										<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+									</a>
+								</li>
+								<li>
+									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
+								</li>
+								<li class="right">
+									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light gutter-right"></i>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</script>
@@ -408,19 +160,14 @@
 			</div>
 		<% } %>
 		<div id="content-detail-event" class="content-detail-event">
-
-
 			<div class="wrapper-summary-event">
-
 				<div class="row">
-
 					<div class="mobile-12 tablet-3 columns">
 						<div class="event-img">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-1.jpg" alt="">
 							<span class="date-on-image"><em>21</em> jun</span>
 						</div>
 					</div>
-
 
 					<div class="mobile-12 tablet-9 columns">
 						<div id="event-title-main"></div>
@@ -432,25 +179,22 @@
 							<span id="event-city-main"></span>
 							<br>
 							<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
-									<i class="mdi mdi-16 mdi-clock-outline vcenter gray-light gutter-right"></i>
-									<span>
-										<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
-										<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
-									</span>
+								<i class="mdi mdi-16 mdi-clock-outline vcenter gray-light gutter-right"></i>
+								<span>
+									<%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %>
+								</span>
 							<% } %>
 						</div>
-
-
 
 						<ul class="inline-list-grid align-top no-spacing event-user-card">
 							<li class="has-image">
 								<a href="" class="rounded-thumb no-outline">
-									<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+									<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 								</a>
 							</li>
 							<li class="event-user-text">
 								<span class="text-xsm gray-light-text">Creado por</span><br>
-								<a href="" class="bold-text text-sm black-text">Alberto Sánchez</a>
+								<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
 							</li>
 							<li class="right">
 								{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
@@ -458,7 +202,6 @@
 								{{-- <% } %> --}}
 							</li>
 						</ul>
-
 
 						<ul class="event-social align-middle">
 							<ul class="inline-list-grid article-icons-shared social-box-icons">
@@ -468,19 +211,19 @@
 											<label class="label single gray-base-text">Compartir en redes:</label>
 											<ul class="inline-list-grid align-top">
 												<li class="text-center">
-													<a href="#" title="Compartir en facebook" class="tp_facebook_share">
+													<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>" title="Compartir en facebook" class="tp_facebook_share">
 														<i class="mdi mdi-facebook mdi-21 facebook"></i>
 													</a>
 													{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
 												</li>
 												<li class="text-center">
-													<a href="#" title="Compartir en linkedin" class="tp_linkedin_share">
+													<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 														<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 													</a>
 													{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 												</li>
 												<li class="text-center">
-													<a href="#" class="">
+													<a href="http://twitter.com/intent/tweet?status=<%- nombre_evento %>+<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" title="Compartir en twitter" class="">
 														<i class="mdi mdi-twitter mdi-21 twitter"></i>
 													</a>
 													{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
@@ -504,17 +247,15 @@
 									</a>
 								</li> --}}
 								<li class="event-url">
-									<a class="text-sm ellipsis" href="#"><i class="mdi mdi-16 mdi-link vcenter gray-light gutter-right"></i>http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez...</a>
+									<a class="text-sm"><i class="activator-selection mdi mdi-16 mdi-link vcenter gray-light gutter-right" title="Haz click para copiar vínculo del evento"></i>
+										<span class="selection-text text-sm gray-base-text">
+											<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>
+										</span>
+									</a>
 								</li>
 							</ul>
 						</ul>
-
-
-
-
 					</div>
-
-
 
 					{{-- <div class="mobile-12 columns">
 						<dl class="define-summary-event">
@@ -529,14 +270,8 @@
 							<% } %>
 						</dl>
 					</div> --}}
-
 				</div>
-
 			</div>
-
-
-
-
 
 			<div class="row">
 				<div class="mobile-8 columns">
@@ -563,13 +298,10 @@
 								</ul>
 							</div>
 						<% } %>
-
 					</div>
 				</div>
 
 				<div class="mobile-4 columns">
-
-
 					<div class="panel-info radius-tablet-up with-title event-organizers">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Organizadores</span>
@@ -577,7 +309,6 @@
 						</h6>
 
 						<div id="event-organizers-wrap">
-
 							<ul id="event-organizers-list" class="no-bullet">
 								<li class="card-data-info separator">
 									<div class="organizer-item">
@@ -620,9 +351,7 @@
 								</li>
 							</ul>
 						</div>
-
 					</div>
-
 				</div>
 
 				<div class="mobile-4 columns">
