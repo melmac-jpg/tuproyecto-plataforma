@@ -318,7 +318,17 @@
             typeEvent: {
                 'mentoring': 1,
                 'call': 2,
-                'meeting': 3
+                'meeting': 3,
+                'conference': 4,
+                'diplomat': 5,
+                'festival': 6,
+                'forum': 7,
+                'networking': 8,
+                'seminary': 9,
+                'workshop': 10,
+                'symposium': 11,
+                'webinar': 12,
+                'program': 13
             },
 
             thumbs: {
@@ -7297,7 +7307,7 @@ app || (app = {});
 
         state: {
             firstPage: 0,
-            pageSize: 20 //number of records to show by page
+            pageSize: 10 //number of records to show by page
         },
 
         queryParams: {
@@ -10541,7 +10551,6 @@ app || (app = {});
 
             $( window ).off("scroll");
 
-            // console.log( 'parameters ',this.parameters );
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);
             }
@@ -43795,6 +43804,7 @@ app || (app = {});
     app.EventItemView = Backbone.View.extend({
 
         tagName: 'li',
+        className: 'separator',
         template: _.template( ($('#calendar-item-event-tpl').html() || '') ),
         events: {
         },
@@ -43848,6 +43858,7 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
+
 /**
 * Class EventListView extends of Backbone View
 * @author TuProyecto || Desarrollador: @krobing
@@ -43862,8 +43873,10 @@ app || (app = {});
     app.EventListView = Backbone.View.extend({
         el: '#calendar-content',
         template: _.template( ($('#calendar-events-tpl').html() || '') ),
+        templateEvents: _.template( ($('#events-wall-browse-tpl').html() || '') ),
+        templateDateEvents: _.template( ($('#date-events-content-tpl').html() || '') ),
         events: {
-            'change .choice-filter-events': 'onFilterEvents'
+            'change #form-events-filter': 'onFilterEvents'
         },
 
         /**
@@ -43911,8 +43924,7 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = {},
-                _this = this;
+            var attributes = {};
 
             this.$el.html( this.template(attributes) );
 
@@ -43920,14 +43932,15 @@ app || (app = {});
             this.dataFilter = {};
 
             // Initialize attributes
-            this.$noResults = this.$('#content-events-list .no-results-filter');
-            this.$wrapperData = this.$('.browse-list-events');
             this.$formFilters = this.$('#form-events-filter');
             this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
+            this.$eventsBrowse = this.$('#events-wall-browse');
+            this.$noResults = this.$('#events-wall-browse .no-results-filter');
 
             // hide no results message
-            if( this.collection.length )
+            if( this.collection.length ){
                 this.$noResults.css('display', 'none');
+            }
         },
 
         /**
@@ -43948,9 +43961,12 @@ app || (app = {});
         */
         getFirstData: function (dataFilter) {
 
+            if(_.isEmpty(dataFilter['categories']) && !_.isEmpty(this.dataFilter.categories)){
+                this.dataFilter = _.omit(this.dataFilter, 'categories');
+            }
             _.extend(this.dataFilter, dataFilter);
 
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
+            this.collection.getFirstPage( {reset: true, data: this.dataFilter} );
             this.pageOld = this.collection.state.currentPage;
         },
 
@@ -43959,16 +43975,20 @@ app || (app = {});
         * @param Object eventModel Model instance
         */
         addOne: function (eventModel) {
-            var view = new app.EventItemView({model: eventModel});
+            var _this = this,
+                view = new app.EventItemView({model: eventModel}),
+                date = eventModel.get('fecha_evento');
 
-            this.$wrapperData.append( view.render().el );
+            this.$eventsBrowse.append( this.templateEvents({id: date}) );
+            this.$('#date-events-'+date).html( this.templateDateEvents({date: date}) );
+            this.$('#calendar-events-list-'+date).append( view.render().el );
         },
 
         /**
         * Render all event view of the collection
         */
         addAll: function () {
-            this.$wrapperData.html('');
+            this.$eventsBrowse.html('');
             this.collection.forEach(this.addOne, this);
         },
 
@@ -43980,9 +44000,9 @@ app || (app = {});
             this.$noResults.css('display', 'none');
 
             if( target instanceof Backbone.Collection ){
-                this.$spinnerEvents.appendTo( this.$('#content-events-list') );
+                this.$spinnerEvents.appendTo( this.$('#events-wall-browse') );
             }else{
-                this.$spinnerEvents.prependTo( this.$('#content-events-list') );
+                this.$spinnerEvents.prependTo( this.$('#events-wall-browse') );
             }
             window.Misc.setSpinner( this.$spinnerEvents );
         },
@@ -44010,19 +44030,18 @@ app || (app = {});
         * fires libraries js and functions
         */
         ready: function () {
-            // trigger libraries
-            // if( _.has($.fn, 'foundation') ){
-            // }
-
             // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
-            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' ){
                 window.initComponent.select2Trigger();
+            }
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
+            if( typeof window.initComponent.initConfigForm == 'function' ){
                 window.initComponent.initConfigForm();
+            }
         },
 
         /**
@@ -44031,7 +44050,8 @@ app || (app = {});
         onFilterEvents: function (e) {
             e.preventDefault();
 
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
+            this.$eventsBrowse.html('');
+            var dataFilter = window.Misc.formToJson( this.$formFilters );
 
             this.getFirstData(dataFilter);
         },
@@ -44188,6 +44208,10 @@ app || (app = {});
 
 			if( typeof window.initComponent.initConfigForm == 'function' ) {
 				window.initComponent.initConfigForm();
+            }
+
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') ) {
+                window.initComponent.configEllipsis();
             }
 		},
 

@@ -13,6 +13,7 @@ return [
     'external' => 'Externa|Externas',
 
     'of' => 'de',
+	'to' => 'hasta',
     'hello' => 'Hola',
 
    	'exception' => 'Ha ocurrido un error inesperado por favor recarga tu navegador.',

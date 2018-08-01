@@ -433,7 +433,7 @@
 						<span class="light-text text-sm"><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("DD-MM-YYYY h:mm a") %></span>
 					</li>
 					<li class="clearfix text-right">
-						<a href="<%- mentor || emprendedor ? Route.route('mentoria.preguntas.show', {'preguntas': url_asesoria }) : '#' %>" class="button xsmall white-skyblue btn-shadow btn-lowerc radius is-hovered btn-clean-margin">Ver más</a>
+						<a href="#" class="button xsmall white-skyblue btn-shadow btn-lowerc radius is-hovered btn-clean-margin tp_link-title">Ver más</a>
 					</li>
 				</ul>
 			</div>
