@@ -214,19 +214,16 @@
 													<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>" title="Compartir en facebook" class="tp_facebook_share">
 														<i class="mdi mdi-facebook mdi-21 facebook"></i>
 													</a>
-													{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
 												</li>
 												<li class="text-center">
 													<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 														<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 													</a>
-													{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 												</li>
 												<li class="text-center">
 													<a href="http://twitter.com/intent/tweet?status=<%- nombre_evento %>+<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" title="Compartir en twitter" class="">
 														<i class="mdi mdi-twitter mdi-21 twitter"></i>
 													</a>
-													{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
 												</li>
 											</ul>
 										</li>

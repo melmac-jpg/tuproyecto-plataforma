@@ -3,19 +3,25 @@
 %event-detail {
 
 	#content-detail-event {
-		padding: {
-			bottom: rem-calc(100);
-		}
 
 		.wrapper-summary-event{
 			background-color: $white;
-			margin: {
-				bottom: rem-calc(20);
-			}
-			@include box-shadow($box-shadow-item);
+			margin-bottom: rem-calc(3);
+			padding: rem-calc(20 10);
+			border-bottom: 1px solid $gainsboro;
 
-			@media #{$tablet-up} {
+			@media #{$tablet-only}, #{$medium-only} {
+				border-bottom: 0;
+				margin-bottom: rem-calc(10);
+				padding: rem-calc(30 20);
+				@include box-shadow($box-shadow-item);
+			}
+
+			@media #{$large-up} {
+				border-bottom: 0;
+				margin-bottom: rem-calc(20);
 				padding: rem-calc(40 0);
+				@include box-shadow($box-shadow-item);
 			}
 
 			.event-img {
@@ -63,20 +69,22 @@
 
 			.event-title {
 				font-weight: 700;
-				line-height: 0.1;
-				margin-bottom: rem-calc(10);
-				font-size: rem-calc(21);
+				font-size: rem-calc(26);
+				margin: rem-calc(20 0);
 
 				@media #{$tablet-only} {
 					font-size: rem-calc(26);
+					margin: rem-calc(0 0 10);
 				}
 
 				@media #{$medium-only}, #{$large-only} {
 					font-size: rem-calc(28);
+					margin: rem-calc(0 0 15);
 				}
 
 				@media #{$xlarge-up} {
 					font-size: rem-calc(32);
+					margin: rem-calc(-7 0 6);
 				}
 			}
 
@@ -84,6 +92,34 @@
 				margin-bottom: rem-calc(10);
 				span {
 					font-size: rem-calc(14);
+				}
+
+				// .vertical-separator {
+				// 	display: inline !important;
+				// }
+
+				.event-place-city-year {
+					.vertical-separator {
+						@media #{$tablet-up} {
+							display: inline !important;
+						}
+					}
+				}
+
+				> div {
+					i {
+						color: $iron;
+						font-size: rem-calc(24);
+						background-color: transparent;
+
+						@media #{$tablet-up} {
+							font-size: rem-calc(20);
+						}
+					}
+
+					@media #{$tablet-up} {
+						display: inline;
+					}
 				}
 			}
 
@@ -108,9 +144,21 @@
 				}
 			}
 
-			.event-user-card {
+			.event-owner {
+				margin-bottom: rem-calc(15);
+			}
+
+			.participate-button-action {
 				margin-bottom: rem-calc(15);
 
+
+				a.button {
+					width: 100%;
+					margin-bottom: rem-calc(15);
+				}
+			}
+
+			.event-user-card {
 				.rounded-thumb {
 					> img {
 						margin-top: 1px;
@@ -122,8 +170,13 @@
 				}
 			}
 
-			ul.event-social {
+			.event-social {
 				margin-left: 0;
+
+				.social-box-icons {
+					height: 30px;
+					line-height: 1.4;
+				}
 
 				ul#drop-shared-social-article {
 					> li {
@@ -131,26 +184,27 @@
 						padding-right: rem-calc(20);
 					}
 				}
-
-
-				.event-url {
-					@media #{$tablet-up} {
-						float: right;
-					}
-
-					> a {
-						color: #0380dc;
-						padding: 5px 11px;
-				    border: 1px solid $gainsboro;
-				    border-radius: 15px;
-					}
-				}
-
-				.edit-field-button {
-					margin-top: rem-calc(2);
-				}
 		  }
+
+		  .event-url {
+		  	@media #{$mobile-only}, #{$small-only} {
+		  		margin-bottom: 15px;
+		  		display: block;
+		  	}
+
+				> a {
+					color: #0380dc;
+					padding: 2px 11px;
+			    border: 1px solid $gainsboro;
+			    border-radius: 15px;
+
+			    @media #{$tablet-up}{
+		  			float: right;
+		  		}
+				}
+			}
 		}
+
 
 		.card-data-info {
 			&:hover {
@@ -174,16 +228,5 @@
 				}
 			}
 		}
-
-		// .event-organizers {
-
-		// 	#event-organizers-list {
-
-		// 	}
-		// }
-
-		// .event-participants {
-
-		// }
 	}
 }

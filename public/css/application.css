@@ -62330,148 +62330,190 @@ ul.format-countdown > li {
         position: absolute;
         bottom: 0; }
 
-/* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-#main-wrap #calendar-wrapper #calendar-content #content-detail-event {
-  padding-bottom: 6.25rem; }
-  /* line 10, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
-    background-color: #FFFFFF;
-    margin-bottom: 1.25rem;
-    -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-    @media only screen and (min-width: 40.0625em) {
-      /* line 10, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
-        padding: 2.5rem 0; } }
-    /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
-      position: relative;
-      display: block;
-      width: 100%;
-      overflow: hidden;
-      -moz-border-radius: 4px;
-      -webkit-border-radius: 4px;
-      border-radius: 4px;
-      height: 200px; }
-      @media only screen and (min-width: 40.0625em) {
-        /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
-          height: 170px; } }
-      /* line 33, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img > img {
-        position: absolute;
-        width: auto;
-        max-width: none;
-        height: 100%;
-        top: 0px;
-        left: -100%;
-        right: -100%;
-        margin: 0 auto !important;
-        -moz-transform: translate(0, 0);
-        -ms-transform: translate(0, 0);
-        -webkit-transform: translate(0, 0);
-        transform: translate(0, 0); }
-      /* line 45, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image {
-        position: absolute;
-        left: 23px;
-        top: 23px;
-        background-color: #FFFFFF;
-        font-size: 1.1875rem;
-        -moz-border-radius: 8px;
-        -webkit-border-radius: 8px;
-        border-radius: 8px;
-        padding: 0.3125rem 0.625rem;
-        color: #999999;
-        text-transform: uppercase; }
-        /* line 56, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image > em {
-          font-style: normal;
-          font-weight: 700;
-          color: #0380dc; }
-    /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
-      font-weight: 700;
-      line-height: 0.1;
+/* line 7, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+#main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
+  background-color: #FFFFFF;
+  margin-bottom: 0.1875rem;
+  padding: 1.25rem 0.625rem;
+  border-bottom: 1px solid #DDDDDD; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 7, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
+      border-bottom: 0;
       margin-bottom: 0.625rem;
-      font-size: 1.3125rem; }
-      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
-          font-size: 1.625rem; } }
-      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
-          font-size: 1.75rem; } }
-      @media only screen and (min-width: 75.0625em) {
-        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
-          font-size: 2rem; } }
-    /* line 83, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info {
-      margin-bottom: 0.625rem; }
-      /* line 85, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info span {
-        font-size: 0.875rem; }
-    /* line 90, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event {
-      display: block;
-      width: 100%;
-      font-size: 1.25rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #646F93;
-      padding-bottom: 0.9375rem; }
-      /* line 103, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event > span {
-        font-size: inherit;
-        font-weight: 300; }
-    /* line 111, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card {
-      margin-bottom: 0.9375rem; }
-      /* line 115, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .rounded-thumb > img {
-        margin-top: 1px; }
-      /* line 120, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .event-user-text {
-        line-height: 1.1; }
-    /* line 125, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social {
-      margin-left: 0; }
-      /* line 129, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social ul#drop-shared-social-article > li {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem; }
-      @media only screen and (min-width: 40.0625em) {
-        /* line 136, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .event-url {
-          float: right; } }
-      /* line 141, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .discussion-post-box .post-content-box .text-description-post .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .event-url > a {
-        color: #0380dc;
-        padding: 5px 11px;
-        border: 1px solid #DDDDDD;
-        border-radius: 15px; }
-      /* line 149, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .edit-field-button {
-        margin-top: 0.125rem; }
-  /* line 155, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info {
-    padding-top: 0.9375rem;
-    padding-bottom: 0.9375rem; }
-    /* line 156, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info:hover {
+      padding: 1.875rem 1.25rem;
+      -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); } }
+  @media only screen and (min-width: 64.0625em) {
+    /* line 7, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
+      border-bottom: 0;
+      margin-bottom: 1.25rem;
+      padding: 2.5rem 0;
+      -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); } }
+  /* line 27, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    height: 200px; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 27, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
+        height: 170px; } }
+    /* line 39, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img > img {
+      position: absolute;
+      width: auto;
+      max-width: none;
+      height: 100%;
+      top: 0px;
+      left: -100%;
+      right: -100%;
+      margin: 0 auto !important;
+      -moz-transform: translate(0, 0);
+      -ms-transform: translate(0, 0);
+      -webkit-transform: translate(0, 0);
+      transform: translate(0, 0); }
+    /* line 51, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image {
+      position: absolute;
+      left: 23px;
+      top: 23px;
+      background-color: #FFFFFF;
+      font-size: 1.1875rem;
+      -moz-border-radius: 8px;
+      -webkit-border-radius: 8px;
+      border-radius: 8px;
+      padding: 0.3125rem 0.625rem;
+      color: #999999;
+      text-transform: uppercase; }
+      /* line 62, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image > em {
+        font-style: normal;
+        font-weight: 700;
+        color: #0380dc; }
+  /* line 70, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+    font-weight: 700;
+    font-size: 1.625rem;
+    margin: 1.25rem 0; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 70, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+        font-size: 1.625rem;
+        margin: 0 0 0.625rem; } }
+    @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 70, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+        font-size: 1.75rem;
+        margin: 0 0 0.9375rem; } }
+    @media only screen and (min-width: 75.0625em) {
+      /* line 70, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+        font-size: 2rem;
+        margin: -0.4375rem 0 0.375rem; } }
+  /* line 91, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info {
+    margin-bottom: 0.625rem; }
+    /* line 93, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info span {
+      font-size: 0.875rem; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 102, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info .event-place-city-year .vertical-separator {
+        display: inline !important; } }
+    /* line 110, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info > div i {
+      color: #CCCCCC;
+      font-size: 1.5rem;
       background-color: transparent; }
-    /* line 165, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator {
-      border-bottom-color: #E6E6E6; }
-      /* line 168, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:first-of-type {
-        border-top: 1px solid #E6E6E6; }
-      /* line 172, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:last-of-type {
-        border-bottom: 1px solid #E6E6E6; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 110, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info > div i {
+          font-size: 1.25rem; } }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 109, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info > div {
+        display: inline; } }
+  /* line 126, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event {
+    display: block;
+    width: 100%;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #646F93;
+    padding-bottom: 0.9375rem; }
+    /* line 139, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event > span {
+      font-size: inherit;
+      font-weight: 300; }
+  /* line 147, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-owner {
+    margin-bottom: 0.9375rem; }
+  /* line 151, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .participate-button-action {
+    margin-bottom: 0.9375rem; }
+    /* line 155, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .participate-button-action a.button {
+      width: 100%;
+      margin-bottom: 0.9375rem; }
+  /* line 163, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .rounded-thumb > img {
+    margin-top: 1px; }
+  /* line 168, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .event-user-text {
+    line-height: 1.1; }
+  /* line 173, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-social {
+    margin-left: 0; }
+    /* line 176, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-social .social-box-icons {
+      height: 30px;
+      line-height: 1.4; }
+    /* line 182, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-social ul#drop-shared-social-article > li {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 189, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
+      margin-bottom: 15px;
+      display: block; } }
+  /* line 195, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .discussion-post-box .post-content-box .text-description-post .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .event-url > a {
+    color: #0380dc;
+    padding: 2px 11px;
+    border: 1px solid #DDDDDD;
+    border-radius: 15px; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 195, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .discussion-post-box .post-content-box .text-description-post .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .event-url > a {
+        float: right; } }
+/* line 209, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+#main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info {
+  padding-top: 0.9375rem;
+  padding-bottom: 0.9375rem; }
+  /* line 210, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info:hover {
+    background-color: transparent; }
+  /* line 219, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator {
+    border-bottom-color: #E6E6E6; }
+    /* line 222, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:first-of-type {
+      border-top: 1px solid #E6E6E6; }
+    /* line 226, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:last-of-type {
+      border-bottom: 1px solid #E6E6E6; }
 
 /* line 8, ../../resources/assets/sass/material/layout/sections/profile/_profile-main.scss */
 #main-wrap #user-wrapper ul.list-info-profile > li {
