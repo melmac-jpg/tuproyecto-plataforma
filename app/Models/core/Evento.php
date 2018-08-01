@@ -62,6 +62,7 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');

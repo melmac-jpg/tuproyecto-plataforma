@@ -307,6 +307,10 @@ Route::group(['prefix' => 'blog', 'as' => 'blog.'], function()
 */
 Route::group(['prefix' => 'calendario', 'as' => 'calendario.'], function()
 {
+	Route::group(['prefix' => 'evento', 'as' => 'evento.'], function()
+	{
+		Route::resource('participar', 'UsuarioEventoController', ['only' => ['index', 'store', 'destroy']]);
+	});
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });
 Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);

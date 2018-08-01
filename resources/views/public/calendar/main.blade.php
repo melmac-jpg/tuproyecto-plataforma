@@ -197,8 +197,12 @@
 								<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
 							</li>
 							<li class="right">
-								{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
-									<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
+								{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %>
+									<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>--}}
+									<div id="participate-event">
+										{{-- Render template id="participate-event-tpl" --}}
+									</div>
+
 								{{-- <% } %> --}}
 							</li>
 						</ul>
@@ -429,6 +433,18 @@
 				</div>
 			</div>
 		</div>
+	</script>
+
+	{{-- template edit event title --}}
+	<script type="text/template" id="participate-event-tpl">
+		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
+	</script>
+
+	{{-- template edit event title --}}
+	<script type="text/template" id="registered-event-tpl">
+		<p>
+			Ya estás registrado en este evento, si quieres cancelar <a href="" id="button-participate-event" target="_blank" class="waves-effect waves-light right"> haga click aquí</a>
+		</p>
 	</script>
 
 	{{-- template edit event title --}}

@@ -39,7 +39,9 @@ app || (app = {});
 				return _this;
 			});
 
-           //Init Attribute
+            // Init model
+            this.modelEventUser = new app.UserEventModel();
+
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
@@ -61,6 +63,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
+            // init wrapper
+            this.$wrapEventUser = this.$('#participate-event');
 
             // edit fields
             this.referenceViews();
@@ -133,6 +138,8 @@ app || (app = {});
 		* reference to views
 		*/
 		referenceViews: function () {
+            var _this = this;
+
 			// instance of edit view
 			this.eventEdit = new app.EventEdit({
 				model: this.model,
@@ -140,6 +147,19 @@ app || (app = {});
 				   //
 				}
 			});
+
+            // Instance view button register
+			this.eventUser = new app.UserEventView({
+                el: this.$wrapEventUser,
+				model: this.modelEventUser,
+				parameters: {
+				    data: {
+                       codigo_evento: this.model.get('codigo_evento')
+                    }
+				}
+			});
+
+            this.eventUser.render();
 		},
 
         /**
