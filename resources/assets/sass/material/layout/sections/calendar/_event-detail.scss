@@ -123,27 +123,6 @@
 				}
 			}
 
-			.info-basic-event {
-				display: block;
-				width: 100%;
-				font: {
-					size: rem-calc(20);
-					weight: 900;
-				}
-				text-transform: uppercase;
-				color: $light-purple-blue;
-				padding: {
-					bottom: rem-calc(15);
-				}
-
-				> span {
-					font: {
-						size: inherit;
-						weight: 300;
-					}
-				}
-			}
-
 			.event-owner {
 				margin-bottom: rem-calc(15);
 			}
@@ -186,22 +165,52 @@
 				}
 		  }
 
-		  .event-url {
-		  	@media #{$mobile-only}, #{$small-only} {
+		  .event-url-group {
+		    border: 1px solid $iron;
+		    display: inline-block;
+    		padding: rem-calc(3);
+		    @include border-radius(20px);
+
+		    @media #{$mobile-only}, #{$small-only} {
 		  		margin-bottom: 15px;
-		  		display: block;
+		    	width: 100%;
+		    }
+
+		    @media #{$tablet-up} {
+					float: right;
+		    }
+
+		    > div {
+					display: inline;
+		    }
+		  }
+
+		  .event-url {
+		    border: 0;
+		    height: auto;
+		    margin-bottom: 0;
+		    padding: rem-calc(4);
+		  	width: auto;
+
+		    @include border-radius(20px);
+		    color: $monsoon;
+
+		  	@media #{$mobile-only}, #{$small-only} {
+		  		width: 282px;
 		  	}
 
-				> a {
-					color: #0380dc;
-					padding: 2px 11px;
-			    border: 1px solid $gainsboro;
-			    border-radius: 15px;
+		  	@media #{$tablet-up} {
+		  		width: 400px;
+		  	}
 
-			    @media #{$tablet-up}{
-		  			float: right;
-		  		}
-				}
+	  		&:focus {
+	  			border-bottom-color: none !important;
+	  			box-shadow: none;
+	  		}
+
+	  		> input {
+	  			color: $monsoon;
+	  		}
 			}
 		}
 
@@ -227,6 +236,10 @@
 					border-bottom: 1px solid $gris;
 				}
 			}
+		}
+
+		.panel-action {
+			margin-top: rem-calc(15);
 		}
 	}
 }
