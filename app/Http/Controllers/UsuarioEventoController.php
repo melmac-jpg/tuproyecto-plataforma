@@ -38,6 +38,9 @@ class UsuarioEventoController extends Controller
 			}
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+			if(!$userInstitution instanceof UsuarioInstitucion){
+				abort(404);
+			}
 
 			$userEvent = new UsuarioEvento;
 

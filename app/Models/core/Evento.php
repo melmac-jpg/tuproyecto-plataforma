@@ -250,6 +250,7 @@ class Evento extends Model {
 						$object->nickname_usuario = $event->nickname_usuario;
 						$object->imagen_usuario = $event->imagen_usuario;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
+						$object->imagen_evento = $event->imagen_evento;
 					break;
 				}
 				$events[] = $object;
@@ -289,6 +290,7 @@ class Evento extends Model {
 		$object->fecha_fin_evento = $event->fecha_fin_evento;
 		$object->hora_inicio_evento = $event->hora_inicio_evento;
 		$object->hora_fin_evento = $event->hora_fin_evento;
+		$object->imagen_evento = $event->imagen_evento;
 		$object->nombre_usuario = isset($event->nombre_usuario) ? $event->nombre_usuario : '';
 		$object->nickname_usuario = isset($event->nickname_usuario) ? $event->nickname_usuario : '';
 		$object->imagen_usuario = isset($event->imagen_usuario) ? $event->imagen_usuario : '';
@@ -296,6 +298,16 @@ class Evento extends Model {
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
 		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+
+		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join){
+			$join->on('usuario_evento.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
+			}
+		);
+
+		if($userEvent instanceof UsuarioEvento){
+			$object->register = true;
+		}
 
 		switch ($event->codigo_tipo_evento) {
 			case TipoEvento::getTypeEvent('mentoring'):
@@ -451,4 +463,9 @@ class Evento extends Model {
     {
         return $this->hasMany('App\OrganizadorEvento','codigo_evento','codigo_evento');
     }
+
+	public function usuarioEvento()
+	{
+		return $this->hasOne('App\UsuarioEvento', 'codigo_usuario_institucion', 'codigo_usuario_institucion');
+	}
 }

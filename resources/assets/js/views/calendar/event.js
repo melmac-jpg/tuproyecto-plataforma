@@ -159,7 +159,7 @@ app || (app = {});
 				}
 			});
 
-            this.eventUser.render();
+            // this.eventUser.render();
 		},
 
         /**
