@@ -276,25 +276,6 @@
 						<div id="event-infodescription-container" class="editable-item">
 							{{-- Render info description--}}
 						</div>
-						<% if(organizadores.length) { %>
-							<div class="sponsors-event">
-								<hr>
-								<span>Organiza: </span>
-								<ul class="list-sponsors-event">
-									<% _.each(organizadores, function(sponsor) { %>
-										<li>
-											<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-												<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-												</a>
-											<% }else{ %>
-												<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-											<% } %>
-										</li>
-									<% }); %>
-								</ul>
-							</div>
-						<% } %>
 					</div>
 				</div>
 
@@ -307,45 +288,35 @@
 
 						<div id="event-organizers-wrap">
 							<ul id="event-organizers-list" class="no-bullet">
-								<li class="card-data-info separator">
-									<div class="organizer-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-												<ul>
-													<li>
-														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
-													</li>
-												</ul>
+								<% if(organizadores.length) { %>
+									<% _.each(organizadores, function(sponsor) { %>
+										<li class="card-data-info separator">
+											<div class="organizer-item">
+												<div class="row valign-middle">
+													<div class="small-12 columns">
+														<ul>
+															<li>
+																<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+																	<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+																		<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+																	</a>
+																<% }else{ %>
+																	<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+																<% } %>
+															</li>
+														</ul>
+													</div>
+												</div>
 											</div>
-										</div>
-									</div>
-								</li>
-								<li class="card-data-info separator">
-									<div class="organizer-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-												<ul>
-													<li>
-														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
-													</li>
-												</ul>
-											</div>
-										</div>
-									</div>
-								</li>
-								<li class="card-data-info separator">
-									<div class="organizer-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-												<ul>
-													<li>
-														<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/demo-logo-2.png" alt="">
-													</li>
-												</ul>
-											</div>
-										</div>
-									</div>
-								</li>
+										</li>
+									<% }); %>
+								<% }else{ %>
+									<li>
+										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-center">
+											<span>No hay organizadores</span>
+										</h6>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 					</div>
