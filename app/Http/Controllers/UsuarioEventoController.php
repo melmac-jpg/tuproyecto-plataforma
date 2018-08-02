@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 
 use TuProyecto, Auth, Log, DB;
 
-use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion;
+use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento;
+
+use App\Models\Bita\LogActivity;
 
 class UsuarioEventoController extends Controller
 {
@@ -19,7 +21,9 @@ class UsuarioEventoController extends Controller
 	 */
 	public function index(Request $request)
 	{
-		//
+		if($request->ajax()){
+			return response()->json( UsuarioEvento::usuariosEventoList( $request->all() ) );
+		}
 	}
 
 	/**
@@ -30,15 +34,20 @@ class UsuarioEventoController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		// return $request->all();
 		if($request->ajax()){
 			list($codigo_evento) = TuProyecto::decryptSrcParams($request->codigo_evento);
 			if(!$codigo_evento || !is_numeric($codigo_evento)) {
 				abort(403);
 			}
 
-			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+			$userInstitution = UsuarioInstitucion::where('codigo_institucion', RegistroSesion::getInstitution())
+				->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
 			if(!$userInstitution instanceof UsuarioInstitucion){
+				abort(404);
+			}
+
+			$event = Evento::find($codigo_evento);
+			if(!$event instanceof Evento){
 				abort(404);
 			}
 
@@ -51,6 +60,16 @@ class UsuarioEventoController extends Controller
 				$userEvent->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
 				$userEvent->fecha_usuario_evento =  date('Y-m-d H:m:s');
 				$userEvent->save();
+
+				activity()
+					->performedOn($userEvent)
+					->withProperties([
+						'attributes' => [
+							'title' => $event->nombre_evento,
+							'user' => Auth::user()->nombre_usuario,
+							'user_id' => Auth::user()->codigo_usuario
+						] ])
+					->log('activitylog.event.inscription');
 
 				$response = $userEvent;
 				$response->success = true;
@@ -69,14 +88,52 @@ class UsuarioEventoController extends Controller
 	}
 
 	/**
+	 * Display the specified resource.
+	 *
+	 * @param  Request  $request
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show(Request $request, $id)
+	{
+		if($request->ajax()){
+			$userEvent = UsuarioEvento::find($id);
+			if(!$userEvent instanceof UsuarioEvento){
+				abort(404);
+			}
+
+			$userEvent->register = true;
+			return response()->json( $userEvent );
+		}
+	}
+
+	/**
 	 * Remove the specified resource from storage.
 	 *
 	 * @param  Request  $request
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy(Request $request, $id)
+	public function destroy($id)
 	{
+		$userEvent = UsuarioEvento::find($id);
 
+		$event = Evento::find($userEvent->codigo_evento);
+		if(!$event instanceof Evento){
+			abort(404);
+		}
+
+		$userEvent->delete();
+
+		activity()
+			->performedOn($userEvent)
+			->withProperties([
+				'attributes' => [
+					'title' => $event->nombre_evento,
+					'user' => Auth::user()->nombre_usuario,
+					'user_id' => Auth::user()->codigo_usuario
+				] ])
+			->log('activitylog.event.unsuscribe');
+		return response()->json(['success' => false]);
 	}
 }

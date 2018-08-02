@@ -301,12 +301,14 @@ class Evento extends Model {
 
 		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join){
 			$join->on('usuario_evento.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('codigo_institucion', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
 			}
-		);
+		)->first();
 
-		if($userEvent instanceof UsuarioEvento){
+		if(!is_null($userEvent)){
 			$object->register = true;
+			$object->codigo_usuario_evento = $userEvent->codigo_usuario_evento;
 		}
 
 		switch ($event->codigo_tipo_evento) {

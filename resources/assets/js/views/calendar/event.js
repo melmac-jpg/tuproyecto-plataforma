@@ -12,10 +12,11 @@ app || (app = {});
     app.EventView = Backbone.View.extend({
 
         el: '#calendar-content',
-        template: _.template( ($('#calendar-event-detail-tpl').html() || '') ),
+        templateDate: _.template( ($('#event-date-tpl').html() || '') ),
+        templateCity: _.template( ($('#event-city-tpl').html() || '') ),
 		templateTitle: _.template( ($('#event-title-tpl').html() || '') ),
-		templateCity: _.template( ($('#event-city-tpl').html() || '') ),
-		templateDate: _.template( ($('#event-date-tpl').html() || '') ),
+        template: _.template( ($('#calendar-event-detail-tpl').html() || '') ),
+        templateInscribed: _.template( ($('#inscribed-event-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-event-tpl').html() || '') ),
         events: {
         },
@@ -41,6 +42,9 @@ app || (app = {});
 
             // Init model
             this.modelEventUser = new app.UserEventModel();
+
+            // Init collection
+            this.usersEventList = new app.UsersEventList();
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -69,9 +73,10 @@ app || (app = {});
 
             // edit fields
             this.referenceViews();
-            this.renderEventTitle();
             this.renderEventCity();
             this.renderEventDate();
+            this.renderEventTitle();
+            // this.renderUsersEvent();
             this.renderInfoDescription();
             return this;
         },
@@ -159,7 +164,12 @@ app || (app = {});
 				}
 			});
 
-            // this.eventUser.render();
+            if(!_.isUndefined(this.model.get('register')) && this.model.get('register')){
+                this.modelEventUser.set({codigo_usuario_evento: this.model.get('codigo_usuario_evento')});
+                this.modelEventUser.fetch();
+            }else{
+                this.eventUser.render();
+            }
 		},
 
         /**
@@ -215,6 +225,15 @@ app || (app = {});
 		renderInfoDescription: function (model, value, opts) {
 			this.$('#event-infodescription-container').removeClass('editing').html( this.templateDescription(this.model.toJSON()) );
 		},
+
+        // render users event
+        renderUsersEvent: function () {
+            var view = new app.UsersEventListView({
+                collection: this.usersEventList
+            });
+
+            this.usersEventList.fetch({data: {codigo_evento: this.model.get('codigo_evento'), limit: 5}, reset: true});
+        }
     });
 
 })(jQuery, this, this.document);

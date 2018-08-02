@@ -19,6 +19,6 @@
 	</section>
 
 	<script type="text/template" id="modal-participate-event-tpl">
-		<p>¿Realmente quieres participar en este evento?</p>
+		<p>¿Realmente deseas participar en este evento?</p>
 	</script>
 @stop

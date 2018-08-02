@@ -225,9 +225,6 @@
 
 							<div class="mobile-12 tablet-3 columns">
 								<div class="participate-button-action">
-									{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
-										{{--<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
-									{{-- <% } %> --}}
 									<div id="participate-event">
 										{{-- Render template id="participate-event-tpl" --}}
 									</div>
@@ -235,18 +232,10 @@
 							</div>
 
 							<div class="mobile-12 tablet-10 tablet-push-2 columns show-for-tablet-up">
-								{{-- <span class="event-url medium-text-right text-sm">
-
-									<span>https://aldeainnpulsa.com/blog/general/pasos-para-construir-carrera-exito</span>
-								</span> --}}
-
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
-										<i class="mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right"></i>
-									</div>
-
-									<div>
-										<input readonly class="event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
+										<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
 									</div>
 								</div>
 							</div>
@@ -364,113 +353,59 @@
 				</div>
 
 				<div class="mobile-12 tablet-4 columns">
-
-					<div class="panel-info radius-tablet-up with-title event-participants">
+					<!-- <div class="panel-info radius-tablet-up with-title event-participants">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Últimos inscritos</span>
 							<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
 						</h6>
 
 						<div id="event-participants-wrap">
+							<ul id="event-participants-list" class="no-bullet"> -->
+								{{-- Render template id="inscribed-event-tpl" --}}
+								<!-- <li class="card-data-info separator">
 
-							<ul id="event-participants-list" class="no-bullet">
-
-								<li class="card-data-info separator">
-
-									<div class="pending-friendship-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-
-
-												<ul class="inline-list-grid card-data-item align-center no-bullet">
-													<li class="has-image">
-
-														<a href="" class="rounded-thumb no-outline post-avatar">
-															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-														</a>
-													</li>
-
-													<li>
-														<a href="" class="name-user text-sm">
-															Ricardo Sánchez
-														</a>
-
-														<p class="light-text text-xsm">
-															<span>Ingeniería de sistemas</span>
-														</p>
-													</li>
-
-													<li>
-														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
-															<li class="tablet-text-right">
-																<a class="action-friendship" href="#">
-																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
-																</a>
-															</li>
-														</ul>
-													</li>
-												</ul>
-
-
-											</div>
-										</div>
-									</div>
-
-								</li>
-
-								<li class="card-data-info separator">
-
-									<div class="pending-friendship-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-
-
-												<ul class="inline-list-grid card-data-item align-center no-bullet">
-													<li class="has-image">
-
-														<a href="" class="rounded-thumb no-outline post-avatar">
-															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-														</a>
-													</li>
-
-													<li>
-														<a href="" class="name-user text-sm">
-															Alfonso Suárez
-														</a>
-
-														<p class="light-text text-xsm">
-															<span>Finanzas</span>
-														</p>
-													</li>
-
-													<li>
-														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
-															<li class="tablet-text-right">
-																<a class="action-friendship" href="#">
-																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
-																</a>
-															</li>
-														</ul>
-													</li>
-												</ul>
-
-
-											</div>
-										</div>
-									</div>
-
-								</li>
-
-
-							</ul>
+								</li> -->
+							<!-- </ul>
 						</div>
-
 						<div class="panel-action">
 							<a class="text-sm" href="">Ver todos los participantes</a>
 						</div>
+					</div> -->
+				</div>
+			</div>
+		</div>
+	</script>
 
-					</div>
+	<script type="text/template" id="inscribed-event-tpl">
+		<div class="pending-friendship-item">
+			<div class="row valign-middle">
+				<div class="small-12 columns">
+					<ul class="inline-list-grid card-data-item align-center no-bullet">
+						<li class="has-image">
+							<a href="" class="rounded-thumb no-outline post-avatar">
+								<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+							</a>
+						</li>
 
+						<li>
+							<a href="" class="name-user text-sm">
+								Ricardo Sánchez
+							</a>
+							<p class="light-text text-xsm">
+								<span>Ingeniería de sistemas</span>
+							</p>
+						</li>
+
+						<li>
+							<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
+								<li class="tablet-text-right">
+									<a class="action-friendship" href="#">
+										<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
+									</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
 				</div>
 			</div>
 		</div>
@@ -483,9 +418,8 @@
 
 	{{-- template edit event title --}}
 	<script type="text/template" id="registered-event-tpl">
-		<p>
-			Ya estás registrado en este evento, si quieres cancelar <a href="" id="button-participate-event" target="_blank" class="waves-effect waves-light right"> haga click aquí</a>
-		</p>
+		<a href="" id="button-stop-participating-event" target="_blank" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
+			<i class="mdi mdi-close icon-btn"></i>Dejar de Participar</a>
 	</script>
 
 	{{-- template edit event title --}}

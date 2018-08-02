@@ -62490,7 +62490,10 @@ ul.format-countdown > li {
     /* line 183, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url-group > div {
       display: inline; }
-  /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url-group .event-url-icon {
+      cursor: pointer; }
+  /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
     border: 0;
     height: auto;
@@ -62502,37 +62505,37 @@ ul.format-countdown > li {
     border-radius: 20px;
     color: #777777; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
         width: 282px; } }
     @media only screen and (min-width: 40.0625em) {
-      /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
         width: 400px; } }
-    /* line 206, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 210, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url:focus {
       border-bottom-color: none !important;
       box-shadow: none; }
-    /* line 211, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 215, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url > input {
       color: #777777; }
-/* line 218, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+/* line 222, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
 #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info {
   padding-top: 0.9375rem;
   padding-bottom: 0.9375rem; }
-  /* line 219, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  /* line 223, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info:hover {
     background-color: transparent; }
-  /* line 228, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  /* line 232, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator {
     border-bottom-color: #E6E6E6; }
-    /* line 231, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 235, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:first-of-type {
       border-top: 1px solid #E6E6E6; }
-    /* line 235, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 239, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:last-of-type {
       border-bottom: 1px solid #E6E6E6; }
-/* line 241, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+/* line 245, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
 #main-wrap #calendar-wrapper #calendar-content #content-detail-event .panel-action {
   margin-top: 0.9375rem; }
 

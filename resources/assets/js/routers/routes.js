@@ -1039,7 +1039,9 @@ app || (app = {});
                 this.eventView.undelegateEvents();
             }
 
-            this.eventView = new app.EventView( { model: this.eventModel} );
+            this.eventView = new app.EventView({
+                model: this.eventModel
+            });
             this.eventModel.fetch();
         },
 

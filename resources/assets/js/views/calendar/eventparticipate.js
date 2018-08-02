@@ -15,7 +15,7 @@ app || (app = {});
         templateRemove: _.template( ($('#registered-event-tpl').html() || '') ),
         events: {
             'click #button-participate-event': 'onRegisterToEvent',
-            'click #button-remove-participate-event': 'onRemoveRegisterToEvent'
+            'click #button-stop-participating-event': 'onStopParticipatingToEvent'
         },
         parameters: {
             data: {}
@@ -44,8 +44,16 @@ app || (app = {});
 				return _this;
 			});
 
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'change:register', this.render );
+            this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -58,14 +66,13 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-console.log('vuelve y entra');
 
             var attributes = this.model.toJSON();
 
-            if(this.model.get('register')){
-                this.$el.html( this.templateRemove(attributes) );
+            if(attributes.register){
+                this.$el.html( this.templateRemove() );
             }else {
-                this.$el.html( this.template(attributes) );
+                this.$el.html( this.template() );
             }
 
             return this;
@@ -119,14 +126,20 @@ console.log('vuelve y entra');
         /**
         * Remove element
         */
-        onRemoveRegisterToEvent: function (e) {
+        onStopParticipatingToEvent: function (e) {
             e.preventDefault();
 
             this.model.destroy({
                 'processData': true,
-                wait: true,
-                // data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_usuario: this.parameters['codigo_usuario'] }
+                wait: true
             });
+        },
+
+        /*
+        * Remove View Element
+        */
+        remove: function(){
+            this.$el.html( this.template() );
         },
 
         /**
@@ -144,6 +157,33 @@ console.log('vuelve y entra');
                 'wrap': this.$el,
                 'direct': false
             });
+
+            // response success or error
+            var text = resp.success ? resp.message : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            if( resp.success ){
+                window.Misc.showAlertBox( this.configAlert );
+            }
         }
     });
 
