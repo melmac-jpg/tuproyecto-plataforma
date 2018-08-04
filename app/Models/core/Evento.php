@@ -299,8 +299,9 @@ class Evento extends Model {
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
 		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
 
-		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join){
+		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join) use($event){
 			$join->on('usuario_evento.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('codigo_evento', $event->codigo_evento)
 				->where('codigo_institucion', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
 			}

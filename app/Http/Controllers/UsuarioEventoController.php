@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use TuProyecto, Auth, Log, DB;
+use TuProyecto, Auth, Log, DB, Lang;
 
-use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento;
+use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
 
 use App\Models\Bita\LogActivity;
 
@@ -51,6 +51,8 @@ class UsuarioEventoController extends Controller
 				abort(404);
 			}
 
+			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
+
 			$userEvent = new UsuarioEvento;
 
 			DB::beginTransaction();
@@ -72,6 +74,11 @@ class UsuarioEventoController extends Controller
 					->log('activitylog.event.inscription');
 
 				$response = $userEvent;
+				$response->codigo_evento = $request->codigo_evento;
+				$response->nickname_usuario = $user->nickname_usuario;
+				$response->imagen_usuario = $user->imagen_usuario;
+				$response->nombre_usuario = $user->nombre_usuario;
+				$response->nombre_nivel_educacion = $user->nombre_nivel_educacion;
 				$response->success = true;
 				$response->message = '¡Te has registrado correctamente!';
 				$response->register = true;
@@ -123,6 +130,8 @@ class UsuarioEventoController extends Controller
 			abort(404);
 		}
 
+		// $event->codigo_estado = Estado::getState('inactive');
+		// $event->save();
 		$userEvent->delete();
 
 		activity()
@@ -134,6 +143,7 @@ class UsuarioEventoController extends Controller
 					'user_id' => Auth::user()->codigo_usuario
 				] ])
 			->log('activitylog.event.unsuscribe');
+
 		return response()->json(['success' => false]);
 	}
 }

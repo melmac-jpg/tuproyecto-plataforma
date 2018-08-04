@@ -333,7 +333,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'nivel_educacion_usuario.nombre_nivel_educacion',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))
 		);
@@ -357,6 +357,12 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				->on('mentor.user_id', '=', 'usuario_institucion.codigo_usuario')
 				->where('mentor.role_id', '=',Rol::getRole('mentor'));
         });
+
+		$query->leftJoin('core.nivel_educacion_usuario', 'persona.codigo_persona', '=', 'nivel_educacion_usuario.codigo_persona');
+		$query->leftJoin('core.nivel_educacion', function($join){
+			$join->on('nivel_educacion_usuario.codigo_nivel_educacion', '=', 'nivel_educacion.codigo_nivel_educacion')
+				->where('nivel_educacion_usuario.codigo_estado', '=', Estado::getState('active'));
+		});
 
         // State friendship
         if(Auth::check()) {

@@ -25,24 +25,10 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(opts) {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
-
-            var _this = this;
-
-			this.render = _.wrap(this.render, function(render) {
-
-				_this.trigger('beforeRender');
-
-				render();
-
-				_this.trigger('afterRender');
-
-				return _this;
-			});
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -51,15 +37,13 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            this.$wrapEventUserList = this.$('#event-participants-list');
+
             // Events Listener
             this.listenTo( this.model, 'change:register', this.render );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-
-            // Events Listener custome
-			this.on( 'beforeRender', this.beforeRender );
-			this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -78,27 +62,6 @@ app || (app = {});
             return this;
         },
 
-        /**
-		* Fires before of run render function
-		*/
-		beforeRender: function () {
-			//
-		},
-
-		/**
-		* Fires before of run render function
-		*/
-		afterRender: function () {
-            //
-		},
-
-        /**
-		* fires libraries js
-		*/
-		ready: function () {
-			//
-		},
-
         // Resiter to event
         onRegisterToEvent: function (e) {
             e.preventDefault();
@@ -115,7 +78,37 @@ app || (app = {});
                     titleConfirm: "¡Participar!",
                     onConfirm: function () {
 
-                        _this.model.save(data, {patch: true, wait:true});
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                if( resp.success ){
+                                    window.Misc.showAlertBox( _this.configAlert );
+                                    _this.$el.html( _this.templateRemove() );
+                                    _this.onInstanceViewParticipants(model);
+                                }
+                            }
+                        });
                     }
                 }
             });
@@ -135,11 +128,25 @@ app || (app = {});
             });
         },
 
+        // Instance view participants
+        onInstanceViewParticipants: function (model) {
+            // Init collection
+            this.usersEventList = new app.UsersEventList();
+
+            var view = new app.UsersEventListView({
+                el: this.$wrapEventUserList,
+                model: this.model,
+                collection: this.usersEventList
+            });
+            this.usersEventList.set(model);
+        },
+
         /*
         * Remove View Element
         */
         remove: function(){
             this.$el.html( this.template() );
+            this.model = new app.UserEventModel();
         },
 
         /**
@@ -157,33 +164,6 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': false
             });
-
-            // response success or error
-            var text = resp.success ? resp.message : resp.errors,
-                type = resp.success ? 'success' : 'alert';
-
-
-            if( _.isObject(resp.errors) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            if( resp.success ){
-                window.Misc.showAlertBox( this.configAlert );
-            }
         }
     });
 

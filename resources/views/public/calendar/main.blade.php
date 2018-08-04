@@ -164,7 +164,7 @@
 				<div class="row">
 					<div class="mobile-12 tablet-3 columns">
 						<div class="event-img">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg" alt="">
+							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
 							<span class="date-on-image"><em><%- window.moment(fecha_evento).format("DD") %></em> <%- window.moment(fecha_evento).format("MMM") %></span>
 						</div>
 					</div>
@@ -353,24 +353,21 @@
 				</div>
 
 				<div class="mobile-12 tablet-4 columns">
-					<!-- <div class="panel-info radius-tablet-up with-title event-participants">
+					<div class="panel-info radius-tablet-up with-title event-participants">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Últimos inscritos</span>
 							<i class="mdi mdi-account-multiple mdi-18 gray-light vcenter"></i>
 						</h6>
 
 						<div id="event-participants-wrap">
-							<ul id="event-participants-list" class="no-bullet"> -->
+							<ul id="event-participants-list" class="no-bullet">
 								{{-- Render template id="inscribed-event-tpl" --}}
-								<!-- <li class="card-data-info separator">
-
-								</li> -->
-							<!-- </ul>
+							</ul>
 						</div>
 						<div class="panel-action">
-							<a class="text-sm" href="">Ver todos los participantes</a>
+							<a class="text-sm all-participants" href="">Ver todos los participantes</a>
 						</div>
-					</div> -->
+					</div>
 				</div>
 			</div>
 		</div>
@@ -382,24 +379,24 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid card-data-item align-center no-bullet">
 						<li class="has-image">
-							<a href="" class="rounded-thumb no-outline post-avatar">
-								<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+							<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+								<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 							</a>
 						</li>
 
 						<li>
-							<a href="" class="name-user text-sm">
-								Ricardo Sánchez
+							<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="name-user text-sm">
+								<%- nombre_usuario %>
 							</a>
 							<p class="light-text text-xsm">
-								<span>Ingeniería de sistemas</span>
+								<span><%- nombre_nivel_educacion %></span>
 							</p>
 						</li>
 
 						<li>
 							<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
 								<li class="tablet-text-right">
-									<a class="action-friendship" href="#">
+									<a class="action-friendship network-user">
 										<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
 									</a>
 								</li>

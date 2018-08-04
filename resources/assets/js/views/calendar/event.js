@@ -19,6 +19,7 @@ app || (app = {});
         templateInscribed: _.template( ($('#inscribed-event-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-event-tpl').html() || '') ),
         events: {
+            'click .all-participants': 'onAllParticipants'
         },
 
         /**
@@ -39,6 +40,9 @@ app || (app = {});
 
 				return _this;
 			});
+
+            // Init attributes
+            this.$modalBaseMaterial = $('#modal-base-material');
 
             // Init model
             this.modelEventUser = new app.UserEventModel();
@@ -70,13 +74,14 @@ app || (app = {});
 
             // init wrapper
             this.$wrapEventUser = this.$('#participate-event');
+            this.$wrapEventUserList = this.$('#event-participants-list');
 
             // edit fields
             this.referenceViews();
             this.renderEventCity();
             this.renderEventDate();
             this.renderEventTitle();
-            // this.renderUsersEvent();
+            this.renderUsersEvent();
             this.renderInfoDescription();
             return this;
         },
@@ -170,6 +175,11 @@ app || (app = {});
             }else{
                 this.eventUser.render();
             }
+
+            // button participants view all
+            this.eventParticipantsCallView = new app.EventParticipantsCallView({
+                model: this.model
+            });
 		},
 
         /**
@@ -229,6 +239,7 @@ app || (app = {});
         // render users event
         renderUsersEvent: function () {
             var view = new app.UsersEventListView({
+                el: this.$wrapEventUserList,
                 collection: this.usersEventList
             });
 

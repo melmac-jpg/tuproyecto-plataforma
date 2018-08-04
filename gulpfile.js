@@ -572,6 +572,8 @@ var PATHS = {
 			'views/calendar/event.js',
 			'views/calendar/eventparticipate.js',
 			'views/calendar/eventparticipantslist.js',
+			'views/calendar/eventparticipantsitem.js',
+			'views/calendar/eventparticipantscall.js',
 			'views/calendar/form/editevent.js',
 			'views/calendar/form/eventeditcity.js',
 			'views/calendar/form/eventeditbasic.js',

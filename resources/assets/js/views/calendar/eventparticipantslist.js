@@ -10,49 +10,43 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.UsersEventListView = Backbone.View.extend({
-
-        el: '#calendar-content',
+        templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
         events: {
-
+            //
         },
 
         /**
         * Constructor Method
         */
         initialize: function(){
+            _.bindAll(this, 'showMore');
+
             //Init Attributes
-            this.$wrapEventUserList = this.$('#event-participants-list');
-            // this.$noResults = this.$('.no-results-filter');
-            // this.$wrapPagination = this.$('.wrap-pagination');
-            // this.$wrapperData = this.$('.browse-list-teams');
+            this.$modalBase = $('#modal-base-material');
+            this.$wrapViewMore = $( this.templateBtnMore() );
+            this.$elmSpinner = this.$el;
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+            this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
         },
 
         /*
         * Render View Element
         */
         render: function () {
+            this.collection.getFirstPage({data: {codigo_evento: this.model.get('codigo_evento')}, reset: true});
 
-            // var _this = this;
-            //
-            // this.$wrapPagination.each(function(index, el) {
-            //     var pagination = new app.Paginator({
-            //         className: 'right pagination inner-title-section',
-            //         collection: _this.collection,
-            //         attributes: {
-            //             data: {'srcparams-user': _this.attributes['srcparams-user']}
-            //         }
-            //     });
-            //
-            //     $(el).html( pagination.render().el );
-            // });
-            //
-            // return this;
+            this.$modalBase.find('.content-modal').addClass('scroll-user-likes');
+
+            if( typeof window.initComponent.configScrollbar == 'function' ){
+                window.initComponent.configScrollbar();
+            }
+
+            return this;
         },
 
         /**
@@ -61,17 +55,15 @@ app || (app = {});
         */
         addOne: function (userEventModel) {
             console.log('entra: ', userEventModel);
-            // var view = new app.UserTeamItemView( {model: projectModel} );
-            // this.$wrapperData.append( view.render().el );
+            var view = new app.UsersEventItemView( {model: userEventModel} );
+            this.$el.append( view.render().el );
         },
 
         /**
         * Render all view theme of the collection
         */
         addAll: function () {
-            console.log('collection: ', this.collection);
-
-            this.$wrapEventUserList.html('');
+            this.$el.html('');
             this.collection.forEach( this.addOne, this );
         },
 
@@ -79,6 +71,12 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
+            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+                this.$elmSpinner = this.$el;
+            }else{
+                this.$elmSpinner = this.$wrapViewMore;
+            }
+
             window.Misc.setSpinner( this.$el );
         },
 
@@ -87,13 +85,27 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            // if( !target.length )
-            //     this.$noResults.fadeIn('fast');
-
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
             });
+
+            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+                this.$wrapViewMore.hide();
+            }else{
+                this.$wrapViewMore.show();
+            }
+        },
+
+        /**
+        * Show more users that likesd it
+        */
+        showMore: function (e) {
+            e.preventDefault();
+
+            if( this.collection.hasNextPage() ){
+                this.collection.getNextPage( {wait:true, data: {codigo_evento: this.model.get('codigo_evento')}} );
+            }
         }
     });
 
