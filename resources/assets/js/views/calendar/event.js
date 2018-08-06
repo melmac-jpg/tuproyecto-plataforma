@@ -158,13 +158,20 @@ app || (app = {});
 				}
 			});
 
+            if ( this.eventUser instanceof Backbone.View ){
+                this.eventUser.stopListening();
+                this.eventUser.undelegateEvents();
+            }
+
             // Instance view button register
 			this.eventUser = new app.UserEventView({
                 el: this.$wrapEventUser,
 				model: this.modelEventUser,
+                collection: this.usersEventList,
 				parameters: {
 				    data: {
-                       codigo_evento: this.model.get('codigo_evento')
+                       codigo_evento: this.model.get('codigo_evento'),
+                       wrapper: this.$wrapEventUserList
                     }
 				}
 			});

@@ -29,6 +29,7 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
+            this.listenTo( this.collection, 'remove', this.removeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
@@ -54,8 +55,10 @@ app || (app = {});
         * @param Object themeModel Model instance
         */
         addOne: function (userEventModel) {
-            console.log('entra: ', userEventModel);
-            var view = new app.UsersEventItemView( {model: userEventModel} );
+            var view = new app.UsersEventItemView( {
+                model: userEventModel,
+                id: 'user-event-'+userEventModel.get('codigo_usuario_evento'),
+            });
             this.$el.append( view.render().el );
         },
 
@@ -65,6 +68,11 @@ app || (app = {});
         addAll: function () {
             this.$el.html('');
             this.collection.forEach( this.addOne, this );
+        },
+
+        // Remove element
+        removeOne: function (userEventModel) {
+            this.$('#user-event-'+userEventModel.get('codigo_usuario_evento')).remove();
         },
 
         /**

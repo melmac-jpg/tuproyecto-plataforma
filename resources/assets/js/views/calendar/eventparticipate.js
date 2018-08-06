@@ -37,11 +37,11 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            // Init attributes
             this.$wrapEventUserList = this.$('#event-participants-list');
 
             // Events Listener
             this.listenTo( this.model, 'change:register', this.render );
-            this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -50,7 +50,6 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
             var attributes = this.model.toJSON();
 
             if(attributes.register){
@@ -116,37 +115,44 @@ app || (app = {});
             this.acceptSendConfirm.render();
         },
 
+        // Instance view participants
+        onInstanceViewParticipants: function (model) {
+            if ( this.UsersEventListView instanceof Backbone.View ){
+                this.UsersEventListView.stopListening();
+                this.UsersEventListView.undelegateEvents();
+            }
+
+            this.collection.add(model);
+
+            this.UsersEventListView = new app.UsersEventListView({
+                el: this.parameters.data['wrapper'],
+                model: this.model,
+                collection: this.collection
+            });
+
+        },
+
         /**
         * Remove element
         */
         onStopParticipatingToEvent: function (e) {
             e.preventDefault();
 
-            this.model.destroy({
-                'processData': true,
-                wait: true
+            var _this = this;
+
+            this.collection.remove(this.model, {reset: true, wait: true});
+
+            this.model.destroy({wait: true,
+                success: function (model, resp){
+                    //complete proccess
+                    if( resp.success !== undefined ){
+                        if( resp.success ){
+                            _this.$el.html( _this.template() );
+                            _this.model = new app.UserEventModel();
+                        }
+                    }
+                }
             });
-        },
-
-        // Instance view participants
-        onInstanceViewParticipants: function (model) {
-            // Init collection
-            this.usersEventList = new app.UsersEventList();
-
-            var view = new app.UsersEventListView({
-                el: this.$wrapEventUserList,
-                model: this.model,
-                collection: this.usersEventList
-            });
-            this.usersEventList.set(model);
-        },
-
-        /*
-        * Remove View Element
-        */
-        remove: function(){
-            this.$el.html( this.template() );
-            this.model = new app.UserEventModel();
         },
 
         /**

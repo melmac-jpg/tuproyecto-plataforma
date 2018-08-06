@@ -130,8 +130,6 @@ class UsuarioEventoController extends Controller
 			abort(404);
 		}
 
-		// $event->codigo_estado = Estado::getState('inactive');
-		// $event->save();
 		$userEvent->delete();
 
 		activity()
@@ -144,6 +142,6 @@ class UsuarioEventoController extends Controller
 				] ])
 			->log('activitylog.event.unsuscribe');
 
-		return response()->json(['success' => false]);
+		return response()->json(['success' => true]);
 	}
 }
