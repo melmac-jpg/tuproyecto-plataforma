@@ -28,8 +28,9 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
 			// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({},this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+            }
 
 			this.configAlert = {
 				'wrapper': this.$el,

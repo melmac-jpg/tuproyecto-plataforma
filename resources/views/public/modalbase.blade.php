@@ -300,3 +300,58 @@
 	{!! Form::close() !!}
 	<a class="close close-reveal-modal">&#215;</a>
 </div>
+
+{{-- modal crop image event --}}
+<div id="modal-image-event" class="reveal-modal-main xmedium clearfix" data-reveal>
+	{{-- Title modal --}}
+	{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-event-crop'))  !!}
+	<div class="title-modal-top">
+		<h3 class="inner-title-modal text-center">Imagen evento</h3>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		<div class="row">
+			<div class="tablet-6 columns">
+				<label class="label single bold-text inst-color-secondary">Ajustar la imagen</label>
+				<div id="uploader-image-event" class="uploader-img-event uploader-image"></div>
+			</div>
+			<div class="tablet-6 columns">
+				<label class="label single bold-text inst-color-secondary">Vista previa</label>
+				<span class="text-xmd light-text">Tamaño real de la imagen (780px X 520px)</span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns">
+				<div id="image-crop-event" class="crop-event-img crop-load-img">
+					<img id="image-event-tocrop" src="" class="image-to-crop" />
+				</div>
+
+				<input type="hidden" id="crop_type" name="crop_type" />
+				<input type="hidden" id="file_name" name="file_name" />
+				<input type="hidden" id="file_type" name="file_type" />
+				<input type="hidden" class="crop-x" name="x" />
+				<input type="hidden" class="crop-y" name="y" />
+				<input type="hidden" class="crop-w" name="w" />
+				<input type="hidden" class="crop-h" name="h" />
+			</div>
+			<div class="tablet-6 columns">
+				<div id="preview-event-avatar" class="crop-preview-event crop-preview-img">
+					<img id="event-preview-tocrop" src="" />
+				</div>
+			</div>
+		</div>
+	</div>
+	{{-- Footer modal --}}
+	<div class="footer-modal">
+		<div class="row">
+			<div class="tablet-3 tablet-offset-6 columns end">
+				<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+			</div>
+			<div class="tablet-3 columns">
+				<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+			</div>
+		</div>
+	</div>
+	{!! Form::close() !!}
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>

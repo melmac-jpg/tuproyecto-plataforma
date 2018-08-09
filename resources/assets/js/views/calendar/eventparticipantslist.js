@@ -14,17 +14,26 @@ app || (app = {});
         events: {
             //
         },
+        parameters: {
+            data: {}
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
             _.bindAll(this, 'showMore');
 
+            // extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+            }
+
             //Init Attributes
+            this.$elmSpinner = this.$el;
             this.$modalBase = $('#modal-base-material');
             this.$wrapViewMore = $( this.templateBtnMore() );
-            this.$elmSpinner = this.$el;
+            this.$noResults = $('#event-participants-wrap > .no-results-filter');
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
@@ -39,12 +48,18 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
             this.collection.getFirstPage({data: {codigo_evento: this.model.get('codigo_evento')}, reset: true});
 
             this.$modalBase.find('.content-modal').addClass('scroll-user-likes');
 
             if( typeof window.initComponent.configScrollbar == 'function' ){
                 window.initComponent.configScrollbar();
+            }
+
+            // hide no results message
+            if( this.collection.length ){
+                this.$noResults.css('display', 'none');
             }
 
             return this;
@@ -65,7 +80,13 @@ app || (app = {});
         /**
         * Render all view theme of the collection
         */
-        addAll: function () {
+        addAll: function () {console.log('entra');
+            if(!this.collection.length) {
+                this.$noResults.show();
+            }else{
+                this.parameters.data['btnViewParts'].css('display', 'block');
+            }
+
             this.$el.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -79,13 +100,16 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
+
+            this.$noResults.css('display', 'none');
+
             if( this.collection.state.currentPage >= this.collection.state.lastPage ){
                 this.$elmSpinner = this.$el;
             }else{
                 this.$elmSpinner = this.$wrapViewMore;
             }
 
-            window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$elmSpinner );
         },
 
         /**
@@ -93,8 +117,12 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
+            if( !target.length ){
+                this.$noResults.fadeIn('fast');
+            }
+
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': this.$elmSpinner,
                 'direct': false
             });
 
