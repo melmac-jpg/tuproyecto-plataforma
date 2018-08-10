@@ -80,12 +80,7 @@ app || (app = {});
         /**
         * Render all view theme of the collection
         */
-        addAll: function () {console.log('entra');
-            if(!this.collection.length) {
-                this.$noResults.show();
-            }else{
-                this.parameters.data['btnViewParts'].css('display', 'block');
-            }
+        addAll: function () {
 
             this.$el.html('');
             this.collection.forEach( this.addOne, this );
@@ -94,6 +89,12 @@ app || (app = {});
         // Remove element
         removeOne: function (userEventModel) {
             this.$('#user-event-'+userEventModel.get('codigo_usuario_evento')).remove();
+            if(!this.collection.length) {
+                if(!_.isUndefined(this.parameters.data['btnViewParts'])){
+                    this.$noResults.show();
+                    this.parameters.data['btnViewParts'].css('display', 'none');
+                }
+            }
         },
 
         /**
@@ -117,7 +118,12 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length ){
+            if(this.collection.length) {
+                if(!_.isUndefined(this.parameters.data['btnViewParts'])){
+                    this.$noResults.css('display', 'none');
+                    this.parameters.data['btnViewParts'].css('display', 'block');
+                }
+            }else{
                 this.$noResults.fadeIn('fast');
             }
 

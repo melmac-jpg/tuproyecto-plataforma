@@ -154,7 +154,7 @@ class Evento extends Model {
 					$query->whereIn('tipo_evento_calendario.codigo_tipo_evento', is_array($filters['categories']) ? $filters['categories'] : [$filters['categories']]);
 				}
 
-		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
+				$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
 
 		        // Get posts
 		 		$total_entries = $query->count();

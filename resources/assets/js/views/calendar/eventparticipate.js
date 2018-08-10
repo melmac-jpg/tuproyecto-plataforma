@@ -132,7 +132,6 @@ app || (app = {});
                 collection: this.collection,
 
             });
-
         },
 
         /**

@@ -80,7 +80,7 @@ const ArticlesSection = ({ results, isLoading }) => {
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-article-summary content-data-list">
                     { !isLoading &&
-                        <NoResults hasResults={!!results.length} message={`No hay articulos para el canal`} />
+                        <NoResults hasResults={!!results.length} message={`No hay artículos para el canal`} />
                     }
                     <ul className="articles-section-list no-bullet">
                         { results.map(renderArticles({ ellipsisToRef })) }

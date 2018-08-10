@@ -36,6 +36,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.userNetworkModel, 'change', this.onChangeIcon );
         },
 
         /*

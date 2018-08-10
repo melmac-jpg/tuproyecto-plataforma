@@ -90,7 +90,7 @@
 
 	<script type="text/template" id="date-events-content-tpl">
 		<div class="events-wall-date">
-			<span class="date"><%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format("DD")%></em></span>
+			<span class="date"><em><%- window.moment(date).format("DD") %></em> <%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format('YYYY') < moment(new Date(), 'YYYY').format('YYYY') ? window.moment(date).format("YYYY") : '' %></em></span>
 		</div>
 	</script>
 
