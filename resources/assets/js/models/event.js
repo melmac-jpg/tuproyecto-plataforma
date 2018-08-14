@@ -35,7 +35,8 @@ app || (app = {});
             'url_evento_organizador': '',
             'nombre_ciudad': '',
             'organizadores': [],
-            'owner': false
+            'owner': false,
+            'register': false
         },
 
         /**

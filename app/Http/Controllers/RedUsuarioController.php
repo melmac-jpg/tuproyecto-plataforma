@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, SendEmail;
 
-use  Response, Auth, App, Input, DB, Lang, URL, Log, Redirect;
+use  Response, Auth, Input, DB, Lang, URL, Log, Redirect;
 
 use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
@@ -35,7 +35,7 @@ class RedUsuarioController extends Controller {
             	// Decrypt src-params
                 list($codigo_usuario) = TuProyecto::decryptSrcParams($request->userprofile);
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                    App::abort(403);
+                    abort(403);
                 }
 
                 $user = Usuario::find($codigo_usuario);
@@ -106,12 +106,12 @@ class RedUsuarioController extends Controller {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-				App::abort(404);
+				abort(404);
 			}
 
 			DB::beginTransaction();
@@ -161,7 +161,7 @@ class RedUsuarioController extends Controller {
 				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -187,22 +187,22 @@ class RedUsuarioController extends Controller {
   			// Decrypt src-params
 			list($seg_usuario) = TuProyecto::decryptSrcParams(Input::get('seg'));
 			if(!$seg_usuario || !is_numeric($seg_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$seg_user = Usuario::find($seg_usuario);
 	        if(!$seg_user instanceof Usuario) {
-				App::abort(403);
+				abort(403);
 			}
 
 			$user = Usuario::find($codigo_usuario);
 	        if(!$user instanceof Usuario) {
-				App::abort(403);
+				abort(403);
 			}
 
 			RedUsuario::confirmFriendship($user,$seg_user->codigo_usuario);

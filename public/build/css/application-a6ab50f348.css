@@ -34777,21 +34777,30 @@ ul.pagination {
     /* line 337, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-nav-slide > li [type="checkbox"]:checked + label.check-right:before {
       right: 9px; }
-    /* line 343, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 345, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    .side-nav-slide > li [type="checkbox"]:not(:checked) + label.check-right > span {
+      color: #444444; }
+    /* line 349, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    .side-nav-slide > li [type="checkbox"]:not(:checked) + label.check-right:before {
+      border-color: #E6E6E6;
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px;
+      border-radius: 4px; }
+    /* line 356, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-nav-slide > li .title-side-nav {
       padding: 0; }
 
-/* line 356, ../../resources/assets/sass/material/module/_sidenavs.scss */
+/* line 369, ../../resources/assets/sass/material/module/_sidenavs.scss */
 #sidenav-overlay {
   background-color: rgba(0, 0, 0, 0.2);
   z-index: 77; }
 
-/* line 362, ../../resources/assets/sass/material/module/_sidenavs.scss */
+/* line 375, ../../resources/assets/sass/material/module/_sidenavs.scss */
 .drag-target {
   z-index: 78;
   width: 20px; }
 
-/* line 370, ../../resources/assets/sass/material/module/_sidenavs.scss */
+/* line 383, ../../resources/assets/sass/material/module/_sidenavs.scss */
 .side-navigation {
   display: block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -34835,27 +34844,27 @@ ul.pagination {
       font-size: 0.875rem;
       font-weight: bold;
       text-transform: uppercase; }
-  /* line 380, ../../resources/assets/sass/material/module/_sidenavs.scss */
+  /* line 393, ../../resources/assets/sass/material/module/_sidenavs.scss */
   .side-navigation > li a:not(.button), .side-navigation > li .discussion-post-box .post-content-box .text-description-post a:not(.button), .discussion-post-box .post-content-box .text-description-post .side-navigation > li a:not(.button), .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li a:not(.button), .side-navigation > li.active a:first-child:not(.button), .side-navigation > li.active .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:first-child:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li.active a:first-child:not(.button) {
     font-weight: 500; }
-    /* line 386, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 399, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li a:not(.button):hover, .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button):hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li a:not(.button):hover, .side-navigation > li a:not(.button):focus, .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button):focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li a:not(.button):focus, .side-navigation > li.active a:first-child:not(.button):hover, .side-navigation > li.active a:first-child:not(.button):focus {
       text-decoration: none; }
-    /* line 390, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 403, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li a:not(.button).active, .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button).active, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li a:not(.button).active, .side-navigation > li.active a:first-child:not(.button).active {
       color: #FFFFFF;
       background-color: #000000; }
-      /* line 394, ../../resources/assets/sass/material/module/_sidenavs.scss */
+      /* line 407, ../../resources/assets/sass/material/module/_sidenavs.scss */
       .side-navigation > li a:not(.button).active > i, .side-navigation > li .discussion-post-box .post-content-box .text-description-post a:not(.button).active > i, .side-navigation > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button).active > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .side-navigation > li a:not(.button).active > i, .side-navigation > li.active a:first-child:not(.button).active > i, .side-navigation > li.active .discussion-post-box .post-content-box .text-description-post a:first-child:not(.button).active > i, .side-navigation > li.active .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:first-child:not(.button).active > i {
         color: #FFFFFF; }
-  /* line 400, ../../resources/assets/sass/material/module/_sidenavs.scss */
+  /* line 413, ../../resources/assets/sass/material/module/_sidenavs.scss */
   .side-navigation > li .collapsible-header, .side-navigation > li.active .collapsible-header:first-child:not(.button) {
     display: block;
     min-height: initial;
     line-height: initial;
     background-color: initial;
     border-bottom: none; }
-    /* line 408, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 421, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li .collapsible-header:after, .side-navigation > li.active .collapsible-header:first-child:not(.button):after {
       content: "\F142";
       color: #8D8D8D;
@@ -34870,17 +34879,17 @@ ul.pagination {
       -o-transition: all 2.5ms ease-in-out;
       -webkit-transition: all 2.5ms ease-in-out;
       transition: all 2.5ms ease-in-out; }
-    /* line 419, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 432, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li .collapsible-header:not(.button).active, .side-navigation > li .collapsible-header:not(.button):active, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button).active, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button):active {
       color: #222222;
       background-color: initial; }
-    /* line 425, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 438, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li .collapsible-header:not(.button).active:after, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button).active:after {
       -moz-transform: rotate(90deg);
       -ms-transform: rotate(90deg);
       -webkit-transform: rotate(90deg);
       transform: rotate(90deg); }
-  /* line 431, ../../resources/assets/sass/material/module/_sidenavs.scss */
+  /* line 444, ../../resources/assets/sass/material/module/_sidenavs.scss */
   .side-navigation > li .collapsible-body {
     padding: 0;
     border-bottom: none; }
@@ -51348,7 +51357,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51358,7 +51367,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51368,7 +51377,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51378,7 +51387,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54545,10 +54554,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 233, ../../resources/assets/sass/material/module/_editors.scss */
@@ -54918,7 +54927,6 @@ ul.list-info-editing:not(:last-of-type) {
   z-index: 89;
   margin-top: 10px;
   max-width: 500px;
-  width: auto !important;
   -moz-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
   -webkit-box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28);
   box-shadow: 6px 6px 70px rgba(0, 0, 0, 0.28); }
@@ -55130,10 +55138,10 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 35, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 34, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.radius {
     border-radius: 4px; }
-  /* line 39, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 38, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.round {
     border-radius: 1000px; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
@@ -55146,63 +55154,63 @@ ul.list-info-editing:not(:last-of-type) {
     .md-dropdown {
       left: 0.625rem !important;
       right: 0.625rem; } }
-  /* line 55, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 54, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown:after {
-    content: none; }
-  /* line 64, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    content: none !important; }
+  /* line 63, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before {
     left: auto !important;
     right: 8px !important; }
-  /* line 76, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 75, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.arrow-inverted-top.drop-right:before, .md-dropdown.arrow-inverted-top.drop-left:before {
     top: auto;
     bottom: 8px !important; }
-  /* line 84, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 83, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.tiny, .buttons-sub-nav > li button.md-dropdown.tiny, .buttons-sub-nav > li .md-dropdown.button.tiny, .buttons-sub-nav > dd button.md-dropdown.tiny, .buttons-sub-nav > dd .md-dropdown.button.tiny, .views-sub-nav > li button.md-dropdown.tiny, .views-sub-nav > li .md-dropdown.button.tiny, .views-sub-nav > dd button.md-dropdown.tiny, .views-sub-nav > dd .md-dropdown.button.tiny, .views-filter-nav > li button.md-dropdown.tiny, .views-filter-nav > li .md-dropdown.button.tiny, .views-filter-nav > dd button.md-dropdown.tiny, .views-filter-nav > dd .md-dropdown.button.tiny, .anchors-sub-nav > li button.md-dropdown.tiny, .anchors-sub-nav > li .md-dropdown.button.tiny, .anchors-sub-nav > dd button.md-dropdown.tiny, .anchors-sub-nav > dd .md-dropdown.button.tiny {
     max-width: 200px; }
-  /* line 85, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 84, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.small, .buttons-sub-nav > li button.md-dropdown.small, .buttons-sub-nav > li .md-dropdown.button.small, .buttons-sub-nav > dd button.md-dropdown.small, .buttons-sub-nav > dd .md-dropdown.button.small, .views-sub-nav > li button.md-dropdown.small, .views-sub-nav > li .md-dropdown.button.small, .views-sub-nav > dd button.md-dropdown.small, .views-sub-nav > dd .md-dropdown.button.small, .views-filter-nav > li button.md-dropdown.small, .views-filter-nav > li .md-dropdown.button.small, .views-filter-nav > dd button.md-dropdown.small, .views-filter-nav > dd .md-dropdown.button.small, .anchors-sub-nav > li button.md-dropdown.small, .anchors-sub-nav > li .md-dropdown.button.small, .anchors-sub-nav > dd button.md-dropdown.small, .anchors-sub-nav > dd .md-dropdown.button.small, .note-modal-content .md-dropdown.note-btn {
     max-width: 300px; }
-  /* line 86, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 85, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.medium, .buttons-sub-nav > li button.md-dropdown.medium, .buttons-sub-nav > li .md-dropdown.button.medium, .buttons-sub-nav > dd button.md-dropdown.medium, .buttons-sub-nav > dd .md-dropdown.button.medium, .views-sub-nav > li button.md-dropdown.medium, .views-sub-nav > li .md-dropdown.button.medium, .views-sub-nav > dd button.md-dropdown.medium, .views-sub-nav > dd .md-dropdown.button.medium, .views-filter-nav > li button.md-dropdown.medium, .views-filter-nav > li .md-dropdown.button.medium, .views-filter-nav > dd button.md-dropdown.medium, .views-filter-nav > dd .md-dropdown.button.medium, .anchors-sub-nav > li button.md-dropdown.medium, .anchors-sub-nav > li .md-dropdown.button.medium, .anchors-sub-nav > dd button.md-dropdown.medium, .anchors-sub-nav > dd .md-dropdown.button.medium {
     max-width: 500px; }
   /* line 87, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.large, .buttons-sub-nav > li button.md-dropdown.large, .buttons-sub-nav > li .md-dropdown.button.large, .buttons-sub-nav > dd button.md-dropdown.large, .buttons-sub-nav > dd .md-dropdown.button.large, .views-sub-nav > li button.md-dropdown.large, .views-sub-nav > li .md-dropdown.button.large, .views-sub-nav > dd button.md-dropdown.large, .views-sub-nav > dd .md-dropdown.button.large, .views-filter-nav > li button.md-dropdown.large, .views-filter-nav > li .md-dropdown.button.large, .views-filter-nav > dd button.md-dropdown.large, .views-filter-nav > dd .md-dropdown.button.large, .anchors-sub-nav > li button.md-dropdown.large, .anchors-sub-nav > li .md-dropdown.button.large, .anchors-sub-nav > dd button.md-dropdown.large, .anchors-sub-nav > dd .md-dropdown.button.large {
-    max-width: 800px; }
-  /* line 88, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .md-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 92, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 91, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.mega.open {
       left: 0 !important; }
-  /* line 97, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.drop-card {
-    padding: 0.625rem !important; }
-  /* line 101, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.drop-strip {
-    padding: 0.3125rem 0.625rem !important; }
-    /* line 105, ../../resources/assets/sass/material/module/_dropdowns.scss */
-    .md-dropdown.drop-strip > li > * {
-      white-space: nowrap; }
-  /* line 111, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.drop-editing {
-    width: 100% !important; }
-  /* line 115, ../../resources/assets/sass/material/module/_dropdowns.scss */
-  .md-dropdown.drop-account {
-    padding: 0.625rem 1.5625rem 1.5625rem; }
-    /* line 118, ../../resources/assets/sass/material/module/_dropdowns.scss */
-    .md-dropdown.drop-account .card-user-info {
-      margin-left: -1.5625rem;
-      margin-right: -1.5625rem; }
+  /* line 96, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .md-dropdown.large, .buttons-sub-nav > li button.md-dropdown.large, .buttons-sub-nav > li .md-dropdown.button.large, .buttons-sub-nav > dd button.md-dropdown.large, .buttons-sub-nav > dd .md-dropdown.button.large, .views-sub-nav > li button.md-dropdown.large, .views-sub-nav > li .md-dropdown.button.large, .views-sub-nav > dd button.md-dropdown.large, .views-sub-nav > dd .md-dropdown.button.large, .views-filter-nav > li button.md-dropdown.large, .views-filter-nav > li .md-dropdown.button.large, .views-filter-nav > dd button.md-dropdown.large, .views-filter-nav > dd .md-dropdown.button.large, .anchors-sub-nav > li button.md-dropdown.large, .anchors-sub-nav > li .md-dropdown.button.large, .anchors-sub-nav > dd button.md-dropdown.large, .anchors-sub-nav > dd .md-dropdown.button.large {
+    max-width: 800px; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 125, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 101, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .md-dropdown.open {
       width: 100% !important;
       max-width: 100% !important;
       left: 0 !important; } }
+  /* line 108, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .md-dropdown.drop-card {
+    padding: 0.625rem !important; }
+  /* line 112, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .md-dropdown.drop-strip {
+    padding: 0.3125rem 0.625rem !important; }
+    /* line 116, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    .md-dropdown.drop-strip > li > * {
+      white-space: nowrap; }
+  /* line 122, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .md-dropdown.drop-editing {
+    width: 100% !important; }
+  /* line 126, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  .md-dropdown.drop-account {
+    padding: 0.625rem 1.5625rem 1.5625rem; }
+    /* line 129, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    .md-dropdown.drop-account .card-user-info {
+      margin-left: -1.5625rem;
+      margin-right: -1.5625rem; }
 
-/* line 135, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 139, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .notification-layer-dropdown {
   display: none;
   left: -9999px;
@@ -55235,7 +55243,7 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .notification-layer-dropdown > *:last-child {
     margin-bottom: 0; }
-  /* line 142, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 146, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-right {
     display: none;
     left: -9999px;
@@ -55287,7 +55295,7 @@ ul.list-info-editing:not(:last-of-type) {
       top: 7px;
       left: -18px;
       z-index: 88; }
-  /* line 146, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 150, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-left {
     display: none;
     left: -9999px;
@@ -55341,7 +55349,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: -18px;
       left: auto;
       z-index: 88; }
-  /* line 150, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 154, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-top {
     display: none;
     left: -9999px;
@@ -55397,7 +55405,7 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 154, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 158, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.drop-bottom {
     display: none;
     left: -9999px;
@@ -55456,24 +55464,24 @@ ul.list-info-editing:not(:last-of-type) {
     .notification-layer-dropdown.drop-bottom.right:after {
       left: auto;
       right: 7px; }
-    /* line 157, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 161, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.drop-bottom:before {
       left: auto;
       right: 1.3125rem; }
-    /* line 161, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 165, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.drop-bottom:after {
       left: auto;
       right: 1.25rem; }
-  /* line 167, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.open {
     left: auto !important; }
-  /* line 171, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 175, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.radius {
     border-radius: 4px; }
-  /* line 175, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 179, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.round {
     border-radius: 1000px; }
-  /* line 189, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 193, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown > li:not(.has-form) {
     cursor: pointer;
     font-size: 0.875rem;
@@ -55489,27 +55497,27 @@ ul.list-info-editing:not(:last-of-type) {
       display: block;
       padding: 0.5rem;
       color: #555555; }
-    /* line 194, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 198, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form):hover, .notification-layer-dropdown > li:not(.has-form):focus {
       color: #000000; }
-      /* line 197, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 201, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button), .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button), .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button), .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) {
         color: #000000;
         background: transparent;
         border-bottom: none !important; }
-        /* line 203, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 207, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):hover a:hover:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):hover a:focus:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):focus a:hover:not(.button) ul li, .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) ul, .notification-layer-dropdown > li:not(.has-form):focus a:focus:not(.button) ul li {
           font: inherit;
           color: inherit;
           background: inherit; }
-      /* line 211, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 215, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form):hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form):hover > a, .notification-layer-dropdown > li:not(.has-form):focus > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form):focus > a {
         background-color: inherit !important; }
-    /* line 216, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 220, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form) .title-category-opts {
       display: block;
       padding: 0.9375rem 1.25rem 0; }
-    /* line 221, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 225, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown > li:not(.has-form) > a, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a, .notification-layer-dropdown > li:not(.has-form) > a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) {
       color: #777777;
       padding: 0.9375rem 1.25rem;
@@ -55519,43 +55527,43 @@ ul.list-info-editing:not(:last-of-type) {
       font-size: 0.875rem;
       white-space: nowrap;
       background: transparent; }
-      /* line 233, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 237, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form) > a i, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a i, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) i {
         margin-left: 0.3125rem; }
-      /* line 240, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 244, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .notification-layer-dropdown > li:not(.has-form) > a ul, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a ul, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a ul, .notification-layer-dropdown > li:not(.has-form) > a ul li, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown > li:not(.has-form) > a ul li, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a ul li, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul, .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul li, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown > li:not(.has-form) > a:not(.button) ul li {
         font: inherit;
         color: inherit;
         background: inherit; }
-  /* line 251, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 255, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.gutter-side > li {
     padding: 0 1.25rem !important; }
-    /* line 254, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 258, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li:hover, .notification-layer-dropdown.gutter-side > li :focus {
       cursor: default; }
-    /* line 258, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 262, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li > a, .discussion-post-box .post-content-box .text-description-post .notification-layer-dropdown.gutter-side > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown.gutter-side > li > a {
       padding-left: 0 !important;
       padding-right: 0 !important; }
-    /* line 265, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 269, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.gutter-side > li .title-category-opts {
       padding-left: 0 !important;
       padding-right: 0 !important; }
-  /* line 276, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 280, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover, .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus {
     color: initial; }
-    /* line 279, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 283, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover a:hover:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):hover a:focus:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus a:hover:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form):focus a:focus:not(.button) {
       color: initial;
       background: transparent;
       border-bottom: none !important; }
-  /* line 286, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 290, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) a:not(.button), .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:not(.button), .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .notification-layer-dropdown .list-inner-dropdown li:not(.has-form) a:not(.button) {
     line-height: initial !important;
     padding: 0px !important;
     height: auto !important;
     text-transform: none !important; }
-  /* line 296, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 300, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.content {
     display: none;
     left: -9999px;
@@ -55580,47 +55588,47 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .notification-layer-dropdown.content > *:last-child {
       margin-bottom: 0; }
-  /* line 299, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 303, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.tiny, .buttons-sub-nav > li button.notification-layer-dropdown.tiny, .buttons-sub-nav > li .notification-layer-dropdown.button.tiny, .buttons-sub-nav > dd button.notification-layer-dropdown.tiny, .buttons-sub-nav > dd .notification-layer-dropdown.button.tiny, .views-sub-nav > li button.notification-layer-dropdown.tiny, .views-sub-nav > li .notification-layer-dropdown.button.tiny, .views-sub-nav > dd button.notification-layer-dropdown.tiny, .views-sub-nav > dd .notification-layer-dropdown.button.tiny, .views-filter-nav > li button.notification-layer-dropdown.tiny, .views-filter-nav > li .notification-layer-dropdown.button.tiny, .views-filter-nav > dd button.notification-layer-dropdown.tiny, .views-filter-nav > dd .notification-layer-dropdown.button.tiny, .anchors-sub-nav > li button.notification-layer-dropdown.tiny, .anchors-sub-nav > li .notification-layer-dropdown.button.tiny, .anchors-sub-nav > dd button.notification-layer-dropdown.tiny, .anchors-sub-nav > dd .notification-layer-dropdown.button.tiny {
     max-width: 200px !important; }
-  /* line 300, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 304, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.small, .buttons-sub-nav > li button.notification-layer-dropdown.small, .buttons-sub-nav > li .notification-layer-dropdown.button.small, .buttons-sub-nav > dd button.notification-layer-dropdown.small, .buttons-sub-nav > dd .notification-layer-dropdown.button.small, .views-sub-nav > li button.notification-layer-dropdown.small, .views-sub-nav > li .notification-layer-dropdown.button.small, .views-sub-nav > dd button.notification-layer-dropdown.small, .views-sub-nav > dd .notification-layer-dropdown.button.small, .views-filter-nav > li button.notification-layer-dropdown.small, .views-filter-nav > li .notification-layer-dropdown.button.small, .views-filter-nav > dd button.notification-layer-dropdown.small, .views-filter-nav > dd .notification-layer-dropdown.button.small, .anchors-sub-nav > li button.notification-layer-dropdown.small, .anchors-sub-nav > li .notification-layer-dropdown.button.small, .anchors-sub-nav > dd button.notification-layer-dropdown.small, .anchors-sub-nav > dd .notification-layer-dropdown.button.small, .note-modal-content .notification-layer-dropdown.note-btn {
     max-width: 300px !important; }
-  /* line 301, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 305, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.medium, .buttons-sub-nav > li button.notification-layer-dropdown.medium, .buttons-sub-nav > li .notification-layer-dropdown.button.medium, .buttons-sub-nav > dd button.notification-layer-dropdown.medium, .buttons-sub-nav > dd .notification-layer-dropdown.button.medium, .views-sub-nav > li button.notification-layer-dropdown.medium, .views-sub-nav > li .notification-layer-dropdown.button.medium, .views-sub-nav > dd button.notification-layer-dropdown.medium, .views-sub-nav > dd .notification-layer-dropdown.button.medium, .views-filter-nav > li button.notification-layer-dropdown.medium, .views-filter-nav > li .notification-layer-dropdown.button.medium, .views-filter-nav > dd button.notification-layer-dropdown.medium, .views-filter-nav > dd .notification-layer-dropdown.button.medium, .anchors-sub-nav > li button.notification-layer-dropdown.medium, .anchors-sub-nav > li .notification-layer-dropdown.button.medium, .anchors-sub-nav > dd button.notification-layer-dropdown.medium, .anchors-sub-nav > dd .notification-layer-dropdown.button.medium {
     max-width: 500px !important; }
-  /* line 302, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 306, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.large, .buttons-sub-nav > li button.notification-layer-dropdown.large, .buttons-sub-nav > li .notification-layer-dropdown.button.large, .buttons-sub-nav > dd button.notification-layer-dropdown.large, .buttons-sub-nav > dd .notification-layer-dropdown.button.large, .views-sub-nav > li button.notification-layer-dropdown.large, .views-sub-nav > li .notification-layer-dropdown.button.large, .views-sub-nav > dd button.notification-layer-dropdown.large, .views-sub-nav > dd .notification-layer-dropdown.button.large, .views-filter-nav > li button.notification-layer-dropdown.large, .views-filter-nav > li .notification-layer-dropdown.button.large, .views-filter-nav > dd button.notification-layer-dropdown.large, .views-filter-nav > dd .notification-layer-dropdown.button.large, .anchors-sub-nav > li button.notification-layer-dropdown.large, .anchors-sub-nav > li .notification-layer-dropdown.button.large, .anchors-sub-nav > dd button.notification-layer-dropdown.large, .anchors-sub-nav > dd .notification-layer-dropdown.button.large {
     max-width: 800px !important; }
-  /* line 303, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 307, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .notification-layer-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 307, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 311, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .notification-layer-dropdown.mega.open {
       left: 0 !important; }
 
-/* line 313, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 317, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .has-dropdown .notification-layer-dropdown {
   top: auto !important;
   min-width: 100%;
   margin-top: 0 !important; }
-  /* line 321, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 325, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .has-dropdown .notification-layer-dropdown > li a, .has-dropdown .notification-layer-dropdown > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .has-dropdown .notification-layer-dropdown > li a, .has-dropdown .notification-layer-dropdown > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .has-dropdown .notification-layer-dropdown > li a {
     display: block;
     white-space: nowrap; }
 
-/* line 331, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 335, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .drop-plus-create, .drop-options-md {
   position: absolute;
   right: 0px;
   top: -1.5625rem;
   width: auto;
   margin-right: 0.9375rem; }
-  /* line 341, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 345, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .drop-plus-create .btn-plus-create, .drop-options-md .btn-plus-create {
     font-size: 0.9375rem; }
-  /* line 345, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 349, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
     list-style: outside none none;
     margin: 0;
@@ -55642,58 +55650,58 @@ ul.list-info-editing:not(:last-of-type) {
     .drop-plus-create ul.drop-opt-create > *:last-child, .drop-plus-create ul.drop-opt-md > *:last-child, .drop-options-md ul.drop-opt-create > *:last-child, .drop-options-md ul.drop-opt-md > *:last-child {
       margin-bottom: 0; }
     @media only screen and (min-width: 40.0625em) {
-      /* line 345, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 349, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
         width: 18.75rem !important; } }
-    /* line 356, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 360, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create ul.drop-opt-create.open, .drop-plus-create ul.drop-opt-md.open, .drop-options-md ul.drop-opt-create.open, .drop-options-md ul.drop-opt-md.open {
       left: auto !important;
       right: 0px; }
-    /* line 361, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 365, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create ul.drop-opt-create > li, .drop-plus-create ul.drop-opt-md > li, .drop-options-md ul.drop-opt-create > li, .drop-options-md ul.drop-opt-md > li {
       text-align: right; }
-      /* line 364, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 368, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li:not(:last-child), .drop-plus-create ul.drop-opt-md > li:not(:last-child), .drop-options-md ul.drop-opt-create > li:not(:last-child), .drop-options-md ul.drop-opt-md > li:not(:last-child) {
         margin-bottom: 0.75rem; }
-      /* line 370, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 374, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li label, .drop-plus-create ul.drop-opt-md > li label, .drop-options-md ul.drop-opt-create > li label, .drop-options-md ul.drop-opt-md > li label {
         background-color: #555555;
         font-size: 0.75rem;
         cursor: pointer; }
-      /* line 377, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 381, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li .icon-drop, .drop-plus-create ul.drop-opt-md > li .icon-drop, .drop-options-md ul.drop-opt-create > li .icon-drop, .drop-options-md ul.drop-opt-md > li .icon-drop {
         vertical-align: middle;
         margin-left: 0.375rem;
         font-size: 1.25rem; }
-      /* line 384, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 388, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-create > li a, .drop-plus-create ul.drop-opt-md > li a, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-plus-create ul.drop-opt-md > li a, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-create > li a, .drop-options-md ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .drop-options-md ul.drop-opt-md > li a, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-md > li a {
         text-align: right; }
-        /* line 387, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 391, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li a:hover, .drop-plus-create ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-create > li a:hover, .drop-plus-create ul.drop-opt-md > li a:hover, .drop-plus-create ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-plus-create ul.drop-opt-md > li a:hover, .drop-options-md ul.drop-opt-create > li a:hover, .drop-options-md ul.drop-opt-create > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-create > li a:hover, .drop-options-md ul.drop-opt-md > li a:hover, .drop-options-md ul.drop-opt-md > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .drop-options-md ul.drop-opt-md > li a:hover {
           text-decoration: none; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 331, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 335, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .drop-plus-create, .drop-options-md {
       position: fixed;
       top: auto;
       right: 0.9375rem;
       bottom: 1.5625rem; }
-      /* line 400, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 404, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create .btn-plus-create, .drop-options-md .btn-plus-create {
         font-size: 1.25rem; }
-      /* line 404, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 408, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .drop-plus-create ul.drop-opt-create, .drop-plus-create ul.drop-opt-md, .drop-options-md ul.drop-opt-create, .drop-options-md ul.drop-opt-md {
         top: auto !important;
         bottom: 100%;
         width: 18.75rem !important; }
-        /* line 410, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 414, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li label, .drop-plus-create ul.drop-opt-md > li label, .drop-options-md ul.drop-opt-create > li label, .drop-options-md ul.drop-opt-md > li label {
           font-size: 0.875rem; }
-        /* line 415, ../../resources/assets/sass/material/module/_dropdowns.scss */
+        /* line 419, ../../resources/assets/sass/material/module/_dropdowns.scss */
         .drop-plus-create ul.drop-opt-create > li .icon-drop, .drop-plus-create ul.drop-opt-md > li .icon-drop, .drop-options-md ul.drop-opt-create > li .icon-drop, .drop-options-md ul.drop-opt-md > li .icon-drop {
           font-size: 1.5625rem; } }
 
-/* line 425, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 429, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .friendship-dropdown, .opts-action-dropdown {
   width: auto !important;
   padding-top: 0.625rem;
@@ -55723,7 +55731,7 @@ ul.list-info-editing:not(:last-of-type) {
   /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
   .friendship-dropdown > *:last-child, .opts-action-dropdown > *:last-child {
     margin-bottom: 0; }
-  /* line 440, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 444, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown:not(.no-arrow), .opts-action-dropdown:not(.no-arrow) {
     display: none;
     left: -9999px;
@@ -55782,7 +55790,7 @@ ul.list-info-editing:not(:last-of-type) {
     .friendship-dropdown:not(.no-arrow).right:after, .opts-action-dropdown:not(.no-arrow).right:after {
       left: auto;
       right: 7px; }
-  /* line 447, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 451, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-right, .opts-action-dropdown.drop-right {
     display: none;
     left: -9999px;
@@ -55834,7 +55842,7 @@ ul.list-info-editing:not(:last-of-type) {
       top: 7px;
       left: -18px;
       z-index: 88; }
-  /* line 451, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 455, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-left, .opts-action-dropdown.drop-left {
     display: none;
     left: -9999px;
@@ -55888,7 +55896,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: -18px;
       left: auto;
       z-index: 88; }
-  /* line 455, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 459, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-top, .opts-action-dropdown.drop-top {
     display: none;
     left: -9999px;
@@ -55944,29 +55952,29 @@ ul.list-info-editing:not(:last-of-type) {
       left: 7px;
       right: auto;
       z-index: 88; }
-  /* line 461, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 465, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.radius, .opts-action-dropdown.radius {
     border-radius: 4px; }
-  /* line 465, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 469, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.round, .opts-action-dropdown.round {
     border-radius: 1000px; }
-  /* line 474, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 478, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before, .opts-action-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):before {
     left: auto !important;
     right: 8px !important; }
-  /* line 478, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 482, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):after, .opts-action-dropdown.arrow-inverted-left:not(.drop-right):not(.drop-left):after {
     left: auto !important;
     right: 7px !important; }
-  /* line 490, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 494, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-top.drop-right:before, .friendship-dropdown.arrow-inverted-top.drop-left:before, .opts-action-dropdown.arrow-inverted-top.drop-right:before, .opts-action-dropdown.arrow-inverted-top.drop-left:before {
     top: auto;
     bottom: 8px !important; }
-  /* line 494, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 498, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.arrow-inverted-top.drop-right:after, .friendship-dropdown.arrow-inverted-top.drop-left:after, .opts-action-dropdown.arrow-inverted-top.drop-right:after, .opts-action-dropdown.arrow-inverted-top.drop-left:after {
     top: auto;
     bottom: 7px !important; }
-  /* line 501, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 505, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown > li, .opts-action-dropdown > li {
     cursor: pointer;
     font-size: 0.875rem;
@@ -55980,21 +55988,21 @@ ul.list-info-editing:not(:last-of-type) {
       display: block;
       padding: 0.5rem;
       color: #555555; }
-    /* line 510, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 514, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .friendship-dropdown > li > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a, .opts-action-dropdown > li > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a {
       color: #888888;
       padding: 0.3125rem 1rem;
       white-space: nowrap; }
-      /* line 514, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 518, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .friendship-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover, .friendship-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus, .opts-action-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover, .opts-action-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus {
         text-decoration: none; }
-  /* line 525, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 529, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-checked > li > a.edit-privacy, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li > a.edit-privacy, .opts-action-dropdown.items-checked > li > a.edit-privacy, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li > a.edit-privacy {
     padding-left: 25px; }
-  /* line 531, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 535, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-checked > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a, .opts-action-dropdown.items-checked > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a {
     position: relative; }
-    /* line 534, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 538, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .friendship-dropdown.items-checked > li.active > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a:before, .opts-action-dropdown.items-checked > li.active > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a:before {
       content: "\F12C";
       position: absolute;
@@ -56002,16 +56010,16 @@ ul.list-info-editing:not(:last-of-type) {
       left: 6px;
       font-size: 0.875rem;
       color: #888888; }
-  /* line 550, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 554, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-wrap > li a, .friendship-dropdown.items-wrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown.items-wrap > li a, .friendship-dropdown.items-wrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown.items-wrap > li a, .opts-action-dropdown.items-wrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-wrap > li a {
     white-space: normal; }
-  /* line 557, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 561, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.items-nowrap > li a, .friendship-dropdown.items-nowrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown.items-nowrap > li a, .friendship-dropdown.items-nowrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown.items-nowrap > li a, .opts-action-dropdown.items-nowrap > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-nowrap > li a {
     white-space: nowrap; }
-  /* line 564, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 568, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.drop-shared-social > li, .opts-action-dropdown.drop-shared-social > li {
     padding: 0 1.25rem; }
-  /* line 570, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 574, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.content, .opts-action-dropdown.content {
     display: none;
     left: -9999px;
@@ -56036,55 +56044,55 @@ ul.list-info-editing:not(:last-of-type) {
     /* line 78, ../../resources/assets/libs/foundation/scss/foundation/components/_dropdown.scss */
     .friendship-dropdown.content > *:last-child, .opts-action-dropdown.content > *:last-child {
       margin-bottom: 0; }
-  /* line 573, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 577, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.tiny, .buttons-sub-nav > li button.friendship-dropdown.tiny, .buttons-sub-nav > li .friendship-dropdown.button.tiny, .buttons-sub-nav > dd button.friendship-dropdown.tiny, .buttons-sub-nav > dd .friendship-dropdown.button.tiny, .views-sub-nav > li button.friendship-dropdown.tiny, .views-sub-nav > li .friendship-dropdown.button.tiny, .views-sub-nav > dd button.friendship-dropdown.tiny, .views-sub-nav > dd .friendship-dropdown.button.tiny, .views-filter-nav > li button.friendship-dropdown.tiny, .views-filter-nav > li .friendship-dropdown.button.tiny, .views-filter-nav > dd button.friendship-dropdown.tiny, .views-filter-nav > dd .friendship-dropdown.button.tiny, .anchors-sub-nav > li button.friendship-dropdown.tiny, .anchors-sub-nav > li .friendship-dropdown.button.tiny, .anchors-sub-nav > dd button.friendship-dropdown.tiny, .anchors-sub-nav > dd .friendship-dropdown.button.tiny, .opts-action-dropdown.tiny, .buttons-sub-nav > li button.opts-action-dropdown.tiny, .buttons-sub-nav > li .opts-action-dropdown.button.tiny, .buttons-sub-nav > dd button.opts-action-dropdown.tiny, .buttons-sub-nav > dd .opts-action-dropdown.button.tiny, .views-sub-nav > li button.opts-action-dropdown.tiny, .views-sub-nav > li .opts-action-dropdown.button.tiny, .views-sub-nav > dd button.opts-action-dropdown.tiny, .views-sub-nav > dd .opts-action-dropdown.button.tiny, .views-filter-nav > li button.opts-action-dropdown.tiny, .views-filter-nav > li .opts-action-dropdown.button.tiny, .views-filter-nav > dd button.opts-action-dropdown.tiny, .views-filter-nav > dd .opts-action-dropdown.button.tiny, .anchors-sub-nav > li button.opts-action-dropdown.tiny, .anchors-sub-nav > li .opts-action-dropdown.button.tiny, .anchors-sub-nav > dd button.opts-action-dropdown.tiny, .anchors-sub-nav > dd .opts-action-dropdown.button.tiny {
     max-width: 200px; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 573, ../../resources/assets/sass/material/module/_dropdowns.scss */
+      /* line 577, ../../resources/assets/sass/material/module/_dropdowns.scss */
       .friendship-dropdown.tiny, .buttons-sub-nav > li button.friendship-dropdown.tiny, .buttons-sub-nav > li .friendship-dropdown.button.tiny, .buttons-sub-nav > dd button.friendship-dropdown.tiny, .buttons-sub-nav > dd .friendship-dropdown.button.tiny, .views-sub-nav > li button.friendship-dropdown.tiny, .views-sub-nav > li .friendship-dropdown.button.tiny, .views-sub-nav > dd button.friendship-dropdown.tiny, .views-sub-nav > dd .friendship-dropdown.button.tiny, .views-filter-nav > li button.friendship-dropdown.tiny, .views-filter-nav > li .friendship-dropdown.button.tiny, .views-filter-nav > dd button.friendship-dropdown.tiny, .views-filter-nav > dd .friendship-dropdown.button.tiny, .anchors-sub-nav > li button.friendship-dropdown.tiny, .anchors-sub-nav > li .friendship-dropdown.button.tiny, .anchors-sub-nav > dd button.friendship-dropdown.tiny, .anchors-sub-nav > dd .friendship-dropdown.button.tiny, .opts-action-dropdown.tiny, .buttons-sub-nav > li button.opts-action-dropdown.tiny, .buttons-sub-nav > li .opts-action-dropdown.button.tiny, .buttons-sub-nav > dd button.opts-action-dropdown.tiny, .buttons-sub-nav > dd .opts-action-dropdown.button.tiny, .views-sub-nav > li button.opts-action-dropdown.tiny, .views-sub-nav > li .opts-action-dropdown.button.tiny, .views-sub-nav > dd button.opts-action-dropdown.tiny, .views-sub-nav > dd .opts-action-dropdown.button.tiny, .views-filter-nav > li button.opts-action-dropdown.tiny, .views-filter-nav > li .opts-action-dropdown.button.tiny, .views-filter-nav > dd button.opts-action-dropdown.tiny, .views-filter-nav > dd .opts-action-dropdown.button.tiny, .anchors-sub-nav > li button.opts-action-dropdown.tiny, .anchors-sub-nav > li .opts-action-dropdown.button.tiny, .anchors-sub-nav > dd button.opts-action-dropdown.tiny, .anchors-sub-nav > dd .opts-action-dropdown.button.tiny {
         max-width: 200px !important;
         left: 50% !important;
         margin-left: -100px !important; } }
-  /* line 583, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 587, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.small, .buttons-sub-nav > li button.friendship-dropdown.small, .buttons-sub-nav > li .friendship-dropdown.button.small, .buttons-sub-nav > dd button.friendship-dropdown.small, .buttons-sub-nav > dd .friendship-dropdown.button.small, .views-sub-nav > li button.friendship-dropdown.small, .views-sub-nav > li .friendship-dropdown.button.small, .views-sub-nav > dd button.friendship-dropdown.small, .views-sub-nav > dd .friendship-dropdown.button.small, .views-filter-nav > li button.friendship-dropdown.small, .views-filter-nav > li .friendship-dropdown.button.small, .views-filter-nav > dd button.friendship-dropdown.small, .views-filter-nav > dd .friendship-dropdown.button.small, .anchors-sub-nav > li button.friendship-dropdown.small, .anchors-sub-nav > li .friendship-dropdown.button.small, .anchors-sub-nav > dd button.friendship-dropdown.small, .anchors-sub-nav > dd .friendship-dropdown.button.small, .note-modal-content .friendship-dropdown.note-btn, .opts-action-dropdown.small, .buttons-sub-nav > li button.opts-action-dropdown.small, .buttons-sub-nav > li .opts-action-dropdown.button.small, .buttons-sub-nav > dd button.opts-action-dropdown.small, .buttons-sub-nav > dd .opts-action-dropdown.button.small, .views-sub-nav > li button.opts-action-dropdown.small, .views-sub-nav > li .opts-action-dropdown.button.small, .views-sub-nav > dd button.opts-action-dropdown.small, .views-sub-nav > dd .opts-action-dropdown.button.small, .views-filter-nav > li button.opts-action-dropdown.small, .views-filter-nav > li .opts-action-dropdown.button.small, .views-filter-nav > dd button.opts-action-dropdown.small, .views-filter-nav > dd .opts-action-dropdown.button.small, .anchors-sub-nav > li button.opts-action-dropdown.small, .anchors-sub-nav > li .opts-action-dropdown.button.small, .anchors-sub-nav > dd button.opts-action-dropdown.small, .anchors-sub-nav > dd .opts-action-dropdown.button.small, .note-modal-content .opts-action-dropdown.note-btn {
     max-width: 300px; }
-  /* line 584, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 588, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.medium, .buttons-sub-nav > li button.friendship-dropdown.medium, .buttons-sub-nav > li .friendship-dropdown.button.medium, .buttons-sub-nav > dd button.friendship-dropdown.medium, .buttons-sub-nav > dd .friendship-dropdown.button.medium, .views-sub-nav > li button.friendship-dropdown.medium, .views-sub-nav > li .friendship-dropdown.button.medium, .views-sub-nav > dd button.friendship-dropdown.medium, .views-sub-nav > dd .friendship-dropdown.button.medium, .views-filter-nav > li button.friendship-dropdown.medium, .views-filter-nav > li .friendship-dropdown.button.medium, .views-filter-nav > dd button.friendship-dropdown.medium, .views-filter-nav > dd .friendship-dropdown.button.medium, .anchors-sub-nav > li button.friendship-dropdown.medium, .anchors-sub-nav > li .friendship-dropdown.button.medium, .anchors-sub-nav > dd button.friendship-dropdown.medium, .anchors-sub-nav > dd .friendship-dropdown.button.medium, .opts-action-dropdown.medium, .buttons-sub-nav > li button.opts-action-dropdown.medium, .buttons-sub-nav > li .opts-action-dropdown.button.medium, .buttons-sub-nav > dd button.opts-action-dropdown.medium, .buttons-sub-nav > dd .opts-action-dropdown.button.medium, .views-sub-nav > li button.opts-action-dropdown.medium, .views-sub-nav > li .opts-action-dropdown.button.medium, .views-sub-nav > dd button.opts-action-dropdown.medium, .views-sub-nav > dd .opts-action-dropdown.button.medium, .views-filter-nav > li button.opts-action-dropdown.medium, .views-filter-nav > li .opts-action-dropdown.button.medium, .views-filter-nav > dd button.opts-action-dropdown.medium, .views-filter-nav > dd .opts-action-dropdown.button.medium, .anchors-sub-nav > li button.opts-action-dropdown.medium, .anchors-sub-nav > li .opts-action-dropdown.button.medium, .anchors-sub-nav > dd button.opts-action-dropdown.medium, .anchors-sub-nav > dd .opts-action-dropdown.button.medium {
     max-width: 500px; }
-  /* line 585, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 589, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.large, .buttons-sub-nav > li button.friendship-dropdown.large, .buttons-sub-nav > li .friendship-dropdown.button.large, .buttons-sub-nav > dd button.friendship-dropdown.large, .buttons-sub-nav > dd .friendship-dropdown.button.large, .views-sub-nav > li button.friendship-dropdown.large, .views-sub-nav > li .friendship-dropdown.button.large, .views-sub-nav > dd button.friendship-dropdown.large, .views-sub-nav > dd .friendship-dropdown.button.large, .views-filter-nav > li button.friendship-dropdown.large, .views-filter-nav > li .friendship-dropdown.button.large, .views-filter-nav > dd button.friendship-dropdown.large, .views-filter-nav > dd .friendship-dropdown.button.large, .anchors-sub-nav > li button.friendship-dropdown.large, .anchors-sub-nav > li .friendship-dropdown.button.large, .anchors-sub-nav > dd button.friendship-dropdown.large, .anchors-sub-nav > dd .friendship-dropdown.button.large, .opts-action-dropdown.large, .buttons-sub-nav > li button.opts-action-dropdown.large, .buttons-sub-nav > li .opts-action-dropdown.button.large, .buttons-sub-nav > dd button.opts-action-dropdown.large, .buttons-sub-nav > dd .opts-action-dropdown.button.large, .views-sub-nav > li button.opts-action-dropdown.large, .views-sub-nav > li .opts-action-dropdown.button.large, .views-sub-nav > dd button.opts-action-dropdown.large, .views-sub-nav > dd .opts-action-dropdown.button.large, .views-filter-nav > li button.opts-action-dropdown.large, .views-filter-nav > li .opts-action-dropdown.button.large, .views-filter-nav > dd button.opts-action-dropdown.large, .views-filter-nav > dd .opts-action-dropdown.button.large, .anchors-sub-nav > li button.opts-action-dropdown.large, .anchors-sub-nav > li .opts-action-dropdown.button.large, .anchors-sub-nav > dd button.opts-action-dropdown.large, .anchors-sub-nav > dd .opts-action-dropdown.button.large {
     max-width: 800px; }
-  /* line 586, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 590, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .friendship-dropdown.mega, .opts-action-dropdown.mega {
     width: 100% !important;
     max-width: 100% !important; }
-    /* line 590, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 594, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .friendship-dropdown.mega.open, .opts-action-dropdown.mega.open {
       left: 0 !important; }
 
-/* line 597, ../../resources/assets/sass/material/module/_dropdowns.scss */
+/* line 601, ../../resources/assets/sass/material/module/_dropdowns.scss */
 .action-state-drop {
   text-decoration: none;
   color: #555555;
   display: inline-block;
   line-height: 1; }
-  /* line 603, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 607, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop:hover {
     text-decoration: none; }
-    /* line 606, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 610, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop:hover > span {
       color: #000000; }
-  /* line 611, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 615, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop .icon-drop {
     color: inherit;
     vertical-align: middle; }
-    /* line 615, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 619, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop .icon-drop.icon-left {
       margin-right: 0.125rem; }
-    /* line 618, ../../resources/assets/sass/material/module/_dropdowns.scss */
+    /* line 622, ../../resources/assets/sass/material/module/_dropdowns.scss */
     .action-state-drop .icon-drop.icon-right {
       margin-left: 0.125rem; }
-  /* line 623, ../../resources/assets/sass/material/module/_dropdowns.scss */
+  /* line 627, ../../resources/assets/sass/material/module/_dropdowns.scss */
   .action-state-drop > span {
     color: inherit; }
 
@@ -62168,47 +62176,246 @@ ul.format-countdown > li {
 #main-wrap #marketplace-wrapper #marketplace-content #attachements-deliverables-purchase {
   border-spacing: 0px 5px; }
 
-/* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
-#main-wrap #calendar-wrapper {
+/* line 4, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
+#main-wrap #calendar-wrapper .date-event {
+  text-transform: capitalize; }
+
+/* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+#main-wrap #calendar-wrapper #calendar-content #content-calendar-events {
   margin-top: 0.625rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
-    #main-wrap #calendar-wrapper {
+    /* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events {
       margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
-    /* line 3, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
-    #main-wrap #calendar-wrapper {
+    /* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events {
       margin-top: 1.25rem; } }
-  /* line 6, ../../resources/assets/sass/material/layout/sections/calendar/_event-main.scss */
-  #main-wrap #calendar-wrapper .date-event {
-    text-transform: capitalize; }
-
-/* line 7, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
-#main-wrap #calendar-wrapper #calendar-content #content-calendar-events .content-list-events {
-  padding-bottom: 6.25rem; }
+  /* line 14, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date {
+    padding-top: 1.25rem;
+    padding-bottom: 0.625rem;
+    padding-left: 1.25rem;
+    position: relative; }
+    /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date.actual-date:before {
+      top: 34px; }
+    /* line 26, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date:before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0;
+      height: 100%;
+      width: 1px;
+      background-color: #CCCCCC; }
+    /* line 36, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date {
+      background-color: white;
+      color: #999999;
+      padding: 3px 13px;
+      display: inline-block;
+      border: 1px solid #BBBBBB;
+      -moz-border-radius: 19px;
+      -webkit-border-radius: 19px;
+      border-radius: 19px;
+      position: relative; }
+      /* line 45, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date:before {
+        content: '•';
+        position: absolute;
+        left: -23px;
+        color: #0380dc;
+        font-size: 27px;
+        line-height: 0.7;
+        height: 100%; }
+      /* line 55, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date em {
+        color: #0380dc;
+        font-style: normal;
+        font-weight: 700; }
+  /* line 63, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content {
+    padding-top: 0;
+    padding-bottom: 0; }
+    /* line 67, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content {
+      margin-bottom: 0;
+      margin-top: 0; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 67, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content {
+          margin-left: 1.25rem; } }
+      /* line 75, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content:before {
+        content: '';
+        position: absolute;
+        left: 14px;
+        top: 0;
+        height: 100%;
+        width: 1px;
+        background-color: #CCCCCC; }
+        @media only screen and (min-width: 40.0625em) {
+          /* line 75, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+          #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content:before {
+            left: -16px; } }
+    /* line 91, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content > ul > li.separator {
+      padding: 0; }
+    /* line 98, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
+      margin-left: -0.875rem;
+      margin-right: -0.875rem;
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 98, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
+          padding-left: 0.9375rem; } }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 98, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
+          padding-left: 1.875rem; } }
+      /* line 112, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info:hover {
+        background-color: inherit; }
+      /* line 116, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb {
+        position: relative;
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        -moz-border-radius: 4px;
+        -webkit-border-radius: 4px;
+        border-radius: 4px;
+        height: 70px; }
+        @media only screen and (min-width: 40.0625em) {
+          /* line 116, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+          #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb {
+            height: 136px; } }
+        /* line 128, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb > img {
+          position: absolute;
+          width: auto;
+          max-width: none;
+          height: 100%;
+          top: 0px;
+          left: -100%;
+          right: -100%;
+          margin: 0 auto !important;
+          -moz-transform: translate(0, 0);
+          -ms-transform: translate(0, 0);
+          -webkit-transform: translate(0, 0);
+          transform: translate(0, 0); }
+    /* line 143, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list {
+      margin-left: 0.625rem; }
+      /* line 147, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list > a:hover, #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .discussion-post-box .post-content-box .text-description-post .title-item-list > a:hover, #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .title-item-list > a:hover {
+        text-decoration: none; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 143, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list {
+          margin-left: 0.9375rem; } }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 157, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list {
+          font-size: 1rem;
+          margin-top: 0; } }
+      /* line 163, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list > ul {
+        line-height: 1.2; }
+      /* line 167, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .bottom-item-list {
+        position: absolute;
+        bottom: 0; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
 #main-wrap #calendar-wrapper #calendar-content #content-detail-event {
   padding-bottom: 6.25rem; }
-  /* line 12, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event {
+  /* line 10, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
     background-color: #FFFFFF;
-    padding: 0.625rem 1.875rem 1.875rem;
     margin-bottom: 1.25rem;
     -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
     -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-    /* line 20, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event > dd, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event li {
-      padding: 0.9375rem 0;
-      border-bottom: 1px solid #cfcfcf; }
-      /* line 24, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event > dd .icon-event-detail, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event li .icon-event-detail {
-        vertical-align: middle;
-        margin-right: 0.3125rem;
-        font-size: 1.5rem; }
-    /* line 33, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event .info-basic-event {
+    @media only screen and (min-width: 40.0625em) {
+      /* line 10, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event {
+        padding: 2.5rem 0; } }
+    /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
+      position: relative;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px;
+      border-radius: 4px;
+      height: 200px; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img {
+          height: 170px; } }
+      /* line 33, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img > img {
+        position: absolute;
+        width: auto;
+        max-width: none;
+        height: 100%;
+        top: 0px;
+        left: -100%;
+        right: -100%;
+        margin: 0 auto !important;
+        -moz-transform: translate(0, 0);
+        -ms-transform: translate(0, 0);
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0); }
+      /* line 45, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image {
+        position: absolute;
+        left: 23px;
+        top: 23px;
+        background-color: #FFFFFF;
+        font-size: 1.1875rem;
+        -moz-border-radius: 8px;
+        -webkit-border-radius: 8px;
+        border-radius: 8px;
+        padding: 0.3125rem 0.625rem;
+        color: #999999;
+        text-transform: uppercase; }
+        /* line 56, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-img .date-on-image > em {
+          font-style: normal;
+          font-weight: 700;
+          color: #0380dc; }
+    /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+      font-weight: 700;
+      line-height: 0.1;
+      margin-bottom: 0.625rem;
+      font-size: 1.3125rem; }
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+          font-size: 1.625rem; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+          font-size: 1.75rem; } }
+      @media only screen and (min-width: 75.0625em) {
+        /* line 64, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-title {
+          font-size: 2rem; } }
+    /* line 83, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info {
+      margin-bottom: 0.625rem; }
+      /* line 85, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-main-info span {
+        font-size: 0.875rem; }
+    /* line 90, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event {
       display: block;
       width: 100%;
       font-size: 1.25rem;
@@ -62216,37 +62423,55 @@ ul.format-countdown > li {
       text-transform: uppercase;
       color: #646F93;
       padding-bottom: 0.9375rem; }
-      /* line 46, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .define-summary-event .info-basic-event > span {
+      /* line 103, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .info-basic-event > span {
         font-size: inherit;
         font-weight: 300; }
-  /* line 56, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event {
-    background-color: #FFFFFF;
-    padding: 1.875rem;
-    -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-    /* line 61, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event .sponsors-event {
-      margin-top: 3.125rem; }
-      /* line 66, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event .sponsors-event .list-sponsors-event {
-        list-style: outside none none;
-        margin-top: 1.25rem;
-        margin-left: 0; }
-        /* line 73, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event .sponsors-event .list-sponsors-event > li {
-          display: inline-block;
-          vertical-align: middle; }
-          /* line 77, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-          #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event .sponsors-event .list-sponsors-event > li:not(:first-child) {
-            margin-left: 1.875rem; }
-          /* line 83, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
-          #main-wrap #calendar-wrapper #calendar-content #content-detail-event .schedule-description-event .sponsors-event .list-sponsors-event > li img {
-            width: auto;
-            height: auto;
-            max-height: 6.25rem; }
+    /* line 111, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card {
+      margin-bottom: 0.9375rem; }
+      /* line 115, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .rounded-thumb > img {
+        margin-top: 1px; }
+      /* line 120, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-user-card .event-user-text {
+        line-height: 1.1; }
+    /* line 125, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social {
+      margin-left: 0; }
+      /* line 129, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social ul#drop-shared-social-article > li {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 136, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+        #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .event-url {
+          float: right; } }
+      /* line 141, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .discussion-post-box .post-content-box .text-description-post .event-url > a, #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .event-url > a {
+        color: #0380dc;
+        padding: 5px 11px;
+        border: 1px solid #DDDDDD;
+        border-radius: 15px; }
+      /* line 149, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event ul.event-social .edit-field-button {
+        margin-top: 0.125rem; }
+  /* line 155, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info {
+    padding-top: 0.9375rem;
+    padding-bottom: 0.9375rem; }
+    /* line 156, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info:hover {
+      background-color: transparent; }
+    /* line 165, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator {
+      border-bottom-color: #E6E6E6; }
+      /* line 168, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:first-of-type {
+        border-top: 1px solid #E6E6E6; }
+      /* line 172, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:last-of-type {
+        border-bottom: 1px solid #E6E6E6; }
 
 /* line 8, ../../resources/assets/sass/material/layout/sections/profile/_profile-main.scss */
 #main-wrap #user-wrapper ul.list-info-profile > li {
@@ -62441,9 +62666,6 @@ ul.format-countdown > li {
 /* line 145, ../../resources/assets/sass/material/layout/sections/profile/_profile-main.scss */
 #main-wrap #user-wrapper .data-aside-left {
   padding-top: 0; }
-/* line 152, ../../resources/assets/sass/material/layout/sections/profile/_profile-main.scss */
-#main-wrap #user-wrapper #drop-edit-form, #main-wrap #user-wrapper #drop-edit-form-alt {
-  width: auto !important; }
 @media only screen and (min-width: 40.0625em) {
   /* line 155, ../../resources/assets/sass/material/layout/sections/profile/_profile-main.scss */
   #main-wrap #user-wrapper #container-form-location {
@@ -66893,13 +67115,24 @@ ul.format-countdown > li {
 #remind-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 
-/* line 7, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+#reset-account.wrapper-signin #reset-account-content {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+    #reset-account.wrapper-signin #reset-account-content {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 8, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+    #reset-account.wrapper-signin #reset-account-content {
+      margin-top: 1.25rem; } }
+/* line 12, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .wrap-icon-reset-account {
   margin-bottom: 2.1875rem; }
-/* line 13, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 18, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .description-info {
   margin-bottom: 1.875rem; }
-/* line 19, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 24, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .reset-account-circle {
   min-width: 1em;
   min-height: 1em;
@@ -66953,10 +67186,10 @@ ul.format-countdown > li {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 28, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 33, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin .notice-box-tp {
   margin-top: 0.9375rem; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
+/* line 39, ../../resources/assets/sass/material/layout/sections/login/_reset.scss */
 #reset-account.wrapper-signin [type="submit"] {
   margin-top: 0.9375rem; }
 

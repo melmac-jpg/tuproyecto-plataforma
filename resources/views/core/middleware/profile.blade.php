@@ -60,7 +60,7 @@
 
 							<div class="tablet-6 columns input-field">
 								<div class="mobile-4 tablet-4 columns">
-									<select name="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
+									<select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
 										<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
 										@foreach( TuProyecto::getPastYears() as $key => $value)
 											<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
@@ -68,7 +68,7 @@
 									</select>
 								</div>
 								<div class="mobile-4 tablet-4 columns">
-									<select name="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
+									<select name="month" id="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
 										<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
 										@foreach( TuProyecto::getMonths() as $key => $value)
 											<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
@@ -76,7 +76,7 @@
 									</select>
 								</div>
 								<div class="mobile-4 tablet-4 end columns">
-									<select name="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
+									<select name="day" id="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
 										<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
 										@for($i = 1; $i <= 31; $i++)
 											<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%>>{{ $i }}</option>
@@ -89,11 +89,7 @@
 						@if($institution->identificacion_registro)
 							<div class="row">
 								<div class="tablet-6 columns input-field">
-									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
-										<option value="" disabled selected>Seleccione</option>
-										@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
-											<option value="{{ $key }}" <%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
-										@endforeach
+									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>" data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 									</select>
 									<label for="tipo_identificacion_usuario">Tipo de identificación</label>
 								</div>

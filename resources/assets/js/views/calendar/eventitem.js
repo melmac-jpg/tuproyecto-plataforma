@@ -12,6 +12,7 @@ app || (app = {});
     app.EventItemView = Backbone.View.extend({
 
         tagName: 'li',
+        className: 'separator',
         template: _.template( ($('#calendar-item-event-tpl').html() || '') ),
         events: {
         },

@@ -145,6 +145,17 @@ class UsuarioController extends Controller {
 				abort(403);
 			}
 
+			// if(Input::has('fecha_nacimiento_usuario')){
+			// 	$from = new DateTime(Input::get('fecha_nacimiento_usuario'));
+			// 	$to   = new DateTime('today');
+			//
+			// 	$interval = $from->diff($to);
+			//
+			// 	if($interval->format('%y') < '18'){
+			// 		return Response::json(['success' => false, 'errors' => 'El tipo d']);
+			// 	}
+			// }
+
 			// User
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {

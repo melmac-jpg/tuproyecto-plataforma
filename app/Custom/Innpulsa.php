@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\Institucion;
 
 class Innpulsa
 {
@@ -1500,7 +1500,7 @@ class Innpulsa
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
         $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-        return $query->pluck('total_evaluation');
+        return $query->first()->total_evaluation;
 	}
 
 	/**
@@ -1615,11 +1615,11 @@ class Innpulsa
 		}
 	}
 
-	public static function sendEmailLinkingDocuments($user)
+	public static function sendEmailLinkingDocuments(Usuario $user)
 	{
 		// Institution
 		$institution = RegistroSesion::institution();
-		if( $institution instanceof Institucion ){
+		if( !$institution instanceof Institucion ){
 			throw new \Exception("Ha ocurrido un error inesperado por favor recarga tú navegador.");
 		}
 
@@ -1636,16 +1636,18 @@ class Innpulsa
 		$query->where('registro_convocatoria.codigo_usuario', '=', $user->codigo_usuario);
 		$treePhase = $query->first();
 
-		// Send notification
-		$data = [];
-		$data['_template'] = 'emails.project.notificationlinkingdocuments';
-		$data['_inst'] = $institution->codigo_institucion;
-		$data['_subject'] = 'Documentos de vinculación';
-		$data['_to'] = self::$email_user_institution_linking;
-		$data['_to_name'] = 'Maria Angelica Soler';
-		$data['_businessman'] = ucwords( strtolower( $treePhase->nombre_usuario ) );
-		$data['_url_admin_institution'] = $institution->url_admin_institucion.'/convocatoria/fase/compromiso/'.TuProyecto::encryptSrcParams([$treePhase->codigo_registro_fase_usuario]);
-		SendEmail::notification($data);
+		if(!is_null($treePhase)){
+			// Send notification
+			$data = [];
+			$data['_template'] = 'emails.project.notificationlinkingdocuments';
+			$data['_inst'] = $institution->codigo_institucion;
+			$data['_subject'] = 'Documentos de vinculación';
+			$data['_to'] = self::$email_user_institution_linking;
+			$data['_to_name'] = 'Maria Angelica Soler';
+			$data['_businessman'] = ucwords( strtolower( $treePhase->nombre_usuario ) );
+			$data['_url_admin_institution'] = $institution->url_admin_institucion.'/convocatoria/fase/compromiso/'.TuProyecto::encryptSrcParams([$treePhase->codigo_registro_fase_usuario]);
+			SendEmail::notification($data);
+		}
 	}
 
 	public static function sendEmailDeliverables(Usuario $purchaser, Usuario $seller, Usuario $adviser, Compra $purchase, Producto $product, $institution)

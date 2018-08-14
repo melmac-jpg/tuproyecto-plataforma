@@ -14,6 +14,7 @@ app || (app = {});
         el: '#mentoring-questions',
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
         events: {
+            //
         },
         parameters: {
             dataFilter: {}
@@ -28,13 +29,6 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend( this.parameters, opts.parameters );
             }
-            //Init Attributes
-            // this.configAlert = {
-            //     'wrapper': '#main-wrap',
-            //     'closeTime': 6000,
-            //     'speedOpen': 500,
-            //     'speedClose': 500
-            // };
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -62,7 +56,6 @@ app || (app = {});
 
             $( window ).off("scroll");
 
-            // console.log( 'parameters ',this.parameters );
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);
             }

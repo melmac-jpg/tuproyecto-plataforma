@@ -4,7 +4,10 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-assistance') ) !!}
 			<div class="row col-equal-height valign-bottom">
 				<div class="mobile-9 tablet-10 columns input-field">
-					<textarea name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" rows="3" placeholder="En qué puedo ayudar" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= forma_ayuda_mentoria %></textarea>
+					<section id="form-mentor-help-editor">
+						{{-- Render component pulse-editor --}}
+						<input type="hidden" name="forma_ayuda_mentoria" value="<%- forma_ayuda_mentoria %>" required data-abide-validator="maxWords" data-maxlen="200">
+					</section>
 				</div>
 				<div class="mobile-3 tablet-2 columns">
 					<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
@@ -26,7 +29,10 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-experience') ) !!}
 			<div class="row col-equal-height valign-bottom">
 				<div class="mobile-9 tablet-10 columns input-field">
-					<textarea name="experiencia_usuario" id="experiencia_usuario" rows="3" placeholder="Ingresa tu experiencia" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= experiencia_usuario %></textarea>
+					<section id="form-project-editor">
+						{{-- Render component pulse-editor --}}
+						<input type="hidden" name="experiencia_usuario" value="<%- experiencia_usuario %>" required data-abide-validator="maxWords" data-maxlen="200">
+					</section>
 				</div>
 				<div class="mobile-3 tablet-2 columns">
 					<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>

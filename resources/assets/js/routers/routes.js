@@ -180,7 +180,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.18|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.13|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -1039,7 +1039,9 @@ app || (app = {});
                 this.eventView.undelegateEvents();
             }
 
-            this.eventView = new app.EventView( { model: this.eventModel} );
+            this.eventView = new app.EventView({
+                model: this.eventModel
+            });
             this.eventModel.fetch();
         },
 

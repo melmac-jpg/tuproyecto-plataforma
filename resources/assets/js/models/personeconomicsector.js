@@ -12,7 +12,7 @@ app || (app = {});
     app.PersonEconomicSectorModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('economicos.index') );
+            return window.Misc.urlFull( Route.route('usuario.economicos.index') );
         },
         idAttribute: 'codigo_sector_economico',
         defaults: {

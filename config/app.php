@@ -169,6 +169,7 @@ return [
 		App\Providers\AuthServiceProvider::class,
 		App\Providers\EventServiceProvider::class,
 		App\Providers\RouteServiceProvider::class,
+		App\Providers\PasswordResetServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
         App\Providers\PdfServiceProvider::class,
 
@@ -179,7 +180,8 @@ return [
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
- 		Jenssegers\Mongodb\MongodbServiceProvider::class,
+
+ 		// Jenssegers\Mongodb\MongodbServiceProvsider::class,
  		Laravel\Cashier\CashierServiceProvider::class,
 		Artisaninweb\SoapWrapper\ServiceProvider::class
 	],

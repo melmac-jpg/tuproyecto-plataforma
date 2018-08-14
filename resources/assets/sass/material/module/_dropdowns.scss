@@ -28,7 +28,6 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
   &.drop-top {
     @include dropdown-container(content, top);
   }
-  width: auto !important;
 
   @include box-shadow($drop-box-shadow);
 
@@ -53,7 +52,7 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 	}
 
   &:after {
-  	content: none;
+  	content: none !important;
   }
 
 	// invert arrow vertical
@@ -84,7 +83,7 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
   &.tiny    { max-width: 200px; }
   &.small   { max-width: 300px; }
   &.medium  { max-width: 500px; }
-  &.large   { max-width: 800px; }
+  // &.large   { max-width: 800px; }
   &.mega    {
     width:100%!important;
     max-width:100%!important;
@@ -92,6 +91,18 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
     &.open{
       left:0!important;
     }
+  }
+
+	&.large {
+		max-width: 800px;
+	}
+
+  @media #{$mobile-only}, #{$small-only} {
+  	&.open {
+	  	width: 100% !important;
+	  	max-width: 100% !important;
+	  	left: 0 !important;
+  	}
   }
 
   &.drop-card {
@@ -121,13 +132,6 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
   	}
   }
 
-  @media #{$mobile-only}, #{$small-only} {
-  	&.open{
-	  	width: 100% !important;
-	  	max-width: 100% !important;
-	  	left: 0 !important;
-  	}
-  }
 }
 
 // Styles for notification dropdown
