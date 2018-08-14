@@ -14,7 +14,6 @@
 								<span class="left">Filtros</span>
 									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
-
 							<div class="section-events-filter">
 								<div class="">
 									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
@@ -66,8 +65,8 @@
 			            </ul>
 			        </div>--}}
 
+					@include('public.noresults', ['message' => 'No hay eventos.'])
 			        <div id="events-wall-browse">
-						@include('public.noresults')
 						{{-- Render template id="events-wall-browse-tpl" --}}
 			        </div>
 				</div>
@@ -91,7 +90,7 @@
 
 	<script type="text/template" id="date-events-content-tpl">
 		<div class="events-wall-date">
-			<span class="date"><%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format("DD")%></em></span>
+			<span class="date"><em><%- window.moment(date).format("DD") %></em> <%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format('YYYY') < moment(new Date(), 'YYYY').format('YYYY') ? window.moment(date).format("YYYY") : '' %></em></span>
 		</div>
 	</script>
 
@@ -165,7 +164,14 @@
 					<div class="mobile-12 tablet-3 columns">
 						<div class="event-img">
 							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
-							<span class="date-on-image"><em><%- window.moment(fecha_evento).format("DD") %></em> <%- window.moment(fecha_evento).format("MMM") %></span>
+							<span class="date-on-image">
+								<em><%- window.moment(fecha_evento).format("DD") %></em> <%- window.moment(fecha_evento).format("MMM") %>
+							</span>
+							<% if(owner){ %>
+								<div class="content-edit-button">
+									<button id="change-photo-user" class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+								</div>
+							<% } %>
 						</div>
 					</div>
 
@@ -235,7 +241,9 @@
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
 										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
-										<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+										<span class="selection-text text-sm gray-base-text">
+											<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+										</span>
 									</div>
 								</div>
 							</div>
@@ -342,9 +350,9 @@
 									<% }); %>
 								<% }else{ %>
 									<li>
-										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-center">
-											<span>No hay organizadores</span>
-										</h6>
+										<h5 class="title-panel lighter-header clean-bottom text-md gray-base-text text-center">
+											No hay organizadores.
+										</h5>
 									</li>
 								<% } %>
 							</ul>
@@ -360,6 +368,7 @@
 						</h6>
 
 						<div id="event-participants-wrap">
+							@include('public.noresults', ['message' => 'No hay inscritos.'])
 							<ul id="event-participants-list" class="no-bullet">
 								{{-- Render template id="inscribed-event-tpl" --}}
 							</ul>
@@ -544,4 +553,6 @@
 			</div>
 		{!! Form::close() !!}
 	</script>
+
+
 @stop

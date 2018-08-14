@@ -53013,6 +53013,12 @@ ul.list-info-editing:not(:last-of-type) {
     margin-left: -10px;
     margin-top: -4px; }
 
+/* line 1822, ../../resources/assets/sass/material/module/_forms.scss */
+.content-edit-button {
+  float: right;
+  margin-top: 140px;
+  margin-right: 5%; }
+
 /* line 17, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-main {
   border-radius: 4px;

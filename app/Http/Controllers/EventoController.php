@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Auth, Log, Lang, App;
 
-use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal, App\Usuario;
 
 class EventoController extends Controller {
 
@@ -227,6 +227,11 @@ class EventoController extends Controller {
 				abort(404);
 			}
 
+			$user = Usuario::find($event->codigo_usuario);
+			if(!$user instanceof Usuario){
+				abort(404);
+			}
+
 			$message = '';
 			DB::beginTransaction();
 			try {
@@ -249,7 +254,7 @@ class EventoController extends Controller {
 	   				$cchannel->save();
 	   			}
 
-				switch ($request->has('action')) {
+				switch ( $request->has('action') && !empty($request->action) ? $request->action : '' ) {
 					case 'schedule-mentoring':
 						$message = Evento::scheduleMentoring($event);
 						break;
@@ -272,6 +277,11 @@ class EventoController extends Controller {
 							$event->hora_fin_evento = $time;
 						}
 						$event->save();
+
+						$event->nombre_usuario = $user->nombre_usuario;
+						$event->imagen_usuario = $user->imagen_usuario;
+						$event->nickname_usuario = $user->nickname_usuario;
+						$event->codigo_usuario = $user->codigo_usuario;
 
 						$response = Evento::buildEvent($event);
 						$response->success = true;

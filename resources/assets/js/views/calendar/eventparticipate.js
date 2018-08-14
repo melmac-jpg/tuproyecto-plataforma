@@ -52,10 +52,12 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
 
-            if(attributes.register){
-                this.$el.html( this.templateRemove() );
-            }else {
-                this.$el.html( this.template() );
+            if(this.parameters.data['view']){
+                if(attributes.register){
+                    this.$el.html( this.templateRemove() );
+                }else {
+                    this.$el.html( this.template() );
+                }
             }
 
             return this;
@@ -127,9 +129,9 @@ app || (app = {});
             this.UsersEventListView = new app.UsersEventListView({
                 el: this.parameters.data['wrapper'],
                 model: this.model,
-                collection: this.collection
-            });
+                collection: this.collection,
 
+            });
         },
 
         /**
