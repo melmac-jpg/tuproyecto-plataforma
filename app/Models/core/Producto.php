@@ -26,7 +26,7 @@ class Producto extends BaseModel {
 
    	protected $fillable = ['nombre_producto', 'descripcion_producto', 'codigo_categoria_prod_insti', 'precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto', 'cantidad_producto', 'imagen_producto', 'domicilio_producto', 'producto_oferta', 'acuerdo_producto', 'modalidad_prestacion_servicio'];
 
-	protected $nullable = ['codigo_iva_producto','precio_producto','cantidad_producto'];
+	protected $nullable = ['codigo_iva_producto', 'cantidad_producto', 'modalidad_prestacion_servicio'];
 
 	public static $provisionServices = [1 => 'Virtual', 2 => 'Semipresencial', 3 => 'Presencial'];
 
@@ -36,6 +36,7 @@ class Producto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
+			'precio_producto' => 'required',
             'nombre_producto' => 'required|max:80',
             'resumen_producto' => 'required|string|words:1,200'
        	);

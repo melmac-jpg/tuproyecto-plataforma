@@ -19,7 +19,8 @@ app || (app = {});
             'change #type_owner': 'onChangeType',
 			'submit #form-create-product': 'onStore',
             'change #seg_codigo_usuario': 'onCreateEntity',
-			'click #change-image-product': 'onChangeImage'
+			'click #change-image-product': 'onChangeImage',
+            'change #codigo_clase_producto': 'onModality'
 		},
 
 		/**
@@ -80,6 +81,7 @@ app || (app = {});
             this.$selectorEntity = this.$('#selector-entity');
             this.$ownerEntity = this.$('#seg_codigo_usuario');
 			this.$galleryEdit = this.$('#product-gallery-edit');
+            this.$modality = this.$('#modalidad_prestacion_servicio');
 
 			if( this.model.changed.codigo_producto !== undefined ){
 				// instance gallery view
@@ -136,10 +138,11 @@ app || (app = {});
 
             this.$btnCallModal = this.$('#btn-modal-base-create-entity');
             this.$choiceEntitiesProduct = this.$('.choice-entities-product');
+            this.$choiceModalityProduct = this.$('.choice-modality-product');
 
             this.$btnCallModal.addClass('disabled');
             this.$choiceEntitiesProduct.toggleClass('disabled', true);
-
+            this.$choiceModalityProduct.toggleClass('disabled', true);
 		},
 
 		/**
@@ -202,8 +205,9 @@ app || (app = {});
 		*/
 		fetchOne: function (MarketPlaceModel) {
 
-			if (this.model.changed.codigo_producto === undefined)
-				return;
+			if (this.model.changed.codigo_producto === undefined){
+                return;
+            }
 
 			app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
 		},
@@ -434,8 +438,9 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.$el.data('imageUploaderCrop') !== undefined )
-				this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+			if( this.$el.data('imageUploaderCrop') !== undefined ){
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+            }
 		},
 
 		/**
@@ -470,9 +475,8 @@ app || (app = {});
             var selector = $(e.currentTarget).val();
 
             if(selector == 1){
-                // add option to entities select
-    			this.$ownerEntity.append('<option value="" selected>Elige una empresa</option>');
-    			this.$ownerEntity.trigger('change');
+				this.$ownerEntity.val(0);
+				this.$ownerEntity.trigger('change');
 
     			// reload select materialize
     			if( this.$ownerEntity.hasClass('initialized') ) {
@@ -488,6 +492,27 @@ app || (app = {});
                 this.$('.choice-entities-product').toggleClass('disabled', false);
                 this.$ownerEntity.attr('required', 'required');
                 this.$btnCallModal.removeClass('disabled');
+            }
+        },
+
+        onModality: function (e) {
+            e.preventDefault();
+            var selector = $(e.currentTarget).val();
+
+            if(selector == window._tp.classProduct['service']){
+                this.$('.choice-modality-product').toggleClass('disabled', false);
+                this.$modality.attr('required', 'required');
+            }else{
+                this.$modality.val(0);
+				this.$modality.trigger('change');
+
+                // reload select materialize
+    			if( this.$modality.hasClass('initialized') ) {
+                    this.$modality.material_select();
+                }
+
+                this.$('.choice-modality-product').toggleClass('disabled', true);
+                this.$modality.removeAttr('required');
             }
         }
    });

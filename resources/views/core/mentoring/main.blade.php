@@ -584,7 +584,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
-					<% if(stateEvent == 'available') {%>
+					<% if(stateEvent == 'available') { %>
 						<textarea name="descripcion_mentoria" required placeholder="Descripción" row="2" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 					<% }else {%>
 						<p><%- descripcion_mentoria %></p>
@@ -594,7 +594,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<label for="">Objetivos</label>
-					<% if(stateEvent == 'available') {%>
+					<% if(stateEvent == 'available') { %>
 						<div class="row collapse">
 							<div class="small-10 columns">
 								<input type="text" id="target_mentoring" value="" placeholder="Agregue un objetivo">

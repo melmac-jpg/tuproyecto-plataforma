@@ -22,13 +22,13 @@
 				 <a id="btn-modal-base-create-entity" class="btn-floating small btn-small waves-effect waves-light inst-bgcolor-secondary icon-circle white-text" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="" required data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
-					<option value="" disabled selected>Elige una modalidad</option>
-					<option value="1">Virtual</option>
-					<option value="2">Semipresencial</option>
-					<option value="3">Presencial</option>
+				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
+					<option value="" disabled selected>Seleccione clasificación</option>
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
 				</select>
-				<label>Modalidad:</label>
+				<label>Clasificación:</label>
 			</div>
 		</div>
 
@@ -50,16 +50,16 @@
 				<label>Categoría:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
-					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
+					<option value="" disabled selected>Elige una modalidad</option>
+					<option value="1">Virtual</option>
+					<option value="2">Semipresencial</option>
+					<option value="3">Presencial</option>
 				</select>
-				<label>Clasificación:</label>
+				<label>Modalidad:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
-				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop">
+				<input type="text" name="precio_producto" id="precio_producto" value="" required placeholder="Precio del producto" class="currency-mask-cop">
 				<label for="precio_producto">Precio:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
