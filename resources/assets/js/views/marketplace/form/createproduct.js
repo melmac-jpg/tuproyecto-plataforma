@@ -1,6 +1,6 @@
 /**
 * Class MarketPlaceCreateProductView extends of Backbone View
-* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -12,10 +12,13 @@ app || (app = {});
 	app.MarketPlaceCreateProductView = Backbone.View.extend({
 
 		el: '#create-product-marketplace',
+        templateEntity: _.template( ($('#selector-entity-tpl').html() || '') ),
 		template: _.template( ($('#marketplace-create-product-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-product-create-tpl').html() || '') ),
 		events:{
+            'change #type_owner': 'onChangeType',
 			'submit #form-create-product': 'onStore',
+            'change #seg_codigo_usuario': 'onCreateEntity',
 			'click #change-image-product': 'onChangeImage'
 		},
 
@@ -26,9 +29,13 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
 			//Init Attributes
+            this.project = new app.ProjectModel();
+            this.programModel = new app.CallModel();
 			this.model = new app.MarketPlaceModel();
 			this.gallery = new app.AttachmentList();
+
 			this.$modalImageCrop = $('#modal-image-product');
+            this.$modalCreateEntity = $('#modal-base-material');
 
 			this.configAlert = {
 				'wrapper': '#main-wrap',
@@ -50,14 +57,12 @@ app || (app = {});
 			});
 
 			//Events Listener
-			this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
-			this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
+            this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-
-			// Events customize
 		},
 
 		/*
@@ -65,13 +70,15 @@ app || (app = {});
 		*/
 		render: function(){
 
-			var _this = this,
+            var _this = this,
                 attributes = {};
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
-			this.$formCreate = this.$('#form-create-product');
+            this.$formCreate = $('#form-create-product');
+            this.$selectorEntity = this.$('#selector-entity');
+            this.$ownerEntity = this.$('#seg_codigo_usuario');
 			this.$galleryEdit = this.$('#product-gallery-edit');
 
 			if( this.model.changed.codigo_producto !== undefined ){
@@ -95,7 +102,7 @@ app || (app = {});
             // React component simple-editor
             ReactDOM.render(React.createElement(SimpleEditor, {
                 content: _this.model,
-                formCreate: _this.$formCreate,
+                // formCreate: _this.$formCreate,
                 value: _this.model.get('descripcion_producto'),
                 name: "descripcion_producto",
                 options: {
@@ -109,6 +116,7 @@ app || (app = {});
             }, null), document.getElementById('form-product-editor'));
 
 			this.renderMainImage();
+            this.referenceViews();
 		},
 
 		/**
@@ -125,6 +133,13 @@ app || (app = {});
 			// call image uploader crop
 			this.setImgUploaderCrop();
 			this.ready();
+
+            this.$btnCallModal = this.$('#btn-modal-base-create-entity');
+            this.$choiceEntitiesProduct = this.$('.choice-entities-product');
+
+            this.$btnCallModal.addClass('disabled');
+            this.$choiceEntitiesProduct.toggleClass('disabled', true);
+
 		},
 
 		/**
@@ -140,22 +155,45 @@ app || (app = {});
 			}
 
 			// reload plugins
-			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
-				window.initComponent.select2Trigger();
+			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' ){
+                window.initComponent.select2Trigger();
+            }
 
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
+			if( typeof window.initComponent.initConfigForm == 'function' ){
+                window.initComponent.initConfigForm();
+            }
 
-			if( typeof window.initComponent.spinnerTrigger == 'function' && _.has($.fn, 'sspinner') )
-				window.initComponent.spinnerTrigger();
+			if( typeof window.initComponent.spinnerTrigger == 'function' && _.has($.fn, 'sspinner') ){
+                window.initComponent.spinnerTrigger();
+            }
 
-			if( typeof window.initComponent.initLightBox == 'function' && _.has($.fn, 'imageLightbox') )
-				window.initComponent.initLightBox();
+			if( typeof window.initComponent.initLightBox == 'function' && _.has($.fn, 'imageLightbox') ){
+                window.initComponent.initLightBox();
+            }
 
-			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
-				window.initComponent.configInputMask();
+			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') ){
+                window.initComponent.configInputMask();
+            }
 		},
 
+        /**
+        *  Reference to view
+        */
+        referenceViews: function () {
+
+            // entity apply program view
+			this.applyEntityView = new app.ApplyEntityProgramView({
+				el: this.$el,
+				model: this.entityModel,
+				parameters: _.extend({
+                    step: '',
+                    url_convocatoria: '',
+                    applyProgramView: this,
+                    programModel: this.programModel,
+                    select: this.$ownerEntity
+                })
+			});
+        },
 
 		/**
 		* fetch category of the foro theme and reload on collection view
@@ -179,10 +217,6 @@ app || (app = {});
 			var data = window.Misc.formToJson( e.target );
 			data['images_gallery'] = this.gallery.toJSON();
 
-			data.descripcion_producto = window.Misc.stripTags( data.descripcion_producto, 'a' );
-			data.descripcion_producto = data.descripcion_producto.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-			data.descripcion_producto = window.Misc.urlWrapLink( data.descripcion_producto );
-
 			data.precio_producto = Globalize.numberParser()(data.precio_producto);
 			this.model.save( data, {patch:true, wait:true} );
 		},
@@ -201,16 +235,15 @@ app || (app = {});
 		responseServer: function ( model, resp, opts ) {
 
 			// response success or error
-			var text = resp.success ? 'El Producto se creo con exito.' : resp.errors,
+			var text = resp.success ? 'El producto se creó con éxito.' : resp.errors,
 				type = resp.success ? 'success' : 'alert';
-
 
 			if( _.isObject( resp.errors ) ){
 
 				var listError = '<ul>';
 
 				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
+					listError += '<li>'+ item[0] +'</li>';
 				});
 				listError += '</ul>';
 
@@ -427,7 +460,36 @@ app || (app = {});
 			// detach events
 			this.$modalImageCrop.off('opened.fndtn.reveal');
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
-		}
+		},
+
+        /**
+        * Render
+        */
+        onChangeType: function (e) {
+            e.preventDefault();
+            var selector = $(e.currentTarget).val();
+
+            if(selector == 1){
+                // add option to entities select
+    			this.$ownerEntity.append('<option value="" selected>Elige una empresa</option>');
+    			this.$ownerEntity.trigger('change');
+
+    			// reload select materialize
+    			if( this.$ownerEntity.hasClass('initialized') ) {
+                    this.$ownerEntity.material_select();
+                }
+
+                this.$('.choice-entities-product').toggleClass('disabled', true);
+                this.$ownerEntity.removeAttr('required');
+                this.$btnCallModal.addClass('disabled');
+            }
+
+            if(selector == 2){
+                this.$('.choice-entities-product').toggleClass('disabled', false);
+                this.$ownerEntity.attr('required', 'required');
+                this.$btnCallModal.removeClass('disabled');
+            }
+        }
    });
 
 })(jQuery, this, this.document);

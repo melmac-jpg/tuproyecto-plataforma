@@ -583,7 +583,6 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
-
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
@@ -611,7 +610,7 @@
 								<ul class="inline-list-grid align-center">
 									<li>
 										<div id="product-location-container" class="editable-item">
-											Render info location
+											{{-- Render info location --}}
 										</div>
 									</li>
 									<li>
@@ -895,7 +894,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase) ) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1069,7 +1068,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1148,7 +1147,6 @@
 													<li>
 														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-xmd dark-text normal-text"><%- nombre_usuario %></a>
 													</li>
-													{{-- <li><span class="text-xmd gray-base-text linear-span"><%- correo_electronico %></span></li> --}}
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 														<li>
 															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
@@ -1430,13 +1428,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>
@@ -1591,13 +1596,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>

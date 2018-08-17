@@ -98,8 +98,9 @@ app || (app = {});
 				this.$el.append( view.render().el );
 			}
 
-			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
-				window.initComponent.initLightBox();
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') ){
+                window.initComponent.initLightBox();
+            }
 		},
 
 		/**

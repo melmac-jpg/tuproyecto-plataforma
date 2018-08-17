@@ -162,7 +162,11 @@ return [
 			'waitconfirmationpurchaser' => 'Esperando confirmación del comprador.',
 			'send' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
-			'confirm' => 'Esperando aprobación de :institution.'
+			'confirm' => 'Esperando aprobación de :institution.',
+            'deliverables' => [
+                'seller' => 'Debes cargar los entregables para seguir el proceso de calificación de la venta.',
+				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.'
+            ]
 		],
 
 		'purchase' => [

@@ -462,6 +462,8 @@ Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privac
 Route::get('politicaventas', ['as' => 'politicaventas', 'uses' => 'HomeController@politicaventas']);
 Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeController@terminosmentoria']);
 
+Route::resource('entidad', 'EntidadController', ['only' => ['index']]);
+
 /*
 | Middlewares
 */
