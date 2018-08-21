@@ -9,7 +9,8 @@
 	// Amcham header section
 	// -----------------------
 	#header-land{
-		background-color: rgba(256, 256, 256, 0.8);
+		background-color: rgba(256, 256, 256, 0.9);
+
 	}
 
 	#banner-land-top {
@@ -24,6 +25,13 @@
 	@extend %amcham-banner !optional;
 
 	#{$main-land} {
+		#partners-land {
+			.title-section-land {
+				color: $black !important;
+				font-weight: 700;
+			}
+		}
+
 		@extend %amcham-cycle-stages !optional;
 		@extend %amcham-partners-section !optional;
 	}
