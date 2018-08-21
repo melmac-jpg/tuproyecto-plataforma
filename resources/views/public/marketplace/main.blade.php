@@ -159,6 +159,12 @@
 										Crear Producto
 									</a>
 								</li>
+								<li class="tab-title right <%- tab == 'createPromotion' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="link-option-submenu">
+										<i class="mdi mdi-sale mdi-21 vcenter icon-tab"></i>
+										Crear Promoción
+									</a>
+								</li>
 							@endif
 						@endif
 					</ul>
@@ -220,7 +226,11 @@
 
 										@if( Auth::check() )
 											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
-													{{-- Render create product form--}}
+													{{-- Render id="marketplace-create-product-tpl --}}
+											</section>
+
+											<section class="content <%- $.inArray(tab,['createPromotion']) != -1 ? 'active' : '' %>" id="create-promotion-marketplace">
+													{{-- Render id="marketplace-create-promotion-tpl --}}
 											</section>
 
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
@@ -840,6 +850,19 @@
 		<input type="hidden" id="imagen_producto" name="imagen_producto" value="<%- imagen_producto %>">
 	</script>
 
+	{{-- Image main promotion create template --}}
+	<script type="text/template" id="main-image-promotion-create-tpl">
+		<img src="<%- imagen_promocion %>" alt="<%- nombre_promocion %>" title="<%- nombre_promocion %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<button id="change-image-promotion" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Elegir una Imagen</span>
+			</div>
+		</button>
+		<input type="hidden" id="imagen_promocion" name="imagen_promocion" value="<%- imagen_promocion %>">
+	</script>
+
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
@@ -1204,6 +1227,16 @@
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
 					@include('public.marketplace.form.createproduct')
+				</div>
+			</div>
+		</script>
+
+		{{-- form create Promotion --}}
+		<script type="text/template" id="marketplace-create-promotion-tpl">
+			<div id="new-product-content" class="panel-info with-title radius">
+				<h5 class="title-panel text-left">Nueva promoción</h5>
+				<div class="container-fields-product">
+					@include('public.marketplace.form.createpromotion')
 				</div>
 			</div>
 		</script>

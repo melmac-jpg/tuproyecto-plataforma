@@ -42,6 +42,7 @@ app || (app = {});
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
+            'marketplace/ventas/promocion/create': 'getMarketPlaceCreatePromotion',
             'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
@@ -792,6 +793,21 @@ app || (app = {});
         getMarketPlaceSeller: function () {
             var parameters = {
                 tab: 'createSeller',
+                action: '',
+                dataFilter: {v:'list'}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show create form seller promotion marketplace
+        */
+        getMarketPlaceCreatePromotion: function () {
+            var parameters = {
+                tab: 'createPromotion',
                 action: '',
                 dataFilter: {v:'list'}
             };

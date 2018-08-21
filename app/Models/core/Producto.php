@@ -277,8 +277,31 @@ class Producto extends BaseModel {
 
    	}
 
+	/*
+	* Product list all
+	*/
+	public static function productsList()
+	{
+		$query = Producto::query();
+		$query->select('codigo_producto as id', 'nombre_producto as text');
+		$query->join('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+
+		$query->where('producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
+
+		if(Input::has('q')){
+			$query->whereRaw("producto.nombre_producto ILIKE '%".Input::get('q')."%'");
+		}
+
+		$query->orderBy('nombre_producto', 'asc');
+		return $query->limit(50)->get();
+	}
+
    	/**
-	* Producto data detail from url.
+	* Product data detail from url.
 	*/
 	public static function getProductUrl($product)
 	{

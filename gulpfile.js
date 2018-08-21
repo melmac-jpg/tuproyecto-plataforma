@@ -307,6 +307,7 @@ var PATHS = {
 			'models/evaluationitementrepreneur.js',
 			'models/favorite.js',
 			'models/offer.js',
+			'models/promotion.js',
 
 			// Collection application
 			'collections/likes.js',
@@ -333,6 +334,7 @@ var PATHS = {
 			'collections/mentoringcalificationtasks.js',
 			'collections/mentoringitems.js',
 			'collections/marketplaces.js',
+			'collections/promotions.js',
 			'collections/projectproducts.js',
 			'collections/userreasons.js',
 			'collections/usereducation.js',
@@ -556,6 +558,7 @@ var PATHS = {
 			'views/marketplace/marketplacepurchaseevaluation.js',
 			'views/marketplace/form/createseller.js',
 			'views/marketplace/form/createproduct.js',
+			'views/marketplace/form/createpromotion.js',
 			'views/marketplace/form/marketplaceedit.js',
 			'views/marketplace/form/marketplaceeditbasic.js',
 			'views/marketplace/form/marketplaceeditsummary.js',

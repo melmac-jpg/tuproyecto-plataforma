@@ -23997,7 +23997,7 @@ span.linear-span {
 
 /* line 11, ../../resources/assets/sass/material/base/_utilities.scss */
 .disabled {
-  opacity: .4;
+  opacity: .8;
   pointer-events: none;
   cursor: default !important; }
 

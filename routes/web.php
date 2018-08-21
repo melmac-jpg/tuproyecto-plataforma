@@ -335,6 +335,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 			Route::get('create/{venta}', ['as' => 'create', 'uses' => 'AcuerdoController@create']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
+		Route::resource('promocion', 'PromocionController', ['except' => ['destroy']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
