@@ -232,8 +232,9 @@ app || (app = {});
 		*/
 		onChangeImage: function (e) {
 
-			if( e !== undefined )
+			if( e !== undefined ){
 				e.preventDefault();
+			}
 
 			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
 			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
@@ -248,8 +249,9 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.$el.data('imageUploaderCrop') !== undefined )
+			if( this.$el.data('imageUploaderCrop') !== undefined ) {
 				this.$el.imageUploaderCrop('changeImage', this.model.get('direccion_adjunto'));
+			}
 		},
 
 		/**
@@ -257,7 +259,9 @@ app || (app = {});
 		*/
 		closeModalImg: function (e) {
 
-			if(e.namespace != 'fndtn.reveal') return;
+			if(e.namespace != 'fndtn.reveal') {
+				return;
+			}
 
 			var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
 				$imgPreview = this.$el.imageUploaderCrop('getPreviewImg'),

@@ -335,6 +335,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 			Route::get('create/{venta}', ['as' => 'create', 'uses' => 'AcuerdoController@create']);
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
+		Route::resource('promocion', 'PromocionController', ['except' => ['destroy']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
@@ -461,6 +462,8 @@ Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
 Route::get('politicaventas', ['as' => 'politicaventas', 'uses' => 'HomeController@politicaventas']);
 Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeController@terminosmentoria']);
+
+Route::resource('entidad', 'EntidadController', ['only' => ['index']]);
 
 /*
 | Middlewares

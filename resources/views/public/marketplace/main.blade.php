@@ -159,6 +159,12 @@
 										Crear Producto
 									</a>
 								</li>
+								<li class="tab-title right <%- tab == 'createPromotion' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="link-option-submenu">
+										<i class="mdi mdi-sale mdi-21 vcenter icon-tab"></i>
+										Crear Promoción
+									</a>
+								</li>
 							@endif
 						@endif
 					</ul>
@@ -220,7 +226,11 @@
 
 										@if( Auth::check() )
 											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
-													{{-- Render create product form--}}
+													{{-- Render id="marketplace-create-product-tpl --}}
+											</section>
+
+											<section class="content <%- $.inArray(tab,['createPromotion']) != -1 ? 'active' : '' %>" id="create-promotion-marketplace">
+													{{-- Render id="marketplace-create-promotion-tpl --}}
 											</section>
 
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
@@ -583,7 +593,6 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
-
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
@@ -611,7 +620,7 @@
 								<ul class="inline-list-grid align-center">
 									<li>
 										<div id="product-location-container" class="editable-item">
-											Render info location
+											{{-- Render info location --}}
 										</div>
 									</li>
 									<li>
@@ -841,6 +850,19 @@
 		<input type="hidden" id="imagen_producto" name="imagen_producto" value="<%- imagen_producto %>">
 	</script>
 
+	{{-- Image main promotion create template --}}
+	<script type="text/template" id="main-image-promotion-create-tpl">
+		<img src="<%- imagen_promocion %>" alt="<%- nombre_promocion %>" title="<%- nombre_promocion %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<button id="change-image-promotion" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Elegir una Imagen</span>
+			</div>
+		</button>
+		<input type="hidden" id="imagen_promocion" name="imagen_promocion" value="<%- imagen_promocion %>">
+	</script>
+
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
@@ -895,7 +917,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase) ) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1069,7 +1091,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1148,7 +1170,6 @@
 													<li>
 														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-xmd dark-text normal-text"><%- nombre_usuario %></a>
 													</li>
-													{{-- <li><span class="text-xmd gray-base-text linear-span"><%- correo_electronico %></span></li> --}}
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 														<li>
 															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
@@ -1206,6 +1227,16 @@
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
 					@include('public.marketplace.form.createproduct')
+				</div>
+			</div>
+		</script>
+
+		{{-- form create Promotion --}}
+		<script type="text/template" id="marketplace-create-promotion-tpl">
+			<div id="new-product-content" class="panel-info with-title radius">
+				<h5 class="title-panel text-left">Nueva promoción</h5>
+				<div class="container-fields-product">
+					@include('public.marketplace.form.createpromotion')
 				</div>
 			</div>
 		</script>
@@ -1430,13 +1461,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>
@@ -1591,13 +1629,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>

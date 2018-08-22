@@ -1,8 +1,16 @@
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
-		<div class="row">
+		<div class="row col-equal-height valign-center">
+			<div class="tablet-4 columns input-field">
+				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propetario" placeholder="Elige un propetario">
+					<option value="" disabled selected>Elige un propetario</option>
+					<option value="1">Usuario</option>
+					<option value="2">Entidad</option>
+				</select>
+				<label>Propetario:</label>
+			</div>
 			<div class="tablet-3 columns input-field">
-				<select id="seg_codigo_usuario" name="seg_codigo_usuario" class="" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
+				<select id="seg_codigo_usuario" name="seg_codigo_usuario" class="choice-entities-product" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
 					<option value="" disabled selected>Elige una empresa</option>
 					@foreach(App\Entidad::getEntitysList() as $entity)
 						<option value="{{ $entity->key }}">{{ $entity->value }}</option>
@@ -10,16 +18,22 @@
 				</select>
 				<label>Empresa:</label>
 			</div>
-			<div class="tablet-3 columns input-field">
-				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="" required data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
-					<option value="" disabled selected>Elige una modalidad</option>
-					<option value="1">Virtual</option>
-					<option value="2">Semipresencial</option>
-					<option value="3">Presencial</option>
-				</select>
-				<label>Modalidad:</label>
+			<div class="mobile-1 small-1 columns">
+				 <a id="btn-modal-base-create-entity" class="btn-floating small btn-small waves-effect waves-light inst-bgcolor-secondary icon-circle white-text" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
-			<div class="tablet-6 columns input-field">
+			<div class="tablet-4 columns input-field">
+				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
+					<option value="" disabled selected>Seleccione clasificación</option>
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
+				</select>
+				<label>Clasificación:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-12 columns input-field">
 				<input type="text" name="nombre_producto" id="nombre_producto" value="" required class="validate" >
 				<label for="nombre_producto">Nombre</label>
 			</div>
@@ -35,29 +49,40 @@
 				</select>
 				<label>Categoría:</label>
 			</div>
-			<div class="tablet-2 columns input-field">
-				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
-					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+			<div class="tablet-4 columns input-field">
+				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
+					<option value="" disabled selected>Elige una modalidad</option>
+					<option value="1">Virtual</option>
+					<option value="2">Semipresencial</option>
+					<option value="3">Presencial</option>
 				</select>
-				<label>Clasificación:</label>
+				<label>Modalidad:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
-				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop">
+				<input type="text" name="precio_producto" id="precio_producto" value="" required placeholder="Precio del producto" class="currency-mask-cop">
 				<label for="precio_producto">Precio:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
 				<input type="text" name="cantidad_producto" id="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
 				<label for="cantidad_producto">Unidades:</label>
 			</div>
-			<div class="small-2 columns input-field">
+		</div>
+		<br>
+		<div class="row">
+			<div class="tablet-4 columns">
 				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
 				<label for="domicilio_producto" class="thin-text">Envío Domicilio</label>
 			</div>
+			<div class="tablet-4 columns">
+				<input name="producto_oferta" id="producto_oferta" type="checkbox" value="true" class="filled-in">
+				<label for="producto_oferta" class="thin-text">Recibir Oferta</label>
+			</div>
+			<div class="tablet-4 columns">
+				<input name="acuerdo_producto" id="acuerdo_producto" type="checkbox" value="true" class="filled-in">
+				<label for="acuerdo_producto" class="thin-text">Acuerdo de servicio</label>
+			</div>
 		</div>
-
+		<br>
 		<div class="row">
 			<div class="tablet-6 columns">
 				<label>Imagen principal:</label>
