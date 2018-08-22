@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Request, View, Response, Auth, App, Input, DB, Log;
+use TuProyecto, Request, View, Response, Auth, App, Input, DB, Log, SEOMeta, OpenGraph, Twitter;
 
-use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion, App\PrivacidadContenido;
+use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\TagContenido;
 
 class BlogController extends Controller {
 
@@ -238,6 +238,13 @@ class BlogController extends Controller {
 		if($article->url_tipo_contenido != $category) {
             App::abort(404);
 		}
+
+		$tags_contenido = TagContenido::getTagsContent($article->codigo_contenido);
+		
+		SEOMeta::setTitle($article->nombre_contenido);
+        SEOMeta::setDescription($article->resumen_contenido);
+        SEOMeta::addKeyword(json_encode($tags_contenido));	
+        // SEOMeta::addKeyword(['valor1','valor2','valor3']);	
 
 		if (Request::ajax()) {
 			return Response::json(Contenido::buildArticle($article));

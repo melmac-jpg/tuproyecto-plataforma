@@ -498,6 +498,50 @@
     'host' => 'http://localhost',
     'port' => 3001,
   ),
+  'seotools' => 
+  array (
+    'meta' => 
+    array (
+      'defaults' => 
+      array (
+        'title' => false,
+        'description' => false,
+        'separator' => false,
+        'keywords' => 
+        array (
+        ),
+        'canonical' => false,
+      ),
+      'webmaster_tags' => 
+      array (
+        'google' => NULL,
+        'bing' => NULL,
+        'alexa' => NULL,
+        'pinterest' => NULL,
+        'yandex' => NULL,
+      ),
+    ),
+    'opengraph' => 
+    array (
+      'defaults' => 
+      array (
+        'title' => false,
+        'description' => false,
+        'url' => false,
+        'type' => false,
+        'site_name' => false,
+        'images' => 
+        array (
+        ),
+      ),
+    ),
+    'twitter' => 
+    array (
+      'defaults' => 
+      array (
+      ),
+    ),
+  ),
   'services' => 
   array (
     'mailgun' => 
