@@ -10,15 +10,23 @@
       'PDF' => 'Barryvdh\\DomPDF\\Facade',
     ),
   ),
-  'artisaninweb/laravel-soap' => 
+  'laravel/cashier' => 
   array (
     'providers' => 
     array (
-      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      0 => 'Laravel\\Cashier\\CashierServiceProvider',
+    ),
+  ),
+  'laravelcollective/html' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Collective\\Html\\HtmlServiceProvider',
     ),
     'aliases' => 
     array (
-      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
   'intervention/image' => 
@@ -32,11 +40,15 @@
       'Image' => 'Intervention\\Image\\Facades\\Image',
     ),
   ),
-  'laravel/cashier' => 
+  'artisaninweb/laravel-soap' => 
   array (
     'providers' => 
     array (
-      0 => 'Laravel\\Cashier\\CashierServiceProvider',
+      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
   'laravel/socialite' => 
@@ -48,18 +60,6 @@
     'aliases' => 
     array (
       'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
-    ),
-  ),
-  'laravelcollective/html' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
   'nesbot/carbon' => 

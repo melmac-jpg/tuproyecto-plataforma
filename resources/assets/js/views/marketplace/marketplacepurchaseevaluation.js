@@ -55,8 +55,13 @@ app || (app = {});
 		*/
 		render: function() {
 
-			var attributes = this.model.toJSON();
+			var attributes = this.model.toJSON(),
+                searchNull = _.findWhere(this.model.get('acuerdos_adjuntos'), {direccion_adjunto: null}),
+                validationDeliverables = !_.isUndefined(searchNull) ? !_.isNull(searchNull.direccion_adjunto) : true;
+
+            attributes.validationDeliverables = validationDeliverables;
 			attributes.tab = this.parameters.tab;
+
 			this.$el.html( this.template(attributes) );
 
 			// fires plugins and functions

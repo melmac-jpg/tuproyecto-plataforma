@@ -17,9 +17,10 @@ app || (app = {});
 			'change select#codigo_usuario': 'onChoiceEntity'
 		},
 		parameters: {
+            step: '',
+            select: '',
+            programModel: null,
 			url_convocatoria: '',
-			step: '',
-			programModel: null
 		},
 
 		newEntity: null,
@@ -76,7 +77,9 @@ app || (app = {});
 		* on opened modal
 		*/
 		openedModalCreateEntity: function (e) {
-			if(e.namespace != 'fndtn.reveal') return;
+			if(e.namespace != 'fndtn.reveal') {
+                return;
+            }
 
 			var $formCreateEntity = this.$modalCreateEntity.find('#form-create-entity');
 
@@ -108,6 +111,10 @@ app || (app = {});
 				return;
 			}
 
+            if(this.parameters.select.length){
+                this.$selectEntities = this.parameters.select;
+            }
+
 			this.newEntity = modelEntity;
 
 			// add option to entities select
@@ -115,7 +122,9 @@ app || (app = {});
 			this.$selectEntities.trigger('change');
 
 			// reload select materialize
-			if( this.$selectEntities.hasClass('initialized') ) this.$selectEntities.material_select();
+			if( this.$selectEntities.hasClass('initialized') ) {
+                this.$selectEntities.material_select();
+            }
 
 			// close create entity modal
 			this.$modalCreateEntity.foundation('reveal', 'close');

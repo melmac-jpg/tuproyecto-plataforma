@@ -586,6 +586,7 @@
     'avatar_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg',
     'no_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg',
     'no_project_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg',
+    'no_event_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg',
     'twitter_creator' => '@TuProyectoTweet',
     'social_facebook' => 'https://www.facebook.com/pages/Tuproyectocom/172218829608483',
     'social_twitter' => 'https://twitter.com/TuProyectoTweet',

@@ -33448,10 +33448,10 @@ ul.pagination {
       position: absolute;
       left: 0; }
   /* line 58, ../../resources/assets/sass/material/module/_tabs.scss */
-  .tabs#user-tabs-filter dd, #user-tabs-filter.tabs-navigation dd, #user-tabs-filter.tabs-sub-nav dd, #user-tabs-filter.tabs-sub-nav-alt dd, #user-tabs-filter.tabs-sidemenu dd, #user-tabs-filter.tabs-choice dd, .tabs#user-tabs-filter .tab-title, #user-tabs-filter.tabs-navigation .tab-title, #user-tabs-filter.tabs-sub-nav .tab-title, #user-tabs-filter.tabs-sub-nav-alt .tab-title, #user-tabs-filter.tabs-sidemenu .tab-title, #user-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-filter dd, #project-tabs-filter.tabs-navigation dd, #project-tabs-filter.tabs-sub-nav dd, #project-tabs-filter.tabs-sub-nav-alt dd, #project-tabs-filter.tabs-sidemenu dd, #project-tabs-filter.tabs-choice dd, .tabs#project-tabs-filter .tab-title, #project-tabs-filter.tabs-navigation .tab-title, #project-tabs-filter.tabs-sub-nav .tab-title, #project-tabs-filter.tabs-sub-nav-alt .tab-title, #project-tabs-filter.tabs-sidemenu .tab-title, #project-tabs-filter.tabs-choice .tab-title, .tabs#call-tabs-filter dd, #call-tabs-filter.tabs-navigation dd, #call-tabs-filter.tabs-sub-nav dd, #call-tabs-filter.tabs-sub-nav-alt dd, #call-tabs-filter.tabs-sidemenu dd, #call-tabs-filter.tabs-choice dd, .tabs#call-tabs-filter .tab-title, #call-tabs-filter.tabs-navigation .tab-title, #call-tabs-filter.tabs-sub-nav .tab-title, #call-tabs-filter.tabs-sub-nav-alt .tab-title, #call-tabs-filter.tabs-sidemenu .tab-title, #call-tabs-filter.tabs-choice .tab-title, .tabs#learn-tabs-filter dd, #learn-tabs-filter.tabs-navigation dd, #learn-tabs-filter.tabs-sub-nav dd, #learn-tabs-filter.tabs-sub-nav-alt dd, #learn-tabs-filter.tabs-sidemenu dd, #learn-tabs-filter.tabs-choice dd, .tabs#learn-tabs-filter .tab-title, #learn-tabs-filter.tabs-navigation .tab-title, #learn-tabs-filter.tabs-sub-nav .tab-title, #learn-tabs-filter.tabs-sub-nav-alt .tab-title, #learn-tabs-filter.tabs-sidemenu .tab-title, #learn-tabs-filter.tabs-choice .tab-title, .tabs#mentor-list-tabs-filter dd, #mentor-list-tabs-filter.tabs-navigation dd, #mentor-list-tabs-filter.tabs-sub-nav dd, #mentor-list-tabs-filter.tabs-sub-nav-alt dd, #mentor-list-tabs-filter.tabs-sidemenu dd, #mentor-list-tabs-filter.tabs-choice dd, .tabs#mentor-list-tabs-filter .tab-title, #mentor-list-tabs-filter.tabs-navigation .tab-title, #mentor-list-tabs-filter.tabs-sub-nav .tab-title, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title, #mentor-list-tabs-filter.tabs-sidemenu .tab-title, #mentor-list-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-navs dd, #project-tabs-navs.tabs-navigation dd, #project-tabs-navs.tabs-sub-nav dd, #project-tabs-navs.tabs-sub-nav-alt dd, #project-tabs-navs.tabs-sidemenu dd, #project-tabs-navs.tabs-choice dd, .tabs#project-tabs-navs .tab-title, #project-tabs-navs.tabs-navigation .tab-title, #project-tabs-navs.tabs-sub-nav .tab-title, #project-tabs-navs.tabs-sub-nav-alt .tab-title, #project-tabs-navs.tabs-sidemenu .tab-title, #project-tabs-navs.tabs-choice .tab-title, .tabs#marketplace-tabs-filter dd, #marketplace-tabs-filter.tabs-navigation dd, #marketplace-tabs-filter.tabs-sub-nav dd, #marketplace-tabs-filter.tabs-sub-nav-alt dd, #marketplace-tabs-filter.tabs-sidemenu dd, #marketplace-tabs-filter.tabs-choice dd, .tabs#marketplace-tabs-filter .tab-title, #marketplace-tabs-filter.tabs-navigation .tab-title, #marketplace-tabs-filter.tabs-sub-nav .tab-title, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title, #marketplace-tabs-filter.tabs-sidemenu .tab-title, #marketplace-tabs-filter.tabs-choice .tab-title, .tabs#evaluation-tabs-filter dd, #evaluation-tabs-filter.tabs-navigation dd, #evaluation-tabs-filter.tabs-sub-nav dd, #evaluation-tabs-filter.tabs-sub-nav-alt dd, #evaluation-tabs-filter.tabs-sidemenu dd, #evaluation-tabs-filter.tabs-choice dd, .tabs#evaluation-tabs-filter .tab-title, #evaluation-tabs-filter.tabs-navigation .tab-title, #evaluation-tabs-filter.tabs-sub-nav .tab-title, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title, #evaluation-tabs-filter.tabs-sidemenu .tab-title, #evaluation-tabs-filter.tabs-choice .tab-title, .tabs-navigation#user-tabs-filter dd, .tabs-navigation#user-tabs-filter .tab-title, .tabs-navigation#project-tabs-filter dd, .tabs-navigation#project-tabs-filter .tab-title, .tabs-navigation#call-tabs-filter dd, .tabs-navigation#call-tabs-filter .tab-title, .tabs-navigation#learn-tabs-filter dd, .tabs-navigation#learn-tabs-filter .tab-title, .tabs-navigation#mentor-list-tabs-filter dd, .tabs-navigation#mentor-list-tabs-filter .tab-title, .tabs-navigation#project-tabs-navs dd, .tabs-navigation#project-tabs-navs .tab-title, .tabs-navigation#marketplace-tabs-filter dd, .tabs-navigation#marketplace-tabs-filter .tab-title, .tabs-navigation#evaluation-tabs-filter dd, .tabs-navigation#evaluation-tabs-filter .tab-title, .tabs-sub-nav#user-tabs-filter dd, .tabs-sub-nav#user-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-filter dd, .tabs-sub-nav#project-tabs-filter .tab-title, .tabs-sub-nav#call-tabs-filter dd, .tabs-sub-nav#call-tabs-filter .tab-title, .tabs-sub-nav#learn-tabs-filter dd, .tabs-sub-nav#learn-tabs-filter .tab-title, .tabs-sub-nav#mentor-list-tabs-filter dd, .tabs-sub-nav#mentor-list-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-navs dd, .tabs-sub-nav#project-tabs-navs .tab-title, .tabs-sub-nav#marketplace-tabs-filter dd, .tabs-sub-nav#marketplace-tabs-filter .tab-title, .tabs-sub-nav#evaluation-tabs-filter dd, .tabs-sub-nav#evaluation-tabs-filter .tab-title, .tabs-sub-nav-alt#user-tabs-filter dd, .tabs-sub-nav-alt#user-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-filter dd, .tabs-sub-nav-alt#project-tabs-filter .tab-title, .tabs-sub-nav-alt#call-tabs-filter dd, .tabs-sub-nav-alt#call-tabs-filter .tab-title, .tabs-sub-nav-alt#learn-tabs-filter dd, .tabs-sub-nav-alt#learn-tabs-filter .tab-title, .tabs-sub-nav-alt#mentor-list-tabs-filter dd, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-navs dd, .tabs-sub-nav-alt#project-tabs-navs .tab-title, .tabs-sub-nav-alt#marketplace-tabs-filter dd, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title, .tabs-sub-nav-alt#evaluation-tabs-filter dd, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title {
+  .tabs#user-tabs-filter dd, #user-tabs-filter.tabs-navigation dd, #user-tabs-filter.tabs-sub-nav dd, #user-tabs-filter.tabs-sub-nav-alt dd, #user-tabs-filter.tabs-sidemenu dd, #user-tabs-filter.tabs-choice dd, .tabs#user-tabs-filter .tab-title, #user-tabs-filter.tabs-navigation .tab-title, #user-tabs-filter.tabs-sub-nav .tab-title, #user-tabs-filter.tabs-sub-nav-alt .tab-title, #user-tabs-filter.tabs-sidemenu .tab-title, #user-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-filter dd, #project-tabs-filter.tabs-navigation dd, #project-tabs-filter.tabs-sub-nav dd, #project-tabs-filter.tabs-sub-nav-alt dd, #project-tabs-filter.tabs-sidemenu dd, #project-tabs-filter.tabs-choice dd, .tabs#project-tabs-filter .tab-title, #project-tabs-filter.tabs-navigation .tab-title, #project-tabs-filter.tabs-sub-nav .tab-title, #project-tabs-filter.tabs-sub-nav-alt .tab-title, #project-tabs-filter.tabs-sidemenu .tab-title, #project-tabs-filter.tabs-choice .tab-title, .tabs#call-tabs-filter dd, #call-tabs-filter.tabs-navigation dd, #call-tabs-filter.tabs-sub-nav dd, #call-tabs-filter.tabs-sub-nav-alt dd, #call-tabs-filter.tabs-sidemenu dd, #call-tabs-filter.tabs-choice dd, .tabs#call-tabs-filter .tab-title, #call-tabs-filter.tabs-navigation .tab-title, #call-tabs-filter.tabs-sub-nav .tab-title, #call-tabs-filter.tabs-sub-nav-alt .tab-title, #call-tabs-filter.tabs-sidemenu .tab-title, #call-tabs-filter.tabs-choice .tab-title, .tabs#learn-tabs-filter dd, #learn-tabs-filter.tabs-navigation dd, #learn-tabs-filter.tabs-sub-nav dd, #learn-tabs-filter.tabs-sub-nav-alt dd, #learn-tabs-filter.tabs-sidemenu dd, #learn-tabs-filter.tabs-choice dd, .tabs#learn-tabs-filter .tab-title, #learn-tabs-filter.tabs-navigation .tab-title, #learn-tabs-filter.tabs-sub-nav .tab-title, #learn-tabs-filter.tabs-sub-nav-alt .tab-title, #learn-tabs-filter.tabs-sidemenu .tab-title, #learn-tabs-filter.tabs-choice .tab-title, .tabs#mentor-list-tabs-filter dd, #mentor-list-tabs-filter.tabs-navigation dd, #mentor-list-tabs-filter.tabs-sub-nav dd, #mentor-list-tabs-filter.tabs-sub-nav-alt dd, #mentor-list-tabs-filter.tabs-sidemenu dd, #mentor-list-tabs-filter.tabs-choice dd, .tabs#mentor-list-tabs-filter .tab-title, #mentor-list-tabs-filter.tabs-navigation .tab-title, #mentor-list-tabs-filter.tabs-sub-nav .tab-title, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title, #mentor-list-tabs-filter.tabs-sidemenu .tab-title, #mentor-list-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-navs dd, #project-tabs-navs.tabs-navigation dd, #project-tabs-navs.tabs-sub-nav dd, #project-tabs-navs.tabs-sub-nav-alt dd, #project-tabs-navs.tabs-sidemenu dd, #project-tabs-navs.tabs-choice dd, .tabs#project-tabs-navs .tab-title, #project-tabs-navs.tabs-navigation .tab-title, #project-tabs-navs.tabs-sub-nav .tab-title, #project-tabs-navs.tabs-sub-nav-alt .tab-title, #project-tabs-navs.tabs-sidemenu .tab-title, #project-tabs-navs.tabs-choice .tab-title, .tabs#marketplace-tabs-filter dd, #marketplace-tabs-filter.tabs-navigation dd, #marketplace-tabs-filter.tabs-sub-nav dd, #marketplace-tabs-filter.tabs-sub-nav-alt dd, #marketplace-tabs-filter.tabs-sidemenu dd, #marketplace-tabs-filter.tabs-choice dd, .tabs#marketplace-tabs-filter .tab-title, #marketplace-tabs-filter.tabs-navigation .tab-title, #marketplace-tabs-filter.tabs-sub-nav .tab-title, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title, #marketplace-tabs-filter.tabs-sidemenu .tab-title, #marketplace-tabs-filter.tabs-choice .tab-title, .tabs#evaluation-tabs-filter dd, #evaluation-tabs-filter.tabs-navigation dd, #evaluation-tabs-filter.tabs-sub-nav dd, #evaluation-tabs-filter.tabs-sub-nav-alt dd, #evaluation-tabs-filter.tabs-sidemenu dd, #evaluation-tabs-filter.tabs-choice dd, .tabs#evaluation-tabs-filter .tab-title, #evaluation-tabs-filter.tabs-navigation .tab-title, #evaluation-tabs-filter.tabs-sub-nav .tab-title, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title, #evaluation-tabs-filter.tabs-sidemenu .tab-title, #evaluation-tabs-filter.tabs-choice .tab-title, .tabs#help-tabs-filter dd, #help-tabs-filter.tabs-navigation dd, #help-tabs-filter.tabs-sub-nav dd, #help-tabs-filter.tabs-sub-nav-alt dd, #help-tabs-filter.tabs-sidemenu dd, #help-tabs-filter.tabs-choice dd, .tabs#help-tabs-filter .tab-title, #help-tabs-filter.tabs-navigation .tab-title, #help-tabs-filter.tabs-sub-nav .tab-title, #help-tabs-filter.tabs-sub-nav-alt .tab-title, #help-tabs-filter.tabs-sidemenu .tab-title, #help-tabs-filter.tabs-choice .tab-title, .tabs-navigation#user-tabs-filter dd, .tabs-navigation#user-tabs-filter .tab-title, .tabs-navigation#project-tabs-filter dd, .tabs-navigation#project-tabs-filter .tab-title, .tabs-navigation#call-tabs-filter dd, .tabs-navigation#call-tabs-filter .tab-title, .tabs-navigation#learn-tabs-filter dd, .tabs-navigation#learn-tabs-filter .tab-title, .tabs-navigation#mentor-list-tabs-filter dd, .tabs-navigation#mentor-list-tabs-filter .tab-title, .tabs-navigation#project-tabs-navs dd, .tabs-navigation#project-tabs-navs .tab-title, .tabs-navigation#marketplace-tabs-filter dd, .tabs-navigation#marketplace-tabs-filter .tab-title, .tabs-navigation#evaluation-tabs-filter dd, .tabs-navigation#evaluation-tabs-filter .tab-title, .tabs-navigation#help-tabs-filter dd, .tabs-navigation#help-tabs-filter .tab-title, .tabs-sub-nav#user-tabs-filter dd, .tabs-sub-nav#user-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-filter dd, .tabs-sub-nav#project-tabs-filter .tab-title, .tabs-sub-nav#call-tabs-filter dd, .tabs-sub-nav#call-tabs-filter .tab-title, .tabs-sub-nav#learn-tabs-filter dd, .tabs-sub-nav#learn-tabs-filter .tab-title, .tabs-sub-nav#mentor-list-tabs-filter dd, .tabs-sub-nav#mentor-list-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-navs dd, .tabs-sub-nav#project-tabs-navs .tab-title, .tabs-sub-nav#marketplace-tabs-filter dd, .tabs-sub-nav#marketplace-tabs-filter .tab-title, .tabs-sub-nav#evaluation-tabs-filter dd, .tabs-sub-nav#evaluation-tabs-filter .tab-title, .tabs-sub-nav#help-tabs-filter dd, .tabs-sub-nav#help-tabs-filter .tab-title, .tabs-sub-nav-alt#user-tabs-filter dd, .tabs-sub-nav-alt#user-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-filter dd, .tabs-sub-nav-alt#project-tabs-filter .tab-title, .tabs-sub-nav-alt#call-tabs-filter dd, .tabs-sub-nav-alt#call-tabs-filter .tab-title, .tabs-sub-nav-alt#learn-tabs-filter dd, .tabs-sub-nav-alt#learn-tabs-filter .tab-title, .tabs-sub-nav-alt#mentor-list-tabs-filter dd, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-navs dd, .tabs-sub-nav-alt#project-tabs-navs .tab-title, .tabs-sub-nav-alt#marketplace-tabs-filter dd, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title, .tabs-sub-nav-alt#evaluation-tabs-filter dd, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title, .tabs-sub-nav-alt#help-tabs-filter dd, .tabs-sub-nav-alt#help-tabs-filter .tab-title {
     margin: 0 0.625rem; }
     /* line 61, ../../resources/assets/sass/material/module/_tabs.scss */
-    .tabs#user-tabs-filter dd:first-child, #user-tabs-filter.tabs-navigation dd:first-child, #user-tabs-filter.tabs-sub-nav dd:first-child, #user-tabs-filter.tabs-sub-nav-alt dd:first-child, #user-tabs-filter.tabs-sidemenu dd:first-child, #user-tabs-filter.tabs-choice dd:first-child, .tabs#user-tabs-filter .tab-title:first-child, #user-tabs-filter.tabs-navigation .tab-title:first-child, #user-tabs-filter.tabs-sub-nav .tab-title:first-child, #user-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #user-tabs-filter.tabs-sidemenu .tab-title:first-child, #user-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-filter dd:first-child, #project-tabs-filter.tabs-navigation dd:first-child, #project-tabs-filter.tabs-sub-nav dd:first-child, #project-tabs-filter.tabs-sub-nav-alt dd:first-child, #project-tabs-filter.tabs-sidemenu dd:first-child, #project-tabs-filter.tabs-choice dd:first-child, .tabs#project-tabs-filter .tab-title:first-child, #project-tabs-filter.tabs-navigation .tab-title:first-child, #project-tabs-filter.tabs-sub-nav .tab-title:first-child, #project-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-filter.tabs-sidemenu .tab-title:first-child, #project-tabs-filter.tabs-choice .tab-title:first-child, .tabs#call-tabs-filter dd:first-child, #call-tabs-filter.tabs-navigation dd:first-child, #call-tabs-filter.tabs-sub-nav dd:first-child, #call-tabs-filter.tabs-sub-nav-alt dd:first-child, #call-tabs-filter.tabs-sidemenu dd:first-child, #call-tabs-filter.tabs-choice dd:first-child, .tabs#call-tabs-filter .tab-title:first-child, #call-tabs-filter.tabs-navigation .tab-title:first-child, #call-tabs-filter.tabs-sub-nav .tab-title:first-child, #call-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #call-tabs-filter.tabs-sidemenu .tab-title:first-child, #call-tabs-filter.tabs-choice .tab-title:first-child, .tabs#learn-tabs-filter dd:first-child, #learn-tabs-filter.tabs-navigation dd:first-child, #learn-tabs-filter.tabs-sub-nav dd:first-child, #learn-tabs-filter.tabs-sub-nav-alt dd:first-child, #learn-tabs-filter.tabs-sidemenu dd:first-child, #learn-tabs-filter.tabs-choice dd:first-child, .tabs#learn-tabs-filter .tab-title:first-child, #learn-tabs-filter.tabs-navigation .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #learn-tabs-filter.tabs-sidemenu .tab-title:first-child, #learn-tabs-filter.tabs-choice .tab-title:first-child, .tabs#mentor-list-tabs-filter dd:first-child, #mentor-list-tabs-filter.tabs-navigation dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt dd:first-child, #mentor-list-tabs-filter.tabs-sidemenu dd:first-child, #mentor-list-tabs-filter.tabs-choice dd:first-child, .tabs#mentor-list-tabs-filter .tab-title:first-child, #mentor-list-tabs-filter.tabs-navigation .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #mentor-list-tabs-filter.tabs-sidemenu .tab-title:first-child, #mentor-list-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-navs dd:first-child, #project-tabs-navs.tabs-navigation dd:first-child, #project-tabs-navs.tabs-sub-nav dd:first-child, #project-tabs-navs.tabs-sub-nav-alt dd:first-child, #project-tabs-navs.tabs-sidemenu dd:first-child, #project-tabs-navs.tabs-choice dd:first-child, .tabs#project-tabs-navs .tab-title:first-child, #project-tabs-navs.tabs-navigation .tab-title:first-child, #project-tabs-navs.tabs-sub-nav .tab-title:first-child, #project-tabs-navs.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-navs.tabs-sidemenu .tab-title:first-child, #project-tabs-navs.tabs-choice .tab-title:first-child, .tabs#marketplace-tabs-filter dd:first-child, #marketplace-tabs-filter.tabs-navigation dd:first-child, #marketplace-tabs-filter.tabs-sub-nav dd:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt dd:first-child, #marketplace-tabs-filter.tabs-sidemenu dd:first-child, #marketplace-tabs-filter.tabs-choice dd:first-child, .tabs#marketplace-tabs-filter .tab-title:first-child, #marketplace-tabs-filter.tabs-navigation .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #marketplace-tabs-filter.tabs-sidemenu .tab-title:first-child, #marketplace-tabs-filter.tabs-choice .tab-title:first-child, .tabs#evaluation-tabs-filter dd:first-child, #evaluation-tabs-filter.tabs-navigation dd:first-child, #evaluation-tabs-filter.tabs-sub-nav dd:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt dd:first-child, #evaluation-tabs-filter.tabs-sidemenu dd:first-child, #evaluation-tabs-filter.tabs-choice dd:first-child, .tabs#evaluation-tabs-filter .tab-title:first-child, #evaluation-tabs-filter.tabs-navigation .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #evaluation-tabs-filter.tabs-sidemenu .tab-title:first-child, #evaluation-tabs-filter.tabs-choice .tab-title:first-child, .tabs-navigation#user-tabs-filter dd:first-child, .tabs-navigation#user-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-filter dd:first-child, .tabs-navigation#project-tabs-filter .tab-title:first-child, .tabs-navigation#call-tabs-filter dd:first-child, .tabs-navigation#call-tabs-filter .tab-title:first-child, .tabs-navigation#learn-tabs-filter dd:first-child, .tabs-navigation#learn-tabs-filter .tab-title:first-child, .tabs-navigation#mentor-list-tabs-filter dd:first-child, .tabs-navigation#mentor-list-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-navs dd:first-child, .tabs-navigation#project-tabs-navs .tab-title:first-child, .tabs-navigation#marketplace-tabs-filter dd:first-child, .tabs-navigation#marketplace-tabs-filter .tab-title:first-child, .tabs-navigation#evaluation-tabs-filter dd:first-child, .tabs-navigation#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav#user-tabs-filter dd:first-child, .tabs-sub-nav#user-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-filter dd:first-child, .tabs-sub-nav#project-tabs-filter .tab-title:first-child, .tabs-sub-nav#call-tabs-filter dd:first-child, .tabs-sub-nav#call-tabs-filter .tab-title:first-child, .tabs-sub-nav#learn-tabs-filter dd:first-child, .tabs-sub-nav#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-navs dd:first-child, .tabs-sub-nav#project-tabs-navs .tab-title:first-child, .tabs-sub-nav#marketplace-tabs-filter dd:first-child, .tabs-sub-nav#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav#evaluation-tabs-filter dd:first-child, .tabs-sub-nav#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#user-tabs-filter dd:first-child, .tabs-sub-nav-alt#user-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-filter dd:first-child, .tabs-sub-nav-alt#project-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#call-tabs-filter dd:first-child, .tabs-sub-nav-alt#call-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#learn-tabs-filter dd:first-child, .tabs-sub-nav-alt#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-navs dd:first-child, .tabs-sub-nav-alt#project-tabs-navs .tab-title:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter dd:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter dd:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title:first-child {
+    .tabs#user-tabs-filter dd:first-child, #user-tabs-filter.tabs-navigation dd:first-child, #user-tabs-filter.tabs-sub-nav dd:first-child, #user-tabs-filter.tabs-sub-nav-alt dd:first-child, #user-tabs-filter.tabs-sidemenu dd:first-child, #user-tabs-filter.tabs-choice dd:first-child, .tabs#user-tabs-filter .tab-title:first-child, #user-tabs-filter.tabs-navigation .tab-title:first-child, #user-tabs-filter.tabs-sub-nav .tab-title:first-child, #user-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #user-tabs-filter.tabs-sidemenu .tab-title:first-child, #user-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-filter dd:first-child, #project-tabs-filter.tabs-navigation dd:first-child, #project-tabs-filter.tabs-sub-nav dd:first-child, #project-tabs-filter.tabs-sub-nav-alt dd:first-child, #project-tabs-filter.tabs-sidemenu dd:first-child, #project-tabs-filter.tabs-choice dd:first-child, .tabs#project-tabs-filter .tab-title:first-child, #project-tabs-filter.tabs-navigation .tab-title:first-child, #project-tabs-filter.tabs-sub-nav .tab-title:first-child, #project-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-filter.tabs-sidemenu .tab-title:first-child, #project-tabs-filter.tabs-choice .tab-title:first-child, .tabs#call-tabs-filter dd:first-child, #call-tabs-filter.tabs-navigation dd:first-child, #call-tabs-filter.tabs-sub-nav dd:first-child, #call-tabs-filter.tabs-sub-nav-alt dd:first-child, #call-tabs-filter.tabs-sidemenu dd:first-child, #call-tabs-filter.tabs-choice dd:first-child, .tabs#call-tabs-filter .tab-title:first-child, #call-tabs-filter.tabs-navigation .tab-title:first-child, #call-tabs-filter.tabs-sub-nav .tab-title:first-child, #call-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #call-tabs-filter.tabs-sidemenu .tab-title:first-child, #call-tabs-filter.tabs-choice .tab-title:first-child, .tabs#learn-tabs-filter dd:first-child, #learn-tabs-filter.tabs-navigation dd:first-child, #learn-tabs-filter.tabs-sub-nav dd:first-child, #learn-tabs-filter.tabs-sub-nav-alt dd:first-child, #learn-tabs-filter.tabs-sidemenu dd:first-child, #learn-tabs-filter.tabs-choice dd:first-child, .tabs#learn-tabs-filter .tab-title:first-child, #learn-tabs-filter.tabs-navigation .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #learn-tabs-filter.tabs-sidemenu .tab-title:first-child, #learn-tabs-filter.tabs-choice .tab-title:first-child, .tabs#mentor-list-tabs-filter dd:first-child, #mentor-list-tabs-filter.tabs-navigation dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt dd:first-child, #mentor-list-tabs-filter.tabs-sidemenu dd:first-child, #mentor-list-tabs-filter.tabs-choice dd:first-child, .tabs#mentor-list-tabs-filter .tab-title:first-child, #mentor-list-tabs-filter.tabs-navigation .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #mentor-list-tabs-filter.tabs-sidemenu .tab-title:first-child, #mentor-list-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-navs dd:first-child, #project-tabs-navs.tabs-navigation dd:first-child, #project-tabs-navs.tabs-sub-nav dd:first-child, #project-tabs-navs.tabs-sub-nav-alt dd:first-child, #project-tabs-navs.tabs-sidemenu dd:first-child, #project-tabs-navs.tabs-choice dd:first-child, .tabs#project-tabs-navs .tab-title:first-child, #project-tabs-navs.tabs-navigation .tab-title:first-child, #project-tabs-navs.tabs-sub-nav .tab-title:first-child, #project-tabs-navs.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-navs.tabs-sidemenu .tab-title:first-child, #project-tabs-navs.tabs-choice .tab-title:first-child, .tabs#marketplace-tabs-filter dd:first-child, #marketplace-tabs-filter.tabs-navigation dd:first-child, #marketplace-tabs-filter.tabs-sub-nav dd:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt dd:first-child, #marketplace-tabs-filter.tabs-sidemenu dd:first-child, #marketplace-tabs-filter.tabs-choice dd:first-child, .tabs#marketplace-tabs-filter .tab-title:first-child, #marketplace-tabs-filter.tabs-navigation .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #marketplace-tabs-filter.tabs-sidemenu .tab-title:first-child, #marketplace-tabs-filter.tabs-choice .tab-title:first-child, .tabs#evaluation-tabs-filter dd:first-child, #evaluation-tabs-filter.tabs-navigation dd:first-child, #evaluation-tabs-filter.tabs-sub-nav dd:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt dd:first-child, #evaluation-tabs-filter.tabs-sidemenu dd:first-child, #evaluation-tabs-filter.tabs-choice dd:first-child, .tabs#evaluation-tabs-filter .tab-title:first-child, #evaluation-tabs-filter.tabs-navigation .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #evaluation-tabs-filter.tabs-sidemenu .tab-title:first-child, #evaluation-tabs-filter.tabs-choice .tab-title:first-child, .tabs#help-tabs-filter dd:first-child, #help-tabs-filter.tabs-navigation dd:first-child, #help-tabs-filter.tabs-sub-nav dd:first-child, #help-tabs-filter.tabs-sub-nav-alt dd:first-child, #help-tabs-filter.tabs-sidemenu dd:first-child, #help-tabs-filter.tabs-choice dd:first-child, .tabs#help-tabs-filter .tab-title:first-child, #help-tabs-filter.tabs-navigation .tab-title:first-child, #help-tabs-filter.tabs-sub-nav .tab-title:first-child, #help-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #help-tabs-filter.tabs-sidemenu .tab-title:first-child, #help-tabs-filter.tabs-choice .tab-title:first-child, .tabs-navigation#user-tabs-filter dd:first-child, .tabs-navigation#user-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-filter dd:first-child, .tabs-navigation#project-tabs-filter .tab-title:first-child, .tabs-navigation#call-tabs-filter dd:first-child, .tabs-navigation#call-tabs-filter .tab-title:first-child, .tabs-navigation#learn-tabs-filter dd:first-child, .tabs-navigation#learn-tabs-filter .tab-title:first-child, .tabs-navigation#mentor-list-tabs-filter dd:first-child, .tabs-navigation#mentor-list-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-navs dd:first-child, .tabs-navigation#project-tabs-navs .tab-title:first-child, .tabs-navigation#marketplace-tabs-filter dd:first-child, .tabs-navigation#marketplace-tabs-filter .tab-title:first-child, .tabs-navigation#evaluation-tabs-filter dd:first-child, .tabs-navigation#evaluation-tabs-filter .tab-title:first-child, .tabs-navigation#help-tabs-filter dd:first-child, .tabs-navigation#help-tabs-filter .tab-title:first-child, .tabs-sub-nav#user-tabs-filter dd:first-child, .tabs-sub-nav#user-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-filter dd:first-child, .tabs-sub-nav#project-tabs-filter .tab-title:first-child, .tabs-sub-nav#call-tabs-filter dd:first-child, .tabs-sub-nav#call-tabs-filter .tab-title:first-child, .tabs-sub-nav#learn-tabs-filter dd:first-child, .tabs-sub-nav#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-navs dd:first-child, .tabs-sub-nav#project-tabs-navs .tab-title:first-child, .tabs-sub-nav#marketplace-tabs-filter dd:first-child, .tabs-sub-nav#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav#evaluation-tabs-filter dd:first-child, .tabs-sub-nav#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav#help-tabs-filter dd:first-child, .tabs-sub-nav#help-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#user-tabs-filter dd:first-child, .tabs-sub-nav-alt#user-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-filter dd:first-child, .tabs-sub-nav-alt#project-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#call-tabs-filter dd:first-child, .tabs-sub-nav-alt#call-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#learn-tabs-filter dd:first-child, .tabs-sub-nav-alt#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-navs dd:first-child, .tabs-sub-nav-alt#project-tabs-navs .tab-title:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter dd:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter dd:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#help-tabs-filter dd:first-child, .tabs-sub-nav-alt#help-tabs-filter .tab-title:first-child {
       margin-left: 0; }
   /* line 67, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs dd, .tabs-navigation dd, .tabs-sub-nav dd, .tabs-sub-nav-alt dd, .tabs-sidemenu dd, .tabs-choice dd, .tabs .tab-title, .tabs-navigation .tab-title, .tabs-sub-nav .tab-title, .tabs-sub-nav-alt .tab-title, .tabs-sidemenu .tab-title, .tabs-choice .tab-title, .tabs-navigation dd, .tabs-navigation .tab-title, .tabs-sub-nav dd, .tabs-sub-nav .tab-title, .tabs-sub-nav-alt dd, .tabs-sub-nav-alt .tab-title {
@@ -53013,6 +53013,12 @@ ul.list-info-editing:not(:last-of-type) {
     margin-left: -10px;
     margin-top: -4px; }
 
+/* line 1822, ../../resources/assets/sass/material/module/_forms.scss */
+.content-edit-button {
+  float: right;
+  margin-top: 140px;
+  margin-right: 5%; }
+
 /* line 17, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-main {
   border-radius: 4px;
@@ -62490,7 +62496,10 @@ ul.format-countdown > li {
     /* line 183, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url-group > div {
       display: inline; }
-  /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url-group .event-url-icon {
+      cursor: pointer; }
+  /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
     border: 0;
     height: auto;
@@ -62502,37 +62511,37 @@ ul.format-countdown > li {
     border-radius: 20px;
     color: #777777; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
         width: 282px; } }
     @media only screen and (min-width: 40.0625em) {
-      /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+      /* line 192, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url {
         width: 400px; } }
-    /* line 206, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 210, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url:focus {
       border-bottom-color: none !important;
       box-shadow: none; }
-    /* line 211, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 215, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .wrapper-summary-event .event-url > input {
       color: #777777; }
-/* line 218, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+/* line 222, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
 #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info {
   padding-top: 0.9375rem;
   padding-bottom: 0.9375rem; }
-  /* line 219, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  /* line 223, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info:hover {
     background-color: transparent; }
-  /* line 228, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+  /* line 232, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator {
     border-bottom-color: #E6E6E6; }
-    /* line 231, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 235, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:first-of-type {
       border-top: 1px solid #E6E6E6; }
-    /* line 235, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+    /* line 239, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-detail-event .card-data-info.separator:last-of-type {
       border-bottom: 1px solid #E6E6E6; }
-/* line 241, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
+/* line 245, ../../resources/assets/sass/material/layout/sections/calendar/_event-detail.scss */
 #main-wrap #calendar-wrapper #calendar-content #content-detail-event .panel-action {
   margin-top: 0.9375rem; }
 
@@ -72607,9 +72616,231 @@ ul.format-countdown > li {
     #main-wrap #forum-wrapper #forum-browse-wrap #panel-forum-publishing a:hover {
       text-decoration: none; }
 
-/* line 2, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
-#main-wrap #help-wrapper .help-title {
-  color: red; }
+/* line 3, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-banner {
+  background-color: #F6F6F6; }
+  /* line 6, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-banner .help-title {
+    font-weight: 400;
+    color: #FF7110;
+    position: relative;
+    margin-bottom: 0.1875rem;
+    margin-top: 0.9375rem; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 6, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-banner .help-title {
+        margin-top: 2.5rem;
+        margin-bottom: 0.9375rem;
+        font-size: 2.25rem; } }
+/* line 22, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-menu {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #DDDDDD;
+  margin-bottom: 2.5rem; }
+/* line 28, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-tabs-answers-container {
+  position: relative; }
+  /* line 31, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action {
+    width: auto;
+    position: absolute; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 31, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action {
+        width: 100%;
+        margin-top: 1.875rem; }
+        /* line 41, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action > ul > li {
+          display: block; }
+          /* line 44, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+          #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action > ul > li:first-child {
+            margin-bottom: 0.9375rem; } }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 31, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action {
+        right: 0;
+        top: 50%;
+        margin-top: -18px; }
+        /* line 58, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action > ul > li:first-child {
+          padding-right: 1.0625rem; }
+        /* line 62, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-tabs-answers-container .help-answers-action > ul > li:last-child {
+          float: right; } }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+  /* line 71, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-answers {
+    margin-top: 128px; } }
+/* line 77, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+#main-wrap #help-wrapper .help-answers .collapsible {
+  -moz-box-shadow: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border: 0; }
+  /* line 81, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-answers .collapsible .collapsible-body {
+    border: 0;
+    padding: 0 1rem; }
+    /* line 85, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-body > span {
+      color: #777777;
+      font-size: 0.875rem; }
+    /* line 90, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-body > p {
+      font-size: 0.875rem;
+      margin-bottom: 0.625rem;
+      padding: 0; }
+      /* line 95, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible .collapsible-body > p:last-child {
+        margin-bottom: 0; }
+  /* line 102, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group {
+    margin-bottom: 1.25rem;
+    border: 3px solid #FFFFFF;
+    background-color: #FFFFFF;
+    *zoom: 1;
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2VlZWVlZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ffffff), color-stop(100%, #eeeeee));
+    background-image: -moz-linear-gradient(top, #ffffff 0%, #eeeeee 100%);
+    background-image: -webkit-linear-gradient(top, #ffffff 0%, #eeeeee 100%);
+    background-image: linear-gradient(to bottom, #ffffff 0%, #eeeeee 100%);
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    -moz-transition: all 300ms ease-in;
+    -o-transition: all 300ms ease-in;
+    -webkit-transition: all 300ms ease-in;
+    transition: all 300ms ease-in;
+    -moz-box-shadow: 0px 2px 3px #CCCCCC;
+    -webkit-box-shadow: 0px 2px 3px #CCCCCC;
+    box-shadow: 0px 2px 3px #CCCCCC; }
+    /* line 112, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group.active {
+      background: none #FFFFFF; }
+    /* line 116, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group .collapsible-header {
+      margin-bottom: 0; }
+      /* line 119, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group .collapsible-header.group {
+        font-size: 1.125rem;
+        border: 0;
+        background-color: transparent;
+        font-weight: 700;
+        color: #000000;
+        line-height: 1.5;
+        font-size: 16px;
+        padding-top: 10px;
+        padding-right: 50px;
+        padding-bottom: 15px;
+        position: relative;
+        -moz-transition: all 300ms ease-in;
+        -o-transition: all 300ms ease-in;
+        -webkit-transition: all 300ms ease-in;
+        transition: all 300ms ease-in; }
+        /* line 133, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group .collapsible-header.group > i {
+          margin-right: 0.5rem;
+          position: absolute;
+          right: 0px;
+          top: 0;
+          -moz-transition: all 300ms ease-in;
+          -o-transition: all 300ms ease-in;
+          -webkit-transition: all 300ms ease-in;
+          transition: all 300ms ease-in; }
+    /* line 145, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group.active .collapsible-header.group {
+      color: #70bf16; }
+      /* line 148, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group.active .collapsible-header.group > i {
+        -moz-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        -webkit-transform: rotate(90deg);
+        transform: rotate(90deg); }
+    /* line 155, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible > li.collapsible-question-group .collapsible-body {
+      margin-bottom: 0.9375rem; }
+  /* line 160, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+  #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item {
+    border-bottom: 1px solid #DDDDDD;
+    -moz-transition: all 300ms ease-in;
+    -o-transition: all 300ms ease-in;
+    -webkit-transition: all 300ms ease-in;
+    transition: all 300ms ease-in; }
+    /* line 164, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item:hover {
+      background-color: #F7F7F7; }
+    /* line 168, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item:first-child {
+      -webkit-top-left-radius: 4px;
+      -webkit-top-right-radius: 4px;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px; }
+    /* line 172, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item:last-child {
+      border-bottom: 0;
+      -webkit-bottom-left-radius: 4px;
+      -webkit-bottom-right-radius: 4px;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px; }
+    /* line 177, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-header {
+      background-color: transparent;
+      border: 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 0.625rem;
+      padding: 0.8125rem 3.9375rem 0.8125rem 0.8125rem;
+      position: relative;
+      -moz-transition: all 300ms ease-in;
+      -o-transition: all 300ms ease-in;
+      -webkit-transition: all 300ms ease-in;
+      transition: all 300ms ease-in; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 177, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-header {
+          font-size: 1rem; } }
+      /* line 192, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-header > i {
+        color: #AAAAAA;
+        margin-right: 0.4375rem;
+        position: absolute;
+        right: 0;
+        top: 0;
+        -moz-transition: all 300ms ease-in;
+        -o-transition: all 300ms ease-in;
+        -webkit-transition: all 300ms ease-in;
+        transition: all 300ms ease-in; }
+      /* line 202, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-header:hover > i {
+        color: #000000; }
+    /* line 208, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item.active {
+      background-color: #F7F7F7;
+      border: 0;
+      padding-bottom: 0.9375rem;
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px;
+      border-radius: 4px; }
+      /* line 214, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item.active .collapsible-header {
+        color: #000000; }
+        /* line 217, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+        #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item.active .collapsible-header > i {
+          color: #000000;
+          -moz-transform: rotate(90deg);
+          -ms-transform: rotate(90deg);
+          -webkit-transform: rotate(90deg);
+          transform: rotate(90deg); }
+    /* line 224, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+    #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-body {
+      line-height: 1.3; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 230, ../../resources/assets/sass/material/layout/sections/help/_help-main.scss */
+      #main-wrap #help-wrapper .help-answers .collapsible .collapsible-list-item .collapsible-body > span {
+        font-size: 0.875rem; } }
 
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {

@@ -71,10 +71,10 @@ app || (app = {});
             this.dataFilter = {};
 
             // Initialize attributes
+            this.$noResults = $('.no-results-filter');
             this.$formFilters = this.$('#form-events-filter');
-            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
             this.$eventsBrowse = this.$('#events-wall-browse');
-            this.$noResults = this.$('#events-wall-browse .no-results-filter');
+            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
             // hide no results message
             if( this.collection.length ){
@@ -127,6 +127,10 @@ app || (app = {});
         * Render all event view of the collection
         */
         addAll: function () {
+            if(!this.collection.length){
+                this.$noResults.show();
+            }
+
             this.$eventsBrowse.html('');
             this.collection.forEach(this.addOne, this);
         },
@@ -143,6 +147,7 @@ app || (app = {});
             }else{
                 this.$spinnerEvents.prependTo( this.$('#events-wall-browse') );
             }
+
             window.Misc.setSpinner( this.$spinnerEvents );
         },
 
@@ -151,8 +156,9 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( !target.length ){
                 this.$noResults.fadeIn('fast');
+            }
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,

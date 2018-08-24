@@ -35,6 +35,9 @@ class ProductoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
+			if(Request::has('list')){
+				return Response::json(Producto::productsList());
+			}
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
@@ -77,6 +80,8 @@ class ProductoController extends Controller {
 	        	try {
 					// Product
 					$product->fill($data);
+					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') == 1 ? Auth::user()->codigo_usuario : Input::get('seg_codigo_usuario');
+
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = Producto::validateUrl($seo_url);

@@ -79,7 +79,7 @@ class AsesoriaController extends Controller {
 
             $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
-                App::abort(404);
+                abort(404);
             }
 
 			$data = Input::all();
@@ -145,7 +145,7 @@ class AsesoriaController extends Controller {
 			}
 			return Response::json(array('success' => false, 'errors' => $asesoria->errors));
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 	/**
@@ -162,25 +162,25 @@ class AsesoriaController extends Controller {
                 // Decrypt src-params
                 list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
                 if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-                    App::abort(403);
+                    abort(403);
                 }
                 break;
             default:
                 // Decrypt url
 				list($url, $codigo_asesoria) = explode('-', $id);
 				if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-					App::abort(403);
+					abort(403);
 				}
                 break;
         }
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
 		if(!$advice instanceof Asesoria) {
-            App::abort(404);
+            abort(404);
 		}
 
         if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
-			App::abort(403);
+			abort(403);
 		}
 
 		if(Request::ajax()){
@@ -223,7 +223,7 @@ class AsesoriaController extends Controller {
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-			App::abort(403);
+			abort(403);
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
@@ -281,7 +281,7 @@ class AsesoriaController extends Controller {
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-			App::abort(403);
+			abort(403);
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);

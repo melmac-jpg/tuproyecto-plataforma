@@ -14,7 +14,6 @@
 								<span class="left">Filtros</span>
 									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
-
 							<div class="section-events-filter">
 								<div class="">
 									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
@@ -66,8 +65,8 @@
 			            </ul>
 			        </div>--}}
 
+					@include('public.noresults', ['message' => 'No hay eventos.'])
 			        <div id="events-wall-browse">
-						@include('public.noresults')
 						{{-- Render template id="events-wall-browse-tpl" --}}
 			        </div>
 				</div>
@@ -91,7 +90,7 @@
 
 	<script type="text/template" id="date-events-content-tpl">
 		<div class="events-wall-date">
-			<span class="date"><%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format("DD")%></em></span>
+			<span class="date"><em><%- window.moment(date).format("DD") %></em> <%- window.moment(date).format("MMMM")%> <em><%- window.moment(date).format('YYYY') < moment(new Date(), 'YYYY').format('YYYY') ? window.moment(date).format("YYYY") : '' %></em></span>
 		</div>
 	</script>
 
@@ -101,7 +100,7 @@
 				<div class="mobile-3 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
 						<a href="" class="item-thumb">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg" alt="">
+							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
 						</a>
 					</div>
 				</div>
@@ -164,8 +163,15 @@
 				<div class="row">
 					<div class="mobile-12 tablet-3 columns">
 						<div class="event-img">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-1.jpg" alt="">
-							<span class="date-on-image"><em>21</em> jun</span>
+							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
+							<span class="date-on-image">
+								<em><%- window.moment(fecha_evento).format("DD") %></em> <%- window.moment(fecha_evento).format("MMM") %>
+							</span>
+							<% if(owner){ %>
+								<div class="content-edit-button">
+									<button id="change-photo-user" class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+								</div>
+							<% } %>
 						</div>
 					</div>
 
@@ -207,59 +213,42 @@
 						</div>
 
 						<div class="row">
-
 							<div class="mobile-12 tablet-9 columns">
-
 								<div class="event-owner">
 									<ul class="inline-list-grid align-top no-spacing event-user-card">
 										<li class="has-image">
 											<a href="" class="rounded-thumb no-outline">
-												<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
+												<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 											</a>
 										</li>
 										<li class="event-user-text">
 											<span class="text-xsm gray-light-text">Creado por</span><br>
-											<a href="" class="bold-text text-sm black-text">Alberto Sánchez</a>
+											<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm black-text"><%- nombre_usuario %></a>
 										</li>
 									</ul>
 								</div>
 							</div>
 
-
 							<div class="mobile-12 tablet-3 columns">
-
 								<div class="participate-button-action">
-									{{-- <% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %> --}}
-										<a href="<%- url_evento_organizador %>" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
-									{{-- <% } %> --}}
+									<div id="participate-event">
+										{{-- Render template id="participate-event-tpl" --}}
+									</div>
 								</div>
-
 							</div>
 
 							<div class="mobile-12 tablet-10 tablet-push-2 columns show-for-tablet-up">
-								{{-- <span class="event-url medium-text-right text-sm">
-
-									<span>https://aldeainnpulsa.com/blog/general/pasos-para-construir-carrera-exito</span>
-								</span> --}}
-
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
-										<i class="mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right"></i>
-									</div>
-
-									<div>
-										<input readonly class="event-url medium-text-right text-sm" value="https://aldeainnpulsa.com/blog/general/pasos-para-construir-carrera-exito">
+										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
+										<span class="selection-text text-sm gray-base-text">
+											<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+										</span>
 									</div>
 								</div>
-
-
-
 							</div>
 
-
-
 							<div class="mobile-2 mobile-centered tablet-2 tablet-pull-10 tablet-uncentered columns">
-
 								<div class="event-social">
 									<ul class="inline-list-grid article-icons-shared social-box-icons">
 										<li>
@@ -268,22 +257,19 @@
 													<label class="label single gray-base-text">Compartir en redes:</label>
 													<ul class="inline-list-grid align-top">
 														<li class="text-center">
-															<a href="#" title="Compartir en facebook" class="tp_facebook_share">
+															<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>" title="Compartir en facebook" class="tp_facebook_share">
 																<i class="mdi mdi-facebook mdi-21 facebook"></i>
 															</a>
-															{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
 														</li>
 														<li class="text-center">
-															<a href="#" title="Compartir en linkedin" class="tp_linkedin_share">
+															<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>&title=<%- nombre_evento %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 															</a>
-															{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 														</li>
 														<li class="text-center">
-															<a href="#" class="">
+															<a href="http://twitter.com/intent/tweet?status=<%- nombre_evento %>+<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" class="">
 																<i class="mdi mdi-twitter mdi-21 twitter"></i>
 															</a>
-															{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
 														</li>
 													</ul>
 												</li>
@@ -306,13 +292,7 @@
 									</ul>
 								</div>
 							</div>
-
-
-
-
-
 						</div>
-
 					</div>
 
 					{{-- <div class="mobile-12 columns">
@@ -353,28 +333,26 @@
 									<% _.each(organizadores, function(sponsor) { %>
 										<li class="card-data-info separator">
 											<div class="organizer-item text-center">
-
-
-														<ul>
-															<li>
-																<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-																	<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-																		<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-																	</a>
-																<% }else{ %>
-																	<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-																<% } %>
-															</li>
-														</ul>
+												<ul>
+													<li>
+														<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+															<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+															</a>
+														<% }else{ %>
+															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+														<% } %>
+													</li>
+												</ul>
 
 											</div>
 										</li>
 									<% }); %>
 								<% }else{ %>
 									<li>
-										<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-center">
-											<span>No hay organizadores</span>
-										</h6>
+										<h5 class="title-panel lighter-header clean-bottom text-md gray-base-text text-center">
+											No hay organizadores.
+										</h5>
 									</li>
 								<% } %>
 							</ul>
@@ -383,7 +361,6 @@
 				</div>
 
 				<div class="mobile-12 tablet-4 columns">
-
 					<div class="panel-info radius-tablet-up with-title event-participants">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
 							<span class="left">Últimos inscritos</span>
@@ -391,108 +368,64 @@
 						</h6>
 
 						<div id="event-participants-wrap">
-
+							@include('public.noresults', ['message' => 'No hay inscritos.'])
 							<ul id="event-participants-list" class="no-bullet">
-
-								<li class="card-data-info separator">
-
-									<div class="pending-friendship-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-
-
-												<ul class="inline-list-grid card-data-item align-center no-bullet">
-													<li class="has-image">
-
-														<a href="" class="rounded-thumb no-outline post-avatar">
-															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-														</a>
-													</li>
-
-													<li>
-														<a href="" class="name-user text-sm">
-															Ricardo Sánchez
-														</a>
-
-														<p class="light-text text-xsm">
-															<span>Ingeniería de sistemas</span>
-														</p>
-													</li>
-
-													<li>
-														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
-															<li class="tablet-text-right">
-																<a class="action-friendship" href="#">
-																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
-																</a>
-															</li>
-														</ul>
-													</li>
-												</ul>
-
-
-											</div>
-										</div>
-									</div>
-
-								</li>
-
-								<li class="card-data-info separator">
-
-									<div class="pending-friendship-item">
-										<div class="row valign-middle">
-											<div class="small-12 columns">
-
-
-												<ul class="inline-list-grid card-data-item align-center no-bullet">
-													<li class="has-image">
-
-														<a href="" class="rounded-thumb no-outline post-avatar">
-															<img class="rounded-img size35" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg" alt="" onError="" />
-														</a>
-													</li>
-
-													<li>
-														<a href="" class="name-user text-sm">
-															Alfonso Suárez
-														</a>
-
-														<p class="light-text text-xsm">
-															<span>Finanzas</span>
-														</p>
-													</li>
-
-													<li>
-														<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
-															<li class="tablet-text-right">
-																<a class="action-friendship" href="#">
-																	<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
-																</a>
-															</li>
-														</ul>
-													</li>
-												</ul>
-
-
-											</div>
-										</div>
-									</div>
-
-								</li>
-
-
+								{{-- Render template id="inscribed-event-tpl" --}}
 							</ul>
 						</div>
-
 						<div class="panel-action">
-							<a class="text-sm" href="">Ver todos los participantes</a>
+							<a class="text-sm all-participants" href="">Ver todos los participantes</a>
 						</div>
-
 					</div>
-
 				</div>
 			</div>
 		</div>
+	</script>
+
+	<script type="text/template" id="inscribed-event-tpl">
+		<div class="pending-friendship-item">
+			<div class="row valign-middle">
+				<div class="small-12 columns">
+					<ul class="inline-list-grid card-data-item align-center no-bullet">
+						<li class="has-image">
+							<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+								<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+							</a>
+						</li>
+
+						<li>
+							<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="name-user text-sm">
+								<%- nombre_usuario %>
+							</a>
+							<p class="light-text text-xsm">
+								<span><%- nombre_nivel_educacion %></span>
+							</p>
+						</li>
+
+						<li>
+							<ul id="buttons-contact-pending-friendship" class="align-top no-bullet card-options-button">
+								<li class="tablet-text-right">
+									<a class="action-friendship network-user">
+										<i class="mdi mdi-plus mdi-21 vcenter icon-circle item-label"></i>
+									</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- template edit event title --}}
+	<script type="text/template" id="participate-event-tpl">
+		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
+	</script>
+
+	{{-- template edit event title --}}
+	<script type="text/template" id="registered-event-tpl">
+		<a href="" id="button-stop-participating-event" target="_blank" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
+			<i class="mdi mdi-close icon-btn"></i>Dejar de Participar</a>
 	</script>
 
 	{{-- template edit event title --}}
@@ -620,4 +553,6 @@
 			</div>
 		{!! Form::close() !!}
 	</script>
+
+
 @stop

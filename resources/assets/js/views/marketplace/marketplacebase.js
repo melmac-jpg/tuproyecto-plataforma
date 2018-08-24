@@ -126,6 +126,12 @@ app || (app = {});
 						});
 					},
 
+					'createPromotion': function () {
+						_.each(['createPromotion'], function (value, index) {
+							_this.stuffAction(value);
+						});
+					},
+
 					'myBuys': function () {
 						_.each(['myBuys'], function (value, index) {
 							_this.stuffAction(value);
@@ -192,6 +198,9 @@ app || (app = {});
 					},
 					'createProduct': function () {
 						_this.getCreateProduct();
+					},
+					'createPromotion': function () {
+						_this.getCreatePromotion();
 					},
 					'myBuys': function () {
 						_this.getMyBuys();
@@ -274,6 +283,16 @@ app || (app = {});
 			// Instance create product form for marketplace
 			this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
 			this.marketPlaceCreateProductView.render();
+		},
+
+		/**
+		* get marketplace create promotion form
+		*/
+		getCreatePromotion: function () {
+
+			// Instance create promotion form for marketplace
+			this.marketPlaceCreatePromotionView = new app.MarketPlaceCreatePromotionView();
+			this.marketPlaceCreatePromotionView.render();
 		},
 
 		/**

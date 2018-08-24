@@ -92,11 +92,18 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
+            this.$countLikes = this.$('.data-count-likes');
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$galleryEdit = this.$('#product-gallery-marketplace');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
-            this.$galleryEdit = this.$('#product-gallery-marketplace');
-            this.$likeLink = this.$('.data-post-share.TPlikelink');
-            this.$countLikes = this.$('.data-count-likes');
+
+            var validate = (this.model.get('owner') && this.model.get('state_product') == 'pending' && !this.model.get('restriction_edit')) ? true : false;
+
+            this.$('#change-image-product').toggleClass('hidesoft', !validate);
+            this.$('#opt-edit-gallery-product').toggleClass('hidesoft', !validate);
+            this.$('#opt-edit-gallery-product').addClass('editable', validate);
+            this.$('#section-content-product-detail').toggleClass('editable', validate);
 
             // overwrite model id attribute
             if( this.model.changed.id_producto !== undefined ) {
@@ -279,9 +286,9 @@ app || (app = {});
         onBuyProduct: function (e) {
             e.preventDefault();
 
-            var data = window.Misc.formToJson( e.target );
+            var data = window.Misc.formToJson( e.target ),
+                queries = { product: this.model.get('url_producto') } ;
 
-            var queries = { product: this.model.get('url_producto') } ;
             if(this.model.get('manejo_unidades')) {
                 queries.quantity = data.unidades;
             }
@@ -342,10 +349,17 @@ app || (app = {});
 
             var validate = (this.model.get('owner') && this.model.get('state_product') == 'pending') ? true : false;
 
-            this.$('#top-product-detail').toggleClass('editable', validate);
-            this.$('#section-content-product-detail').toggleClass('editable', validate);
-            this.$('#change-image-product').toggleClass('hidesoft', !validate);
-            this.$('#opt-edit-gallery-product').toggleClass('hidesoft', !validate);
+            if(!this.model.get('restriction_edit')){
+                this.$('#top-product-detail').toggleClass('editable', validate);
+                this.$('#section-content-product-detail').toggleClass('editable', validate);
+                this.$('#change-image-product').toggleClass('hidesoft', !validate);
+                this.$('#opt-edit-gallery-product').toggleClass('hidesoft', !validate);
+            }else{
+                this.$('#change-image-product').toggleClass('hidesoft', !validate);
+                this.$('#opt-edit-gallery-product').toggleClass('hidesoft', !validate);
+                this.$('#section-content-product-detail').toggleClass('editable', validate);
+            }
+
         },
 
         /**

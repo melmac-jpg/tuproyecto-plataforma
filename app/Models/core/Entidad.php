@@ -65,7 +65,7 @@ class Entidad extends BaseModel {
         return false;
     }
 
-    public static function getEntitysList()
+    public static function getEntitysList(array $filters = [])
     {
         $query = Entidad::query();
         $query->select('entidad.codigo_usuario as key', DB::raw("trim(nombre_usuario) as value"));

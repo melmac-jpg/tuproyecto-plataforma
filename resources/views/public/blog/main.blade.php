@@ -85,7 +85,7 @@
 
 			<div class="mobile-12 tablet-7 columns">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
-					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="imageDefault(this, '{{ config('tuproyecto.no_event_image') }}')">
 				</a>
 			</div>
 
@@ -150,7 +150,7 @@
 				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
-							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
+							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="imageDefault(this, '{{ config('tuproyecto.no_event_image') }}')"/>
 						</a>
 					</div>
 				</div>
@@ -203,19 +203,16 @@
 																	<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>" title="Compartir en facebook" class="tp_facebook_share">
 																		<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																	</a>
-																	{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
 																</li>
 																<li class="text-center">
 																	<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																		<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																	</a>
-																	{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 																</li>
 																<li class="text-center">
 																	<a href="http://twitter.com/intent/tweet?status=<%- nombre_contenido %>+<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" title="Compartir en twitter" class="">
 																		<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																	</a>
-																	{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
 																</li>
 															</ul>
 														</li>
