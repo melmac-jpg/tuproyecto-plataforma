@@ -12,16 +12,16 @@ app || (app = {});
 	app.MarketPlaceCreatePromotionView = Backbone.View.extend({
 
 		el: '#create-promotion-marketplace',
-        // templateEntity: _.template( ($('#selector-entity-tpl').html() || '') ),
 		template: _.template( ($('#marketplace-create-promotion-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-promotion-create-tpl').html() || '') ),
 		events:{
-            // 'change #type_owner': 'onChangeType',
-			// 'submit #form-create-product': 'onStore',
-            // 'change #seg_codigo_usuario': 'onCreateEntity',
-			// 'click #change-image-promotion': 'onChangeImage',
-            // 'change #codigo_clase_producto': 'onModality'
+            'change #tipo_promocion': 'onProduct',
+			'submit #form-create-promotion': 'onStore',
+			'click #change-image-promotion': 'onChangeImage'
 		},
+        parameters: {
+            update: ''
+        },
 
 		/**
 		* Constructor Method
@@ -29,13 +29,7 @@ app || (app = {});
 		initialize : function() {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
-			//Init Attributes
-            // this.project = new app.ProjectModel();
-            // this.programModel = new app.CallModel();
-			this.model = new app.PromotionModel();
-			// this.gallery = new app.AttachmentList();
-
-			this.$modalImageCrop = $('#modal-image-product');
+			this.$modalImageCrop = $('#modal-image-promotion');
             this.$modalCreateEntity = $('#modal-base-material');
 
 			this.configAlert = {
@@ -58,9 +52,9 @@ app || (app = {});
 			});
 
 			//Events Listener
+            this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'change:codigo_promocion', this.fetchOne );
             this.listenTo( this.model, 'change:imagen_promocion', this.renderMainImage );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
@@ -70,20 +64,22 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
+            var attributes = {};
 
-            var _this = this,
-                attributes = {};
+            // if(_.isUndefined(this.model)){
+            //     this.model = new app.PromotionModel();
+            // }
+
+            // if(this.parameters.update){
+                attributes = this.model.toJSON();
+            // }
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
             this.$formCreate = $('#form-create-promotion');
-            this.$selectorEntity = this.$('#selector-entity');
-            this.$ownerEntity = this.$('#seg_codigo_usuario');
-            this.$modality = this.$('#modalidad_prestacion_servicio');
 
 			this.renderMainImage();
-            this.referenceViews();
 		},
 
 		/**
@@ -101,13 +97,17 @@ app || (app = {});
 			this.setImgUploaderCrop();
 			this.ready();
 
-            this.$btnCallModal = this.$('#btn-modal-base-create-entity');
-            this.$choiceEntitiesProduct = this.$('.choice-entities-product');
-            this.$choiceModalityProduct = this.$('.choice-modality-product');
+            this.$activeProduct = this.$('.choice-product');
+            this.$selectProduct = this.$('#codigo_producto');
+            this.$discountRateProduct = this.$('#porcentaje_descuento_promocion');
 
-            this.$btnCallModal.addClass('disabled');
-            this.$choiceEntitiesProduct.toggleClass('disabled', true);
-            this.$choiceModalityProduct.toggleClass('disabled', true);
+            if( !_.isNull(this.model.get('tipo_promocion')) ){
+                this.onValProduct(this.model.get('tipo_promocion'));
+            }else{
+                this.$activeProduct.toggleClass('disabled', true);
+                this.$discountRateProduct.toggleClass('disabled', true);
+            }
+
 		},
 
 		/**
@@ -148,37 +148,17 @@ app || (app = {});
             }
 		},
 
-        /**
-        *  Reference to view
-        */
-        referenceViews: function () {
-
-            // entity apply program view
-			this.applyEntityView = new app.ApplyEntityProgramView({
-				el: this.$el,
-				model: this.entityModel,
-				parameters: _.extend({
-                    step: '',
-                    url_convocatoria: '',
-                    applyProgramView: this,
-                    programModel: this.programModel,
-                    select: this.$ownerEntity
-                })
-			});
-        },
-
 		/**
-		* fetch category of the foro theme and reload on collection view
-		* @param Object forumModel model instance
+		* @param Object promotionModel model instance
 		* @param Object options object hash
 		*/
-		fetchOne: function (MarketPlaceModel) {
+		fetchOne: function (promotionModel) {
 
 			if (this.model.changed.codigo_promocion === undefined){
                 return;
             }
 
-			app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.show', { promocion: this.model.get('codigo_promocion') }), {trigger: true});
+			app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.edit', { promocion: promotionModel.get('codigo_promocion') }), {trigger: true});
 		},
 
 		/**
@@ -188,6 +168,17 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson( e.target );
+
+            if(_.isEmpty(data.imagen_promocion)){
+    			var config = {
+    				'text': 'Se debe cargar una imagen',
+    				'type': 'alert'
+    			};
+    			_.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+                return;
+            }
 
 			this.model.save( data, {patch:true, wait:true} );
 		},
@@ -233,14 +224,16 @@ app || (app = {});
 				'direct': false,
 				'callback': (function (conf, re, $formReset) {
 					return function () {
+                        if( re.success !== undefined ) {
+                            window.Misc.showAlertBox( conf );
+    						if( re.success ){
+                                $formReset[0].reset()
+                                $formReset.find('.chosen-select')
+                                .trigger("chosen:updated");
 
-						window.Misc.showAlertBox( conf );
-						if( re.success ){
-
-							$formReset[0].reset()
-							$formReset.find('.chosen-select')
-									  .trigger("chosen:updated");
-						}
+                                app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.index'), {trigger: true} );
+    						}
+                        }
 					}
 				})(this.configAlert, resp, this.$formCreate)
 			});
@@ -266,16 +259,16 @@ app || (app = {});
 			var _this = this;
 
 			this.$el.imageUploaderCrop({
-				formCrop: $('#form-product-crop'),
-				imgCrop: $('#image-product-tocrop'),
-				previewImg: $('#product-preview-tocrop'),
-				uploaderImg: $('#uploader-image-product'),
+				formCrop: $('#form-promotion-crop'),
+				imgCrop: $('#image-promotion-tocrop'),
+				previewImg: $('#promotion-preview-tocrop'),
+				uploaderImg: $('#uploader-image-promotion'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 646 * 4,
-					maxHeightImg : 374 * 4,
-					minWidthImg : 646,
-					minHeightImg : 374
+					maxWidthImg : 1180 * 4,
+					maxHeightImg : 320 * 4,
+					minWidthImg : 1180,
+					minHeightImg : 320
 				},
 				uploadding: {
 					inputName: 'file',
@@ -292,7 +285,7 @@ app || (app = {});
 					endpoint: document.url + Route.route('file.crop'),
 					params: {}
 				},
-				extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-product')],
+				extraDropzones: [$('#image-crop-promotion')],
 				// Events handlers
 				callbacks: {
 					onLoadImg: function ($uploaderImg, id, name) {
@@ -349,7 +342,7 @@ app || (app = {});
 
 						if( resp.success !== undefined ) {
 							if( resp.success ){
-								_this.model.set('imagen_producto', resp.file_path);
+								_this.model.set('imagen_promocion', resp.file_path);
 
 								_this.$modalImageCrop.foundation('reveal', 'close');
 							}else{
@@ -389,8 +382,9 @@ app || (app = {});
 		*/
 		onChangeImage: function (e) {
 
-			if( e !== undefined )
-				e.preventDefault();
+			if( e !== undefined ){
+                e.preventDefault();
+            }
 
 			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
 			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
@@ -402,11 +396,8 @@ app || (app = {});
 		* handler event with avatar modal is opened
 		*/
 		openModalImg: function (e) {
-
-			var _this = this;
-
 			if( this.$el.data('imageUploaderCrop') !== undefined ){
-                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_promocion'));
             }
 		},
 
@@ -434,52 +425,39 @@ app || (app = {});
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
 		},
 
-        /**
-        * Render
-        */
-        onChangeType: function (e) {
+        onProduct: function (e) {
             e.preventDefault();
             var selector = $(e.currentTarget).val();
 
-            if(selector == 1){
-				this.$ownerEntity.val(0);
-				this.$ownerEntity.trigger('change');
-
-    			// reload select materialize
-    			if( this.$ownerEntity.hasClass('initialized') ) {
-                    this.$ownerEntity.material_select();
-                }
-
-                this.$('.choice-entities-product').toggleClass('disabled', true);
-                this.$ownerEntity.removeAttr('required');
-                this.$btnCallModal.addClass('disabled');
-            }
-
-            if(selector == 2){
-                this.$('.choice-entities-product').toggleClass('disabled', false);
-                this.$ownerEntity.attr('required', 'required');
-                this.$btnCallModal.removeClass('disabled');
-            }
+            this.onValProduct(selector);
         },
 
-        onModality: function (e) {
-            e.preventDefault();
-            var selector = $(e.currentTarget).val();
+        onValProduct: function (selector) {
+            if(selector == window._tp.getTypePromo['promotion']){
+                // active
+                this.$activeProduct.toggleClass('disabled', false);
+                this.$discountRateProduct.toggleClass('disabled', false);
 
-            if(selector == window._tp.classProduct['service']){
-                this.$('.choice-modality-product').toggleClass('disabled', false);
-                this.$modality.attr('required', 'required');
+                // is required
+                this.$selectProduct.attr('required', 'required');
+                this.$discountRateProduct.attr('required', 'required');
             }else{
-                this.$modality.val(0);
-				this.$modality.trigger('change');
+                // clear data
+                this.$discountRateProduct.val('0');
+                this.$selectProduct.val(null).trigger('change');
+
+                // remove attr required
+                this.$selectProduct.removeAttr('required');
+                this.$discountRateProduct.removeAttr('required');
+
+                // inactive
+                this.$activeProduct.toggleClass('disabled', true);
+                this.$discountRateProduct.toggleClass('disabled', true);
 
                 // reload select materialize
-    			if( this.$modality.hasClass('initialized') ) {
-                    this.$modality.material_select();
+                if( this.$selectProduct.hasClass('initialized') ) {
+                    this.$selectProduct.material_select();
                 }
-
-                this.$('.choice-modality-product').toggleClass('disabled', true);
-                this.$modality.removeAttr('required');
             }
         }
    });

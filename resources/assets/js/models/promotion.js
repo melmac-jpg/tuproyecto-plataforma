@@ -16,8 +16,12 @@ app || (app = {});
         },
         idAttribute: 'codigo_promocion',
         defaults: {
-            nombre_promocion: '',
-            imagen_promocion: ''
+            fecha_inicio_promocion: '',
+            fecha_fin_promocion: '',
+            imagen_promocion: '',
+            tipo_promocion: 0,
+            descripcion_promocion: '',
+            codigo_usuario_institucion: 0
         },
 
         /**

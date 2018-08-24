@@ -139038,6 +139038,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'other': 16
             },
 
+            getTypePromo: {
+                promotion: 1,
+                advertisement: 2
+            },
+
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
     }.call(this);

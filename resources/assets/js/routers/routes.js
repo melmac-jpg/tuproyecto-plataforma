@@ -43,6 +43,8 @@ app || (app = {});
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/ventas/promocion/create': 'getMarketPlaceCreatePromotion',
+            'marketplace/ventas/promocion/:promocion/edit': 'getMarketPlaceEditPromotion',
+            'marketplace/ventas/promocion(/)(?*queryString)': 'getMarketPlacePromotions',
             'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
@@ -803,6 +805,22 @@ app || (app = {});
         },
 
         /**
+        * get my marketplace promotions
+        */
+        getMarketPlacePromotions: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myPromotions',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
         * show create form seller promotion marketplace
         */
         getMarketPlaceCreatePromotion: function () {
@@ -810,6 +828,21 @@ app || (app = {});
                 tab: 'createPromotion',
                 action: '',
                 dataFilter: {v:'list'}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show edit form promotion marketplace
+        */
+        getMarketPlaceEditPromotion: function (promotion) {
+            var parameters = {
+                tab: 'createPromotion',
+                action: '',
+                dataFilter: {promotion: promotion}
             };
 
             // Render view marketplace base

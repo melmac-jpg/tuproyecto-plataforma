@@ -577,6 +577,11 @@
                 'other': 16
             },
 
+            getTypePromo: {
+                promotion: 1,
+                advertisement: 2
+            },
+
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
 
@@ -6650,8 +6655,12 @@ app || (app = {});
         },
         idAttribute: 'codigo_promocion',
         defaults: {
-            nombre_promocion: '',
-            imagen_promocion: ''
+            fecha_inicio_promocion: '',
+            fecha_fin_promocion: '',
+            imagen_promocion: '',
+            tipo_promocion: 0,
+            descripcion_promocion: '',
+            codigo_usuario_institucion: 0
         },
 
         /**
@@ -37860,10 +37869,13 @@ app || (app = {});
 				_.extend(this.parameters, opts.parameters);
 
 			// Init Attributes
-			this.marketPlaceTrendingList = new app.MarketPlaceList();
-			this.marketPlaceList = new app.MarketPlaceList();
 			this.buysList = new app.BuysList();
 			this.salesList = new app.SalesList();
+            this.promotionModel = new app.PromotionModel();
+			this.promotionsList = new app.PromotionsList();
+            this.marketPlaceList = new app.MarketPlaceList();
+            this.marketPlaceTrendingList = new app.MarketPlaceList();
+            this.marketplacePromotionsList = new app.PromotionsList();
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -37937,7 +37949,7 @@ app || (app = {});
 			var _this = this,
 				stuffTab = {
 					'browse' : function() {
-						_.each(['trending','browse'], function (value, index) {
+						_.each(['promotions', 'trending', 'browse'], function (value, index) {
 							_this.stuffAction(value);
 						});
 					},
@@ -37984,8 +37996,14 @@ app || (app = {});
 						});
 					},
 
+					'myPromotions': function () {
+						_.each(['myPromotions'], function (value, index) {
+							_this.stuffAction(value);
+						});
+					},
+
 					'default': function () {
-						_.each(['trending','browse'], function (value, index) {
+						_.each(['promotions', 'trending', 'browse'], function (value, index) {
 							_this.stuffAction(value);
 						});
 					}
@@ -38021,6 +38039,9 @@ app || (app = {});
 					'trending' : function() {
 						_this.getTrending();
 					},
+					'promotions' : function() {
+						_this.getPromotions();
+					},
 					'createSeller' : function() {
 						_this.getCreateSeller();
 					},
@@ -38035,6 +38056,9 @@ app || (app = {});
 					},
 					'mySales': function () {
 						_this.getMySales();
+					},
+					'myPromotions': function () {
+						_this.getMyPromotions();
 					},
 					'default': function () {
 						//
@@ -38089,6 +38113,24 @@ app || (app = {});
 		},
 
 		/**
+		* get results of marketplace promotions
+		*/
+		getPromotions: function () {
+
+			if( this.marketplacePromotionsListView instanceof Backbone.View ) {
+				this.marketplacePromotionsListView.stopListening();
+				this.marketplacePromotionsListView.undelegateEvents();
+			}
+
+			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView( {collection: this.marketplacePromotionsList} );
+
+			if( this.marketplacePromotionsListView.$el.length ) {
+				this.marketplacePromotionsListView.render();
+				this.marketplacePromotionsListView.trigger('getdata');
+			}
+		},
+
+		/**
 		* get marketplace create seller form
 		*/
 		getCreateSeller: function () {
@@ -38117,10 +38159,25 @@ app || (app = {});
 		* get marketplace create promotion form
 		*/
 		getCreatePromotion: function () {
+            if(!_.isUndefined(this.parameters.dataFilter['promotion'])){
+                console.log('entra: ', this.parameters.dataFilter['promotion']);
+                this.promotionModel.set( {'codigo_promocion': this.parameters.dataFilter['promotion']}, {silent: true} );
+                this.promotionModel.fetch();
+            }
 
+            console.log('model: ', this.promotionModel);
 			// Instance create promotion form for marketplace
-			this.marketPlaceCreatePromotionView = new app.MarketPlaceCreatePromotionView();
-			this.marketPlaceCreatePromotionView.render();
+			this.marketPlaceCreatePromotionView = new app.MarketPlaceCreatePromotionView({
+                model: this.promotionModel
+            });
+
+            if(_.isUndefined(this.parameters.dataFilter['promotion'])){
+                if(!_.isUndefined(this.promotionModel.get('codigo_promocion'))){
+                    this.promotionModel.clear({silent: true}).set(this.promotionModel.defaults);
+                }
+
+			    this.marketPlaceCreatePromotionView.render();
+            }
 		},
 
 		/**
@@ -38153,6 +38210,22 @@ app || (app = {});
 			this.salesListView = new app.SalesListView( {collection: this.salesList} );
 			this.salesListView.render();
 			this.salesList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
+		},
+
+		/**
+		* get results of myPromotions
+		*/
+		getMyPromotions: function () {
+
+			if( this.promotionsListView instanceof Backbone.View ) {
+				this.promotionsListView.stopListening();
+				this.promotionsListView.undelegateEvents();
+			}
+
+			// Intance and get Data of Sales list view
+			this.promotionsListView = new app.PromotionsListView( {collection: this.promotionsList} );
+			this.promotionsListView.render();
+			this.promotionsList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
 		}
 
 	});
@@ -39644,6 +39717,194 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
+* Class MarketPlacePromotionsItemView extends of Backbone View
+* @author TuProyecto || Desarrollador : @dortegon
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+	app.MarketPlacePromotionsItemView = Backbone.View.extend({
+
+		tagName: 'li',
+		template: _.template( ($('#promotions-product-item-list-tpl').html() || '') ),
+		events: {
+
+		},
+
+		/**
+		* Constructor Method
+		*/
+		initialize: function(){
+
+			//Init Attributes
+
+			// Events Listener
+			this.listenTo( this.model, "change", this.render );
+		},
+
+		/*
+		* Render View Element
+		*/
+		render: function(){
+
+			var attributes = this.model.toJSON();
+			this.$el.html( this.template(attributes) );
+
+			// reload plugins
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+				window.initComponent.configEllipsis();
+
+			return this;
+		}
+	});
+
+})(jQuery, this, this.document);
+
+/**
+* Class MarketplacePromotionsListView extends of Backbone View
+* @author TuProyecto || Desarrollador : @dortegon
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+	app.MarketplacePromotionsListView = Backbone.View.extend({
+
+		el: '#content-marketplace-promotions-list',
+		events: {
+
+		},
+		parameters: {
+			dataFilter: {}
+		},
+
+		/**
+		* Constructor Method
+		*/
+		initialize: function(opts){
+
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({},this.parameters, opts.parameters);
+
+			var _this = this;
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner );
+			this.listenTo( this.collection, 'sync', this.responseServer );
+			this.on('getdata', this.getFirstData);
+
+			this.collection.state.pageSize = 8;
+		},
+
+		/*
+		* Render View Element
+		*/
+		render: function () {
+
+			var _this = this;
+
+			//Init Attributes
+			this.$noResults = this.$('.no-results-filter');
+			this.$wrapperData = this.$('#marketplace-product-promotions-list');
+
+			// Fires plugins
+			if( typeof window.initComponent.configSlick == 'function' && _.has($.fn, 'slick') ){
+				window.initComponent.configSlick();
+				this.slickTrending = this.$wrapperData.slick('getSlick');
+			}
+
+			// hide no results message
+			if( this.collection.length )
+				this.$noResults.css('display', 'none');
+
+			return this;
+		},
+
+		/**
+		* get reset data
+		*
+		*/
+		getFirstData: function  (dataFilter, replace) {
+
+			dataFilter || (dataFilter = {});
+			replace || (replace = false);
+
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
+
+			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+		},
+
+		/**
+		* Render view by model
+		* @param Object marketPlacePromotionModel Model instance
+		*/
+		addOne: function (marketPlacePromotionModel) {
+
+			var _this = this;
+
+			var view = new app.MarketPlacePromotionsItemView({
+				model: marketPlacePromotionModel,
+				attributes: this.dataFilter
+			});
+			this.$wrapperData.slick('slickAdd', view.render().el );
+
+			// refresh form slick
+			window.setTimeout(function () {
+				_this.$wrapperData.slick('setPosition');
+			}, 100);
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ) {
+				$(document).foundation('tooltip', 'reflow');
+			}
+		},
+
+		/**
+		* Render all view theme of the collection
+		*/
+		addAll: function () {
+			this.$wrapperData.find('.slick-track').html('');
+			this.collection.forEach( this.addOne, this );
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function (target, xhr, opts) {
+			window.Misc.setSpinner( this.$wrapperData );
+		},
+
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
+
+			if( !target.length )
+				this.$noResults.fadeIn('fast');
+
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
+		}
+	});
+
+})(jQuery, this, this.document);
+
+/**
 * Class MarketPlacePurchaseView extends of Backbone View
 * @author TuProyecto || Desarrollador : @dropecamargo
 * @link http://TuProyecto.com
@@ -40306,6 +40567,193 @@ app || (app = {});
 
     		return this;
     	}
+    });
+
+})(jQuery, this, this.document);
+
+/**
+* Class PromotionsListView of Backbone View
+* @author TuProyecto || Desarrollador : @dortegon
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.PromotionsListView = Backbone.View.extend({
+
+        el: '#marketplace-content',
+        template: _.template( ($('#marketplace-list-tpl').html() || '') ),
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
+        events: {
+            //
+        },
+        parameters: {
+            dataFilter: {}
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts){
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
+            //Init Attributes
+
+            // Events Listeners
+            this.listenTo( this.collection, 'add', this.addOne );
+            this.listenTo( this.collection, 'reset', this.addAll );
+            this.listenTo( this.collection, 'request', this.loadSpinner);
+            this.listenTo( this.collection, 'sync', this.responseServer);
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = {},
+                _this = this;
+
+            // initialize reference
+            this.$wrapPagination = this.$('.wrap-pagination');
+            this.$postsWrap = this.$('#my-promotions-list');
+            this.$noResults = this.$('.no-results-filter');
+
+            this.$wrapPagination.each(function(index, el) {
+
+                var pagination = new app.Paginator({
+                    className: 'right pagination inner-title-section',
+                    collection: _this.collection,
+                    attributes: {
+                        data: _this.parameters.dataFilter
+                    }
+                });
+                $(el).html( pagination.render().el );
+            });
+
+
+            if( this.collection.length ){
+                this.$noResults.css('display', 'none');
+            }
+
+            return this;
+        },
+
+        /**
+        * Render view purchase by model
+        * @param Object promotionModel Model instance
+        */
+        addOne: function (promotionModel) {
+
+            var view = new app.PromotionsItemView({
+                model: promotionModel
+            });
+
+            this.$postsWrap.append( view.render().el );
+        },
+
+        /**
+        * Render all view Marketplace of the collection
+        */
+        addAll: function () {
+
+            this.$postsWrap.html('');
+            this.collection.forEach( this.addOne, this );
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function ( target, xhr, opts ) {
+
+            if( target instanceof Backbone.Collection ){
+                window.Misc.setSpinner( this.$postsWrap );
+            }
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( target, resp, opts ) {
+
+            if( target instanceof Backbone.Collection && !target.length )
+                this.$noResults.fadeIn('fast');
+
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false
+            });
+
+			// set result count
+			this.resultCount(this.collection.state);
+		},
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
+		},
+   });
+
+})(jQuery, this, this.document);
+
+/**
+* Class PromotionsItemView extends of Backbone View
+* @author TuProyecto || Desarrolladora : @dortegon
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.PromotionsItemView = Backbone.View.extend({
+
+        tagName: 'li',
+        template: _.template( ($('#my-promotions-item-list-tpl').html() || '') ),
+        events: {
+            //
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function() {
+
+            // Events Listener
+            this.listenTo( this.model, "change:codigo_promocion", this.render );
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function() {
+
+            var attributes = this.model.toJSON();
+            this.$el.html( this.template(attributes) );
+
+            return this;
+        }
     });
 
 })(jQuery, this, this.document);
@@ -41157,7 +41605,6 @@ app || (app = {});
 	app.MarketPlaceCreateProductView = Backbone.View.extend({
 
 		el: '#create-product-marketplace',
-        templateEntity: _.template( ($('#selector-entity-tpl').html() || '') ),
 		template: _.template( ($('#marketplace-create-product-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-product-create-tpl').html() || '') ),
 		events:{
@@ -41281,11 +41728,13 @@ app || (app = {});
 			this.setImgUploaderCrop();
 			this.ready();
 
+            this.$unitsProduct = this.$('.ui-spinner');
             this.$btnCallModal = this.$('#btn-modal-base-create-entity');
             this.$choiceEntitiesProduct = this.$('.choice-entities-product');
             this.$choiceModalityProduct = this.$('.choice-modality-product');
 
             this.$btnCallModal.addClass('disabled');
+            this.$unitsProduct.toggleClass('disabled', true);
             this.$choiceEntitiesProduct.toggleClass('disabled', true);
             this.$choiceModalityProduct.toggleClass('disabled', true);
 		},
@@ -41647,6 +42096,11 @@ app || (app = {});
             if(selector == window._tp.classProduct['service']){
                 this.$('.choice-modality-product').toggleClass('disabled', false);
                 this.$modality.attr('required', 'required');
+
+                this.$("input[name='cantidad_producto']").val('0');
+                this.$('#cantidad_producto').val('0');
+                this.$unitsProduct.toggleClass('disabled', true);
+                this.$unitsProduct.removeAttr('required');
             }else{
                 this.$modality.val(0);
 				this.$modality.trigger('change');
@@ -41655,6 +42109,9 @@ app || (app = {});
     			if( this.$modality.hasClass('initialized') ) {
                     this.$modality.material_select();
                 }
+
+                this.$unitsProduct.toggleClass('disabled', false);
+                this.$unitsProduct.attr('required', 'required');
 
                 this.$('.choice-modality-product').toggleClass('disabled', true);
                 this.$modality.removeAttr('required');
@@ -41678,16 +42135,16 @@ app || (app = {});
 	app.MarketPlaceCreatePromotionView = Backbone.View.extend({
 
 		el: '#create-promotion-marketplace',
-        // templateEntity: _.template( ($('#selector-entity-tpl').html() || '') ),
 		template: _.template( ($('#marketplace-create-promotion-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-promotion-create-tpl').html() || '') ),
 		events:{
-            // 'change #type_owner': 'onChangeType',
-			// 'submit #form-create-product': 'onStore',
-            // 'change #seg_codigo_usuario': 'onCreateEntity',
-			// 'click #change-image-promotion': 'onChangeImage',
-            // 'change #codigo_clase_producto': 'onModality'
+            'change #tipo_promocion': 'onProduct',
+			'submit #form-create-promotion': 'onStore',
+			'click #change-image-promotion': 'onChangeImage'
 		},
+        parameters: {
+            update: ''
+        },
 
 		/**
 		* Constructor Method
@@ -41695,13 +42152,7 @@ app || (app = {});
 		initialize : function() {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
-			//Init Attributes
-            // this.project = new app.ProjectModel();
-            // this.programModel = new app.CallModel();
-			this.model = new app.PromotionModel();
-			// this.gallery = new app.AttachmentList();
-
-			this.$modalImageCrop = $('#modal-image-product');
+			this.$modalImageCrop = $('#modal-image-promotion');
             this.$modalCreateEntity = $('#modal-base-material');
 
 			this.configAlert = {
@@ -41724,9 +42175,9 @@ app || (app = {});
 			});
 
 			//Events Listener
+            this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'change:codigo_promocion', this.fetchOne );
             this.listenTo( this.model, 'change:imagen_promocion', this.renderMainImage );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
@@ -41736,20 +42187,22 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
+            var attributes = {};
 
-            var _this = this,
-                attributes = {};
+            // if(_.isUndefined(this.model)){
+            //     this.model = new app.PromotionModel();
+            // }
+
+            // if(this.parameters.update){
+                attributes = this.model.toJSON();
+            // }
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
             this.$formCreate = $('#form-create-promotion');
-            this.$selectorEntity = this.$('#selector-entity');
-            this.$ownerEntity = this.$('#seg_codigo_usuario');
-            this.$modality = this.$('#modalidad_prestacion_servicio');
 
 			this.renderMainImage();
-            this.referenceViews();
 		},
 
 		/**
@@ -41767,13 +42220,17 @@ app || (app = {});
 			this.setImgUploaderCrop();
 			this.ready();
 
-            this.$btnCallModal = this.$('#btn-modal-base-create-entity');
-            this.$choiceEntitiesProduct = this.$('.choice-entities-product');
-            this.$choiceModalityProduct = this.$('.choice-modality-product');
+            this.$activeProduct = this.$('.choice-product');
+            this.$selectProduct = this.$('#codigo_producto');
+            this.$discountRateProduct = this.$('#porcentaje_descuento_promocion');
 
-            this.$btnCallModal.addClass('disabled');
-            this.$choiceEntitiesProduct.toggleClass('disabled', true);
-            this.$choiceModalityProduct.toggleClass('disabled', true);
+            if( !_.isNull(this.model.get('tipo_promocion')) ){
+                this.onValProduct(this.model.get('tipo_promocion'));
+            }else{
+                this.$activeProduct.toggleClass('disabled', true);
+                this.$discountRateProduct.toggleClass('disabled', true);
+            }
+
 		},
 
 		/**
@@ -41814,37 +42271,17 @@ app || (app = {});
             }
 		},
 
-        /**
-        *  Reference to view
-        */
-        referenceViews: function () {
-
-            // entity apply program view
-			this.applyEntityView = new app.ApplyEntityProgramView({
-				el: this.$el,
-				model: this.entityModel,
-				parameters: _.extend({
-                    step: '',
-                    url_convocatoria: '',
-                    applyProgramView: this,
-                    programModel: this.programModel,
-                    select: this.$ownerEntity
-                })
-			});
-        },
-
 		/**
-		* fetch category of the foro theme and reload on collection view
-		* @param Object forumModel model instance
+		* @param Object promotionModel model instance
 		* @param Object options object hash
 		*/
-		fetchOne: function (MarketPlaceModel) {
+		fetchOne: function (promotionModel) {
 
 			if (this.model.changed.codigo_promocion === undefined){
                 return;
             }
 
-			app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.show', { promocion: this.model.get('codigo_promocion') }), {trigger: true});
+			app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.edit', { promocion: promotionModel.get('codigo_promocion') }), {trigger: true});
 		},
 
 		/**
@@ -41854,6 +42291,17 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson( e.target );
+
+            if(_.isEmpty(data.imagen_promocion)){
+    			var config = {
+    				'text': 'Se debe cargar una imagen',
+    				'type': 'alert'
+    			};
+    			_.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+                return;
+            }
 
 			this.model.save( data, {patch:true, wait:true} );
 		},
@@ -41899,14 +42347,16 @@ app || (app = {});
 				'direct': false,
 				'callback': (function (conf, re, $formReset) {
 					return function () {
+                        if( re.success !== undefined ) {
+                            window.Misc.showAlertBox( conf );
+    						if( re.success ){
+                                $formReset[0].reset()
+                                $formReset.find('.chosen-select')
+                                .trigger("chosen:updated");
 
-						window.Misc.showAlertBox( conf );
-						if( re.success ){
-
-							$formReset[0].reset()
-							$formReset.find('.chosen-select')
-									  .trigger("chosen:updated");
-						}
+                                app.AppRouter.navigate( Route.route( 'marketplace.ventas.promocion.index'), {trigger: true} );
+    						}
+                        }
 					}
 				})(this.configAlert, resp, this.$formCreate)
 			});
@@ -41932,16 +42382,16 @@ app || (app = {});
 			var _this = this;
 
 			this.$el.imageUploaderCrop({
-				formCrop: $('#form-product-crop'),
-				imgCrop: $('#image-product-tocrop'),
-				previewImg: $('#product-preview-tocrop'),
-				uploaderImg: $('#uploader-image-product'),
+				formCrop: $('#form-promotion-crop'),
+				imgCrop: $('#image-promotion-tocrop'),
+				previewImg: $('#promotion-preview-tocrop'),
+				uploaderImg: $('#uploader-image-promotion'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 646 * 4,
-					maxHeightImg : 374 * 4,
-					minWidthImg : 646,
-					minHeightImg : 374
+					maxWidthImg : 1180 * 4,
+					maxHeightImg : 320 * 4,
+					minWidthImg : 1180,
+					minHeightImg : 320
 				},
 				uploadding: {
 					inputName: 'file',
@@ -41958,7 +42408,7 @@ app || (app = {});
 					endpoint: document.url + Route.route('file.crop'),
 					params: {}
 				},
-				extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-product')],
+				extraDropzones: [$('#image-crop-promotion')],
 				// Events handlers
 				callbacks: {
 					onLoadImg: function ($uploaderImg, id, name) {
@@ -42015,7 +42465,7 @@ app || (app = {});
 
 						if( resp.success !== undefined ) {
 							if( resp.success ){
-								_this.model.set('imagen_producto', resp.file_path);
+								_this.model.set('imagen_promocion', resp.file_path);
 
 								_this.$modalImageCrop.foundation('reveal', 'close');
 							}else{
@@ -42055,8 +42505,9 @@ app || (app = {});
 		*/
 		onChangeImage: function (e) {
 
-			if( e !== undefined )
-				e.preventDefault();
+			if( e !== undefined ){
+                e.preventDefault();
+            }
 
 			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
 			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
@@ -42068,11 +42519,8 @@ app || (app = {});
 		* handler event with avatar modal is opened
 		*/
 		openModalImg: function (e) {
-
-			var _this = this;
-
 			if( this.$el.data('imageUploaderCrop') !== undefined ){
-                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_promocion'));
             }
 		},
 
@@ -42100,52 +42548,39 @@ app || (app = {});
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
 		},
 
-        /**
-        * Render
-        */
-        onChangeType: function (e) {
+        onProduct: function (e) {
             e.preventDefault();
             var selector = $(e.currentTarget).val();
 
-            if(selector == 1){
-				this.$ownerEntity.val(0);
-				this.$ownerEntity.trigger('change');
-
-    			// reload select materialize
-    			if( this.$ownerEntity.hasClass('initialized') ) {
-                    this.$ownerEntity.material_select();
-                }
-
-                this.$('.choice-entities-product').toggleClass('disabled', true);
-                this.$ownerEntity.removeAttr('required');
-                this.$btnCallModal.addClass('disabled');
-            }
-
-            if(selector == 2){
-                this.$('.choice-entities-product').toggleClass('disabled', false);
-                this.$ownerEntity.attr('required', 'required');
-                this.$btnCallModal.removeClass('disabled');
-            }
+            this.onValProduct(selector);
         },
 
-        onModality: function (e) {
-            e.preventDefault();
-            var selector = $(e.currentTarget).val();
+        onValProduct: function (selector) {
+            if(selector == window._tp.getTypePromo['promotion']){
+                // active
+                this.$activeProduct.toggleClass('disabled', false);
+                this.$discountRateProduct.toggleClass('disabled', false);
 
-            if(selector == window._tp.classProduct['service']){
-                this.$('.choice-modality-product').toggleClass('disabled', false);
-                this.$modality.attr('required', 'required');
+                // is required
+                this.$selectProduct.attr('required', 'required');
+                this.$discountRateProduct.attr('required', 'required');
             }else{
-                this.$modality.val(0);
-				this.$modality.trigger('change');
+                // clear data
+                this.$discountRateProduct.val('0');
+                this.$selectProduct.val(null).trigger('change');
+
+                // remove attr required
+                this.$selectProduct.removeAttr('required');
+                this.$discountRateProduct.removeAttr('required');
+
+                // inactive
+                this.$activeProduct.toggleClass('disabled', true);
+                this.$discountRateProduct.toggleClass('disabled', true);
 
                 // reload select materialize
-    			if( this.$modality.hasClass('initialized') ) {
-                    this.$modality.material_select();
+                if( this.$selectProduct.hasClass('initialized') ) {
+                    this.$selectProduct.material_select();
                 }
-
-                this.$('.choice-modality-product').toggleClass('disabled', true);
-                this.$modality.removeAttr('required');
             }
         }
    });
@@ -55195,6 +55630,8 @@ app || (app = {});
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/ventas/promocion/create': 'getMarketPlaceCreatePromotion',
+            'marketplace/ventas/promocion/:promocion/edit': 'getMarketPlaceEditPromotion',
+            'marketplace/ventas/promocion(/)(?*queryString)': 'getMarketPlacePromotions',
             'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
@@ -55955,6 +56392,22 @@ app || (app = {});
         },
 
         /**
+        * get my marketplace promotions
+        */
+        getMarketPlacePromotions: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myPromotions',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
         * show create form seller promotion marketplace
         */
         getMarketPlaceCreatePromotion: function () {
@@ -55962,6 +56415,21 @@ app || (app = {});
                 tab: 'createPromotion',
                 action: '',
                 dataFilter: {v:'list'}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show edit form promotion marketplace
+        */
+        getMarketPlaceEditPromotion: function (promotion) {
+            var parameters = {
+                tab: 'createPromotion',
+                action: '',
+                dataFilter: {promotion: promotion}
             };
 
             // Render view marketplace base

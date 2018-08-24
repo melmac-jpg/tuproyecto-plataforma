@@ -27,6 +27,7 @@ class ProductoController extends Controller {
 
         $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
+
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -35,14 +36,17 @@ class ProductoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
-			if(Request::has('list')){
+			if(Request::has('user')){
+				return Response::json(Producto::productsByUser());
+			}
+
+			if(Request::has('list') || Request::has('dataId')){
 				return Response::json(Producto::productsList());
 			}
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -73,6 +77,14 @@ class ProductoController extends Controller {
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
+				if(Input::has('seg_codigo_usuario') && Input::get('seg_codigo_usuario')){
+					// Decrypt src-params
+					list($seg_codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('seg_codigo_usuario'));
+					if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
+						abort(403);
+					}
+				}
+
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
 
@@ -80,7 +92,7 @@ class ProductoController extends Controller {
 	        	try {
 					// Product
 					$product->fill($data);
-					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') == 1 ? Auth::user()->codigo_usuario : Input::get('seg_codigo_usuario');
+					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') ? Auth::user()->codigo_usuario : $seg_codigo_usuario;
 
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
