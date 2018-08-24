@@ -83,7 +83,7 @@
 							<h3 class="title-medium about-title block-vpadding-bottom">¿Qué es Aldea?</h3>
 							<p class="text-paragraph-normal">ALDEA es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso de convocatoria que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
 							<p class="text-paragraph-normal subscribe-text">Para inscribirte en nuestra convocatoria <a href="http://aldeainnpulsa.com/register" target="_blank">haz clic aquí</a></p>
-							<p class="text-paragraph-normal subscribe-text">Consulta todas las condiciones y requisitos del programa <a class="about-link" href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">aquí.</a></p>
+							<p class="text-paragraph-normal subscribe-text">Consulta todas las condiciones y requisitos del programa <a class="about-link" href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/documents/innpulsa/Adenda+2+-+Aldea+300518.pdf" target="_blank">aquí.</a></p>
 						</div>
 					</div>
 				</div>
