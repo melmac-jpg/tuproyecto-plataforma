@@ -61,6 +61,7 @@ class PromocionController extends Controller
 					$promotion->fill($data);
 					$promotion->codigo_estado = Estado::getState('pending');
 					$promotion->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$promotion->fecha_creacion_promocion = date("Y-m-d H:i:s");
 		   			$promotion->save();
 
 					$message = 'El anuncio se ha creado correctamente.';

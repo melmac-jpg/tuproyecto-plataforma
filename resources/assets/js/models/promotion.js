@@ -1,6 +1,6 @@
 /**
 * Class PromotionModel of Backbone Model
-* @author TuProyecto || Desarrolladora : @dortegon
+* @author TuProyecto || Desarrollador : @dortegon
 * @link http://TuProyecto.com
 */
 

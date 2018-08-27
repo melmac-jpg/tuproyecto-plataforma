@@ -35,7 +35,7 @@ class Promocion extends Model
 		switch ($typePromo) {
 			case 'promotion': return 1;
 			case 'advertisement': return 2;
-			default: return 'Not type user identified';
+			default: return 'Not type promotion identified';
 		}
 	}
 
@@ -89,7 +89,7 @@ class Promocion extends Model
 		});
 
 		if(!isset($filters['type'])){
-			// $query->where('promocion.codigo_estado', Estado::getState('active'));
+			$query->where('promocion.codigo_estado', Estado::getState('active'));
 		}
 
 		if(isset($filters['type']) && $filters['type'] == 'owner'){
