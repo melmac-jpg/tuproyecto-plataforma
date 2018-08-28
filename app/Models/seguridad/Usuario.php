@@ -120,8 +120,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			{
 				$query = self::query();
 				$query->join('core.usuario_institucion', function($join) use ($institution) {
-				$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-					->where('usuario_institucion.codigo_institucion', '=', $institution->codigo_institucion);
+					$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+						->where('usuario_institucion.codigo_institucion', '=', $institution->codigo_institucion);
 				});
 				$query->where('usuario.identificacion_usuario', $data['identificacion_usuario']);
 				$query->where('usuario.tipo_identificacion_usuario', $data['tipo_identificacion_usuario']);
