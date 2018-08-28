@@ -119,6 +119,9 @@
 																	Ajustes
 																</a>
 															</li>
+															<li>
+																Último ingreso: <%- ultimo_ingreso_usuario %>
+															</li>
 														<% } %>
 													@endif
 												</ul>
