@@ -82,7 +82,7 @@
 
 				.item-stage-box {
 					position: relative;
-					padding: rem-calc(15 0);
+					padding: rem-calc(15 10);
 					background-color: $white;
 					@include box-shadow($box-shadow-item);
 					@include border-radius($global-radius);
@@ -95,6 +95,16 @@
 						color: $aluminum;
 						padding: 0;
 						margin-bottom: rem-calc(10);
+						white-space: normal;
+						font-size: rem-calc(18);
+
+						@media #{$mobile-only}, #{$small-only} {
+							margin-top: rem-calc(15);
+						}
+
+						@media #{$tablet-up} {
+							height: 50px;
+						}
 					}
 
 					.stage-title {
@@ -104,6 +114,10 @@
 						font-size: rem-calc(13);
 						font-weight: 100;
 						margin-bottom: rem-calc(10);
+					}
+
+					.icon-circle {
+						background-color: transparent;
 					}
 
 					&:hover {

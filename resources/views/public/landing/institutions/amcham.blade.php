@@ -171,30 +171,16 @@
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-2 tablet-block-grid-3 medium-block-grid-5 partners-list">
 				<li>
-					<a href="http://www2.trabajo.gob.pe" title="Ministerio de Trabajo y Promoción del Empleo del Perú" target="_blank">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/peru-min-trabajo.png" alt="Ministerio de Trabajo y Promoción del Empleo del Perú">
-					</a>
-				</li>
-				<li>
 					<a href="https://www.embassyofperu.org" title="Embassy of Peru in the USA" target="_blank">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/peru-logo.png" alt="Embassy of Peru in the USA">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/creame-logo.png" alt="Embassy of Peru in the USA">
 					</a>
 				</li>
 				<li>
-					<a href="http://www.aaccla.org" title="Association of American Chambers of Commerce in Latin America and the Caribbean" target="_blank">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/aaccla-logo.png" alt="Association of American Chambers of Commerce in Latin America and the Caribbean">
+					<a href="http://www2.trabajo.gob.pe" title="Ministerio de Trabajo y Promoción del Empleo del Perú" target="_blank">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/area-metropolitana-valle-aburra-logo.png" alt="Ministerio de Trabajo y Promoción del Empleo del Perú">
 					</a>
 				</li>
-				<li>
-					<a href="https://www.uschamber.com" title="U.S. Chamber of Commerce" target="_blank">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/us-commerce-logo.png" alt="U.S. Chamber of Commerce">
-					</a>
-				</li>
-				<li>
-					<a href="https://pe.usembassy.gov/es" title="Embajada de Estados Unidos en Perú" target="_blank">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/usa-department-state-logo.png" alt="Embajada de Estados Unidos en Perú">
-					</a>
-				</li>
+
 			</ul>
 		</div>
 	</div>

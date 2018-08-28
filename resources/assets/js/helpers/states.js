@@ -81,7 +81,17 @@
             typeEvent: {
                 'mentoring': 1,
                 'call': 2,
-                'meeting': 3
+                'meeting': 3,
+                'conference': 4,
+                'diplomat': 5,
+                'festival': 6,
+                'forum': 7,
+                'networking': 8,
+                'seminary': 9,
+                'workshop': 10,
+                'symposium': 11,
+                'webinar': 12,
+                'program': 13
             },
 
             thumbs: {
@@ -328,6 +338,11 @@
 
             getTypeSpecialty: {
                 'other': 16
+            },
+
+            getTypePromo: {
+                promotion: 1,
+                advertisement: 2
             },
 
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"

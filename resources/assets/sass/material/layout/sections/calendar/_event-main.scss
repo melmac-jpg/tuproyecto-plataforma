@@ -1,8 +1,6 @@
 // Styles for events main
 //-------------------------
 %events-main {
-	@include margin-item-top;
-
 	.date-event {
 		text-transform: capitalize;
 	}

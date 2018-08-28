@@ -56,7 +56,6 @@ app || (app = {});
 
             $( window ).off("scroll");
 
-            // console.log( 'parameters ',this.parameters );
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);
             }

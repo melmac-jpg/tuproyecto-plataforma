@@ -42,6 +42,9 @@ app || (app = {});
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
+            'marketplace/ventas/promocion/create': 'getMarketPlaceCreatePromotion',
+            'marketplace/ventas/promocion/:promocion/edit': 'getMarketPlaceEditPromotion',
+            'marketplace/ventas/promocion(/)(?*queryString)': 'getMarketPlacePromotions',
             'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
@@ -180,7 +183,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.20|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.4|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -802,6 +805,52 @@ app || (app = {});
         },
 
         /**
+        * get my marketplace promotions
+        */
+        getMarketPlacePromotions: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myPromotions',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show create form seller promotion marketplace
+        */
+        getMarketPlaceCreatePromotion: function () {
+            var parameters = {
+                tab: 'createPromotion',
+                action: '',
+                dataFilter: {v:'list'}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show edit form promotion marketplace
+        */
+        getMarketPlaceEditPromotion: function (promotion) {
+            var parameters = {
+                tab: 'createPromotion',
+                action: '',
+                dataFilter: {promotion: promotion}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
         * show create form product marketplace
         */
         getMarketPlaceCreateProduct: function () {
@@ -1039,7 +1088,9 @@ app || (app = {});
                 this.eventView.undelegateEvents();
             }
 
-            this.eventView = new app.EventView( { model: this.eventModel} );
+            this.eventView = new app.EventView({
+                model: this.eventModel
+            });
             this.eventModel.fetch();
         },
 
