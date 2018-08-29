@@ -24,10 +24,10 @@
 		}
 
 		.banner-content-main {
-			padding-top: rem-calc(60);
+			// padding-top: rem-calc(60);
 
 			@media #{$mobile-only} {
-				padding-top: 100px;
+				padding-top: 40px;
 			}
 
 			.banner-content {
@@ -41,6 +41,12 @@
 
 				@media #{$xlarge-up}{
 					margin-top: rem-calc(76);
+				}
+
+				.temporal-logo {
+					width: 140px;
+			    height: auto;
+			    margin-bottom: 40px;
 				}
 
 				.copo-emprendimiento-about-video {
@@ -57,7 +63,7 @@
 					font-size: rem-calc(28);
 					padding-bottom: rem-calc(20);
 					margin-bottom: rem-calc(20);
-					text-align: center;
+					// text-align: center;
 					color: $white;
 					position: relative;
 
@@ -75,7 +81,7 @@
 
 				@media #{$tablet-up} {
 					.banner-title-1, .banner-title-2 {
-						text-align: left;
+						// text-align: left;
 
 						&:after {
 							left: 0;
@@ -123,7 +129,7 @@
 						font-size: rem-calc(18);
 						line-height: 1.5;
 						margin-bottom: 20px;
-						text-align: center;
+						// text-align: center;
 					}
 				}
 			}

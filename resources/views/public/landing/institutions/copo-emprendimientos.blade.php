@@ -3,7 +3,7 @@
 
 
 <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
-	<header id="copo-emprendimiento-header-land" class="fixed header">
+	{{-- <header id="copo-emprendimiento-header-land" class="fixed header">
 		<div class="contain-top-bar sticky-top-menu">
 			<nav class="top-bar" data-topbar role="navigation">
 			  	<ul class="title-area">
@@ -49,7 +49,7 @@
 			</nav>
 		</div>
 	</header>
-
+ --}}
 
 	{{-- banner --}}
 	<section id="copo-emprendimiento-banner">
@@ -57,10 +57,10 @@
 		<div class="banner-content-main">
 			<div class="row">
 				<div class="mobile-12 small-6 medium-5 medium-offset-1 large-offset-0 large-6 columns end">
-					<div class="banner-content">
+					<div class="banner-content mobile-only-text-center small-only-text-center">
+						<img class="temporal-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
 						<h2 class="banner-title-1">¡Adiós a la gestión desarticulada!</h2>
 						<p class="banner-title-2">Copo software es una plataforma diseñada para impulsar, acompañar y fortalecer las iniciativas de emprendimiento, innovación y desarrollo empresarial de tu compañía.</p>
-
 						<div class="flex-video widescreen copo-emprendimiento-about-video radius ">
 							<iframe width="560" height="315" src="https://www.youtube.com/embed/o6UfXHMDEns" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 						</div>
@@ -72,13 +72,13 @@
 	</section>
 
 
-	<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+	<div id="main-land" class="main-section">
 
 		<section id="copo-emprendimiento-form">
 			<div class="row">
 				<div class="small-12 columns">
-					<h3 class="form-title">¡Empieza ahora!</h3>
-					<p class="">Regístrate para obtener tu versión de prueba</p>
+					<h2 class="form-title">¡Empieza ahora!</h2>
+					<p class="form-subtitle">Regístrate para obtener tu versión de prueba</p>
 				</div>
 			</div>
 			<form id="copo-form">
@@ -129,15 +129,15 @@
 		<section id="copo-emprendimiento-tools">
 			<div class="row">
 				<div class="small-12 text-center columns">
-					<a href="" class="button round our-tools-button large">Conoce más de nuestras herramientas</a>
+					<a href="#tools-conv-title" data-magellan-destination="tools-conv-title" class="button round our-tools-button large">Conoce más de nuestras herramientas</a>
 				</div>
 			</div>
 
-			<div id="tools-convocation" class="">
+			<div id="tools-convocation">
 				<div class="row">
 					<div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
 						<div class="tools-content-box">
-							<h4 class="tools-title">En busca de los mejores talentos</h4>
+							<h4 id="tools-conv-title" class="tools-title" data-magellan-arrival="tools-conv-title">En busca de los mejores talentos</h4>
 							<p class="tools-head-text">Ofrece experiencias, conocimiento y oportunidades para los emprendedores y empresarios a través de convocatorias y programas de crecimiento.</p>
 							<ul class="collapsible no-bullet">
 							    <li class="collapsible-list-item active">
@@ -312,31 +312,25 @@
 				<div class="row">
 					<div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
 						<div class="marketplace-content-box">
-							<h4 class="tools-title">Promueve la formación virtual<br><span>Crecer a partir del conocimiento</span></h4>
-							<p class="tools-head-text">Vender es una de los tareas más difíciles para los emprendedores, conecta comercialmente a socios, usuarios y aliados por medio de tu marketplace.</p>
+							<h4 class="tools-title">Promueve la formación virtual<br><span>¡Crecer a partir del conocimiento!</span></h4>
+							<p class="tools-head-text">La formación empresarial es una de las claves para reducir las tasas de mortalidad de las empresas y generar un impacto positivo en las ideas de negocio proyectos y empresas.</p>
 							<ul class="collapsible no-bullet">
 							    <li class="collapsible-list-item active">
 								    <div class="collapsible-header active">Impulsa el auto-aprendizaje<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Tu red de empresas en un solo click.</span>
+								    	<span>Crea tu propia biblioteca de cursos virtuales.</span>
 								    </div>
 							    </li>
 							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Siempre en contacto<i class="right mdi mdi-chevron-down"></i></div>
+								    <div class="collapsible-header">Incentiva el aprendizaje colectivo<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Lleva la trazabilidad de los acuerdos de compra y venta entre usuarios.</span>
+								    	<span>Programa charlas en vivo para que líderes y expertos de tu ecosistema compartan sus conocimientos y experiencias a tus emprendedores y empresarios.</span>
 								    </div>
 							    </li>
 							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Tus propias reglas<i class="right mdi mdi-chevron-down"></i></div>
+								    <div class="collapsible-header">La conversación fomenta el aprendizaje<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Evalúa y aprueba la publicación de los productos y servicios.</span>
-								    </div>
-							    </li>
-							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Búsqueda instantánea<i class="right mdi mdi-chevron-down"></i></div>
-								    <div class="collapsible-body">
-								    	<span>Los servicios de tu catálogo organizados por filtros para mejorar la experiencia de usuario.</span>
+								    	<span>Las interacciones en torno al aprendizaje, responde a comentarios y consultas de tus usuarios en una sola vista.</span>
 								    </div>
 							    </li>
 							</ul>
@@ -445,7 +439,7 @@
 				<div class="small-12 columns">
 
 
-					<div class="slick-copo-emprendimiento-news block-vpadding-both">
+					<div class="slick-copo-emprendimiento-news">
 
 						<div class="news-slick-item wrap-img-slider">
 							<div class="row">
@@ -549,45 +543,81 @@
 			    	</div>
 			    </div>
 			</div>
-			<div class="row">
-		        <div class="medium-12 tablet-8 tablet-centered medium-8 xlarge-12 columns block-vpadding-both">
-		           <h2 class="management-bottom-title text-center">Mantén el control y mide tus resultados</h2>
-		           <p class="text-center">La plataforma integra un módulo de administrador para el seguimiento de cada uno de tus procesos, análisis y generación de informes. Administra y delega responsabilidades a tu equipo de trabajo limitando el acceso a la información por medio de roles personalizados.</p>
-		        </div>
-		    </div>
+			<div class="management-bottom-section">
+				<div class="row">
+			        <div class="medium-12 tablet-8 tablet-centered medium-8 xlarge-12 columns block-vpadding-both">
+						<div class="management-bottom-content text-center">
+			        		<img class="management-bottom-icon" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/management/management-bottom-section-icon.svg" alt="">
+				           	<h4 class="management-bottom-title text-center">Mantén el control y mide tus resultados</h4>
+				           	<p class="management-bottom-subtitle text-center paragraph-hpadding-both">La plataforma integra un módulo de administrador para el seguimiento de cada uno de tus procesos, análisis y generación de informes. Administra y delega responsabilidades a tu equipo de trabajo limitando el acceso a la información por medio de roles personalizados.</p>
+				        </div>
+			        </div>
+			    </div>
+			</div>
 		</section>
 
 		{{-- partners --}}
-		@if(isset($partners) && count($partners) > 0)
-			<section id="partners-land" class="section-land partners-logos copo-partners">
-				<div class="block-vpadding-bottom">
-					<div class="row">
-						<div class="small-12 columns">
-							<h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Empresas que han confiado en nosotros</h2>
-						</div>
-					</div>
-					<div class="row">
-						<div class="small-12 columns">
-							<ul class="list-partners">
-								@if(isset($partners))
-									@foreach ($partners as $partner)
-										<li>
-											@if($partner->url_aliado)
-												<a href="{{{ $partner->url_aliado }}}" title="{{{ $partner->nombre_aliado }}}" target="_blank">
-													{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-												</a>
-											@else
-												{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-											@endif
-										</li>
-									@endforeach
-								@endif
-							</ul>
-						</div>
-					</div>
+		<section id="copo-emprendimiento-partners" class="block-vpadding-both">
+
+			<div class="row">
+				<div class="small-12 columns">
+					<h3 class="section-title text-center block-vpadding-top">Contamos con más de cinco años de experiencia fortaleciendo las iniciativas de emprendimiento en Colombia.</h3>
+					 <p class="text-center partners-subtitle">Estas compañías han confiado en nosotros</p>
 				</div>
-			</section>
-		@endif
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="slick-copo-emprendimiento-partners block-vpadding-both">
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/innpulsa-logo.png" alt="">
+						</div>
+
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/coomeva-logo.png" alt="">
+						</div>
+
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/terpel-logo.png" alt="">
+						</div>
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/creame-logo.png" alt="">
+						</div>
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/santiagodecali-logo.png" alt="">
+						</div>
+
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/fundacionbavaria-logo.png" alt="">
+						</div>
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/rnai-fundacionbavaria-logo.png" alt="">
+						</div>
+
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/lafayette-logo.png" alt="">
+						</div>
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/ecopetrol-logo.png" alt="">
+						</div>
+
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/andifuturo-logo.png" alt="">
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
 
 		{{-- contact --}}
 		<section id="copo-emprendimiento-contact">
