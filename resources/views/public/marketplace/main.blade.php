@@ -146,13 +146,16 @@
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
 							</li>
-							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
-							</li>
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
 							</li>
 							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
+								<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+								</li>
+								<li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Mis Promociones</a>
+								</li>
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
 										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
@@ -186,6 +189,18 @@
 						</div>
 
 						<div class="fx-col-content">
+							{{-- marketplace promotions --}}
+							<div class="row">
+								<div class="small-12 columns">
+									<div id="content-marketplace-promotions-list" class="content-data-list content-marketplace-promotions-list h-hollow-bottom">
+										@include('public.noresults', ['message' => 'No hay promociones'])
+										<ul id='marketplace-product-promotions-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
+											<!-- Render marketplace promotions list -->
+										</ul>
+									</div>
+								</div>
+							</div>
+
 							{{-- marketplace trending --}}
 							@if( App\RegistroSesion::institution()->lista_favoritos_marketplace )
 								<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
@@ -329,6 +344,34 @@
 														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
+														</ul>
+													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+												</section>
+												<section class="content <%- $.inArray(tab,['myPromotions']) != -1 ? 'active' : '' %>" id="my-promotions">
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+													<div class="content-data-list">
+														@include('public.noresults', ['message' => 'No tienes promociones.'])
+														<ul id='my-promotions-list' class="mobile-block-grid-1 small-block-grid-2 browse-list-mask list-my-promotions">
+															<!-- Render promotions list -->
 														</ul>
 													</div>
 													<ul class="inline-list-grid no-bullet align-center">
@@ -497,6 +540,23 @@
 							</ul>
 						</div>
 					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- item promotions list --}}
+	<script type="text/template" id="promotions-product-item-list-tpl">
+		<div style="position:relative;height:100%" class="clearfix">
+			<div class="item-wrap-list radius">
+				<div class="top-item-list no-border">
+					<% if(promo){ %>
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+					<% }else{ %>
+						<a href="<%- Route.route('marketplace.index', {user: codigo_usuario}) %>">
+					<% } %>
+							<img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
+						</a>
 				</div>
 			</div>
 		</div>
@@ -852,7 +912,7 @@
 
 	{{-- Image main promotion create template --}}
 	<script type="text/template" id="main-image-promotion-create-tpl">
-		<img src="<%- imagen_promocion %>" alt="<%- nombre_promocion %>" title="<%- nombre_promocion %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<img src="<%- imagen_promocion %>" alt="" title="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_promotion_image') }}') this.src = '{{ config('tuproyecto.no_promotion_image') }}';">
 		<button id="change-image-promotion" class="edit-photo change-photo small">
 			<div class="edit-photo-content">
 				<i class="mdi mdi-camera mdi-24 vcenter"></i>
@@ -1207,6 +1267,18 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</script>
+
+
+		{{-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// --}}
+
+		{{-- My promotions list item --}}
+		<script type="text/template" id="my-promotions-item-list-tpl">
+			<div class="clearfix user-promotion-item radius-tablet-up">
+				<a href="<%= Route.route('marketplace.ventas.promocion.edit', {'promocion': codigo_promocion}) %>" class="item-thumb radius">
+					<img src="<%- imagen_promocion %>" alt="" title="" class="">
+				</a>
 			</div>
 		</script>
 

@@ -40,7 +40,7 @@
 													<span class="user-location-middot">&bull;</span>
 
 													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-													<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
+													<i class="mdi mdi-map-marker mdi-16 vcenter gray-light-text"></i>
 														<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
 													<% } %>
 													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
@@ -91,7 +91,7 @@
 												<% } %>
 											@endif
 
-											<div id="user-socials-container" class="">
+											<div id="user-socials-container">
 												<ul class="socials-user-profile">
 													<li>
 														<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
@@ -123,6 +123,13 @@
 													@endif
 												</ul>
 											</div>
+											@if (Auth::check())
+												<% if(owner) { %>
+													<div class="user-last-login">
+														<span>Último ingreso: <b class="inst-color-secondary"><%- window.moment(ultimo_ingreso_usuario).format("dddd D [de] MMMM, YYYY [a las] LT a") %></b></span>
+													</div>
+												<% } %>
+											@endif
 										</div>
 									</div>
 								</div>

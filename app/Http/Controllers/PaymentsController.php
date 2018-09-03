@@ -162,6 +162,7 @@ class PaymentsController extends Controller
 		$advantages = BeneficioPlan::getAdvantages();
 		$plans = Plan::getPlans();
 
+		// dd($advantages, $plans);
 		return view('public.payments.pricing', compact('advantages', 'plans'));
 	}
 }

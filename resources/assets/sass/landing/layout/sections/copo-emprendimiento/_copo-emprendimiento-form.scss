@@ -56,7 +56,7 @@
 			font-weight: 700;
 		}
 
-		#copo-form {
+		#mc-embedded-subscribe-form {
 			.form-copo-input {
 				// padding-left: rem-calc(20);
 				margin-bottom: rem-calc(14);
@@ -138,10 +138,19 @@
 					}
 				}
 
+				[type="checkbox"]:not(:checked) + label {
+					&.legal-label {
+						&:before {
+							border-color: $base;
+							@include border-radius($global-radius);
+						}
+					}
+				}
+
 				.copo-form-button {
+					color: $white;
 					font-weight: 600;
 					padding: rem-calc(12 60);
-					font-size: rem-calc(18);
 					border: 1px solid $white;
 					@include border-radius($global-radius);
 					background-color: $copo-pink; // Old browsers
@@ -153,7 +162,8 @@
 						@include background-image(linear-gradient(top, rgba($copo-pink,0.6) 0%,rgba($copo-purple,0.6) 100%));
 					}
 
-					@media #{$medium-up} {
+					@media #{$large-up} {
+						font-size: rem-calc(18);
 						padding: rem-calc(15 115);
 					}
 				}

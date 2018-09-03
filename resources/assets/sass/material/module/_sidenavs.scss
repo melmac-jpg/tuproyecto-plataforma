@@ -349,6 +349,7 @@
 				&:before {
 					border-color: $gris;
 					@include border-radius($global-radius);
+					margin-top: rem-calc(4);
 				}
 			}
 		}

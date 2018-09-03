@@ -8,8 +8,6 @@ use TuProyecto, Auth, Log, DB, Lang;
 
 use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
 
-use App\Models\Bita\LogActivity;
-
 class UsuarioEventoController extends Controller
 {
 
