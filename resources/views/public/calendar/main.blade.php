@@ -107,7 +107,7 @@
 
 				<div class="mobile-9 tablet-8 medium-9 columns">
 					<div class="content-item-list content-roster-list">
-						<h4 class="title-item-list is-hovered ellipsis">
+						<h4 class="title-item-list ellipsis">
 							<a class="black-text" href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>"><%- window.Misc.maxLen(nombre_evento, 65) %></a>
 						</h4>
 
@@ -132,14 +132,14 @@
 							<ul class="card-user-entry inline-list-grid align-center no-spacing">
 								<li class="has-image">
 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
-										<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 									</a>
 								</li>
-								<li>
+								<li class="card-user-name">
 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
 								</li>
-								<li class="right">
-									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light gutter-right"></i>
+								<li>
+									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light right"></i>
 								</li>
 							</ul>
 						</div>

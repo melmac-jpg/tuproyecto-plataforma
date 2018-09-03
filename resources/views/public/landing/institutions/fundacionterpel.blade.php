@@ -82,6 +82,7 @@
 					<div class="mobile-12 tablet-6 tablet-push-6 columns small-only-text-center mobile-only-text-center">
 						<p class="title-small about-text">Es el movimiento mundial más grande de estudiantes y  profesores que está transformando el mundo con ideas innovadoras para ayudar a los demás. Surgió en la India en el año <span>2006</span> y hoy está presente en más de <span>65 países</span>.</p>
 						<p class="title-small about-text">Gracias a la Fundación Terpel, niños y jóvenes de instituciones educativas oficiales, convencidos del poder que les otorga las palabras <span>¡YO PUEDO!</span> han hecho el cambio en sus comunidades para mejorar el bienestar y ayudar a que Colombia sea un mejor país para todos.</p>
+						<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/pregable-yo-puedo-2018.pdf" target="_blank" class="button small sky-blue radius terpel-download-button"><i class="mdi mdi-download gutter-right v-center"></i>Descargar pdf</a>
 					</div>
 
 					<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
@@ -111,7 +112,7 @@
 								<img class="designforchange-steps-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/program-designforchange/designforchange-program-step1.png">
 							</li>
 							<li>
-								<div class="designforchange-steps-text-box">
+								<div class="designforchange-steps-text-box step-1-box">
 									<span class="dfc-steps-text step-1">Inicia sesión o crea tu cuenta <span>(si no te has registrado)</span></span>
 								</div>
 							</li>

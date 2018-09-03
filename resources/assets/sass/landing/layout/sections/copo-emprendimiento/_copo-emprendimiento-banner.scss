@@ -24,10 +24,10 @@
 		}
 
 		.banner-content-main {
-			padding-top: rem-calc(60);
+			padding-top: 40px;
 
-			@media #{$mobile-only} {
-				padding-top: 100px;
+			@media #{$tablet-up} {
+				padding-top: rem-calc(20);
 			}
 
 			.banner-content {
@@ -39,8 +39,20 @@
 					margin-top: rem-calc(40);
 				}
 
-				@media #{$xlarge-up}{
-					margin-top: rem-calc(76);
+				// @media #{$xlarge-up}{
+				// 	margin-top: rem-calc(76);
+				// }
+
+				.temporal-logo {
+					width: 140px;
+			    height: auto;
+			    margin-bottom: 40px;
+
+			    @media #{$tablet-only} {
+			    	margin-bottom: 20px;
+			    	width: 120px;
+
+			    }
 				}
 
 				.copo-emprendimiento-about-video {
@@ -57,7 +69,7 @@
 					font-size: rem-calc(28);
 					padding-bottom: rem-calc(20);
 					margin-bottom: rem-calc(20);
-					text-align: center;
+					// text-align: center;
 					color: $white;
 					position: relative;
 
@@ -75,7 +87,7 @@
 
 				@media #{$tablet-up} {
 					.banner-title-1, .banner-title-2 {
-						text-align: left;
+						// text-align: left;
 
 						&:after {
 							left: 0;
@@ -84,7 +96,13 @@
 					}
 				}
 
-				@media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+				@media #{$tablet-only} {
+					.banner-title-1 {
+						font-size: rem-calc(21);
+					}
+				}
+
+				@media #{$medium-only}, #{$large-only} {
 					.banner-title-1 {
 						font-size: rem-calc(30);
 					}
@@ -123,7 +141,7 @@
 						font-size: rem-calc(18);
 						line-height: 1.5;
 						margin-bottom: 20px;
-						text-align: center;
+						// text-align: center;
 					}
 				}
 			}

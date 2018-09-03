@@ -21,6 +21,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function() {
+
             // Init Attribute
             this.configAlert = {
                 'wrapper': this.$el,

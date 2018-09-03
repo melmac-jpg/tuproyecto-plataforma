@@ -62,30 +62,23 @@
 							<li class="header-social">
 								<ul class="header-social-list right">
 				    				<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://www.facebook.com/redestuproyecto/" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-facebook"></i>
 						          			</span>
 						          		</a>
 						          	</li>
 						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://twitter.com/tuproyectotweet?lang=es" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-twitter"></i>
 						          			</span>
 						          		</a>
 						          	</li>
 						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-youtube"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-16">
-						          				<i class="mdi mdi-instagram"></i>
 						          			</span>
 						          		</a>
 						          	</li>
@@ -571,23 +564,18 @@
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
 						<ul class="list-social-footer text-small-right text-mobile-center">
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://www.facebook.com/redestuproyecto/" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-facebook"></i>
 								</a>
 							</li>
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-twitter"></i>
 								</a>
 							</li>
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-youtube"></i>
-								</a>
-							</li>
-							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-									<i class="mdi mdi-instagram"></i>
 								</a>
 							</li>
 						</ul>

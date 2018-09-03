@@ -128,6 +128,12 @@
 				@include side-radius(right, 17px);
 				padding: rem-calc(15 15 15 55);
 
+				@media #{$mobile-only} {
+					&.step-1-box {
+						line-height: 1.2;
+					}
+				}
+
 				.dfc-steps-text {
 					font-family: 'ACMESecretAgentBB';
 					font-weight: 700;

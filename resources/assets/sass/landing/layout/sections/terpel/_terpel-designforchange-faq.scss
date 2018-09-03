@@ -10,9 +10,9 @@
 		&.section-land {
 			.title-section-land {
 				color: $terpel-magenta-color;
-				line-height: 60px;
 
 				@media #{$medium-up} {
+					line-height: 60px;
 					font-size: rem-calc(66);
 				}
 			}
