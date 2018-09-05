@@ -713,7 +713,7 @@
 							<p class="copo-contact-subtext white-text">Calle 19 No 4 - 74</p>
 							<p class="copo-contact-subtext white-text">Edificio Coopava Oficina 1602 - Bogotá</p>
 							<p class="copo-contact-subtext white-text">+57 (1) 2435782</p>
-							<p class="copo-contact-subtext white-text">catalinam@tuproyecto.com</p>
+							<p class="copo-contact-subtext white-text">comercial@tuproyecto.com</p>
 						</div>
 					</div>
 				</div>

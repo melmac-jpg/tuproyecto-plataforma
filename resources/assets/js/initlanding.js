@@ -1343,13 +1343,13 @@ var app = app || {};
                     dots: false,
                     slidesToShow: 3,
                     slidesToScroll: 1,
-                    centerMode: true,
+                    centerMode: false,
                     autoplay: false,
                     autoplaySpeed: 6000,
-                    infinite: true,
+                    infinite: false,
                     speed: 500,
                     cssEase: 'ease',
-                    arrows: true,
+                    arrows: false,
                     centerPadding: '0',
                     adaptiveHeight: true,
                     variableWidth: false,
@@ -2525,7 +2525,7 @@ var app = app || {};
 
         "magellan-expedition": {
             destination_threshold: 0,
-            throttle_delay: 50
+            throttle_delay: 0
         }
     });
 

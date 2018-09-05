@@ -1,7 +1,7 @@
 @extends('layout.landing.layout')
 @section('content')
 	<div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
-		<header id="header-land" class="fixed header">
+		<header id="header-land" class="fixed header" data-magellan-expedition>
 			<div class="contain-top-bar sticky-top-menu">
 				<nav class="top-bar" data-topbar role="navigation">
 				  	<ul class="title-area">
@@ -25,11 +25,11 @@
 				    		</li>
 				    		<li class="copo-menu">
 				    			<ul class="copo-menu-list inline-list-grid no-spacing clearfix">
-							      	<li class="item-list active">
+							      	{{-- <li class="item-list">
 							      		<a href="#">Sobre nosotros</a>
-							      	</li>
+							      	</li> --}}
 							      	<li class="has-dropdown item-list">
-							        	<a href="#">Productos</a>
+							        	<a name="productos">Productos</a>
 							        	<ul class="dropdown copo-menu-dropdown">
 								          	{{-- <li>
 								          		<a href="#">SelecTrain</a>
@@ -48,15 +48,15 @@
 								          	</li> --}}
 							        	</ul>
 							      	</li>
-							      	<li class="item-list">
-							      		<a href="#">Soluciones</a>
+							      	<li class="item-list" data-magellan-arrival="main-land">
+							      		<a href="#main-land">Soluciones</a>
 							      	</li>
-							      	<li class="item-list">
-							      		<a href="#">Casos de estudio</a>
+							      	<li class="item-list" data-magellan-arrival="copo-study-cases">
+							      		<a href="#copo-study-cases">Casos de estudio</a>
 							      	</li>
-							      	<li class="item-list">
+							      {{-- 	<li class="item-list">
 							      		<a href="#">Escríbenos</a>
-							      	</li>
+							      	</li> --}}
 						    	</ul>
 				    		</li>
 							<li class="header-social">
@@ -122,6 +122,7 @@
 				</nav>
 			</div>
 		</header>
+
 		{{-- header ends here --}}
 		{{-- Slider --}}
 		<section id="copo-slider">
@@ -132,8 +133,8 @@
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
-									<H1 class="slick-title-1">CREA</H1>
-									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H1 class="slick-title-1"><span class="text-overflow-center">TRANSFORMA</span></H1>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar tus proyectos de TI al nivel que requiere</H5>
 								</div>
 
 							</div>
@@ -146,8 +147,8 @@
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
-									<H1 class="slick-title-1">COMPARTE</H1>
-									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H1 class="slick-title-1"><span class="text-overflow-center">OPTIMIZA</span></H1>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar sus proyectos de TI al nivel que requiere</H5>
 								</div>
 
 							</div>
@@ -160,8 +161,8 @@
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
-									<H1 class="slick-title-1">CREE</H1>
-									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H1 class="slick-title-1"><span class="text-overflow-center">POTENCIALIZA</span></H1>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar sus proyectos de TI al nivel que requiere</H5>
 								</div>
 							</div>
 						</div>
@@ -169,7 +170,7 @@
 				</div>
 			</figure>
 		</section>
-		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+		<div id="main-land" class="main-section" data-stellar-offset-parent="true" data-magellan-destination="main-land">
 			{{-- practice areas --}}
 			<section id="copo-practice-areas" class="section-land">
 				<div class="row">
@@ -180,7 +181,7 @@
 						</div>
 			        </div>
 			    </div>
-				<div class="practice-areas-rows">
+				{{-- <div class="practice-areas-rows">
 				    <div class="row">
 					    <div class="mobile-12 tablet-6 tablet-push-6 columns">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-empleabilidad.png" alt="">
@@ -193,7 +194,7 @@
 							<a target="_blank" href="#" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
 						</div>
 					</div>
-				</div>
+				</div> --}}
 				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
@@ -284,7 +285,6 @@
 						    			<p class="services-text">Diseñamos y desarrollamos espacios digitales basados en la funcionalidad que facilita el uso y manejo de todo tipo de usuario.</p>
 						    		</div>
 					    		</li>
-
 					    		<li class="services-box text-center">
 					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-time.png" alt="">
 					    			<div class="services-inner-box">
@@ -308,93 +308,62 @@
 					<div class="small-12 columns">
 						<div class="content-data-list">
 							<div class="tabs-content slick-carousel-content-testimonial-copo copo-testimonial-content">
-							  	<div id="person-1" class="content active text-center">
+							  	<div id="alejandrolopez" class="content active text-center">
 							  		<div class="small-8 small-centered columns">
-								    	<p class="copo-testimonial-text white-text">"Lorem ipsum dolor sit amet, consectetur adipiscing elit".</p>
+								    	<p class="copo-testimonial-text white-text">"La velocidad con la que se implementa un proyecto de gran escala es el factor más relevante de COPO SOFTWARE, te da la capacidad de ejecutar iniciativas del tamaño que requieras en tiempos muy cortos".</p>
 								    </div>
 							 	</div>
-							  	<div id="person-2" class="content text-center">
+							  	<div id="estebanmancuso" class="content text-center">
 							  		<div class="small-8 small-centered columns">
-								    	<p class="copo-testimonial-text white-text">"Fusce tincidunt eu magna et mattis. Phasellus eu dolor sed nisi ullamcorper volutpat vel sodales dui. Maecenas at mi felis".</p>
+								    	<p class="copo-testimonial-text white-text">"Son un equipo comprometido, creativo y que siempre tiene algo que aportar al cumplimiento de los objetivos que nos planteamos".</p>
 								    </div>
 							  	</div>
-							  	<div id="person-3" class="content text-center">
+							  	<div id="silviamadrinan" class="content text-center">
 							  		<div class="small-8 small-centered columns">
-								    	<p class="copo-testimonial-text white-text">"Curabitur tincidunt, elit blandit commodo commodo, lacus sapien sagittis eros, eu fringilla ligula odio id sapien. Aliquam erat volutpat. Integer consectetur auctor turpis, a faucibus urna euismod convallis. Class aptent taciti sociosqu ad litora torquent per conubia nostra".</p>
-								    </div>
-							  	</div>
-							  	<div id="person-4" class="content text-center">
-							  		<div class="small-8 small-centered columns">
-								    	<p class="copo-testimonial-text white-text">"Praesent mi diam, lacinia sit amet risus ut, ultricies dapibus diam"</p>
-								    </div>
-							  	</div>
-							  	<div id="person-5" class="content text-center">
-							  		<div class="small-8 small-centered columns">
-								    	<p class="copo-testimonial-text white-text">"Sed fermentum tempor cursus. Praesent ornare fermentum eros. Maecenas viverra lacus ac quam eleifend euismod. Maecenas ac viverra lacus. Etiam mi eros, rutrum ac dui vitae, tincidunt mollis nisi."</p>
+								    	<p class="copo-testimonial-text white-text">"Ha sido una experiencia muy satisfactoria. Contar con el apoyo de un equipo profesional y comprometido que siempre busque aportarte para que tu iniciativa tenga éxito es inviolable.".</p>
 								    </div>
 							  	</div>
 							</div>
 							<ul class="tabs slick-carousel-testimonial-copo slick-browse" data-tab>
 								<li class="tab-title copo-testimonial-person-item active">
-									<a class="testimonial-person-anchor" href="#person-1" aria-controls="person-1">
+									<a class="testimonial-person-anchor" href="#alejandrolopez" aria-controls="alejandrolopez">
 										<div class="text-center copo-testimonial-boxes">
-
-											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-
+											<div class="img-box">
+												<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/alejandro-lopez-r.png" alt="">
+											</div>
 											<div class="copo-testimonial-person-text-box">
-												<h5 class="testimonial-person-name white-text">Persona 1</h5>
-												<span class="testimonial-person-position">Cargo</span>
-												<span class="testimonial-person-company">Empresa</span>
+												<h5 class="testimonial-name white-text">Alejandro López R.</h5>
+												<span class="company">Medellín Startup City</span>
+												<span class="position">Directora general</span>
 											</div>
 
 										</div>
 									</a>
 								</li>
 								<li class="tab-title copo-testimonial-person-item">
-									<a class="testimonial-person-anchor" href="#person-2" aria-controls="person-2">
+									<a class="testimonial-person-anchor" href="#estebanmancuso" aria-controls="estebanmancuso">
 										<div class="text-center copo-testimonial-boxes">
-											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
+											<div class="img-box">
+												<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/esteban-mancuso-p.png" alt="">
+											</div>
 											<div class="copo-testimonial-person-text-box">
-												<h5 class="testimonial-person-name white-text">Persona 2</h5>
-												<span class="testimonial-person-position">Cargo</span>
-												<span class="testimonial-person-company">Empresa</span>
+												<h5 class="testimonial-name white-text">Esteban Mancuso P.</h5>
+												<span class="company">LeanStrategy</span>
+												<span class="position">Creador de la metodología LeanStrategy</span>
 											</div>
 										</div>
 									</a>
 								</li>
 								<li class="tab-title copo-testimonial-person-item">
-									<a class="testimonial-person-anchor" href="#person-3" aria-controls="person-3">
+									<a class="testimonial-person-anchor" href="#silviamadrinan" aria-controls="silviamadrinan">
 										<div class="text-center copo-testimonial-boxes">
-											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-											<div class="copo-testimonial-person-text-box">
-												<h5 class="testimonial-person-name white-text">Persona 3</h5>
-												<span class="testimonial-person-position">Cargo</span>
-												<span class="testimonial-person-company">Empresa</span>
+											<div class="img-box">
+												<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/silviamadrinan.png" alt="">
 											</div>
-										</div>
-									</a>
-								</li>
-								<li class="tab-title copo-testimonial-person-item">
-									<a class="testimonial-person-anchor" href="#person-4" aria-controls="person-4">
-										<div class="text-center copo-testimonial-boxes">
-											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
 											<div class="copo-testimonial-person-text-box">
-												<h5 class="testimonial-person-name white-text">Persona 4</h5>
-												<span class="testimonial-person-position">Cargo</span>
-												<span class="testimonial-person-company">Empresa</span>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="tab-title copo-testimonial-person-item">
-									<a class="testimonial-person-anchor" href="#person-5" aria-controls="person-5">
-										<div class="text-center copo-testimonial-boxes">
-											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-
-											<div class="copo-testimonial-person-text-box">
-												<h5 class="testimonial-person-name white-text">Persona 5</h5>
-												<span class="testimonial-person-position">Cargo</span>
-												<span class="testimonial-person-company">Empresa</span>
+												<h5 class="testimonial-name white-text">Silvia Madriñan</h5>
+												<span class="company">Fundación Terpel</span>
+												<span class="position">Directora Ejecutiva</span>
 											</div>
 										</div>
 									</a>
@@ -405,11 +374,13 @@
 				</div>
 			</section>
 			{{-- study cases --}}
-			<section id="copo-study-cases" class="section-land">
+			<section id="copo-study-cases" class="section-land"  data-magellan-destination="copo-study-cases">
 				<div class="row">
 			        <div class="medium-12 columns">
-			            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
-			            <p class="copo-study-cases-subtitle text-center text-paragraph-large">Donec tempus purus quis lectus sollicitudin, quis tincidunt augue pharetra. Suspendisse rhoncus nulla et lorem egestas pellentesque.</p>
+			        	<div class="block-vpadding-both">
+				            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
+				            <p class="copo-study-cases-subtitle text-center text-paragraph-large">A continuación encontrarás algunos de los casos en los que nuestra tecnología ha potencializado las iniciativas de nuestros clientes.</p>
+						</div>
 			        </div>
 			    </div>
 			    <div class="block-vpadding-bottom">
@@ -417,7 +388,7 @@
 				    	<div class="small-12 medium-4 columns">
 
 			    			<div class="study-cases-box">
-			    				<a class="study-cases-anchor" href="">
+			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-fundacion-bavaria">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-reb.jpg" alt="">
 
@@ -435,7 +406,7 @@
 
 			    			<div class="study-cases-box">
 
-			    				<a class="study-cases-anchor" href="">
+			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-fundacion-terpel">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-terpel.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-terpel-980x194.jpg" alt="">
@@ -450,7 +421,7 @@
 
 			    			<div class="study-cases-box">
 
-			    				<a class="study-cases-anchor" href="">
+			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-innpulsa-colombia">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-innpulsa.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-innpulsa-980x194.jpg" alt="">
@@ -467,7 +438,7 @@
 
 			    			<div class="study-cases-box">
 
-			    				<a class="study-cases-anchor" href="">
+			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-textiles-lafayette">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-lafayette.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-lafayette-980x194.jpg" alt="">
@@ -482,7 +453,7 @@
 
 			    			<div class="study-cases-box">
 
-			    				<a class="study-cases-anchor" href="">
+			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-ecopetrol">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-ecopetrol.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-ecopetrol-980x194.jpg" alt="">
@@ -499,36 +470,51 @@
 				</div>
 			</section>
 			{{-- copo partners --}}
-			@if(isset($partners) && count($partners) > 0)
-				<section id="partners-land" class="section-land partners-logos copo-partners">
-					<div class="block-vpadding-bottom">
-						<div class="row">
-							<div class="small-12 columns">
-								<h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Empresas que han confiado en nosotros</h2>
+			<section id="copo-partners" class="block-vpadding-both section-land">
+				<div class="row">
+					<div class="small-12 columns">
+						<h3 class="title-section-land text-center black-text block-vpadding-both">Contamos con más de cinco años de experiencia fortaleciendo las iniciativas de emprendimiento en Colombia.</h3>
+						 <p class="text-center partners-subtitle">Ellos han gestionado sus programas de emprendimiento con COPO software</p>
+					</div>
+				</div>
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="slick-copo-emprendimiento-partners block-vpadding-both">
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/innpulsa-logo.png" alt="">
 							</div>
-						</div>
-						<div class="row">
-							<div class="small-12 columns">
-								<ul class="list-partners">
-									@if(isset($partners))
-										@foreach ($partners as $partner)
-											<li>
-												@if($partner->url_aliado)
-													<a href="{{{ $partner->url_aliado }}}" title="{{{ $partner->nombre_aliado }}}" target="_blank">
-														{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-													</a>
-												@else
-													{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-												@endif
-											</li>
-										@endforeach
-									@endif
-								</ul>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/coomeva-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/terpel-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/creame-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/santiagodecali-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/fundacionbavaria-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/rnai-fundacionbavaria-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/lafayette-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/ecopetrol-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/andifuturo-logo.png" alt="">
 							</div>
 						</div>
 					</div>
-				</section>
-			@endif
+				</div>
+			</section>
+
 			{{-- contacto --}}
 			<section id="copo-contact">
 				<div class="row collapse full-width col-equal-height">
@@ -536,10 +522,10 @@
 						<div class="contact-box">
 							<div class="contact-box-content">
 								<h4 class="copo-contact-title white-text">Contáctanos</h4>
-								<p class="copo-contact-subtext white-text">Calle 19 # 3 -10</p>
-								<p class="copo-contact-subtext white-text">Edificio Barichara Of. 1701 - Bogotá</p>
-								<p class="copo-contact-subtext white-text">+57 (1) 3002430 - Cel. 316 834 25 48</p>
-								<p class="copo-contact-subtext white-text">innovacion@tuproyecto.com</p>
+								<p class="copo-contact-subtext white-text">Calle 19 No 4 - 74</p>
+								<p class="copo-contact-subtext white-text">Edificio Coopava Oficina 1602 - Bogotá</p>
+								<p class="copo-contact-subtext white-text">+57 (1) 2435782</p>
+								<p class="copo-contact-subtext white-text">comercial@tuproyecto.com</p>
 							</div>
 						</div>
 					</div>
@@ -554,10 +540,10 @@
 			<div class="copyright-social-footer">
 				<div class="row valign-middle">
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
-						<span class="inst-copyright">Todo el contenido © COPO Software 2017</span>
+						<span class="inst-copyright">Todo el contenido © COPO Software 2018</span>
 					</div>
 					<div class="mobile-12 tablet-4 columns text-center">
-						<a href="#">
+						<a href="#copo-slider">
 		      				<img id="logo-bottom-inst" class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
 		      			</a>
 					</div>

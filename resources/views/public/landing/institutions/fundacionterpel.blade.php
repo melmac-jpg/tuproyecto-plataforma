@@ -30,37 +30,28 @@
 				</div>
 				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
-
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
-
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-3-1920x650.jpg" alt="">
-
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-3-1200x650.jpg" alt="">
 
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-3-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-4-1920x650.jpg" alt="">
-
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-4-1200x650.jpg" alt="">
-
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-4-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-5-1920x650.jpg" alt="">
-
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-5-1200x650.jpg" alt="">
-
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-5-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
-
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
-
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
 				</div>
 			</figure>
@@ -82,9 +73,9 @@
 					<div class="mobile-12 tablet-6 tablet-push-6 columns small-only-text-center mobile-only-text-center">
 						<p class="title-small about-text">Es el movimiento mundial más grande de estudiantes y  profesores que está transformando el mundo con ideas innovadoras para ayudar a los demás. Surgió en la India en el año <span>2006</span> y hoy está presente en más de <span>65 países</span>.</p>
 						<p class="title-small about-text">Gracias a la Fundación Terpel, niños y jóvenes de instituciones educativas oficiales, convencidos del poder que les otorga las palabras <span>¡YO PUEDO!</span> han hecho el cambio en sus comunidades para mejorar el bienestar y ayudar a que Colombia sea un mejor país para todos.</p>
-						<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/pregable-yo-puedo-2018.pdf" target="_blank" class="button small sky-blue radius terpel-download-button"><i class="mdi mdi-download gutter-right v-center"></i>Descargar pdf</a>
+						<p class="text-sm about-text">Para mayor información descarga la cartilla docente:</p>
+						<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/pregable-yo-puedo-2018.pdf" target="_blank" class="button small sky-blue radius terpel-download-button"><i class="mdi mdi-download gutter-right v-center"></i>CARTILLA DOCENTE</a>
 					</div>
-
 					<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 						<div class="flex-video widescreen vimeo about-video">
 							<iframe width="560" height="315" src="https://www.youtube.com/embed/de6vKcE8jLI?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
