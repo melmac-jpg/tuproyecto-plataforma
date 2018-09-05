@@ -377,10 +377,8 @@
 			<section id="copo-study-cases" class="section-land"  data-magellan-destination="copo-study-cases">
 				<div class="row">
 			        <div class="medium-12 columns">
-			        	<div class="block-vpadding-both">
-				            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
-				            <p class="copo-study-cases-subtitle text-center text-paragraph-large">A continuación encontrarás algunos de los casos en los que nuestra tecnología ha potencializado las iniciativas de nuestros clientes.</p>
-						</div>
+			            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
+			            <p class="copo-study-cases-subtitle text-center text-paragraph-large">A continuación encontrarás algunos de los casos en los que nuestra tecnología ha potencializado las iniciativas de nuestros clientes.</p>
 			        </div>
 			    </div>
 			    <div class="block-vpadding-bottom">
