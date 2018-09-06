@@ -1,7 +1,6 @@
 @extends('layout.landing.layout')
 @section('content')
 
-
 <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
 	{{-- <header id="copo-emprendimiento-header-land" class="fixed header">
 		<div class="contain-top-bar sticky-top-menu">
@@ -761,4 +760,3 @@
 </div> {{-- wrapper land --}}
 
 @stop
-
