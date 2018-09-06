@@ -382,23 +382,23 @@ class Innpulsa
 		}
 
 		// Financiera 0 - 16
-		if($report->data_financial_management->total < 16)
-		{
-			$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
-			$oportunidades[] = $cursos['negociacion_con_inversionistas'];
-			$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
-		}
+		// if($report->data_financial_management->total < 16)
+		// {
+		// 	$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
+		// 	$oportunidades[] = $cursos['negociacion_con_inversionistas'];
+		// 	$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
+		// }
 
 		// Comercial 0 - 16
-		if($report->data_commercial_management->total < 16)
-		{
-			$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
-			$oportunidades[] = $cursos['marca_personal'];
-			$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
-			$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
-			// $oportunidades[] = $cursos['app_marketing'];
-			// $oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
-		}
+		// if($report->data_commercial_management->total < 16)
+		// {
+		// 	$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
+		// 	$oportunidades[] = $cursos['marca_personal'];
+		// 	$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
+		// 	$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
+		// 	// $oportunidades[] = $cursos['app_marketing'];
+		// 	// $oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+		// }
 
 		// Humano 0 - 16
 		if($report->data_human_management->total < 16)
