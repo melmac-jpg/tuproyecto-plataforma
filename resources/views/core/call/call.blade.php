@@ -1,10 +1,19 @@
 @extends('layout.core.layout')
 
 @if(isset($call))
+	@section('title_site'){{{ $call->metatitle() }}}@stop
+	@section('meta_description'){{{ trim($call->resumen_convocatoria) }}}@stop
 	@section('meta_url'){{ URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]) }}@stop
-	@section('meta_title'){{{ $call->metatitle() }}}@stop
-	@section('meta_description'){!! $call->resumen_convocatoria ? $call->resumen_convocatoria : $call->nombre_convocatoria !!} @stop
-	@section('meta_image'){{{ $call->imagen_convocatoria ? $call->imagen_convocatoria : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by facebook --}}
+	@section('meta_ob_title'){{{ $call->metatitle() }}}@stop
+	@section('meta_ob_description'){{{ $call->resumen_convocatoria ? $call->resumen_convocatoria : $call->nombre_convocatoria }}}@stop
+	@section('meta_ob_image'){{{ $call->imagen_convocatoria ? $call->imagen_convocatoria : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by twitter --}}
+	@section('meta_tw_title'){{{ $call->metatitle() }}}@stop
+	@section('meta_tw_description'){{{ $call->resumen_convocatoria ? $call->resumen_convocatoria : $call->nombre_convocatoria }}}@stop
+	@section('meta_tw_image'){{{ $call->imagen_convocatoria ? $call->imagen_convocatoria : Config::get('tuproyecto.image_project') }}}@stop
 @else
 	@section('meta_url'){{ Request::url() }}@stop
 	@section('meta_title'){{{ Lang::choice('call.call',0) }}}@stop

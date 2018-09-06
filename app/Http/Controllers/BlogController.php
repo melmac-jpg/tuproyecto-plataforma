@@ -243,7 +243,7 @@ class BlogController extends Controller {
 			return Response::json(Contenido::buildArticle($article));
 		}
 		$data = [];
-		$data['article'] = $article;
+		$data['article'] = Contenido::buildArticle($article);
 
 		return View::make('public/blog/main', $data);
 	}

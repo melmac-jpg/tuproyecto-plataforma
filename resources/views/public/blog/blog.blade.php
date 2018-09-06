@@ -2,11 +2,20 @@
 
 @if(isset($article))
 	@section('title_site'){{{ trim($article->nombre_contenido) }}}@stop
+	@section('meta_description'){{{ trim($article->resumen_contenido) }}}@stop
+	@section('meta_keywords'){{{ trim($article->tags_content) }}}@stop
 	@section('meta_type'){{ 'article' }}@stop
 	@section('meta_url'){{ URL::route('blog.categoria.articulo', ['category' => $article->url_tipo_contenido, 'article' => $article->url_contenido]) }}@stop
-	@section('meta_title'){{{ trim($article->nombre_contenido) }}}@stop
-	@section('meta_description'){{{ trim($article->resumen_contenido) }}}@stop
-	@section('meta_image'){{{ $article->imagen_contenido ? $article->imagen_contenido : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by facebook --}}
+	@section('meta_ob_title'){{{ !empty($article->titulo_facebook_contenido) ? trim($article->titulo_facebook_contenido) : trim($article->nombre_contenido) }}}@stop
+	@section('meta_ob_description'){{{ !empty($article->descripcion_facebook_contenido) ? trim($article->descripcion_facebook_contenido) : trim($article->resumen_contenido) }}}@stop
+	@section('meta_ob_image'){{{ !empty($article->imagen_facebook_contenido) ? $article->imagen_facebook_contenido : $article->imagen_contenido ? $article->imagen_contenido : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by twitter --}}
+	@section('meta_tw_title'){{{ !empty($article->titulo_twitter_contenido) ? trim($article->titulo_twitter_contenido) : trim($article->nombre_contenido) }}}@stop
+	@section('meta_tw_description'){{{ !empty($article->descripcion_twitter_contenido) ? trim($article->descripcion_twitter_contenido) : trim($article->resumen_contenido) }}}@stop
+	@section('meta_tw_image'){{{ !empty($article->imagen_twitter_contenido) ? $article->imagen_twitter_contenido : $article->imagen_contenido ? $article->imagen_contenido : Config::get('tuproyecto.image_project') }}}@stop
 @else
 	@section('meta_url'){{ Request::url() }}@stop
 @endif

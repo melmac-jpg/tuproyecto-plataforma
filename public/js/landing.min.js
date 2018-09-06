@@ -2995,12 +2995,11 @@ app || (app = {});
 									// Trigger saved event
 									$formReset.trigger('saved', _this.model);
 								}else{
-                                    console.log('parameters 2: ', _this.parameters.redirect);
                                     // Redirect
                                     if( !_.isUndefined(_this.parameters.redirect) && !_.isNull(_this.parameters.redirect) ) {
                                         window.location = _this.parameters.redirect;
                                     }else{
-                                        // window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
+                                        window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
                                     }
                                 }
 
