@@ -76,19 +76,28 @@
 			}
 		}
 
+		.management-bottom-section {
+			// Needs latest Compass, add '@import "compass"' to your scss
+			// Permalink - use to edit and share this gradient:
+			// http://colorzilla.com/gradient-editor/#67ccf7+0,3ea3ff+100&0.35+0,0.1+100
+			@include filter-gradient(#67ccf7, #3ea3ff, vertical); // IE6-9
+			@include background-image(linear-gradient(top, rgba(103,204,247,0.15) 0%,rgba(62,163,255,0.1) 100%));
+		}
+
+		.management-bottom-icon {
+			width: 420px;
+			height: auto;
+			margin-bottom: 20px;
+		}
+
 		.management-bottom-title {
 			color: $copo-dark-purple-color;
-			font-size: rem-calc(24);
+    	font-weight: 700;
 			position: relative;
 			margin-bottom: rem-calc(20);
 			padding-bottom: rem-calc(20);
 
-			@media #{$mobile-only}, #{$small-only} {
-				font-size: rem-calc(21);
-			}
-
 			@media #{$tablet-only}, #{$medium-only} {
-				font-size: rem-calc(23);
 				margin-top: 20px;
 			}
 
@@ -103,6 +112,10 @@
         width: 50px;
         bottom: 0;
       }
+		}
+
+		.management-bottom-subtitle {
+			font-size: rem-calc(14);
 		}
 
 		.services-box {

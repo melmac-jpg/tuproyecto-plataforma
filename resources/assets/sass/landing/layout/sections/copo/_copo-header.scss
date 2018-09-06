@@ -4,7 +4,7 @@
 		border-top: 0;
 		border-bottom: 1px solid $base;
 
-		@media #{$xlarge-up} {
+		@media only screen and (min-width: 1300px) {
 			padding: rem-calc(20);
 		}
 
@@ -30,6 +30,13 @@
 
 				.copo-inst-logo {
 					display: inline-block;
+
+					@media only screen and (max-width: 1300px) {
+						> img {
+							width: 100px;
+							height: auto;
+						}
+					}
 				}
 
 				.copo-menu {
@@ -58,6 +65,12 @@
 					}
 
 					.item-list {
+						@media only screen and (max-width: 1300px) {
+							> a {
+								font-size: rem-calc(14);
+							}
+						}
+
 						&.active {
 							> a {
 								color: rgba($copo-bright-blue-color, 1);
@@ -69,6 +82,7 @@
 								color: rgba($copo-bright-blue-color, 1);
 							}
 						}
+
 						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 							> a {
 								padding-left: 0;

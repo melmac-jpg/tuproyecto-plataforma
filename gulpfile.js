@@ -67,6 +67,7 @@ var PATHS = {
 		 	libsPath +'/foundation/js/foundation/foundation.tab.js',
 		 	libsPath +'/foundation/js/foundation/foundation.tooltip.js',
 		 	libsPath +'/foundation/js/foundation/foundation.topbar.js',
+		 	libsPath +'/foundation/js/foundation/foundation.magellan.js',
 		 	libsPath +'/underscore/underscore.js',
 		 	libsPath +'/backbone/backbone.js',
 		 	libsPath +'/backbone.paginator/lib/backbone.paginator.js',

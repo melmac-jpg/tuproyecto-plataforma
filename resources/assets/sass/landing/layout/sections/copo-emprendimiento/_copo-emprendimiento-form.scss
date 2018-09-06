@@ -26,7 +26,6 @@
 			&:before {
 				content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg');
 				position: absolute;
-
 				top: -80px;
 		    left: 50%;
 		    margin-left: -90px;
@@ -39,7 +38,6 @@
 			&:before {
 				content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg');
 				position: absolute;
-
 				top: -48px;
 		    left: 50%;
 		    margin-left: -200px;
@@ -48,15 +46,17 @@
 			}
 		}
 
-
-
 		.form-title {
-			color: $copo-medium-blue-color;
+			color: $copo-dark-purple-color;
 			font-weight: 900;
-			font-size: rem-calc(28);
 		}
 
-		#copo-form {
+		.form-subtitle {
+			color: $copo-medium-blue-color;
+			font-weight: 700;
+		}
+
+		#mc-embedded-subscribe-form {
 			.form-copo-input {
 				// padding-left: rem-calc(20);
 				margin-bottom: rem-calc(14);
@@ -104,6 +104,7 @@
 				.legal-label {
 					padding-left: rem-calc(30);
 					line-height: normal;
+					cursor: default;
 
 					@media #{$mobile-only}, #{$small-only} {
 						padding-left: rem-calc(20);
@@ -121,35 +122,49 @@
 					> span {
 						font-size: rem-calc(14);
 						color: $jumbo;
+						margin-bottom: rem-calc(20);
 
 						> a {
-							color: #c967a4;
+							color: $copo-pink;
 						}
 					}
 
 					&:hover {
 						color: $jumbo;
 					}
+
+					&:before {
+						cursor: pointer;
+					}
 				}
 
-				.legal-label {
-					> span {
-
-					margin-bottom: rem-calc(20);
+				[type="checkbox"]:not(:checked) + label {
+					&.legal-label {
+						&:before {
+							border-color: $base;
+							@include border-radius($global-radius);
+						}
 					}
 				}
 
 				.copo-form-button {
+					color: $white;
 					font-weight: 600;
 					padding: rem-calc(12 60);
 					border: 1px solid $white;
 					@include border-radius($global-radius);
-					background-color: #ffbfda; // Old browsers
-					@include filter-gradient(#ffbfda, #e9a6f2, vertical); // IE6-9
-					@include background-image(linear-gradient(top, #ffbfda 0%,#e9a6f2 100%));
+					background-color: $copo-pink; // Old browsers
+					@include filter-gradient($copo-pink, $copo-purple, vertical); // IE6-9
+					@include background-image(linear-gradient(top, $copo-pink 0%,$copo-purple 100%));
 
-					@media #{$medium-up} {
-						padding: rem-calc(20 60);
+					&:hover {
+						@include filter-gradient($copo-pink, $copo-purple, vertical); // IE6-9
+						@include background-image(linear-gradient(top, rgba($copo-pink,0.6) 0%,rgba($copo-purple,0.6) 100%));
+					}
+
+					@media #{$large-up} {
+						font-size: rem-calc(18);
+						padding: rem-calc(15 115);
 					}
 				}
 			}

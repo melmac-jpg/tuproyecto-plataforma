@@ -183,7 +183,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.4|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.3|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );

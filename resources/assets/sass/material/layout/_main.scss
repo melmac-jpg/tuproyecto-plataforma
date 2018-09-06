@@ -130,6 +130,7 @@ body {
 			@extend %marketplace-mypurchases !optional;
 			@extend %marketplace-createproduct !optional;
 			@extend %marketplace-evaluation !optional;
+			@extend %marketplace-mypromotions !optional;
 		}
 	}
 

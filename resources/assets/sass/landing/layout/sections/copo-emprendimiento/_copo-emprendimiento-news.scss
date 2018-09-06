@@ -5,15 +5,22 @@
 		padding: rem-calc(100 0);
 		position: relative;
 
-		@media #{$tablet-only} {
-			padding-top: 0;
-		}
-
 		@media #{$mobile-only} {
 			height: 538px;
 			padding: rem-calc(20 0);
 			background-size: 160%;
 		}
+
+		@media #{$tablet-only} {
+			padding-top: 0;
+			height: 670px;
+		}
+
+		@media #{$medium-only}, #{$large-only} {
+			padding: rem-calc(50 0 0);
+			height: 700px;
+		}
+
 
 		&:before {
 			content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-5.svg');

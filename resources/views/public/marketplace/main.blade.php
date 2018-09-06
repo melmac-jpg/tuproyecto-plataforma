@@ -370,7 +370,7 @@
 													</ul>
 													<div class="content-data-list">
 														@include('public.noresults', ['message' => 'No tienes promociones.'])
-														<ul id='my-promotions-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-promotions">
+														<ul id='my-promotions-list' class="mobile-block-grid-1 small-block-grid-2 browse-list-mask list-my-promotions">
 															<!-- Render promotions list -->
 														</ul>
 													</div>
@@ -1270,16 +1270,15 @@
 			</div>
 		</script>
 
-		{{-- item My Sales list --}}
+
+		{{-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// --}}
+
+		{{-- My promotions list item --}}
 		<script type="text/template" id="my-promotions-item-list-tpl">
-			<div style="position:relative;height:100%" class="clearfix">
-				<div class="item-wrap-list radius">
-					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.ventas.promocion.edit', {'promocion': codigo_promocion}) %>" class="item-thumb">
-							<img src="<%- imagen_promocion %>" alt="" title="" class="">
-						</a>
-					</div>
-				</div>
+			<div class="clearfix user-promotion-item radius-tablet-up">
+				<a href="<%= Route.route('marketplace.ventas.promocion.edit', {'promocion': codigo_promocion}) %>" class="item-thumb radius">
+					<img src="<%- imagen_promocion %>" alt="" title="" class="">
+				</a>
 			</div>
 		</script>
 

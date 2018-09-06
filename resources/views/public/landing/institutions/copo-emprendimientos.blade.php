@@ -3,7 +3,7 @@
 
 
 <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
-	<header id="copo-emprendimiento-header-land" class="fixed header">
+	{{-- <header id="copo-emprendimiento-header-land" class="fixed header">
 		<div class="contain-top-bar sticky-top-menu">
 			<nav class="top-bar" data-topbar role="navigation">
 			  	<ul class="title-area">
@@ -49,7 +49,7 @@
 			</nav>
 		</div>
 	</header>
-
+ --}}
 
 	{{-- banner --}}
 	<section id="copo-emprendimiento-banner">
@@ -57,10 +57,10 @@
 		<div class="banner-content-main">
 			<div class="row">
 				<div class="mobile-12 small-6 medium-5 medium-offset-1 large-offset-0 large-6 columns end">
-					<div class="banner-content">
+					<div class="banner-content mobile-only-text-center small-only-text-center">
+						<img class="temporal-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
 						<h2 class="banner-title-1">¡Adiós a la gestión desarticulada!</h2>
 						<p class="banner-title-2">Copo software es una plataforma diseñada para impulsar, acompañar y fortalecer las iniciativas de emprendimiento, innovación y desarrollo empresarial de tu compañía.</p>
-
 						<div class="flex-video widescreen copo-emprendimiento-about-video radius ">
 							<iframe width="560" height="315" src="https://www.youtube.com/embed/o6UfXHMDEns" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 						</div>
@@ -72,17 +72,20 @@
 	</section>
 
 
-	<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+	<div id="main-land" class="main-section">
 
 		<section id="copo-emprendimiento-form">
 			<div class="row">
 				<div class="small-12 columns">
-					<h3 class="form-title">¡Empieza ahora!</h3>
-					<p class="">Regístrate para obtener tu versión de prueba</p>
+					<h2 class="form-title">¡Empieza ahora!</h2>
+					<p class="form-subtitle">Regístrate para obtener tu versión de prueba</p>
 				</div>
 			</div>
-			<form id="copo-form">
+			{{-- <form id="copo-form">
+
+
 				<div class="row">
+
 				    <div class="mobile-12 tablet-6 large-6 columns">
 				    	<label>
 					        <input class="form-copo-input" type="text" placeholder="Nombre" />
@@ -91,9 +94,9 @@
 					    <label>
 					        <input class="form-copo-input" type="text" placeholder="Email" />
 					    </label>
-
-
 				    </div>
+
+
 				    <div class="mobile-12 tablet-6 large-6 columns">
 				    	<label>
 					        <input class="form-copo-input" type="text" placeholder="Teléfono" />
@@ -102,9 +105,12 @@
 					    <label>
 					        <input class="form-copo-input" type="text" placeholder="Empresa" />
 					    </label>
-
 				    </div>
+
 				</div>
+
+
+
 
 				<div class="row">
 				  	<div class="tablet-12 large-8 large-centered columns">
@@ -122,22 +128,116 @@
 					  	</div>
 				    </div>
 				</div>
-			</form>
+
+
+			</form> --}}
+
+
+			<!-- Begin MailChimp Signup Form -->
+			<div id="mc_embed_signup">
+
+				<form action="https://tuproyecto.us11.list-manage.com/subscribe/post?u=8f6560ac7b90e76036e868855&amp;id=851dba960a" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
+
+					{{-- <div id="mc_embed_signup_scroll"> --}}
+
+
+					<div class="row">
+				    	<div class="mobile-12 tablet-6 large-6 columns">
+
+
+							<div class="mc-field-group">
+								<label for="mce-FNAME">
+									<input class="form-copo-input" type="text" value="" name="FNAME" class="required" id="mce-FNAME" placeholder="Nombre">
+								</label>
+							</div>
+
+
+							<div class="mc-field-group">
+								<label for="mce-EMAIL">
+									<input class="form-copo-input" type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="Email">
+								</label>
+							</div>
+
+						</div>
+
+
+				    	<div class="mobile-12 tablet-6 large-6 columns">
+
+							<div class="mc-field-group size1of2">
+								<label for="mce-PHONE">
+									<input class="form-copo-input" type="text" name="PHONE" class="" value="" id="mce-PHONE" placeholder="Teléfono">
+								</label>
+							</div>
+
+
+							<div class="mc-field-group size1of2">
+								<label for="mce-COMPANY">
+									<input class="form-copo-input" type="text" name="COMPANY" class="" value="" id="mce-COMPANY" placeholder="Empresa">
+								</label>
+							</div>
+
+
+							{{-- ERRORES MAILCHIMP --}}
+							<div id="mce-responses" class="clear">
+								<div class="response" id="mce-error-response" style="display:none"></div>
+								<div class="response" id="mce-success-response" style="display:none"></div>
+							</div>    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+
+							<div style="position: absolute; left: -5000px;" aria-hidden="true">
+						    	<input type="text" name="b_8f6560ac7b90e76036e868855_851dba960a" tabindex="-1" value="">
+						    </div>
+
+						</div>
+					</div>
+
+
+
+					<div class="row">
+						<div class="tablet-12 large-8 large-centered columns">
+
+
+							<div class="legal-form text-center">
+								<div>
+							      	<input id="checkbox1" class="legal-check" type="checkbox">
+							      	<label class="legal-label" for="checkbox1">
+							      		<span>Al registrarte, aceptas los <a href="https://coposoftware.com/privacidad" target="_blank">Términos de Uso</a> y las <a href="https://coposoftware.com/privacidad" target="_blank">Políticas de Privacidad</a>, incluyendo el <a href="https://coposoftware.com/privacidad#cookies" target="_blank">Uso de Cookies</a>.
+							      		</span>
+							  		</label>
+					  			</div>
+
+
+							    <input type="submit" value="ENVIAR" name="subscribe" id="mc-embedded-subscribe" class="copo-form-button">
+
+							</div>
+						</div>
+
+					</div>
+
+
+				</form>
+			</div>
+
+			<!--End mc_embed_signup-->
+
+
+
 		</section>
 
 
 		<section id="copo-emprendimiento-tools">
 			<div class="row">
 				<div class="small-12 text-center columns">
-					<a href="" class="button round our-tools-button large">Conoce más de nuestras herramientas</a>
+					<span class="our-tools-title">
+						Conoce más de nuestras herramientas...
+					</span>
 				</div>
 			</div>
 
-			<div id="tools-convocation" class="">
+			<div id="tools-convocation">
 				<div class="row">
 					<div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
 						<div class="tools-content-box">
-							<h4 class="tools-title">En busca de los mejores talentos</h4>
+							<h4 id="tools-convocation-title" class="tools-title" data-magellan-destination="tools-convocation-title">En busca de los mejores talentos</h4>
 							<p class="tools-head-text">Ofrece experiencias, conocimiento y oportunidades para los emprendedores y empresarios a través de convocatorias y programas de crecimiento.</p>
 							<ul class="collapsible no-bullet">
 							    <li class="collapsible-list-item active">
@@ -312,31 +412,25 @@
 				<div class="row">
 					<div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
 						<div class="marketplace-content-box">
-							<h4 class="tools-title">Promueve la formación virtual<br><span>Crecer a partir del conocimiento</span></h4>
-							<p class="tools-head-text">Vender es una de los tareas más difíciles para los emprendedores, conecta comercialmente a socios, usuarios y aliados por medio de tu marketplace.</p>
+							<h4 class="tools-title">Promueve la formación virtual<br><span>¡Crecer a partir del conocimiento!</span></h4>
+							<p class="tools-head-text">La formación empresarial es una de las claves para reducir las tasas de mortalidad de las empresas y generar un impacto positivo en las ideas de negocio proyectos y empresas.</p>
 							<ul class="collapsible no-bullet">
 							    <li class="collapsible-list-item active">
 								    <div class="collapsible-header active">Impulsa el auto-aprendizaje<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Tu red de empresas en un solo click.</span>
+								    	<span>Crea tu propia biblioteca de cursos virtuales.</span>
 								    </div>
 							    </li>
 							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Siempre en contacto<i class="right mdi mdi-chevron-down"></i></div>
+								    <div class="collapsible-header">Incentiva el aprendizaje colectivo<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Lleva la trazabilidad de los acuerdos de compra y venta entre usuarios.</span>
+								    	<span>Programa charlas en vivo para que líderes y expertos de tu ecosistema compartan sus conocimientos y experiencias a tus emprendedores y empresarios.</span>
 								    </div>
 							    </li>
 							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Tus propias reglas<i class="right mdi mdi-chevron-down"></i></div>
+								    <div class="collapsible-header">La conversación fomenta el aprendizaje<i class="right mdi mdi-chevron-down"></i></div>
 								    <div class="collapsible-body">
-								    	<span>Evalúa y aprueba la publicación de los productos y servicios.</span>
-								    </div>
-							    </li>
-							    <li class="collapsible-list-item">
-								    <div class="collapsible-header">Búsqueda instantánea<i class="right mdi mdi-chevron-down"></i></div>
-								    <div class="collapsible-body">
-								    	<span>Los servicios de tu catálogo organizados por filtros para mejorar la experiencia de usuario.</span>
+								    	<span>Las interacciones en torno al aprendizaje, responde a comentarios y consultas de tus usuarios en una sola vista.</span>
 								    </div>
 							    </li>
 							</ul>
@@ -445,7 +539,7 @@
 				<div class="small-12 columns">
 
 
-					<div class="slick-copo-emprendimiento-news block-vpadding-both">
+					<div class="slick-copo-emprendimiento-news">
 
 						<div class="news-slick-item wrap-img-slider">
 							<div class="row">
@@ -549,45 +643,65 @@
 			    	</div>
 			    </div>
 			</div>
-			<div class="row">
-		        <div class="medium-12 tablet-8 tablet-centered medium-8 xlarge-12 columns block-vpadding-both">
-		           <h2 class="management-bottom-title text-center">Mantén el control y mide tus resultados</h2>
-		           <p class="text-center">La plataforma integra un módulo de administrador para el seguimiento de cada uno de tus procesos, análisis y generación de informes. Administra y delega responsabilidades a tu equipo de trabajo limitando el acceso a la información por medio de roles personalizados.</p>
-		        </div>
-		    </div>
+			<div class="management-bottom-section">
+				<div class="row">
+			        <div class="medium-12 tablet-8 tablet-centered medium-8 xlarge-12 columns block-vpadding-both">
+						<div class="management-bottom-content text-center">
+			        		<img class="management-bottom-icon" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/management/management-bottom-section-icon.svg" alt="">
+				           	<h2 class="management-bottom-title text-center">Mantén el control y mide tus resultados</h2>
+				           	<p class="management-bottom-subtitle text-center paragraph-hpadding-both">La plataforma integra un módulo de administrador para el seguimiento de cada uno de tus procesos, análisis y generación de informes. Administra y delega responsabilidades a tu equipo de trabajo limitando el acceso a la información por medio de roles personalizados.</p>
+				        </div>
+			        </div>
+			    </div>
+			</div>
 		</section>
 
 		{{-- partners --}}
-		@if(isset($partners) && count($partners) > 0)
-			<section id="partners-land" class="section-land partners-logos copo-partners">
-				<div class="block-vpadding-bottom">
-					<div class="row">
-						<div class="small-12 columns">
-							<h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Empresas que han confiado en nosotros</h2>
+		<section id="copo-emprendimiento-partners" class="block-vpadding-both">
+
+			<div class="row">
+				<div class="small-12 columns">
+					<h3 class="section-title text-center block-vpadding-top">Contamos con más de cinco años de experiencia fortaleciendo las iniciativas de emprendimiento en Colombia.</h3>
+					 <p class="text-center partners-subtitle">Ellos han gestionado sus programas de emprendimiento con COPO software</p>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="slick-copo-emprendimiento-partners block-vpadding-both">
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/innpulsa-logo.png" alt="">
 						</div>
-					</div>
-					<div class="row">
-						<div class="small-12 columns">
-							<ul class="list-partners">
-								@if(isset($partners))
-									@foreach ($partners as $partner)
-										<li>
-											@if($partner->url_aliado)
-												<a href="{{{ $partner->url_aliado }}}" title="{{{ $partner->nombre_aliado }}}" target="_blank">
-													{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-												</a>
-											@else
-												{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-											@endif
-										</li>
-									@endforeach
-								@endif
-							</ul>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/coomeva-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/terpel-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/creame-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/santiagodecali-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/fundacionbavaria-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/rnai-fundacionbavaria-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/lafayette-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/ecopetrol-logo.png" alt="">
+						</div>
+						<div class="partners-slick-item wrap-img-slider">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/andifuturo-logo.png" alt="">
 						</div>
 					</div>
 				</div>
-			</section>
-		@endif
+			</div>
+		</section>
 
 		{{-- contact --}}
 		<section id="copo-emprendimiento-contact">
@@ -596,10 +710,10 @@
 					<div class="contact-box">
 						<div class="contact-box-content">
 							<h4 class="copo-contact-title white-text">Contáctanos</h4>
-							<p class="copo-contact-subtext white-text">Calle 19 # 3 -10</p>
-							<p class="copo-contact-subtext white-text">Edificio Barichara Of. 1701 - Bogotá</p>
-							<p class="copo-contact-subtext white-text">+57 (1) 3002430 - Cel. 316 834 25 48</p>
-							<p class="copo-contact-subtext white-text">innovacion@tuproyecto.com</p>
+							<p class="copo-contact-subtext white-text">Calle 19 No 4 - 74</p>
+							<p class="copo-contact-subtext white-text">Edificio Coopava Oficina 1602 - Bogotá</p>
+							<p class="copo-contact-subtext white-text">+57 (1) 2435782</p>
+							<p class="copo-contact-subtext white-text">comercial@tuproyecto.com</p>
 						</div>
 					</div>
 				</div>
@@ -625,23 +739,18 @@
 				<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
 					<ul class="list-social-footer text-small-right text-mobile-center">
 						<li>
-							<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+							<a href="https://www.facebook.com/redestuproyecto/" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 								<i class="mdi mdi-facebook"></i>
 							</a>
 						</li>
 						<li>
-							<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+							<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 								<i class="mdi mdi-twitter"></i>
 							</a>
 						</li>
 						<li>
-							<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+							<a href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 								<i class="mdi mdi-youtube"></i>
-							</a>
-						</li>
-						<li>
-							<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-								<i class="mdi mdi-instagram"></i>
 							</a>
 						</li>
 					</ul>

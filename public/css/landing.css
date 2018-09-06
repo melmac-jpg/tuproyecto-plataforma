@@ -25098,33 +25098,41 @@ span.linear-span {
 */
 /* line 38, ../../resources/assets/sass/landing/base/_global.scss */
 .block-vpadding-top, .block-vpadding-both {
-  padding-top: 3.125rem; }
+  padding-top: 0.9375rem; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 38, ../../resources/assets/sass/landing/base/_global.scss */
+    .block-vpadding-top, .block-vpadding-both {
+      padding-top: 1.875rem; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 38, ../../resources/assets/sass/landing/base/_global.scss */
+    .block-vpadding-top, .block-vpadding-both {
+      padding-top: 3.125rem; } }
 
-/* line 42, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 50, ../../resources/assets/sass/landing/base/_global.scss */
 .block-vpadding-bottom, .block-vpadding-both {
-  padding-bottom: 3.125rem; }
+  padding-bottom: 0.9375rem; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 50, ../../resources/assets/sass/landing/base/_global.scss */
+    .block-vpadding-bottom, .block-vpadding-both {
+      padding-bottom: 1.875rem; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 50, ../../resources/assets/sass/landing/base/_global.scss */
+    .block-vpadding-bottom, .block-vpadding-both {
+      padding-bottom: 3.125rem; } }
 
-@media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-  /* line 47, ../../resources/assets/sass/landing/base/_global.scss */
-  .block-vpadding-top, .block-vpadding-both {
-    padding-top: 1.875rem; }
-
-  /* line 50, ../../resources/assets/sass/landing/base/_global.scss */
-  .block-vpadding-bottom, .block-vpadding-both {
-    padding-bottom: 1.875rem; } }
-/* line 62, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 69, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-top, .block-vspacing-both {
   padding-top: 3.125rem; }
 
-/* line 66, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 73, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-bottom, .block-vspacing-both {
   padding-bottom: 3.125rem; }
 
-/* line 77, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 84, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-left, .block-hspacing-both {
   padding-left: 3.125rem; }
 
-/* line 81, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 88, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-right, .block-hspacing-both {
   padding-right: 3.125rem; }
 
@@ -54350,11 +54358,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners {
   position: relative;
   min-height: 80px; }
   /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -54386,14 +54394,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -54401,13 +54409,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before {
     content: none; }
   /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
@@ -54571,60 +54579,60 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   width: auto;
   height: auto;
   min-width: 100%; }
-/* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
   position: absolute;
   top: 0;
   width: 100%;
   height: 100%; }
-  /* line 268, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 267, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content > .row, .slick-slider-text-btn .wrap-img-slider .slick-slider-content > .row {
     height: 100%; }
-  /* line 274, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 273, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
     color: #FFFFFF; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 279, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 278, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
       font-size: 1.375rem;
       line-height: 1.1;
       margin-bottom: 20px; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 287, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 286, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
       font-size: 1.6875rem;
       line-height: 1.2; } }
-  /* line 293, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 292, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
     color: #FFFFFF;
     font-size: 1.25rem;
     line-height: 1.3; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 300, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 299, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
       font-size: 1rem;
       line-height: 1.2;
       margin-bottom: 20px; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 308, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 307, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
       font-size: 1.0625rem;
       line-height: 1.2; } }
   @media only screen and (max-width: 1440px) {
-    /* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
       padding-left: 100px; } }
   @media only screen and (max-width: 600px) {
-    /* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
       padding-left: 0px; } }
 
-/* line 329, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 328, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-testimonial, .slick-carousel-team {
   position: relative;
   padding-left: 3.75rem;
   padding-right: 3.75rem; }
-  /* line 336, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 335, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-prev, .slick-carousel-team .slick-next {
     border-top: 1px solid #FFFFFF;
     position: absolute;
@@ -54635,35 +54643,35 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 4em;
     height: 4em;
     cursor: pointer; }
-    /* line 346, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 345, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before, .slick-carousel-team .slick-prev:before, .slick-carousel-team .slick-next:before {
       content: ''; }
-    /* line 350, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 349, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-prev:hover, .slick-carousel-team .slick-next:hover {
       border-top-color: #FFFFFF; }
-  /* line 356, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 355, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev, .slick-carousel-team .slick-prev {
     left: 0;
     border-left: 1px solid #FFFFFF;
     transform: rotate(-45deg); }
-    /* line 361, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 360, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover, .slick-carousel-team .slick-prev:hover {
       border-left-color: #FFFFFF; }
-  /* line 366, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 365, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-next {
     right: 0;
     border-right: 1px solid #FFFFFF;
     transform: rotate(45deg); }
-    /* line 371, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 370, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-next:hover {
       border-right-color: #FFFFFF; }
 
-/* line 380, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 379, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-carousel-pair {
   position: relative;
   padding-left: 3.75rem;
   padding-right: 3.75rem; }
-  /* line 387, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 386, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-prev, .slick-carousel-pair .slick-next {
     border-top: 1px solid #FFFFFF;
     position: absolute;
@@ -54675,31 +54683,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     height: 4em;
     cursor: pointer;
     bottom: 0; }
-    /* line 398, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 397, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:before, .slick-carousel-pair .slick-next:before {
       content: ''; }
-    /* line 402, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 401, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:hover, .slick-carousel-pair .slick-next:hover {
       border-top-color: #FFFFFF; }
-  /* line 408, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 407, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-prev {
     left: 0;
     border-left: 1px solid #FFFFFF;
     transform: rotate(-45deg); }
-    /* line 413, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 412, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:hover {
       border-left-color: #FFFFFF; }
-  /* line 418, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 417, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-next {
     right: 0;
     border-right: 1px solid #FFFFFF;
     transform: rotate(45deg); }
-    /* line 423, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 422, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-next:hover {
       border-right-color: #FFFFFF; }
 
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-  /* line 430, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 429, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair {
     position: relative;
     padding-left: 1.875rem;
@@ -59371,12 +59379,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box {
         padding: 0; } }
     /* line 36, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .terpel-download-button {
+      font-weight: 700; }
+    /* line 40, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
     #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video {
       overflow: visible; }
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+      /* line 43, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video.about-video {
         margin: 0.375rem 0 0; }
-        /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        /* line 46, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
         #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video.about-video iframe {
           -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
           -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
@@ -59384,21 +59395,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -moz-border-radius: 10px;
           -webkit-border-radius: 10px;
           border-radius: 10px; }
-  /* line 51, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  /* line 55, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
   #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange.section-land .title-section-land {
     color: #555555; }
-    /* line 54, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    /* line 58, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
     #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange.section-land .title-section-land > span {
       color: #ef2975; }
-  /* line 60, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  /* line 64, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
   #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text {
     font-family: 'MuseoSans-300';
     font-size: 1rem; }
-    @media only screen and (min-width: 61.3125em) {
-      /* line 60, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    @media only screen and (min-width: 64.0625em) {
+      /* line 64, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text {
-        font-size: 1.375rem; } }
-    /* line 68, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        font-size: 1.125rem; } }
+    /* line 72, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
     #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text > span {
       color: #ef2975; }
 
@@ -59522,7 +59533,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom-right-radius: 17px;
     border-top-right-radius: 17px;
     padding: 0.9375rem 0.9375rem 0.9375rem 3.4375rem; }
-    /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    @media only screen and (min-width: 0em) and (max-width: 30em) {
+      /* line 132, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box.step-1-box {
+        line-height: 1.2; } }
+    /* line 137, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
     #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
       font-family: 'ACMESecretAgentBB';
       font-weight: 700;
@@ -59530,42 +59545,42 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-size: 1.4375rem;
       line-height: 26px; }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        /* line 137, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
         #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
           font-size: 1.125rem;
           line-height: 17px; } }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        /* line 137, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
         #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
           font-size: 1.25rem;
           line-height: 17px; } }
-      /* line 148, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      /* line 154, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-1 {
         color: #1fa5ff; }
-      /* line 152, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      /* line 158, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-2 {
         color: #ff3d33; }
-      /* line 156, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      /* line 162, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-3 {
         color: #b2cd52; }
-      /* line 160, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      /* line 166, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text > span {
         color: #555555; }
-  /* line 168, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  /* line 174, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
   #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box {
     padding-bottom: 3.125rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-      /* line 168, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      /* line 174, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box {
         padding: 0; } }
-    /* line 175, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    /* line 181, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
     #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box .designforchange-program-button {
       background-color: #ef2920;
       color: #FFFFFF;
       font-family: 'ACMESecretAgentBB';
       font-size: 1.5rem; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 175, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        /* line 181, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
         #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box .designforchange-program-button {
           font-size: 1.125rem; } }
 
@@ -59913,11 +59928,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding: 3.125rem 0 6.25rem 0; } }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
   #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq.section-land .title-section-land {
-    color: #ef2975;
-    line-height: 60px; }
+    color: #ef2975; }
     @media only screen and (min-width: 61.3125em) {
       /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq.section-land .title-section-land {
+        line-height: 60px;
         font-size: 4.125rem; } }
   /* line 21, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
   #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-text {
@@ -60082,10 +60097,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     font-family: 'ACMESecretAgentBB';
     font-weight: 300;
     margin-bottom: 45px;
-    font-size: 2.8125rem;
-    line-height: 45px;
+    font-size: 1.875rem;
+    line-height: 33px;
     color: #555555; }
-    @media only screen and (min-width: 61.3125em) {
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 12, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-dfc-objective.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-dfc-objective .dfc-objective-subtitle {
+        font-size: 2.125rem;
+        line-height: 34px; } }
+    @media only screen and (min-width: 64.0625em) {
       /* line 12, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-dfc-objective.scss */
       #wrapper-land.wrapper-fundacionterpel #terpel-dfc-objective .dfc-objective-subtitle {
         font-size: 3rem;
@@ -65724,7 +65744,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='rgba(0, 0, 0, 0.7)', endColorStr='rgba(0, 0, 0, 0.4)', GradientType=0);
   border-top: 0;
   border-bottom: 1px solid #AAAAAA; }
-  @media only screen and (min-width: 75.0625em) {
+  @media only screen and (min-width: 1300px) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
     #wrapper-land.wrapper-copo #header-land {
       padding: 1.25rem; } }
@@ -65753,40 +65773,49 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 31, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo {
         display: inline-block; }
-      /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        @media only screen and (max-width: 1300px) {
+          /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo > img {
+            width: 100px;
+            height: auto; } }
+      /* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
         background: rgba(0, 0, 0, 0.5); }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
             padding-right: 0;
             background: rgba(0, 0, 0, 0.8); } }
-        /* line 43, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 50, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list {
           width: auto;
           margin: 0 auto; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 43, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 50, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list {
               padding: 1.25rem 0; }
-              /* line 50, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+              /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
               #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list > li {
                 display: block; } }
         @media only screen and (min-width: 61.3125em) {
-          /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
             background: transparent; } }
-        /* line 62, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        @media only screen and (max-width: 1300px) {
+          /* line 69, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a {
+            font-size: 0.875rem; } }
+        /* line 75, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list.active > a {
           color: #39ccff; }
-        /* line 68, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 81, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list:hover > a {
           color: #39ccff; }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 73, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a {
             padding-left: 0; } }
-        /* line 78, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 92, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a, #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list li > a {
           font-weight: 400;
           font-family: 'Ubuntu', sans-serif;
@@ -65794,41 +65823,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           text-align: center;
           color: white; }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-            /* line 78, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 92, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a, #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list li > a {
               letter-spacing: 1px;
               font-size: 0.8125rem; } }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 91, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 105, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown {
             background-color: rgba(0, 0, 0, 0.8);
             padding-top: 20px;
             height: 400px; } }
-        /* line 101, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 115, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown .title.back > h5 > a {
           color: transparent;
           position: relative;
           width: 100%; }
-          /* line 107, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown .title.back > h5 > a:before {
             content: "\F13D";
             color: #FFFFFF;
             position: absolute;
             left: 50%;
             margin-left: -9px; }
-        /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 135, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li:hover > a {
           background-color: rgba(0, 0, 0, 0.6); }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 135, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li:hover > a {
               color: #39CCFF; } }
-        /* line 130, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 144, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li > a {
           text-transform: capitalize;
           line-height: 2.5; }
         @media only screen and (min-width: 61.3125em) {
-          /* line 91, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 105, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown {
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid #AAAAAA;
@@ -65838,60 +65867,60 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             width: 200px;
             left: 50%;
             margin-left: -100px; } }
-      /* line 150, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 164, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .dropdown {
         background: rgba(0, 0, 0, 0.5); }
-      /* line 154, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 168, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social {
         display: none; }
         @media only screen and (min-width: 75.0625em) {
-          /* line 154, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 168, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social {
             display: table-cell; } }
-        /* line 161, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 175, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-share-icon {
           font-size: 1.125rem; }
-        /* line 165, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 179, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list {
           background: transparent; }
-          /* line 170, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 184, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social:hover .item-social-anchor {
             background: transparent; }
-            /* line 174, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 188, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social:hover .item-social-anchor .item-social-circle > i {
               color: #39CCFF; }
-          /* line 181, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 195, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor {
             padding: 0 0; }
-            /* line 184, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 198, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor .item-social-circle {
               background: transparent; }
-              /* line 187, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+              /* line 201, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
               #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor .item-social-circle > i {
                 color: #CCCCCC; }
       @media only screen and (min-width: 75.0625em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 196, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 210, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown {
           display: none; } }
-      /* line 201, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 215, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list {
         margin-top: -15px;
         background: transparent; }
-        /* line 207, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 221, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social:hover .item-social-anchor {
           background: transparent; }
-          /* line 211, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 225, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social:hover .item-social-anchor .item-social-circle > i {
             color: #39CCFF; }
-        /* line 218, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 232, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor {
           padding: 0.25rem 0;
           line-height: 2px; }
-          /* line 222, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 236, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor .item-social-circle {
             background: transparent;
             display: block; }
-            /* line 226, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 240, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor .item-social-circle > i {
               color: #BBBBBB; }
 
@@ -65972,7 +66001,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             font-size: 4.375rem;
             line-height: 1.2;
             padding-bottom: 2.8125rem; } }
-      /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        /* line 86, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1 .text-overflow-center {
+          margin-left: -100%;
+          margin-right: -100%;
+          text-align: center; }
+      /* line 93, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
       #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
         color: #FFFFFF;
         font-size: 1.75rem;
@@ -65981,38 +66015,38 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif; }
         @media only screen and (min-width: 0em) and (max-width: 30em) {
-          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          /* line 93, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
           #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1rem; } }
         @media only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          /* line 93, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
           #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1.125rem;
             line-height: 1.2;
             margin-bottom: 20px; } }
         @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          /* line 93, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
           #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1.375rem;
             line-height: 1.2; } }
-    /* line 113, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+    /* line 119, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
     #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots {
       bottom: 100px; }
-      /* line 116, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      /* line 122, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
       #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li {
         width: 8px;
         height: 8px;
         margin-right: 0.9375rem; }
-        /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        /* line 127, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
         #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li button {
           border-radius: 5px;
           background-color: rgba(255, 255, 255, 0.3);
           width: 6px;
           height: 6px; }
-          /* line 128, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          /* line 134, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
           #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li button:before {
             content: none; }
-        /* line 134, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        /* line 140, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
         #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li.slick-active button {
           background-color: #FFFFFF;
           border: 0;
@@ -66022,7 +66056,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
 #wrapper-land.wrapper-copo #main-land #copo-practice-areas {
-  background-color: #FFFFFF;
+  background-color: #FBFBFB;
   padding-top: 2.5rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
@@ -66032,10 +66066,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
     padding: 2.5rem; }
     /* line 11, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(even) {
       background-color: #FBFBFB; }
     /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(even) {
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
       background-color: #FFFFFF; }
     @media only screen and (min-width: 75.0625em) {
       /* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
@@ -66185,16 +66219,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     position: relative;
     margin-bottom: 30px;
     padding-bottom: 30px; }
-    @media only screen and (min-width: 40.0625em) {
-      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-testimonial .copo-testimonial-content .copo-testimonial-text:after {
-        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png");
-        position: absolute;
-        width: 36px;
-        height: 21px;
-        bottom: -10px;
-        left: 50%;
-        margin-left: -18px; } }
   /* line 29, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-list {
     padding-left: 0 !important;
@@ -66211,35 +66235,67 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -moz-transition: all 500ms ease-in-out;
       -o-transition: all 500ms ease-in-out;
       -webkit-transition: all 500ms ease-in-out;
-      transition: all 500ms ease-in-out; }
-    /* line 48, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      transition: all 500ms ease-in-out;
+      position: relative; }
+    /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box {
       margin: 1.25rem 0; }
-      /* line 51, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-name {
+      /* line 52, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-name {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif; }
-      /* line 56, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-position, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-company {
+      /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .position {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif;
         font-size: 0.75rem;
         display: block;
-        color: #999999; }
-  /* line 68, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor {
-    padding-top: 0; }
-    /* line 72, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor .copo-testimonial-boxes .testimonial-person-img {
-      width: 137px;
-      height: 137px;
-      min-width: 137px;
-      min-height: 137px;
+        color: #BBBBBB; }
+      /* line 65, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .company {
+        font-weight: 700;
+        font-family: 'Ubuntu', sans-serif;
+        font-size: 0.75rem;
+        display: block;
+        color: #FFFFFF; }
+  /* line 76, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item:hover {
+    -moz-transition: all 500ms ease-in-out;
+    -o-transition: all 500ms ease-in-out;
+    -webkit-transition: all 500ms ease-in-out;
+    transition: all 500ms ease-in-out; }
+    /* line 80, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor .img-box, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item:hover .testimonial-person-anchor .img-box {
+      position: relative;
       -moz-transition: all 500ms ease-in-out;
       -o-transition: all 500ms ease-in-out;
       -webkit-transition: all 500ms ease-in-out;
       transition: all 500ms ease-in-out; }
-  /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor .img-box:before, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item:hover .testimonial-person-anchor .img-box:before {
+        content: '';
+        width: 120px;
+        height: 120px;
+        border: 1px solid #888888;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-left: -60px;
+        margin-top: -60px;
+        -moz-border-radius: 60px;
+        -webkit-border-radius: 60px;
+        border-radius: 60px; }
+  /* line 101, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor {
+    padding-top: 0; }
+    /* line 105, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor .copo-testimonial-boxes .testimonial-person-img {
+      -moz-transition: all 500ms ease-in-out;
+      -o-transition: all 500ms ease-in-out;
+      -webkit-transition: all 500ms ease-in-out;
+      transition: all 500ms ease-in-out;
+      position: relative; }
+  /* line 118, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
     overflow: hidden;
     width: 33px;
@@ -66247,21 +66303,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     position: absolute;
     top: 0; }
     @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      /* line 118, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
       #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
         top: 57px; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (min-width: 61.3125em) {
-    /* line 96, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    /* line 130, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev {
       left: 20px; } }
-  /* line 101, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 135, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-prev.png"); }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (min-width: 61.3125em) {
-    /* line 106, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    /* line 140, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
       right: 20px; } }
-  /* line 111, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 145, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-next.png"); }
 
@@ -66349,6 +66405,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
           #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box .study-cases-company-program {
             font-size: 1rem; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-partners.scss */
+#wrapper-land.wrapper-copo #main-land #copo-partners {
+  background-color: #F9F9F9; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/copo/_copo-partners.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-partners .partners-subtitle {
+    color: #67CCF7; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-partners.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-partners .slick-copo-emprendimiento-partners .partners-slick-item {
+    display: inline-block;
+    vertical-align: middle;
+    float: none; }
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-partners.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-partners .slick-copo-emprendimiento-partners .partners-slick-item > img {
+      margin: 0 auto; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-contact.scss */
 #wrapper-land.wrapper-copo #main-land #copo-contact .contact-box {
@@ -67665,11 +67736,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     height: 865px; } }
 /* line 26, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
 #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main {
-  padding-top: 3.75rem; }
-  @media only screen and (min-width: 0em) and (max-width: 30em) {
+  padding-top: 40px; }
+  @media only screen and (min-width: 40.0625em) {
     /* line 26, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main {
-      padding-top: 100px; } }
+      padding-top: 1.25rem; } }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
     /* line 33, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content {
@@ -67678,11 +67749,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 33, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content {
       margin-top: 2.5rem; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 33, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
-    #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content {
-      margin-top: 4.75rem; } }
   /* line 46, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+  #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .temporal-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 40px; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+      #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .temporal-logo {
+        margin-bottom: 20px;
+        width: 120px; } }
+  /* line 58, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
   #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .copo-emprendimiento-about-video {
     border: 4px solid white;
     -moz-box-shadow: 9px 21px 89px -10px rgba(0, 0, 0, 0.39);
@@ -67692,18 +67769,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-border-radius: 10px;
     border-radius: 10px; }
     @media only screen and (min-width: 75.0625em) {
-      /* line 46, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+      /* line 58, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
       #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .copo-emprendimiento-about-video {
         margin-top: 3.75rem; } }
-  /* line 56, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+  /* line 68, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
   #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1 {
     font-size: 1.75rem;
     padding-bottom: 1.25rem;
     margin-bottom: 1.25rem;
-    text-align: center;
     color: #FFFFFF;
     position: relative; }
-    /* line 64, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1:after {
       position: absolute;
       content: '';
@@ -67714,45 +67790,45 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       left: 50%;
       margin-left: -20px; }
   @media only screen and (min-width: 40.0625em) {
-    /* line 77, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
-    #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1, #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2 {
-      text-align: left; }
-      /* line 80, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
-      #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1:after, #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2:after {
-        left: 0;
-        margin-left: 0; } }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 88, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 92, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1:after, #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2:after {
+      left: 0;
+      margin-left: 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 100, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1 {
+      font-size: 1.3125rem; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 106, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1 {
       font-size: 1.875rem; } }
   @media only screen and (min-width: 75.0625em) {
-    /* line 94, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 112, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-1 {
       font-size: 2.375rem;
       line-height: 1.2; } }
-  /* line 100, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+  /* line 118, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
   #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2 {
     color: #FFFFFF;
     font-size: 1.25rem;
     line-height: 1.3; }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 107, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2 {
       font-size: 1.0625rem;
       line-height: 1.2; } }
   @media only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 114, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 132, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2 {
       font-size: 1rem;
       line-height: 1.2;
       margin-bottom: 20px; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 122, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
+    /* line 140, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-banner.scss */
     #wrapper-land.wrapper-copo #copo-emprendimiento-banner .banner-content-main .banner-content .banner-title-2 {
       font-size: 1.125rem;
       line-height: 1.5;
-      margin-bottom: 20px;
-      text-align: center; } }
+      margin-bottom: 20px; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form {
@@ -67787,7 +67863,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       width: 400px;
       height: auto; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 39, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+    /* line 38, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form:before {
       content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
       position: absolute;
@@ -67796,13 +67872,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       margin-left: -200px;
       width: 600px;
       height: auto; } }
-  /* line 53, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+  /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form .form-title {
+    color: #7F3C73;
+    font-weight: 900; }
+  /* line 54, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form .form-subtitle {
     color: #67CCF7;
-    font-weight: 900;
-    font-size: 1.75rem; }
+    font-weight: 700; }
   /* line 60, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .form-copo-input {
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .form-copo-input {
     margin-bottom: 0.875rem;
     padding: 0.9375rem 0 0.9375rem 0.625rem;
     width: 100%;
@@ -67825,98 +67904,117 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom: 0;
     background-color: #FFFFFF; }
     /* line 70, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .form-copo-input:focus, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .form-copo-input:hover {
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .form-copo-input:focus, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .form-copo-input:hover {
       -moz-box-shadow: 12px 12px 49px -11px rgba(0, 0, 0, 0.41);
       -webkit-box-shadow: 12px 12px 49px -11px rgba(0, 0, 0, 0.41);
       box-shadow: 12px 12px 49px -11px rgba(0, 0, 0, 0.41); }
     @media only screen and (min-width: 75.0625em) {
       /* line 60, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .form-copo-input {
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .form-copo-input {
         padding: 1.5rem 0 1.5rem 1.375rem; } }
   /* line 96, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form {
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form {
     padding: 0.9375rem 0; }
     @media only screen and (min-width: 40.0625em) {
       /* line 96, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form {
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form {
         padding: 1.25rem 0 2.5rem; } }
     /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label {
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label {
       padding-left: 1.875rem;
-      line-height: normal; }
+      line-height: normal;
+      cursor: default; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
         /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label {
+        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label {
           padding-left: 1.25rem;
           margin-bottom: 3.5rem; } }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
         /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label {
+        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label {
           margin-bottom: 1.625rem; } }
       @media only screen and (min-width: 61.3125em) {
         /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label {
+        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label {
           margin-bottom: 1.875rem; } }
-      /* line 121, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label > span {
+      /* line 122, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label > span {
         font-size: 0.875rem;
+        color: #888888;
+        margin-bottom: 1.25rem; }
+        /* line 127, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label > span > a {
+          color: #ff99c7; }
+      /* line 132, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label:hover {
         color: #888888; }
-        /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label > span > a {
-          color: #c967a4; }
-      /* line 130, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label:hover {
-        color: #888888; }
-    /* line 136, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .legal-label > span {
-      margin-bottom: 1.25rem; }
-    /* line 142, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .copo-form-button {
+      /* line 136, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .legal-label:before {
+        cursor: pointer; }
+    /* line 143, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form [type="checkbox"]:not(:checked) + label.legal-label:before {
+      border-color: #AAAAAA;
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px;
+      border-radius: 4px; }
+    /* line 150, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .copo-form-button {
+      color: #FFFFFF;
       font-weight: 600;
       padding: 0.75rem 3.75rem;
       border: 1px solid #FFFFFF;
       -moz-border-radius: 4px;
       -webkit-border-radius: 4px;
       border-radius: 4px;
-      background-color: #ffbfda;
+      background-color: #ff99c7;
       *zoom: 1;
-      filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FFFFBFDA', endColorstr='#FFE9A6F2');
-      background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmYmZkYSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2U5YTZmMiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+      filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FFFF99C7', endColorstr='#FFDC8FEA');
+      background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmOTljNyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2RjOGZlYSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
       background-size: 100%;
-      background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ffbfda), color-stop(100%, #e9a6f2));
-      background-image: -moz-linear-gradient(top, #ffbfda 0%, #e9a6f2 100%);
-      background-image: -webkit-linear-gradient(top, #ffbfda 0%, #e9a6f2 100%);
-      background-image: linear-gradient(to bottom, #ffbfda 0%, #e9a6f2 100%); }
-      @media only screen and (min-width: 61.3125em) {
-        /* line 142, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #copo-form .legal-form .copo-form-button {
-          padding: 1.25rem 3.75rem; } }
+      background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ff99c7), color-stop(100%, #dc8fea));
+      background-image: -moz-linear-gradient(top, #ff99c7 0%, #dc8fea 100%);
+      background-image: -webkit-linear-gradient(top, #ff99c7 0%, #dc8fea 100%);
+      background-image: linear-gradient(to bottom, #ff99c7 0%, #dc8fea 100%); }
+      /* line 160, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .copo-form-button:hover {
+        *zoom: 1;
+        filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FFFF99C7', endColorstr='#FFDC8FEA');
+        background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmOTljNyIgc3RvcC1vcGFjaXR5PSIwLjYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNkYzhmZWEiIHN0b3Atb3BhY2l0eT0iMC42Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4g');
+        background-size: 100%;
+        background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, rgba(255, 153, 199, 0.6)), color-stop(100%, rgba(220, 143, 234, 0.6)));
+        background-image: -moz-linear-gradient(top, rgba(255, 153, 199, 0.6) 0%, rgba(220, 143, 234, 0.6) 100%);
+        background-image: -webkit-linear-gradient(top, rgba(255, 153, 199, 0.6) 0%, rgba(220, 143, 234, 0.6) 100%);
+        background-image: linear-gradient(to bottom, rgba(255, 153, 199, 0.6) 0%, rgba(220, 143, 234, 0.6) 100%); }
+      @media only screen and (min-width: 64.0625em) {
+        /* line 150, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-form.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-form #mc-embedded-subscribe-form .legal-form .copo-form-button {
+          font-size: 1.125rem;
+          padding: 0.9375rem 7.1875rem; } }
 
 /* line 5, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
-#wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-button {
-  border: 1px solid #BBBBBB;
+#wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-title {
   font-weight: 600;
   background-color: #FFFFFF;
-  color: #39CCFF;
-  text-transform: lowercase;
+  color: #BBBBBB;
+  text-transform: none;
   padding: 0.9375rem 1.75rem;
   font-size: 1rem;
   margin-top: -5rem;
   display: block; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
     /* line 5, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-button {
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-title {
       margin-top: -4.0625rem;
       font-size: 1.3125rem;
       display: inline-block; } }
   @media only screen and (min-width: 64.0625em) {
     /* line 5, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-button {
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .our-tools-title {
       margin-top: -3.125rem;
       padding: 2.1875rem 3.375rem;
       font-size: 1.75rem;
       display: inline-block; } }
-/* line 31, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 30, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-title {
   color: #7F3C73;
   font-size: 2rem;
@@ -67924,7 +68022,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   margin-bottom: 20px;
   padding-bottom: 20px;
   position: relative; }
-  /* line 39, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 38, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-title:after {
     position: absolute;
     content: '';
@@ -67934,40 +68032,40 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     bottom: 0;
     left: 0; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 31, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-title {
       font-size: 1.5rem; } }
-  /* line 53, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 52, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-title > span {
     font-size: 1.25rem;
     color: #888888; }
-/* line 59, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 58, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-head-text {
   color: #999999;
   font-size: 0.9375rem;
   margin-bottom: 1.25rem; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 59, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 58, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .tools-head-text {
       font-size: 0.875rem; } }
-/* line 69, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 68, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible {
   -moz-box-shadow: none;
   -webkit-box-shadow: none;
   box-shadow: none;
   border: 0; }
-  /* line 73, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 72, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-body {
     border: 0;
     padding: 0 1rem; }
-    /* line 77, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-body > span {
       color: #777777;
       font-size: 0.875rem; }
-  /* line 83, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 82, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item {
     margin-bottom: 0.3125rem; }
-    /* line 86, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-header {
       background-color: transparent;
       position: relative;
@@ -67982,13 +68080,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding-bottom: 0.8125rem;
       margin-bottom: 0.625rem; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 86, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+        /* line 85, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-header {
           font-size: 0.875rem; } }
-      /* line 105, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-header:hover {
         background-color: #F7F7F7; }
-      /* line 109, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 108, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-header > i {
         position: absolute;
         right: 0;
@@ -67997,31 +68095,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -o-transition: all 300ms ease-in;
         -webkit-transition: all 300ms ease-in;
         transition: all 300ms ease-in; }
-    /* line 117, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 116, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item.active {
       padding-bottom: 0.9375rem;
       background-color: #F7F7F7;
       -moz-border-radius: 4px;
       -webkit-border-radius: 4px;
       border-radius: 4px; }
-      /* line 122, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 121, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item.active .collapsible-header {
         color: #39CCFF; }
-        /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+        /* line 124, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item.active .collapsible-header > i {
           color: #39CCFF;
           -moz-transform: rotate(180deg);
           -ms-transform: rotate(180deg);
           -webkit-transform: rotate(180deg);
           transform: rotate(180deg); }
-    /* line 132, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 131, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-body {
       line-height: 1.3; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 138, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 137, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools .collapsible .collapsible-list-item .collapsible-body > span {
         font-size: 0.875rem; } }
-/* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 151, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-convocation {
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/herramientas/svg/copo-tools-convocatorias.svg");
   background-repeat: no-repeat;
@@ -68029,30 +68127,30 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   background-size: 500px;
   padding: 22.5rem 0 3.125rem; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 151, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-convocation {
       padding: 5rem 0;
       background-position: 166% 60px;
       background-size: 63%; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 151, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-convocation {
       padding: 6.25rem 0 3.75rem;
       background-position: 160% 60px;
       background-size: 63%; } }
   @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 151, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-convocation {
       padding: 7.5rem 0 6.25rem;
       background-position: right center;
       background-size: 48%; } }
   @media only screen and (min-width: 1440px) {
-    /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 151, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-convocation {
       padding: 12.5rem 0 6.25rem;
       background-position: right center;
       background-size: 48%; } }
-/* line 190, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis {
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/herramientas/svg/copo-tools-autodiagnostico.svg");
   background-repeat: no-repeat;
@@ -68061,12 +68159,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   padding: 22.5rem 0 3.125rem;
   position: relative; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 190, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis {
       padding: 3.125rem 0 0;
       background-position: 0 70px;
       background-size: 40%; }
-      /* line 203, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 202, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-1.svg");
         position: absolute;
@@ -68076,12 +68174,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 80px;
         height: auto; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 190, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis {
       padding: 6.25rem 0 3.75rem;
       background-position: -70px 60px;
       background-size: 46%; }
-      /* line 219, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 218, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-1.svg");
         position: absolute;
@@ -68091,12 +68189,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 108px;
         height: auto; } }
   @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 190, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis {
       padding: 7.5rem 0 6.25rem;
       background-position: left center;
       background-size: 37%; }
-      /* line 235, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 234, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-1.svg");
         position: absolute;
@@ -68106,12 +68204,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 170px;
         height: auto; } }
   @media only screen and (min-width: 1440px) {
-    /* line 190, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis {
       padding: 12.5rem 0 6.25rem;
       background-position: left center;
       background-size: 41%; }
-      /* line 251, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 250, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-1.svg");
         position: absolute;
@@ -68120,27 +68218,27 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         margin-left: -276px;
         width: 165px;
         height: auto; } }
-  /* line 264, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 263, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis .diagnosis-content-box .user-company-content-list h5 {
     margin-top: 0.4375rem; }
-  /* line 268, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 267, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis .diagnosis-content-box .user-company-content-list > li {
     margin-bottom: 1.25rem; }
-  /* line 272, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+  /* line 271, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis .diagnosis-content-box .user-company-content-list .diagnosis-icon {
     width: 60px;
     height: 60px; }
     @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-      /* line 272, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 271, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis .diagnosis-content-box .user-company-content-list .diagnosis-icon {
         width: 100px;
         height: 100px; } }
     @media only screen and (min-width: 75.0625em) {
-      /* line 272, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 271, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-autodiagnosis .diagnosis-content-box .user-company-content-list .diagnosis-icon {
         width: 120px;
         height: 120px; } }
-/* line 295, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 294, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace {
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/herramientas/svg/copo-tools-marketplace.svg");
   background-repeat: no-repeat;
@@ -68149,12 +68247,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   padding: 22.5rem 0 3.125rem;
   position: relative; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 295, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 294, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace {
       padding: 5rem 0 0;
       background-position: 166% 60px;
       background-size: 63%; }
-      /* line 308, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 307, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
         position: absolute;
@@ -68164,12 +68262,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 300px;
         height: auto; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 295, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 294, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace {
       padding: 6.25rem 0 0;
       background-position: 160% 60px;
       background-size: 63%; }
-      /* line 324, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 323, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
         position: absolute;
@@ -68179,12 +68277,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 500px;
         height: auto; } }
   @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 295, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 294, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace {
       padding: 7.5rem 0 5rem;
       background-position: right center;
       background-size: 48%; }
-      /* line 340, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 339, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
         position: absolute;
@@ -68194,12 +68292,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 500px;
         height: auto; } }
   @media only screen and (min-width: 1440px) {
-    /* line 295, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 294, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace {
       padding: 12.5rem 0 6.25rem;
       background-position: right 106px;
       background-size: 48%; }
-      /* line 356, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 355, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-marketplace:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
         position: absolute;
@@ -68208,7 +68306,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         margin-left: -359px;
         width: 693px;
         height: auto; } }
-/* line 373, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 372, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring {
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/herramientas/svg/copo-tools-mentorias.svg");
   background-repeat: no-repeat;
@@ -68217,12 +68315,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   padding: 22.5rem 0 3.125rem;
   position: relative; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 373, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 372, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring {
       padding: 5rem 0 0;
       background-position: -178px 60px;
       background-size: 63%; }
-      /* line 386, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 385, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-3.svg");
         position: absolute;
@@ -68232,12 +68330,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 300px;
         height: auto; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 373, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 372, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring {
       padding: 6.25rem 0 3.75rem;
       background-position: -240px 82px;
       background-size: 63%; }
-      /* line 402, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 401, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-3.svg");
         position: absolute;
@@ -68247,12 +68345,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 450px;
         height: auto; } }
   @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 373, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 372, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring {
       padding: 7.5rem 0 6.25rem;
       background-position: left center;
       background-size: 48%; }
-      /* line 418, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 417, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-3.svg");
         position: absolute;
@@ -68262,12 +68360,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 680px;
         height: auto; } }
   @media only screen and (min-width: 1440px) {
-    /* line 373, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 372, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring {
       padding: 12.5rem 0 6.25rem;
       background-position: left 170px;
       background-size: 48%; }
-      /* line 434, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 433, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-mentoring:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-3.svg");
         position: absolute;
@@ -68276,7 +68374,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         margin-left: -405px;
         width: 810px;
         height: auto; } }
-/* line 451, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+/* line 450, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn {
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/herramientas/svg/copo-tools-aprende.svg");
   background-repeat: no-repeat;
@@ -68285,12 +68383,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   padding: 22.5rem 0 3.125rem;
   position: relative; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 451, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 450, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn {
       padding: 5rem 0;
       background-position: 166% 60px;
       background-size: 63%; }
-      /* line 464, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 463, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-4.svg");
         position: absolute;
@@ -68300,12 +68398,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 186px;
         height: auto; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 451, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 450, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn {
       padding: 6.25rem 0 3.75rem;
       background-position: 160% 60px;
       background-size: 63%; }
-      /* line 480, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 479, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-4.svg");
         position: absolute;
@@ -68315,12 +68413,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 200px;
         height: auto; } }
   @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 451, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 450, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn {
       padding: 7.5rem 0 6.25rem;
       background-position: right center;
       background-size: 48%; }
-      /* line 496, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 495, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-4.svg");
         position: absolute;
@@ -68330,12 +68428,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 290px;
         height: auto; } }
   @media only screen and (min-width: 1440px) {
-    /* line 451, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+    /* line 450, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn {
       padding: 12.5rem 0;
       background-position: right 170px;
       background-size: 48%; }
-      /* line 512, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
+      /* line 511, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-tools.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-tools #tools-learn:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-2.svg");
         position: absolute;
@@ -68358,7 +68456,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community {
       background-size: 640px 796px;
       height: 810px;
-      padding: 6.25rem 0; } }
+      padding: 2.8125rem 0; } }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community {
@@ -68389,64 +68487,71 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding: 8.125rem 0; } }
   @media only screen and (min-width: 40.0625em) {
     /* line 44, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .section-header-text {
+      font-size: 1rem; } }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 50, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-content-item {
       padding: 0 1.875rem; } }
   @media only screen and (min-width: 40.0625em) {
-    /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    /* line 55, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-content-item.top-items {
       margin-top: 6.25rem; } }
   @media only screen and (min-width: 40.0625em) {
-    /* line 55, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    /* line 61, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-content-item.bottom-items {
       margin-top: 0.9375rem; } }
   @media only screen and (min-width: 64.0625em) {
-    /* line 55, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    /* line 61, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-content-item.bottom-items {
       margin-top: 3.125rem; } }
-  /* line 66, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+  /* line 72, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list {
     margin-bottom: 0.75rem; }
     @media only screen and (min-width: 40.0625em) {
-      /* line 70, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list > li {
         display: block;
         text-align: center;
         width: auto;
         padding-right: 0; }
-        /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+        /* line 82, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list > li:first-child {
           margin-bottom: 12px; } }
-    /* line 82, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    /* line 88, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-icon {
       width: 70px;
       height: auto; }
+    /* line 94, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > p {
+      color: #777777; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 89, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 101, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > p {
-        font-size: 0.875rem; } }
+        font-size: 0.8125rem; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 96, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 108, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-icon {
         width: 60px; }
-      /* line 101, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 113, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > h6 {
         font-size: 0.875rem; }
-      /* line 105, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 117, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > p {
         font-size: 0.75rem; } }
     @media only screen and (min-width: 1440px) {
-      /* line 112, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 124, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-icon {
         width: 100px;
         height: auto; }
-      /* line 118, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 130, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > h6 {
         font-size: 1.3125rem;
         font-weight: normal;
         margin-bottom: 0.875rem; }
-      /* line 124, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
+      /* line 136, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-community.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-community .comunidad-list .comunidad-list-item > p {
-        font-size: 1rem; } }
+        font-size: 0.9375rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news {
@@ -68454,17 +68559,23 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   height: 800px;
   padding: 6.25rem 0;
   position: relative; }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news {
-      padding-top: 0; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news {
       height: 538px;
       padding: 1.25rem 0;
       background-size: 160%; } }
-  /* line 18, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news {
+      padding-top: 0;
+      height: 670px; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news {
+      padding: 3.125rem 0 0;
+      height: 700px; } }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/dashed-lines/copo-dashedline-5.svg");
     position: absolute;
@@ -68474,69 +68585,69 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 12px;
     height: auto; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news:before {
         height: 550px;
         background-size: 600px;
         padding: 0; } }
     @media only screen and (min-width: 61.3125em) {
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news:before {
         top: 0px; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news:before {
         top: -37px; } }
-  /* line 43, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 50, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-list {
     padding-top: 40px;
     padding-bottom: 70px; }
-  /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 56, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next {
     position: absolute;
     height: auto;
     top: 50%;
     margin-top: -48px; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next {
         width: 24px;
         top: 39%; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next {
         width: 31px; } }
     @media only screen and (min-width: 64.0625em) {
-      /* line 49, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next {
         width: 42px; } }
-  /* line 69, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-dots {
     bottom: auto; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 69, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+      /* line 76, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-dots {
         bottom: 50px; } }
-    /* line 78, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-dots button:hover:before {
       color: #39CCFF; }
-    /* line 86, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 93, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-dots .slick-active > button:before {
       color: #39CCFF; }
-  /* line 93, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 100, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev {
     left: 10px; }
-    /* line 96, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 103, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-prev:before {
       content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/news/copo-news-arrow-left.svg"); }
-  /* line 101, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 108, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next {
     right: 10px; }
-    /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 111, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .slick-copo-emprendimiento-news .slick-next:before {
       content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/news/copo-news-arrow-right.svg"); }
   @media only screen and (min-width: 40.0625em) {
-    /* line 110, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 117, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box {
       padding: 3.125rem;
       background: rgba(255, 255, 255, 0.7);
@@ -68546,28 +68657,28 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -moz-box-shadow: 9px 21px 89px -10px rgba(0, 0, 0, 0.22);
       -webkit-box-shadow: 9px 21px 89px -10px rgba(0, 0, 0, 0.22);
       box-shadow: 9px 21px 89px -10px rgba(0, 0, 0, 0.22); } }
-  /* line 119, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 126, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-pictogram {
     width: 168px;
     height: auto;
     margin: 0 auto 25px; }
-  /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 132, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-title {
     color: #7F3C73;
     font-weight: 700; }
-  /* line 130, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+  /* line 137, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-text {
     color: #727272;
     margin-bottom: 0; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 136, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 143, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-pictogram {
       width: 215px; }
-    /* line 140, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 147, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-title {
       font-size: 1.3125rem;
       padding: 0 1.25rem; }
-    /* line 145, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
+    /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-news.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-news .news-item-content-box .news-text {
       font-size: 0.875rem;
       padding: 0 1.25rem; } }
@@ -68640,22 +68751,32 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     background-color: #FFFFFF;
     width: 0; }
   /* line 79, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-section {
+    *zoom: 1;
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF67CCF7', endColorstr='#FF3EA3FF');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzY3Y2NmNyIgc3RvcC1vcGFjaXR5PSIwLjE1Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2VhM2ZmIiBzdG9wLW9wYWNpdHk9IjAuMSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, rgba(103, 204, 247, 0.15)), color-stop(100%, rgba(62, 163, 255, 0.1)));
+    background-image: -moz-linear-gradient(top, rgba(103, 204, 247, 0.15) 0%, rgba(62, 163, 255, 0.1) 100%);
+    background-image: -webkit-linear-gradient(top, rgba(103, 204, 247, 0.15) 0%, rgba(62, 163, 255, 0.1) 100%);
+    background-image: linear-gradient(to bottom, rgba(103, 204, 247, 0.15) 0%, rgba(62, 163, 255, 0.1) 100%); }
+  /* line 87, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-icon {
+    width: 420px;
+    height: auto;
+    margin-bottom: 20px; }
+  /* line 93, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-title {
     color: #7F3C73;
-    font-size: 1.5rem;
+    font-weight: 700;
     position: relative;
     margin-bottom: 1.25rem;
     padding-bottom: 1.25rem; }
-    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 79, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-title {
-        font-size: 1.3125rem; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 79, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+      /* line 93, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-title {
-        font-size: 1.4375rem;
         margin-top: 20px; } }
-    /* line 95, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+    /* line 104, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-title:after {
       background-color: #CCCCCC;
       content: "";
@@ -68666,7 +68787,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       margin-left: -25px;
       width: 50px;
       bottom: 0; }
-  /* line 108, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+  /* line 117, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .management-bottom-subtitle {
+    font-size: 0.875rem; }
+  /* line 121, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
   #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box {
     -moz-border-radius: 8px;
     -webkit-border-radius: 8px;
@@ -68676,42 +68800,42 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     padding: 0 1.875rem 1.875rem;
     border: 0; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 108, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+      /* line 121, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box {
         height: 290px;
         margin-bottom: 1.25rem; }
-        /* line 119, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 132, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-text {
           display: none;
           -moz-transition: all 500ms ease-in-out;
           -o-transition: all 500ms ease-in-out;
           -webkit-transition: all 500ms ease-in-out;
           transition: all 500ms ease-in-out; } }
-    /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+    /* line 138, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img {
       width: 200px;
       height: auto; }
-      /* line 129, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+      /* line 142, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img.tools {
         width: 218px;
         margin-top: -7px; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 125, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 138, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img {
           width: 120px;
           height: auto;
           margin-bottom: 1.25rem; }
-          /* line 139, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+          /* line 152, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
           #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-img.tools {
             width: 128px; } }
     @media only screen and (min-width: 64.0625em) {
-      /* line 146, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+      /* line 159, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover {
         -moz-transition: all 500ms ease-in-out;
         -o-transition: all 500ms ease-in-out;
         -webkit-transition: all 500ms ease-in-out;
         transition: all 500ms ease-in-out; }
-        /* line 149, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 162, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover .services-img {
           opacity: 0.1;
           filter: alpha(opacity=10);
@@ -68720,7 +68844,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -o-transition: all 500ms ease-in-out;
           -webkit-transition: all 500ms ease-in-out;
           transition: all 500ms ease-in-out; }
-        /* line 155, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 168, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover .services-inner-box {
           bottom: 0;
           padding-top: 2.1875rem;
@@ -68728,10 +68852,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -o-transition: all 500ms ease-in-out;
           -webkit-transition: all 500ms ease-in-out;
           transition: all 500ms ease-in-out; }
-          /* line 160, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+          /* line 173, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
           #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover .services-inner-box .services-title {
             color: #000000; }
-            /* line 163, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+            /* line 176, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
             #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover .services-inner-box .services-title:after {
               background-color: #99E5FF;
               content: "";
@@ -68742,7 +68866,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
               margin-left: -25px;
               width: 50px;
               bottom: 0; }
-          /* line 176, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+          /* line 189, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
           #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box:hover .services-inner-box .services-text {
             display: block;
             -moz-transition: all 500ms ease-in-out;
@@ -68750,7 +68874,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             -webkit-transition: all 500ms ease-in-out;
             transition: all 500ms ease-in-out; } }
     @media only screen and (min-width: 64.0625em) {
-      /* line 184, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+      /* line 197, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
       #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box {
         position: absolute;
         left: 0;
@@ -68763,7 +68887,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -o-transition: all 500ms ease-in-out;
         -webkit-transition: all 500ms ease-in-out;
         transition: all 500ms ease-in-out; } }
-    /* line 197, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+    /* line 210, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box .services-title {
       font-weight: 400;
       font-size: 1.125rem;
@@ -68772,26 +68896,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       position: relative;
       color: #7F3C73; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 197, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 210, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box .services-title {
           font-size: 1rem;
           margin-top: 0;
           margin-bottom: 1.25rem; } }
       @media only screen and (min-width: 64.0625em) {
-        /* line 197, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 210, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box .services-title {
           color: #727272;
           padding-bottom: 0.9375rem; } }
-    /* line 217, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+    /* line 230, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
     #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box .services-text {
       font-weight: 300;
       font-size: 0.9375rem;
       color: #727272; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 217, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
+        /* line 230, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-management.scss */
         #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-management .services-box .services-inner-box .services-text {
           font-size: 0.875rem;
           line-height: 1.4; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-partners.scss */
+#wrapper-land.wrapper-copo #main-land #copo-emprendimiento-partners {
+  background-color: #FFFFFF; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-partners.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-partners .partners-subtitle {
+    color: #67CCF7; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-partners.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-partners .slick-copo-emprendimiento-partners .partners-slick-item {
+    display: inline-block;
+    vertical-align: middle;
+    float: none; }
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-partners.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-partners .slick-copo-emprendimiento-partners .partners-slick-item > img {
+      margin: 0 auto; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-contact.scss */
 #wrapper-land.wrapper-copo #main-land #copo-emprendimiento-contact .contact-box {
@@ -79116,13 +79255,13 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 24, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
   #wrapper-land.wrapper-copo #footer-land .copyright-social-footer {
     background-color: #222222; }
-  /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
-    padding: 2.5rem 0; }
-    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-      /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
-        padding: 0; } }
+  /* line 51, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial {
+    padding: 0; }
+    @media only screen and (min-width: 1440px) {
+      /* line 51, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial {
+        padding: 2.5rem 0; } }
 
 /* line 1, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
 #wrapper-land.wrapper-sena {

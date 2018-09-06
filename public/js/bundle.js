@@ -123852,60 +123852,60 @@ var FormatOptions = [
 
 },{}],500:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": false,
-	"port": 3001,
-	"host": "http://localhost",
-	"db": {
-		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
-	},
-	"redis": {
-		"port": 6379,
-		"host": "localhost"
-	},
-	"session": {
-		"secret": "TuProyecto",
-		"key": "tp"
-	},
-	"cookie": {
-		"secret": "TuProyecto"
-	},
-	"secure": false,
-	"loginsecure": false,
-	"sentry": "dsn",
-	"assetsPath": "/resources/assets",
-	"publicPath": "/public",
-	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public",
-	"certs": [
-		{
-			"domain": "redcoomeva.com",
-			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-		},
-		{
-			"domain": "aldeainnpulsa.com",
-			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-		},
-		{
-			"domain": "disenaelcambio.fundacionterpel.org",
-			"key": "/usr/local/apache/ssl/terpel/terpel.key",
-			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-		},
-		{
-			"domain": "coposoftware.com",
-			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-		}
-	]
+    "NODE_ENV": "development",
+    "TEST": false,
+    "port": 3001,
+    "host": "http://localhost",
+    "db": {
+        "name": "tuproyecto",
+        "host": "localhost",
+        "username": "",
+        "password": ""
+    },
+    "redis": {
+        "port": 6379,
+        "host": "localhost"
+    },
+    "session": {
+        "secret": "TuProyecto",
+        "key": "tp"
+    },
+    "cookie": {
+        "secret": "TuProyecto"
+    },
+    "secure": false,
+    "loginsecure": false,
+    "sentry": "dsn",
+    "assetsPath": "/resources/assets",
+    "publicPath": "/public",
+    "relativePath": "../",
+    "BASE_PATHNAME": "/plataforma/public",
+    "certs": [
+        {
+            "domain": "redcoomeva.com",
+            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+        },
+        {
+            "domain": "aldeainnpulsa.com",
+            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+        },
+        {
+            "domain": "disenaelcambio.fundacionterpel.org",
+            "key": "/usr/local/apache/ssl/terpel/terpel.key",
+            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+        },
+        {
+            "domain": "coposoftware.com",
+            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+        }
+    ]
 }
 
 },{}],501:[function(require,module,exports){
