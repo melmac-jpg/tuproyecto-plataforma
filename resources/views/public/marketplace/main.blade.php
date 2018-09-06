@@ -149,7 +149,7 @@
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
 							</li>
-							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
+							@if( Auth::user()->ability('seller,super-admin', 'create', ['module'  => '/marketplace']) )
 								<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
 								</li>

@@ -99,7 +99,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
-						<a href="" class="item-thumb">
+						<a href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" class="item-thumb">
 							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
 						</a>
 					</div>

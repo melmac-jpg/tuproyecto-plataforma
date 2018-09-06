@@ -184,11 +184,14 @@ class EventoController extends Controller {
             abort(404);
 		}
 
+		$eventDetail = Evento::buildEvent($event);
+
 		if ($request->ajax()) {
-			return response()->json(Evento::buildEvent($event));
+			return response()->json($eventDetail);
 		}
 
-		$data['event'] = $event;
+		$data['event'] = $eventDetail;
+
 		return view('public/calendar/main', $data);
 	}
 

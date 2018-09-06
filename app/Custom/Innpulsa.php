@@ -26,7 +26,7 @@ class Innpulsa
 
 	public static $evaluation_challenge_1_2 = 9;
 
-	public static $email_user_institution = 'darlin.rodriguez@innpulsacolombia.com';
+	public static $email_user_institution = 'moises.carrillo@innpulsacolombia.com';
 
 	public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
 
