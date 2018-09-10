@@ -334,6 +334,7 @@ class Contenido extends Model {
 		$object->nickname_usuario = $article->nickname_usuario;
 
 		$object->url_profile = $article->usuario->getProfileUrl();
+		$object->tags_content = $article->tags()->get()->implode('texto_tag', ',');
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$article->codigo_contenido, Recurso::getResource('blog.gestion')]);
@@ -361,4 +362,9 @@ class Contenido extends Model {
 	{
 		return $this->hasMany('App\ContenidoInstitucion', 'codigo_contenido', 'codigo_contenido');
 	}
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_contenido', 'codigo_contenido', 'codigo_tag');
+    }
 }

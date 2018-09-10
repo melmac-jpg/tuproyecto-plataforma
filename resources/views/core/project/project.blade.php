@@ -2,11 +2,19 @@
 
 @if(isset($entity))
 	@section('title_site'){{{ trim($entity->nombre_usuario) }}}@stop
+	@section('meta_description'){{{ trim($entity->biografia_usuario) }}}@stop
 	@section('meta_type'){{ 'article' }}@stop
 	@section('meta_url'){{ URL::route('proyecto.proyecto', ['proyecto' => $entity->nickname_usuario]) }}@stop
-	@section('meta_title'){{{ trim($entity->nombre_usuario) }}}@stop
-	@section('meta_description'){{{ trim($entity->biografia_usuario) }}}@stop
-	@section('meta_image'){{{ $entity->imagen_usuario ? $entity->imagen_usuario : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by facebook --}}
+	@section('meta_ob_title'){{{ $entity->nombre_usuario }}}@stop
+	@section('meta_ob_description'){{{ trim($entity->biografia_usuario) }}}@stop
+	@section('meta_ob_image'){{{ $entity->imagen_usuario ? $entity->imagen_usuario : Config::get('tuproyecto.image_project') }}}@stop
+
+	{{-- Metas by twitter --}}
+	@section('meta_tw_title'){{{ $entity->nombre_usuario }}}@stop
+	@section('meta_tw_description'){{{ trim($entity->biografia_usuario) }}}@stop
+	@section('meta_tw_image'){{{ $entity->imagen_usuario ? $entity->imagen_usuario : Config::get('tuproyecto.image_project') }}}@stop
 @else
 	@section('meta_url'){{ Request::url() }}@stop
 @endif

@@ -283,6 +283,7 @@ class Evento extends Model {
 		$object->url_evento_organizador = $event->url_evento_organizador;
 		$object->nombre_evento = strip_tags($event->nombre_evento);
 		$object->descripcion_evento = $event->descripcion_evento;
+		$object->resumen_evento = $event->resumen_evento;
 		$object->lugar_evento = $event->lugar_evento;
 		$object->codigo_tipo_evento = $event->codigo_tipo_evento;
 		$object->codigo_ciudad = $event->codigo_ciudad;
@@ -300,6 +301,15 @@ class Evento extends Model {
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
 		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
 		$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+
+		// SEO
+		$object->titulo_facebook_evento = $event->titulo_facebook_evento;
+		$object->descripcion_facebook_evento = $event->descripcion_facebook_evento;
+		$object->imagen_facebook_evento = $event->imagen_facebook_evento;
+		$object->titulo_twitter_evento = $event->titulo_twitter_evento;
+		$object->descripcion_twitter_evento = $event->descripcion_twitter_evento;
+		$object->imagen_twitter_evento = $event->imagen_twitter_evento;
+		$object->tags_content = $event->tags()->get()->implode('texto_tag', ',');
 
 		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join) use($event){
 			$join->on('usuario_evento.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
@@ -473,4 +483,9 @@ class Evento extends Model {
 	{
 		return $this->hasOne('App\UsuarioEvento', 'codigo_usuario_institucion', 'codigo_usuario_institucion');
 	}
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_evento', 'codigo_evento', 'codigo_tag');
+    }
 }

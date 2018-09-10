@@ -168,7 +168,9 @@ class AprendeController extends Controller {
 			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
 		}
 
-		return view('core/learn/main');
+		$data['course'] = Curso::buildCourse($dataCourse);
+
+		return view('core/learn/main', $data);
 	}
 
 	public function showCourseThemeClass($type,$category,$course, $theme, $class)
