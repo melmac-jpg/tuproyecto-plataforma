@@ -19,7 +19,7 @@
 						<div class="medium-12 columns">
 							@if(isset($categories))
 								@foreach($categories as $category)
-									{{--*/ $catchannels = $channels->where('codigo_categoria_canal', $category->codigo_categoria_canal); /*--}}
+									@php $catchannels = $channels->where('codigo_categoria_canal', $category->codigo_categoria_canal); @endphp
 									@if(isset($catchannels) && count($catchannels) > 0)
 										<h6 class="channels-list-heading">{{ $category->nombre_categoria_canal }}</h6>
 										<ul class="mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2 channels-list-group">
@@ -37,7 +37,7 @@
 							@endif
 
 							{{-- Others --}}
-							{{--*/ $catchannels = $channels->where('codigo_categoria_canal', null); /*--}}
+							@php $catchannels = $channels->where('codigo_categoria_canal', null); @endphp
 							@if(isset($catchannels) && count($catchannels) > 0)
 								<h6 class="channels-list-heading">Otros</h6>
 								<ul class="mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2 channels-list-group">
@@ -62,5 +62,4 @@
 			</div>
 		</div>
 	</section>
-
 @stop

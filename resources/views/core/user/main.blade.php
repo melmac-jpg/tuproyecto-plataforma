@@ -124,9 +124,9 @@
 												</ul>
 											</div>
 											@if (Auth::check())
-												<% if(owner) { %>
+												<% if(owner && !_.isEmpty(last_income)) { %>
 													<div class="user-last-login">
-														<span>Último ingreso: <b class="inst-color-secondary"><%- window.moment(ultimo_ingreso_usuario).format("dddd D [de] MMMM, YYYY [a las] LT a") %></b></span>
+														<span>Último ingreso: <b class="inst-color-secondary"><%- window.moment(last_income).format("dddd D [de] MMMM, YYYY [a las] LT a") %></b></span>
 													</div>
 												<% } %>
 											@endif
