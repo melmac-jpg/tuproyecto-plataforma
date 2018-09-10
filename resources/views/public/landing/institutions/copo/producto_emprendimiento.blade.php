@@ -1,7 +1,6 @@
 @extends('layout.landing.layout')
 @section('content')
 
-
 <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
 	{{-- <header id="copo-emprendimiento-header-land" class="fixed header">
 		<div class="contain-top-bar sticky-top-menu">
@@ -9,7 +8,7 @@
 			  	<ul class="title-area">
 			    	<li class="name">
 			    		<h1 class="hide-for-medium-up">
-			    			<a class="copo-inst-logo" href="#">
+			    			<a class="copo-inst-logo" href="{{ route('home') }}">
 			      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
 			      			</a>
 			    		</h1>
@@ -20,7 +19,7 @@
 			    	<ul class="inline-list-grid no-spacing clearfix">
 			    		<li class="show-for-medium-up">
 				    		<div>
-				      			<a class="copo-inst-logo" href="#">
+				      			<a class="copo-inst-logo" href="{{ route('home') }}">
 				      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
 				      			</a>
 				    		</div>
@@ -53,27 +52,25 @@
 
 	{{-- banner --}}
 	<section id="copo-emprendimiento-banner">
-
 		<div class="banner-content-main">
 			<div class="row">
 				<div class="mobile-12 small-6 medium-5 medium-offset-1 large-offset-0 large-6 columns end">
 					<div class="banner-content mobile-only-text-center small-only-text-center">
-						<img class="temporal-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
+						<a href="{{ route('home') }}">
+							<img class="temporal-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimiento-logo.svg" alt="">
+						</a>
 						<h2 class="banner-title-1">¡Adiós a la gestión desarticulada!</h2>
 						<p class="banner-title-2">Copo software es una plataforma diseñada para impulsar, acompañar y fortalecer las iniciativas de emprendimiento, innovación y desarrollo empresarial de tu compañía.</p>
 						<div class="flex-video widescreen copo-emprendimiento-about-video radius ">
-							<iframe width="560" height="315" src="https://www.youtube.com/embed/o6UfXHMDEns" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+							<iframe width="560" height="315" src="https://www.youtube.com/embed/ZwtI4Z-_B-w" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-
 	</section>
 
-
 	<div id="main-land" class="main-section">
-
 		<section id="copo-emprendimiento-form">
 			<div class="row">
 				<div class="small-12 columns">
@@ -81,121 +78,47 @@
 					<p class="form-subtitle">Regístrate para obtener tu versión de prueba</p>
 				</div>
 			</div>
-			{{-- <form id="copo-form">
-
-
-				<div class="row">
-
-				    <div class="mobile-12 tablet-6 large-6 columns">
-				    	<label>
-					        <input class="form-copo-input" type="text" placeholder="Nombre" />
-					    </label>
-
-					    <label>
-					        <input class="form-copo-input" type="text" placeholder="Email" />
-					    </label>
-				    </div>
-
-
-				    <div class="mobile-12 tablet-6 large-6 columns">
-				    	<label>
-					        <input class="form-copo-input" type="text" placeholder="Teléfono" />
-					    </label>
-
-					    <label>
-					        <input class="form-copo-input" type="text" placeholder="Empresa" />
-					    </label>
-				    </div>
-
-				</div>
-
-
-
-
-				<div class="row">
-				  	<div class="tablet-12 large-8 large-centered columns">
-				  		<div class="legal-form text-center">
-				  			<div>
-						      	<input id="checkbox1" class="legal-check" type="checkbox">
-						      	<label class="legal-label" for="checkbox1">
-						      		<span>Al registrarte, aceptas los <a href="">Términos de Uso</a> y las <a href="">Políticas de Privacidad</a>, incluyendo el <a href="">Uso de Cookies</a>.
-						      		</span>
-						  		</label>
-				  			</div>
-				  			<div>
-								<button class="copo-form-button">Enviar</button>
-				  			</div>
-					  	</div>
-				    </div>
-				</div>
-
-
-			</form> --}}
-
 
 			<!-- Begin MailChimp Signup Form -->
 			<div id="mc_embed_signup">
-
 				<form action="https://tuproyecto.us11.list-manage.com/subscribe/post?u=8f6560ac7b90e76036e868855&amp;id=851dba960a" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-
 					{{-- <div id="mc_embed_signup_scroll"> --}}
-
-
 					<div class="row">
 				    	<div class="mobile-12 tablet-6 large-6 columns">
-
-
 							<div class="mc-field-group">
 								<label for="mce-FNAME">
 									<input class="form-copo-input" type="text" value="" name="FNAME" class="required" id="mce-FNAME" placeholder="Nombre">
 								</label>
 							</div>
-
-
 							<div class="mc-field-group">
 								<label for="mce-EMAIL">
 									<input class="form-copo-input" type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL" placeholder="Email">
 								</label>
 							</div>
-
 						</div>
-
-
 				    	<div class="mobile-12 tablet-6 large-6 columns">
-
 							<div class="mc-field-group size1of2">
 								<label for="mce-PHONE">
 									<input class="form-copo-input" type="text" name="PHONE" class="" value="" id="mce-PHONE" placeholder="Teléfono">
 								</label>
 							</div>
-
-
 							<div class="mc-field-group size1of2">
 								<label for="mce-COMPANY">
 									<input class="form-copo-input" type="text" name="COMPANY" class="" value="" id="mce-COMPANY" placeholder="Empresa">
 								</label>
 							</div>
-
-
 							{{-- ERRORES MAILCHIMP --}}
 							<div id="mce-responses" class="clear">
 								<div class="response" id="mce-error-response" style="display:none"></div>
 								<div class="response" id="mce-success-response" style="display:none"></div>
 							</div>    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
-
 							<div style="position: absolute; left: -5000px;" aria-hidden="true">
 						    	<input type="text" name="b_8f6560ac7b90e76036e868855_851dba960a" tabindex="-1" value="">
 						    </div>
-
 						</div>
 					</div>
-
-
-
 					<div class="row">
 						<div class="tablet-12 large-8 large-centered columns">
-
-
 							<div class="legal-form text-center">
 								<div>
 							      	<input id="checkbox1" class="legal-check" type="checkbox">
@@ -204,25 +127,14 @@
 							      		</span>
 							  		</label>
 					  			</div>
-
-
 							    <input type="submit" value="ENVIAR" name="subscribe" id="mc-embedded-subscribe" class="copo-form-button">
-
 							</div>
 						</div>
-
 					</div>
-
-
 				</form>
 			</div>
-
 			<!--End mc_embed_signup-->
-
-
-
 		</section>
-
 
 		<section id="copo-emprendimiento-tools">
 			<div class="row">
@@ -232,7 +144,6 @@
 					</span>
 				</div>
 			</div>
-
 			<div id="tools-convocation">
 				<div class="row">
 					<div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
@@ -270,19 +181,14 @@
 				</div>
 			</div>
 
-
 			<div id="tools-autodiagnosis" class="">
 				<div class="row">
 					<div class="mobile-12 small-7 small-offset-5 columns">
-
 						<div class="diagnosis-content-box">
-
 							<h4 class="tools-title">Mejora la competitividad</h4>
 							<p class="tools-head-text">Apoya a los emprendedores y empresarios en el desarrollo de sus fortalezas y competitividad con base en el autodiagnóstico como herramienta de la transformación.</p>
-
 							<div class="row">
 								<div class="small-6 tablet-12 columns">
-
 									<ul class="no-bullet user-company-content-list">
 										<li>
 											<ul class="inline-list-grid align-top">
@@ -308,7 +214,6 @@
 										</li>
 									</ul>
 								</div>
-
 								<div class="small-6 tablet-12 columns">
 									<ul class="collapsible no-bullet">
 									    <li class="collapsible-list-item active">
@@ -324,12 +229,9 @@
 										    </div>
 									    </li>
 									</ul>
-
 								</div>
 							</div>
 						</div>
-
-
 					</div>
 				</div>
 			</div>
@@ -438,12 +340,8 @@
 					</div>
 				</div>
 			</div>
-
-
 		</section>
-
-
-
+		{{-- comunidad  --}}
 		<section id="copo-emprendimiento-community">
 			<div class="row">
 				<div class="small-12 columns">
@@ -454,11 +352,8 @@
 					</div>
 				</div>
 			</div>
-
-
 			<div class="row">
 				<div class="small-12 tablet-4 large-4 columns">
-
 					<div class="comunidad-content-item top-items">
 						<ul class="inline-list-grid align-top no-bullet comunidad-list">
 							<li class="has-image">
@@ -470,16 +365,11 @@
 							</li>
 						</ul>
 					</div>
-
 				</div>
-
 				<div class="show-for-tablet-up tablet-4 large-4 columns text-center">
 					<img class="text-center" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/comunidad/svg/pictograms/copo-comunidad-actualizaciones.svg" alt="">
 				</div>
-
-
 				<div class="small-12 tablet-4 large-4 columns">
-
 					<div class="comunidad-content-item top-items">
 						<ul class="inline-list-grid align-top no-bullet comunidad-list">
 							<li class="has-image">
@@ -491,16 +381,10 @@
 							</li>
 						</ul>
 					</div>
-
 				</div>
-
 			</div>
-
-
 			<div class="row">
-
 				<div class="small-12 tablet-4 tablet-push-2 large-4 large-push-2 columns">
-
 					<div class="comunidad-content-item bottom-items">
 						<ul class="inline-list-grid align-top no-bullet comunidad-list">
 							<li class="has-image">
@@ -512,9 +396,7 @@
 							</li>
 						</ul>
 					</div>
-
 				</div>
-
 				<div class="small-12 tablet-4 tablet-pull-2 large-4 large-pull-2 columns">
 					<div class="comunidad-content-item bottom-items">
 						<ul class="inline-list-grid align-top no-bullet comunidad-list">
@@ -527,20 +409,14 @@
 							</li>
 						</ul>
 					</div>
-
 				</div>
 			</div>
-
 		</section>
-
+		{{-- noticias --}}
 		<section id="copo-emprendimiento-news">
-
 			<div class="row">
 				<div class="small-12 columns">
-
-
 					<div class="slick-copo-emprendimiento-news">
-
 						<div class="news-slick-item wrap-img-slider">
 							<div class="row">
 								<div class="mobile-12 mobile-centered tablet-8 large-6 columns">
@@ -552,7 +428,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="news-slick-item wrap-img-slider">
 							<div class="row">
 								<div class="mobile-12 mobile-centered tablet-8 large-6 columns">
@@ -564,7 +439,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="news-slick-item wrap-img-slider">
 							<div class="row">
 								<div class="mobile-12 mobile-centered tablet-8 large-6 columns">
@@ -576,16 +450,10 @@
 								</div>
 							</div>
 						</div>
-
-
 					</div>
-
-
 				</div>
 			</div>
-
 		</section>
-
 		{{-- copo services --}}
 		<section id="copo-emprendimiento-management">
 			<div class="row">
@@ -658,7 +526,6 @@
 
 		{{-- partners --}}
 		<section id="copo-emprendimiento-partners" class="block-vpadding-both">
-
 			<div class="row">
 				<div class="small-12 columns">
 					<h3 class="section-title text-center block-vpadding-top">Contamos con más de cinco años de experiencia fortaleciendo las iniciativas de emprendimiento en Colombia.</h3>
@@ -702,7 +569,6 @@
 				</div>
 			</div>
 		</section>
-
 		{{-- contact --}}
 		<section id="copo-emprendimiento-contact">
 			<div class="row collapse full-width col-equal-height">
@@ -761,4 +627,3 @@
 </div> {{-- wrapper land --}}
 
 @stop
-

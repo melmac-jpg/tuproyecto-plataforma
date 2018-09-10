@@ -10,6 +10,11 @@
 		.title-section-land {
 			font-weight: 300;
 			font-family: 'Ubuntu', sans-serif;
+
+            @media #{$tablet-only}, #{$medium-only} {
+                font-size: 27px;
+                margin-top: rem-calc(20);
+            }
 		}
 	}
 
@@ -23,11 +28,6 @@
 
 		.copyright-social-footer {
 			background-color: $jet;
-
-			.list-social-footer {
-				.footer-social-icons {
-				}
-			}
 		}
 	}
 

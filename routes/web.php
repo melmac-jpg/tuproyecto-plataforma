@@ -481,6 +481,11 @@ Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], func
 });
 
 /*
+| LandingPage 
+*/
+Route::get('{category}/{slug}', ['as' => 'landingpage', 'uses' => 'HomeController@landing']);
+
+/*
 | Auth Landing
 */
 Route::get('{slug}', ['as' => 'landing', 'uses' => 'HomeController@show']);

@@ -8,7 +8,7 @@
 				    	<li class="name">
 				    		<h1 class="hide-for-medium-up">
 				    			<a class="copo-inst-logo" href="#">
-				      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
+				      				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.svg" alt="">
 				      			</a>
 				    		</h1>
 				    	</li>
@@ -16,12 +16,10 @@
 				  	</ul>
 				 	<section class="left top-bar-section">
 				    	<ul class="inline-list-grid no-spacing clearfix">
-				    		<li class="show-for-medium-up">
-					    		<div>
-					      			<a class="copo-inst-logo" href="#">
-					      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
-					      			</a>
-					    		</div>
+				    		<li class="copo-inst-logo">
+								<a href="#">
+									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.svg" alt="">
+								</a>
 				    		</li>
 				    		<li class="copo-menu">
 				    			<ul class="copo-menu-list inline-list-grid no-spacing clearfix">
@@ -38,7 +36,7 @@
 								          		<a href="#">VentureManager</a>
 								          	</li> --}}
 								          	<li>
-								          		<a href="#">Emprendimiento</a>
+								          		<a href="{{ route('landingpage', ['category' => 'producto', 'slug' => 'emprendimiento']) }}">Emprendimiento</a>
 								          	</li>
 								          	{{-- <li>
 								          		<a href="#">Innovación</a>
@@ -84,45 +82,46 @@
 						          	</li>
 								</ul>
 							</li>
-				      		<li class="header-social-dropdown has-dropdown right">
-				      			<a class="header-social-share-icon"><i class="mdi mdi-share-variant"></i></a>
-				      			<ul class="dropdown header-social-dropdown-list">
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-18">
-						          				<i class="mdi mdi-facebook"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-18">
-						          				<i class="mdi mdi-twitter"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-18">
-						          				<i class="mdi mdi-youtube-play"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-18">
-						          				<i class="mdi mdi-instagram"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-					        	</ul>
+				      		<li class="header-social-dropdown right text-right">
+                                <div class="social-dropdown-container right has-dropdown">
+                                    <a class="header-social-share-icon"><i class="mdi mdi-share-variant"></i></a>
+                                    <ul class="dropdown header-social-dropdown-list">
+                                        <li class="item-social">
+                                            <a class="item-social-anchor" href="#">
+                                                <span class="item-social-circle icon-circle small icon-18">
+                                                    <i class="mdi mdi-facebook"></i>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="item-social">
+                                            <a class="item-social-anchor" href="#">
+                                                <span class="item-social-circle icon-circle small icon-18">
+                                                    <i class="mdi mdi-twitter"></i>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="item-social">
+                                            <a class="item-social-anchor" href="#">
+                                                <span class="item-social-circle icon-circle small icon-18">
+                                                    <i class="mdi mdi-youtube"></i>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        {{-- <li class="item-social">
+                                            <a class="item-social-anchor" href="#">
+                                                <span class="item-social-circle icon-circle small icon-18">
+                                                    <i class="mdi mdi-instagram"></i>
+                                                </span>
+                                            </a>
+                                        </li> --}}
+                                    </ul>
+                                </div>
 				      		</li>
 				    	</ul>
 				  	</section>
 				</nav>
 			</div>
 		</header>
-
 		{{-- header ends here --}}
 		{{-- Slider --}}
 		<section id="copo-slider">
@@ -148,9 +147,8 @@
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
 									<H1 class="slick-title-1"><span class="text-overflow-center">OPTIMIZA</span></H1>
-									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar sus proyectos de TI al nivel que requiere</H5>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar tus proyectos de TI al nivel que requiere</H5>
 								</div>
-
 							</div>
 						</div>
 					</div>
@@ -162,7 +160,7 @@
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
 									<H1 class="slick-title-1"><span class="text-overflow-center">POTENCIALIZA</span></H1>
-									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar sus proyectos de TI al nivel que requiere</H5>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Ofrecemos servicios de software para llevar tus proyectos de TI al nivel que requiere</H5>
 								</div>
 							</div>
 						</div>
@@ -205,7 +203,7 @@
 								<h3 class="title-small practice-areas-title black-text">Emprendimiento</h3>
 								<p class="text-paragraph-normal practice-areas-text">Las grandes ideas toman vida con nuestra plataforma enfocada 100% en gestionar y administrar iniciativas de emprendimiento empresarial evaluando la viabilidad de los proyectos postulados por la comunidad, para así mismo asignar recursos económicos para su despegue.</p>
 							</div>
-							<a target="_blank" href="#" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
+							<a href="{{ route('landingpage', ['category' => 'producto', 'slug' => 'emprendimiento']) }}" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
 						</div>
 					</div>
 				</div>
@@ -219,7 +217,7 @@
 								<h3 class="title-small practice-areas-title black-text">Formación</h3>
 								<p class="text-paragraph-normal practice-areas-text">Destaca tus ventajas competitivas con nuestra comunidad de VentureManager una plataforma creada para que mentores se formen y acompañen a empresas y emprendedores en el diseño e implementación de estrategias funcionales y efectivas para su crecimiento.</p>
 							</div>
-							<a target="_blank" href="#" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
+							<a href="{{ route('landingpage', ['category' => 'producto', 'slug' => 'emprendimiento']) }}#tools-learn" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
 						</div>
 					</div>
 				</div>
@@ -233,7 +231,7 @@
 								<h3 class="title-small practice-areas-title black-text">Innovación</h3>
 								<p class="text-paragraph-normal practice-areas-text">Reúne en una sola red las tendencias revolucionarias que cambiaran el mundo. Gestiona programas de innovación de tu compañía u organización interactuando con comunidades de aprendizaje que generen ideas novedosas a partir de la ciencia y tecnología.</p>
 							</div>
-							<a target="_blank" href="#" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
+							<a href="{{ route('landingpage', ['category' => 'producto', 'slug' => 'emprendimiento']) }}#copo-emprendimiento-community" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
 						</div>
 					</div>
 				</div>

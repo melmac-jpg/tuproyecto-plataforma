@@ -123,8 +123,18 @@
 
 		.top-bar-section {
 
+			@media #{$tablet-only} {
+				.has-form {
+					padding: rem-calc(0 20);
+				}
+			}
+
 			li:not(.has-form) {
 				padding: 0;
+
+				@media #{$tablet-only} {
+					line-height: 56px;
+				}
 
 				> a {
 					white-space: nowrap;

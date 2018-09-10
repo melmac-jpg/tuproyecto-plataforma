@@ -9,7 +9,7 @@ use Request, Redirect, View, Input, Response, Session, URL;
 
 use TuProyecto;
 
-use App\TerminosCondiciones, App\RegistroSesion, App\Institucion;
+use App\TerminosCondiciones, App\RegistroSesion, App\Institucion, App\LandingPage;
 
 class HomeController extends Controller {
 
@@ -73,6 +73,17 @@ class HomeController extends Controller {
             return view('public.landing.landing', $data);
         }
         abort(404);
+    }
+
+    public function landing($category, $slug)  
+    {
+        $page = LandingPage::getPage($category, $slug);
+        if(!$page instanceof LandingPage){
+            abort(404);
+        }
+        $institution = RegistroSesion::institution();
+
+        return view("public.landing.institutions.{$institution->slug_institucion}.{$category}_{$slug}", compact('page', 'institution'));
     }
 
     public function terminos()
