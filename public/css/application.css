@@ -72971,18 +72971,21 @@ ul.format-countdown > li {
       top: 0;
       width: 100%;
       z-index: 99;
-      left: 0; } }
-  /* line 20, ../../resources/assets/sass/material/layout/_header.scss */
+      left: 0; }
+      /* line 16, ../../resources/assets/sass/material/layout/_header.scss */
+      #header-wrap .top-bar.expanded {
+        background-color: #FFFFFF; } }
+  /* line 27, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header a:hover, #header-wrap #nav-header-side a:hover, #header-wrap #nav-bottom-bar a:hover {
     text-decoration: none; }
-  /* line 25, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 32, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header .institution-name, #header-wrap #nav-header-side .institution-name, #header-wrap #nav-bottom-bar .institution-name {
     text-transform: uppercase; }
-  /* line 30, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 37, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header .avatar, #header-wrap #nav-header-side .avatar, #header-wrap #nav-bottom-bar .avatar {
     position: relative;
     padding: 0 0.625rem; }
-    /* line 34, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 41, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .avatar img, #header-wrap #nav-header-side .avatar img, #header-wrap #nav-bottom-bar .avatar img {
       min-width: 2rem;
       width: 2rem;
@@ -72990,37 +72993,37 @@ ul.format-countdown > li {
       -moz-border-radius: 50%;
       -webkit-border-radius: 50%;
       border-radius: 50%; }
-  /* line 42, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 49, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header .tab-bar-section, #header-wrap #nav-header-side .tab-bar-section, #header-wrap #nav-bottom-bar .tab-bar-section {
     right: 99px; }
-  /* line 46, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 53, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header .right-small, #header-wrap #nav-header-side .right-small, #header-wrap #nav-bottom-bar .right-small {
     width: auto; }
-    /* line 50, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 57, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .right-small .menu-nav-user > li, #header-wrap #nav-header-side .right-small .menu-nav-user > li, #header-wrap #nav-bottom-bar .right-small .menu-nav-user > li {
       padding-right: 0; }
-    /* line 55, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 62, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .right-small .has-icon-help, #header-wrap #nav-header-side .right-small .has-icon-help, #header-wrap #nav-bottom-bar .right-small .has-icon-help {
       padding: 0 0.625rem; }
-      /* line 60, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 67, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .right-small .has-icon-help:hover > span > i, #header-wrap #nav-header-side .right-small .has-icon-help:hover > span > i, #header-wrap #nav-bottom-bar .right-small .has-icon-help:hover > span > i {
         color: #888888; }
-      /* line 66, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 73, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .right-small .has-icon-help > span, #header-wrap #nav-header-side .right-small .has-icon-help > span, #header-wrap #nav-bottom-bar .right-small .has-icon-help > span {
         display: inline-block;
         vertical-align: middle;
         line-height: 1; }
-        /* line 71, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 78, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .right-small .has-icon-help > span > i, #header-wrap #nav-header-side .right-small .has-icon-help > span > i, #header-wrap #nav-bottom-bar .right-small .has-icon-help > span > i {
           color: #AAAAAA; }
-  /* line 80, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 87, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header {
     padding-left: 0.9375rem;
     padding-right: 0.9375rem; }
-    /* line 86, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 93, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .row {
       max-width: 75rem; }
-    /* line 91, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 98, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .inst-logo {
       display: inline-block;
       padding: 0.625rem 0 !important; }
@@ -73031,107 +73034,107 @@ ul.format-countdown > li {
       /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
       #header-wrap #nav-header .inst-logo:after {
         clear: both; }
-      /* line 96, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 103, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .inst-logo img {
         width: auto;
         height: 2.5rem;
         float: left; }
-    /* line 104, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 111, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .institution-name {
       font-size: 1.125rem;
       line-height: 3.75rem;
       margin: 0 0 0 1.25rem; }
-    /* line 113, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 120, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .menu-icon-custom {
       font-size: 1.4375rem; }
-      /* line 116, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 123, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .menu-icon-custom .md-animated-icon {
         font-size: inherit;
         top: -3px;
         padding-right: 0;
         padding-left: 0; }
-    /* line 126, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 133, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .has-dropdown > a.avatar, #header-wrap #nav-header .discussion-post-box .post-content-box .text-description-post .has-dropdown > a.avatar, #header-wrap #nav-header .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .has-dropdown > a.avatar {
       margin: 0px; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 135, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 142, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section .has-form {
         padding: 0 1.25rem; } }
-    /* line 140, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 147, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section li:not(.has-form) {
       padding: 0; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 140, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 147, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) {
           line-height: 56px; } }
-      /* line 147, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 154, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section li:not(.has-form) > a, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a {
         white-space: nowrap; }
-        /* line 150, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 157, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:not(.button), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:not(.button), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:not(.button) {
           height: 3.75rem; }
-        /* line 154, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 161, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.has-icon-notify {
           color: #AAAAAA;
           font-size: 1.875rem; }
-        /* line 163, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 170, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:hover:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.active:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.active:not(.button):not(.inst-logo), #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.active:not(.button):not(.inst-logo) {
           color: #000000;
           border-bottom: 3px solid #000000; }
-          /* line 168, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 175, ../../resources/assets/sass/material/layout/_header.scss */
           #header-wrap #nav-header .top-bar-section li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a:hover:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-content-box .text-description-post li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify, #header-wrap #nav-header .top-bar-section .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:not(.has-form) > a.active:not(.button):not(.inst-logo).has-icon-notify {
             color: #888888; }
-    /* line 175, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 182, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section .dropdown {
       -moz-box-shadow: 0px 1px 2px #CCCCCC;
       -webkit-box-shadow: 0px 1px 2px #CCCCCC;
       box-shadow: 0px 1px 2px #CCCCCC; }
-      /* line 180, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 187, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo) {
         text-transform: none;
         line-height: 1.875rem;
         height: 1.875rem;
         padding: 0 0.625rem;
         font-size: 0.875rem; }
-        /* line 189, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 196, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a:not(.button):not(.inst-logo):hover {
           background-color: #EFEFEF;
           border: none; }
-      /* line 194, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 201, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section .dropdown li:not(.has-form) a.active:not(.button):not(.inst-logo) {
         background-color: #EFEFEF;
         border: none; }
-    /* line 202, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 209, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section .left-nav-top-bar {
       width: 100%; }
-    /* line 207, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 214, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.left-top-menu {
       display: block; }
-      /* line 210, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 217, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.left-top-menu .item-field-search {
         width: 100%; }
-    /* line 218, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 225, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.right-top-menu > li:not(.has-form) > a:not(.menu-icon-custom) {
       border: none !important;
       padding: 0 0.625rem !important; }
-    /* line 223, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 230, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.right-top-menu > li:not(.has-form) .menu-icon-custom {
       padding: 0 !important;
       margin-left: 0.625rem;
       display: inline; }
-      /* line 228, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 235, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.right-top-menu > li:not(.has-form) .menu-icon-custom:hover {
         border: none !important; }
-    /* line 235, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 242, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul.right-top-menu ul.singin-buttons-top-menu > li {
       height: 3.75rem; }
-      /* line 238, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 245, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.right-top-menu ul.singin-buttons-top-menu > li:not(:first-child) {
         padding-left: 0.9375rem; }
-      /* line 242, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 249, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul.right-top-menu ul.singin-buttons-top-menu > li:last-child {
         padding-right: 0.625rem; }
-    /* line 251, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 258, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline {
       background-color: transparent;
       border-color: #000000;
@@ -73143,10 +73146,10 @@ ul.format-countdown > li {
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:focus, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:focus {
         color: #FFFFFF; }
-      /* line 255, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 262, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > button.inst-secondary-outline:focus, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:hover, #header-wrap #nav-header .top-bar-section ul li > .button.inst-secondary-outline:focus {
         color: #FFFFFF; }
-    /* line 260, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 267, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header .top-bar-section ul li > button.sky-blue, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button {
       background-color: #000000;
       border-color: #000000;
@@ -73157,96 +73160,96 @@ ul.format-countdown > li {
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       #header-wrap #nav-header .top-bar-section ul li > button.sky-blue:hover, #header-wrap #nav-header .top-bar-section ul li > button.sky-blue:focus, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue:hover, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button:hover, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button:hover, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button:hover, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button:hover, #header-wrap #nav-header .top-bar-section ul li > .button.sky-blue:focus, #header-wrap #nav-header .top-bar-section ul form li > input[type="radio"].check-btn:not(:checked) + label.button:focus, form #header-wrap #nav-header .top-bar-section ul li > input[type="radio"].check-btn:not(:checked) + label.button:focus, #header-wrap #nav-header .top-bar-section ul form li > input[type="checkbox"].check-btn:not(:checked) + label.button:focus, form #header-wrap #nav-header .top-bar-section ul li > input[type="checkbox"].check-btn:not(:checked) + label.button:focus {
         color: #FFFFFF; }
-  /* line 268, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 275, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .tab-bar-section, #header-wrap #nav-bottom-bar .tab-bar-section {
     text-align: left; }
-  /* line 272, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 279, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .institution-name, #header-wrap #nav-bottom-bar .institution-name {
     font-size: 1.125rem;
     line-height: 3.4375rem; }
-  /* line 279, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 286, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .inst-logo, #header-wrap #nav-bottom-bar .inst-logo {
     display: inline-block;
     position: relative;
     text-align: center;
     z-index: 1; }
-    /* line 285, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 292, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .inst-logo img, #header-wrap #nav-bottom-bar .inst-logo img {
       width: auto;
       height: 2.25rem;
       max-width: 9.375rem; }
-  /* line 292, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 299, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .notification-layer-dropdown, #header-wrap #nav-bottom-bar .notification-layer-dropdown {
     margin-top: 0; }
-    /* line 295, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 302, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .notification-layer-dropdown:before, #header-wrap #nav-bottom-bar .notification-layer-dropdown:before {
       left: auto;
       right: 13px; }
-    /* line 299, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 306, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .notification-layer-dropdown:after, #header-wrap #nav-bottom-bar .notification-layer-dropdown:after {
       left: auto;
       right: 12px; }
-  /* line 306, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 313, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.settings-nav-menu, #header-wrap #nav-bottom-bar ul.settings-nav-menu {
     height: 3.4375rem; }
-    /* line 309, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 316, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.settings-nav-menu > li, #header-wrap #nav-bottom-bar ul.settings-nav-menu > li {
       position: relative; }
-      /* line 312, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 319, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side ul.settings-nav-menu > li:first-of-type, #header-wrap #nav-bottom-bar ul.settings-nav-menu > li:first-of-type {
         padding-left: 0.5rem; }
-    /* line 317, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 324, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.settings-nav-menu .show-strip-signup, #header-wrap #nav-bottom-bar ul.settings-nav-menu .show-strip-signup {
       padding: 0 10px;
       display: block;
       color: #AAAAAA; }
-      /* line 322, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 329, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side ul.settings-nav-menu .show-strip-signup:hover, #header-wrap #nav-bottom-bar ul.settings-nav-menu .show-strip-signup:hover {
         color: #888888; }
-  /* line 329, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 336, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.notifications-items, #header-wrap #nav-bottom-bar ul.notifications-items {
     height: 3.4375rem; }
-    /* line 332, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 339, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.notifications-items > li, #header-wrap #nav-bottom-bar ul.notifications-items > li {
       position: relative;
       margin: 0; }
-      /* line 336, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 343, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side ul.notifications-items > li > a, #header-wrap #nav-bottom-bar ul.notifications-items > li > a {
         display: block;
         padding: 0 0.625rem;
         height: 3.4375rem;
         line-height: 3.4375rem; }
-        /* line 342, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 349, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header-side ul.notifications-items > li > a.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a.has-icon-notify {
           color: #AAAAAA;
           font-size: 1.875rem; }
-        /* line 352, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 359, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #nav-header-side ul.notifications-items > li > a:hover.has-icon-notify, #header-wrap #nav-header-side ul.notifications-items > li > a.active.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a:hover.has-icon-notify, #header-wrap #nav-bottom-bar ul.notifications-items > li > a.active.has-icon-notify {
           color: #888888; }
-  /* line 361, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 368, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side ul.menu-nav-user, #header-wrap #nav-bottom-bar ul.menu-nav-user {
     list-style: outside none none;
     height: 3.4375rem; }
-    /* line 366, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 373, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user > li:first-child, #header-wrap #nav-bottom-bar ul.menu-nav-user > li:first-child {
       margin-left: 0; }
-    /* line 372, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 379, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user > li > a, #header-wrap #nav-bottom-bar ul.menu-nav-user > li > a {
       display: block;
       height: 3.4375rem;
       line-height: 3.4375rem;
       text-align: center; }
-    /* line 381, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 388, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user .avatar img, #header-wrap #nav-bottom-bar ul.menu-nav-user .avatar img {
       min-width: 2.1875rem;
       width: 2.1875rem;
       height: 2.1875rem; }
-    /* line 388, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 395, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side ul.menu-nav-user #user-opt, #header-wrap #nav-bottom-bar ul.menu-nav-user #user-opt {
       height: auto;
       min-height: 100vh;
       overflow: auto; }
-  /* line 395, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 402, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .menu-icon-custom, #header-wrap #nav-bottom-bar .menu-icon-custom {
     padding: 0;
     width: 100%;
@@ -73256,31 +73259,31 @@ ul.format-countdown > li {
     font-size: 1.4375rem;
     padding: 0 0.625rem;
     vertical-align: baseline; }
-  /* line 409, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 416, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-header-side .item-field-search, #header-wrap #nav-bottom-bar .item-field-search {
     position: absolute;
     top: 0px;
     left: 8px;
     height: 100%;
     width: 100%; }
-    /* line 416, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 423, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #nav-header-side .item-field-search .field-search, #header-wrap #nav-bottom-bar .item-field-search .field-search {
       position: absolute;
       width: 100%;
       height: 100%;
       top: 0px;
       left: 0px; }
-      /* line 423, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 430, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side .item-field-search .field-search .btn-search, #header-wrap #nav-bottom-bar .item-field-search .field-search .btn-search {
         top: 0;
         width: auto;
         height: 100%;
         line-height: 1; }
-      /* line 430, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 437, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #nav-header-side .item-field-search .field-search input[type="text"], #header-wrap #nav-bottom-bar .item-field-search .field-search input[type="text"] {
         top: 0;
         height: auto; }
-  /* line 438, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 445, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #nav-bottom-bar {
     position: fixed;
     z-index: 1002;
@@ -73289,40 +73292,40 @@ ul.format-countdown > li {
     -moz-box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2);
     box-shadow: 0px -1px 8px rgba(0, 0, 0, 0.2); }
-  /* line 447, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 454, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap .sticky-wrapper-side-menu {
     position: fixed;
     height: 100% !important;
     width: 100%; }
-  /* line 454, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 461, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #left-side-menu, #header-wrap #bottom-offcanvas-menu {
     -moz-box-shadow: 1px 2px 2px #AAAAAA;
     -webkit-box-shadow: 1px 2px 2px #AAAAAA;
     box-shadow: 1px 2px 2px #AAAAAA; }
-    /* line 457, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 464, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #left-side-menu ul.off-canvas-list, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list {
       border-top: 0px solid #cfcfcf; }
-      /* line 463, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 470, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #left-side-menu ul.off-canvas-list > li label li, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li label li {
         font-size: 0.9375rem; }
-      /* line 468, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 475, ../../resources/assets/sass/material/layout/_header.scss */
       #header-wrap #left-side-menu ul.off-canvas-list > li a, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a {
         font-size: 0.9375rem;
         font-weight: 200; }
-        /* line 473, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 480, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #left-side-menu ul.off-canvas-list > li a:hover, #header-wrap #left-side-menu ul.off-canvas-list > li a a:focus, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a:hover, #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a a:focus {
           color: #000000;
           text-decoration: none; }
-        /* line 477, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 484, ../../resources/assets/sass/material/layout/_header.scss */
         #header-wrap #left-side-menu ul.off-canvas-list > li a.active:not(.button):not(.inst-logo), #header-wrap #bottom-offcanvas-menu ul.off-canvas-list > li a.active:not(.button):not(.inst-logo) {
           color: #000000;
           background-color: #F7F7F7; }
-    /* line 488, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 495, ../../resources/assets/sass/material/layout/_header.scss */
     #header-wrap #left-side-menu.left-off-canvas-menu.show-right-off-canvas, #header-wrap #left-side-menu.left-off-canvas-menu.show-top-off-canvas, #header-wrap #left-side-menu.bottom-off-canvas-menu.show-right-off-canvas, #header-wrap #left-side-menu.bottom-off-canvas-menu.show-top-off-canvas, #header-wrap #bottom-offcanvas-menu.left-off-canvas-menu.show-right-off-canvas, #header-wrap #bottom-offcanvas-menu.left-off-canvas-menu.show-top-off-canvas, #header-wrap #bottom-offcanvas-menu.bottom-off-canvas-menu.show-right-off-canvas, #header-wrap #bottom-offcanvas-menu.bottom-off-canvas-menu.show-top-off-canvas {
       -moz-transform: translate3d(0, 0px, 0px);
       -webkit-transform: translate3d(0, 0px, 0px);
       transform: translate3d(0, 0px, 0px); }
-  /* line 494, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 501, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap #bottom-offcanvas-menu {
     position: fixed;
     width: 100%;
@@ -73337,11 +73340,11 @@ ul.format-countdown > li {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-  /* line 506, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 513, ../../resources/assets/sass/material/layout/_header.scss */
   #header-wrap .content-btn-create {
     position: relative; }
 
-/* line 513, ../../resources/assets/sass/material/layout/_header.scss */
+/* line 520, ../../resources/assets/sass/material/layout/_header.scss */
 #topmenu-main-options {
   position: fixed;
   overflow-y: auto;
@@ -73353,24 +73356,24 @@ ul.format-countdown > li {
   background-color: #FFFFFF;
   padding: 3.125rem 0 6.875rem;
   background-color: rgba(255, 255, 255, 0.95); }
-  /* line 526, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 533, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .top-menu-opts img.welcome-image-menu {
     min-width: 3.4375rem;
     width: auto;
     height: auto;
     margin-right: 1.5625rem; }
-  /* line 536, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 543, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .content {
     padding: 2.1875rem 1.25rem;
     background: #F7F7F7;
     border-radius: 4px; }
-  /* line 541, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 548, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts .option-description {
     background: #000000; }
-  /* line 545, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 552, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options .bottom-menu-opts * {
     color: #FFFFFF; }
-  /* line 550, ../../resources/assets/sass/material/layout/_header.scss */
+  /* line 557, ../../resources/assets/sass/material/layout/_header.scss */
   #topmenu-main-options ul.wrapper-item-options {
     margin: 1.25rem 0; }
     @media only screen and (min-width: 0em) {
@@ -74158,7 +74161,7 @@ ul.format-countdown > li {
         /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
         #topmenu-main-options ul.wrapper-item-options.large-block-grid-12 > li:nth-of-type(12n+1) {
           padding-left: 1.25rem; } }
-    /* line 555, ../../resources/assets/sass/material/layout/_header.scss */
+    /* line 562, ../../resources/assets/sass/material/layout/_header.scss */
     #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts {
       border: 1px solid #E6E6E6;
       background-color: #FFFFFF;
@@ -74167,33 +74170,33 @@ ul.format-countdown > li {
       -moz-border-radius: 4px;
       -webkit-border-radius: 4px;
       border-radius: 4px; }
-      /* line 562, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 569, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts {
         margin: 0 0 0.9375rem;
         border-bottom: 1px solid #cfcfcf;
         font-weight: 200; }
-        /* line 569, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 576, ../../resources/assets/sass/material/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts .title-category-opts li {
           font-size: inherit; }
-      /* line 574, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 581, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts.active {
         border-color: #FFFFFF;
         background-color: #FFFFFF;
         -moz-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         -webkit-box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
         box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3); }
-      /* line 580, ../../resources/assets/sass/material/layout/_header.scss */
+      /* line 587, ../../resources/assets/sass/material/layout/_header.scss */
       #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts {
         list-style: none none outside;
         margin: 0; }
-        /* line 584, ../../resources/assets/sass/material/layout/_header.scss */
+        /* line 591, ../../resources/assets/sass/material/layout/_header.scss */
         #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li {
           color: #444444; }
-          /* line 587, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 594, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:hover, #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li:focus {
             color: #000000;
             text-decoration: none; }
-          /* line 591, ../../resources/assets/sass/material/layout/_header.scss */
+          /* line 598, ../../resources/assets/sass/material/layout/_header.scss */
           #topmenu-main-options ul.wrapper-item-options > li .item-menu-opts ul.list-menu-opts > li > a {
             color: inherit;
             font-size: 0.9375rem; }

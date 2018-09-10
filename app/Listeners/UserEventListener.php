@@ -30,6 +30,14 @@ class UserEventListener
 
             // User status institution
             $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+            
+            $lastIncome = '';
+            if(!empty($userInstitution->ultimo_ingreso_usuario)){
+                $lastIncome = $userInstitution->ultimo_ingreso_usuario;
+            }
+
+            session(['last_income' => $lastIncome]);
+
 			// Insert last income
 			$userInstitution->ultimo_ingreso_usuario = date('Y-m-d H:i:s');
 			$userInstitution->save();

@@ -176,6 +176,10 @@ class UsuarioController extends Controller {
 		        	try {
 		        		// User
 						$user->fill($data);
+						if(empty($user->fecha_registro_info_basica)){
+							$user->fecha_registro_info_basica = date('Y-m-d H:i:s');
+						}
+
 			   			$user->save();
 
 			   			// Person

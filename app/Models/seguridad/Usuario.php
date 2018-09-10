@@ -520,7 +520,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->codigo_nivel_educacion = $user->codigo_nivel_educacion;
 		$object->codigo_profesion_persona = $user->codigo_profesion_persona;
 		$object->codigo_ocupacion_persona = $user->codigo_ocupacion_persona;
-		$object->ultimo_ingreso_usuario = $user->ultimo_ingreso_usuario;
+		$object->last_income = session('last_income');
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
