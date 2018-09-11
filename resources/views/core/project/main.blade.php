@@ -113,7 +113,7 @@
 	<script type="text/template" id="project-list-tpl">
 		<div id="project-content-main">
 			{{-- section header --}}
-			<div class="content-header-panel no-shadow with-gradient header-section">
+			{{-- <div class="content-header-panel no-shadow with-gradient header-section">
 				<div class="row">
 					<div class="small-12 columns">
 						<h2 class="clean-header thin-header hpanel-title white-text">
@@ -124,23 +124,27 @@
 						</h2>
 					</div>
 				</div>
-			</div>
+			</div> --}}
 
 			{{-- submenu navigation project --}}
-			<div id="project-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
+			<div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-left" data-tab data-tab-init="is_hover:false">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-center" data-tab data-tab-init="is_hover:false">
+                            
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a class="mdi mdi-clipboard-text mdi-16 vcenter tab-icon-left" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
+								<a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
 							</li>
 						</ul>
 					</div>
 				</div>
 			</div>
+
+
+
 			<div id="project-inner-content" class="section-inner-content">
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
@@ -308,20 +312,6 @@
 		<% } %>
 
 		<div id="wrapper-detail-project">
-			{{-- section header --}}
-			<div class="content-header-panel no-shadow with-gradient header-section">
-				<div class="row">
-					<div class="small-12 columns">
-						<h2 class="clean-header thin-header hpanel-title white-text">
-							Proyectos
-							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-								<i class="mdi mdi-clipboard-text"></i>
-							</span>
-						</h2>
-					</div>
-				</div>
-			</div>
-
 			{{-- header project --}}
 			<div id="project-header-content">
 				<div class="row col-equal-height">
