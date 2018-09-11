@@ -24,11 +24,11 @@
     20 => 'Illuminate\\Validation\\ValidationServiceProvider',
     21 => 'Illuminate\\View\\ViewServiceProvider',
     22 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    23 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    24 => 'Intervention\\Image\\ImageServiceProvider',
-    25 => 'Laravel\\Cashier\\CashierServiceProvider',
-    26 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    27 => 'Collective\\Html\\HtmlServiceProvider',
+    23 => 'Laravel\\Cashier\\CashierServiceProvider',
+    24 => 'Collective\\Html\\HtmlServiceProvider',
+    25 => 'Intervention\\Image\\ImageServiceProvider',
+    26 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    27 => 'Laravel\\Socialite\\SocialiteServiceProvider',
     28 => 'Carbon\\Laravel\\ServiceProvider',
     29 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     30 => 'App\\Providers\\AppServiceProvider',
@@ -61,9 +61,9 @@
     8 => 'Illuminate\\Session\\SessionServiceProvider',
     9 => 'Illuminate\\View\\ViewServiceProvider',
     10 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    11 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    11 => 'Laravel\\Cashier\\CashierServiceProvider',
     12 => 'Intervention\\Image\\ImageServiceProvider',
-    13 => 'Laravel\\Cashier\\CashierServiceProvider',
+    13 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     14 => 'Carbon\\Laravel\\ServiceProvider',
     15 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     16 => 'App\\Providers\\AppServiceProvider',
@@ -177,11 +177,11 @@
     'translation.loader' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
     'validation.presence' => 'Illuminate\\Validation\\ValidationServiceProvider',
-    'Laravel\\Socialite\\Contracts\\Factory' => 'Laravel\\Socialite\\SocialiteServiceProvider',
     'html' => 'Collective\\Html\\HtmlServiceProvider',
     'form' => 'Collective\\Html\\HtmlServiceProvider',
     'Collective\\Html\\HtmlBuilder' => 'Collective\\Html\\HtmlServiceProvider',
     'Collective\\Html\\FormBuilder' => 'Collective\\Html\\HtmlServiceProvider',
+    'Laravel\\Socialite\\Contracts\\Factory' => 'Laravel\\Socialite\\SocialiteServiceProvider',
     'aws' => 'Aws\\Laravel\\AwsServiceProvider',
     'Aws\\Sdk' => 'Aws\\Laravel\\AwsServiceProvider',
   ),
@@ -223,10 +223,10 @@
     'Illuminate\\Validation\\ValidationServiceProvider' => 
     array (
     ),
-    'Laravel\\Socialite\\SocialiteServiceProvider' => 
+    'Collective\\Html\\HtmlServiceProvider' => 
     array (
     ),
-    'Collective\\Html\\HtmlServiceProvider' => 
+    'Laravel\\Socialite\\SocialiteServiceProvider' => 
     array (
     ),
     'App\\Providers\\PasswordResetServiceProvider' => 
