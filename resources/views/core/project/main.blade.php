@@ -130,7 +130,7 @@
 			<div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-center" data-tab data-tab-init="is_hover:false">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
                             
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
