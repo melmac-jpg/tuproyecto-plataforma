@@ -1,13 +1,13 @@
 <?php return array (
-  'barryvdh/laravel-dompdf' => 
+  'intervention/image' => 
   array (
     'providers' => 
     array (
-      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
+      0 => 'Intervention\\Image\\ImageServiceProvider',
     ),
     'aliases' => 
     array (
-      'PDF' => 'Barryvdh\\DomPDF\\Facade',
+      'Image' => 'Intervention\\Image\\Facades\\Image',
     ),
   ),
   'artisaninweb/laravel-soap' => 
@@ -21,15 +21,15 @@
       'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
-  'intervention/image' => 
+  'barryvdh/laravel-dompdf' => 
   array (
     'providers' => 
     array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
+      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
     ),
     'aliases' => 
     array (
-      'Image' => 'Intervention\\Image\\Facades\\Image',
+      'PDF' => 'Barryvdh\\DomPDF\\Facade',
     ),
   ),
   'laravel/cashier' => 
@@ -37,6 +37,18 @@
     'providers' => 
     array (
       0 => 'Laravel\\Cashier\\CashierServiceProvider',
+    ),
+  ),
+  'laravelcollective/html' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Collective\\Html\\HtmlServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
   'laravel/socialite' => 
@@ -50,16 +62,12 @@
       'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
     ),
   ),
-  'laravelcollective/html' => 
+  'jenssegers/mongodb' => 
   array (
     'providers' => 
     array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
+      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     ),
   ),
   'nesbot/carbon' => 
