@@ -156,8 +156,8 @@
 								<li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Mis Promociones</a>
 								</li>
-							@endif
-							@if( Auth::user()->ability('seller,super-admin', 'create', ['module'  => '/marketplace']) )
+                            @endif
+							@if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
 										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>

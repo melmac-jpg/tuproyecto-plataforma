@@ -54,8 +54,7 @@ class Confirm
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
         {
- 			if ( empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)
- 					|| (RegistroSesion::institution()->identificacion_registro && (empty($this->auth->user()->tipo_identificacion_usuario) || empty($this->auth->user()->identificacion_usuario) )) ) {
+ 			if ( empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)    || empty($this->auth->user()->institucion->fecha_registro_info_basica) || (RegistroSesion::institution()->identificacion_registro && (empty   ($this->auth->user()->tipo_identificacion_usuario) || empty($this->auth->user()->identificacion_usuario) )) ) {
     			return redirect()->route('step.perfil');
 			}
         }
