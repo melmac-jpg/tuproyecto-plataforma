@@ -446,9 +446,7 @@
 				    				</div>
 				    			</a>
 				    		</div>
-
 			    			<div class="study-cases-box">
-
 			    				<a class="study-cases-anchor" href="blog/general/caso-de-estudio-ecopetrol">
 
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-ecopetrol.jpg" alt="">
