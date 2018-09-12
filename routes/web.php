@@ -483,7 +483,7 @@ Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], func
 /*
 | LandingPage 
 */
-Route::get('{category}/{slug}', ['as' => 'landingpage', 'uses' => 'HomeController@landing']);
+Route::get('{category}/{slug}', ['as' => 'landingpage', 'uses' => 'HomeController@landing'])->where('category', '^(?!.*api).*$');
 
 /*
 | Auth Landing
