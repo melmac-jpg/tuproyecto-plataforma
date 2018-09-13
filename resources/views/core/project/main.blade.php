@@ -143,8 +143,6 @@
 				</div>
 			</div>
 
-
-
 			<div id="project-inner-content" class="section-inner-content">
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
