@@ -119,7 +119,8 @@ app || (app = {});
             this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
 
             /*Project Resources*/
-            this.projectList = new app.ProjectList();
+            this.baseProjectView = new app.BaseProjectView();
+            // this.projectList = new app.ProjectList();
             this.groupList = new app.GroupList();
             this.projectCreateView = new app.ProjectCreateView({ model: new app.ProjectModel() });
 
@@ -462,14 +463,9 @@ app || (app = {});
                 dataFilter: queries
             };
 
-            if ( this.projectListView instanceof Backbone.View ){
-                this.projectListView.stopListening();
-                this.projectListView.undelegateEvents();
-            }
-
-            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
-            this.projectListView.render();
-            this.projectListView.trigger('getdata');
+            // Render view marketplace base
+            this.baseProjectView.parameters = parameters;
+            this.baseProjectView.render();
         },
 
         /**
@@ -478,20 +474,23 @@ app || (app = {});
         * @param String show
         */
         getProject: function (project, tab) {
+            this.projectModel = new app.ProjectModel();
+            this.projectModel.idAttribute = 'url_nickname';
+            this.projectModel.set({'url_nickname': project});
+            this.projectModel.fetch();
 
             tab || (tab = 'basico');
 
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.idAttribute = 'url_nickname';
-            this.projectModel.set({'url_nickname': project}, {'silent':true});
+            var parameters = {
+                tab: tab,
+                type: 'detail',
+                dataFilter: {},
+                project: this.projectModel
+            };
 
-            if ( this.projectView instanceof Backbone.View ){
-                this.projectView.stopListening();
-                this.projectView.undelegateEvents();
-            }
-
-            this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
-            this.projectModel.fetch();
+            // Render view marketplace base
+            this.baseProjectView.parameters = parameters;
+            this.baseProjectView.render();
         },
 
         /**

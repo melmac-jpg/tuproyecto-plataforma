@@ -323,7 +323,6 @@ app || (app = {});
 		*/
 		getCreatePromotion: function () {
             if(!_.isUndefined(this.parameters.dataFilter['promotion'])){
-                console.log('entra: ', this.parameters.dataFilter['promotion']);
                 this.promotionModel.set( {'codigo_promocion': this.parameters.dataFilter['promotion']}, {silent: true} );
                 this.promotionModel.fetch();
             }

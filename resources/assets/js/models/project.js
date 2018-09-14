@@ -61,7 +61,10 @@ app || (app = {});
 			'pais_founder': '',
 			'descripcion_adicional_usuario': '',
             'modelo_negocio_institucion': false,
-			'codigo_tipo_id_institucion': 0
+            'codigo_tipo_id_institucion': 0,
+            'cargo_entidad': 0,
+            'distrito_ciudad_founder': '',
+            'permissions': []
 		},
 
 		/**

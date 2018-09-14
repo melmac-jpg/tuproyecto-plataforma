@@ -11,7 +11,7 @@ app || (app = {});
 
 	app.ProjectListView = Backbone.View.extend({
 		el: '#project-content',
-		template: _.template( ($('#project-list-tpl').html() || '') ),
+		template: _.template( ($('#project-content-tpl').html() || '') ),
 		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			//

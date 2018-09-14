@@ -94,7 +94,7 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
 
-            if( $(this.el).attr('id') == 'project-content' ){
+            if( $(this.el).attr('id') == 'project-detail' ){
                 this.swicthEditForm('interests');
                 this.swicthEditForm('members');
                 this.swicthEditForm('sponsors');
