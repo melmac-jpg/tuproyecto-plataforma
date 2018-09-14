@@ -63,7 +63,7 @@ return [
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
 		'mycontent' => 'Mi contenido',
-		'main' => 'Principal',
+		'main' => 'Proyectos',
 		'remove' => 'Eliminar emprendimiento',
 		'businessmodel' => 'Modelo de negocio',
 

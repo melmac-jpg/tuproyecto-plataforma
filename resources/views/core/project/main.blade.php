@@ -13,10 +13,85 @@
 		</div>
 	</script>
 
+	{{-- Section Projects --}}
+	<script type="text/template" id="project-content-tpl">
+		<div id="project-content-main">
+			{{-- submenu navigation project --}}
+			<div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
+				<div class="row">
+					<div class="small-12 columns">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
+							</li>
+							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+								<a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<% if(type == 'principal' || type == 'micontenido'){ %>
+				<div id="project-inner-content" class="section-inner-content">
+					<div class="row mobile-collapse tablet-uncollapse">
+						<div class="small-12 columns">
+							<div class="fx-main-content">
+								<div class="fx-col-left">
+									<div id="wrapper-filter-bar" class="sticky-filter-top">
+										<div id="side-menu-filter" class="filter-side-nav-left">
+											{{-- Render side menu filter id="project-sidemenu-filter-tpl"--}}
+										</div>
+									</div>
+								</div>
+								<div class="fx-col-content">
+									<div class="row">
+										<div class="small-12 columns">
+											<ul class="settings-section-browse show-for-tablet-up">
+												<li class="has-image no-wrap">
+													<ul class="views-filter-nav inline-list-grid no-spacing">
+														<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+															<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
+																<i class="mdi mdi-format-list-bulleted"></i>
+															</a>
+														</li>
+														<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+															<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="">
+																<i class="mdi mdi-view-grid"></i>
+															</a>
+														</li>
+													</ul>
+												</li>
+												<li>
+													<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+												</li>
+											</ul>
+											<% if(dataFilter.v !== undefined) { %>
+												<div id="content-project-list" class="content-browse-projects content-data-list">
+													@include('public.noresults')
+													<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects responsive-browse">
+														<!-- Render programs list -->
+													</ul>
+												</div>
+											<% } %>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			<% }else{ %>
+				<div id="project-detail">
+					{{-- Render template id="project-detail-tpl" --}}
+				</div>
+			<% } %>
+		</div>
+	</script>
+
 	{{-- projects filters menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
-
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar</span>
@@ -105,89 +180,6 @@
 						</li>
 					</ul>
 				{!! Form::close() !!}
-			</div>
-		</div>
-	</script>
-
-	{{-- Section Projects --}}
-	<script type="text/template" id="project-list-tpl">
-		<div id="project-content-main">
-			{{-- section header --}}
-			<div class="content-header-panel no-shadow with-gradient header-section">
-				<div class="row">
-					<div class="small-12 columns">
-						<h2 class="clean-header thin-header hpanel-title white-text">
-							Proyectos
-							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-								<i class="mdi mdi-clipboard-text"></i>
-							</span>
-						</h2>
-					</div>
-				</div>
-			</div>
-
-			{{-- submenu navigation project --}}
-			<div id="project-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
-				<div class="row">
-					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-left" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
-							</li>
-							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a class="mdi mdi-clipboard-text mdi-16 vcenter tab-icon-left" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div id="project-inner-content" class="section-inner-content">
-				<div class="row mobile-collapse tablet-uncollapse">
-					<div class="small-12 columns">
-						<div class="fx-main-content">
-							<div class="fx-col-left">
-								<div id="wrapper-filter-bar" class="sticky-filter-top">
-									<div id="side-menu-filter" class="filter-side-nav-left">
-										{{-- Render side menu filter --}}
-									</div>
-								</div>
-							</div>
-							<div class="fx-col-content">
-								<div class="row">
-									<div class="small-12 columns">
-										<ul class="settings-section-browse show-for-tablet-up">
-											<li class="has-image no-wrap">
-												<ul class="views-filter-nav inline-list-grid no-spacing">
-													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
-															<i class="mdi mdi-format-list-bulleted"></i>
-														</a>
-													</li>
-													<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="">
-															<i class="mdi mdi-view-grid"></i>
-														</a>
-													</li>
-												</ul>
-											</li>
-											<li>
-												<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-											</li>
-										</ul>
-										<% if(dataFilter.v !== undefined) { %>
-											<div id="content-project-list" class="content-browse-projects content-data-list">
-												@include('public.noresults')
-												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects responsive-browse">
-													<!-- Render programs list -->
-												</ul>
-											</div>
-										<% } %>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 	</script>
@@ -308,20 +300,6 @@
 		<% } %>
 
 		<div id="wrapper-detail-project">
-			{{-- section header --}}
-			<div class="content-header-panel no-shadow with-gradient header-section">
-				<div class="row">
-					<div class="small-12 columns">
-						<h2 class="clean-header thin-header hpanel-title white-text">
-							Proyectos
-							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-								<i class="mdi mdi-clipboard-text"></i>
-							</span>
-						</h2>
-					</div>
-				</div>
-			</div>
-
 			{{-- header project --}}
 			<div id="project-header-content">
 				<div class="row col-equal-height">
@@ -411,7 +389,7 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
-									<% if( !_.isUndefined(cargo_entidad) &&  !_.isNull(cargo_entidad)) { %>
+									<% if( !_.isEmpty(cargo_entidad) &&  !_.isNull(cargo_entidad) ) { %>
 										<li>
 											<h6 class="dark-text bold-header">{{ transtp('entities.project.appointment') }}</h6>
 											<div id="project-appointment-container">

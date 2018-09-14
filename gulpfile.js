@@ -417,6 +417,7 @@ var PATHS = {
 			'views/vote.js',
 			'views/userlikes.js',
 			'views/userlikeslist.js',
+			'views/project/projectbase.js',
 			'views/project/project.js',
 			'views/project/projectlist.js',
 			'views/project/projectitem.js',

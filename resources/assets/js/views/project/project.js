@@ -11,17 +11,17 @@ app || (app = {});
 
 	app.ProjectView = Backbone.View.extend({
 
-		el: '#project-content',
+		el: '#project-detail',
 		template: _.template( ($('#project-detail-tpl').html() || '') ),
-		templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
-		templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
-		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
-		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
 		templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
 		templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
-		templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
+		templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
+		templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
+		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
+		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
+		templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
 		events: {
 			'click .project-shared-list .show-user-likes': 'onShowUserLikes',
 			'click .get-product-project': 'onGetProduct',

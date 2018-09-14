@@ -11,9 +11,9 @@
 		#project-header-content {
 			background-color: transparent;
 			padding: rem-calc(0 0 18);
-			margin-top: rem-calc(-45);
 			position: relative;
 			z-index: 81;
+            @include margin-item-top;
 
 			.card-project-detail, .card-project-detail-info {
 				max-width: 100%;
