@@ -8,7 +8,7 @@ use Illuminate\Contracts\Auth\Guard;
 use GuzzleHttp\Client;
 use Closure;
 
-use App\RegistroSesion;
+use App\RegistroSesion, App\Institucion;
 
 class React
 {
@@ -118,7 +118,8 @@ class React
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}
-
+            $data['session']['institution'] = $this->institution();
+            
 			$content = $client->request('POST', $this->getCompilerUrl(), [
 				'verify' => false,
 				'query' => $this->query,
@@ -179,13 +180,24 @@ class React
 			'nickname_usuario' => $user->nickname_usuario,
 			'imagen_usuario' => $user->imagen_usuario,
 			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $user->hasRole('asociado') : true),
-			// 'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $userinstitution->usuario_verificado : true),
 			'channels' => $userinstitution->canales->pluck('codigo_canal')->toArray(),
 			'profesion_usuario' => $user->profesion_usuario,
 			'biografia_usuario' => $user->biografia_usuario,
 			'experiencia_usuario' => $user->experiencia_usuario,
 			'linkedin_usuario' => $user->linkedin_usuario,
-			'educations' => $user->educaciones->pluck('codigo_nivel_educacion')->toArray()
+            'educations' => $user->educaciones->pluck('codigo_nivel_educacion')->toArray(),
 		];
-	}
+    }
+
+    /**
+	 * Data institution
+	 */
+	protected function institution()
+	{
+        $institution = RegistroSesion::institution();
+
+        return [
+            'social' => Institucion::getSocialLinks($institution->codigo_institucion)
+        ];
+    }
 }

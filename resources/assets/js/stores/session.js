@@ -5,7 +5,8 @@ const initialState = {
     slugInstitution: '',
     rootUrl: '',
     csrftoken: null,
-    user: {}
+    user: {},
+    institution: {}
 }
 
 // reducer user channel

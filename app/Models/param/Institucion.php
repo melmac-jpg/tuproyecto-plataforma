@@ -318,4 +318,9 @@ class Institucion extends Model {
     {
         return $this->hasMany('App\MetaInstitucion','codigo_institucion','codigo_institucion');
     }
+
+    public function social()
+    {
+        return $this->hasMany('App\RedSocialInstitucion','codigo_institucion', 'codigo_institucion');
+    }
 }
