@@ -12,8 +12,10 @@ app || (app = {});
     app.EventListView = Backbone.View.extend({
         el: '#calendar-content',
         template: _.template( ($('#calendar-events-tpl').html() || '') ),
+        templateEvents: _.template( ($('#events-wall-browse-tpl').html() || '') ),
+        templateDateEvents: _.template( ($('#date-events-content-tpl').html() || '') ),
         events: {
-            'change .choice-filter-events': 'onFilterEvents'
+            'change #form-events-filter': 'onFilterEvents'
         },
 
         /**
@@ -61,8 +63,7 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = {},
-                _this = this;
+            var attributes = {};
 
             this.$el.html( this.template(attributes) );
 
@@ -70,14 +71,15 @@ app || (app = {});
             this.dataFilter = {};
 
             // Initialize attributes
-            this.$noResults = this.$('#content-events-list .no-results-filter');
-            this.$wrapperData = this.$('.browse-list-events');
+            this.$noResults = $('.no-results-filter');
             this.$formFilters = this.$('#form-events-filter');
+            this.$eventsBrowse = this.$('#events-wall-browse');
             this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
             // hide no results message
-            if( this.collection.length )
+            if( this.collection.length ){
                 this.$noResults.css('display', 'none');
+            }
         },
 
         /**
@@ -98,9 +100,12 @@ app || (app = {});
         */
         getFirstData: function (dataFilter) {
 
+            if(_.isEmpty(dataFilter['categories']) && !_.isEmpty(this.dataFilter.categories)){
+                this.dataFilter = _.omit(this.dataFilter, 'categories');
+            }
             _.extend(this.dataFilter, dataFilter);
 
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
+            this.collection.getFirstPage( {reset: true, data: this.dataFilter} );
             this.pageOld = this.collection.state.currentPage;
         },
 
@@ -109,16 +114,28 @@ app || (app = {});
         * @param Object eventModel Model instance
         */
         addOne: function (eventModel) {
-            var view = new app.EventItemView({model: eventModel});
+            var _this = this,
+                view = new app.EventItemView({model: eventModel}),
+                date = eventModel.get('fecha_evento');
 
-            this.$wrapperData.append( view.render().el );
+            this.$eventsBrowse.append( this.templateEvents({id: date}) );
+            this.$('#date-events-'+date).html( this.templateDateEvents({date: date}) );
+            this.$('#calendar-events-list-'+date).append( view.render().el );
+
+            if( typeof window.initComponent.configEllipsis == 'function' ) {
+                window.initComponent.configEllipsis();
+            }
         },
 
         /**
         * Render all event view of the collection
         */
         addAll: function () {
-            this.$wrapperData.html('');
+            if(!this.collection.length){
+                this.$noResults.show();
+            }
+
+            this.$eventsBrowse.html('');
             this.collection.forEach(this.addOne, this);
         },
 
@@ -130,10 +147,11 @@ app || (app = {});
             this.$noResults.css('display', 'none');
 
             if( target instanceof Backbone.Collection ){
-                this.$spinnerEvents.appendTo( this.$('#content-events-list') );
+                this.$spinnerEvents.appendTo( this.$('#events-wall-browse') );
             }else{
-                this.$spinnerEvents.prependTo( this.$('#content-events-list') );
+                this.$spinnerEvents.prependTo( this.$('#events-wall-browse') );
             }
+
             window.Misc.setSpinner( this.$spinnerEvents );
         },
 
@@ -142,8 +160,9 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( !target.length ){
                 this.$noResults.fadeIn('fast');
+            }
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -160,19 +179,18 @@ app || (app = {});
         * fires libraries js and functions
         */
         ready: function () {
-            // trigger libraries
-            // if( _.has($.fn, 'foundation') ){
-            // }
-
             // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
-            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' ){
                 window.initComponent.select2Trigger();
+            }
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
+            if( typeof window.initComponent.initConfigForm == 'function' ){
                 window.initComponent.initConfigForm();
+            }
         },
 
         /**
@@ -181,7 +199,8 @@ app || (app = {});
         onFilterEvents: function (e) {
             e.preventDefault();
 
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
+            this.$eventsBrowse.html('');
+            var dataFilter = window.Misc.formToJson( this.$formFilters );
 
             this.getFirstData(dataFilter);
         },

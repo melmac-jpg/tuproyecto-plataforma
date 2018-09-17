@@ -64,7 +64,6 @@ var app = app || {};
             this.copyingText();
             this.configUiSlider();
 
-
             // Chart global options
             Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
             Chart.defaults.global.defaultFontSize = 13;
@@ -2406,7 +2405,7 @@ var app = app || {};
                 'singleText': /[^\s](.|[\n\r])*/i,
                 'longText': /[^\s](.[\n\r]*?)*/i,
                 'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
-                'password_valid': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$/
+                'password_valid': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#.@:%_\-\*+~=¿?()<>&])([A-Za-z\d$¡!#.@:%_\-\*+~=¿?()<>&]){0,128}$/
             },
             validators: {
                 maxLength: function(el, required, parent) {

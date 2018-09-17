@@ -289,7 +289,7 @@
 	    			</a>
 	    		</li>
 	    		<li>
-	    			<a href="<%- mentor || emprendedor ? Route.route('mentoria.preguntas.show', {'preguntas': url_asesoria }) : '#' %>" title="<%- descripcion_asesoria %>" class="link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
+	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
 			        <span class="thin-text text-sm gray-dark-text linear-span">Creado por
 			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>" class="inst-color-secondary"><%= window.Misc.strToNickname(nickname_usuario_emprendedor) %></a>
 			        	<%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %>
@@ -433,7 +433,7 @@
 						<span class="light-text text-sm"><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("DD-MM-YYYY h:mm a") %></span>
 					</li>
 					<li class="clearfix text-right">
-						<a href="<%- mentor || emprendedor ? Route.route('mentoria.preguntas.show', {'preguntas': url_asesoria }) : '#' %>" class="button xsmall white-skyblue btn-shadow btn-lowerc radius is-hovered btn-clean-margin">Ver más</a>
+						<a href="#" class="button xsmall white-skyblue btn-shadow btn-lowerc radius is-hovered btn-clean-margin tp_link-title">Ver más</a>
 					</li>
 				</ul>
 			</div>
@@ -584,7 +584,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
-					<% if(stateEvent == 'available') {%>
+					<% if(stateEvent == 'available') { %>
 						<textarea name="descripcion_mentoria" required placeholder="Descripción" row="2" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 					<% }else {%>
 						<p><%- descripcion_mentoria %></p>
@@ -594,7 +594,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<label for="">Objetivos</label>
-					<% if(stateEvent == 'available') {%>
+					<% if(stateEvent == 'available') { %>
 						<div class="row collapse">
 							<div class="small-10 columns">
 								<input type="text" id="target_mentoring" value="" placeholder="Agregue un objetivo">

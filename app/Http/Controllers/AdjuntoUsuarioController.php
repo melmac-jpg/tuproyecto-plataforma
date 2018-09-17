@@ -127,7 +127,7 @@ class AdjuntoUsuarioController extends Controller {
 							// Other actions institution
 							switch (RegistroSesion::getInstitution()) {
 								case Institucion::getInstitution('innpulsa'):
-									$response->msg = 'Has cargado con éxitos los documentos requeridos, pronto te informaremos los pasos a seguir.';
+									$response->msg = 'Has cargado con éxito los documentos requeridos, pronto te informaremos los pasos a seguir.';
 									Innpulsa::sendEmailLinkingDocuments($user);
 								break;
 							}

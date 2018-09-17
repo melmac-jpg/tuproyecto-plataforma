@@ -1,6 +1,6 @@
 /**
 * Class MarketPlaceCreateProductView extends of Backbone View
-* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -15,8 +15,11 @@ app || (app = {});
 		template: _.template( ($('#marketplace-create-product-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-product-create-tpl').html() || '') ),
 		events:{
+            'change #type_owner': 'onChangeType',
 			'submit #form-create-product': 'onStore',
-			'click #change-image-product': 'onChangeImage'
+            'change #seg_codigo_usuario': 'onCreateEntity',
+			'click #change-image-product': 'onChangeImage',
+            'change #codigo_clase_producto': 'onModality'
 		},
 
 		/**
@@ -26,9 +29,13 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
 			//Init Attributes
+            this.project = new app.ProjectModel();
+            this.programModel = new app.CallModel();
 			this.model = new app.MarketPlaceModel();
 			this.gallery = new app.AttachmentList();
+
 			this.$modalImageCrop = $('#modal-image-product');
+            this.$modalCreateEntity = $('#modal-base-material');
 
 			this.configAlert = {
 				'wrapper': '#main-wrap',
@@ -50,14 +57,12 @@ app || (app = {});
 			});
 
 			//Events Listener
-			this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
-			this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
+            this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-
-			// Events customize
 		},
 
 		/*
@@ -65,14 +70,17 @@ app || (app = {});
 		*/
 		render: function(){
 
-			var attributes = {};
+            var _this = this,
+                attributes = {};
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
-			this.$formCreate = this.$('#form-create-product');
+            this.$formCreate = $('#form-create-product');
+            this.$selectorEntity = this.$('#selector-entity');
+            this.$ownerEntity = this.$('#seg_codigo_usuario');
 			this.$galleryEdit = this.$('#product-gallery-edit');
-			this.$wysiwygCreate = this.$('.wysiwyg-single-without-link');
+            this.$modality = this.$('#modalidad_prestacion_servicio');
 
 			if( this.model.changed.codigo_producto !== undefined ){
 				// instance gallery view
@@ -92,9 +100,24 @@ app || (app = {});
 
 			this.gallery.reset();
 
-			// trigger wysiwyg
-			this.wysiwygTrigger();
+            // React component simple-editor
+            ReactDOM.render(React.createElement(SimpleEditor, {
+                content: _this.model,
+                // formCreate: _this.$formCreate,
+                value: _this.model.get('descripcion_producto'),
+                name: "descripcion_producto",
+                options: {
+                    placeholder: 'Descripción',
+                    toolbar: [
+                        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                        ['para', ['ul', 'ol', 'paragraph', 'height']],
+                        ['insert', ['link']]
+                    ]
+                }
+            }, null), document.getElementById('form-product-editor'));
+
 			this.renderMainImage();
+            this.referenceViews();
 		},
 
 		/**
@@ -111,6 +134,16 @@ app || (app = {});
 			// call image uploader crop
 			this.setImgUploaderCrop();
 			this.ready();
+
+            this.$unitsProduct = this.$('.ui-spinner');
+            this.$btnCallModal = this.$('#btn-modal-base-create-entity');
+            this.$choiceEntitiesProduct = this.$('.choice-entities-product');
+            this.$choiceModalityProduct = this.$('.choice-modality-product');
+
+            this.$btnCallModal.addClass('disabled');
+            this.$unitsProduct.toggleClass('disabled', true);
+            this.$choiceEntitiesProduct.toggleClass('disabled', true);
+            this.$choiceModalityProduct.toggleClass('disabled', true);
 		},
 
 		/**
@@ -126,22 +159,45 @@ app || (app = {});
 			}
 
 			// reload plugins
-			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
-				window.initComponent.select2Trigger();
+			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' ){
+                window.initComponent.select2Trigger();
+            }
 
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
+			if( typeof window.initComponent.initConfigForm == 'function' ){
+                window.initComponent.initConfigForm();
+            }
 
-			if( typeof window.initComponent.spinnerTrigger == 'function' && _.has($.fn, 'sspinner') )
-				window.initComponent.spinnerTrigger();
+			if( typeof window.initComponent.spinnerTrigger == 'function' && _.has($.fn, 'sspinner') ){
+                window.initComponent.spinnerTrigger();
+            }
 
-			if( typeof window.initComponent.initLightBox == 'function' && _.has($.fn, 'imageLightbox') )
-				window.initComponent.initLightBox();
+			if( typeof window.initComponent.initLightBox == 'function' && _.has($.fn, 'imageLightbox') ){
+                window.initComponent.initLightBox();
+            }
 
-			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
-				window.initComponent.configInputMask();
+			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') ){
+                window.initComponent.configInputMask();
+            }
 		},
 
+        /**
+        *  Reference to view
+        */
+        referenceViews: function () {
+
+            // entity apply program view
+			this.applyEntityView = new app.ApplyEntityProgramView({
+				el: this.$el,
+				model: this.entityModel,
+				parameters: _.extend({
+                    step: '',
+                    url_convocatoria: '',
+                    applyProgramView: this,
+                    programModel: this.programModel,
+                    select: this.$ownerEntity
+                })
+			});
+        },
 
 		/**
 		* fetch category of the foro theme and reload on collection view
@@ -150,8 +206,9 @@ app || (app = {});
 		*/
 		fetchOne: function (MarketPlaceModel) {
 
-			if (this.model.changed.codigo_producto === undefined)
-				return;
+			if (this.model.changed.codigo_producto === undefined){
+                return;
+            }
 
 			app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
 		},
@@ -164,10 +221,6 @@ app || (app = {});
 
 			var data = window.Misc.formToJson( e.target );
 			data['images_gallery'] = this.gallery.toJSON();
-
-			data.descripcion_producto = window.Misc.stripTags( data.descripcion_producto, 'a' );
-			data.descripcion_producto = data.descripcion_producto.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-			data.descripcion_producto = window.Misc.urlWrapLink( data.descripcion_producto );
 
 			data.precio_producto = Globalize.numberParser()(data.precio_producto);
 			this.model.save( data, {patch:true, wait:true} );
@@ -187,16 +240,15 @@ app || (app = {});
 		responseServer: function ( model, resp, opts ) {
 
 			// response success or error
-			var text = resp.success ? 'El Producto se creo con exito.' : resp.errors,
+			var text = resp.success ? 'El producto se creó con éxito.' : resp.errors,
 				type = resp.success ? 'success' : 'alert';
-
 
 			if( _.isObject( resp.errors ) ){
 
 				var listError = '<ul>';
 
 				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
+					listError += '<li>'+ item[0] +'</li>';
 				});
 				listError += '</ul>';
 
@@ -226,14 +278,6 @@ app || (app = {});
 					}
 				})(this.configAlert, resp, this.$formCreate)
 			});
-		},
-
-		/**
-		* Trigger wysiwyg
-		*/
-		wysiwygTrigger:  function () {
-
-			window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygCreate);
 		},
 
 		/**
@@ -395,8 +439,9 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.$el.data('imageUploaderCrop') !== undefined )
-				this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+			if( this.$el.data('imageUploaderCrop') !== undefined ){
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+            }
 		},
 
 		/**
@@ -421,7 +466,64 @@ app || (app = {});
 			// detach events
 			this.$modalImageCrop.off('opened.fndtn.reveal');
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
-		}
+		},
+
+        /**
+        * Render
+        */
+        onChangeType: function (e) {
+            e.preventDefault();
+            var selector = $(e.currentTarget).val();
+
+            if(selector == 1){
+				this.$ownerEntity.val(0);
+				this.$ownerEntity.trigger('change');
+
+    			// reload select materialize
+    			if( this.$ownerEntity.hasClass('initialized') ) {
+                    this.$ownerEntity.material_select();
+                }
+
+                this.$('.choice-entities-product').toggleClass('disabled', true);
+                this.$ownerEntity.removeAttr('required');
+                this.$btnCallModal.addClass('disabled');
+            }
+
+            if(selector == 2){
+                this.$('.choice-entities-product').toggleClass('disabled', false);
+                this.$ownerEntity.attr('required', 'required');
+                this.$btnCallModal.removeClass('disabled');
+            }
+        },
+
+        onModality: function (e) {
+            e.preventDefault();
+            var selector = $(e.currentTarget).val();
+
+            if(selector == window._tp.classProduct['service']){
+                this.$('.choice-modality-product').toggleClass('disabled', false);
+                this.$modality.attr('required', 'required');
+
+                this.$("input[name='cantidad_producto']").val('0');
+                this.$('#cantidad_producto').val('0');
+                this.$unitsProduct.toggleClass('disabled', true);
+                this.$unitsProduct.removeAttr('required');
+            }else{
+                this.$modality.val(0);
+				this.$modality.trigger('change');
+
+                // reload select materialize
+    			if( this.$modality.hasClass('initialized') ) {
+                    this.$modality.material_select();
+                }
+
+                this.$unitsProduct.toggleClass('disabled', false);
+                this.$unitsProduct.attr('required', 'required');
+
+                this.$('.choice-modality-product').toggleClass('disabled', true);
+                this.$modality.removeAttr('required');
+            }
+        }
    });
 
 })(jQuery, this, this.document);

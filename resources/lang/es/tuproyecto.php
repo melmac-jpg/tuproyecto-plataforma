@@ -63,7 +63,7 @@ return [
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
 		'mycontent' => 'Mi contenido',
-		'main' => 'Principal',
+		'main' => 'Proyectos',
 		'remove' => 'Eliminar emprendimiento',
 		'businessmodel' => 'Modelo de negocio',
 
@@ -137,7 +137,12 @@ return [
 			],
 			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:'
 		],
-
+		'comment' => [
+			'notification' => 'Se ha registrado un nuevo comentario en la siguiente proceso: '
+		],
+		'atachment' => [
+			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
+		]
 	],
 
 	// Marketplace
@@ -162,7 +167,11 @@ return [
 			'waitconfirmationpurchaser' => 'Esperando confirmación del comprador.',
 			'send' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
-			'confirm' => 'Esperando aprobación de :institution.'
+			'confirm' => 'Esperando aprobación de :institution.',
+            'deliverables' => [
+                'seller' => 'Debes cargar los entregables para seguir el proceso de calificación de la venta.',
+				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.'
+            ]
 		],
 
 		'purchase' => [

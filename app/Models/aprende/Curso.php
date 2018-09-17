@@ -47,7 +47,7 @@ class Curso extends Model {
 	{
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis', 'titulo_facebook_curso', 'descripcion_facebook_curso', 'imagen_facebook_curso', 'titulo_twitter_curso', 'descripcion_twitter_curso', 'imagen_twitter_curso',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -114,7 +114,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'titulo_facebook_curso', 'descripcion_facebook_curso', 'imagen_facebook_curso', 'titulo_twitter_curso', 'descripcion_twitter_curso', 'imagen_twitter_curso',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -230,6 +230,16 @@ class Curso extends Model {
 		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
+		$object->url_tipo_curso = $course->url_tipo_curso;
+
+		// SEO
+		$object->titulo_facebook_curso = $course->titulo_facebook_curso;
+		$object->descripcion_facebook_curso = $course->descripcion_facebook_curso;
+		$object->imagen_facebook_curso = $course->imagen_facebook_curso;
+		$object->titulo_twitter_curso = $course->titulo_twitter_curso;
+		$object->descripcion_twitter_curso = $course->descripcion_twitter_curso;
+		$object->imagen_twitter_curso = $course->imagen_twitter_curso;
+		$object->tags_content = $course->tags()->get()->implode('texto_tag', ',');
 
 		$datasponsors = $course->patrocinadores()->get();
 
@@ -282,5 +292,10 @@ class Curso extends Model {
     public function patrocinadores()
     {
         return $this->hasMany('App\PatrocinadorCurso','codigo_curso','codigo_curso');
+    }
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_curso', 'codigo_curso', 'codigo_tag');
     }
 }

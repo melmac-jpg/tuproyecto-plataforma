@@ -175,7 +175,7 @@ app || (app = {});
 
 			this.model.save( data, {patch: true, wait:true,
 				success: function (model, resp, opts) {
-                    if( model.get('entregables_marketplace') ) {
+                    if( model.get('acuerdo_producto') ) {
                         _this.onDeliverables(e);
                     }else{
                         _this.onEvaluation(e);

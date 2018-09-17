@@ -1,5 +1,5 @@
 <!-- Tablet-up top-bar -->
-<nav id="nav-header" class="top-bar show-for-medium-up" data-topbar role="navigation" data-options="is_hover:true">
+<nav id="nav-header" class="top-bar show-for-tablet-up" data-topbar role="navigation" data-options="is_hover:true">
 	<section class="top-bar-section">
 		<div class="full-width">
 			<ul id="nav-menus-grid" class="inline-list-grid">
@@ -126,7 +126,7 @@
 </nav>
 
 <!-- Mobile offCanvas -->
-<nav id="nav-header-side" class="tab-bar hide-for-medium-up">
+<nav id="nav-header-side" class="tab-bar hide-for-tablet-up">
 	{{-- Middle Tittle --}}
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
@@ -233,7 +233,7 @@
 </aside>
 
 {{-- bottom bar --}}
-<nav id="nav-bottom-bar" class="tab-bar bottom-bar hide-for-medium-up fixed">
+<nav id="nav-bottom-bar" class="tab-bar bottom-bar hide-for-tablet-up fixed">
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
 			<li class="clearfix">

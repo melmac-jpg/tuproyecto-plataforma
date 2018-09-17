@@ -40,7 +40,7 @@
 													<span class="user-location-middot">&bull;</span>
 
 													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-													<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
+													<i class="mdi mdi-map-marker mdi-16 vcenter gray-light-text"></i>
 														<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
 													<% } %>
 													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
@@ -91,7 +91,7 @@
 												<% } %>
 											@endif
 
-											<div id="user-socials-container" class="">
+											<div id="user-socials-container">
 												<ul class="socials-user-profile">
 													<li>
 														<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
@@ -123,6 +123,13 @@
 													@endif
 												</ul>
 											</div>
+											@if (Auth::check())
+												<% if(owner && !_.isEmpty(last_income)) { %>
+													<div class="user-last-login">
+														<span>Último ingreso: <b class="inst-color-secondary"><%- window.moment(last_income).format("dddd D [de] MMMM, YYYY [a las] LT a") %></b></span>
+													</div>
+												<% } %>
+											@endif
 										</div>
 									</div>
 								</div>
@@ -520,14 +527,13 @@
 												<span class="left">Solicitudes de contacto</span>
 												<i class="mdi mdi-human-greeting mdi-18 gray-light vcenter"></i>
 											</h6>
-											<% if(owner) { %>
+
 											<div id="pending-users-confirm">
-												@include('public.noresults', ['message' => 'No tienes solicitudes de contacto'])
+												@include('public.noresults', ['message' => 'Aún no hay participantes en este evento'])
 												<ul id="pending-friendship-wrap" class="no-bullet">
 													{{-- Render contact list --}}
 												</ul>
 											</div>
-											<% } %>
 										</div>
 									</div>
 								</div>

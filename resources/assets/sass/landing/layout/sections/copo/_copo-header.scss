@@ -4,7 +4,7 @@
 		border-top: 0;
 		border-bottom: 1px solid $base;
 
-		@media #{$xlarge-up} {
+		@media only screen and (min-width: 1300px) {
 			padding: rem-calc(20);
 		}
 
@@ -25,15 +25,38 @@
 				}
 			}
 
+			.title-area {
+				.copo-inst-logo {
+					width: 120px;
+				}
+			}
+
 			.top-bar-section {
 				width: 100%;
-
+				
 				.copo-inst-logo {
-					display: inline-block;
+					width: 170px;
+					display: none;
+					
+					@media #{$medium-up} {
+						display: inline-block;
+					}						
+					
+					> a {
+						display: inline-block;
+
+						@media only screen and (max-width: 1300px) {
+							> img {
+								width: 100px;
+								height: auto;
+							}
+						}
+					}
 				}
 
 				.copo-menu {
 					background: rgba(0, 0, 0, 0.5);
+					width: 100%;
 
 					@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 						padding-right: 0;
@@ -42,7 +65,7 @@
 
 					.copo-menu-list {
 						width: auto;
-    				margin: 0 auto;
+    					margin: 0 auto;
 
 						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 							padding: rem-calc(20 0);
@@ -58,6 +81,12 @@
 					}
 
 					.item-list {
+						@media only screen and (max-width: 1300px) {
+							> a {
+								font-size: rem-calc(14);
+							}
+						}
+
 						&.active {
 							> a {
 								color: rgba($copo-bright-blue-color, 1);
@@ -69,6 +98,7 @@
 								color: rgba($copo-bright-blue-color, 1);
 							}
 						}
+
 						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 							> a {
 								padding-left: 0;
@@ -155,7 +185,8 @@
 					display: none;
 
 					@media #{$xlarge-up} {
-						display: table-cell;
+						display: inline-block;
+						width: 170px;
 					}
 
 					.header-social-share-icon {
@@ -196,6 +227,18 @@
 				.header-social-dropdown {
 					@media #{$xlarge-up}, #{$tablet-only}, #{$small-only}, #{$mobile-only} {
 						display: none;
+					}
+					width: 170px;
+
+					.header-social-share-icon {
+						color: $white;
+                        display: block;
+                        padding: 0 3px 0 0;
+					}
+
+					.social-dropdown-container {
+						width: 28px;
+						margin-right: 15px;
 					}
 
 					.header-social-dropdown-list {

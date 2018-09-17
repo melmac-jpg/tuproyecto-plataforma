@@ -9,13 +9,13 @@ use App\Http\Controllers\Controller;
 
 use Response, Auth, Input, App, DB, Log, Lang;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
-use App\Adjunto, App\AdjuntoAsesoria, App\TipoAdjunto, App\Asesoria, App\Estado, App\RegistroSesion;
+use App\Adjunto, App\AdjuntoAsesoria, App\TipoAdjunto, App\Asesoria, App\Estado, App\RegistroSesion, App\Usuario;
 
 class AdjuntoAsesoriaController extends Controller
-{   
-    /** 
+{
+    /**
      * Instantiate a new AdjuntoAsesoriaController instance.
      */
     public function __construct()
@@ -65,6 +65,16 @@ class AdjuntoAsesoriaController extends Controller
                 abort(404);
             }
 
+			$mentor = Usuario::find($advice->seg_codigo_usuario);
+			if(!$mentor instanceof Usuario){
+				abort(404);
+			}
+
+			$user = Usuario::find($advice->codigo_usuario);
+			if(!$user instanceof Usuario){
+				abort(404);
+			}
+
             $attachedAdvice = new AdjuntoAsesoria;
             if ($attachedAdvice->isValid($data)) {
                 DB::beginTransaction();
@@ -88,11 +98,28 @@ class AdjuntoAsesoriaController extends Controller
                             $attachedAdvice->codigo_estado = Estado::getState('active');
                             $attachedAdvice->fecha_adjunto_asesoria = date('Y-m-d');
                             $attachedAdvice->save();
-                            
+
+							if($mentor->codigo_usuario == Auth::user()->codigo_usuario){
+								$receiver = $user;
+							}
+
+							if($user->codigo_usuario == Auth::user()->codigo_usuario){
+								$receiver = $mentor;
+							}
+
+							$data = [];
+							$data['_inst'] = RegistroSesion::getInstitution();
+							$data['_template'] = 'emails.mentoring.atachment.atachmentnotification';
+							$data['_subject'] = 'Notificación adjunto';
+							$data['_to'] = $receiver->correo_electronico;
+							$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
+							$data['url_discusion'] = route('mentoria.preguntas.show', ['asesoria' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
+							SendEmail::notification($data);
+
                             // Prepare response
                             $response = AdjuntoAsesoria::buildAttached(AdjuntoAsesoria::getDataAttached($attachedAdvice->codigo_adjunto, $attachedAdvice->codigo_asesoria));
                             $response->success = true;
-        
+
                             // Commit Transaction
                             DB::commit();
                             return response()->json($response);
@@ -166,7 +193,7 @@ class AdjuntoAsesoriaController extends Controller
                 if(!$advice instanceof Asesoria) {
                     abort(404);
                 }
-                
+
                 // Validate users update attach
                 if(in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
                     // Decrypt src-params

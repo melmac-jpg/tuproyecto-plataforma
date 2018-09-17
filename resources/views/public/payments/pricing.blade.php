@@ -33,7 +33,7 @@
 														<small class="plans-payment-annual text-xsm">{{ $plan->descripcion_plan }}</small>
 													</div>
 													@if(isset($advantages))
-														{{--*/ $items = $plan->items->pluck('codigo_beneficio_plan')->toArray(); /*--}}
+														@php $items = $plan->items->pluck('codigo_beneficio_plan')->toArray(); @endphp
 														@foreach($advantages as $advantage)
 															<div class="plans-checkbox">
 																<i class="mdi plans-checkbox-icon {{ in_array($advantage->codigo_beneficio_plan, $items) ? 'mdi-check' : 'mdi-close' }} vcenter"></i>
@@ -73,7 +73,7 @@
 											</a>
 										    <div id="panel_{{ $plan->codigo_plan }}" class="content accordion-pricing-content">
 												@if(isset($advantages))
-													{{--*/ $items = $plan->items->pluck('codigo_beneficio_plan')->toArray(); /*--}}
+													@php $items = $plan->items->pluck('codigo_beneficio_plan')->toArray(); @endphp
 													<ul class="accordion-plans-content-list">
 													@foreach($advantages as $advantage)
 														<li class="accordion-plans-content-item accordion-icon {{ in_array($advantage->codigo_beneficio_plan, $items) ? 'icon-check' : 'icon-close' }}">{{ $advantage->descripcion_beneficio_plan }}</li>

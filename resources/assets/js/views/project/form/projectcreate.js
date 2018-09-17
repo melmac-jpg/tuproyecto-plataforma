@@ -30,7 +30,9 @@ app || (app = {});
 		initialize: function (opts) {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
 
-            if(opts !== undefined && opts.template) { this.template = opts.template; }
+            if(opts !== undefined && opts.template) {
+                this.template = opts.template;
+            }
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);

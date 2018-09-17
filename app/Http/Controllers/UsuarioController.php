@@ -149,7 +149,15 @@ class UsuarioController extends Controller {
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
     			abort(404);
-			}
+            }
+            
+            // User institution
+            $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)
+                ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->first();
+            if(!$userInstitution instanceof UsuarioInstitucion) {
+                abort(404);
+            }
 
 			// Person
 			$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
@@ -165,22 +173,17 @@ class UsuarioController extends Controller {
 		        	try {
 		        		// User
 						$user->fill($data);
-			   			$user->save();
-
-			   			// Person
-			   			$person->fill($data);
+                        $user->save();
+                        
+                        // Person
+                        $person->fill($data);
 						$person->save();
-
-						// Other actions register
-						// switch (RegistroSesion::getInstitution()) {
-						// 	case Institucion::getInstitution('redcoo'):
-						// 		$result = RedCoomeva::register($user, $this->soapWrapper);
-						// 		if($result != 'OK') {
-						// 			DB::rollback();
-						// 			return Response::json(['success' => false, 'errors' => $result]);
-						// 		}
-						// 	break;
-						// }
+                        
+                        // User institution
+                        if(empty($userInstitution->fecha_registro_info_basica)){
+                            $userInstitution->fecha_registro_info_basica = date('Y-m-d H:i:s');
+                            $userInstitution->save();
+                        }
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));

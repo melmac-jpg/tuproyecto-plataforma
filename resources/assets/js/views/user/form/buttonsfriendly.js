@@ -20,7 +20,8 @@ app || (app = {});
         },
         parameters: {
             'type_action': '',
-            'userprofile': ''
+            'userprofile': '',
+            'notemplate': true
         },
 
         /**
@@ -63,15 +64,18 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
 
-            this.$el.html( this.template(attributes) );
+            if(this.parameters.notemplate){
 
-            // reload plugins
-            if( _.has($.fn, 'foundation') ) {
-                $(document).foundation('dropdown', 'reflow');
-                $(document).foundation('tooltip', 'reflow');
+                this.$el.html( this.template(attributes) );
+
+                // reload plugins
+                if( _.has($.fn, 'foundation') ) {
+                    $(document).foundation('dropdown', 'reflow');
+                    $(document).foundation('tooltip', 'reflow');
+                }
+
+                return this;
             }
-
-            return this;
         },
 
         /*

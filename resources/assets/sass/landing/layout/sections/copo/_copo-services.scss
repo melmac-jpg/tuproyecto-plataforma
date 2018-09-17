@@ -60,7 +60,7 @@
 				padding: rem-calc(78 60 0);
 				@include transition(all 500ms ease-in-out);
 
-				@media #{$medium-only}, #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+				@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}  {
 					position: relative;
 					bottom: 0;
 					padding-top: 0;

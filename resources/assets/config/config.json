@@ -52,5 +52,5 @@
 			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
 			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
 		}
-	]
+    ]
 }

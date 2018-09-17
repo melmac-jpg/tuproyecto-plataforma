@@ -11,6 +11,7 @@ import WallEntries from '../components/wall/wall-entries';
 import ChannelsFilter from '../components/static/channels-filter';
 import ActiveAccount from '../components/static/active-account';
 import ProfileCompletedInfo from '../components/static/profile-completed-info';
+import SocialNetworks from '../components/static/social-networks';
 import ArticlesSection from '../components/static/articles-section';
 import EventsSection from '../components/static/events-section';
 import CoursesSection from '../components/static/courses-section';
@@ -40,6 +41,7 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
                         <ProfileCompletedInfo />
+                        <SocialNetworks />
                         <ActiveAccount />
                         <CoursesSection listId={shallowCourseListId} field="channel" />
                         <ForumsSection listId={shallowForumListId} field="channel" />

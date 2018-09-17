@@ -36,14 +36,14 @@ class TemaMentoria extends Model {
 	public static function getThemes()
 	{
         if (Cache::has('_themes_mentoring')) {
-            return Cache::get('_themes_mentoring');    
+            return Cache::get('_themes_mentoring');
         }
 
         return Cache::rememberForever('_themes_mentoring', function() {
             $query = TemaMentoria::query();
             $query->where('codigo_estado', Estado::getState('active'));
             $query->orderby('nombre_tipo_asesoria', 'asc');
-            return $query->pluck('nombre_tipo_asesoria','codigo_tipo_asesoria')->toArray();      
+            return $query->pluck('nombre_tipo_asesoria','codigo_tipo_asesoria')->toArray();
         });
    	}
 
@@ -53,14 +53,15 @@ class TemaMentoria extends Model {
 	public static function getThemesList()
 	{
         if (Cache::has('_themes_mentoring_list')) {
-            return Cache::get('_themes_mentoring_list');    
+            return Cache::get('_themes_mentoring_list');
         }
 
         return Cache::rememberForever('_themes_mentoring_list', function() {
             $query = TemaMentoria::query();
+			$query->where('codigo_institucion', RegistroSesion::getInstitution());
             $query->where('codigo_estado', Estado::getState('active'));
             $query->orderby('nombre_tipo_asesoria', 'asc');
-            return $query->get();    
+            return $query->get();
         });
    	}
 

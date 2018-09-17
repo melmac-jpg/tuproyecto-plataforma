@@ -14,7 +14,7 @@
 				    	</li>
 				    	<li class="toggle-topbar menu-icon"><a href="#"><span></span></a></li>
 				  	</ul>
-				 	<section class="left top-bar-section">
+				 	<section class="left top-bar-section magellan-container">
 				    	<ul class="inline-list-grid no-spacing clearfix">
 				    		<li class="show-for-medium-up">
 					    		<div>
@@ -23,7 +23,7 @@
 					      			</a>
 					    		</div>
 				    		</li>
-				    		<li class="copo-menu">
+				    		<li class="copo-menu" data-magellan-expedition="fixed">
 				    			<ul class="copo-menu-list inline-list-grid no-spacing clearfix">
 							      	<li class="item-list active">
 							      		<a href="#">Sobre nosotros</a>
@@ -52,7 +52,7 @@
 							      		<a href="#">Soluciones</a>
 							      	</li>
 							      	<li class="item-list">
-							      		<a href="#">Casos de estudio</a>
+							      		<a href="#copo-study-cases" data-magellan-arrival="copo-study-cases">Casos de estudio</a>
 							      	</li>
 							      	<li class="item-list">
 							      		<a href="#">Escríbenos</a>
@@ -62,30 +62,23 @@
 							<li class="header-social">
 								<ul class="header-social-list right">
 				    				<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://www.facebook.com/redestuproyecto/" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-facebook"></i>
 						          			</span>
 						          		</a>
 						          	</li>
 						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://twitter.com/tuproyectotweet?lang=es" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-twitter"></i>
 						          			</span>
 						          		</a>
 						          	</li>
 						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
+						          		<a class="item-social-anchor" href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
 						          				<i class="mdi mdi-youtube"></i>
-						          			</span>
-						          		</a>
-						          	</li>
-						          	<li class="item-social">
-						          		<a class="item-social-anchor" href="#">
-						          			<span class="item-social-circle icon-circle small icon-16">
-						          				<i class="mdi mdi-instagram"></i>
 						          			</span>
 						          		</a>
 						          	</li>
@@ -412,7 +405,8 @@
 				</div>
 			</section>
 			{{-- study cases --}}
-			<section id="copo-study-cases" class="section-land">
+			<section id="copo-study-cases" class="section-land"  data-magellan-destination="copo-study-cases">
+				<a name="copo-study-cases"></a>
 				<div class="row">
 			        <div class="medium-12 columns">
 			            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
@@ -506,36 +500,51 @@
 				</div>
 			</section>
 			{{-- copo partners --}}
-			@if(isset($partners) && count($partners) > 0)
-				<section id="partners-land" class="section-land partners-logos copo-partners">
-					<div class="block-vpadding-bottom">
-						<div class="row">
-							<div class="small-12 columns">
-								<h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Empresas que han confiado en nosotros</h2>
+			<section id="copo-partners" class="block-vpadding-both section-land">
+				<div class="row">
+					<div class="small-12 columns">
+						<h3 class="title-section-land text-center black-text block-vpadding-both">Contamos con más de cinco años de experiencia fortaleciendo las iniciativas de emprendimiento en Colombia.</h3>
+						 <p class="text-center partners-subtitle">Ellos han gestionado sus programas de emprendimiento con COPO software</p>
+					</div>
+				</div>
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="slick-copo-emprendimiento-partners block-vpadding-both">
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/innpulsa-logo.png" alt="">
 							</div>
-						</div>
-						<div class="row">
-							<div class="small-12 columns">
-								<ul class="list-partners">
-									@if(isset($partners))
-										@foreach ($partners as $partner)
-											<li>
-												@if($partner->url_aliado)
-													<a href="{{{ $partner->url_aliado }}}" title="{{{ $partner->nombre_aliado }}}" target="_blank">
-														{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-													</a>
-												@else
-													{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
-												@endif
-											</li>
-										@endforeach
-									@endif
-								</ul>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/coomeva-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/terpel-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/creame-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/santiagodecali-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/fundacionbavaria-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/rnai-fundacionbavaria-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/lafayette-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/ecopetrol-logo.png" alt="">
+							</div>
+							<div class="partners-slick-item wrap-img-slider">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/partners/andifuturo-logo.png" alt="">
 							</div>
 						</div>
 					</div>
-				</section>
-			@endif
+				</div>
+			</section>
+
 			{{-- contacto --}}
 			<section id="copo-contact">
 				<div class="row collapse full-width col-equal-height">
@@ -543,10 +552,10 @@
 						<div class="contact-box">
 							<div class="contact-box-content">
 								<h4 class="copo-contact-title white-text">Contáctanos</h4>
-								<p class="copo-contact-subtext white-text">Calle 19 # 3 -10</p>
-								<p class="copo-contact-subtext white-text">Edificio Barichara Of. 1701 - Bogotá</p>
-								<p class="copo-contact-subtext white-text">+57 (1) 3002430 - Cel. 316 834 25 48</p>
-								<p class="copo-contact-subtext white-text">innovacion@tuproyecto.com</p>
+								<p class="copo-contact-subtext white-text">Calle 19 No 4 - 74</p>
+								<p class="copo-contact-subtext white-text">Edificio Coopava Oficina 1602 - Bogotá</p>
+								<p class="copo-contact-subtext white-text">+57 (1) 2435782</p>
+								<p class="copo-contact-subtext white-text">comercial@tuproyecto.com</p>
 							</div>
 						</div>
 					</div>
@@ -571,23 +580,18 @@
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
 						<ul class="list-social-footer text-small-right text-mobile-center">
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://www.facebook.com/redestuproyecto/" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-facebook"></i>
 								</a>
 							</li>
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-twitter"></i>
 								</a>
 							</li>
 							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
+								<a href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank" class="icon-circle small icon-18 footer-social-icons">
 									<i class="mdi mdi-youtube"></i>
-								</a>
-							</li>
-							<li>
-								<a href="" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-									<i class="mdi mdi-instagram"></i>
 								</a>
 							</li>
 						</ul>

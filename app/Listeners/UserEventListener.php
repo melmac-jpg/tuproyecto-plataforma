@@ -8,6 +8,8 @@ use App\Events\CheckUser;
 
 use App\RegistroSesion, App\UsuarioInstitucion, App\Institucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
+use App\Models\Bita\LogActivity;
+
 class UserEventListener
 {
     /**
@@ -28,6 +30,18 @@ class UserEventListener
 
             // User status institution
             $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+            
+            $lastIncome = '';
+            if(!empty($userInstitution->ultimo_ingreso_usuario)){
+                $lastIncome = $userInstitution->ultimo_ingreso_usuario;
+            }
+
+            session(['last_income' => $lastIncome]);
+
+			// Insert last income
+			$userInstitution->ultimo_ingreso_usuario = date('Y-m-d H:i:s');
+			$userInstitution->save();
+
             session(['_user_status' => $userInstitution->codigo_estado]);
 
             // Validate account activation
@@ -52,6 +66,16 @@ class UserEventListener
             if(in_array(TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(TerminosCondiciones::getTypeTerms('privacy'), $terms)){
                 session(['_acceptance_terms' => true]);
             }
+
+            // Log activity
+			activity()
+				->performedOn($user)
+				->withProperties([
+					'attributes' => [
+						'user' => $user->nombre_usuario,
+						'user_id' => $user->codigo_usuario
+					] ])
+				->log('activitylog.user.session.platform');
 
             // CheckUser on Broadcast
             event(new CheckUser($user));

@@ -9,10 +9,11 @@
 		.content-image-banner {
 
 			@media #{$mobile-up} {
-				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-2.jpg');
+				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/creame-landing-banner-tablet.jpg');
 			}
+
 			@media #{$xlarge-up} {
-				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-3.jpg');
+				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/creame-landing-banner-desktop.jpg');
 			}
 		}
 

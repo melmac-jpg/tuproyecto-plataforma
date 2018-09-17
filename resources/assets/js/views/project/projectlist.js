@@ -11,7 +11,7 @@ app || (app = {});
 
 	app.ProjectListView = Backbone.View.extend({
 		el: '#project-content',
-		template: _.template( ($('#project-list-tpl').html() || '') ),
+		template: _.template( ($('#project-content-tpl').html() || '') ),
 		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			//
@@ -28,8 +28,9 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
 			// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({},this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+            }
 
 			this.configAlert = {
 				'wrapper': this.$el,

@@ -6,7 +6,6 @@
 	{{-- marketplace filter menu  --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
-
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar</span>
@@ -15,7 +14,6 @@
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
-
 			<div id="slide-out" class="content-filters-sidemenu">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace')) !!}
 					<ul class="side-nav-slide">
@@ -118,7 +116,7 @@
 	<script type="text/template" id="marketplace-list-tpl">
 
 		{{-- Top marketplace header --}}
-		<div class="content-header-panel no-shadow with-gradient header-section">
+		{{-- <div class="content-header-panel no-shadow with-gradient header-section">
 			<div class="row">
 				<div class="small-12 columns">
 					<h2 class="clean-header thin-header hpanel-title white-text">
@@ -129,37 +127,65 @@
 					</h2>
 				</div>
 			</div>
-		</div>
+		</div> --}}
 
 		{{-- submenu navigation marketplace --}}
-		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
+		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
 			<div class="row">
 				<div class="small-12 columns">
-					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs tabs-route" data-tab data-tab-init="is_hover:false">
+					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
 						<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
 							<a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
 						</li>
 						@if( Auth::check() )
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Mis Compras ({{ Auth::user()->institucion->contador_compras }})</a>
+								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
 							</li>
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
 							</li>
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
 							</li>
-							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
-								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
-										Crear Producto
-									</a>
+							@if(Auth::user()->hasRole(['seller', 'super-admin']))
+								<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
 								</li>
+								<li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
+								</li>
+                            @endif
+
+
+							@if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
+
+                                {{-- show for large up --}}
+								<li class="tab-title has-dropdown desktop-menu-create-action">
+									<a href="" class="mdi mdi-chevron-down mdi-16 vcenter link-option-submenu tab-icon-right">Más</a>
+                                    <ul class="tabs-dropdown no-bullet inst-bgcolor-secondary">
+                                        <li>
+                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear producto</a>
+                                        </li>
+                                        <li>
+                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear Promoción</a>
+                                        </li>
+                                    </ul>
+								</li>
+
+                                {{-- for mobile, small, tablet, medium  --}}
+                                <li class="mobile-menu-create-action tab-title <%- tab == 'createProduct' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+                                        Crear Producto
+                                    </a>
+                                </li>
+                                <li class="mobile-menu-create-action tab-title <%- tab == 'createPromotion' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="link-option-submenu">
+                                        Crear Promoción
+                                    </a>
+                                </li>
 							@endif
+
+
 						@endif
 					</ul>
 				</div>
@@ -180,6 +206,18 @@
 						</div>
 
 						<div class="fx-col-content">
+							{{-- marketplace promotions --}}
+							<div class="row">
+								<div class="small-12 columns">
+									<div id="content-marketplace-promotions-list" class="content-data-list content-marketplace-promotions-list h-hollow-bottom">
+										@include('public.noresults', ['message' => 'No hay promociones'])
+										<ul id='marketplace-product-promotions-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
+											<!-- Render marketplace promotions list -->
+										</ul>
+									</div>
+								</div>
+							</div>
+
 							{{-- marketplace trending --}}
 							@if( App\RegistroSesion::institution()->lista_favoritos_marketplace )
 								<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
@@ -220,7 +258,11 @@
 
 										@if( Auth::check() )
 											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
-													{{-- Render create product form--}}
+													{{-- Render id="marketplace-create-product-tpl --}}
+											</section>
+
+											<section class="content <%- $.inArray(tab,['createPromotion']) != -1 ? 'active' : '' %>" id="create-promotion-marketplace">
+													{{-- Render id="marketplace-create-promotion-tpl --}}
 											</section>
 
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
@@ -319,6 +361,34 @@
 														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
+														</ul>
+													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+												</section>
+												<section class="content <%- $.inArray(tab,['myPromotions']) != -1 ? 'active' : '' %>" id="my-promotions">
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+													<div class="content-data-list">
+														@include('public.noresults', ['message' => 'No tienes promociones.'])
+														<ul id='my-promotions-list' class="mobile-block-grid-1 small-block-grid-2 browse-list-mask list-my-promotions">
+															<!-- Render promotions list -->
 														</ul>
 													</div>
 													<ul class="inline-list-grid no-bullet align-center">
@@ -492,6 +562,23 @@
 		</div>
 	</script>
 
+	{{-- item promotions list --}}
+	<script type="text/template" id="promotions-product-item-list-tpl">
+		<div style="position:relative;height:100%" class="clearfix">
+			<div class="item-wrap-list radius">
+				<div class="top-item-list no-border">
+					<% if(promo){ %>
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+					<% }else{ %>
+						<a href="<%- Route.route('marketplace.index', {user: codigo_usuario}) %>">
+					<% } %>
+							<img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
+						</a>
+				</div>
+			</div>
+		</div>
+	</script>
+
 	{{-- item MarketPlace list --}}
 	<script type="text/template" id="product-item-list-tpl">
 		<div class="item-wrap-list radius">
@@ -583,7 +670,6 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
-
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
@@ -611,7 +697,7 @@
 								<ul class="inline-list-grid align-center">
 									<li>
 										<div id="product-location-container" class="editable-item">
-											Render info location
+											{{-- Render info location --}}
 										</div>
 									</li>
 									<li>
@@ -841,6 +927,19 @@
 		<input type="hidden" id="imagen_producto" name="imagen_producto" value="<%- imagen_producto %>">
 	</script>
 
+	{{-- Image main promotion create template --}}
+	<script type="text/template" id="main-image-promotion-create-tpl">
+		<img src="<%- imagen_promocion %>" alt="" title="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_promotion_image') }}') this.src = '{{ config('tuproyecto.no_promotion_image') }}';">
+		<button id="change-image-promotion" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Elegir una Imagen</span>
+			</div>
+		</button>
+		<input type="hidden" id="imagen_promocion" name="imagen_promocion" value="<%- imagen_promocion %>">
+	</script>
+
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
@@ -895,7 +994,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase) ) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1069,7 +1168,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
+							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1148,7 +1247,6 @@
 													<li>
 														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-xmd dark-text normal-text"><%- nombre_usuario %></a>
 													</li>
-													{{-- <li><span class="text-xmd gray-base-text linear-span"><%- correo_electronico %></span></li> --}}
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 														<li>
 															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
@@ -1189,6 +1287,18 @@
 			</div>
 		</script>
 
+
+		{{-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// --}}
+
+		{{-- My promotions list item --}}
+		<script type="text/template" id="my-promotions-item-list-tpl">
+			<div class="clearfix user-promotion-item radius-tablet-up">
+				<a href="<%= Route.route('marketplace.ventas.promocion.edit', {'promocion': codigo_promocion}) %>" class="item-thumb radius">
+					<img src="<%- imagen_promocion %>" alt="" title="" class="">
+				</a>
+			</div>
+		</script>
+
 		{{-- form create Seller --}}
 		<script type="text/template" id="marketplace-create-seller-tpl">
 			<div class="row">
@@ -1206,6 +1316,16 @@
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
 					@include('public.marketplace.form.createproduct')
+				</div>
+			</div>
+		</script>
+
+		{{-- form create Promotion --}}
+		<script type="text/template" id="marketplace-create-promotion-tpl">
+			<div id="new-product-content" class="panel-info with-title radius">
+				<h5 class="title-panel text-left">Nueva promoción</h5>
+				<div class="container-fields-product">
+					@include('public.marketplace.form.createpromotion')
 				</div>
 			</div>
 		</script>
@@ -1430,13 +1550,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>
@@ -1591,13 +1718,20 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<% if(purchaser){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.purchaser') }}
+													</p>
+												<% } %>
+												<% if(seller){ %>
+													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
+													</p>
+												<% } %>
 											</div>
 										<% } %>
 									</div>

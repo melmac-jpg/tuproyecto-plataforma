@@ -180,7 +180,8 @@ return [
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
- 	// 	Jenssegers\Mongodb\MongodbServiceProvider::class,
+
+ 		// Jenssegers\Mongodb\MongodbServiceProvider::class,
  		Laravel\Cashier\CashierServiceProvider::class,
 		Artisaninweb\SoapWrapper\ServiceProvider::class
 	],

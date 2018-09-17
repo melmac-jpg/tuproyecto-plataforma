@@ -16,11 +16,11 @@
 <link rel="alternate" href="@yield('meta_url', ($institution->url_institucion ? $institution->url_institucion : Config::get('tuproyecto.url')))" hreflang="es">
 
 {{-- og tags Facebook --}}
-<meta property="og:description" content="@yield('meta_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))" />
-<meta property="og:title" content="@yield('meta_title', ($institution->nombre_institucion ? $institution->nombre_institucion : Config::get('tuproyecto.title')))" />
+<meta property="og:description" content="@yield('meta_ob_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))" />
+<meta property="og:title" content="@yield('meta_ob_title', ($institution->nombre_institucion ? $institution->nombre_institucion : Config::get('tuproyecto.title')))" />
 <meta property="og:type" content="@yield('meta_type', 'website')" />
 <meta property="og:url" content="@yield('meta_url', ($institution->url_institucion ? $institution->url_institucion : Config::get('tuproyecto.url')))"/>
-<meta property="og:image" content="@yield('meta_image', ($meta_tags->social_image ? $meta_tags->social_image : Config::get('tuproyecto.favicon')))" />
+<meta property="og:image" content="@yield('meta_ob_image', ($meta_tags->social_image ? $meta_tags->social_image : Config::get('tuproyecto.favicon')))" />
 <meta property="og:site_name" content="{{ $institution->nombre_institucion ? $institution->nombre_institucion : Config::get('tuproyecto.title') }}" />
 <meta property="fb:app_id" content="{{ Cookie::get('_facebook_api_key', Config::get('tuproyecto.facebook_api_key')) }}" />
 <meta property="article:publisher" content="{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}" />
@@ -34,8 +34,8 @@
 {{-- Twitter Cards --}}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="{{ $institution->twitter_institucion ? $institution->twitter_institucion : Config::get('tuproyecto.twitter_creator') }}" />
-<meta name="twitter:title" content="@yield('meta_title', ($institution->nombre_institucion ? $institution->nombre_institucion : Config::get('tuproyecto.title')))" />
-<meta name="twitter:description" content="@yield('meta_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))" />
+<meta name="twitter:title" content="@yield('meta_tw_title', ($institution->nombre_institucion ? $institution->nombre_institucion : Config::get('tuproyecto.title')))" />
+<meta name="twitter:description" content="@yield('meta_tw_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))" />
 <meta name="twitter:creator" content="{{ $institution->twitter_institucion ? $institution->twitter_institucion : Config::get('tuproyecto.twitter_creator') }}" />
-<meta name="twitter:image:src" content="@yield('meta_image', ($meta_tags->social_image ? $meta_tags->social_image : Config::get('tuproyecto.favicon')))" />
+<meta name="twitter:image:src" content="@yield('meta_tw_image', ($meta_tags->social_image ? $meta_tags->social_image : Config::get('tuproyecto.favicon')))" />
 <meta name="twitter:domain" content="{{ Request::getHost() }}" />

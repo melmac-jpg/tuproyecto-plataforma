@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 use DB, Log, Auth, Lang;
 
 use App\Discusion, App\DiscusionMuro, App\DiscusionAcuerdoCompra, App\DiscusionProducto, App\DiscusionUsuario, App\DiscusionAsesoria, App\DiscusionEvento, App\DiscusionContenido, App\DiscusionCurso, App\DiscusionForo, App\DiscusionConvocatoria, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Convocatoria, App\Modulo, App\Foro, App\Muro, App\Evento, App\Contenido, App\Asesoria, App\Usuario, App\Curso, App\Producto, App\AcuerdoCompra;
@@ -125,16 +125,36 @@ class DiscusionController extends Controller
 							$resourceDiscussion->codigo_contenido = $blog->codigo_contenido;
 							break;
 
-
 						// Mentoring
 						case Modulo::getModule('mentoring'):
 							$mentoring = Asesoria::find($codigo_recurso_modulo);
 							if(!$mentoring instanceof Asesoria) {
-							   throw new \Exception('Recurso asesoria no identificado para discusión.');
+							   throw new \Exception('Recurso asesoría no identificado para discusión.');
 							}
 
 							$resourceDiscussion = new DiscusionAsesoria();
 							$resourceDiscussion->codigo_asesoria = $mentoring->codigo_asesoria;
+
+							$mentor = Usuario::find($mentoring->seg_codigo_usuario);
+							if(!$mentor instanceof Usuario){
+								throw new \Exception("Mentor no encontrado para discusión");
+							}
+
+							$user = Usuario::find($mentoring->codigo_usuario);
+							if(!$user instanceof Usuario){
+								throw new \Exception("Mentorizado no encontrado para discusión");
+							}
+
+							if($mentor->codigo_usuario == Auth::user()->codigo_usuario){
+								$receiver = $user;
+							}
+
+							if($user->codigo_usuario == Auth::user()->codigo_usuario){
+								$receiver = $mentor;
+							}
+
+							$url_resource = route('mentoria.preguntas.show', ['asesoria' => sprintf("%s-%s", 'pregunta', $mentoring->codigo_asesoria)]);
+
 							break;
 
 						// User
@@ -206,6 +226,17 @@ class DiscusionController extends Controller
 					$discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
 					$discussionInstitution->codigo_estado = Estado::getState('active');
 					$discussionInstitution->save();
+
+					if(isset($resourceDiscussion->codigo_asesoria) && !empty($resourceDiscussion->codigo_asesoria)){
+						$data = [];
+						$data['_inst'] = RegistroSesion::getInstitution();
+						$data['_template'] = 'emails.discussion.comentarynotification';
+						$data['_subject'] = 'Notificación comentario';
+						$data['_to'] = $receiver->correo_electronico;
+						$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
+						$data['url_discusion'] = $url_resource;
+						SendEmail::notification($data);
+					}
 
 					// Prepare response
 					$response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));

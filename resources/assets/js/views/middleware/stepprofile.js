@@ -22,7 +22,10 @@ app || (app = {});
             'click #change-image-step-profile': 'onChangeImage',
             'change .change-nickname-profile': 'onChangeNickname',
             'change #codigo_nivel_educacion': 'onChangeLevelEducation',
-            'change #tipo_identificacion_usuario': 'onChangeTypeID'
+            'change #tipo_identificacion_usuario': 'onChangeTypeID',
+            'change #year': 'onChangeDate',
+            'change #month': 'onChangeDate',
+            'change #day': 'onChangeDate'
         },
         parameters: {
            //
@@ -101,6 +104,8 @@ app || (app = {});
                 if( $.inArray( this.model.get('codigo_nivel_educacion'), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
                     this.renderLevelProfessions();
                 }
+
+                this.onChangeDate(this.model.get('fecha_nacimiento_usuario'));
 
                 if( !_.isUndefined(this.model.get('tipo_identificacion_usuario')) && !_.isNull(this.model.get('tipo_identificacion_usuario')) ){
                     this.validateInputIdentity( this.model.get('tipo_identificacion_usuario') );
@@ -471,6 +476,20 @@ app || (app = {});
             _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
 
             this.model.save( data, {patch: true, wait: true} );
+        },
+
+        onChangeDate: function (e) {
+            var fecha_nacimiento_usuario = [$('#year').val(), $('#month').val(), $('#day').val()].join('-');
+            this.onValidateType(fecha_nacimiento_usuario);
+        },
+
+        onValidateType: function (param) {
+            var typeIdentification = this.$('#tipo_identificacion_usuario');
+
+            typeIdentification.removeData('param');
+            typeIdentification.find('option:selected').remove().end().trigger('change.select2');
+
+            typeIdentification.attr('data-param', param);
         }
    });
 

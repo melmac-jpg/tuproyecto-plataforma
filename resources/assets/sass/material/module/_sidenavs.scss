@@ -340,6 +340,20 @@
 			}
 		}
 
+		[type="checkbox"]:not(:checked) + label {
+			&.check-right {
+				> span {
+					color: $tuatara;
+				}
+
+				&:before {
+					border-color: $gris;
+					@include border-radius($global-radius);
+					margin-top: rem-calc(4);
+				}
+			}
+		}
+
 		.title-side-nav {
 			padding: 0;
 		}
