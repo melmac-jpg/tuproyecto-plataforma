@@ -21,19 +21,19 @@ const SocialNetworks = ({ social }) => {
             <div className="social-container">
                 <ul className="inline-list-grid">
                     { social.facebook &&
-                        <li><a href={social.facebook} className="mdi mdi-facebook mdi-21 vcenter facebook" target="_blank"></a></li>
+                        <li><a href={social.facebook} className="mdi mdi-facebook mdi-21 vcenter facebook" target="_blank" title="Facebook"></a></li>
                     }
                     
                     { social.twitter && 
-                        <li><a href={social.twitter} className="mdi mdi-twitter mdi-21 vcenter twitter" target="_blank"></a></li> 
+                        <li><a href={social.twitter} className="mdi mdi-twitter mdi-21 vcenter twitter" target="_blank" title="Twitter"></a></li> 
                     }
 
                     { social.instagram &&
-                        <li><a href={social.instagram} className="mdi mdi-instagram mdi-21 vcenter instagram" target="_blank"></a></li>
+                        <li><a href={social.instagram} className="mdi mdi-instagram mdi-21 vcenter instagram" target="_blank" title="Instagram"></a></li>
                     }
 
                     { social.youtube &&
-                        <li><a href={social.youtube} className="mdi mdi-youtube mdi-21 vcenter youtube" target="_blank"></a></li>
+                        <li><a href={social.youtube} className="mdi mdi-youtube mdi-21 vcenter youtube" target="_blank" title="Youtube"></a></li>
                     }
                 </ul>
             </div> 
