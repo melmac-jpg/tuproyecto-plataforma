@@ -133308,7 +133308,7 @@ var SocialNetworks = function SocialNetworks(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'social-networks panel-content with-title radius-tablet-up' },
+        { className: 'social-networks panel-content with-title radius-tablet-up show-for-xlarge-up' },
         _react2.default.createElement(
             'h6',
             { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
@@ -133321,7 +133321,7 @@ var SocialNetworks = function SocialNetworks(_ref) {
         ),
         _react2.default.createElement(
             'div',
-            { className: '' },
+            { className: 'social-container' },
             _react2.default.createElement(
                 'ul',
                 { className: 'inline-list-grid' },

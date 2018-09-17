@@ -12,13 +12,13 @@ const SocialNetworks = ({ social }) => {
     }
 
     return(
-        <div className="social-networks panel-content with-title radius-tablet-up">
+        <div className="social-networks panel-content with-title radius-tablet-up show-for-xlarge-up">
             <h6 className="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
                 <span className="left">Síguenos en</span>
                 <i className="mdi mdi-share-variant mdi-18 gray-light vcenter"></i>
             </h6>
 
-            <div className="">
+            <div className="social-container">
                 <ul className="inline-list-grid">
                     { social.facebook &&
                         <li><a href={social.facebook} className="mdi mdi-facebook mdi-21 vcenter facebook" target="_blank"></a></li>
