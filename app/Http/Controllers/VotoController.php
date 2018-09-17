@@ -195,7 +195,7 @@ class VotoController extends Controller
                 if(!$like instanceof Like) {
                     // Like
                     $like = new Like;
-                    $like->codigo_institucion = RegistroSesion::getInstitution()
+                    $like->codigo_institucion = RegistroSesion::getInstitution();
                     $like->codigo_recurso_modulo = $codigo_recurso_modulo;
                     $like->id_recurso = $id_recurso;
                     $like->codigo_estado = Estado::getState('active');
