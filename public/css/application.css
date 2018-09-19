@@ -23124,199 +23124,209 @@ form input[type="checkbox"].md-radio + label:before,
 .icon.linkedin,
 .linkedin[data-icon]:before {
   color: #0077b5; }
-/* line 118, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 117, ../../resources/assets/sass/material/base/_icons.scss */
+.mdi.youtube,
+.icon.youtube,
+.youtube[data-icon]:before {
+  color: #CD201F; }
+/* line 120, ../../resources/assets/sass/material/base/_icons.scss */
+.mdi.instagram,
+.icon.instagram,
+.instagram[data-icon]:before {
+  color: #c13584; }
+/* line 124, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.investor,
 .icon.investor,
 .investor[data-icon]:before {
   color: #727272; }
-/* line 122, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 128, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.entrepreneur,
 .icon.entrepreneur,
 .entrepreneur[data-icon]:before {
   color: #FF9100; }
-/* line 126, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 132, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.mentor,
 .icon.mentor,
 .mentor[data-icon]:before {
   color: #40BFFF; }
 
-/* line 132, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 138, ../../resources/assets/sass/material/base/_icons.scss */
 [data-icon]:before {
   content: attr(data-icon); }
 
-/* line 139, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 145, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-add-friend:before {
   content: "\61"; }
 
-/* line 142, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 148, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-add-product:before {
   content: "\62"; }
 
-/* line 145, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 151, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-addfile:before {
   content: "\63"; }
 
-/* line 148, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 154, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-fb-f-pos:before {
   content: "\64"; }
 
-/* line 151, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 157, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-bases:before {
   content: "\65"; }
 
-/* line 154, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 160, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-file:before {
   content: "\66"; }
 
-/* line 157, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 163, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-fund-bavaria:before {
   content: "\67"; }
 
-/* line 160, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 166, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-group:before {
   content: "\68"; }
 
-/* line 163, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 169, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-inst:before {
   content: "\69"; }
 
-/* line 166, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 172, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-instagram-logo:before {
   content: "\6a"; }
 
-/* line 169, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 175, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-legoflag:before {
   content: "\6b"; }
 
-/* line 172, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 178, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-li-logo-neg:before {
   content: "\6c"; }
 
-/* line 175, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 181, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-light:before {
   content: "\6d"; }
 
-/* line 178, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 184, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-like:before {
   content: "\6e"; }
 
-/* line 181, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 187, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-linkedin-logo-pos:before {
   content: "\6f"; }
 
-/* line 184, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 190, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-logo-tupro:before {
   content: "\70"; }
 
-/* line 187, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 193, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-logotipo-tupro:before {
   content: "\71"; }
 
-/* line 190, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 196, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-money:before {
   content: "\72"; }
 
-/* line 193, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 199, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-person:before {
   content: "\73"; }
 
-/* line 196, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 202, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-product:before {
   content: "\74"; }
 
-/* line 199, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 205, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-product-info:before {
   content: "\75"; }
 
-/* line 202, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 208, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-profile-edit:before {
   content: "\76"; }
 
-/* line 205, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 211, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-project:before {
   content: "\77"; }
 
-/* line 208, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 214, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-projection:before {
   content: "\78"; }
 
-/* line 211, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 217, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-reward-medal:before {
   content: "\79"; }
 
-/* line 214, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 220, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-seed:before {
   content: "\7a"; }
 
-/* line 217, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 223, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-stages:before {
   content: "\41"; }
 
-/* line 220, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 226, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-tw-bird-neg:before {
   content: "\42"; }
 
-/* line 223, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 229, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-tw-bird-pos:before {
   content: "\43"; }
 
-/* line 226, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 232, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-video:before {
   content: "\44"; }
 
-/* line 229, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 235, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-youtube-logo:before {
   content: "\45"; }
 
-/* line 232, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 238, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-yt-neg:before {
   content: "\46"; }
 
-/* line 235, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 241, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-yt-pos:before {
   content: "\47"; }
 
-/* line 238, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 244, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-bavaria:before {
   content: "\48"; }
 
-/* line 241, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 247, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-cam:before {
   content: "\49"; }
 
-/* line 244, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 250, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-cam-video:before {
   content: "\4a"; }
 
-/* line 247, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 253, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-comment:before {
   content: "\4b"; }
 
-/* line 250, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 256, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-commented:before {
   content: "\4c"; }
 
-/* line 253, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 259, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-conso:before {
   content: "\4d"; }
 
-/* line 256, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 262, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-diskette:before {
   content: "\4e"; }
 
-/* line 259, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 265, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-facebook-logo:before {
   content: "\4f"; }
 
-/* line 262, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 268, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-fb-f-neg:before {
   content: "\50"; }
 
-/* line 265, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 271, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-model:before {
   content: "\51"; }
 
-/* line 268, ../../resources/assets/sass/material/base/_icons.scss */
+/* line 274, ../../resources/assets/sass/material/base/_icons.scss */
 .icon-twitter-logo:before {
   content: "\52"; }
 
@@ -72263,7 +72273,10 @@ ul.format-countdown > li {
   /* line 57, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .profile-completed-info ul.profile-completed-info-list {
     margin-bottom: 0.9375rem; }
-  /* line 68, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  /* line 63, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+  #main-wrap #wall-wrapper .social-networks .social-container {
+    width: 11.125rem; }
+  /* line 74, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
   #main-wrap #wall-wrapper .articles-summary-section .panel-action,
   #main-wrap #wall-wrapper .events-summary-section .panel-action,
   #main-wrap #wall-wrapper .courses-summary-section .panel-action,

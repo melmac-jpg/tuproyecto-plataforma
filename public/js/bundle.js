@@ -123852,59 +123852,59 @@ var FormatOptions = [
 
 },{}],500:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": false,
-	"port": 3001,
-	"host": "http://localhost",
-	"db": {
-		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
-	},
-	"redis": {
-		"port": 6379,
-		"host": "localhost"
-	},
-	"session": {
-		"secret": "TuProyecto",
-		"key": "tp"
-	},
-	"cookie": {
-		"secret": "TuProyecto"
-	},
-	"secure": false,
-	"loginsecure": false,
-	"sentry": "dsn",
-	"assetsPath": "/resources/assets",
-	"publicPath": "/public",
-	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public",
-	"certs": [
-		{
-			"domain": "redcoomeva.com",
-			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-		},
-		{
-			"domain": "aldeainnpulsa.com",
-			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-		},
-		{
-			"domain": "disenaelcambio.fundacionterpel.org",
-			"key": "/usr/local/apache/ssl/terpel/terpel.key",
-			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-		},
-		{
-			"domain": "coposoftware.com",
-			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-		}
+    "NODE_ENV": "production",
+    "TEST": false,
+    "port": 8443,
+    "host": "https://coposoftware.com",
+    "db": {
+        "name": "tuproyecto",
+        "host": "172.31.44.90",
+        "username": "tuproyecto",
+        "password": "mongoTupr0y3ct0"
+    },
+    "redis": {
+        "port": 6379,
+        "host": "172.31.44.90"
+    },
+    "session": {
+        "secret": "TuProyecto",
+        "key": "tp"
+    },
+    "cookie": {
+        "secret": "TuProyecto"
+    },
+    "secure": false,
+    "loginsecure": false,
+    "sentry": "dsn",
+    "assetsPath": "/resources/assets",
+    "publicPath": "/public",
+    "relativePath": "../",
+    "BASE_PATHNAME": "/plataforma/public",
+    "certs": [
+        {
+            "domain": "redcoomeva.com",
+            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+        },
+        {
+            "domain": "aldeainnpulsa.com",
+            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+        },
+        {
+            "domain": "disenaelcambio.fundacionterpel.org",
+            "key": "/usr/local/apache/ssl/terpel/terpel.key",
+            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+        },
+        {
+            "domain": "coposoftware.com",
+            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+        }
     ]
 }
 },{}],501:[function(require,module,exports){
@@ -133308,7 +133308,7 @@ var SocialNetworks = function SocialNetworks(_ref) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'social-networks panel-content with-title radius-tablet-up' },
+        { className: 'social-networks panel-content with-title radius-tablet-up show-for-xlarge-up' },
         _react2.default.createElement(
             'h6',
             { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
@@ -133321,29 +133321,29 @@ var SocialNetworks = function SocialNetworks(_ref) {
         ),
         _react2.default.createElement(
             'div',
-            { className: '' },
+            { className: 'social-container' },
             _react2.default.createElement(
                 'ul',
                 { className: 'inline-list-grid' },
                 social.facebook && _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement('a', { href: social.facebook, className: 'mdi mdi-facebook mdi-21 vcenter facebook', target: '_blank' })
+                    _react2.default.createElement('a', { href: social.facebook, className: 'mdi mdi-facebook mdi-21 vcenter facebook', target: '_blank', title: 'Facebook' })
                 ),
                 social.twitter && _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement('a', { href: social.twitter, className: 'mdi mdi-twitter mdi-21 vcenter twitter', target: '_blank' })
+                    _react2.default.createElement('a', { href: social.twitter, className: 'mdi mdi-twitter mdi-21 vcenter twitter', target: '_blank', title: 'Twitter' })
                 ),
                 social.instagram && _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement('a', { href: social.instagram, className: 'mdi mdi-instagram mdi-21 vcenter instagram', target: '_blank' })
+                    _react2.default.createElement('a', { href: social.instagram, className: 'mdi mdi-instagram mdi-21 vcenter instagram', target: '_blank', title: 'Instagram' })
                 ),
                 social.youtube && _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement('a', { href: social.youtube, className: 'mdi mdi-youtube mdi-21 vcenter youtube', target: '_blank' })
+                    _react2.default.createElement('a', { href: social.youtube, className: 'mdi mdi-youtube mdi-21 vcenter youtube', target: '_blank', title: 'Youtube' })
                 )
             )
         )

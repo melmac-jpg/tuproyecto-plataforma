@@ -28,6 +28,7 @@ insert_final_newline = false
 
 # scss files
 [*.scss]
+indent_style = space
 indent_size = 2
 
 #remove final newline
