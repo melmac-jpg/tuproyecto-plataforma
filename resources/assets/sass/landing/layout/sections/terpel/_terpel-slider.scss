@@ -94,29 +94,58 @@
 		    }
 
 				.slider-content {
-					padding-top: rem-calc(190);
+					padding-top: rem-calc(80);
+
+          @media #{$mobile-only} {
+            padding-top: rem-calc(100);
+          }
+
+          @media #{$xlarge-up} {
+            padding-top: rem-calc(150);
+          }
+
+          .terpel-dfc-like {
+            margin: 0 auto;
+            margin-bottom: rem-calc(15);
+            height: auto;
+            width: 100px;
+
+            @media #{$mobile-only} {
+              width: 70px;
+            }
+
+            @media #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only} {
+              width: 80px;
+            }
+          }
+
+          .terpel-vote-button {
+            font-family: 'ACMESecretAgentBB';
+            padding: rem-calc(3 50);
+          }
 
 					.slick-title-1 {
-						font-size: rem-calc(38);
-						line-height: 1.3;
+						font-size: rem-calc(24);
+            line-height: 1.1;
 						text-align: center;
 						font-family: 'ACMESecretAgentBB';
-						color: $terpel-bright-blue-color;
-						font-style: italic;
+						color: $black;
+            margin-bottom: rem-calc(30);
+						// font-style: italic;
 
 						@media #{$mobile-only} {
-							font-size: rem-calc(22);
+							font-size: rem-calc(21);
 							margin-bottom: 6px;
 						}
 
 						@media #{$small-only}, #{$tablet-only} {
-							font-size: rem-calc(28);
+							font-size: rem-calc(21);
 							line-height: 1.2;
 							margin-bottom: 20px;
 						}
 
 						@media #{$medium-only}, #{$large-only} {
-							font-size: rem-calc(38);
+							font-size: rem-calc(27);
 							line-height: 1.2;
 						}
 
@@ -126,41 +155,42 @@
 					}
 
 					.slick-title-2 {
-						color: $terpel-purple-color;
-						font-size: rem-calc(73);
+						color: #24247c;
+						font-size: rem-calc(58);
 						text-align: center;
-						padding-bottom: rem-calc(30);
+            line-height: 1.1;
+						margin-bottom: rem-calc(10);
 						// margin-bottom: rem-calc(45);
 						position: relative;
 						font-family: 'BadaBoomBB';
 						letter-spacing: 4px;
 
-						&:after {
-			        background-color: $white;
-			        content: "";
-			        display: block;
-			        height: 3px;
-			        position: absolute;
-			        left: 50%;
-			        margin-left: -25px;
-			        width: 50px;
-			        bottom: 0;
-			      }
+						// &:after {
+			      //   background-color: $white;
+			      //   content: "";
+			      //   display: block;
+			      //   height: 3px;
+			      //   position: absolute;
+			      //   left: 50%;
+			      //   margin-left: -25px;
+			      //   width: 50px;
+			      //   bottom: 0;
+			      // }
 
 			      @media #{$mobile-only} {
-								font-size: rem-calc(44);
+							font-size: rem-calc(42);
 			      }
 
 						@media #{$small-only}, #{$tablet-only} {
-							font-size: rem-calc(48);
+							font-size: rem-calc(38);
 							line-height: 1.1;
-							margin-bottom: 27px;
+							margin-bottom: rem-calc(12);
 						}
 
 						@media #{$medium-only}, #{$large-only} {
-							font-size: rem-calc(70);
+							font-size: rem-calc(46);
 							line-height: 1.2;
-							padding-bottom: rem-calc(45);
+							padding-bottom: rem-calc(0);
 						}
 					}
 				}
