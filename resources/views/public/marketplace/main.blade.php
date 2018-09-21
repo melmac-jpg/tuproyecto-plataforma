@@ -163,11 +163,11 @@
 								<li class="tab-title has-dropdown desktop-menu-create-action">
 									<a href="" class="mdi mdi-chevron-down mdi-16 vcenter link-option-submenu tab-icon-right">Más</a>
                                     <ul class="tabs-dropdown no-bullet inst-bgcolor-secondary">
-                                        <li>
-                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear producto</a>
+                                        <li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
+                                            <a class="button sky-blue btn-lowerc text-right" href="<%- Route.route('marketplace.create') %>">Crear producto</a>
                                         </li>
-                                        <li>
-                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear Promoción</a>
+                                        <li class="tab-title right <%- tab == 'createPromotion' ? 'active' : '' %>">
+                                            <a class="button sky-blue btn-lowerc ltext-right" href="<%- Route.route('marketplace.ventas.promocion.create') %>">Crear Promoción</a>
                                         </li>
                                     </ul>
 								</li>

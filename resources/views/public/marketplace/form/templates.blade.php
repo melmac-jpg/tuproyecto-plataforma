@@ -269,8 +269,8 @@
 							<input type="button" id='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns input-field">
-				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" required data-abide-ignore class="currency-mask-cop">
-							<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
+				 			<input type="text" name="valor_total_compra" id="valor_total_compra" value="" required data-abide-ignore class="currency-mask-cop">
+							<label for="valor_total_compra">Introduce un valor aquí (ej. $ 40.000)</label>
 						</div>
 					</div>
 				</fieldset>

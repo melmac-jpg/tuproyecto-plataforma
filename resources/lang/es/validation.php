@@ -81,6 +81,7 @@ return array(
     */
     "words" => "El :attribute debe estar dentro del rango requerido de palabras.",
     "survey" => "Debe responder esta encuesta.",
+    "smaller" => "El valor :value ingresado no debe ser mayor al valor :comparator ",
 
     /*
     |--------------------------------------------------------------------------

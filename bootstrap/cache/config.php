@@ -66,9 +66,8 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      37 => 'Laravel\\Cashier\\CashierServiceProvider',
-      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (

@@ -68,19 +68,22 @@ class CompraController extends Controller
 	public function store(Request $request)
 	{
 		if ($request->ajax()) {
-			$purchase = new Compra;
-			if ($purchase->isValid($request->all())) {
+            $data = $request->all();
+            $purchase = new Compra;
+            
+            // Decrypt src-params
+            list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
+            if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                abort(403);
+            }
 
-				// Decrypt src-params
-				list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
-				if(!$codigo_producto || !is_numeric($codigo_producto)) {
-					abort(403);
-				}
+            $product = Producto::find($codigo_producto);
+            if(!$product instanceof Producto) {
+                abort(404);
+            }
 
-				$product = Producto::find($codigo_producto);
-				if(!$product instanceof Producto) {
-					abort(404);
-				}
+            $data['precio_producto'] = $product->precio_producto;
+			if ($purchase->isValid($data)) {
 
 				$class = ClaseProducto::find($product->codigo_clase_producto);
 				if(!$class instanceof ClaseProducto) {
