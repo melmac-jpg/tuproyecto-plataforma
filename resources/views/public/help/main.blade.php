@@ -268,7 +268,7 @@
 													<i class="right mdi mdi-chevron-right"></i>
 												</div>
 												<div class="collapsible-body">
-													<p>¡Hola! En el módulo de proyectos es posible visibilizar todos aquellos proyectos o ideas de negocio que no estén relacionados con negocios de lenocinio, bares, ventas de licores o establecimeintos de placer, tipo moteles. Para mayor información puede consultar nuestros Términos de uso y Polítics  de la Plataforma ingresando en el siguiente enlace:<a href="https://redcoomeva.com/terminos">https://redcoomeva.com/terminos</a></p><p>¡Feliz tarde!</p>
+													<p>¡Hola! En el módulo de proyectos es posible visibilizar todos aquellos proyectos o ideas de negocio que no estén relacionados con negocios de lenocinio, bares, ventas de licores o establecimeintos de placer, tipo moteles. Para mayor información puede consultar nuestros Términos de uso y Polítics  de la Plataforma ingresando en el siguiente enlace: <a href="https://redcoomeva.com/terminos">https://redcoomeva.com/terminos</a></p><p>¡Feliz tarde!</p>
 												</div>
 											</li>
                                             <li class="collapsible-list-item">
@@ -292,7 +292,7 @@
 													<i class="right mdi mdi-chevron-right"></i>
 												</div>
 												<div class="collapsible-body">
-													<p>¡Hola! Al momento de iniciar el proceso de creación de tu proyecto o idea de negocio en el Modulo Crear Entidad y visibilizarlo por medio del Módulo Proyectos es importante haberlo registrado como propio en :</p><p>                                                         1. La dirección nacional de derechos de autor: <a href="http://derechodeautor.gov.co/registro-de-obras1">http://derechodeautor.gov.co/registro-de-obras1</a> </p><p>2. Superintendencia de Industria y Comercio: <a href="http://www.sic.gov.co/marcas">http://www.sic.gov.co/marcas</a>De acuerdo a la naturaleza de tu idea de proyecto o negocio registralo antes de iniciar el proceso y evita que sea copiado por algún tercero inescrupuloso. Recuerda que si tienes alguna pregunta, aquí estamos para ayudarte a responderla.</p><p>¡Feliz tarde! :)</p>
+													<p>¡Hola! Al momento de iniciar el proceso de creación de tu proyecto o idea de negocio en el Modulo Crear Entidad y visibilizarlo por medio del Módulo Proyectos es importante haberlo registrado como propio en :</p><p>1. La dirección nacional de derechos de autor: <a href="http://derechodeautor.gov.co/registro-de-obras1">http://derechodeautor.gov.co/registro-de-obras1</a> </p><p>2. Superintendencia de Industria y Comercio: <a href="http://www.sic.gov.co/marcas">http://www.sic.gov.co/marcas</a> De acuerdo a la naturaleza de tu idea de proyecto o negocio registralo antes de iniciar el proceso y evita que sea copiado por algún tercero inescrupuloso. Recuerda que si tienes alguna pregunta, aquí estamos para ayudarte a responderla.</p><p>¡Feliz tarde! :)</p>
 												</div>
 											</li>
 										</ul>

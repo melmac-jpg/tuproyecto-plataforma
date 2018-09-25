@@ -357,7 +357,8 @@ class Encuesta extends Model {
 		// Set complete user survey
 		$userSurvey->codigo_version_encuesta = $this->codigo_version_encuesta;
 		$userSurvey->codigo_estado = Estado::getState('complete');
-		$userSurvey->puntaje_total_encuesta = $total_score;
+        $userSurvey->puntaje_total_encuesta = $total_score;
+        $userSurvey->fecha_fin_usuario_encuesta = date('Y-m-d H:i:s');
 		$userSurvey->save();
 
 		// If survey is required for apply program

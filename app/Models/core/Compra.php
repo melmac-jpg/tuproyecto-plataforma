@@ -24,15 +24,24 @@ class Compra extends Model
 	*/
    	public function isValid($data)
     {
-        $rules = array(
+        $rules = [
         	'codigo_producto' => 'required',
             'unidades' => 'integer',
-       	);
+            'valor_total_compra' => 'smaller:'.$data['precio_producto']
+        ];
+        $message = [
+            'valor_total_compra.smaller' => trans('validation.smaller', [
+                'value' => $data['valor_total_compra'], 
+                'comparator' => $data['precio_producto']
+            ])
+        ];   
 
-     	$validator = Validator::make($data, $rules);
+         $validator = Validator::make($data, $rules, $message);
+         
         if ($validator->passes()) {
      		return true;
         }
+
         $this->errors = $validator->errors();
         return false;
     }

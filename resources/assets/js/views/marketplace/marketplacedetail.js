@@ -616,7 +616,17 @@ app || (app = {});
 
                 var _this = this,
                     data = window.Misc.formToJson(this.$('#form-buy-product')),
-                    offerData = _.pick(data, 'unidades', 'precio_oferta', '_token');
+                    offerData = _.pick(data, 'unidades', 'valor_total_compra', '_token');
+
+                if(offerData.valor_total_compra > this.model.get('precio_producto')){
+                    var config = {
+                        'text': 'El valor de la oferta debe ser menor al valor del producto.',
+                        'type': 'alert'
+                    };
+                    _.extend( _this.configAlert, config );
+                    window.Misc.showAlertBox( _this.configAlert );
+                    return;
+                }
 
                 offerData['codigo_producto'] = this.model.get('codigo_producto');
 

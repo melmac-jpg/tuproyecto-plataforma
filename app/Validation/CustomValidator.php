@@ -42,4 +42,14 @@ class CustomValidator extends Validator
         $body = json_decode((string)$response->getBody());
         return $body->success;
     }
+
+    public function validateSmaller($attribute, $value, $parameters)
+    {
+        $comparator = isset($parameters[0]) ? $parameters[0] : false;
+        if($comparator && $value <= $comparator){
+            return true;
+        }
+
+        return false;
+    }
 }

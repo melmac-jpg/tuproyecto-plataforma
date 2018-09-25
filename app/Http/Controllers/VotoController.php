@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, SendEmail, URL;
 
-use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad, App\Recurso;
+use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad, App\Recurso, App\RegistroSesion;
 
 class VotoController extends Controller
 {
@@ -185,15 +185,17 @@ class VotoController extends Controller
                 }
 
                 $query = Like::query();
-                $query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
-                $query->where('like.id_recurso', $id_recurso);
-                $query->where('like.codigo_usuario', $user->codigo_usuario);
-                $query->where('like.codigo_estado', Estado::getState('active'));
+                $query->where('codigo_recurso_modulo', $codigo_recurso_modulo);
+                $query->where('id_recurso', $id_recurso);
+                $query->where('codigo_usuario', $user->codigo_usuario);
+                $query->where('codigo_estado', Estado::getState('active'));
+                $query->where('codigo_institucion', RegistroSesion::getInstitution());
                 $like = $query->first();
 
                 if(!$like instanceof Like) {
                     // Like
                     $like = new Like;
+                    $like->codigo_institucion = RegistroSesion::getInstitution();
                     $like->codigo_recurso_modulo = $codigo_recurso_modulo;
                     $like->id_recurso = $id_recurso;
                     $like->codigo_estado = Estado::getState('active');

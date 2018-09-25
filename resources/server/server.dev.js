@@ -6,11 +6,11 @@ import config from '../assets/config/config.json';
 export default async function (app) {
     const server = http.Server(app);
 
-	// get notifications application
-    const notification = await ( await import(getAssetsPath('notify-realtime/notification', __dirname)) ).default(app);
+	// call to connection to app and resources
+    const connect = await (await import('./connect')).default(app);
 
 	// use websokect with socket.io
-    (await import('./io')).default(server, notification.sessionStore);
+    (await import('./io')).default(server, connect.sessionStore);
 
 	// Server http listening on port 3001
 	server.listen(config.port, err => {

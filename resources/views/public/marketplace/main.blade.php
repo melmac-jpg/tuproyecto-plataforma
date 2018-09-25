@@ -188,6 +188,7 @@
                             </li>
                         </ul-->
 
+<<<<<<< HEAD
                         <section class="top-bar-section">
                             <!--ul class="left">
                                 <li>
@@ -281,6 +282,17 @@
                                                     <a href="#">Sub-item 4</a>
                                                 </li>
                                             </ul>
+=======
+                                {{-- show for large up --}}
+								<li class="tab-title has-dropdown desktop-menu-create-action">
+									<a href="" class="mdi mdi-chevron-down mdi-16 vcenter link-option-submenu tab-icon-right">Más</a>
+                                    <ul class="tabs-dropdown no-bullet inst-bgcolor-secondary">
+                                        <li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
+                                            <a class="button sky-blue btn-lowerc text-right" href="<%- Route.route('marketplace.create') %>">Crear producto</a>
+                                        </li>
+                                        <li class="tab-title right <%- tab == 'createPromotion' ? 'active' : '' %>">
+                                            <a class="button sky-blue btn-lowerc ltext-right" href="<%- Route.route('marketplace.ventas.promocion.create') %>">Crear Promoción</a>
+>>>>>>> d0ddaae248ca826f219e1870fd00a53838d5615d
                                         </li>
                                     </ul>
                                 </li>
