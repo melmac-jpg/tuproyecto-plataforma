@@ -54,79 +54,6 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 
-    .tab-icon-right {
-		padding-right: 24px !important;
-
-		&:before {
-			position: absolute;
-	    right: 0;
-		}
-	}
-
-    .tab-title {
-        &.has-dropdown {
-            &:hover {
-                @include transition(all ease-out 300ms);
-
-                .tabs-dropdown {
-                    display: block;
-                }
-
-                > a {
-                    border-color: transparent;
-                }
-            }
-        }
-
-        &.desktop-menu-create-action {
-            display: none;
-
-            @media #{$large-up} {
-                display: inline-block;
-            }
-        }
-
-        &.mobile-menu-create-action {
-            @media #{$large-up} {
-                display: none;
-            }
-        }
-    }
-
-    .tabs-dropdown {
-        position: absolute;
-        right: 0;
-        display: none;
-        @include side-radius(bottom, $global-radius);
-        @include transition(all ease-out 300ms);
-
-        > li {
-            &:first-child {
-                > a {
-                    margin-bottom: 0;
-                    margin-top: 7px;
-                }
-            }
-
-            > a {
-                display: block;
-                padding: rem-calc(10 20);
-                color: $white;
-                font-size: rem-calc(15);
-
-                &:hover {
-                    text-decoration: none;
-                }
-            }
-        }
-    }
-
-    @media #{$large-up} {
-        &#marketplace-tabs-filter {
-            overflow: visible;
-        }
-    }
-
 	&#user-tabs-filter, &#project-tabs-filter, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#marketplace-tabs-filter, &#evaluation-tabs-filter, &#help-tabs-filter {
 		dd, .tab-title {
 			margin: rem-calc(0 10);
@@ -156,7 +83,8 @@ $tabs-menu-height: rem-calc(50) !default;
     	font: {
     		weight: $font-weight-lighter;
     	}
-  		line-height: #{(nth($tabs-navigation-padding, 1) * 2) + $tabs-navigation-font-size};
+      line-height: rem-calc(22);
+  		// line-height: #{(nth($tabs-navigation-padding, 1) * 2) + $tabs-navigation-font-size};
       padding: rem-calc(10 0);
       text-decoration: none;
     	text-align: center;
@@ -343,6 +271,7 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 }
+
 .tabs-choice {
 	@extend .tabs !optional;
 	background-color: $secondary-bg-color;

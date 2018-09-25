@@ -98,7 +98,6 @@
 								</div>
 							</div>
 						</li>
-						<li class="divider"></li>
 						<li>
 							<div class="row">
 								<div class="mobile-12 small-11 small-centered columns">
@@ -116,81 +115,183 @@
 	<script type="text/template" id="marketplace-list-tpl">
 
 		{{-- Top marketplace header --}}
-		{{-- <div class="content-header-panel no-shadow with-gradient header-section">
-			<div class="row">
-				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">
-						Marketplace
-						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-							<i class="mdi mdi-cart-outline"></i>
-						</span>
-					</h2>
-				</div>
-			</div>
-		</div> --}}
 
 		{{-- submenu navigation marketplace --}}
-		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
+		<!--div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
 			<div class="row">
 				<div class="small-12 columns">
-					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
-						<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
-							<a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-						</li>
-						@if( Auth::check() )
-							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
-							</li>
-							@if(Auth::user()->hasRole(['seller', 'super-admin']))
-								<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
-								</li>
-								<li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
-								</li>
+                    <div class="tabs-container">
+                        <ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                            <li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
+                                <a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace" clas="">Catálogo</a>
+                            </li>
+                            @if( Auth::check() )
+                                <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
+                                </li>
+                                <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
+                                </li>
+                                <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
+                                </li>
+                                @if(Auth::user()->hasRole(['seller', 'super-admin']))
+                                    <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                    </li>
+                                    <li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
+                                    </li>
+                                @endif
+
+
+                                @if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
+
+                                    {{-- show for large up --}}
+                                    <li class="tab-title mobile-nav has-dropdown" role="navigation">
+                                        <a href="" data-dropdown="mobile-nav" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+                                        <ul id="mobile-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
+                                            <li>
+                                                <a class="text-right" href="">Crear producto</a>
+                                            </li>
+                                            <li>
+                                                <a class="text-right" href="">Crear Promoción</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                @endif
+
                             @endif
+                        </ul>
 
 
-							@if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
-
-                                {{-- show for large up --}}
-								<li class="tab-title has-dropdown desktop-menu-create-action">
-									<a href="" class="mdi mdi-chevron-down mdi-16 vcenter link-option-submenu tab-icon-right">Más</a>
-                                    <ul class="tabs-dropdown no-bullet inst-bgcolor-secondary">
-                                        <li>
-                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear producto</a>
-                                        </li>
-                                        <li>
-                                            <a class="button sky-blue btn-lowerc text-right" href="">Crear Promoción</a>
-                                        </li>
-                                    </ul>
-								</li>
-
-                                {{-- for mobile, small, tablet, medium  --}}
-                                <li class="mobile-menu-create-action tab-title <%- tab == 'createProduct' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-                                        Crear Producto
-                                    </a>
-                                </li>
-                                <li class="mobile-menu-create-action tab-title <%- tab == 'createPromotion' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="link-option-submenu">
-                                        Crear Promoción
-                                    </a>
-                                </li>
-							@endif
+                        
 
 
-						@endif
-					</ul>
+
+                    </div>
 				</div>
 			</div>
-		</div>
+		</div-->
+
+        <div id="" class="inst-bgcolor-secondary">
+			<div class="row">
+				<div class="small-12 columns">
+
+
+                    <nav class="top-bar nav-module-bar" data-topbar data-topbar-init role="navigation" data-options="is_hover: false">
+                        <!--ul class="title-area">
+                            <li class="toggle-topbar menu-icon">
+                                <a href="">
+                                    <span>Menu</span>
+                                </a>
+                            </li>
+                        </ul-->
+
+                        <section class="top-bar-section">
+                            <!--ul class="left">
+                                <li>
+                                    <a href="#">Item 2</a>
+                                </li>
+                            </ul-->
+                            <ul class="right text-right">
+                                <li class="has-dropdown hover not-click">
+                                    <a href="#" class="last-clicked">Marketplace</a>
+                                    <ul class="dropdown text-right">
+                                        <li class="title js-generated">
+                                            <h5><a href="javascript:void(0)">Back</a></h5>
+                                        </li>
+                                        <li class="parent-link hide-for-medium-up">
+                                            <a class="parent-link js-generated" href="#">Item 1</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Catálogo</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Compras</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Mis ventas</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Favoritos</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Mis productos</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">Mis promociones</a>
+                                        </li>
+                                        <li class="has-dropdown">
+                                            <a href="#">Más</a>
+                                            <ul class="dropdown text-right">
+                                                <li class="title back js-generated">
+                                                    <h5>
+                                                        <a href="javascript:void(0)">Back</a>
+                                                    </h5>
+                                                </li>
+                                                <li class="parent-link hide-for-medium-up">
+                                                    <a class="parent-link js-generated" href="#">Sub-item 4</a>
+                                                </li>
+                                                <li class="has-dropdown not-click">
+                                                    <a href="#">Sub-item 1</a>
+                                                    <ul class="dropdown">
+                                                        <li class="title back js-generated">
+                                                            <h5>
+                                                                <a href="javascript:void(0)">Back</a>
+                                                            </h5>
+                                                        </li>
+                                                        <li class="parent-link hide-for-medium-up">
+                                                            <a class="parent-link js-generated" href="#">Sub-item 1</a>
+                                                        </li>
+                                                        <li class="has-dropdown not-click">
+                                                            <a href="#">Sub-item 1</a>
+                                                            <ul class="dropdown">
+                                                                <li class="title back js-generated">
+                                                                    <h5>
+                                                                        <a href="javascript:void(0)">Back</a>
+                                                                    </h5>
+                                                                </li>
+                                                                <li class="parent-link hide-for-medium-up">
+                                                                    <a class="parent-link js-generated" href="#">Sub-item 1</a>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="#">Sub-item 1</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>
+                                                            <a href="#">Sub-item 2</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="#">Sub-item 3</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="#">Sub-item 4</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <a href="#">Sub-item 2</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">Sub-item 3</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">Sub-item 4</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </section>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">

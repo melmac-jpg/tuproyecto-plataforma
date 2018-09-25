@@ -38131,6 +38131,11 @@ app || (app = {});
 				$(document).foundation('tab', 'reflow');
 			}
 
+            $(document).foundation('dropdown', 'reflow');
+
+            if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
+                window.initComponent.configSticky();
+
 			// reload plugins
 			if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
 				window.initComponent.configScrollbar();
