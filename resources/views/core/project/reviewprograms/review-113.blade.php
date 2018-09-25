@@ -1,7 +1,7 @@
 <script type="text/template" id="project-program-review-113-tpl">
 	<div class="panel-review-program-project panel-content radius">
 		<div class="submenu-tabs-review-program no-shadow no-border clearfix">
-			<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+			<ul id="project-tabs-navs-review" class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 				<li class="tab-title active">
 					<a href="#program-preview-result" title="Resultado" aria-controls="program-preview-result">Resultado</a>
 				</li>

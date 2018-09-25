@@ -1,0 +1,43 @@
+// @author coposoftware.com
+// Styles for modules navigation
+// --------------------------------
+
+//
+// variables
+// 
+
+
+.top-bar {
+
+  &.nav-module-bar {
+    height: rem-calc(45);
+    background-color: transparent;
+
+    .top-bar-section {
+      ul {
+        li {
+          background-color: transparent;
+          background: transparent;
+        }
+      }
+
+      .has-dropdown {
+        li, a {
+          background-color: transparent !important;
+          text-transform: none;
+          font-weight: 500;
+          color: $white;
+
+          @media #{$medium-up} {
+            line-height: rem-calc(45);
+          }
+        }
+      }
+    }
+
+
+    // @media #{$large-up} {
+
+    // }
+  }
+}

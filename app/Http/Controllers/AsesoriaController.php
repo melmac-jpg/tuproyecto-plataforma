@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
 
-use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad;
+use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad, App\Modulo;
 use App\Events\Notification;
 
 class AsesoriaController extends Controller {
@@ -258,7 +258,9 @@ class AsesoriaController extends Controller {
                         'title' => 'Solicitud de mentoría rechazada',
                         'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
                         'url' => route('mentoria.preguntas.index'),
-                        'receivedBy' => $advice->emprendedor
+                        'receivedBy' => $advice->emprendedor,
+                        'module' => Modulo::getModule('mentoring'),
+                        'resource' => $advice->codigo_asesoria
                     ]));
 
 					// Commit Transaction
@@ -319,7 +321,9 @@ class AsesoriaController extends Controller {
                         'title' => 'Solicitud de mentoría aceptada',
                         'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
                         'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
-                        'receivedBy' => $advice->emprendedor
+                        'receivedBy' => $advice->emprendedor,
+                        'module' => Modulo::getModule('mentoring'),
+                        'resource' => $advice->codigo_asesoria
                     ]));
 
 					// Commit Transaction

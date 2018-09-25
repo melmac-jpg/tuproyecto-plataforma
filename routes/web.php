@@ -51,8 +51,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
-	/*
+    /*
 	| Prefix Comunidad
 	*/
 	Route::group(['prefix' => 'comunidad', 'as' => 'comunidad.'], function()
@@ -479,6 +478,11 @@ Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], func
 	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });
+
+/*
+| HelpDesk
+*/
+Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
 
 /*
 | LandingPage
