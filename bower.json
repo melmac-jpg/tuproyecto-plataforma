@@ -40,7 +40,7 @@
     "inputmask": "^3.3.7",
     "font-awesome": "fontawesome#4.3.0",
     "mdi": "^2.4.85",
-    "image-uploader-crop": "^0.2.0"
+    "image-uploader-crop": "^0.3.1"
   },
   "devDependencies": {}
 }
