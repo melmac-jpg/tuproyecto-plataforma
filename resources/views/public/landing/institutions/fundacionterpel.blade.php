@@ -24,18 +24,12 @@
                                     <img class="terpel-dfc-like" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-like.png" alt="">
 									<h2 class="slick-title-2">ES HORA DE VOTAR POR TU PROYECTO FAVORITO</h2>
 									<h1 class="slick-title-1 paragraph-hpadding-both">Busca y selecciona tu proyecto favorito, haz click en el botón <span>Me gusta</span>, completa la información y súmale tu voto.</h1>
-<<<<<<< HEAD
-                                    <a href="https://disenaelcambio.fundacionterpel.org/proyecto?program=177" target="_blank" class="button large sky-blue radius terpel-vote-button">VOTA AQUÍ</a>
-=======
                                     <a href="https://disenaelcambio.fundacionterpel.org/proyecto?program=177" class="button large sky-blue radius terpel-vote-button">VOTA AQUÍ</a>
->>>>>>> d0ddaae248ca826f219e1870fd00a53838d5615d
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-<<<<<<< HEAD
-=======
 				{{-- <div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
@@ -62,7 +56,6 @@
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
 				</div> --}}
->>>>>>> d0ddaae248ca826f219e1870fd00a53838d5615d
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}

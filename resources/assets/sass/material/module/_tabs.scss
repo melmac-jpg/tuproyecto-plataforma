@@ -16,6 +16,7 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 }
+
 .wrapper-submenu-section {
 	position: relative;
 	z-index: 1;
@@ -45,12 +46,22 @@ $tabs-menu-height: rem-calc(50) !default;
 	overflow-y: hidden;
   white-space: nowrap;
 
+
 	.tab-icon-left {
 		padding-left: 24px !important;
 
 		&:before {
 			position: absolute;
 	    left: 0;
+		}
+	}
+
+  .tab-icon-right {
+		padding-right: 24px !important;
+
+		&:before {
+			position: absolute;
+	    right: 0;
 		}
 	}
 
@@ -64,6 +75,13 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 
+  // Tabs navigation by modules
+  &#marketplace-tabs-filter, &#project-tabs-filter {
+    @media #{$large-up} {
+      overflow: visible;
+    }
+  }
+  
   dd, .tab-title {
   	float: none;
   	display: inline-block;
@@ -76,18 +94,76 @@ $tabs-menu-height: rem-calc(50) !default;
       }
     }
 
+    &.tab-more {
+      .f-dropdown {
+        &:before, &:after {
+          border: 0;
+        }
+
+        > li {
+          display: block;
+
+          &:hover {
+            background-color: transparent;
+          }
+
+          &:first-child {
+            margin-top: rem-calc(10);
+          }
+
+          &:last-child {
+            margin-bottom: rem-calc(10);
+          }
+
+          > a {
+            padding: rem-calc(12 22);
+            color: $white;
+            font-weight: $font-weight-bold;
+
+            &:hover {
+              text-decoration: none;
+              background-color: rgba($black, 0.1);
+            }
+
+            &.drop-icon-left {
+              &:before {
+                margin-right: rem-calc(8);
+              }
+            }
+          }
+        }
+
+        &.open {
+          left: auto !important;
+          right: 0;
+          margin-top: 0;
+          width: auto;
+
+          @include side-radius(bottom, $global-radius);
+        }
+      }
+      
+      &:hover, &.active {
+        > a {
+          border-bottom-color: transparent;
+        }
+      }
+    }
+
     > a {
   		border-bottom: 3px solid transparent;
     	color: $monsoon;
+      font-size: rem-calc(14);
       @include box-sizing(border-box);
-    	font: {
-    		weight: $font-weight-lighter;
-    	}
       line-height: rem-calc(22);
   		// line-height: #{(nth($tabs-navigation-padding, 1) * 2) + $tabs-navigation-font-size};
       padding: rem-calc(10 0);
       text-decoration: none;
     	text-align: center;
+
+      font: {
+    		weight: $font-weight-bold;
+    	}
 
       &:hover{
         text-decoration: none;
@@ -104,21 +180,17 @@ $tabs-menu-height: rem-calc(50) !default;
 
 // back button
 .tabs-back-button {
-    color: white;
-    position: absolute;
-    height: 100%;
-    display: none;
-    margin: 0 20px;
-    line-height: 56px;
+  color: white;
+  position: absolute;
+  height: 100%;
+  display: none;
+  margin: 0 20px;
+  line-height: 56px;
 
-    // @media #{$screen} and (min-width: 1440px) {
-    //     display: inline-block;
-    // }
-
-    &:hover {
-        text-decoration: none;
-        color: $white;
-    }
+  &:hover {
+      text-decoration: none;
+      color: $white;
+  }
 }
 
 .tabs-navigation {

@@ -31,6 +31,7 @@ $color-function-factor: -15% !default;
 // 11. Styles for comunity/wall section
 // 12. Styles for User profile
 // 13. Styles for search section
+// 14. Styles for modules menu
 
 // =====================
 // a. list global styles
@@ -696,12 +697,28 @@ ul.list-circles-entrepreneurship {
 
   /*
 	* ====================================
-	* 13. Styles for modules menu tabs
+	* 14. Styles for modules menu tabs
 	* ====================================
 	*/
-  #marketplace-wrapper {
-    #marketplace-tabs-filter {
+  .wrapper-submenu-section {
+    .tabs-sub-nav-alt {
       background-color: #{$secondary-color};
+    }
+  }
+
+  .wrapper-module-nav {
+    .sub-nav {
+      .f-dropdown {
+        &.dropdown-main {
+          &.open {
+            background-color: #{$secondary-color};
+          }
+          
+          > li {
+            background-color: #{$secondary-color};
+          }
+        }
+      }
     }
   }
 }

@@ -38128,13 +38128,11 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
+                $(document).foundation();
 				$(document).foundation('tab', 'reflow');
+                // $(document).foundation('topbar', 'reflow');
+                // $(document).foundation('dropdown', 'reflow');
 			}
-
-            $(document).foundation('dropdown', 'reflow');
-
-            if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
-                window.initComponent.configSticky();
 
 			// reload plugins
 			if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )

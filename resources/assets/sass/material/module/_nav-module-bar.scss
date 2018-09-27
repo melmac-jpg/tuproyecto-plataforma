@@ -4,40 +4,100 @@
 
 //
 // variables
-// 
+//
 
+.wrapper-module-responsive-nav {
+  height: rem-calc(45);
+  background-color: transparent;
+  position: fixed;
+  width: 100%;
+  z-index: 97;
 
-.top-bar {
+  .sub-nav {
+    button {
+      text-transform: none;
+      margin-bottom: 0;
+      padding: rem-calc(11 17 11 22);
+      border: 0;
+      font-size: rem-calc(14);
 
-  &.nav-module-bar {
-    height: rem-calc(45);
-    background-color: transparent;
-
-    .top-bar-section {
-      ul {
-        li {
-          background-color: transparent;
-          background: transparent;
-        }
+      &:focus {
+        background-color: rgba($black, 0.1);
       }
 
-      .has-dropdown {
-        li, a {
-          background-color: transparent !important;
-          text-transform: none;
-          font-weight: 500;
-          color: $white;
-
-          @media #{$medium-up} {
-            line-height: rem-calc(45);
-          }
-        }
+      &:after {
+        border: none;
       }
     }
 
+    .f-dropdown {
+      @include transition(all ease-in 300ms);
 
-    // @media #{$large-up} {
+      &.dropdown-main {
+        left: auto !important;
+        position: fixed !important;
+        width: 60% !important;
+        min-width: 60% !important;
+        margin: 0;
+        right: 0;
+        height: 100%;
+        background-color: transparent;
+        top: -100% !important;
 
-    // }
+        &:after, &:before {
+          border: 0;
+        }
+
+        &.open {
+          top: 105px !important;
+
+          &:before {
+            content: '';
+            position: fixed;
+            top: 105px;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            min-width: 40%;
+            background-color: rgba($black, 0.2);
+            z-index: -9999;
+
+            @media #{$tablet-up} {
+              top: 110px !important;
+            }
+          }
+        }
+
+
+        > li {
+          float: none;
+          text-align: right;
+          display: block;
+
+          &:first-child {
+            padding-top: rem-calc(10);
+          }
+
+          &:last-child {
+            padding-bottom: rem-calc(10);
+          }
+
+          &:before {
+            margin: 0;
+          }
+        }
+      }
+
+      a {
+        font-size: rem-calc(14);
+        font-weight: 600;
+        color: $white;
+        padding: rem-calc(10 20 10 10);
+
+        &:focus {
+          background-color: rgba($black, 0.2);
+        }
+      }
+    }
   }
 }

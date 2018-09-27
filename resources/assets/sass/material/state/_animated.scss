@@ -424,3 +424,25 @@ ul.drop-opt-create, ul.drop-opt-md {
   	clip: rect(0px, auto, auto, 3000px);
   }
 }
+
+
+// --------------------------------
+// 08. module responsive navigation (mobile, small and tablet only) 
+// --------------------------------
+
+#module-responsive-nav-bar {
+  .f-dropdown {
+    &.dropdown-main {
+      @include transition-property(all);
+      @include transition-duration($material-transition-duration);
+      @include transition-timing-function($material-transition-timing-function);
+      @include transition-delay(400ms);
+
+      top: -100% !important;
+
+      &.open {
+        top: 110px !important;
+      }
+    }
+  }
+}
