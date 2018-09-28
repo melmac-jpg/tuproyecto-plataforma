@@ -66,9 +66,8 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      37 => 'Laravel\\Cashier\\CashierServiceProvider',
-      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -194,7 +193,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'redis',
+    'default' => 'array',
     'stores' => 
     array (
       'apc' => 
@@ -417,7 +416,7 @@
   ),
   'mail' => 
   array (
-    'driver' => 'log',
+    'driver' => 'smtp',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 

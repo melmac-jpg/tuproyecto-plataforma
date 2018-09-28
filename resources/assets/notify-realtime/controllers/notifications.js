@@ -78,7 +78,7 @@ export function saveOne(notify, done) {
                 let notification = null;
                 try { // save the notification for the current user or users
                     notification = await Notification.findResource(notify, user);
-                    console.log('notification::', notification)
+                    // console.log('notification::', notification)
                     
                     // check out if the user has already notified
                     if(notification) {
