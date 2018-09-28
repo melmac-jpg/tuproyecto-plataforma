@@ -27,8 +27,8 @@ a:focus {
 }
 
 .f-topbar-fixed {
-  @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-     padding-top: rem-calc(60) !important;
+  @media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only} {
+     padding-top: rem-calc(65) !important;
   }
 }
 

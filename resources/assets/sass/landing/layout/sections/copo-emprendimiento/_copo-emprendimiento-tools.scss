@@ -87,15 +87,12 @@
 					position: relative;
 					border: 0;
 					font-weight: 700;
-					@include border-radius($global-radius);
-
 					line-height: 1.4;
-
     			padding-top: rem-calc(13);
     			padding-right: rem-calc(63);
     			padding-bottom: rem-calc(13);
-
     			margin-bottom: rem-calc(10);
+					@include border-radius($global-radius);
 
 					@media #{$tablet-only}, #{$medium-only} {
 						font-size: rem-calc(14);
@@ -106,7 +103,7 @@
 					}
 
 					> i {
-						position:absolute;
+						position: absolute;
 					  right: 0;
 					  top:0;
 					  @include transition(all ease-in 300ms);

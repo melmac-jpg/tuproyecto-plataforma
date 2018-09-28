@@ -23,10 +23,12 @@
 						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
-							</li>
+                            </li>
+                            @if(Auth::check())
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
 								<a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
-							</li>
+                            </li>
+                            @endif
 						</ul>
 					</div>
 				</div>
@@ -271,7 +273,7 @@
 										<li class="no-wrap">
 											<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
-											<span class="data-count-likes text-xsm"><%- contador_like %></span>
+                                            <span class="data-count-likes text-xsm"><%- contador_like %></span>
 											</a>
 										</li>
 									</ul>

@@ -14,6 +14,8 @@
 <meta name="description" content="@yield('meta_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))">
 <meta name="keywords" content="@yield('meta_keywords', Config::get('tuproyecto.keywords'))">
 <link rel="alternate" href="@yield('meta_url', ($institution->url_institucion ? $institution->url_institucion : Config::get('tuproyecto.url')))" hreflang="es">
+<link rel="canonical" href="@yield('canonical_url', Request::url())" />
+<meta name="robots" content="@yield('directivas', 'index,follow')">
 
 {{-- og tags Facebook --}}
 <meta property="og:description" content="@yield('meta_ob_description', ($institution->descripcion_institucion ? $institution->descripcion_institucion : Config::get('tuproyecto.description')))" />

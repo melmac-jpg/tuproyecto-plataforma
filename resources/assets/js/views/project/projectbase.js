@@ -186,7 +186,7 @@ app || (app = {});
             }
 
             this.projectView = new app.ProjectView({ model: this.parameters.project, parameters: this.parameters });
-            this.projectView.render();
+            this.parameters.project.fetch();
 		}
 	});
 

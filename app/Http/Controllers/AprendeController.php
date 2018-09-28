@@ -142,7 +142,7 @@ class AprendeController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(Curso::buildCourse($course));
 		}
-
+        
 		return view('core/learn/main');
 	}
 
@@ -152,8 +152,10 @@ class AprendeController extends Controller {
 		if(!$course instanceof Curso) {
             App::abort(404);
 		}
+        
+		$course= Curso::buildCourse($course);
 
-		return view('core/learn/main');
+		return view('core/learn/main', compact('course'));
 	}
 
 	public function showContentCourse($type, $category, $course)
@@ -162,7 +164,7 @@ class AprendeController extends Controller {
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);
 		}
-
+     
 		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
 		if(!$registrationCourse instanceof InscripcionCurso) {
 			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);

@@ -30,6 +30,7 @@ $color-function-factor: -15% !default;
 // 10. Styles for user register section
 // 11. Styles for comunity/wall section
 // 12. Styles for User profile
+// 13. Styles for search section
 
 // =====================
 // a. list global styles
@@ -675,7 +676,7 @@ ul.list-circles-entrepreneurship {
 
 	/*
 	* ====================================
-	* 12. Styles for search section
+	* 13. Styles for search section
 	* ====================================
 	*/
 
@@ -692,4 +693,15 @@ ul.list-circles-entrepreneurship {
 			}
 		}
 	}
+
+  /*
+	* ====================================
+	* 13. Styles for modules menu tabs
+	* ====================================
+	*/
+  #marketplace-wrapper {
+    #marketplace-tabs-filter {
+      background-color: #{$secondary-color};
+    }
+  }
 }
