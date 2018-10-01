@@ -9,7 +9,6 @@
 .wrapper-module-responsive-nav {
   height: rem-calc(45);
   background-color: transparent;
-  position: fixed;
   width: 100%;
   z-index: 97;
 
@@ -43,6 +42,7 @@
         height: 100%;
         background-color: transparent;
         top: -100% !important;
+        z-index: 90;
 
         &:after, &:before {
           border: 0;
@@ -50,6 +50,10 @@
 
         &.open {
           top: 105px !important;
+
+          @media #{$tablet-up} {
+            top: 110px !important;
+          }
 
           &:before {
             content: '';
@@ -74,6 +78,10 @@
           text-align: right;
           display: block;
 
+          &:hover {
+            background-color: transparent; 
+          }
+
           &:first-child {
             padding-top: rem-calc(10);
           }
@@ -85,17 +93,29 @@
           &:before {
             margin: 0;
           }
+
+          &.active {
+            > a {
+              background-color: rgba($black, 0.1);
+            }
+          }
         }
-      }
 
-      a {
-        font-size: rem-calc(14);
-        font-weight: 600;
-        color: $white;
-        padding: rem-calc(10 20 10 10);
+        a {
+          font-size: rem-calc(14);
+          font-weight: 600;
+          color: $white;
+          padding: rem-calc(10 20 10 10);
 
-        &:focus {
-          background-color: rgba($black, 0.2);
+          &:focus {
+            background-color: rgba($black, 0.2);
+          }
+
+          &.tab-icon-left {
+            &:before {
+              margin-right: rem-calc(8);
+            }
+          }
         }
       }
     }

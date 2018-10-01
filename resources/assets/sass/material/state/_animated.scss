@@ -433,15 +433,51 @@ ul.drop-opt-create, ul.drop-opt-md {
 #module-responsive-nav-bar {
   .f-dropdown {
     &.dropdown-main {
-      @include transition-property(all);
+      
+
+      // top: -100% !important;
+
+      // &.open {
+      //   top: 105px !important;
+
+      //   @media #{$tablet-up} {
+      //     top: 110px !important;
+      //   }
+      // }
+    }
+  }
+}
+
+
+.wrapper-module-responsive-nav, #module-responsive-nav-bar {
+  
+
+  .sub-nav {
+    
+
+    .f-dropdown {
+
+
+      &.dropdown-main {
+       
+        top: -100% !important;
+
+        @include transition-property(all);
       @include transition-duration($material-transition-duration);
       @include transition-timing-function($material-transition-timing-function);
       @include transition-delay(400ms);
+       
 
-      top: -100% !important;
+        &.open {
+          top: 105px !important;
 
-      &.open {
-        top: 110px !important;
+          @media #{$tablet-up} {
+            top: 110px !important;
+          }
+
+          
+        }
+
       }
     }
   }

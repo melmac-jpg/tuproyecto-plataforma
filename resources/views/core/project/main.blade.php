@@ -15,22 +15,60 @@
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-content-tpl">
+        <!-- module navigation -->
+        <div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+                            <a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
+                        </li>
+                        <li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+                            <a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
+                        </li>
+
+                        @if( Auth::check() )
+                            <li class="tab-title has-dropdown tab-more" data-options role="navigation">
+                                <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+                                <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
+                                    <li>
+                                        <a href="{{ route('proyecto.create') }}" class="mdi mdi-plus drop-icon-left">Crear proyecto</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        @endif
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- module responsive navigation -->
+        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">{{ transtp('entities.main') }}<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+
+                            <li class="<%- type == 'principal' ? 'active' : '' %>">
+                                <a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}">{{ transtp('entities.main') }}</a>
+                            </li>
+
+                            <li class="<%- type == 'micontenido' ? 'active' : '' %>">
+                                <a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
+                            </li>
+
+                            @if( Auth::check() )                                    
+                                <li>
+                                    <a href="{{ route('proyecto.create') }}"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear proyecto</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div>
 		<div id="project-content-main">
-			{{-- submenu navigation project --}}
-			<div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary">
-				<div class="row">
-					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
-							</li>
-							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"></i>{{ transtp('entities.mycontent') }}</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
 
 			<% if(type == 'principal' || type == 'micontenido'){ %>
 				<div id="project-inner-content" class="section-inner-content">

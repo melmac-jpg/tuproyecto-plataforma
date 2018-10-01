@@ -248,7 +248,7 @@ class Like extends Model {
 				}
 			break;
 
-			case Recurso::getResource('proyectos.gestion'):
+            case Recurso::getResource('proyectos.gestion'):
 				$objResource = Entidad::find($likeObj->codigo_recurso_modulo);
 				if($objResource instanceof Entidad) {
 					$likes = $objResource->contador_like;

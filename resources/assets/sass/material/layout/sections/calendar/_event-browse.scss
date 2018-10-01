@@ -4,11 +4,7 @@
 
 	#content-calendar-events {
 		@include margin-item-top;
-
-		// #panel-event-publishing {
-
-		// }
-
+        
 		#events-wall-browse {
 			> div {
 				&:first-child {

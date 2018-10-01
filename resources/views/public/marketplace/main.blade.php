@@ -116,7 +116,7 @@
 
 		{{-- Top marketplace header --}}
 
-		{{-- submenu navigation marketplace --}}
+		<!-- module navigation -->
 		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
 			<div class="row">
 				<div class="small-12 columns">
@@ -149,10 +149,10 @@
                                         <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                         <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                             <li>
-                                                <a href="<%- Route.route('marketplace.create') %>" class="mdi mdi-plus drop-icon-left" href="">Crear producto</a>
+                                                <a href="<%- Route.route('marketplace.create') %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
                                             </li>
                                             <li>
-                                                <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="mdi mdi-plus drop-icon-left" href="">Crear promoción</a>
+                                                <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -164,13 +164,13 @@
 			</div>
 		</div>
 
-        {{-- wrapper-module-responsive-nav --}}
+        <!-- module responsive navigation -->
         <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Marketplace<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main" aria-hidden="true">
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="<%- tab == 'browse' ? 'active' : '' %>">
                                 <a href="<%- Route.route('marketplace.index') %>">Catálogo</a>
                             </li>

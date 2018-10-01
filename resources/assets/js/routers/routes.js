@@ -476,8 +476,7 @@ app || (app = {});
         getProject: function (project, tab) {
             this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_nickname';
-            this.projectModel.set({'url_nickname': project});
-            this.projectModel.fetch();
+            this.projectModel.set({'url_nickname': project}, {silent: true});
 
             tab || (tab = 'basico');
 

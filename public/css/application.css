@@ -33465,14 +33465,14 @@ ul.pagination {
       position: absolute;
       right: 0; }
   /* line 69, ../../resources/assets/sass/material/module/_tabs.scss */
-  .tabs#user-tabs-filter dd, #user-tabs-filter.tabs-navigation dd, #user-tabs-filter.tabs-sub-nav dd, #user-tabs-filter.tabs-sub-nav-alt dd, #user-tabs-filter.tabs-sidemenu dd, #user-tabs-filter.tabs-choice dd, .tabs#user-tabs-filter .tab-title, #user-tabs-filter.tabs-navigation .tab-title, #user-tabs-filter.tabs-sub-nav .tab-title, #user-tabs-filter.tabs-sub-nav-alt .tab-title, #user-tabs-filter.tabs-sidemenu .tab-title, #user-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-filter dd, #project-tabs-filter.tabs-navigation dd, #project-tabs-filter.tabs-sub-nav dd, #project-tabs-filter.tabs-sub-nav-alt dd, #project-tabs-filter.tabs-sidemenu dd, #project-tabs-filter.tabs-choice dd, .tabs#project-tabs-filter .tab-title, #project-tabs-filter.tabs-navigation .tab-title, #project-tabs-filter.tabs-sub-nav .tab-title, #project-tabs-filter.tabs-sub-nav-alt .tab-title, #project-tabs-filter.tabs-sidemenu .tab-title, #project-tabs-filter.tabs-choice .tab-title, .tabs#call-tabs-filter dd, #call-tabs-filter.tabs-navigation dd, #call-tabs-filter.tabs-sub-nav dd, #call-tabs-filter.tabs-sub-nav-alt dd, #call-tabs-filter.tabs-sidemenu dd, #call-tabs-filter.tabs-choice dd, .tabs#call-tabs-filter .tab-title, #call-tabs-filter.tabs-navigation .tab-title, #call-tabs-filter.tabs-sub-nav .tab-title, #call-tabs-filter.tabs-sub-nav-alt .tab-title, #call-tabs-filter.tabs-sidemenu .tab-title, #call-tabs-filter.tabs-choice .tab-title, .tabs#learn-tabs-filter dd, #learn-tabs-filter.tabs-navigation dd, #learn-tabs-filter.tabs-sub-nav dd, #learn-tabs-filter.tabs-sub-nav-alt dd, #learn-tabs-filter.tabs-sidemenu dd, #learn-tabs-filter.tabs-choice dd, .tabs#learn-tabs-filter .tab-title, #learn-tabs-filter.tabs-navigation .tab-title, #learn-tabs-filter.tabs-sub-nav .tab-title, #learn-tabs-filter.tabs-sub-nav-alt .tab-title, #learn-tabs-filter.tabs-sidemenu .tab-title, #learn-tabs-filter.tabs-choice .tab-title, .tabs#mentor-list-tabs-filter dd, #mentor-list-tabs-filter.tabs-navigation dd, #mentor-list-tabs-filter.tabs-sub-nav dd, #mentor-list-tabs-filter.tabs-sub-nav-alt dd, #mentor-list-tabs-filter.tabs-sidemenu dd, #mentor-list-tabs-filter.tabs-choice dd, .tabs#mentor-list-tabs-filter .tab-title, #mentor-list-tabs-filter.tabs-navigation .tab-title, #mentor-list-tabs-filter.tabs-sub-nav .tab-title, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title, #mentor-list-tabs-filter.tabs-sidemenu .tab-title, #mentor-list-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-navs dd, #project-tabs-navs.tabs-navigation dd, #project-tabs-navs.tabs-sub-nav dd, #project-tabs-navs.tabs-sub-nav-alt dd, #project-tabs-navs.tabs-sidemenu dd, #project-tabs-navs.tabs-choice dd, .tabs#project-tabs-navs .tab-title, #project-tabs-navs.tabs-navigation .tab-title, #project-tabs-navs.tabs-sub-nav .tab-title, #project-tabs-navs.tabs-sub-nav-alt .tab-title, #project-tabs-navs.tabs-sidemenu .tab-title, #project-tabs-navs.tabs-choice .tab-title, .tabs#marketplace-tabs-filter dd, #marketplace-tabs-filter.tabs-navigation dd, #marketplace-tabs-filter.tabs-sub-nav dd, #marketplace-tabs-filter.tabs-sub-nav-alt dd, #marketplace-tabs-filter.tabs-sidemenu dd, #marketplace-tabs-filter.tabs-choice dd, .tabs#marketplace-tabs-filter .tab-title, #marketplace-tabs-filter.tabs-navigation .tab-title, #marketplace-tabs-filter.tabs-sub-nav .tab-title, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title, #marketplace-tabs-filter.tabs-sidemenu .tab-title, #marketplace-tabs-filter.tabs-choice .tab-title, .tabs#evaluation-tabs-filter dd, #evaluation-tabs-filter.tabs-navigation dd, #evaluation-tabs-filter.tabs-sub-nav dd, #evaluation-tabs-filter.tabs-sub-nav-alt dd, #evaluation-tabs-filter.tabs-sidemenu dd, #evaluation-tabs-filter.tabs-choice dd, .tabs#evaluation-tabs-filter .tab-title, #evaluation-tabs-filter.tabs-navigation .tab-title, #evaluation-tabs-filter.tabs-sub-nav .tab-title, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title, #evaluation-tabs-filter.tabs-sidemenu .tab-title, #evaluation-tabs-filter.tabs-choice .tab-title, .tabs#help-tabs-filter dd, #help-tabs-filter.tabs-navigation dd, #help-tabs-filter.tabs-sub-nav dd, #help-tabs-filter.tabs-sub-nav-alt dd, #help-tabs-filter.tabs-sidemenu dd, #help-tabs-filter.tabs-choice dd, .tabs#help-tabs-filter .tab-title, #help-tabs-filter.tabs-navigation .tab-title, #help-tabs-filter.tabs-sub-nav .tab-title, #help-tabs-filter.tabs-sub-nav-alt .tab-title, #help-tabs-filter.tabs-sidemenu .tab-title, #help-tabs-filter.tabs-choice .tab-title, .tabs-navigation#user-tabs-filter dd, .tabs-navigation#user-tabs-filter .tab-title, .tabs-navigation#project-tabs-filter dd, .tabs-navigation#project-tabs-filter .tab-title, .tabs-navigation#call-tabs-filter dd, .tabs-navigation#call-tabs-filter .tab-title, .tabs-navigation#learn-tabs-filter dd, .tabs-navigation#learn-tabs-filter .tab-title, .tabs-navigation#mentor-list-tabs-filter dd, .tabs-navigation#mentor-list-tabs-filter .tab-title, .tabs-navigation#project-tabs-navs dd, .tabs-navigation#project-tabs-navs .tab-title, .tabs-navigation#marketplace-tabs-filter dd, .tabs-navigation#marketplace-tabs-filter .tab-title, .tabs-navigation#evaluation-tabs-filter dd, .tabs-navigation#evaluation-tabs-filter .tab-title, .tabs-navigation#help-tabs-filter dd, .tabs-navigation#help-tabs-filter .tab-title, .tabs-sub-nav#user-tabs-filter dd, .tabs-sub-nav#user-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-filter dd, .tabs-sub-nav#project-tabs-filter .tab-title, .tabs-sub-nav#call-tabs-filter dd, .tabs-sub-nav#call-tabs-filter .tab-title, .tabs-sub-nav#learn-tabs-filter dd, .tabs-sub-nav#learn-tabs-filter .tab-title, .tabs-sub-nav#mentor-list-tabs-filter dd, .tabs-sub-nav#mentor-list-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-navs dd, .tabs-sub-nav#project-tabs-navs .tab-title, .tabs-sub-nav#marketplace-tabs-filter dd, .tabs-sub-nav#marketplace-tabs-filter .tab-title, .tabs-sub-nav#evaluation-tabs-filter dd, .tabs-sub-nav#evaluation-tabs-filter .tab-title, .tabs-sub-nav#help-tabs-filter dd, .tabs-sub-nav#help-tabs-filter .tab-title, .tabs-sub-nav-alt#user-tabs-filter dd, .tabs-sub-nav-alt#user-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-filter dd, .tabs-sub-nav-alt#project-tabs-filter .tab-title, .tabs-sub-nav-alt#call-tabs-filter dd, .tabs-sub-nav-alt#call-tabs-filter .tab-title, .tabs-sub-nav-alt#learn-tabs-filter dd, .tabs-sub-nav-alt#learn-tabs-filter .tab-title, .tabs-sub-nav-alt#mentor-list-tabs-filter dd, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-navs dd, .tabs-sub-nav-alt#project-tabs-navs .tab-title, .tabs-sub-nav-alt#marketplace-tabs-filter dd, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title, .tabs-sub-nav-alt#evaluation-tabs-filter dd, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title, .tabs-sub-nav-alt#help-tabs-filter dd, .tabs-sub-nav-alt#help-tabs-filter .tab-title {
+  .tabs#user-tabs-filter dd, #user-tabs-filter.tabs-navigation dd, #user-tabs-filter.tabs-sub-nav dd, #user-tabs-filter.tabs-sub-nav-alt dd, #user-tabs-filter.tabs-sidemenu dd, #user-tabs-filter.tabs-choice dd, .tabs#user-tabs-filter .tab-title, #user-tabs-filter.tabs-navigation .tab-title, #user-tabs-filter.tabs-sub-nav .tab-title, #user-tabs-filter.tabs-sub-nav-alt .tab-title, #user-tabs-filter.tabs-sidemenu .tab-title, #user-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-navs dd, #project-tabs-navs.tabs-navigation dd, #project-tabs-navs.tabs-sub-nav dd, #project-tabs-navs.tabs-sub-nav-alt dd, #project-tabs-navs.tabs-sidemenu dd, #project-tabs-navs.tabs-choice dd, .tabs#project-tabs-navs .tab-title, #project-tabs-navs.tabs-navigation .tab-title, #project-tabs-navs.tabs-sub-nav .tab-title, #project-tabs-navs.tabs-sub-nav-alt .tab-title, #project-tabs-navs.tabs-sidemenu .tab-title, #project-tabs-navs.tabs-choice .tab-title, .tabs#call-tabs-filter dd, #call-tabs-filter.tabs-navigation dd, #call-tabs-filter.tabs-sub-nav dd, #call-tabs-filter.tabs-sub-nav-alt dd, #call-tabs-filter.tabs-sidemenu dd, #call-tabs-filter.tabs-choice dd, .tabs#call-tabs-filter .tab-title, #call-tabs-filter.tabs-navigation .tab-title, #call-tabs-filter.tabs-sub-nav .tab-title, #call-tabs-filter.tabs-sub-nav-alt .tab-title, #call-tabs-filter.tabs-sidemenu .tab-title, #call-tabs-filter.tabs-choice .tab-title, .tabs#learn-tabs-filter dd, #learn-tabs-filter.tabs-navigation dd, #learn-tabs-filter.tabs-sub-nav dd, #learn-tabs-filter.tabs-sub-nav-alt dd, #learn-tabs-filter.tabs-sidemenu dd, #learn-tabs-filter.tabs-choice dd, .tabs#learn-tabs-filter .tab-title, #learn-tabs-filter.tabs-navigation .tab-title, #learn-tabs-filter.tabs-sub-nav .tab-title, #learn-tabs-filter.tabs-sub-nav-alt .tab-title, #learn-tabs-filter.tabs-sidemenu .tab-title, #learn-tabs-filter.tabs-choice .tab-title, .tabs#mentor-list-tabs-filter dd, #mentor-list-tabs-filter.tabs-navigation dd, #mentor-list-tabs-filter.tabs-sub-nav dd, #mentor-list-tabs-filter.tabs-sub-nav-alt dd, #mentor-list-tabs-filter.tabs-sidemenu dd, #mentor-list-tabs-filter.tabs-choice dd, .tabs#mentor-list-tabs-filter .tab-title, #mentor-list-tabs-filter.tabs-navigation .tab-title, #mentor-list-tabs-filter.tabs-sub-nav .tab-title, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title, #mentor-list-tabs-filter.tabs-sidemenu .tab-title, #mentor-list-tabs-filter.tabs-choice .tab-title, .tabs#project-tabs-navs dd, #project-tabs-navs.tabs-navigation dd, #project-tabs-navs.tabs-sub-nav dd, #project-tabs-navs.tabs-sub-nav-alt dd, #project-tabs-navs.tabs-sidemenu dd, #project-tabs-navs.tabs-choice dd, .tabs#project-tabs-navs .tab-title, #project-tabs-navs.tabs-navigation .tab-title, #project-tabs-navs.tabs-sub-nav .tab-title, #project-tabs-navs.tabs-sub-nav-alt .tab-title, #project-tabs-navs.tabs-sidemenu .tab-title, #project-tabs-navs.tabs-choice .tab-title, .tabs#marketplace-tabs-filter dd, #marketplace-tabs-filter.tabs-navigation dd, #marketplace-tabs-filter.tabs-sub-nav dd, #marketplace-tabs-filter.tabs-sub-nav-alt dd, #marketplace-tabs-filter.tabs-sidemenu dd, #marketplace-tabs-filter.tabs-choice dd, .tabs#marketplace-tabs-filter .tab-title, #marketplace-tabs-filter.tabs-navigation .tab-title, #marketplace-tabs-filter.tabs-sub-nav .tab-title, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title, #marketplace-tabs-filter.tabs-sidemenu .tab-title, #marketplace-tabs-filter.tabs-choice .tab-title, .tabs#evaluation-tabs-filter dd, #evaluation-tabs-filter.tabs-navigation dd, #evaluation-tabs-filter.tabs-sub-nav dd, #evaluation-tabs-filter.tabs-sub-nav-alt dd, #evaluation-tabs-filter.tabs-sidemenu dd, #evaluation-tabs-filter.tabs-choice dd, .tabs#evaluation-tabs-filter .tab-title, #evaluation-tabs-filter.tabs-navigation .tab-title, #evaluation-tabs-filter.tabs-sub-nav .tab-title, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title, #evaluation-tabs-filter.tabs-sidemenu .tab-title, #evaluation-tabs-filter.tabs-choice .tab-title, .tabs#help-tabs-filter dd, #help-tabs-filter.tabs-navigation dd, #help-tabs-filter.tabs-sub-nav dd, #help-tabs-filter.tabs-sub-nav-alt dd, #help-tabs-filter.tabs-sidemenu dd, #help-tabs-filter.tabs-choice dd, .tabs#help-tabs-filter .tab-title, #help-tabs-filter.tabs-navigation .tab-title, #help-tabs-filter.tabs-sub-nav .tab-title, #help-tabs-filter.tabs-sub-nav-alt .tab-title, #help-tabs-filter.tabs-sidemenu .tab-title, #help-tabs-filter.tabs-choice .tab-title, .tabs-navigation#user-tabs-filter dd, .tabs-navigation#user-tabs-filter .tab-title, .tabs-navigation#project-tabs-navs dd, .tabs-navigation#project-tabs-navs .tab-title, .tabs-navigation#call-tabs-filter dd, .tabs-navigation#call-tabs-filter .tab-title, .tabs-navigation#learn-tabs-filter dd, .tabs-navigation#learn-tabs-filter .tab-title, .tabs-navigation#mentor-list-tabs-filter dd, .tabs-navigation#mentor-list-tabs-filter .tab-title, .tabs-navigation#project-tabs-navs dd, .tabs-navigation#project-tabs-navs .tab-title, .tabs-navigation#marketplace-tabs-filter dd, .tabs-navigation#marketplace-tabs-filter .tab-title, .tabs-navigation#evaluation-tabs-filter dd, .tabs-navigation#evaluation-tabs-filter .tab-title, .tabs-navigation#help-tabs-filter dd, .tabs-navigation#help-tabs-filter .tab-title, .tabs-sub-nav#user-tabs-filter dd, .tabs-sub-nav#user-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-navs dd, .tabs-sub-nav#project-tabs-navs .tab-title, .tabs-sub-nav#call-tabs-filter dd, .tabs-sub-nav#call-tabs-filter .tab-title, .tabs-sub-nav#learn-tabs-filter dd, .tabs-sub-nav#learn-tabs-filter .tab-title, .tabs-sub-nav#mentor-list-tabs-filter dd, .tabs-sub-nav#mentor-list-tabs-filter .tab-title, .tabs-sub-nav#project-tabs-navs dd, .tabs-sub-nav#project-tabs-navs .tab-title, .tabs-sub-nav#marketplace-tabs-filter dd, .tabs-sub-nav#marketplace-tabs-filter .tab-title, .tabs-sub-nav#evaluation-tabs-filter dd, .tabs-sub-nav#evaluation-tabs-filter .tab-title, .tabs-sub-nav#help-tabs-filter dd, .tabs-sub-nav#help-tabs-filter .tab-title, .tabs-sub-nav-alt#user-tabs-filter dd, .tabs-sub-nav-alt#user-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-navs dd, .tabs-sub-nav-alt#project-tabs-navs .tab-title, .tabs-sub-nav-alt#call-tabs-filter dd, .tabs-sub-nav-alt#call-tabs-filter .tab-title, .tabs-sub-nav-alt#learn-tabs-filter dd, .tabs-sub-nav-alt#learn-tabs-filter .tab-title, .tabs-sub-nav-alt#mentor-list-tabs-filter dd, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title, .tabs-sub-nav-alt#project-tabs-navs dd, .tabs-sub-nav-alt#project-tabs-navs .tab-title, .tabs-sub-nav-alt#marketplace-tabs-filter dd, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title, .tabs-sub-nav-alt#evaluation-tabs-filter dd, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title, .tabs-sub-nav-alt#help-tabs-filter dd, .tabs-sub-nav-alt#help-tabs-filter .tab-title {
     margin: 0 0.625rem; }
     /* line 72, ../../resources/assets/sass/material/module/_tabs.scss */
-    .tabs#user-tabs-filter dd:first-child, #user-tabs-filter.tabs-navigation dd:first-child, #user-tabs-filter.tabs-sub-nav dd:first-child, #user-tabs-filter.tabs-sub-nav-alt dd:first-child, #user-tabs-filter.tabs-sidemenu dd:first-child, #user-tabs-filter.tabs-choice dd:first-child, .tabs#user-tabs-filter .tab-title:first-child, #user-tabs-filter.tabs-navigation .tab-title:first-child, #user-tabs-filter.tabs-sub-nav .tab-title:first-child, #user-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #user-tabs-filter.tabs-sidemenu .tab-title:first-child, #user-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-filter dd:first-child, #project-tabs-filter.tabs-navigation dd:first-child, #project-tabs-filter.tabs-sub-nav dd:first-child, #project-tabs-filter.tabs-sub-nav-alt dd:first-child, #project-tabs-filter.tabs-sidemenu dd:first-child, #project-tabs-filter.tabs-choice dd:first-child, .tabs#project-tabs-filter .tab-title:first-child, #project-tabs-filter.tabs-navigation .tab-title:first-child, #project-tabs-filter.tabs-sub-nav .tab-title:first-child, #project-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-filter.tabs-sidemenu .tab-title:first-child, #project-tabs-filter.tabs-choice .tab-title:first-child, .tabs#call-tabs-filter dd:first-child, #call-tabs-filter.tabs-navigation dd:first-child, #call-tabs-filter.tabs-sub-nav dd:first-child, #call-tabs-filter.tabs-sub-nav-alt dd:first-child, #call-tabs-filter.tabs-sidemenu dd:first-child, #call-tabs-filter.tabs-choice dd:first-child, .tabs#call-tabs-filter .tab-title:first-child, #call-tabs-filter.tabs-navigation .tab-title:first-child, #call-tabs-filter.tabs-sub-nav .tab-title:first-child, #call-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #call-tabs-filter.tabs-sidemenu .tab-title:first-child, #call-tabs-filter.tabs-choice .tab-title:first-child, .tabs#learn-tabs-filter dd:first-child, #learn-tabs-filter.tabs-navigation dd:first-child, #learn-tabs-filter.tabs-sub-nav dd:first-child, #learn-tabs-filter.tabs-sub-nav-alt dd:first-child, #learn-tabs-filter.tabs-sidemenu dd:first-child, #learn-tabs-filter.tabs-choice dd:first-child, .tabs#learn-tabs-filter .tab-title:first-child, #learn-tabs-filter.tabs-navigation .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #learn-tabs-filter.tabs-sidemenu .tab-title:first-child, #learn-tabs-filter.tabs-choice .tab-title:first-child, .tabs#mentor-list-tabs-filter dd:first-child, #mentor-list-tabs-filter.tabs-navigation dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt dd:first-child, #mentor-list-tabs-filter.tabs-sidemenu dd:first-child, #mentor-list-tabs-filter.tabs-choice dd:first-child, .tabs#mentor-list-tabs-filter .tab-title:first-child, #mentor-list-tabs-filter.tabs-navigation .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #mentor-list-tabs-filter.tabs-sidemenu .tab-title:first-child, #mentor-list-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-navs dd:first-child, #project-tabs-navs.tabs-navigation dd:first-child, #project-tabs-navs.tabs-sub-nav dd:first-child, #project-tabs-navs.tabs-sub-nav-alt dd:first-child, #project-tabs-navs.tabs-sidemenu dd:first-child, #project-tabs-navs.tabs-choice dd:first-child, .tabs#project-tabs-navs .tab-title:first-child, #project-tabs-navs.tabs-navigation .tab-title:first-child, #project-tabs-navs.tabs-sub-nav .tab-title:first-child, #project-tabs-navs.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-navs.tabs-sidemenu .tab-title:first-child, #project-tabs-navs.tabs-choice .tab-title:first-child, .tabs#marketplace-tabs-filter dd:first-child, #marketplace-tabs-filter.tabs-navigation dd:first-child, #marketplace-tabs-filter.tabs-sub-nav dd:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt dd:first-child, #marketplace-tabs-filter.tabs-sidemenu dd:first-child, #marketplace-tabs-filter.tabs-choice dd:first-child, .tabs#marketplace-tabs-filter .tab-title:first-child, #marketplace-tabs-filter.tabs-navigation .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #marketplace-tabs-filter.tabs-sidemenu .tab-title:first-child, #marketplace-tabs-filter.tabs-choice .tab-title:first-child, .tabs#evaluation-tabs-filter dd:first-child, #evaluation-tabs-filter.tabs-navigation dd:first-child, #evaluation-tabs-filter.tabs-sub-nav dd:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt dd:first-child, #evaluation-tabs-filter.tabs-sidemenu dd:first-child, #evaluation-tabs-filter.tabs-choice dd:first-child, .tabs#evaluation-tabs-filter .tab-title:first-child, #evaluation-tabs-filter.tabs-navigation .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #evaluation-tabs-filter.tabs-sidemenu .tab-title:first-child, #evaluation-tabs-filter.tabs-choice .tab-title:first-child, .tabs#help-tabs-filter dd:first-child, #help-tabs-filter.tabs-navigation dd:first-child, #help-tabs-filter.tabs-sub-nav dd:first-child, #help-tabs-filter.tabs-sub-nav-alt dd:first-child, #help-tabs-filter.tabs-sidemenu dd:first-child, #help-tabs-filter.tabs-choice dd:first-child, .tabs#help-tabs-filter .tab-title:first-child, #help-tabs-filter.tabs-navigation .tab-title:first-child, #help-tabs-filter.tabs-sub-nav .tab-title:first-child, #help-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #help-tabs-filter.tabs-sidemenu .tab-title:first-child, #help-tabs-filter.tabs-choice .tab-title:first-child, .tabs-navigation#user-tabs-filter dd:first-child, .tabs-navigation#user-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-filter dd:first-child, .tabs-navigation#project-tabs-filter .tab-title:first-child, .tabs-navigation#call-tabs-filter dd:first-child, .tabs-navigation#call-tabs-filter .tab-title:first-child, .tabs-navigation#learn-tabs-filter dd:first-child, .tabs-navigation#learn-tabs-filter .tab-title:first-child, .tabs-navigation#mentor-list-tabs-filter dd:first-child, .tabs-navigation#mentor-list-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-navs dd:first-child, .tabs-navigation#project-tabs-navs .tab-title:first-child, .tabs-navigation#marketplace-tabs-filter dd:first-child, .tabs-navigation#marketplace-tabs-filter .tab-title:first-child, .tabs-navigation#evaluation-tabs-filter dd:first-child, .tabs-navigation#evaluation-tabs-filter .tab-title:first-child, .tabs-navigation#help-tabs-filter dd:first-child, .tabs-navigation#help-tabs-filter .tab-title:first-child, .tabs-sub-nav#user-tabs-filter dd:first-child, .tabs-sub-nav#user-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-filter dd:first-child, .tabs-sub-nav#project-tabs-filter .tab-title:first-child, .tabs-sub-nav#call-tabs-filter dd:first-child, .tabs-sub-nav#call-tabs-filter .tab-title:first-child, .tabs-sub-nav#learn-tabs-filter dd:first-child, .tabs-sub-nav#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-navs dd:first-child, .tabs-sub-nav#project-tabs-navs .tab-title:first-child, .tabs-sub-nav#marketplace-tabs-filter dd:first-child, .tabs-sub-nav#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav#evaluation-tabs-filter dd:first-child, .tabs-sub-nav#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav#help-tabs-filter dd:first-child, .tabs-sub-nav#help-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#user-tabs-filter dd:first-child, .tabs-sub-nav-alt#user-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-filter dd:first-child, .tabs-sub-nav-alt#project-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#call-tabs-filter dd:first-child, .tabs-sub-nav-alt#call-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#learn-tabs-filter dd:first-child, .tabs-sub-nav-alt#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-navs dd:first-child, .tabs-sub-nav-alt#project-tabs-navs .tab-title:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter dd:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter dd:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#help-tabs-filter dd:first-child, .tabs-sub-nav-alt#help-tabs-filter .tab-title:first-child {
+    .tabs#user-tabs-filter dd:first-child, #user-tabs-filter.tabs-navigation dd:first-child, #user-tabs-filter.tabs-sub-nav dd:first-child, #user-tabs-filter.tabs-sub-nav-alt dd:first-child, #user-tabs-filter.tabs-sidemenu dd:first-child, #user-tabs-filter.tabs-choice dd:first-child, .tabs#user-tabs-filter .tab-title:first-child, #user-tabs-filter.tabs-navigation .tab-title:first-child, #user-tabs-filter.tabs-sub-nav .tab-title:first-child, #user-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #user-tabs-filter.tabs-sidemenu .tab-title:first-child, #user-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-navs dd:first-child, #project-tabs-navs.tabs-navigation dd:first-child, #project-tabs-navs.tabs-sub-nav dd:first-child, #project-tabs-navs.tabs-sub-nav-alt dd:first-child, #project-tabs-navs.tabs-sidemenu dd:first-child, #project-tabs-navs.tabs-choice dd:first-child, .tabs#project-tabs-navs .tab-title:first-child, #project-tabs-navs.tabs-navigation .tab-title:first-child, #project-tabs-navs.tabs-sub-nav .tab-title:first-child, #project-tabs-navs.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-navs.tabs-sidemenu .tab-title:first-child, #project-tabs-navs.tabs-choice .tab-title:first-child, .tabs#call-tabs-filter dd:first-child, #call-tabs-filter.tabs-navigation dd:first-child, #call-tabs-filter.tabs-sub-nav dd:first-child, #call-tabs-filter.tabs-sub-nav-alt dd:first-child, #call-tabs-filter.tabs-sidemenu dd:first-child, #call-tabs-filter.tabs-choice dd:first-child, .tabs#call-tabs-filter .tab-title:first-child, #call-tabs-filter.tabs-navigation .tab-title:first-child, #call-tabs-filter.tabs-sub-nav .tab-title:first-child, #call-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #call-tabs-filter.tabs-sidemenu .tab-title:first-child, #call-tabs-filter.tabs-choice .tab-title:first-child, .tabs#learn-tabs-filter dd:first-child, #learn-tabs-filter.tabs-navigation dd:first-child, #learn-tabs-filter.tabs-sub-nav dd:first-child, #learn-tabs-filter.tabs-sub-nav-alt dd:first-child, #learn-tabs-filter.tabs-sidemenu dd:first-child, #learn-tabs-filter.tabs-choice dd:first-child, .tabs#learn-tabs-filter .tab-title:first-child, #learn-tabs-filter.tabs-navigation .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav .tab-title:first-child, #learn-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #learn-tabs-filter.tabs-sidemenu .tab-title:first-child, #learn-tabs-filter.tabs-choice .tab-title:first-child, .tabs#mentor-list-tabs-filter dd:first-child, #mentor-list-tabs-filter.tabs-navigation dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav dd:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt dd:first-child, #mentor-list-tabs-filter.tabs-sidemenu dd:first-child, #mentor-list-tabs-filter.tabs-choice dd:first-child, .tabs#mentor-list-tabs-filter .tab-title:first-child, #mentor-list-tabs-filter.tabs-navigation .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav .tab-title:first-child, #mentor-list-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #mentor-list-tabs-filter.tabs-sidemenu .tab-title:first-child, #mentor-list-tabs-filter.tabs-choice .tab-title:first-child, .tabs#project-tabs-navs dd:first-child, #project-tabs-navs.tabs-navigation dd:first-child, #project-tabs-navs.tabs-sub-nav dd:first-child, #project-tabs-navs.tabs-sub-nav-alt dd:first-child, #project-tabs-navs.tabs-sidemenu dd:first-child, #project-tabs-navs.tabs-choice dd:first-child, .tabs#project-tabs-navs .tab-title:first-child, #project-tabs-navs.tabs-navigation .tab-title:first-child, #project-tabs-navs.tabs-sub-nav .tab-title:first-child, #project-tabs-navs.tabs-sub-nav-alt .tab-title:first-child, #project-tabs-navs.tabs-sidemenu .tab-title:first-child, #project-tabs-navs.tabs-choice .tab-title:first-child, .tabs#marketplace-tabs-filter dd:first-child, #marketplace-tabs-filter.tabs-navigation dd:first-child, #marketplace-tabs-filter.tabs-sub-nav dd:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt dd:first-child, #marketplace-tabs-filter.tabs-sidemenu dd:first-child, #marketplace-tabs-filter.tabs-choice dd:first-child, .tabs#marketplace-tabs-filter .tab-title:first-child, #marketplace-tabs-filter.tabs-navigation .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav .tab-title:first-child, #marketplace-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #marketplace-tabs-filter.tabs-sidemenu .tab-title:first-child, #marketplace-tabs-filter.tabs-choice .tab-title:first-child, .tabs#evaluation-tabs-filter dd:first-child, #evaluation-tabs-filter.tabs-navigation dd:first-child, #evaluation-tabs-filter.tabs-sub-nav dd:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt dd:first-child, #evaluation-tabs-filter.tabs-sidemenu dd:first-child, #evaluation-tabs-filter.tabs-choice dd:first-child, .tabs#evaluation-tabs-filter .tab-title:first-child, #evaluation-tabs-filter.tabs-navigation .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav .tab-title:first-child, #evaluation-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #evaluation-tabs-filter.tabs-sidemenu .tab-title:first-child, #evaluation-tabs-filter.tabs-choice .tab-title:first-child, .tabs#help-tabs-filter dd:first-child, #help-tabs-filter.tabs-navigation dd:first-child, #help-tabs-filter.tabs-sub-nav dd:first-child, #help-tabs-filter.tabs-sub-nav-alt dd:first-child, #help-tabs-filter.tabs-sidemenu dd:first-child, #help-tabs-filter.tabs-choice dd:first-child, .tabs#help-tabs-filter .tab-title:first-child, #help-tabs-filter.tabs-navigation .tab-title:first-child, #help-tabs-filter.tabs-sub-nav .tab-title:first-child, #help-tabs-filter.tabs-sub-nav-alt .tab-title:first-child, #help-tabs-filter.tabs-sidemenu .tab-title:first-child, #help-tabs-filter.tabs-choice .tab-title:first-child, .tabs-navigation#user-tabs-filter dd:first-child, .tabs-navigation#user-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-navs dd:first-child, .tabs-navigation#project-tabs-navs .tab-title:first-child, .tabs-navigation#call-tabs-filter dd:first-child, .tabs-navigation#call-tabs-filter .tab-title:first-child, .tabs-navigation#learn-tabs-filter dd:first-child, .tabs-navigation#learn-tabs-filter .tab-title:first-child, .tabs-navigation#mentor-list-tabs-filter dd:first-child, .tabs-navigation#mentor-list-tabs-filter .tab-title:first-child, .tabs-navigation#project-tabs-navs dd:first-child, .tabs-navigation#project-tabs-navs .tab-title:first-child, .tabs-navigation#marketplace-tabs-filter dd:first-child, .tabs-navigation#marketplace-tabs-filter .tab-title:first-child, .tabs-navigation#evaluation-tabs-filter dd:first-child, .tabs-navigation#evaluation-tabs-filter .tab-title:first-child, .tabs-navigation#help-tabs-filter dd:first-child, .tabs-navigation#help-tabs-filter .tab-title:first-child, .tabs-sub-nav#user-tabs-filter dd:first-child, .tabs-sub-nav#user-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-navs dd:first-child, .tabs-sub-nav#project-tabs-navs .tab-title:first-child, .tabs-sub-nav#call-tabs-filter dd:first-child, .tabs-sub-nav#call-tabs-filter .tab-title:first-child, .tabs-sub-nav#learn-tabs-filter dd:first-child, .tabs-sub-nav#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav#project-tabs-navs dd:first-child, .tabs-sub-nav#project-tabs-navs .tab-title:first-child, .tabs-sub-nav#marketplace-tabs-filter dd:first-child, .tabs-sub-nav#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav#evaluation-tabs-filter dd:first-child, .tabs-sub-nav#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav#help-tabs-filter dd:first-child, .tabs-sub-nav#help-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#user-tabs-filter dd:first-child, .tabs-sub-nav-alt#user-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-navs dd:first-child, .tabs-sub-nav-alt#project-tabs-navs .tab-title:first-child, .tabs-sub-nav-alt#call-tabs-filter dd:first-child, .tabs-sub-nav-alt#call-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#learn-tabs-filter dd:first-child, .tabs-sub-nav-alt#learn-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter dd:first-child, .tabs-sub-nav-alt#mentor-list-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#project-tabs-navs dd:first-child, .tabs-sub-nav-alt#project-tabs-navs .tab-title:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter dd:first-child, .tabs-sub-nav-alt#marketplace-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter dd:first-child, .tabs-sub-nav-alt#evaluation-tabs-filter .tab-title:first-child, .tabs-sub-nav-alt#help-tabs-filter dd:first-child, .tabs-sub-nav-alt#help-tabs-filter .tab-title:first-child {
       margin-left: 0; }
   @media only screen and (min-width: 64.0625em) {
     /* line 79, ../../resources/assets/sass/material/module/_tabs.scss */
-    .tabs#marketplace-tabs-filter, #marketplace-tabs-filter.tabs-navigation, #marketplace-tabs-filter.tabs-sub-nav, #marketplace-tabs-filter.tabs-sub-nav-alt, #marketplace-tabs-filter.tabs-sidemenu, #marketplace-tabs-filter.tabs-choice, .tabs#project-tabs-filter, #project-tabs-filter.tabs-navigation, #project-tabs-filter.tabs-sub-nav, #project-tabs-filter.tabs-sub-nav-alt, #project-tabs-filter.tabs-sidemenu, #project-tabs-filter.tabs-choice, .tabs-navigation#marketplace-tabs-filter, .tabs-navigation#project-tabs-filter, .tabs-sub-nav#marketplace-tabs-filter, .tabs-sub-nav#project-tabs-filter, .tabs-sub-nav-alt#marketplace-tabs-filter, .tabs-sub-nav-alt#project-tabs-filter {
+    .tabs#marketplace-tabs-filter, #marketplace-tabs-filter.tabs-navigation, #marketplace-tabs-filter.tabs-sub-nav, #marketplace-tabs-filter.tabs-sub-nav-alt, #marketplace-tabs-filter.tabs-sidemenu, #marketplace-tabs-filter.tabs-choice, .tabs#project-tabs-navs, #project-tabs-navs.tabs-navigation, #project-tabs-navs.tabs-sub-nav, #project-tabs-navs.tabs-sub-nav-alt, #project-tabs-navs.tabs-sidemenu, #project-tabs-navs.tabs-choice, .tabs#calendar-tabs-navs, #calendar-tabs-navs.tabs-navigation, #calendar-tabs-navs.tabs-sub-nav, #calendar-tabs-navs.tabs-sub-nav-alt, #calendar-tabs-navs.tabs-sidemenu, #calendar-tabs-navs.tabs-choice, .tabs#blog-tabs-navs, #blog-tabs-navs.tabs-navigation, #blog-tabs-navs.tabs-sub-nav, #blog-tabs-navs.tabs-sub-nav-alt, #blog-tabs-navs.tabs-sidemenu, #blog-tabs-navs.tabs-choice, .tabs-navigation#marketplace-tabs-filter, .tabs-navigation#project-tabs-navs, .tabs-navigation#calendar-tabs-navs, .tabs-navigation#blog-tabs-navs, .tabs-sub-nav#marketplace-tabs-filter, .tabs-sub-nav#project-tabs-navs, .tabs-sub-nav#calendar-tabs-navs, .tabs-sub-nav#blog-tabs-navs, .tabs-sub-nav-alt#marketplace-tabs-filter, .tabs-sub-nav-alt#project-tabs-navs, .tabs-sub-nav-alt#calendar-tabs-navs, .tabs-sub-nav-alt#blog-tabs-navs {
       overflow: visible; } }
   /* line 85, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs dd, .tabs-navigation dd, .tabs-sub-nav dd, .tabs-sub-nav-alt dd, .tabs-sidemenu dd, .tabs-choice dd, .tabs .tab-title, .tabs-navigation .tab-title, .tabs-sub-nav .tab-title, .tabs-sub-nav-alt .tab-title, .tabs-sidemenu .tab-title, .tabs-choice .tab-title, .tabs-navigation dd, .tabs-navigation .tab-title, .tabs-sub-nav dd, .tabs-sub-nav .tab-title, .tabs-sub-nav-alt dd, .tabs-sub-nav-alt .tab-title {
@@ -57689,29 +57689,28 @@ ul.tags-icon-list {
 .wrapper-module-responsive-nav {
   height: 2.8125rem;
   background-color: transparent;
-  position: fixed;
   width: 100%;
   z-index: 97; }
-  /* line 17, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+  /* line 16, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
   .wrapper-module-responsive-nav .sub-nav button {
     text-transform: none;
     margin-bottom: 0;
     padding: 0.6875rem 1.0625rem 0.6875rem 1.375rem;
     border: 0;
     font-size: 0.875rem; }
-    /* line 24, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+    /* line 23, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
     .wrapper-module-responsive-nav .sub-nav button:focus {
       background-color: rgba(0, 0, 0, 0.1); }
-    /* line 28, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+    /* line 27, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
     .wrapper-module-responsive-nav .sub-nav button:after {
       border: none; }
-  /* line 33, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+  /* line 32, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
   .wrapper-module-responsive-nav .sub-nav .f-dropdown {
     -moz-transition: all 300ms ease-in;
     -o-transition: all 300ms ease-in;
     -webkit-transition: all 300ms ease-in;
     transition: all 300ms ease-in; }
-    /* line 36, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+    /* line 35, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
     .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main {
       left: auto !important;
       position: fixed !important;
@@ -57721,14 +57720,19 @@ ul.tags-icon-list {
       right: 0;
       height: 100%;
       background-color: transparent;
-      top: -100% !important; }
+      top: -100% !important;
+      z-index: 90; }
       /* line 47, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
       .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main:after, .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main:before {
         border: 0; }
       /* line 51, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
       .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open {
         top: 105px !important; }
-        /* line 54, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        @media only screen and (min-width: 40.0625em) {
+          /* line 51, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+          .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open {
+            top: 110px !important; } }
+        /* line 58, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
         .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open:before {
           content: '';
           position: fixed;
@@ -57740,32 +57744,41 @@ ul.tags-icon-list {
           background-color: rgba(0, 0, 0, 0.2);
           z-index: -9999; }
           @media only screen and (min-width: 40.0625em) {
-            /* line 54, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+            /* line 58, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
             .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open:before {
               top: 110px !important; } }
-      /* line 72, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+      /* line 76, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
       .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li {
         float: none;
         text-align: right;
         display: block; }
-        /* line 77, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        /* line 81, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li:hover {
+          background-color: transparent; }
+        /* line 85, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
         .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li:first-child {
           padding-top: 0.625rem; }
-        /* line 81, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        /* line 89, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
         .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li:last-child {
           padding-bottom: 0.625rem; }
-        /* line 85, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        /* line 93, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
         .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li:before {
           margin: 0; }
-    /* line 91, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-    .wrapper-module-responsive-nav .sub-nav .f-dropdown a, .wrapper-module-responsive-nav .sub-nav .f-dropdown .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav .f-dropdown a {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      padding: 0.625rem 1.25rem 0.625rem 0.625rem; }
-      /* line 97, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-      .wrapper-module-responsive-nav .sub-nav .f-dropdown a:focus, .wrapper-module-responsive-nav .sub-nav .f-dropdown .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav .f-dropdown a:focus {
-        background-color: rgba(0, 0, 0, 0.2); }
+        /* line 98, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main > li.active > a {
+          background-color: rgba(0, 0, 0, 0.1); }
+      /* line 104, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+      .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main a, .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main a {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #FFFFFF;
+        padding: 0.625rem 1.25rem 0.625rem 0.625rem; }
+        /* line 110, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main a:focus {
+          background-color: rgba(0, 0, 0, 0.2); }
+        /* line 115, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+        .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main a.tab-icon-left:before {
+          margin-right: 0.5rem; }
 
 /**
 * Styles base application
@@ -59224,103 +59237,103 @@ ul.format-countdown > li {
       color: #FFFFFF;
       text-decoration: none; }
 
-/* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-#main-wrap #blog-wrapper {
+/* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+#main-wrap #blog-wrapper .article-published {
+  display: inline-block; }
+/* line 9, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+#main-wrap #blog-wrapper .content-mostviewed-list {
+  height: auto;
+  max-height: 85%;
+  padding-right: 0.3125rem; }
+  /* line 18, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+  #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li {
+    border: none; }
+    /* line 21, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+    #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li:first-of-type {
+      padding-top: 0; }
+    /* line 29, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+    #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .item-data-list .content-item-data > p, #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .item-wrap-list .content-item-data > p {
+      overflow: hidden;
+      height: 3.375rem; }
+    /* line 36, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+    #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .article-published {
+      position: absolute;
+      left: 0.9375rem;
+      bottom: 0.625rem; }
+/* line 45, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+#main-wrap #blog-wrapper ul.article-author-details {
+  list-style: outside none none;
+  margin: 0;
+  width: 100%; }
+  /* line 52, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
+  #main-wrap #blog-wrapper ul.article-author-details > li:first-of-type {
+    margin-bottom: 0.5rem; }
+
+/* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+#main-wrap #blog-wrapper #blog-content #content-article-main {
   margin-top: 0.625rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-    #main-wrap #blog-wrapper {
+    /* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+    #main-wrap #blog-wrapper #blog-content #content-article-main {
       margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
-    /* line 3, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-    #main-wrap #blog-wrapper {
+    /* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+    #main-wrap #blog-wrapper #blog-content #content-article-main {
       margin-top: 1.25rem; } }
-  /* line 6, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-  #main-wrap #blog-wrapper .article-published {
-    display: inline-block; }
-  /* line 10, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-  #main-wrap #blog-wrapper .content-mostviewed-list {
-    height: auto;
-    max-height: 85%;
-    padding-right: 0.3125rem; }
-    /* line 19, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-    #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li {
-      border: none; }
-      /* line 22, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-      #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li:first-of-type {
-        padding-top: 0; }
-      /* line 30, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-      #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .item-data-list .content-item-data > p, #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .item-wrap-list .content-item-data > p {
-        overflow: hidden;
-        height: 3.375rem; }
-      /* line 37, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-      #main-wrap #blog-wrapper .content-mostviewed-list ul.browse-list-most-viewed-articles > li .article-published {
-        position: absolute;
-        left: 0.9375rem;
-        bottom: 0.625rem; }
-  /* line 46, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-  #main-wrap #blog-wrapper ul.article-author-details {
-    list-style: outside none none;
-    margin: 0;
-    width: 100%; }
-    /* line 53, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
-    #main-wrap #blog-wrapper ul.article-author-details > li:first-of-type {
-      margin-bottom: 0.5rem; }
-
-/* line 7, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-#main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog {
-  position: relative;
-  min-height: 9.375rem;
-  overflow: hidden;
-  margin-bottom: 0.625rem;
-  background-color: #FFFFFF;
-  z-index: 1;
-  -webkit-border-bottom-right-radius: 4px;
-  -webkit-border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-  border-top-right-radius: 4px;
-  -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-  /* line 19, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-  #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .image-last-article {
-    width: 100%;
-    height: 100%; }
-    /* line 23, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .image-last-article img {
-      width: 100%;
-      height: auto; }
-  /* line 29, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-  #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .mask-last-article {
-    width: 100%;
-    position: absolute;
-    left: 0px;
-    bottom: 0px;
-    padding: 0 1.5625rem 1.5625rem; }
-  /* line 37, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-  #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article {
+  /* line 8, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+  #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog {
     position: relative;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    padding: 0.9375rem 1.5625rem 5.3125rem;
-    background-color: #FFFFFF; }
-    /* line 46, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article .info-author-last-article {
-      padding: 0.4375rem 0;
-      margin: 0.625rem 0;
-      border-top: 1px solid;
-      border-bottom: 1px solid;
-      border-color: #cfcfcf; }
-    /* line 54, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article .last-article-resumen {
+    min-height: 9.375rem;
+    overflow: hidden;
+    margin-bottom: 0.625rem;
+    background-color: #FFFFFF;
+    z-index: 1;
+    -webkit-border-bottom-right-radius: 4px;
+    -webkit-border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+    -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
+    /* line 20, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .image-last-article {
+      width: 100%;
+      height: 100%; }
+      /* line 24, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+      #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .image-last-article img {
+        width: 100%;
+        height: auto; }
+    /* line 30, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .mask-last-article {
+      width: 100%;
+      position: absolute;
+      left: 0px;
+      bottom: 0px;
+      padding: 0 1.5625rem 1.5625rem; }
+    /* line 38, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+    #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article {
       position: relative;
-      overflow: hidden;
-      height: 9.375rem; }
-/* line 62, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
-#main-wrap #blog-wrapper #blog-content #content-article-main .content-articles-list {
-  min-height: 42.5rem; }
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0.9375rem 1.5625rem 5.3125rem;
+      background-color: #FFFFFF; }
+      /* line 47, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+      #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article .info-author-last-article {
+        padding: 0.4375rem 0;
+        margin: 0.625rem 0;
+        border-top: 1px solid;
+        border-bottom: 1px solid;
+        border-color: #cfcfcf; }
+      /* line 55, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+      #main-wrap #blog-wrapper #blog-content #content-article-main .last-article-blog .detail-last-article .last-article-resumen {
+        position: relative;
+        overflow: hidden;
+        height: 9.375rem; }
+  /* line 63, ../../resources/assets/sass/material/layout/sections/blog/_blog-browse.scss */
+  #main-wrap #blog-wrapper #blog-content #content-article-main .content-articles-list {
+    min-height: 42.5rem; }
 
 /* line 7, ../../resources/assets/sass/material/layout/sections/blog/_blog-article.scss */
 #main-wrap #blog-wrapper #blog-content .article-detail-content .pull-border-side {
@@ -62366,19 +62379,19 @@ ul.format-countdown > li {
     /* line 5, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events {
       margin-top: 1.25rem; } }
-  /* line 17, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+  /* line 13, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse > div:first-child .date-events-content .events-wall-date:before {
     top: 36px !important; }
-  /* line 25, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+  /* line 21, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date {
     padding-top: 1.25rem;
     padding-bottom: 0.625rem;
     padding-left: 1.25rem;
     position: relative; }
-    /* line 32, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 28, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date.actual-date:before {
       top: 34px; }
-    /* line 37, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 33, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date:before {
       content: '';
       position: absolute;
@@ -62387,7 +62400,7 @@ ul.format-countdown > li {
       height: 100%;
       width: 1px;
       background-color: #CCCCCC; }
-    /* line 47, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 43, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date {
       background-color: white;
       color: #999999;
@@ -62398,7 +62411,7 @@ ul.format-countdown > li {
       -webkit-border-radius: 19px;
       border-radius: 19px;
       position: relative; }
-      /* line 56, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 52, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date:before {
         content: '•';
         position: absolute;
@@ -62407,24 +62420,24 @@ ul.format-countdown > li {
         font-size: 27px;
         line-height: 0.7;
         height: 100%; }
-      /* line 66, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 62, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-wall-date .date em {
         color: #0380dc;
         font-style: normal;
         font-weight: 700; }
-  /* line 74, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+  /* line 70, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
   #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content {
     padding-top: 0;
     padding-bottom: 0; }
-    /* line 78, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 74, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content {
       margin-bottom: 0;
       margin-top: 0; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 78, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 74, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content {
           margin-left: 1.25rem; } }
-      /* line 86, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 82, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content:before {
         content: '';
         position: absolute;
@@ -62434,31 +62447,31 @@ ul.format-countdown > li {
         width: 1px;
         background-color: #CCCCCC; }
         @media only screen and (min-width: 40.0625em) {
-          /* line 86, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+          /* line 82, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
           #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content.panel-content:before {
             left: -16px; } }
-    /* line 102, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 98, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content > ul > li.separator {
       padding: 0; }
-    /* line 109, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 105, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
       margin-left: -0.875rem;
       margin-right: -0.875rem;
       padding-top: 0.875rem;
       padding-bottom: 0.875rem; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 109, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 105, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
           padding-left: 0.9375rem; } }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 109, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 105, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info {
           padding-left: 1.875rem;
           padding-right: 0.625rem; } }
-      /* line 124, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 120, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info:hover {
         background-color: inherit; }
-      /* line 128, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 124, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb {
         position: relative;
         display: block;
@@ -62469,10 +62482,10 @@ ul.format-countdown > li {
         border-radius: 4px;
         height: 70px; }
         @media only screen and (min-width: 40.0625em) {
-          /* line 128, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+          /* line 124, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
           #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb {
             height: 136px; } }
-        /* line 140, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 136, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .card-event-info .item-thumb > img {
           position: absolute;
           width: auto;
@@ -62486,47 +62499,47 @@ ul.format-countdown > li {
           -ms-transform: translate(0, 0);
           -webkit-transform: translate(0, 0);
           transform: translate(0, 0); }
-    /* line 155, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+    /* line 151, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
     #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list {
       margin-left: 0.625rem; }
-      /* line 158, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 154, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list {
         font-size: 0.875rem;
         height: 38px;
         line-height: 1.3;
         margin-top: 0;
         overflow: hidden; }
-        /* line 165, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 161, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list > a:hover, #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .discussion-post-box .post-content-box .text-description-post .title-item-list > a:hover, #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .title-item-list > a:hover {
           text-decoration: none; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 155, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 151, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list {
           margin-left: 0.9375rem; }
-          /* line 173, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+          /* line 169, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
           #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list {
             font-size: 1.125rem;
             height: auto;
             overflow: hidden; } }
-      /* line 180, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 176, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list > ul {
         line-height: 1.2; }
-      /* line 184, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 180, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .bottom-item-list {
         position: absolute;
         bottom: 0; }
-        /* line 191, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .bottom-item-list .card-user-entry > li .rounded-thumb .rounded-img {
           width: 28px;
           height: 28px;
           min-width: 28px; }
           @media only screen and (min-width: 40.0625em) {
-            /* line 191, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+            /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
             #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .bottom-item-list .card-user-entry > li .rounded-thumb .rounded-img {
               width: 35px;
               height: 35px;
               min-width: 35px; } }
-        /* line 205, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 201, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .bottom-item-list .card-user-entry .card-user-name {
           line-height: 12px; }
 
@@ -75388,8 +75401,9 @@ ul.drop-opt-create, ul.drop-opt-md {
   opacity: 0;
   clip: rect(0px, auto, auto, 3000px); }
 
-/* line 435, ../../resources/assets/sass/material/state/_animated.scss */
-#module-responsive-nav-bar .f-dropdown.dropdown-main {
+/* line 461, ../../resources/assets/sass/material/state/_animated.scss */
+.wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main, #module-responsive-nav-bar .sub-nav .f-dropdown.dropdown-main {
+  top: -100% !important;
   -moz-transition-property: all;
   -o-transition-property: all;
   -webkit-transition-property: all;
@@ -75405,11 +75419,14 @@ ul.drop-opt-create, ul.drop-opt-md {
   -moz-transition-delay: 400ms;
   -o-transition-delay: 400ms;
   -webkit-transition-delay: 400ms;
-  transition-delay: 400ms;
-  top: -100% !important; }
-  /* line 443, ../../resources/assets/sass/material/state/_animated.scss */
-  #module-responsive-nav-bar .f-dropdown.dropdown-main.open {
-    top: 110px !important; }
+  transition-delay: 400ms; }
+  /* line 471, ../../resources/assets/sass/material/state/_animated.scss */
+  .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open, #module-responsive-nav-bar .sub-nav .f-dropdown.dropdown-main.open {
+    top: 105px !important; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 471, ../../resources/assets/sass/material/state/_animated.scss */
+      .wrapper-module-responsive-nav .sub-nav .f-dropdown.dropdown-main.open, #module-responsive-nav-bar .sub-nav .f-dropdown.dropdown-main.open {
+        top: 110px !important; } }
 
 /* line 3, ../../resources/assets/sass/material/state/_states.scss */
 .disabled {
