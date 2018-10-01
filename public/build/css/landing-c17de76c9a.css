@@ -70496,29 +70496,6 @@ ul.drop-opt-create, ul.drop-opt-md {
   opacity: 0;
   clip: rect(0px, auto, auto, 3000px); }
 
-/* line 435, ../../resources/assets/sass/material/state/_animated.scss */
-#module-responsive-nav-bar .f-dropdown.dropdown-main {
-  -moz-transition-property: all;
-  -o-transition-property: all;
-  -webkit-transition-property: all;
-  transition-property: all;
-  -moz-transition-duration: 300ms;
-  -o-transition-duration: 300ms;
-  -webkit-transition-duration: 300ms;
-  transition-duration: 300ms;
-  -moz-transition-timing-function: ease-out;
-  -o-transition-timing-function: ease-out;
-  -webkit-transition-timing-function: ease-out;
-  transition-timing-function: ease-out;
-  -moz-transition-delay: 400ms;
-  -o-transition-delay: 400ms;
-  -webkit-transition-delay: 400ms;
-  transition-delay: 400ms;
-  top: -100% !important; }
-  /* line 443, ../../resources/assets/sass/material/state/_animated.scss */
-  #module-responsive-nav-bar .f-dropdown.dropdown-main.open {
-    top: 110px !important; }
-
 /* line 3, ../../resources/assets/sass/landing/state/_states.scss */
 .disabled {
   pointer-events: none;
