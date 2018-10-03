@@ -205,8 +205,6 @@
             </div>
         </div>
 
-
-
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
 			<div class="row mobile-collapse tablet-uncollapse">
