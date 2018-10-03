@@ -377,6 +377,7 @@ class EncuestaController extends Controller
 											$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
 											$attached->nombre_adjunto = urldecode(end($filename));
 								   			$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+                                            $attached->fecha_adjunto = date('Y-m-d H:i:s');
 								   			$attached->save();
 
 											// Adjunto Usuario

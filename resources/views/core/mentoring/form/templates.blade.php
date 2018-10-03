@@ -191,6 +191,7 @@
 							<span class="qq-upload-file-selector qq-upload-file"></span>
 						</a>
 						<span class="qq-upload-size-selector qq-upload-size text-md"></span>
+                        <span class="date-file"></span>
 
 						<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 						<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">

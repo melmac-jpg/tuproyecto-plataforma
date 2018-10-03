@@ -54,7 +54,7 @@ class AdjuntoAsesoriaController extends Controller
     public function store(Request $request)
     {
         if($request->ajax()) {
-            $data =$request->all();
+            $data = $request->all();
             // Decrypt src-params
             list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->input('codigo_asesoria'));
             if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
@@ -90,6 +90,7 @@ class AdjuntoAsesoriaController extends Controller
                             $attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
                             $attached->direccion_adjunto = $result->file_path;
                             $attached->nombre_adjunto = $file->getClientOriginalName();
+                            $attached->fecha_adjunto = date('Y-m-d H:i:s');
                             $attached->save();
 
                             // Adjunto Asesoria
@@ -97,6 +98,7 @@ class AdjuntoAsesoriaController extends Controller
                             $attachedAdvice->codigo_asesoria = $advice->codigo_asesoria;
                             $attachedAdvice->codigo_estado = Estado::getState('active');
                             $attachedAdvice->fecha_adjunto_asesoria = date('Y-m-d');
+                            $attachedAdvice->codigo_usuario  = Auth::user()->codigo_usuario;
                             $attachedAdvice->save();
 
 							if($mentor->codigo_usuario == Auth::user()->codigo_usuario){
@@ -207,6 +209,10 @@ class AdjuntoAsesoriaController extends Controller
                         abort(404);
                     }
 
+                    if($attachedAdvice->codigo_usuario != Auth::user()->codigo_usuario){
+                        abort(404);              
+                    }
+
                     // Set removed state
                     AdjuntoAsesoria::where('codigo_adjunto', '=', $attachedAdvice->codigo_adjunto)->where('codigo_asesoria', '=', $attachedAdvice->codigo_asesoria)
                         ->update(['codigo_estado' => Estado::getState('removed')]);
@@ -218,7 +224,7 @@ class AdjuntoAsesoriaController extends Controller
                 abort(403);
             }catch(\Exception $e){
                 DB::rollback();
-                Log::error($e->getMessage());
+                Log::error(sprintf('%s:%s', 'AdjuntoAsesoriaController destroy', $e->getMessage()));
                 return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
         }

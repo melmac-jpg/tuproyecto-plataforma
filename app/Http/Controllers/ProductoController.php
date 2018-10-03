@@ -110,6 +110,7 @@ class ProductoController extends Controller {
 								$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
 					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+                                $attached->fecha_adjunto = date('Y-m-d H:i:s');
 					   			$attached->save();
 
 								// Product Attached
@@ -283,6 +284,7 @@ class ProductoController extends Controller {
 									$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
 						   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 						   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+                                    $attached->fecha_adjunto = date('Y-m-d H:i:s');
 						   			$attached->save();
 
 									// Product Attached
