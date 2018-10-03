@@ -1,15 +1,4 @@
 <?php return array (
-  'artisaninweb/laravel-soap' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
-    ),
-  ),
   'barryvdh/laravel-dompdf' => 
   array (
     'providers' => 
@@ -19,6 +8,17 @@
     'aliases' => 
     array (
       'PDF' => 'Barryvdh\\DomPDF\\Facade',
+    ),
+  ),
+  'artisaninweb/laravel-soap' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
   'intervention/image' => 

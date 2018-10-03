@@ -134,8 +134,8 @@ $drop-box-shadow: 6px 6px 70px rgba($black, .28) !default;
 
 }
 
-// Styles for notification dropdown
-// --------------------------------
+// Styles for dropdown notifications 
+// ---------------------------------
 .notification-layer-dropdown {
 
 	@include dropdown-container (

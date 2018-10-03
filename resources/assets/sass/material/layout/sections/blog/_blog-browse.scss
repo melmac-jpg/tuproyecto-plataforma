@@ -3,6 +3,7 @@
 %blog-browse {
 
 	#content-article-main {
+        @include margin-item-top;
 
 		.last-article-blog {
 			position: relative;

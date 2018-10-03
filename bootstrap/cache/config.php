@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
+    'key' => 'o8ZoWHjxfACoxDZ35ENf2yIt6B6yjSPz',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',

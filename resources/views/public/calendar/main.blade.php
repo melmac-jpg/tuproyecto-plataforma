@@ -5,6 +5,40 @@
 	{{-- ------------------ Calendar Templates JS -------------------- --}}
 	{{-- Section calendar events --}}
 	<script type="text/template" id="calendar-events-tpl">
+        <!-- module navigation -->
+        <!--div id="calendar-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="calendar-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <li class="tab-title">
+                            <a href="" title="" class="linkto-inst-color">Eventos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div-->
+
+        <!-- module responsive navigation -->
+        <!--div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Eventos<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                        <li class="">
+                            <a href="" title="">Eventos principal</a>
+                        </li>
+                        @if( Auth::check() )                                    
+                            <li>
+                                <a href=""><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear evento</a>
+                            </li>
+                        @endif
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div-->
+
 		<div id="content-calendar-events">
 			<div class="row">
 				<div class="small-12 tablet-12 medium-3 columns">

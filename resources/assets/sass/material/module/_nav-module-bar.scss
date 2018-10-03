@@ -4,40 +4,146 @@
 
 //
 // variables
-// 
+//
 
 
-.top-bar {
+// desktop navigation
 
-  &.nav-module-bar {
-    height: rem-calc(45);
-    background-color: transparent;
+.wrapper-submenu-section {
+  &#project-submenu-nav, &#learn-submenu-nav, &#marketplace-submenu-nav {
+    position: fixed;
+    width: 100%;
+    top: 65px;
+  }
+}
 
-    .top-bar-section {
-      ul {
-        li {
-          background-color: transparent;
-          background: transparent;
-        }
+// responsive navigation
+.wrapper-module-responsive-nav {
+  height: rem-calc(45);
+  position: fixed;
+  top: 60px;
+  width: 100%;
+  z-index: 97;
+
+  @media #{$tablet-up} {
+    top: 65px;
+  }
+
+  .sub-nav {
+    button {
+      text-transform: none;
+      margin-bottom: 0;
+      padding: rem-calc(11 17 11 22);
+      border: 0;
+      font-size: rem-calc(14);
+
+      &:focus {
+        background-color: rgba($black, 0.1);
       }
 
-      .has-dropdown {
-        li, a {
-          background-color: transparent !important;
-          text-transform: none;
-          font-weight: 500;
-          color: $white;
+      &:after {
+        border: none;
+      }
+    }
 
-          @media #{$medium-up} {
-            line-height: rem-calc(45);
+    .f-dropdown {
+      @include transition(all ease-in 300ms);
+
+      &.dropdown-main {
+        left: auto !important;
+        position: fixed !important;
+        width: 60% !important;
+        min-width: 60% !important;
+        margin: 0;
+        right: 0;
+        height: 100%;
+        background-color: transparent;
+        top: -100% !important;
+        z-index: 90;
+
+        @media #{$tablet-up} {
+          width: 35% !important;
+          min-width: 35% !important;
+        }
+
+        &:after, &:before {
+          border: 0;
+        }
+
+        &.open {
+          top: 105px !important;
+
+          @media #{$tablet-up} {
+            top: 110px !important;
+          }
+
+          &:before {
+            content: '';
+            position: fixed;
+            top: 105px;
+            left: 0;
+            width: 40%;
+            min-width: 40%;
+            height: 100%;
+            background-color: rgba($black, 0.2);
+            z-index: -9999;
+
+            @media #{$tablet-up} {
+              top: 110px !important;
+              width: 65%;
+              min-width: 65%;
+            }
+          }
+        }
+
+
+        > li {
+          float: none;
+          text-align: right;
+          display: block;
+
+          &:hover {
+            background-color: transparent; 
+          }
+
+          &:first-child {
+            padding-top: rem-calc(10);
+          }
+
+          &:last-child {
+            padding-bottom: rem-calc(10);
+          }
+
+          &:before {
+            margin: 0;
+          }
+
+          &.active {
+            > a {
+              background-color: rgba($black, 0.1);
+            }
+          }
+        }
+
+        a {
+          font-size: rem-calc(14);
+          font-weight: 600;
+          color: $white;
+          padding: rem-calc(10 20 10 10);
+
+          @include border-radius(0);
+
+          &:focus {
+            background-color: rgba($black, 0.2);
+          }
+
+          &.tab-icon-left {
+            &:before {
+              margin-right: rem-calc(8);
+            }
           }
         }
       }
     }
-
-
-    // @media #{$large-up} {
-
-    // }
   }
 }

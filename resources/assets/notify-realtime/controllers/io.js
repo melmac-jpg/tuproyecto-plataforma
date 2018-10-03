@@ -212,15 +212,13 @@ export default function (io, sessionStore) {
 
 		// When client was connected
 		socket.on('checkuser', addUser => {
-
 			const cookies = parseCookies(socket.handshake.headers['cookie']);
 
 			addUser.id || (addUser.id = cookies._user_id);
 
 			ioUsers[addUser.id] = socket.id;
 
-			// console.log( 'connected users::', ioUsers, socket.handshake );
-
+            // console.log( 'connected users::', ioUsers, socket.handshake );            
 			// console.log( 'socket.cookies::', cookies);
 
             // assign institution id to session object from the cookies
