@@ -6,6 +6,7 @@
 // a. Styles Base
 // 01. Styles link close inside content
 // 02. Styles for jQuery-ui
+
 // 05. Styles for stars rating
 // 09. Styles for share buttons
 // 10. Styles for calendars
@@ -188,6 +189,81 @@ a.content-close {
 .ui-widget-content {
 	background-image: tp-image-url('jquery.ui/ui-bg_flat_75_ffffff_40x100.png');
 }
+
+
+// ===========================
+// 05. Styles for stars rating
+// ===========================
+.uploader-wrapper {
+  #button-upload {
+    padding: rem-calc(9 20);
+    font-size: rem-calc(12);
+    line-height: normal;
+  }
+
+  .date-file, .date-file em {
+    font-size: rem-calc(11);
+    color: $aluminum;
+    font-style: normal;
+  }
+
+  .uploaded-files-list {
+
+    .preview-link {
+      font-size: rem-calc(13);
+      font-weight: 800;
+      position: relative;
+      padding-right: rem-calc(40);
+    }
+
+    > li {
+      margin-bottom: rem-calc(5);
+      position: relative;
+      padding-right: rem-calc(40);
+      @include border-radius;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &:hover {
+        .icon-option {
+          > i {
+            background-color: $smoke;
+            color: $monsoon;
+          }
+        }
+      }
+
+      &:nth-of-type(2n+2) {
+        background-color: $white-smoke;
+      }
+
+      > span {
+        display: block;
+      }
+
+      .cancel-button {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        margin-top: -13px;
+      }
+    }
+
+    .icon-option {
+      position: absolute;
+      right: rem-calc(10);
+      top: 50%;
+      margin-top: rem-calc(-15);
+
+      > i {
+        color: $aluminum;
+      }
+    }
+  }
+}
+
 
 // ===========================
 // 05. Styles for stars rating
