@@ -6,7 +6,7 @@
 	{{-- Section calendar events --}}
 	<script type="text/template" id="calendar-events-tpl">
         <!-- module navigation -->
-        <!--div id="calendar-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+        <!--div id="calendar-submenu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="calendar-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">

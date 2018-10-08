@@ -1,0 +1,59 @@
+#{$wrapper-land}.wrapper-dinamiza {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+	// #news-land {
+	// 	#title-section {
+	// 		text-align: center;
+	// 	}
+	// }
+	// Paddings
+
+
+	/**
+	* =========================
+	* Structure styles
+	* =========================
+	*/
+	// @extend %terpel-header !optional;
+	// @extend %terpel-banner !optional;
+	// @extend %terpel-slider !optional;
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+
+	.section-land {
+		.title-section-land {
+			
+
+			@media #{$large-up} {
+				
+			}
+
+			@media #{$tablet-only} {
+			
+			}
+		}
+	}
+
+	// @extend %terpel-about-designforchange !optional;
+	// @extend %terpel-designforchange-program !optional;
+	// @extend %terpel-stages-design-for-change !optional;
+	// @extend %terpel-successful-projects !optional;
+	// @extend %terpel-designforchange-faq !optional;
+	// @extend %terpel-stats-numbers !optional;
+	// @extend %terpel-dfc-objective !optional;
+
+	// #{$main-land} {
+	// 	@extend %terpel-institution-register !optional;
+	// 	@extend %terpel-entrepreneurship !optional;
+	// 	@extend %terpel-institution-description !optional;
+	// }
+}
