@@ -25,7 +25,7 @@
 	<script type="text/template" id="blog-list-tpl">
 
         <!-- module navigation -->
-        <!--div id="blog-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+        <!--div id="blog-submenu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="blog-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">

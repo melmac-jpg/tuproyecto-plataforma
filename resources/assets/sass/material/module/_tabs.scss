@@ -22,6 +22,11 @@ $tabs-menu-height: rem-calc(50) !default;
 	z-index: 1;
 }
 
+.wrapper-module-menu-section {
+  position: relative;
+  z-index: 84;
+}
+
 .strip-tabs-content {
 	background-color: $white;
 	@include box-shadow($panel-shadow);
@@ -65,7 +70,7 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 
-	&#user-tabs-filter, &#project-tabs-navs, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#project-tabs-filter, &#marketplace-tabs-filter, &#evaluation-tabs-filter, &#help-tabs-filter {
+	&#user-tabs-filter, &#project-tabs-navs, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#project-tabs-filter, &#marketplace-tabs-filter, &#marketplace-tabs-navs, &#evaluation-tabs-filter, &#help-tabs-filter {
 		dd, .tab-title {
 			margin: rem-calc(0 10);
 
@@ -80,7 +85,7 @@ $tabs-menu-height: rem-calc(50) !default;
 	}
 
   // Tabs navigation by modules
-  &#marketplace-tabs-filter, &#project-tabs-navs, &#calendar-tabs-navs, &#blog-tabs-navs {
+  &#marketplace-tabs-navs, &#project-tabs-navs, &#calendar-tabs-navs, &#blog-tabs-navs {
     @media #{$large-up} {
       overflow: visible;
     }
