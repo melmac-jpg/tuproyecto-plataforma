@@ -156,11 +156,11 @@
 
 	{{-- Template attachments file uploader --}}
 	<script type="text/template" id="qq-attachments-advice-template">
-		<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
+		<div class="qq-uploader-selector qq-uploader qq-uploader-attachments uploader-wrapper" qq-drop-area-text="Documentos">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="file-field input-field">
-						<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file left btn inst-bgcolor-secondary btn-resetc">
+						<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button left inst-bgcolor-secondary btn-resetc radius">
 							<span>Archivo</span>
 						</div>
 						<div class="file-path-wrapper">
@@ -176,28 +176,29 @@
 				<span class="qq-upload-drop-area-text-selector"></span>
 			</div>
 			<span class="qq-drop-processing-selector qq-drop-processing">
-				<span>Processing dropped files...</span>
+				<span>Procesando...</span>
 				<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
 			</span>
 			<div class="content-list-attachments scroll-general-v">
-				<ul class="qq-upload-list-selector qq-upload-list-attachments list-info-editing list-highlighted gray-dark-text text-dmd" aria-live="polite" aria-relevant="additions removals">
+				<ul class="qq-upload-list-selector qq-upload-list-attachments list-info-editing list-highlighted gray-dark-text text-sm uploaded-files-list" aria-live="polite" aria-relevant="additions removals">
 					<li>
 						<div class="qq-progress-bar-container-selector">
 							<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 						</div>
 						<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
-						<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
 						<a class="preview-link" target="_blank">
 							<span class="qq-upload-file-selector qq-upload-file"></span>
+                            <span class="qq-edit-filename-icon-selector qq-edit-filename-icon icon-option" aria-label="Edit filename">
+                                <i class="mdi mdi-pencil mdi-16 vcenter icon-circle item-label"></i>
+                            </span>
 						</a>
-						<span class="qq-upload-size-selector qq-upload-size text-md"></span>
                         <span class="date-file"></span>
-
-						<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 						<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
-						<button class="qq-upload-cancel-selector button xtiny alert radius btn-clean-margin right">Cancelar</button>
+						<button class="qq-upload-cancel-selector button xtiny alert radius btn-clean-margin cancel-button">Cancelar</button>
 						<button class="qq-btn qq-upload-retry-selector qq-upload-retry">procesar de nuevo</button>
-						<a id="clean-upload" class="qq-upload-delete-selector close">&times;</a>
+						<a id="clean-upload" class="right qq-upload-delete-selector icon-option">
+                            <i class="mdi mdi-delete-forever mdi-18 vcenter icon-circle item-label"></i>
+                        </a>
 						<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 					</li>
 				</ul>
@@ -324,7 +325,7 @@
 				<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
 			</span>
 			<div class="content-list-attachments scroll-general-v">
-				<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+				<ul class="qq-upload-list-selector qq-upload-list-attachments uploaded-files-list" aria-live="polite" aria-relevant="additions removals">
 					<li>
 						<div class="qq-progress-bar-container-selector">
 							<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
