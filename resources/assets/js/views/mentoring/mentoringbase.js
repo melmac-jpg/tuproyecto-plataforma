@@ -1,5 +1,5 @@
 /**
-* Class MentoringSwitchRolesView extends of Backbone View
+* Class BaseMentoringView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MentoringSwitchRolesView = Backbone.View.extend({
+    app.BaseMentoringView = Backbone.View.extend({
 
         el: '#mentoring-content',
         template: _.template( ($('#rol-switch-mentoring-tpl').html() || '') ),
@@ -178,6 +178,11 @@ app || (app = {});
 
                         _this.stuffAction(action);
                     },
+                    'crearpregunta' : function() {
+                        action || (action = 'crearpregunta');
+
+                        _this.stuffAction(action);
+                    },
                     'default': function () {
                         action || (action = 'mentor');
 
@@ -212,6 +217,9 @@ app || (app = {});
                     },
                     'mentor' : function() {
                         _this.getCreateMentor();
+                    },
+                    'crearpregunta' : function() {
+                        _this.getCreateQuestions();
                     },
                     'default': function () {
                         //
@@ -265,6 +273,31 @@ app || (app = {});
 
             this.mentorProfileView = new app.MentoringCreateMentorView({ model: this.userProfileModel });
             this.userProfileModel.fetch();
+        },
+
+        /**
+        * get form create question
+        */
+        getCreateQuestions: function () {
+        
+            this.mentorProfileModel = new app.UserModel();
+            this.mentorProfileModel.idAttribute = 'nickname_usuario';
+            this.mentorProfileModel.set({'nickname_usuario': this.parameters.dataFilter['nickname']});
+
+            // Reference to view requestMentoring
+			if ( this.requestMentoring instanceof Backbone.View ){
+				this.requestMentoring.stopListening();
+				this.requestMentoring.undelegateEvents();
+				this.requestMentoring.remove();
+			}
+
+			this.requestMentoring = new app.RequestMentoringView({
+				model: this.mentorProfileModel,
+				parameters: {
+				   //
+				}
+            });
+            this.mentorProfileModel.fetch();
         },
 
         /**

@@ -81,11 +81,11 @@
 															{{-- Render buttons follows --}}
 														</ul>
 
-														<% if(mentor){ %>
-															<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc"  area-title="¡Solicitar Mentoría!">
-																<i class="mdi mdi-presentation mdi-16 vcenter"></i>
-																Solicitar mentoría
-															</a>
+                                                        <% if(mentor){ %>
+                                                            <a href="<%- window.Misc.urlFull( Route.route('mentoria.preguntas.create', {'nickname': nickname_usuario}) ) %>" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc" area-title="¡Solicitar Mentoría!">
+                                                                <i class="mdi mdi-presentation mdi-16 vcenter"></i>
+                                                                Solicitar mentoría
+                                                            </a>
 														<% } %>
 													</div>
 												<% } %>

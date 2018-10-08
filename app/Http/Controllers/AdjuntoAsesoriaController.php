@@ -210,7 +210,7 @@ class AdjuntoAsesoriaController extends Controller
                     }
 
                     if($attachedAdvice->codigo_usuario != Auth::user()->codigo_usuario){
-                        abort(404);              
+                        abort(403);              
                     }
 
                     // Set removed state

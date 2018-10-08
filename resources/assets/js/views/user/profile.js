@@ -26,7 +26,6 @@ app || (app = {});
             'click .get-product-user': 'onGetProducts',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeImage',
-            'click #request-mentoring': 'onRequestMentoring',
             'click .request-permission-notify': 'onPermissionNotify'
         },
         parameters: {
@@ -824,24 +823,6 @@ app || (app = {});
             // detach events
             this.$modalImageCrop.off('opened');
             $(document).off('closed.fndtn.reveal');
-        },
-
-        /**
-        * Event request mentoring
-        */
-        onRequestMentoring: function (e) {
-
-            if( e !== undefined)
-                e.preventDefault();
-
-            var requestMentoring = new app.RequestMentoringView( {model:this.model} );
-
-            requestMentoring.codigo_usuario = this.model.get('codigo_usuario');
-
-            this.$modalBase.find('.content-modal').html( requestMentoring.render().el );
-            requestMentoring.ready();
-
-            this.$modalBase.foundation('reveal', 'open');
         },
 
         /**

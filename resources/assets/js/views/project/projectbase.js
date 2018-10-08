@@ -1,6 +1,6 @@
 /**
 * Class BaseProjectView extends of Backbone View
-* @author TuProyecto || Desarrolladora : @dortegon
+* @author TuProyecto || Desarrollador : @dortegon
 * @link http://TuProyecto.com
 */
 

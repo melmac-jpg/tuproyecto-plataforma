@@ -374,7 +374,7 @@ var PATHS = {
 			'views/previewpost.js',
 			'views/sectiontitle.js',
 			'views/eventmodal.js',
-			'views/mentoring/mentoringswitchroles.js',
+			'views/mentoring/mentoringbase.js',
 			'views/mentoring/mentoringquestionitem.js',
 			'views/mentoring/mentoringquestionitemgrid.js',
 			'views/mentoring/mentoringquestionlist.js',

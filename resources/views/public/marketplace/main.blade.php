@@ -176,26 +176,28 @@
                             </li>
                             @if( Auth::check() )
                                 <li class="<%- tab == 'myBuys' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.compras.index') %>">Compras (0)</a>
+                                    <a href="<%- Route.route('marketplace.compras.index') %>">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
                                 </li>
                                 <li class="<%- tab == 'mySales' ? 'active' : '' %>">
-                                    <a href="%- Route.route('marketplace.ventas.index') %>">Ventas (0)</a>
+                                    <a href="%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
                                 </li>
-                                <li>
-                                    <a href="#">Favoritos</a>
+                                <li class="<%- tab == 'myFavorites' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
                                 </li>
-                                <li>
-                                    <a href="#">Mis productos</a>
-                                </li>
-                                <li>
-                                    <a href="#">Mis promociones</a>
-                                </li>
+                                @if(Auth::user()->hasRole(['seller', 'super-admin']))
+                                    <li class="<%- tab == 'myProducts' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                    </li>
+                                    <li class="<%- tab == 'myPromotions' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
+                                    </li>
+                                @endif
                                 @if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
                                     <li>
-                                        <a href="#"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear producto</a>
+                                        <a href="<%- Route.route('marketplace.create') %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
                                     </li>
                                     <li>
-                                        <a href="#"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear promoción</a>
+                                        <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                     </li>
                                 @endif
                             @endif
