@@ -18,6 +18,7 @@ class AsesoriaController extends Controller {
     public function __construct()
     {
         $this->middleware('auth');
+        $this->middleware('subscription', ['only' => ['store', 'create']]);
     }
 
 	/**
@@ -40,7 +41,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function create()
 	{
-		//
+		return view('core.mentoring.main');
 	}
 
 

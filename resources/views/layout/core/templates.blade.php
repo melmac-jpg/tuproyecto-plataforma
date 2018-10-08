@@ -705,12 +705,12 @@
 			<div class="row">
 				<div class="small-12 columns save-section">
 					<div class="row">
-						<div class="mobile-12 tablet-6 medium-5 large-4 medium-offset-2 large-offset-4 columns">
-			                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius xsmall expand">Cancelar</a>
+						<div class="mobile-12 columns">
+                            <div class="text-right">              
+                                <a href="#" class="close-reveal-modal button secondary white radius xsmall">Cancelar</a>
+                                {!! Form::submit('Solicitar', array('class' => 'button xsmall sky-blue radius')) !!}
+			                </div>
 			            </div>
-						<div class="mobile-12 tablet-6 medium-5 large-4 columns">
-							{!! Form::submit('Solicitar', array('class' => 'button xsmall sky-blue btn-shadow radius expand')) !!}
-						</div>
 					</div>
 				</div>
 			</div>

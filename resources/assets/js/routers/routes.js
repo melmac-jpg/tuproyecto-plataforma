@@ -11,6 +11,7 @@ app || (app = {});
 
     app.AppRouter = new( Backbone.Router.extend({
         routes : {
+            'mentoria/preguntas/create': 'getMentoringQuestionCreate',
             'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
@@ -106,7 +107,7 @@ app || (app = {});
             this.previewPost = new app.PreviewPostView( {model: this.urlMetaDataModel} );
 
             /*Mentoring Resources*/
-            this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
+            this.baseMetoring = new app.BaseMentoringView();
 
             this.adviceModel = new app.AdviceModel();
             this.mentorModel = new app.MentorModel();
@@ -324,8 +325,8 @@ app || (app = {});
 
             queries.v || (queries.v = 'list');
 
-            this.metoringSwitchRoles.parameters = {'tab': 'preguntas', 'dataFilter': queries};
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'tab': 'preguntas', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         /**
@@ -340,8 +341,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = { 'tab': 'preguntas', 'action': question };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = { 'tab': 'preguntas', 'action': question };
+            this.baseMetoring.render();
 
             // render view question detail
             this.adviceModel.idAttribute = 'url_asesoria';
@@ -369,8 +370,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
+            this.baseMetoring.render();
 
             // render view session detail
             this.adviceModel.idAttribute = 'url_mentoria';
@@ -395,8 +396,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+            this.baseMetoring.render();
 
             this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
 
@@ -421,8 +422,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+            this.baseMetoring.render();
 
             this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
 
@@ -1344,8 +1345,8 @@ app || (app = {});
         */
         getMentoringCreateMentor: function () {
 
-            this.metoringSwitchRoles.parameters = {'action': 'mentor' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'action': 'mentor' };
+            this.baseMetoring.render();
         },
 
         /**
@@ -1354,8 +1355,18 @@ app || (app = {});
         getMentorsMain: function (queryString) {
 
             var queries = this.parseQueryString(queryString);
-            this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
+            this.baseMetoring.render();
+        },
+
+        /**
+        * show view create question mentoring
+        */
+        getMentoringQuestionCreate: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            this.baseMetoring.parameters = {'tab': 'crearpregunta', 'action': 'crearpregunta', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         /**
