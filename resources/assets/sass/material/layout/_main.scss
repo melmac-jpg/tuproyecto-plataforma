@@ -1,8 +1,7 @@
 // ----------------------------------------
-// General styles for platform
+// General platform styles
 // @author TuProyecto
-// @author Desarrollador fron-end: @krobing
-// @link tuproyecto.co
+// @link coposoftware.com
 // ----------------------------------------
 
 body {
@@ -67,6 +66,7 @@ body {
 	* =========================
 	*/
 	#course-wrapper {
+    @include margin-top-module-menu;
 
 		@extend %learn-main !optional;
 
@@ -119,6 +119,7 @@ body {
 	* ==============================
 	*/
 	#marketplace-wrapper {
+    @include margin-top-module-menu;
 
 		@extend %marketplace-main !optional;
 
@@ -202,6 +203,8 @@ body {
 	* ===================
 	*/
 	#project-wrapper {
+    @include margin-top-module-menu;
+        
 		@extend %entities-main !optional;
 
 		#project-content {

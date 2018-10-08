@@ -73,6 +73,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
 						$attached->direccion_adjunto = $result->file_path;
 						$attached->nombre_adjunto = $file->getClientOriginalName();
+                        $attached->fecha_adjunto = date('Y-m-d H:i:s');
 						$attached->save();
 
 						// Adjunto Entregable

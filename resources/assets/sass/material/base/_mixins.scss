@@ -202,3 +202,14 @@ $breakpoint-queries:
 		margin-bottom: rem-calc(20);
 	}
 }
+
+// margins and paddings specific items
+
+// for module menu
+@mixin margin-top-module-menu {
+	margin-top: rem-calc(55);
+
+	@media #{$large-up} {
+		margin-top: rem-calc(65);
+	}
+}

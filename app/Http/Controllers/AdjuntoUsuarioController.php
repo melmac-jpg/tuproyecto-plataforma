@@ -77,6 +77,7 @@ class AdjuntoUsuarioController extends Controller {
 						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('gallery');
 			   			$attached->direccion_adjunto = Request::get('direccion_adjunto');
 						$attached->codigo_privacidad_contenido =  Input::get('codigo_privacidad_contenido');
+                        $attached->fecha_adjunto = date('Y-m-d H:i:s');
 			   			$attached->save();
 
 	        		}elseif (Request::hasFile('file')) {
@@ -88,6 +89,7 @@ class AdjuntoUsuarioController extends Controller {
 							$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
 				   			$attached->direccion_adjunto = $result->file_path;
 							$attached->nombre_adjunto = $file->getClientOriginalName();
+                            $attached->fecha_adjunto = date('Y-m-d H:i:s');
 				   			$attached->save();
 						}
 					}
