@@ -231,6 +231,7 @@
 
 					        <div class="slick-slider-content">
 								<div class="slider-content paragraph-hpadding-both mobile-only-text-center small-only-text-center">
+                                    <h2>Dinamiza</h2>
 									<h1 class="slick-title-1">Conectamos el ecosistema empresarial caleño, activamos el desarrollo económico local</h1>
                                     <a href="{{ URL::route('register') }}" class="button large sky-blue radius terpel-vote-button">Regístrate</a>
 								</div>
