@@ -179,7 +179,7 @@
                                     <a href="<%- Route.route('marketplace.compras.index') %>">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
                                 </li>
                                 <li class="<%- tab == 'mySales' ? 'active' : '' %>">
-                                    <a href="%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
+                                    <a href="<%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
                                 </li>
                                 <li class="<%- tab == 'myFavorites' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>

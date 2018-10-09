@@ -54425,11 +54425,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners, .slick-slider-dinamiza {
   position: relative;
   min-height: 80px; }
   /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before, .slick-slider-dinamiza:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -54461,14 +54461,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide, .slick-slider-dinamiza .wrap-img-slider, .slick-slider-dinamiza .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list, .slick-slider-dinamiza .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -54476,13 +54476,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before, .slick-slider-dinamiza.slick-initialized:before {
     content: none; }
   /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide, .slick-slider-dinamiza.slick-initialized .wrap-img-slider, .slick-slider-dinamiza.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list, .slick-slider-dinamiza.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
@@ -67472,123 +67472,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
             opacity: 1; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
-#wrapper-land.wrapper-sena #header-land {
-  background-color: #FFFFFF; }
-  /* line 7, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
-  #wrapper-land.wrapper-sena #header-land #nav-header .top-bar-section .icon-search {
-    color: #0bb2ad; }
-  /* line 18, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
-  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .singin-buttons-top-menu > li:first-child > a {
-    color: #0bb2ad; }
-  /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
-  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu > li .has-icon-help > span i {
-    color: #0bb2ad; }
-  /* line 36, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
-  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .menu-icon-custom .md-hamburger__layer {
-    background-color: #0bb2ad; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-#wrapper-land.wrapper-sena #sena-banner {
-  padding-bottom: 0; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-  #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
-    margin: 0;
-    position: relative;
-    height: 50rem;
-    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-banner-img.jpg") 50% 30%/cover no-repeat;
-    padding-top: 15.5rem; }
-    @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
-        padding-top: 13.75rem; } }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .fondo-emprender-logo {
-      margin-bottom: 1.25rem; }
-    /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-      font-size: 2.375rem;
-      padding-bottom: 2.8125rem;
-      margin-bottom: 2.8125rem;
-      position: relative;
-      font-weight: 700; }
-      /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1:after {
-        background-color: #0bb2ad;
-        content: "";
-        display: block;
-        height: 4px;
-        position: absolute;
-        left: 50%;
-        margin-left: -25px;
-        width: 50px;
-        bottom: 0; }
-      @media only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 3rem;
-          line-height: 1.1;
-          margin-bottom: 27px; } }
-      @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 2rem; } }
-      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 2.5rem;
-          line-height: 1.2;
-          padding-bottom: 2.8125rem; } }
-    /* line 57, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
-      font-weight: 300;
-      margin-bottom: 1.25rem; }
-    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 64, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
-        font-size: 1.125rem; } }
-  /* line 71, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-  #wrapper-land.wrapper-sena #sena-banner .content-banner {
-    margin-top: -6.375rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-#wrapper-land.wrapper-sena #main-land #sena-about {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center;
-  padding: 5rem 0; }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about {
-      padding: 3.125rem 0; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about {
-      padding: 1.875rem 0; } }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-  #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
-    margin-top: 0.625rem; }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
-      margin-top: 0; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
-      margin-top: 0.625rem; } }
-  /* line 31, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-  #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
-    margin-bottom: 0.625rem;
-    color: #0bb2ad; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
-#wrapper-land.wrapper-sena #main-land #news-land {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-news-bg.jpg") no-repeat center; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
-  #wrapper-land.wrapper-sena #main-land #news-land .title-section-land {
-    color: #FFFFFF; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-programs-land.scss */
-#wrapper-land.wrapper-sena #main-land #programs-land {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center; }
-
 /* line 2, ../../resources/assets/sass/landing/layout/sections/copo-emprendimiento/_copo-emprendimiento-header.scss */
 #wrapper-land.wrapper-copo #copo-emprendimiento-header-land {
   *zoom: 1;
@@ -69983,6 +69866,309 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .copyright-social-footer ul.list-social-footer > li a:hover {
             filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
             opacity: 1; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+#wrapper-land.wrapper-sena #header-land {
+  background-color: #FFFFFF; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+  #wrapper-land.wrapper-sena #header-land #nav-header .top-bar-section .icon-search {
+    color: #0bb2ad; }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .singin-buttons-top-menu > li:first-child > a {
+    color: #0bb2ad; }
+  /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu > li .has-icon-help > span i {
+    color: #0bb2ad; }
+  /* line 36, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+  #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .menu-icon-custom .md-hamburger__layer {
+    background-color: #0bb2ad; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+#wrapper-land.wrapper-sena #sena-banner {
+  padding-bottom: 0; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
+    margin: 0;
+    position: relative;
+    height: 50rem;
+    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-banner-img.jpg") 50% 30%/cover no-repeat;
+    padding-top: 15.5rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em) {
+      /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
+        padding-top: 13.75rem; } }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .fondo-emprender-logo {
+      margin-bottom: 1.25rem; }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
+      font-size: 2.375rem;
+      padding-bottom: 2.8125rem;
+      margin-bottom: 2.8125rem;
+      position: relative;
+      font-weight: 700; }
+      /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1:after {
+        background-color: #0bb2ad;
+        content: "";
+        display: block;
+        height: 4px;
+        position: absolute;
+        left: 50%;
+        margin-left: -25px;
+        width: 50px;
+        bottom: 0; }
+      @media only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
+          font-size: 3rem;
+          line-height: 1.1;
+          margin-bottom: 27px; } }
+      @media only screen and (min-width: 0em) and (max-width: 30em) {
+        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
+          font-size: 2rem; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
+          font-size: 2.5rem;
+          line-height: 1.2;
+          padding-bottom: 2.8125rem; } }
+    /* line 57, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
+      font-weight: 300;
+      margin-bottom: 1.25rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 64, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
+        font-size: 1.125rem; } }
+  /* line 71, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .content-banner {
+    margin-top: -6.375rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+#wrapper-land.wrapper-sena #main-land #sena-about {
+  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center;
+  padding: 5rem 0; }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about {
+      padding: 3.125rem 0; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about {
+      padding: 1.875rem 0; } }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
+    margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
+      margin-top: 0; }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
+      margin-top: 0.625rem; } }
+  /* line 31, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
+    margin-bottom: 0.625rem;
+    color: #0bb2ad; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
+#wrapper-land.wrapper-sena #main-land #news-land {
+  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-news-bg.jpg") no-repeat center; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
+  #wrapper-land.wrapper-sena #main-land #news-land .title-section-land {
+    color: #FFFFFF; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-programs-land.scss */
+#wrapper-land.wrapper-sena #main-land #programs-land {
+  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+#wrapper-land.wrapper-dinamiza #dinamiza-slider {
+  height: 650px; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img {
+    height: 100%;
+    width: auto;
+    min-height: 650px;
+    min-width: 1920px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img.img-480x650-mobile {
+      display: none;
+      min-width: 640px; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 21, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img.img-480x650-mobile {
+          display: inline-block; } }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img.img-1920x650-large {
+      display: none;
+      min-width: 1920px; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img.img-1920x650-large {
+          display: inline-block; } }
+  /* line 40, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza {
+    height: 100%;
+    margin: 0; }
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list {
+      height: 100%; }
+      /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list .slick-track {
+        height: 100%; }
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .wrap-img-slider {
+      height: 100%; }
+    /* line 56, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content {
+      padding-top: 4rem; }
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
+        padding-top: 5rem; }
+        @media only screen and (min-width: 0em) and (max-width: 30em) {
+          /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
+            padding-top: 4.375rem; } }
+        @media only screen and (min-width: 75.0625em) {
+          /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
+            padding-top: 9.375rem; } }
+        /* line 70, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .dinamiza-vote-button {
+          padding: 0.1875rem 3.125rem; }
+        /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
+          font-size: 1.5rem;
+          line-height: 1.1;
+          color: #727272;
+          margin-bottom: 2.5rem; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 1.3125rem; } }
+          @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 1.3125rem;
+              line-height: 1.2; } }
+          @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 1.6875rem;
+              line-height: 1.2; } }
+          @media only screen and (min-width: 75.0625em) {
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 2rem; } }
+
+/* line 4, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-title {
+  color: #555555;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  position: relative; }
+  /* line 12, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-title:after {
+    position: absolute;
+    content: '';
+    height: 2px;
+    background-color: #EEEEEE;
+    width: 50px;
+    bottom: 0;
+    left: 0; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 4, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-title {
+      font-size: 1.5rem; } }
+  /* line 26, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-title > span {
+    font-size: 1.25rem;
+    color: #888888; }
+/* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-head-text {
+  color: #999999;
+  font-size: 0.9375rem;
+  margin-bottom: 1.25rem; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .tools-head-text {
+      font-size: 0.875rem; } }
+/* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #who-we-are {
+  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-who-we-are.jpg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 505px;
+  padding: 1.25rem 0 10.9375rem;
+  position: relative; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #who-we-are {
+      padding: 1.875rem 0 0;
+      background-position: -188px 35px;
+      background-size: 63%; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #who-we-are {
+      padding: 1.25rem 0;
+      background-position: -70px 20px;
+      background-size: 46%; } }
+  @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #who-we-are {
+      padding: 3.125rem 0 6.25rem;
+      background-position: left 50px;
+      background-size: 48%; } }
+  @media only screen and (min-width: 1440px) {
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #who-we-are {
+      padding: 3.75rem 0 6.25rem;
+      background-position: left 50px;
+      background-size: 48%; } }
+/* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #what-we-do {
+  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-what-we-do.jpg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 500px;
+  padding: 1.25rem 0 10.9375rem;
+  position: relative; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #what-we-do {
+      padding: 1.875rem 0 0;
+      background-position: 166% 30px;
+      background-size: 63%; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #what-we-do {
+      padding: 1.25rem 0;
+      background-position: 160% 20px;
+      background-size: 63%; } }
+  @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #what-we-do {
+      padding: 3.125rem 0 5rem;
+      background-position: right 50px;
+      background-size: 48%; } }
+  @media only screen and (min-width: 1440px) {
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about #what-we-do {
+      padding: 3.75rem 0 6.25rem;
+      background-position: right 50px;
+      background-size: 48%; } }
 
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
@@ -79376,29 +79562,6 @@ ul.drop-opt-create, ul.drop-opt-md {
       #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial {
         padding: 2.5rem 0; } }
 
-/* line 1, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
-#wrapper-land.wrapper-sena {
-  /**
-  * =========================
-  * General styles
-  * =========================
-  */
-  /**
-  * =========================
-  * Structure styles
-  * =========================
-  */ }
-  /* line 18, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
-  #wrapper-land.wrapper-sena .section-land .title-section-land {
-    font-weight: 300; }
-  /* line 26, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
-  #wrapper-land.wrapper-sena #main-land {
-    /**
-    * =========================
-    * Sections styles
-    * =========================
-    */ }
-
 /* line 1, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
 #wrapper-land.wrapper-copo {
   /**
@@ -79433,5 +79596,46 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 43, ../../resources/assets/sass/landing/themes/copo-emprendimiento/_copo-emprendimiento-main.scss */
   #wrapper-land.wrapper-copo #main-land .section-header-text {
     color: #727272; }
+
+/* line 1, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+#wrapper-land.wrapper-sena {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */ }
+  /* line 18, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena .section-land .title-section-land {
+    font-weight: 300; }
+  /* line 26, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena #main-land {
+    /**
+    * =========================
+    * Sections styles
+    * =========================
+    */ }
+
+/* line 1, ../../resources/assets/sass/landing/themes/dinamiza/_dinamiza-main.scss */
+#wrapper-land.wrapper-dinamiza {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Sections styles
+  * =========================
+  */ }
 
 /*# sourceMappingURL=landing.css.map */
