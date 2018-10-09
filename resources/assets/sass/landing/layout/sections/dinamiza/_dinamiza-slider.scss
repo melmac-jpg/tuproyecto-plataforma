@@ -1,0 +1,159 @@
+%dinamiza-slider {
+	#dinamiza-slider {
+		height: 650px;
+
+		// @media {} {
+
+		// }
+
+		.slider-img {
+			height: 100%;
+	    width: auto;
+	    min-height: 650px;
+	    min-width: 1920px;
+	    left: 50%;
+	    top: 50%;
+	    position: absolute;
+	    // margin-left: -960px;
+	    // margin-top: -540px;
+			@include translate(-50%, -50%);
+
+			&.img-480x650-mobile {
+				display: none;
+				min-width: 640px;
+
+				@media #{$mobile-only}, #{$small-only} {
+					display: inline-block;
+				}
+			}
+
+			&.img-1920x650-large {
+				display: none;
+				min-width: 1920px;
+
+				@media #{$tablet-up} {
+					display: inline-block;
+				}
+			}
+		}
+
+		.slick-slider-dinamiza {
+			height: 100%;
+			margin: 0;
+
+			.slick-list {
+				height: 100%;
+
+				.slick-track {
+					height: 100%;
+				}
+			}
+
+			.wrap-img-slider {
+				height: 100%;
+			}
+
+			.slick-slider-content {
+				padding-top: rem-calc(64);
+
+				.slider-content {
+					padding-top: rem-calc(80);
+
+          @media #{$mobile-only} {
+            padding-top: rem-calc(70);
+          }
+
+          @media #{$xlarge-up} {
+            padding-top: rem-calc(150);
+          }
+
+          .dinamiza-vote-button {
+            padding: rem-calc(3 50);
+          }
+
+					.slick-title-1 {
+						font-size: rem-calc(24);
+            line-height: 1.1;
+						color: $gray-deep;
+            margin-bottom: rem-calc(40);
+
+						@media #{$mobile-only}, #{$small-only} {
+							font-size: rem-calc(21);
+						}
+
+						@media #{$tablet-only} {
+							font-size: rem-calc(21);
+							line-height: 1.2;
+						}
+
+						@media #{$medium-only}, #{$large-only} {
+							font-size: rem-calc(27);
+							line-height: 1.2;
+						}
+
+						@media #{$xlarge-up} {
+							font-size: rem-calc(32);
+						}
+					}
+				}
+			}
+
+			// .slick-prev, .slick-next {
+			// 	width: 80px;
+    	// 	height: 80px;
+
+			// 	&:before {
+			// 		width: 30px;
+    	// 		height: 46px;
+			// 	}
+
+			// }
+
+			// .slick-prev {
+			// 	left: 25px;
+
+			// 	&:before {
+			// 		content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/dinamiza/disenaelcambio-2018/slider/dinamiza-slider-arrow-left.png');
+			// 	}
+			// }
+
+			// .slick-next {
+			// 	right: 25px;
+
+			// 	&:before {
+			// 		content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/dinamiza/disenaelcambio-2018/slider/dinamiza-slider-arrow-right.png');
+			// 	}
+			// }
+
+			// .slick-dots {
+			// 	bottom: 70px;
+
+			// 	li {
+			// 		width: 8px;
+			// 		height: 8px;
+			// 		margin-right: rem-calc(8);
+
+			// 		button {
+		  // 			border-radius: 7px;
+		  // 			background-color: rgba($gray-deep, 0.3);
+		  // 			border: 2px solid rgba($white, 0.4);
+
+		  // 			width: 6px;
+		  // 			height: 6px;
+
+		  // 			&:before {
+		  // 				content: none;
+		  // 			}
+			// 		}
+
+			// 		&.slick-active {
+			// 			button {
+			// 				background-color: $gray-deep;
+			// 				border: 2px solid $white;
+			// 			}
+			// 		}
+			// 	}
+			// }
+		}
+	}
+}

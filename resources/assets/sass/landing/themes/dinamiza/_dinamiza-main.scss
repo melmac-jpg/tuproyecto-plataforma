@@ -18,9 +18,8 @@
 	* Structure styles
 	* =========================
 	*/
-	// @extend %terpel-header !optional;
-	// @extend %terpel-banner !optional;
-	// @extend %terpel-slider !optional;
+	@extend %dinamiza-header !optional;
+	@extend %dinamiza-slider !optional;
 
 
 	/**
@@ -43,17 +42,8 @@
 		}
 	}
 
-	// @extend %terpel-about-designforchange !optional;
-	// @extend %terpel-designforchange-program !optional;
-	// @extend %terpel-stages-design-for-change !optional;
-	// @extend %terpel-successful-projects !optional;
-	// @extend %terpel-designforchange-faq !optional;
-	// @extend %terpel-stats-numbers !optional;
-	// @extend %terpel-dfc-objective !optional;
 
-	// #{$main-land} {
-	// 	@extend %terpel-institution-register !optional;
-	// 	@extend %terpel-entrepreneurship !optional;
-	// 	@extend %terpel-institution-description !optional;
-	// }
+	#{$main-land} {
+		@extend %dinamiza-about !optional;
+	}
 }
