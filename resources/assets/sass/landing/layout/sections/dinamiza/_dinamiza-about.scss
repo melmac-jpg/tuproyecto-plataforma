@@ -65,14 +65,14 @@
 			}
 
 			@media #{$xlarge-only} {
-				padding: rem-calc(50 0 100);
-				background-position: left 50px;
+				padding: rem-calc(80 0 100);
+				background-position: left 80px;
 				background-size: 48%;
 			}
 
 			@media only screen and (min-width: 1440px) {
-				padding: rem-calc(60 0 100);
-				background-position: left 50px;
+				padding: rem-calc(100 0 100);
+				background-position: left 100px;
 				background-size: 48%;
 			}
 		}

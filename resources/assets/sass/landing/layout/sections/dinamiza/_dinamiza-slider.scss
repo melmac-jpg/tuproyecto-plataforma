@@ -1,6 +1,6 @@
 %dinamiza-slider {
 	#dinamiza-slider {
-		height: 650px;
+		height: 760px;
 
 		// @media {} {
 
@@ -9,7 +9,7 @@
 		.slider-img {
 			height: 100%;
 	    width: auto;
-	    min-height: 650px;
+	    min-height: 760px;
 	    min-width: 1920px;
 	    left: 50%;
 	    top: 50%;
@@ -54,17 +54,19 @@
 			}
 
 			.slick-slider-content {
-				padding-top: rem-calc(64);
+				padding-top: rem-calc(180);
 
 				.slider-content {
-					padding-top: rem-calc(80);
+					padding: rem-calc(40);
+					background-color: rgba($black, 0.5);
+					position: relative;
 
           @media #{$mobile-only} {
             padding-top: rem-calc(70);
           }
 
           @media #{$xlarge-up} {
-            padding-top: rem-calc(150);
+            // padding-top: rem-calc(150);
           }
 
           .dinamiza-vote-button {
@@ -74,7 +76,7 @@
 					.slick-title-1 {
 						font-size: rem-calc(24);
             line-height: 1.1;
-						color: $gray-deep;
+						color: $white;
             margin-bottom: rem-calc(40);
 
 						@media #{$mobile-only}, #{$small-only} {

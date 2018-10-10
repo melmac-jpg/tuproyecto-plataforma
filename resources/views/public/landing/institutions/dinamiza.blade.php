@@ -9,10 +9,6 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 		{{-- Header --}}
-		{{-- @include('public.landing.header') --}}
-
-
-
         <header id="header-land" class="fixed header">
             <div class="contain-top-bar sticky-top-menu">
                 <nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
@@ -220,25 +216,23 @@
 			<figure class="slick-slider-dinamiza">
 				<div class="wrap-img-slider">
 
-                    <img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/join-community-mobile.svg">
+                    <img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-mobile.jpg">
 
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica.jpg">					
 
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/join-community.svg">
-
-
-					<div class="row">
-						<div class="mobile-12 small-8 medium-6 columns">
-
-					        <div class="slick-slider-content">
-								<div class="slider-content paragraph-hpadding-both mobile-only-text-center small-only-text-center">
-                                    <h2>Dinamiza</h2>
-									<h1 class="slick-title-1">Conectamos el ecosistema empresarial caleño, activamos el desarrollo económico local</h1>
+                    <div class="slick-slider-content">
+                        <div class="slider-content mobile-only-text-center small-only-text-center">
+                            <div class="row collapse">
+                                <div class="mobile-12 small-8 medium-6 columns">
+                                    <h2 class="white-text">DINAMIZA</h2>
+                                    <h1 class="slick-title-1">CONECTAMOS EL ECOSISTEMA EMPRESARIAL CALEÑO, ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</h1>
                                     <a href="{{ URL::route('register') }}" class="button large sky-blue radius terpel-vote-button">Regístrate</a>
-								</div>
-							</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-						</div>
-					</div>
+					
 				</div>
 			</figure>
 		</section>
@@ -248,7 +242,7 @@
 
                 <div id="who-we-are">
                     <div class="row">
-                        <div class="mobile-12 small-7 small-offset-6 columns">
+                        <div class="mobile-12 small-7 small-offset-5 xlarge-6 xlarge-offset-6 columns">
                             <div class="diagnosis-content-box">
                                 <h4 class="tools-title">¿Quiénes somos?</h4>
                                 <p class="tools-head-text">Somos una plataforma colaborativa de la Alcaldía de Santiago de Cali que activa el desarrollo económico de la ciudad, mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking, generando conexiones de valor para el tejido empresarial y la comunidad del Municipio.</p>
