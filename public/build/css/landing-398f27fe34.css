@@ -70048,31 +70048,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
           #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
             padding-top: 4.375rem; } }
-        /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 68, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .dinamiza-vote-button {
           padding: 0.1875rem 3.125rem; }
-        /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
           font-size: 1.5rem;
           line-height: 1.1;
           color: #FFFFFF;
           margin-bottom: 2.5rem; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 1.3125rem; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 1.3125rem;
               line-height: 1.2; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-            /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 1.6875rem;
               line-height: 1.2; } }
           @media only screen and (min-width: 75.0625em) {
-            /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 2rem; } }
 

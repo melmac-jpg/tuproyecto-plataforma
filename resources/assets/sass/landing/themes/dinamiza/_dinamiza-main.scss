@@ -28,21 +28,6 @@
 	* =========================
 	*/
 
-	.section-land {
-		.title-section-land {
-			
-
-			@media #{$large-up} {
-				
-			}
-
-			@media #{$tablet-only} {
-			
-			}
-		}
-	}
-
-
 	#{$main-land} {
 		@extend %dinamiza-about !optional;
 	}

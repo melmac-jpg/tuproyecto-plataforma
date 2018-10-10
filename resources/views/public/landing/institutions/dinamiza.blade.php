@@ -208,18 +208,12 @@
         </header>
         {{-- Main menu options --}}
         @include('layout.mainmenu')
-
-
-
         <!-- slider -->
 		<section id="dinamiza-slider">
 			<figure class="slick-slider-dinamiza">
 				<div class="wrap-img-slider">
-
                     <img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-mobile.jpg">
-
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica.jpg">					
-
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica.jpg">				
                     <div class="slick-slider-content">
                         <div class="slider-content mobile-only-text-center small-only-text-center">
                             <div class="row collapse">
@@ -231,8 +225,6 @@
                             </div>
                         </div>
                     </div>
-
-					
 				</div>
 			</figure>
 		</section>

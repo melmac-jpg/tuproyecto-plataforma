@@ -21,7 +21,8 @@
 		"lord/laroute": "2.*",
 		"predis/predis": "^1.0",
 		"spatie/laravel-activitylog": "^2.7",
-		"zizaco/entrust": "5.2.x-dev"
+        "zizaco/entrust": "5.2.x-dev",
+        "jenssegers/mongodb": "^3.3"
 	},
 	"require-dev": {
 		"filp/whoops": "~2.0",
