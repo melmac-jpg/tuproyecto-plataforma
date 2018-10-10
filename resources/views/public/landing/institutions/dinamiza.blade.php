@@ -213,16 +213,12 @@
 			<figure class="slick-slider-dinamiza">
 				<div class="wrap-img-slider">
                     <img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-mobile.jpg">
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica.jpg">				
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-2.jpg">				
                     <div class="slick-slider-content">
-                        <div class="slider-content mobile-only-text-center small-only-text-center">
-                            <div class="row collapse">
-                                <div class="mobile-12 small-8 medium-6 columns">
-                                    <h2 class="white-text">DINAMIZA</h2>
-                                    <h1 class="slick-title-1">CONECTAMOS EL ECOSISTEMA EMPRESARIAL CALEÑO, ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</h1>
-                                    <a href="{{ URL::route('register') }}" class="button large sky-blue radius terpel-vote-button">Regístrate</a>
-                                </div>
-                            </div>
+                        <div class="slider-content">
+                            <h2 class="slick-title-1">DINAMIZA</h2>
+                            <h1 class="slick-title-2">CONECTAMOS EL <br><span>ECOSISTEMA EMPRESARIAL</span><br> CALEÑO Y ACTIVAMOS EL DESARROLLO <br>ECONÓMICO LOCAL</h1>
+                            <a href="{{ URL::route('register') }}" class="button large sky-blue radius terpel-vote-button">Regístrate</a>
                         </div>
                     </div>
 				</div>

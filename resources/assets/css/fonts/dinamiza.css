@@ -1,0 +1,10 @@
+// Frutiger Text Web font
+// ----------------------
+
+@font-face {
+  	font-family:'FrutigerLTStd-BlackCn';
+  	src: url('../../../build/css/fonts/FrutigerLTStd-BlackCn.eot') format('embedded-opentype'),
+	url('../../../build/css/fonts/FrutigerLTStd-BlackCn.woff') format('woff'),
+	url('../../../build/css/fonts/FrutigerLTStd-BlackCn.ttf')  format('truetype'),
+	url('../../../build/css/fonts/FrutigerLTStd-BlackCn.svg#svgFontName') format('svg');
+}

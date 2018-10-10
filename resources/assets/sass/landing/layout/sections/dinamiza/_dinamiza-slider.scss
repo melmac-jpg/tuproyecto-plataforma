@@ -51,15 +51,18 @@
 
 			.wrap-img-slider {
 				height: 100%;
+				@include filter-gradient($black, $black, horizontal); // IE6-9 fallback on horizontal gradient
+				@include background-image(linear-gradient(left bottom, rgba($black,1) 0%,rgba($black,0) 100%));
+				position: relative;
 			}
 
 			.slick-slider-content {
-				padding-top: rem-calc(180);
+				padding-top: rem-calc(110);
 
 				.slider-content {
 					padding: rem-calc(40);
-					background-color: rgba($black, 0.5);
 					position: relative;
+					text-align: center;
 
           @media #{$mobile-only} {
             padding-top: rem-calc(70);
@@ -70,27 +73,79 @@
           }
 
 					.slick-title-1 {
-						font-size: rem-calc(24);
-            line-height: 1.1;
+						color: $white;
+						display: inline-block;
+						padding: rem-calc(1 11);
+						border: 2px solid $white;
+						margin-bottom: rem-calc(30);
+						@include border-radius(14px);
+						font-size: rem-calc(38);
+
+						@media #{$tablet-up} {
+							font-size: rem-calc(64);
+							margin-bottom: rem-calc(60);
+						}
+					}
+
+					.slick-title-2 {
+						font-size: rem-calc(28);
 						color: $white;
             margin-bottom: rem-calc(40);
+						line-height: 1.1;
+						font-family: "FrutigerLTStd-BlackCn";
+
+						> span {
+							display: inline-block;
+							padding: rem-calc(9 11 0);
+							background-color: #ffe600;
+							text-shadow: 2px 2px 0px rgba($steel, 1);
+							font-size: rem-calc(30);
+							margin-bottom: rem-calc(8);
+						}
 
 						@media #{$mobile-only}, #{$small-only} {
 							font-size: rem-calc(21);
+
+							> span {
+								font-size: rem-calc(24);
+							}
 						}
 
 						@media #{$tablet-only} {
 							font-size: rem-calc(21);
 							line-height: 1.2;
+							text-align: left;
+
+							> span {
+								font-size: rem-calc(36);
+							}
 						}
 
 						@media #{$medium-only}, #{$large-only} {
-							font-size: rem-calc(27);
+							font-size: rem-calc(34);
 							line-height: 1.2;
+							text-align: left;
+
+							> span {
+								font-size: rem-calc(44);
+							}
 						}
 
 						@media #{$xlarge-up} {
-							font-size: rem-calc(32);
+							font-size: rem-calc(42);
+							text-align: left;
+							margin-bottom: rem-calc(90);
+
+							> span {
+								font-size: rem-calc(46);
+							}
+						}
+					}
+
+					> a.button {
+						@media #{$tablet-up} {
+							padding: 20px 110px;
+							font-size: rem-calc(25);
 						}
 					}
 				}
