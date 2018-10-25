@@ -1800,7 +1800,9 @@
 					</div>
 				</div>
 			</div>
-		</script>
+        </script>
+        
+        {{-- Render tempalte item agreement sale activity --}}
 		<script type="text/template" id="item-agreement-sale-activity-tpl">
 			<td><%- desc_actividad_acuerdo %></td>
 			<td>
