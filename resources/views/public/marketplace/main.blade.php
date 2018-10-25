@@ -117,11 +117,11 @@
 		{{-- Top marketplace header --}}
 
 		<!-- module navigation -->
-		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+		<div id="marketplace-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
 			<div class="row">
 				<div class="small-12 columns">
                     <div class="tabs-container">
-                        <ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <ul id="marketplace-tabs-navs" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
                             <li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
                                 <a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace" clas="">Catálogo</a>
                             </li>
@@ -179,7 +179,7 @@
                                     <a href="<%- Route.route('marketplace.compras.index') %>">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
                                 </li>
                                 <li class="<%- tab == 'mySales' ? 'active' : '' %>">
-                                    <a href="%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
+                                    <a href="<%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
                                 </li>
                                 <li class="<%- tab == 'myFavorites' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>

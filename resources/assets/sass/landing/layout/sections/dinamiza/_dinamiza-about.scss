@@ -1,0 +1,118 @@
+%dinamiza-about {
+	#dinamiza-about {
+
+		.tools-title {
+			color: $charcoal;
+			font-size: rem-calc(32);
+			font-weight: 700;
+			margin-bottom: 20px;
+			padding-bottom: 20px;
+			position: relative;
+
+			&:after {
+				position: absolute;
+	      content: '';
+	      height: 2px;
+	      background-color: $smoke;
+	      width: 50px;
+	      bottom: 0;
+				left: 0;
+			}
+
+			@media #{$tablet-only}, #{$medium-only} {
+				font-size: rem-calc(24);
+			}
+
+			> span {
+				font-size: rem-calc(20);
+				color: $jumbo;
+			}
+		}
+
+		.tools-head-text {
+			color: $aluminum;
+			font-size: rem-calc(15);
+			margin-bottom: rem-calc(20);
+
+			@media #{$tablet-only}, #{$medium-only} {
+				font-size: rem-calc(14);
+			}
+		}
+
+		// * * * * * * * * * * * * *
+		//	who-we-are
+		//	--------------
+		//	--------------
+		// * * * * * * * * * * * * *
+		#who-we-are {
+			background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-who-we-are.jpg');
+			background-repeat: no-repeat;
+			background-position: center bottom;
+    	background-size: 505px;
+			padding: rem-calc(20 0 175);
+			position: relative;
+
+			@media #{$tablet-only} {
+				padding: rem-calc(30 0 0);
+				background-position: -188px 35px;
+    		background-size: 63%;    		
+			}
+
+			@media #{$medium-only}, #{$large-only} {
+				padding: rem-calc(20 0);
+				background-position: -70px 20px;
+				background-size: 46%;				
+			}
+
+			@media #{$xlarge-only} {
+				padding: rem-calc(80 0 100);
+				background-position: left 80px;
+				background-size: 48%;
+			}
+
+			@media only screen and (min-width: 1440px) {
+				padding: rem-calc(100 0 100);
+				background-position: left 100px;
+				background-size: 48%;
+			}
+		}
+
+		// * * * * * * * * * * * * *
+		//	what-we-do
+		//	-----------
+		//	-----------
+		// * * * * * * * * * * * * *
+		#what-we-do {
+			background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-what-we-do.jpg');
+			background-repeat: no-repeat;
+			background-position: center bottom;
+			background-size: 500px;
+			padding: rem-calc(20 0 175);
+			position: relative;
+
+			@media #{$tablet-only} {
+				padding: rem-calc(30 0 0);
+				background-position: 166% 30px;
+				background-size: 63%;
+			}
+
+			@media #{$medium-only}, #{$large-only} {
+				padding: rem-calc(20 0);
+				background-position: 160% 20px;
+				background-size: 63%;
+			}
+
+			@media #{$xlarge-only} {
+				padding: rem-calc(50 0 80);
+				background-position: right 50px;
+				background-size: 48%;
+			}
+
+			@media only screen and (min-width: 1440px) {
+				padding: rem-calc(60 0 100);
+				background-position: right 50px;
+				background-size: 48%;
+			}
+		}
+	}
+}

@@ -6,7 +6,7 @@
 			<div class="small-12 tablet-4 columns">
 				<div class="registration-process-border">
 					<div class="reg-process-info-box">
-						<small class="reg-process-info-steps">PASO 1 DE {{ !in_array(App\RegistroSesion::getInstitution(), [51]) ? '4' : '2' }}</small>
+						<small class="reg-process-info-steps">PASO 1 DE {{ App\RegistroSesion::institution()->pasos_complementarios_registro ? '4' : '2' }}</small>
 						<h5 class="reg-process-info-title">Confirma tu dirección de correo electrónico</h5>
 					</div>
 				</div>

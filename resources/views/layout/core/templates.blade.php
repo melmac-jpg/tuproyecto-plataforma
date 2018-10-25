@@ -707,7 +707,6 @@
 					<div class="row">
 						<div class="mobile-12 columns">
                             <div class="text-right">              
-                                <a href="#" class="close-reveal-modal button secondary white radius xsmall">Cancelar</a>
                                 {!! Form::submit('Solicitar', array('class' => 'button xsmall sky-blue radius')) !!}
 			                </div>
 			            </div>

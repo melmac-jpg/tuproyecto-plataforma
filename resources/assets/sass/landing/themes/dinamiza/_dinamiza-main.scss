@@ -1,0 +1,34 @@
+#{$wrapper-land}.wrapper-dinamiza {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+	// #news-land {
+	// 	#title-section {
+	// 		text-align: center;
+	// 	}
+	// }
+	// Paddings
+
+
+	/**
+	* =========================
+	* Structure styles
+	* =========================
+	*/
+	@extend %dinamiza-header !optional;
+	@extend %dinamiza-slider !optional;
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+
+	#{$main-land} {
+		@extend %dinamiza-about !optional;
+	}
+}

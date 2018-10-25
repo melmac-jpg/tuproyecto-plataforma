@@ -16,7 +16,7 @@
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-content-tpl">
         <!-- module navigation -->
-        <div id="project-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+        <div id="project-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
@@ -29,7 +29,7 @@
 
                         @if( Auth::check() )
                             <li class="tab-title has-dropdown tab-more" data-options role="navigation">
-                                <a href="" data-dropdown="drop-desk-nav"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+                                <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                 <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                     <li>
                                         <a href="{{ route('proyecto.create') }}" class="mdi mdi-plus drop-icon-left">Crear proyecto</a>

@@ -36,7 +36,7 @@
 		<div id="learn-content-main">
 
             <!-- module navigation -->
-            <div id="learn-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+            <div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
                 <div class="row">
                     <div class="small-12 columns">
                         <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">

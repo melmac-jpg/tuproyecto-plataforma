@@ -55,7 +55,9 @@ class Institucion extends Model {
 		}elseif (strpos(Request::getHost(), 'demo') !== false) {
 			return 'demo';
 		}elseif (strpos(Request::getHost(), 'emprendimientometropol') !== false) {
-			return 'creame';
+            return 'creame';
+        }elseif (strpos(Request::getHost(), 'dinamiza') !== false) {
+            return 'dinamiza';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}
