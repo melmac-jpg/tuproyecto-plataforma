@@ -209,18 +209,40 @@
         {{-- Main menu options --}}
         @include('layout.mainmenu')
         <!-- slider -->
-		<section id="dinamiza-slider">
+
+        <section id="dinamiza-slider">
 			<figure class="slick-slider-dinamiza">
 				<div class="wrap-img-slider">
-                    <img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-mobile.jpg">
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/cali-panoramica-2.jpg">				
-                    <div class="slick-slider-content">
-                        <div class="slider-content">
-                            <h2 class="slick-title-1">DINAMIZA</h2>
-                            <h1 class="slick-title-2">CONECTAMOS EL <br><span>ECOSISTEMA EMPRESARIAL</span><br> CALEÑO Y ACTIVAMOS EL DESARROLLO <br>ECONÓMICO LOCAL</h1>
-                            <a href="{{ URL::route('register') }}" class="button large sky-blue radius terpel-vote-button">Regístrate</a>
-                        </div>
-                    </div>
+					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-night.jpg" alt="">
+					<div class="slick-slider-content">
+						<div class="row align-middle">
+							<div class="small-12 columns small-centered">
+								<div class="slider-content text-center">
+                                    <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
+									<H5 class="slick-title-1 paragraph-hpadding-both text-overflow-center">CONECTAMOS EL ECOSISTEMA EMPRESARIAL</H5>
+
+                                    <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+                <div class="wrap-img-slider">
+					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-day.jpg" alt="">
+					<div class="slick-slider-content">
+						<div class="row align-middle">
+							<div class="small-12 columns small-centered">
+								<div class="slider-content text-center">
+                                    <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
+									<H5 class="slick-title-1 paragraph-hpadding-both text-overflow-center">ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</H5>
+
+                                    <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
+								</div>
+
+							</div>
+						</div>
+					</div>
 				</div>
 			</figure>
 		</section>
@@ -251,6 +273,7 @@
                 </div>
              </section>
         </div>
+
 
 
         {{-- Footer --}}
