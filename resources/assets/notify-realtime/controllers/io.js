@@ -43,7 +43,7 @@ function getUserFromHS(hs, callback) {
 	// console.log( 'handshake::', hs );
 	if(hs && hs.session && hs.session.user) {
 		User.findById(hs.session.user, callback);
-	} else {
+	} else {    
 		callback(true, null);
 	}
 }
@@ -87,10 +87,7 @@ export default function (io, sessionStore) {
 	// Listen message broadcast
 	// ------------------------
 	redis.on('message', (channel, message) => {
-		// console.log('Message Recieved: ' + message);
-
 		message = JSON.parse(message);
-		console.log( 'broadcast:: channel: %s, Event: %s', channel, message.event );
 
 		// Streams of channel
 		const toChannel = {
@@ -116,9 +113,10 @@ export default function (io, sessionStore) {
 								url: savedNotify.type == tpStates.typeNotify['friendship'] ? urlNotify[savedNotify.type](notify.deliveredBy.nickname)
 										: ( typeof urlNotify[savedNotify.type] == 'function' ? urlNotify[savedNotify.type](savedNotify.url)
 											: urlNotify['default'](savedNotify.url) )
-							};
-
-                            if( Array.isArray(savedNotify.receivedBy) ) {
+                            };
+                            
+                            if( Array.isArray(savedNotify.receivedBy) && !_.isEmpty(savedNotify.receivedBy) ) {
+                            
                                 // Emit notifications for every participants
                                 savedNotify.receivedBy.forEach(user => {
                                     const client =  notifyio.to(host).connected[ioUsers[user.cod]];
@@ -130,8 +128,22 @@ export default function (io, sessionStore) {
                                         refreshNotifications(user, client);
                                     }
                                 });
+                            }else if (savedNotify.isGlobal) {
+
+                                _.each(ioUsers, function(value, user){
+                                    const client =  notifyio.to(host).connected[value];
+
+                                    if( client ) {
+                                        client.emit(`${channel}:${message.event}`, paramNotify);
+
+                                        // refresh notification results
+                                        refreshNotifications(user, client);
+                                    }
+
+                                });
 
                             }else {
+                            
                                 // Emit notification
                                 const client = notifyio.to(host).connected[ioUsers[notify.receivedBy]];
                                 if( client ) {
@@ -218,19 +230,19 @@ export default function (io, sessionStore) {
 
 			ioUsers[addUser.id] = socket.id;
 
-            // console.log( 'connected users::', ioUsers, socket.handshake );            
-			// console.log( 'socket.cookies::', cookies);
-
             // assign institution id to session object from the cookies
 			if(socket.handshake.session) {
 				socket.handshake.session['inst_id'] = cookies._inst_id;
-			}
+            }
+            
+            // console.log( 'ioUsers: ', ioUsers, ' -socket.handshake: ', socket.handshake );            
+			// console.log( 'socket.cookies::', cookies);
 
 			// Add user id to the session handshake io
 			User.findOne({ cod: addUser.id }, (err, user) => {
 				if(err) { console.error('Error checking user::', err); }
 
-				if(user) {
+				if(user) {                
 					if(socket.handshake.session) {
 						socket.handshake.session['user'] = user.id;
 						socket.handshake.session.save( err => {

@@ -123853,7 +123853,7 @@ var FormatOptions = [
 },{}],500:[function(require,module,exports){
 module.exports={
     "NODE_ENV": "development",
-    "TEST": false,
+    "TEST": false, 
     "port": 3001,
     "host": "http://localhost",
     "db": {
@@ -123907,6 +123907,7 @@ module.exports={
         }
     ]
 }
+
 },{}],501:[function(require,module,exports){
 (function (process){
 'use strict';
