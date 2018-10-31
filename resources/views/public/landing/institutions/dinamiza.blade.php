@@ -216,7 +216,7 @@
 					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-night.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
-							<div class="small-12 large-11 xlarge-10 columns small-centered">
+							<div class="small-12 large-11 xlarge-12 columns mobile-centered">
 								<div class="slider-content text-center">
                                     <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
 									<H5 class="slick-title-1 paragraph-hpadding-both">CONECTAMOS EL ECOSISTEMA EMPRESARIAL</H5>
@@ -230,7 +230,7 @@
 					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-day.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
-							<div class="small-12 large-11 xlarge-10 columns small-centered">
+							<div class="small-12 large-11 xlarge-12 columns mobile-centered">
 								<div class="slider-content text-center">
                                     <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
 									<H5 class="slick-title-1 paragraph-hpadding-both">ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</H5>

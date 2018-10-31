@@ -51,7 +51,7 @@ class ResetPasswordController extends Controller
         return [
             'token' => 'required',
             'correo_electronico' => 'required|email',
-            'password' => 'required|confirmed|min:4',
+            'password' => 'required|confirmed|min:4'        
         ];
     }
 

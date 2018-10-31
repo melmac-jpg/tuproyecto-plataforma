@@ -219,7 +219,7 @@ Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
 
-	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'micontenido');
 	Route::get('{proyecto}', ['as' => 'proyecto', 'uses' => 'ProyectoController@showUrl']);
 
 	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
