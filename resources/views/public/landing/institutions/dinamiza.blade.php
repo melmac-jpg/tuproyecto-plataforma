@@ -216,14 +216,12 @@
 					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-night.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
-							<div class="small-12 columns small-centered">
+							<div class="small-12 large-11 xlarge-10 columns small-centered">
 								<div class="slider-content text-center">
                                     <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
-									<H5 class="slick-title-1 paragraph-hpadding-both text-overflow-center">CONECTAMOS EL ECOSISTEMA EMPRESARIAL</H5>
-
+									<H5 class="slick-title-1 paragraph-hpadding-both">CONECTAMOS EL ECOSISTEMA EMPRESARIAL</H5>
                                     <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
 								</div>
-
 							</div>
 						</div>
 					</div>
@@ -232,10 +230,10 @@
 					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-day.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
-							<div class="small-12 columns small-centered">
+							<div class="small-12 large-11 xlarge-10 columns small-centered">
 								<div class="slider-content text-center">
                                     <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-plataforma-logo.svg" alt="Dinamiza plataforma logo">
-									<H5 class="slick-title-1 paragraph-hpadding-both text-overflow-center">ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</H5>
+									<H5 class="slick-title-1 paragraph-hpadding-both">ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</H5>
 
                                     <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
 								</div>
@@ -250,28 +248,44 @@
         <div id="main-land" class="main-section">
             <section id="dinamiza-about">
 
-                <div id="who-we-are">
-                    <div class="row">
-                        <div class="mobile-12 small-7 small-offset-5 xlarge-6 xlarge-offset-6 columns">
-                            <div class="diagnosis-content-box">
-                                <h4 class="tools-title">¿Quiénes somos?</h4>
-                                <p class="tools-head-text">Somos una plataforma colaborativa de la Alcaldía de Santiago de Cali que activa el desarrollo económico de la ciudad, mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking, generando conexiones de valor para el tejido empresarial y la comunidad del Municipio.</p>
+                <div class="block-vpadding-both">
+
+                
+				<div class="about-rows block-vpadding-bottom">
+					<div class="row">
+						<div class="mobile-12 tablet-4 columns">
+                            <div class="about-img-box about-img-left">
+							    <img class="about-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/dinamiza-nosotros.png" alt="">
                             </div>
-                        </div>
-                    </div>
+						</div>
+						<div class="mobile-12 tablet-8 columns small-only-text-center mobile-only-text-center">
+							<div class="about-text-box">
+								<h3 class="title-small about-title">Nosotros</h3>
+								<p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa que activa el desarrollo económico de la ciudad, brindamos acceso a herramientas de desarrollo empresarial, laboral y de networkig generando conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="about-rows">
+					<div class="row">
+						<div class="mobile-12 tablet-4 tablet-push-8 columns">
+                            <div class="about-img-box about-img-right">
+                                <img class="about-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/dinamiza-proposito.png" alt="">
+                            </div>
+						</div>
+						<div class="mobile-12 tablet-8 tablet-pull-4 columns mobile-only-text-center small-only-text-center">
+							<div class="about-text-box">
+								<h3 class="title-small about-title tablet-text-right title-right">Nuestro propósito</h3>
+								<p class="text-paragraph-normal about-text about-text-right">Buscamos consolidar la comunidad empresarial caleña facilitando interacciones entre los diferentes actores económicos de la ciudad, promoviendo conexiones empresariales, laborales y comerciales que le generen valor al desarrollo económico del municipio.</p> <p class="text-paragraph-normal about-text about-text-right">Mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking buscamos que el empresario y emprendedor focalice sus esfuerzos en oportunidades de mejora, visibilizando y promoviendo sus productos y servicios con los demás actores del ecosistema empresarial local, logrando no solo generar ingresos y oportunidades, si no ampliar sus mercados y llegar a nuevos públicos..</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
                 </div>
 
-                <div id="what-we-do">
-                    <div class="row">
-                        <div class="mobile-12 small-6 tablet-7 xlarge-6 columns">
-                            <div class="marketplace-content-box">
-                                <h4 class="tools-title">¿Qué hacemos?</h4>
-                                <p class="tools-head-text">En Dinamiza buscamos consolidar la comunidad empresarial de la ciudad, bajo una plataforma colaborativa donde los diferentes actores puedan interactuar generando conexiones de valor entre ellos.</p><p class="tools-head-text">Nuestro propósito, es facilitar el acceso a herramientas de desarrollo empresarial, laboral y  de networking que conecte y fortalezca el ecosistema empresarial caleño brindando múltiples opciones de generación de ingresos y oportunidades para los empresarios del municipio.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-             </section>
+               
+            </section>
         </div>
 
 
