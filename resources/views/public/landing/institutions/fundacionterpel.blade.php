@@ -14,23 +14,21 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-banner-votaciones-1920x650.jpg" alt="">
-					<img class="slider-img img-1200x650-medium" src="	https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-banner-votaciones-1200x650.jpg" alt="">
-					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-banner-votaciones-480x650.jpg" alt="">
+					<img class="slider-img img-1920x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-1920x650.png" alt="">
+					<img class="slider-img img-980x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-980x650.png" alt="">
+					<img class="slider-img img-480x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-480x650.png" alt="">
 					<div class="slick-slider-content">
-						<div class="row">
-							<div class="tablet-8 columns small-centered">
-								<div class="slider-content text-center">
-                                    <img class="terpel-dfc-like" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-like.png" alt="">
-									<h2 class="slick-title-2">ES HORA DE VOTAR POR TU PROYECTO FAVORITO</h2>
-									<h1 class="slick-title-1 paragraph-hpadding-both">Busca y selecciona tu proyecto favorito, haz click en el botón <span>Me gusta</span>, completa la información y súmale tu voto.</h1>
-                                    <a href="https://disenaelcambio.fundacionterpel.org/proyecto?program=177" class="button large sky-blue radius terpel-vote-button">VOTA AQUÍ</a>
+						<div class="row align-middle">
+							<div class="small-8 tablet-6 columns small-centered">
+								<div class="slider-content">
+									<H1 class="slick-title-1 paragraph-hpadding-both">Hoy todos los niños tienen el derecho de graduarse con la <span>mentalidad</span></H1>
+									<h2 class="slick-title-2">"YO PUEDO"</h2>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				{{-- <div class="wrap-img-slider">
+				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
@@ -55,7 +53,7 @@
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
-				</div> --}}
+				</div>
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}
