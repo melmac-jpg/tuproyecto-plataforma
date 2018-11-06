@@ -250,7 +250,7 @@
 							@endif
 
 							{{-- content create seller --}}
-                            @if( Auth::check() && App\Institucion::hasPermission('create-products') && !Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
+                            @if( Auth::check() && App\Institucion::hasPermission('create-products') && !Auth::user()->hasRole(['seller']) )
                                 <div id="content-create-seller">
 									<div class="row">
 										<div class="small-12 columns">
