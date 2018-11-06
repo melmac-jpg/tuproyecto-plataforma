@@ -25,7 +25,7 @@ class ProductoController extends Controller {
         $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
         $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
 
-        $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
+        // $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
 
 	/**
