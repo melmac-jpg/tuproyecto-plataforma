@@ -165,7 +165,7 @@ class EventoController extends Controller {
 	 */
 	public function show(Request $request, $id)
 	{
-		// Filters
+        // Filters
 		switch ($request->has('type')) {
 		    case 'encrypt':
 				// Decrypt src-params
@@ -185,13 +185,11 @@ class EventoController extends Controller {
 		}
 
 		$eventDetail = Evento::buildEvent($event);
-
 		if ($request->ajax()) {
 			return response()->json($eventDetail);
 		}
 
 		$data['event'] = $eventDetail;
-
 		return view('public/calendar/main', $data);
 	}
 

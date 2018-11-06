@@ -304,7 +304,8 @@ class Institucion extends Model {
     */
     public static function hasPermission($permissionName)
     {
-        return Rol::hasPermission(RegistroSesion::getInstitution(), $permissionName);
+        $role = Rol::where('name', RegistroSesion::getInstitution())->first();
+        return $role->hasPermission($permissionName);
     }
 
 	/**
