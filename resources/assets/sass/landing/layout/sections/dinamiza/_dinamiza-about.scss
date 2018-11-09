@@ -1,117 +1,105 @@
 %dinamiza-about {
 	#dinamiza-about {
+		padding: rem-calc(40 0);
+		background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/dinamiza-about-bg.png') $white 50% 30%/cover no-repeat;
 
-		.tools-title {
-			color: $charcoal;
-			font-size: rem-calc(32);
-			font-weight: 700;
-			margin-bottom: 20px;
-			padding-bottom: 20px;
-			position: relative;
+		.about-img-box {
 
-			&:after {
-				position: absolute;
-	      content: '';
-	      height: 2px;
-	      background-color: $smoke;
-	      width: 50px;
-	      bottom: 0;
-				left: 0;
+			&.about-img-left {
+				text-align: center;
+
+				@media #{$tablet-up} {
+					text-align: right;
+				}
 			}
 
-			@media #{$tablet-only}, #{$medium-only} {
-				font-size: rem-calc(24);
+			&.about-img-right {
+				text-align: center;
+
+				@media #{$tablet-up} {
+					text-align: left;
+				}
 			}
 
-			> span {
+
+			.about-img {
+				@media #{$mobile-only}, #{$small-only} {
+					width: 160px;
+					margin-bottom: 30px;
+				}
+
+				@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+					width: 200px;
+				}
+			}
+		}
+
+		.about-text-box {
+
+			.about-title {
+				font-family: 'AkzidenzGroteskBQ-BdCnd';
+				font-size: rem-calc(42);
+				margin-bottom: rem-calc(23);
+				padding-bottom: rem-calc(23);
+				position: relative;
+				color: $charcoal;
+				letter-spacing: 1.6px;
+
+				@media #{$mobile-only}, #{$small-only} {
+					font-size: rem-calc(24);
+				}
+
+				@media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+					font-size: rem-calc(32);
+				}
+
+
+				&:after {
+					position: absolute;
+					content: '';
+					height: 2px;
+					background-color: $dinamiza-yellow-color;
+					width: 50px;
+					bottom: 0;
+
+					left: 50%;
+					margin-left: -25px;
+				}
+
+				@media #{$tablet-up} {
+					&:after {
+						left: 0;
+						margin-left: 0;
+					}
+
+					&.title-right {
+						&:after {
+							left: auto;
+							right: 0;
+						}
+					}	
+				}
+			}
+
+			.about-text {
+				font-weight: 300;
 				font-size: rem-calc(20);
-				color: $jumbo;
-			}
-		}
+				
+				@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+					font-size: rem-calc(16);
+				}
 
-		.tools-head-text {
-			color: $aluminum;
-			font-size: rem-calc(15);
-			margin-bottom: rem-calc(20);
+				@media #{$tablet-up} {
+					text-align: justify;
 
-			@media #{$tablet-only}, #{$medium-only} {
-				font-size: rem-calc(14);
-			}
-		}
+					&.about-text-left {
+						padding-right: rem-calc(30);
+					}
 
-		// * * * * * * * * * * * * *
-		//	who-we-are
-		//	--------------
-		//	--------------
-		// * * * * * * * * * * * * *
-		#who-we-are {
-			background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-who-we-are.jpg');
-			background-repeat: no-repeat;
-			background-position: center bottom;
-    	background-size: 505px;
-			padding: rem-calc(20 0 175);
-			position: relative;
-
-			@media #{$tablet-only} {
-				padding: rem-calc(30 0 0);
-				background-position: -188px 35px;
-    		background-size: 63%;    		
-			}
-
-			@media #{$medium-only}, #{$large-only} {
-				padding: rem-calc(20 0);
-				background-position: -70px 20px;
-				background-size: 46%;				
-			}
-
-			@media #{$xlarge-only} {
-				padding: rem-calc(80 0 100);
-				background-position: left 80px;
-				background-size: 48%;
-			}
-
-			@media only screen and (min-width: 1440px) {
-				padding: rem-calc(100 0 100);
-				background-position: left 100px;
-				background-size: 48%;
-			}
-		}
-
-		// * * * * * * * * * * * * *
-		//	what-we-do
-		//	-----------
-		//	-----------
-		// * * * * * * * * * * * * *
-		#what-we-do {
-			background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/alcaldia-cali-what-we-do.jpg');
-			background-repeat: no-repeat;
-			background-position: center bottom;
-			background-size: 500px;
-			padding: rem-calc(20 0 175);
-			position: relative;
-
-			@media #{$tablet-only} {
-				padding: rem-calc(30 0 0);
-				background-position: 166% 30px;
-				background-size: 63%;
-			}
-
-			@media #{$medium-only}, #{$large-only} {
-				padding: rem-calc(20 0);
-				background-position: 160% 20px;
-				background-size: 63%;
-			}
-
-			@media #{$xlarge-only} {
-				padding: rem-calc(50 0 80);
-				background-position: right 50px;
-				background-size: 48%;
-			}
-
-			@media only screen and (min-width: 1440px) {
-				padding: rem-calc(60 0 100);
-				background-position: right 50px;
-				background-size: 48%;
+					&.about-text-right {
+						padding-left: rem-calc(30);
+					}
+				}
 			}
 		}
 	}

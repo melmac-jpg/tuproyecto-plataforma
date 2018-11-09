@@ -381,6 +381,13 @@
   @import "landing/layout/sections/dinamiza/dinamiza-slider";
 	@import "landing/layout/sections/dinamiza/dinamiza-about";
 
+// sacudete
+	@import "landing/layout/sections/sacudete/sacudete-header";
+	@import "landing/layout/sections/sacudete/sacudete-banner";
+	@import "landing/layout/sections/sacudete/sacudete-about";
+	@import "landing/layout/sections/sacudete/sacudete-news-land";
+	@import "landing/layout/sections/sacudete/sacudete-programs-land";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -455,3 +462,6 @@
 
 	// dinamiza
 	@import "landing/themes/dinamiza/dinamiza-main";
+
+	// sacudete
+	@import "landing/themes/sacudete/sacudete-main";

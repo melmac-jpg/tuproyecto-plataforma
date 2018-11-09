@@ -144,15 +144,15 @@
                                     </li>
                                 @endif
 
-                                @if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
+                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
                                     <li class="tab-title has-dropdown tab-more" data-options role="navigation">
                                         <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                         <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                             <li>
-                                                <a href="<%- Route.route('marketplace.create') %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
                                             </li>
                                             <li>
-                                                <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -192,12 +192,12 @@
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
                                     </li>
                                 @endif
-                                @if( Auth::user()->ability('super-admin', 'create-products', ['module'  => '/marketplace']) )
+                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
                                     <li>
-                                        <a href="<%- Route.route('marketplace.create') %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
                                     </li>
                                     <li>
-                                        <a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                     </li>
                                 @endif
                             @endif
@@ -250,8 +250,8 @@
 							@endif
 
 							{{-- content create seller --}}
-							@if( Auth::check() && !Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
-								<div id="content-create-seller">
+                            @if( Auth::check() && App\Institucion::hasPermission('create-products') && !Auth::user()->hasRole(['seller']) )
+                                <div id="content-create-seller">
 									<div class="row">
 										<div class="small-12 columns">
 											<p class="text-md clean-bottom text-center">
