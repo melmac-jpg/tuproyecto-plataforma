@@ -780,23 +780,23 @@ elixir(function (mix) {
 		// -------------------------
 		if(!onlyLanding && !copiying) {
 			mix.compass("application.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production,
-				import_path: PATHS.sass['app'],
-				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
-				css: elixir.config.publicPath +'/css',
-				image: 'img',
-				font: 'build/css/fonts'
+				// sourcemap: ! elixir.config.production,
+				// import_path: PATHS.sass['app'],
+				// javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
+				// css: elixir.config.publicPath +'/css',
+				// image: 'img',
+				// font: 'build/css/fonts'
 			});
 		}
 
 		if(!onlyApplication && !copiying) {
 			mix.compass("landing.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production,
-				import_path: PATHS.sass['landing'],
-				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
-				css: elixir.config.publicPath +'/css',
-				image: 'img',
-				font: 'build/css/fonts'
+				// sourcemap: ! elixir.config.production,
+				// import_path: PATHS.sass['landing'],
+				// javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
+				// css: elixir.config.publicPath +'/css',
+				// image: 'img',
+				// font: 'build/css/fonts'
 			});
 		}
 
