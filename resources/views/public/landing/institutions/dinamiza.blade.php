@@ -209,11 +209,7 @@
         @include('layout.mainmenu')
         <!-- slider -->
         <section id="dinamiza-slider">
-            <div class="row">
-                <div class="small-12 columns">
-                    <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/dinamiza-logo.svg" alt="Dinamiza plataforma logo">
-                </div>
-             </div>
+            <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/dinamiza-logo.svg" alt="Dinamiza plataforma logo">
 			<figure class="slick-slider-dinamiza">
 				<div class="wrap-img-slider">
 					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/dinamiza-cali-night.jpg" alt="">

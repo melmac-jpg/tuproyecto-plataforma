@@ -4726,7 +4726,7 @@ var app = app || {};
                     cssEase: 'ease',
                     // fade: true,
                     arrows: false,
-                    adaptiveHeight: true,
+                    adaptiveHeight: false,
                     verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
