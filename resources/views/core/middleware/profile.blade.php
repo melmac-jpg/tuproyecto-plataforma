@@ -132,7 +132,7 @@
 
 
 						<div id="step-profile-professions">
-							{{-- Render image template--}}
+							{{-- Render template id="professions-profile-tpl" --}}
 						</div>
 
 						<div class="row">

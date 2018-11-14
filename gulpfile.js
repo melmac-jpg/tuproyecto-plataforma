@@ -801,25 +801,26 @@ elixir(function (mix) {
 		}
 
 		// Minify css
-	  // ----------
-	  if(!onlyApplication && !copiying) {
-		  mix.styles(PATHS.css['landing'],
-		  	elixir.config.publicPath +'/css/vendor-landing.min.css'
-		  )
-		}
-	  if(!onlyLanding && !copiying) {
-		  mix.styles(PATHS.css['app'],
-		  	elixir.config.publicPath +'/css/vendor.min.css'
-		  );
-		}
+        // ----------
+        if(!onlyApplication && !copiying) {
+            mix.styles(PATHS.css['landing'],
+                elixir.config.publicPath +'/css/vendor-landing.min.css'
+            )
+        }
+        
+        if(!onlyLanding && !copiying) {
+            mix.styles(PATHS.css['app'],
+                elixir.config.publicPath +'/css/vendor.min.css'
+            );
+        }
 
-	  // Copy files
-	  // ----------
-	  if(copiying || elixir.config.production) {
+        // Copy files
+        // ----------
+        if(copiying || elixir.config.production) {
 		 	for (var fileCopy in PATHS.copy) {
 		  	mix.copy( fileCopy, PATHS.copy[fileCopy] );
 		 	}
-	  }
+	    }
 	}
 
 	// Compile with browserify
@@ -848,25 +849,25 @@ elixir(function (mix) {
 	}
 
 	// Cache busting
-  // -------------
-  mix.version([
-  	'css/application.css',
-  	'css/vendor.min.css',
-  	'css/landing.css',
-  	'css/vendor-landing.min.css',
-  	'js/app.min.js',
-  	'js/landing.min.js',
-  	'js/vendor/vendor-landing.min.js',
-  	'js/vendor/vendor.min.js',
-  	'js/vendor/third-party.js',
-  	'js/bundle.js',
-  	'js/realtime.app.js',
-  	'js/component.js'
-  ]);
+    // -------------
+    mix.version([
+        'css/application.css',
+        'css/vendor.min.css',
+        'css/landing.css',
+        'css/vendor-landing.min.css',
+        'js/app.min.js',
+        'js/landing.min.js',
+        'js/vendor/vendor-landing.min.js',
+        'js/vendor/vendor.min.js',
+        'js/vendor/third-party.js',
+        'js/bundle.js',
+        'js/realtime.app.js',
+        'js/component.js'
+    ]);
 
-  // refresh automatically the browser
-  // --------------------------------
-  // mix.browserSync({
-  //     proxy: 'project.dev'
-  // });
+    // refresh automatically the browser
+    // --------------------------------
+    // mix.browserSync({
+    //     proxy: 'project.dev'
+    // });
 });

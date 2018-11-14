@@ -5,40 +5,6 @@
 	{{-- ------------------ Calendar Templates JS -------------------- --}}
 	{{-- Section calendar events --}}
 	<script type="text/template" id="calendar-events-tpl">
-        <!-- module navigation -->
-        <!--div id="calendar-submenu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
-            <div class="row">
-                <div class="small-12 columns">
-                    <ul id="calendar-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-                        <li class="tab-title">
-                            <a href="" title="" class="linkto-inst-color">Eventos</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div-->
-
-        <!-- module responsive navigation -->
-        <!--div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
-            <div class="row collapse">
-                <div class="small-12 columns">
-                    <dl class="sub-nav">
-                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Eventos<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
-                        <li class="">
-                            <a href="" title="">Eventos principal</a>
-                        </li>
-                        @if( Auth::check() )                                    
-                            <li>
-                                <a href=""><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear evento</a>
-                            </li>
-                        @endif
-                        </ul>
-                    </dl>
-                </div>
-            </div>
-        </div-->
-
 		<div id="content-calendar-events">
 			<div class="row">
 				<div class="small-12 tablet-12 medium-3 columns">
@@ -312,36 +278,11 @@
 												<i class="mdi mdi-share-variant mdi-21 gutter-right"></i>
 											</a>
 										</li>
-										{{-- <li>
-											<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-												<li class="left">
-													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-												</li>
-											</ul>
-											<a class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
-												<span class="data-count-likes text-xmd">5</span>
-											</a>
-										</li> --}}
 									</ul>
 								</div>
 							</div>
 						</div>
 					</div>
-
-					{{-- <div class="mobile-12 columns">
-						<dl class="define-summary-event">
-							<% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %>
-							<dd>
-								<div class="row">
-									<div class="columns small-6 small-centered">
-										<a href="<%- url_evento_organizador %>" target="_blank" class="button radius expand small purple-blue">Participar en este evento</a>
-									</div>
-								</div>
-							</dd>
-							<% } %>
-						</dl>
-					</div> --}}
 				</div>
 			</div>
 

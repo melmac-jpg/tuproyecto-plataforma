@@ -25,7 +25,7 @@ class ProductoController extends Controller {
         $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
         $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
 
-        $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
+        // $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
 
 	/**
@@ -55,7 +55,12 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-		// only create products when user contains seller role
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		// Only create products when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.create' );
 		}
@@ -71,6 +76,11 @@ class ProductoController extends Controller {
 	 */
 	public function store()
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
@@ -191,6 +201,11 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		if (Request::ajax()) {
 
 			// Decrypt src-params
@@ -326,6 +341,11 @@ class ProductoController extends Controller {
 	 */
 	public function destroy($id)
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+        
 		if (Request::ajax()) {
 
 			$product = Producto::find(Input::get('codigo_producto'));

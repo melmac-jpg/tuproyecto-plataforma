@@ -6,10 +6,26 @@ use Illuminate\Http\Request;
 
 use TuProyecto, Auth, Log, DB;
 
-use App\Promocion, App\DetallePromocion, App\Producto, App\Estado, App\RegistroSesion, App\UsuarioInstitucion;
+use App\Promocion, App\DetallePromocion, App\Producto, App\Estado, App\RegistroSesion, App\UsuarioInstitucion, App\Institucion;
 
 class PromocionController extends Controller
 {
+    /**
+     * Instantiate a new PromocionController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index', 'show']]);
+        $this->middleware('intended', ['only' => ['index', 'show']]);
+
+        $this->middleware('ability:super-admin,view,marketplace', ['only' => ['index', 'show']]);
+        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store']]);
+        $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
+        $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
+
+        // $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
+    }
+
 	/**
      * Display a listing of the resource.
      *
@@ -30,7 +46,12 @@ class PromocionController extends Controller
      */
     public function create()
     {
-		// only create promotions when user contains seller role
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		// Only create promotions when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.promocion.create' );
 		}
@@ -46,6 +67,11 @@ class PromocionController extends Controller
      */
     public function store(Request $request)
     {
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
         if($request->ajax()){
 			$data = $request->all();
 
@@ -135,6 +161,11 @@ class PromocionController extends Controller
      */
     public function edit(Request $request, $id)
     {
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		// Decrypt src-params
 		list($codigo_promocion) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
@@ -151,7 +182,6 @@ class PromocionController extends Controller
 		}
 
 		return view('public/marketplace/main');
-		// return redirect()->route( 'marketplace.ventas.promocion.edit', $id );
     }
 
     /**
@@ -163,6 +193,11 @@ class PromocionController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		if($request->ajax()){
 			$data = $request->all();
 
@@ -223,5 +258,16 @@ class PromocionController extends Controller
 			return response()->json(array('success' => false, 'errors' => $promotion->errors));
 		}
 		abort(404);
+    }
+
+    /**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+        // 
     }
 }
