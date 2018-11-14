@@ -5,12 +5,23 @@
 	* General styles
 	* =========================
 	*/
-	// #news-land {
-	// 	#title-section {
-	// 		text-align: center;
-	// 	}
-	// }
-	// Paddings
+	.section-land {
+		.section-title {
+			font-family: 'AkzidenzGroteskBQ-BdCnd';
+			font-size: rem-calc(42);
+			position: relative;
+			color: $charcoal;
+			letter-spacing: 1.6px;
+
+			@media #{$mobile-only}, #{$small-only} {
+				font-size: rem-calc(24);
+			}
+
+			@media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+				font-size: rem-calc(32);
+			}
+		}
+	}
 
 
 	/**
@@ -30,5 +41,14 @@
 
 	#{$main-land} {
 		@extend %dinamiza-about !optional;
+		@extend %dinamiza-activate !optional;
+		@extend %dinamiza-programs !optional;
+		@extend %dinamiza-mercaton !optional;
+		@extend %dinamiza-stats !optional;
+		@extend %dinamiza-partners !optional;
+		@extend %dinamiza-contact !optional;
+        
 	}
+
+	@extend %dinamiza-footer !optional;
 }

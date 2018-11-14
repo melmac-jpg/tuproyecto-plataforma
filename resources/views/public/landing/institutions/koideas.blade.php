@@ -21,7 +21,6 @@
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-5 columns">
 			<div class="flex-video widescreen vimeo about-video radius ">
-
 				<iframe width="380" height="230" src="https://www.youtube.com/embed/3hUbwDOcjQg?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 			</div>
 		</div>

@@ -1513,10 +1513,11 @@ var app = app || {};
                     slidesToShow: 1,
                     slidesToScroll: 1,
                     autoplay: true,
-                    autoplaySpeed: 4000,
+                    autoplaySpeed: 2000,
+                    pauseOnHover: false,
                     centerMode: false,
                     infinite: true,
-                    speed: 350,
+                    speed: 1000,
                     cssEase: 'ease',
                     adaptiveHeight: false,
                     fade:true,
@@ -1556,6 +1557,130 @@ var app = app || {};
                         // instead of a settings object
                     ]
                     // pauseOnDotsHover: true
+                },
+
+                '.slick-carousel-activate-dinamiza': {
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    // fade: true,
+                    arrows: true,
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+                
+                '.slick-convocatorias-dinamiza': {
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    // fade: true,
+                    arrows: true,
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+
+                '.slick-stats-dinamiza': {
+                    dots: false,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                    pauseOnHover: false,
+                    centerMode: true,
+                    infinite: true,
+                    speed: 2000,
+                    cssEase: 'ease',
+                    // fade: true,
+                    arrows: false,
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                        {
+                            breakpoint: 1440,
+                            settings: {
+                                slidesToShow: 4,
+                            }
+                        },
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                slidesToShow: 3,
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                            }
+                        }
+                    ]
+                },
+                
+                '.slick-dinamiza-partners': {
+                    dots: false,
+                    slidesToShow: 6,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 0,
+                    pauseOnHover: true,
+                    centerMode: true,
+                    infinite: true,
+                    speed: 2000,
+                    cssEase: 'linear',
+                    arrows: false,
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 4,
+                            }
+                        }
+                    ]
                 },
 
                 '.slick-slider-testimonial': {
