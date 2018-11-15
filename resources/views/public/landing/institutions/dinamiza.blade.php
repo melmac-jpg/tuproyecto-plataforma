@@ -253,7 +253,7 @@
                             <div class="mobile-12 tablet-8 columns small-only-text-center mobile-only-text-center">
                                 <div class="about-text-box">
                                     <h3 class="title-small about-title">Nosotros</h3>
-                                    <p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa que activa el desarrollo económico de la ciudad, brindamos acceso a herramientas de desarrollo empresarial, laboral y de networkig generando conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
+                                    <p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa que activa el desarrollo económico de la ciudad, brindamos acceso a herramientas de desarrollo empresarial, laboral y de networking generando conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
                                 </div>
                             </div>
                         </div>
@@ -268,7 +268,7 @@
                             <div class="mobile-12 tablet-8 tablet-pull-4 columns mobile-only-text-center small-only-text-center">
                                 <div class="about-text-box">
                                     <h3 class="title-small about-title tablet-text-right title-right">Nuestro propósito</h3>
-                                    <p class="text-paragraph-normal about-text about-text-right">Buscamos consolidar la comunidad empresarial caleña facilitando interacciones entre los diferentes actores económicos de la ciudad, promoviendo conexiones empresariales, laborales y comerciales que le generen valor al desarrollo económico del municipio.</p> <p class="text-paragraph-normal about-text about-text-right">Mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking buscamos que el empresario y emprendedor focalice sus esfuerzos en oportunidades de mejora, visibilizando y promoviendo sus productos y servicios con los demás actores del ecosistema empresarial local, logrando no solo generar ingresos y oportunidades, si no ampliar sus mercados y llegar a nuevos públicos..</p>
+                                    <p class="text-paragraph-normal about-text about-text-right">Buscamos consolidar la comunidad empresarial caleña facilitando interacciones entre los diferentes actores económicos de la ciudad, promoviendo conexiones empresariales, laborales y comerciales que le generen valor al desarrollo económico del municipio.</p><p class="text-paragraph-normal about-text about-text-right">Mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking buscamos que el empresario y emprendedor focalice sus esfuerzos en oportunidades de mejora, visibilizando y promoviendo sus productos y servicios con los demás actores del ecosistema empresarial local, logrando no solo generar ingresos y oportunidades sino ampliar sus mercados y llegar a nuevos públicos.</p>
                                 </div>
                             </div>
                         </div>
@@ -282,7 +282,7 @@
                         <div class="mobile-12 columns">
 
                             <h2 class="section-title text-center white-text">Actívate</h2>
-                            <p class="white-text text-center">Ingresa y obtén los diferentes beneficios de cada uno de nuestras herramientas</p>
+                            <p class="white-text text-center">Ingresa y obtén los diferentes beneficios de cada una de nuestras herramientas</p>
                         </div>
                     </div>
                     <div class="tabs-activate">
@@ -291,10 +291,10 @@
                                 <div class="activate-tabs-container">
                                     <div id="activate-submenu-tabs" class="clearfix">
                                         <ul id="activate-tabs-filter" class="tabs-sub-nav tabs inline-list-items text-center" data-tab>
-                                            <li class="tab-title active">
+                                            <li class="tab-title">
                                                 <a class="activate-tabs" href="#sime"><span class="sime">SIME</span></a>
                                             </li>
-                                            <li class="tab-title">
+                                            <li class="tab-title active">
                                                 <a class="activate-tabs" href="#side"><span class="side">SIDE</span></a>
                                             </li>
                                             <li class="tab-title">
@@ -312,7 +312,7 @@
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema Municipal de Empleo? (<span
                                     >SIME</span>)</h2>
-                                    <p class="activate-text white-text activate-content-text">El Sistema Municipal de Empleo (SIME) busca organizar, articular y vincular las diferentes instituciones inmersas en el ecosistema laboral, con el fin de ayudar a las personas a encontrar un empleo conveniente y a su vez ayudar a las empresas a contratar trabajadores acordes a sus necesidades.</p>
+                                    <p class="activate-text white-text activate-content-text">El Sistema Municipal de Empleo (SIME) busca organizar, articular y vincular las diferentes instituciones inmersas en el ecosistema laboral con el fin de ayudar a las personas a encontrar un empleo conveniente y a su vez ayudar a las empresas a contratar trabajadores acordes a sus necesidades.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -347,16 +347,14 @@
                                                             Define tu perfil profesional por formación y experiencia.
                                                         </li> 
                                                     </ul>
-
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Aumenta tus posilidades laborales a participando de ferias de emplo y capacitaciones pertinentes.
+                                                            Aumenta tus posibilidades laborales participando de ferias de empleo y capacitaciones pertinentes.
                                                         </li> 
                                                     </ul>
-
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
@@ -384,7 +382,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Define tu perfil profesional por formación y experiencia.
+                                                            Da a conocer tus ofertas laborales participando con nosotros de las ferias de empleo.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -392,7 +390,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Aumenta tus posilidades laborales a participando de ferias de emplo y capacitaciones pertinentes.
+                                                            Sé nuestro aliado y ofrece tus formaciones de titulación como técnico laboral por competencias o grados superiores.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -400,7 +398,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Visualiza el movimiento de tu Hoja de Vida y los avances en tus procesos de formación.
+                                                            Ayúdanos a identificar las necesidades del mercado y juntos lograremos tener la mano de obra más calificada y con mejores rendimientos.
                                                         </li> 
                                                     </ul>
                                                 </li>
@@ -416,18 +414,13 @@
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema de Desarrollo Empresarial? (<span
                                     >SIDE</span>)</h2>
-                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, pues articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad. </p><p class="activate-text white-text activate-content-text">
-                                    Conectamos la oferta de servicios y programas de las diferentes entidades de apoyo, con las necesidades de empresarios en las diferentes fases del ciclo empresarial en la que se encuentran: 
-                                    </p><p class="activate-text white-text activate-content-text">
-                                    -Ideación (creación de una idea de negocio o desarrollo de un prototipo de producto o servicio)
-                                    </p><p class="activate-text white-text activate-content-text">
-                                    -Arranque (puesta en marcha o validación del negocio y gestión de primeros clientes)
-                                    </p><p class="activate-text white-text activate-content-text">
-                                    -Crecimiento (aceleración y posicionamiento del negocio existente)
-                                    </p><p class="activate-text white-text activate-content-text">
-                                    -Consolidación (negocio competitivo y en proceso de expansión: diversificación de mercados y desarrollo de estrategias de adaptación)
-                                    </p><p class="activate-text white-text activate-content-text">
-                                    El Sistema de Desarrollo Empresarial está conformado por 58 entidades, entre instituciones públicas, académicas y privadas, que ofrecen herramientas para impulsar el crecimiento y la consolidación de los negocios..</p>
+                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p>
+                                    <p class="activate-text white-text activate-content-text">Conectamos la oferta de servicios y programas de las diferentes entidades de apoyo con las necesidades de empresarios en las diferentes fases del ciclo empresarial en la que se encuentran:</p>
+                                    <p class="activate-text white-text activate-content-text">-Ideación (creación de una idea de negocio o desarrollo de un prototipo de producto o servicio)</p>
+                                    <p class="activate-text white-text activate-content-text">-Arranque (puesta en marcha o validación del negocio y gestión de primeros clientes)</p>
+                                    <p class="activate-text white-text activate-content-text">-Crecimiento (aceleración y posicionamiento del negocio existente)</p>
+                                    <p class="activate-text white-text activate-content-text">-Consolidación (negocio competitivo y en proceso de expansión: diversificación de mercados y desarrollo de estrategias de adaptación)</p>
+                                    <p class="activate-text white-text activate-content-text">El Sistema de Desarrollo Empresarial está conformado por 58 entidades entre instituciones públicas, académicas y privadas, que ofrecen herramientas para impulsar el crecimiento y la consolidación de los negocios.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -468,7 +461,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Descubre convocatorias de negocio con los sectores público y privado, en tiempo real.
+                                                            Descubre en tiempo real convocatorias de negocios con los sectores público y privado.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -538,8 +531,8 @@
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el <span
                                     >Mercatón Web</span>?</h2>
-                                    <p class="activate-text white-text activate-content-text">Plataforma digital de comercio colaborativo que permite visibilizar, promover y activar conexiones de valor que potencializan la generación de ingresos y oportunidades de los empresarios y emprendimientos locales.
-                                    </p><p class="activate-text white-text activate-content-text">Nuestro objetivo es generar escenarios para visibilizar y promover iniciativas de los empresarios y emprendedores locales incentivando la interacción entre estos y la comunidad caleña. A su vez, propiciamos espacios de networking como herramienta de generación de conexiones de valor para nuestros usuarios consolidando una comunidad empresarial.</p>
+                                    <p class="activate-text white-text activate-content-text">Plataforma digital de comercio colaborativo que permite visibilizar, promover y activar conexiones de valor que potencializan la generación de ingresos y oportunidades de los empresarios y emprendimientos locales.</p>
+                                    <p class="activate-text white-text activate-content-text">Nuestro objetivo es generar escenarios para visibilizar y promover iniciativas de los empresarios y emprendedores locales incentivando la interacción entre estos y la comunidad caleña. A su vez, propiciamos espacios de networking como herramienta de generación de conexiones de valor para nuestros usuarios consolidando una comunidad empresarial.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -555,7 +548,7 @@
                             </div>
                             <div class="row">
                                 <div class="small-12 columns">
-                                    <h3 class="activate-title white-text paragraph-vpadding-bottom">Beneficios  para nuestros usuarios y aliados de nuestra herramienta <span>Sistema de Desarrollo Empresarial</span></h3>
+                                    <h3 class="activate-title white-text paragraph-vpadding-bottom">Beneficios para nuestros usuarios y aliados de nuestra herramienta <span>Sistema de Desarrollo Empresarial</span></h3>
                                 </div>
                                 <div class="small-6 columns">
                                     <ul class="inline-list-grid valign-top activate-content-section">
@@ -571,7 +564,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Encuentra un amplio catálogo de productos y servicios
+                                                            Encuentra un amplio catálogo de productos y servicios.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -579,7 +572,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Conoce el directorio empresarial más grande de la ciudad
+                                                            Conoce el directorio empresarial más grande de la ciudad.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -587,7 +580,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Participa en las principales ferias y festivales de la ciudad
+                                                            Participa en las principales ferias y festivales de la ciudad.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -595,7 +588,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Haz parte de la comunidad empresarial que activa el desarrollo económico de la ciudad
+                                                            Haz parte de la comunidad empresarial que activa el desarrollo económico de la ciudad.
                                                         </li> 
                                                     </ul>
                                                 </li>
@@ -609,7 +602,7 @@
                                             <i class="icon-circle mdi mdi-city activate-icon-content white-text"></i>
                                         </li>
                                         <li>
-                                            <h4 class="activate-title white-text paragraph-hpadding-left">Beneficios para Empresarios y emprendedores</h4>
+                                            <h4 class="activate-title white-text paragraph-hpadding-left">Beneficios para empresarios y emprendedores</h4>
                                             <ul class="no-bullet">
                                                 <li>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -617,7 +610,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Visibiliza y promociona productos y servicios a toda la comunidad nacional
+                                                            Visibiliza y promociona productos y servicios a toda la comunidad nacional.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -625,7 +618,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Conviértete en proveedor del Mercatón Web y posiciona tu negocio a nivel nacional
+                                                            Conviértete en proveedor del Mercatón Web y posiciona tu negocio a nivel nacional.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -633,7 +626,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Haz parte del directorio empresarial más grande de la ciudad
+                                                            Haz parte del directorio empresarial más grande de la ciudad.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -641,7 +634,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Inscríbete y participa en nuestras plataformas de comercio colaborativo en la ciudad como “El Mercatón”
+                                                            Inscríbete y participa en nuestra plataforma de comercio colaborativo en la ciudad como “El Mercatón”.
                                                         </li> 
                                                     </ul>
                                                 </li>
@@ -765,7 +758,7 @@
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">58</h3>
-                                <p class="stat-text">Entidades aliadas del Sistema De Desarrollo Empresarial</p>
+                                <p class="stat-text">Entidades aliadas del Sistema de Desarrollo Empresarial</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
