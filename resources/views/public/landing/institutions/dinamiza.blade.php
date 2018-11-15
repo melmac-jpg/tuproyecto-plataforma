@@ -747,43 +747,43 @@
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">3.000</h3>
-                                <p class="stat-text">empresas creadas</p>
+                                <p class="stat-text">Empresas creadas</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">24.000</h3>
-                                <p class="stat-text">tasa de desempleo en Cali con una disminución del 1.1% en comparación con el trimestre julio- Septiembre de 2017</p>
+                                <p class="stat-text">Empresas fortalecidas</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">520</h3>
-                                <p class="stat-text">emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
+                                <p class="stat-text">Emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">58</h3>
-                                <p class="stat-text">entidades aliadas del Sistema De Desarrollo Empresarial</p>
+                                <p class="stat-text">Entidades aliadas del Sistema De Desarrollo Empresarial</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">$1.100.000.000</h3>
-                                <p class="stat-text">los recursos gestionados de cooperación internacional</p>
+                                <p class="stat-text">Los recursos gestionados de cooperación internacional</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">$235.2</h3>
-                                <p class="stat-text">millones de dólares de Inversión Extranjera</p>
+                                <p class="stat-text">Millones de dólares de inversión extranjera</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
-                                <h3 class="title-medium stat-number">11,1%</h3>
-                                <p class="stat-text">tasa de desempleo en Cali con una disminución del 1.1% en comparación con el trimestre julio- Septiembre de 2017</p>
+                                <h3 class="title-medium stat-number">10,8%</h3>
+                                <p class="stat-text">Tasa de desempleo en Cali con una disminución del 1.3% en comparación con el trimestre junio - agosto de 2017</p>
                             </div>
                         </div>
                     </div>
