@@ -307,7 +307,7 @@
                         </div>
                     </div>
                     <div class="tabs-content block-vpadding-top">
-                        <div id="sime" class="content activate-content active">
+                        <div id="sime" class="content activate-content">
                             <div class="row">
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema Municipal de Empleo? (<span
@@ -409,7 +409,7 @@
                             </div>
                         </div>
 
-                        <div id="side" class="content activate-content">
+                        <div id="side" class="content activate-content active">
                             <div class="row">
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema de Desarrollo Empresarial? (<span
