@@ -138,7 +138,7 @@ return [
 			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:'
 		],
 		'comment' => [
-			'notification' => 'Se ha registrado un nuevo comentario en la siguiente proceso: '
+			'notification' => 'Se ha registrado un nuevo comentario en el siguiente proceso: '
 		],
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '

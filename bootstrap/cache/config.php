@@ -157,16 +157,16 @@
   ),
   'aws' => 
   array (
-    'region' => 'us-west-2',
-    'version' => 'latest',
-    'ua_append' => 
-    array (
-      0 => 'L5MOD/3.1.0',
-    ),
     'credentials' => 
     array (
       'key' => 'AKIAIHA6MKLO5U7CECGA',
       'secret' => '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',
+    ),
+    'region' => 'us-west-2',
+    'version' => 'latest',
+    'ua_append' => 
+    array (
+      0 => 'L5MOD/3.3.0',
     ),
   ),
   'broadcasting' => 
@@ -417,13 +417,13 @@
   ),
   'mail' => 
   array (
-    'driver' => 'log',
+    'driver' => 'smtp',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
     array (
-      'address' => 'info@tuproyecto.com',
-      'name' => 'CopoSoftware',
+      'address' => 'hello@example.com',
+      'name' => 'Example',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -512,9 +512,9 @@
     ),
     'ses' => 
     array (
-      'key' => 'AKIAIHA6MKLO5U7CECGA',
-      'secret' => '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',
-      'region' => 'us-west-2',
+      'key' => NULL,
+      'secret' => NULL,
+      'region' => NULL,
     ),
     'stripe' => 
     array (

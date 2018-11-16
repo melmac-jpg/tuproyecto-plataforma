@@ -213,7 +213,7 @@ class DiscusionController extends Controller
 							break;
 
 						default:
-						   throw new \Exception('Modulo no identificado para discusión.');
+						   throw new \Exception('Módulo no identificado para discusión.');
 						   break;
 					}
 
@@ -227,17 +227,17 @@ class DiscusionController extends Controller
 					$discussionInstitution->codigo_estado = Estado::getState('active');
 					$discussionInstitution->save();
 
-					if(isset($resourceDiscussion->codigo_asesoria) && !empty($resourceDiscussion->codigo_asesoria)){
-						$data = [];
-						$data['_inst'] = RegistroSesion::getInstitution();
-						$data['_template'] = 'emails.discussion.comentarynotification';
-						$data['_subject'] = 'Notificación comentario';
-						$data['_to'] = $receiver->correo_electronico;
-						$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
-						$data['url_discusion'] = $url_resource;
-						SendEmail::notification($data);
-					}
-
+					// if(isset($resourceDiscussion->codigo_asesoria) && !empty($resourceDiscussion->codigo_asesoria)){
+					// 	$data = [];
+					// 	$data['_inst'] = RegistroSesion::getInstitution();
+					// 	$data['_template'] = 'emails.discussion.comentarynotification';
+					// 	$data['_subject'] = 'Notificación comentario';
+					// 	$data['_to'] = $receiver->correo_electronico;
+					// 	$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
+					// 	$data['url_discusion'] = $url_resource;
+					// 	SendEmail::notification($data);
+					// }
+                    
 					// Prepare response
 					$response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));
 					$response->success = true;

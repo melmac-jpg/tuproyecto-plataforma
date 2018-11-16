@@ -86,7 +86,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
@@ -197,7 +196,8 @@ app || (app = {});
                     'formDiscussion': '#form-discussion-product',
                     dataFilter: {
                         'codigo_recurso_modulo': this.model.get('codigo_producto'),
-                        'codigo_modulo': window._tp.getModule('marketplace')
+                        'codigo_modulo': window._tp.getModule('marketplace'),
+                        'belongs': this.model.get('owner') 
                     }
                 }
             });

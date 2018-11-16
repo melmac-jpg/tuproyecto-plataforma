@@ -40,7 +40,7 @@ class Discusion extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'discucion.codigo_modulo', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discucion.contador_comentarios_discucion','discucion.contador_like', "codigo_contenido", "codigo_muro", "codigo_evento", "codigo_foro", "codigo_asesoria", "codigo_convocatoria", "codigo_producto", "codigo_curso", "discusion_usuario.codigo_usuario as user_entrepreneur",
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'discucion.codigo_modulo', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'usuario.correo_electronico', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discucion.contador_comentarios_discucion','discucion.contador_like', "codigo_contenido", "codigo_muro", "codigo_evento", "codigo_foro", "codigo_asesoria", "codigo_convocatoria", "codigo_producto", "codigo_curso", "discusion_usuario.codigo_usuario as user_entrepreneur",
 			DB::raw('(CASE 	WHEN codigo_contenido IS NOT NULL THEN \'article\'
 							WHEN codigo_muro IS NOT NULL THEN \'wall\'
 							WHEN codigo_evento IS NOT NULL THEN \'event\'
@@ -215,7 +215,7 @@ class Discusion extends Model
 	    	break;
 
 		    case 'course':
-	   			$course = Curso::select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'nombre_categoria_curso')
+	   			$course = Curso::select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'nombre_categoria_curso', 'codigo_usuario')
 
 	   			->where('curso.codigo_curso', $discussion->codigo_curso )
 				->join('aprende.curso_institucion', function($join) {
@@ -253,15 +253,19 @@ class Discusion extends Model
 		$query = Discusion::query();
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        
 		$query->join('param.discucion_institucion', function($join) {
        		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
 				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->where('discucion.codigo_estado', Estado::getState('active'));
+        $query->where('discucion.codigo_estado', Estado::getState('active'));
+
+        if(Auth::check() && isset($filters['belongs']) && !empty($filters['belongs']) && $filters['belongs'] == 'false'){
+            $query->where('discucion.codigo_usuario', Auth::user()->codigo_usuario);
+        }
 
 		// filters by content type
 		if(
@@ -335,13 +339,14 @@ class Discusion extends Model
 					$query->join('core.discucion_producto', function ($join) use($content_cod) {
 						$join->on('discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion')
 							->where('discucion_producto.codigo_producto', '=', $content_cod);
-					});
+                    });
+                    break;
 				case Modulo::getModule('agreements'):
 					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discucion_acuerdo_compra.fecha_discusion) as fecha_discusion");
 					$query->join('core.discucion_acuerdo_compra', function ($join) use($content_cod) {
 						$join->on('discucion.codigo_discucion', '=', 'discucion_acuerdo_compra.codigo_discucion')
 							->where('discucion_acuerdo_compra.codigo_acuerdo_compra', '=', $content_cod);
-					});
+                    });
 					break;
 				default:
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discusion");
@@ -350,7 +355,7 @@ class Discusion extends Model
 		}
 
 		// Get total posts
-		$query->select($selects);
+        $query->select($selects);
 		$total_entries = $query->count();
 		$query->orderBy('discucion.codigo_discucion','desc');
 		if(
@@ -448,7 +453,7 @@ class Discusion extends Model
             });
         }
 
-		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));
 
 		// Only discussion
 		if(isset($filters['discussion']) && !empty($filters['discussion'])) {
@@ -457,8 +462,8 @@ class Discusion extends Model
             if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
                 abort(403);
             }
-			$query-> where('comentario_discucion.codigo_discucion', $codigo_discusion);
-			$query-> where('comentario.codigo_usuario', '!=' , Auth::user()->codigo_usuario);
+			$query->where('comentario_discucion.codigo_discucion', $codigo_discusion);
+			$query->where('comentario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
 		}
 
 		// All discussion sale agreement
@@ -468,7 +473,7 @@ class Discusion extends Model
             if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
                 abort(403);
             }
-			$query-> where('discucion_acuerdo_compra.codigo_acuerdo_compra', $codigo_acuerdo_compra);
+			$query->where('discucion_acuerdo_compra.codigo_acuerdo_compra', $codigo_acuerdo_compra);
 		}
 
 		if(

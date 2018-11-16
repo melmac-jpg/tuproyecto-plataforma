@@ -501,7 +501,7 @@
 			</h4>
 		</div>
 
-		<div class="content-description-event field-for-edit edit-field clearfix wrap-text" data-edit-template="infodescription">
+		<div class="content-description-event <% owner ? 'field-for-edit edit-field' : ''%> clearfix wrap-text" data-edit-template="infodescription">
 			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_evento) ? descripcion_evento : '' %><%= !window.Misc.stripTags(descripcion_evento) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
 		</div>
 		<div class="field-editing">
