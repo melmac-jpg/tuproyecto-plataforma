@@ -56,18 +56,22 @@
 									@endforeach
 
 								<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
-
-									<ul class="disc">
-										<% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
-											<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
-										<% }) %>
-									</ul>
+                        
+                                    <td>
+                                        <ul class="disc">
+                                            <% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
+                                                <li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
+                                            <% }) %>
+                                        </ul>
+                                    </td>
 
 								<% } else if( typeField == window._tp.typeQuestionField['image'] ) { %>
 
-									<div class="field-with-image">
-										<img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
-									</div>
+									<td>
+                                        <div class="field-with-image">
+                                            <img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+                                        </div>
+                                    </td>
 
 								<% } else { %>
 
