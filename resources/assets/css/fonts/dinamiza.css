@@ -1,7 +1,3 @@
-@import url('https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,600,700,800,900');
- 
-
-
  @font-face {
 	font-family:'AkzidenzGroteskBQ-BdCnd';
 	src: url('../../../build/css/fonts/AkzidenzGroteskBQ-BdCnd.eot') format('embedded-opentype'),
@@ -9,4 +5,13 @@
 	url('../../../build/css/fonts/AkzidenzGroteskBQ-BdCnd.woff') format('woff'),
 	url('../../../build/css/fonts/AkzidenzGroteskBQ-BdCnd.ttf')  format('truetype'),
 	url('../../../build/css/fonts/AkzidenzGroteskBQ-BdCnd.svg#svgFontName') format('svg');
+}
+
+ @font-face {
+	font-family:'AkzidenzGroteskBQ-XBold';
+	src: url('../../../build/css/fonts/AkzidenzGroteskBQ-XBold.eot') format('embedded-opentype'),
+	url('../../../build/css/fonts/AkzidenzGroteskBQ-XBold.woff2') format('woff2'),
+	url('../../../build/css/fonts/AkzidenzGroteskBQ-XBold.woff') format('woff'),
+	url('../../../build/css/fonts/AkzidenzGroteskBQ-XBold.ttf')  format('truetype'),
+	url('../../../build/css/fonts/AkzidenzGroteskBQ-XBold.svg#svgFontName') format('svg');
 }

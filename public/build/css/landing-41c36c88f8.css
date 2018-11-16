@@ -24907,10 +24907,10 @@ span.linear-span {
   content: "\52"; }
 
 /* line 8, ../../resources/assets/sass/material/base/_vselectors.scss */
-.inst-color, #footer-land .footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info {
+.inst-color, #footer-land .footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info {
   color: #FFFFFF !important; }
   /* line 10, ../../resources/assets/sass/material/base/_vselectors.scss */
-  .inst-color *, #footer-land .footer-info *, #wrapper-land.wrapper-copo #copo-footer-land .footer-info *, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info * {
+  .inst-color *, #footer-land .footer-info *, #wrapper-land.wrapper-copo #copo-footer-land .footer-info *, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info *, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info * {
     color: #FFFFFF; }
 
 /* line 14, ../../resources/assets/sass/material/base/_vselectors.scss */
@@ -49524,7 +49524,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49534,7 +49534,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49544,7 +49544,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49554,7 +49554,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54257,7 +54257,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -54425,11 +54425,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners, .slick-slider-dinamiza {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners, .slick-slider-dinamiza, .slick-carousel-activate-dinamiza, .slick-stats-dinamiza, .slick-dinamiza-partners {
   position: relative;
   min-height: 80px; }
   /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before, .slick-slider-dinamiza:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before, .slick-slider-dinamiza:before, .slick-carousel-activate-dinamiza:before, .slick-stats-dinamiza:before, .slick-dinamiza-partners:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -54461,14 +54461,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide, .slick-slider-dinamiza .wrap-img-slider, .slick-slider-dinamiza .slick-slide {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide, .slick-slider-dinamiza .wrap-img-slider, .slick-slider-dinamiza .slick-slide, .slick-carousel-activate-dinamiza .wrap-img-slider, .slick-carousel-activate-dinamiza .slick-slide, .slick-stats-dinamiza .wrap-img-slider, .slick-stats-dinamiza .slick-slide, .slick-dinamiza-partners .wrap-img-slider, .slick-dinamiza-partners .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list, .slick-slider-dinamiza .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list, .slick-slider-dinamiza .slick-list, .slick-carousel-activate-dinamiza .slick-list, .slick-stats-dinamiza .slick-list, .slick-dinamiza-partners .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -54476,13 +54476,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before, .slick-slider-dinamiza.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before, .slick-slider-dinamiza.slick-initialized:before, .slick-carousel-activate-dinamiza.slick-initialized:before, .slick-stats-dinamiza.slick-initialized:before, .slick-dinamiza-partners.slick-initialized:before {
     content: none; }
   /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide, .slick-slider-dinamiza.slick-initialized .wrap-img-slider, .slick-slider-dinamiza.slick-initialized .slick-slide {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide, .slick-slider-dinamiza.slick-initialized .wrap-img-slider, .slick-slider-dinamiza.slick-initialized .slick-slide, .slick-carousel-activate-dinamiza.slick-initialized .wrap-img-slider, .slick-carousel-activate-dinamiza.slick-initialized .slick-slide, .slick-stats-dinamiza.slick-initialized .wrap-img-slider, .slick-stats-dinamiza.slick-initialized .slick-slide, .slick-dinamiza-partners.slick-initialized .wrap-img-slider, .slick-dinamiza-partners.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list, .slick-slider-dinamiza.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list, .slick-slider-dinamiza.slick-initialized .slick-list, .slick-carousel-activate-dinamiza.slick-initialized .slick-list, .slick-stats-dinamiza.slick-initialized .slick-list, .slick-dinamiza-partners.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
@@ -59110,43 +59110,43 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             opacity: 1; }
 
 /* line 139, ../../resources/assets/sass/landing/layout/_footer.scss */
-#footer-land .footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info {
+#footer-land .footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info {
   padding-top: 0.3125rem;
   padding-bottom: 0.3125rem;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-weight: normal;
   font-size: 0.78125rem; }
   /* line 154, ../../resources/assets/sass/landing/layout/_footer.scss */
-  #footer-land .footer-info .first-info-footer, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer {
+  #footer-land .footer-info .first-info-footer, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .first-info-footer {
     text-transform: uppercase; }
     /* line 157, ../../resources/assets/sass/landing/layout/_footer.scss */
-    #footer-land .footer-info .first-info-footer ul.list-footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info {
+    #footer-land .footer-info .first-info-footer ul.list-footer-info, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .first-info-footer ul.list-footer-info {
       font-size: 0.75rem;
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       margin-left: 0px; }
       /* line 165, ../../resources/assets/sass/landing/layout/_footer.scss */
-      #footer-land .footer-info .first-info-footer ul.list-footer-info > li, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li {
+      #footer-land .footer-info .first-info-footer ul.list-footer-info > li, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .first-info-footer ul.list-footer-info > li {
         display: inline-block;
         vertical-align: middle;
         margin-right: 0.5rem; }
         /* line 171, ../../resources/assets/sass/landing/layout/_footer.scss */
-        #footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2), #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2), #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2) {
+        #footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2), #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2), #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2), #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .first-info-footer ul.list-footer-info > li:nth-of-type(2) {
           margin-right: 0.9375rem; }
         /* line 183, ../../resources/assets/sass/landing/layout/_footer.scss */
-        #footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img {
+        #footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .first-info-footer ul.list-footer-info > li .sponsor-img img {
           width: 2.8125rem;
           height: auto; }
   /* line 194, ../../resources/assets/sass/landing/layout/_footer.scss */
-  #footer-land .footer-info .second-info-footer ul.list-footer-social, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social {
+  #footer-land .footer-info .second-info-footer ul.list-footer-social, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .second-info-footer ul.list-footer-social {
     position: relative;
     top: 10px; }
     /* line 198, ../../resources/assets/sass/landing/layout/_footer.scss */
-    #footer-land .footer-info .second-info-footer ul.list-footer-social > li, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social > li, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social > li {
+    #footer-land .footer-info .second-info-footer ul.list-footer-social > li, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social > li, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .second-info-footer ul.list-footer-social > li {
       margin-left: 0.9375rem;
       display: inline-block;
       vertical-align: middle; }
       /* line 205, ../../resources/assets/sass/landing/layout/_footer.scss */
-      #footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa {
+      #footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa, #wrapper-land.wrapper-copo #copo-footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa, #wrapper-land.wrapper-copo #copo-emprendimiento-footer-land .footer-info .second-info-footer ul.list-footer-social > li a i.fa, #wrapper-land.wrapper-dinamiza #dinamiza-footer .footer-info .second-info-footer ul.list-footer-social > li a i.fa {
         color: #FFF500;
         font-size: 1.5625rem; }
 
@@ -70003,8 +70003,76 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
 #wrapper-land.wrapper-dinamiza #dinamiza-slider {
-  height: 100%; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  height: 100%;
+  position: relative; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
+    margin: 0 auto;
+    padding-bottom: 3.75rem;
+    margin-bottom: 2.8125rem;
+    position: absolute;
+    z-index: 76;
+    top: 150px;
+    left: 50%;
+    margin-left: -250px;
+    width: 500px; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
+        margin-bottom: 0;
+        margin-left: -120px;
+        width: 240px;
+        top: 120px; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
+        margin-bottom: 0;
+        width: 420px;
+        margin-left: -210px;
+        left: 50%;
+        top: 130px; } }
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo:after {
+      position: absolute;
+      content: '';
+      height: 1px;
+      width: 40px;
+      bottom: 0;
+      left: 50%;
+      margin-left: -20px;
+      background-color: #FFFFFF; }
+  /* line 44, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button {
+    position: absolute;
+    border: 0;
+    z-index: 5;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    background-color: #0085F2;
+    *zoom: 1;
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF0067CE');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjdjZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #0067ce));
+    background-image: -moz-linear-gradient(top, #0085f2 0%, #0067ce 100%);
+    background-image: -webkit-linear-gradient(top, #0085f2 0%, #0067ce 100%);
+    background-image: linear-gradient(to bottom, #0085f2 0%, #0067ce 100%);
+    -moz-border-radius: 8px;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+    padding: 1.25rem 5.625rem;
+    font-size: 1.3125rem;
+    left: 50%;
+    margin-left: -147px;
+    bottom: 20%; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 44, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button {
+        font-size: 1rem;
+        margin-left: -133px; } }
+    /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button:hover {
+      color: #FFFFFF; }
+  /* line 79, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img {
     height: 100%;
     width: auto;
@@ -70017,64 +70085,47 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -ms-transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%); }
-  /* line 18, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 92, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza {
     height: 100%;
     margin: 0; }
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 96, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list {
       height: 100%; }
-      /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 99, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list .slick-track {
         height: 100%; }
-    /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 104, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .wrap-img-slider {
       height: 100%; }
-    /* line 34, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 108, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content {
       position: absolute;
       top: 60px;
       width: 100%;
       height: 100%; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 41, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 115, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:before {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           top: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-top.png"); }
-        /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 123, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:after {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           bottom: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-bottom.png"); } }
-      /* line 58, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content > .row {
         height: 100%; }
-      /* line 62, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 136, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
         margin-top: -5rem; }
-        /* line 65, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .dinamiza-logo {
-          margin: 0 auto;
-          width: 500px;
-          padding-bottom: 1.875rem;
-          margin-bottom: 2.8125rem;
-          position: relative; }
-          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 65, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .dinamiza-logo {
-              width: 200px;
-              margin-bottom: 0; } }
-          @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 65, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .dinamiza-logo {
-              margin-bottom: 0;
-              width: 320px; } }
-        /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
           color: #FFFFFF;
           text-align: center;
@@ -70086,77 +70137,46 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding-bottom: 2.8125rem;
           letter-spacing: 3px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 1.875rem;
               line-height: 1.1;
-              margin-bottom: 47px;
+              margin-bottom: 0.875rem;
               letter-spacing: 1px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 2.5rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 3rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
-        /* line 120, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-        #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .signin-button {
-          background-color: #0085F2;
-          *zoom: 1;
-          filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF0067CE');
-          background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjdjZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-          background-size: 100%;
-          background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #0067ce));
-          background-image: -moz-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-          background-image: -webkit-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-          background-image: linear-gradient(to bottom, #0085f2 0%, #0067ce 100%);
-          border: 0;
-          z-index: 5;
-          -moz-border-radius: 8px;
-          -webkit-border-radius: 8px;
-          border-radius: 8px;
-          text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
-          padding: 1.25rem 5.625rem;
-          font-size: 1.3125rem; }
-          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 120, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .signin-button {
-              padding: 1.25rem 5.625rem;
-              font-size: 1rem; } }
-          @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 120, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-            #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .signin-button {
-              padding: 0.9375rem 5.625rem; } }
-          /* line 141, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
-          #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .signin-button:hover {
-            color: #FFFFFF; }
-    /* line 148, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 178, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
       bottom: 60px; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 148, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 178, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
-          bottom: 100px; } }
-      /* line 155, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          bottom: 13%; } }
+      /* line 185, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li {
         width: 8px;
         height: 8px;
         margin: 0 0.4375rem; }
-        /* line 160, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 190, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button {
           border-radius: 5px;
           background-color: rgba(255, 255, 255, 0.3);
           width: 6px;
           height: 6px; }
-          /* line 167, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          /* line 197, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
           #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button:before {
             content: none; }
-        /* line 173, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 203, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li.slick-active button {
           background-color: #FFFFFF;
           border: 0;
@@ -70183,15 +70203,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-img-box.about-img-right {
         text-align: left; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    /* line 24, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-img-box .about-img {
       width: 160px;
       margin-bottom: 30px; } }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    /* line 24, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-img-box .about-img {
       width: 200px; } }
-  /* line 39, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+  /* line 38, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title {
     font-family: 'AkzidenzGroteskBQ-BdCnd';
     font-size: 2.625rem;
@@ -70201,14 +70221,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     color: #555555;
     letter-spacing: 1.6px; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 38, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title {
         font-size: 1.5rem; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 38, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title {
         font-size: 2rem; } }
-    /* line 57, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+    /* line 56, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title:after {
       position: absolute;
       content: '';
@@ -70219,32 +70239,1448 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       left: 50%;
       margin-left: -25px; }
     @media only screen and (min-width: 40.0625em) {
-      /* line 70, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 69, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title:after {
         left: 0;
         margin-left: 0; }
-      /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 75, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-title.title-right:after {
         left: auto;
         right: 0; } }
-  /* line 84, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+  /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-text {
     font-weight: 300;
     font-size: 1.25rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-      /* line 84, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-text {
         font-size: 1rem; } }
     @media only screen and (min-width: 40.0625em) {
-      /* line 84, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+      /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-text {
         text-align: justify; }
-        /* line 95, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+        /* line 94, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-text.about-text-left {
           padding-right: 1.875rem; }
-        /* line 99, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
+        /* line 98, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-about.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-about .about-text-box .about-text.about-text-right {
           padding-left: 1.875rem; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate {
+  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/activate-bg.jpg") no-repeat center; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-container {
+    padding: 2.5rem 0; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 5, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-container {
+        padding: 1.25rem 0; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 5, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-container {
+        padding: 1.875rem 0; } }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter {
+    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/activate-tabs-shadow.png") no-repeat center bottom;
+    padding-top: 2.5rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter {
+        background-size: 199%; } }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title {
+      -moz-transition: box-shadow 300ms ease-out;
+      -o-transition: box-shadow 300ms ease-out;
+      -webkit-transition: box-shadow 300ms ease-out;
+      transition: box-shadow 300ms ease-out; }
+      /* line 28, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title:hover .activate-tabs {
+        border-bottom: 0 !important;
+        color: #FFFFFF; }
+      /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs {
+        color: #FFFFFF;
+        font-size: 1.125rem;
+        padding: 0.9375rem;
+        font-family: 'AkzidenzGroteskBQ-BdCnd';
+        background-color: #3085aa;
+        *zoom: 1;
+        filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF3085AA', endColorstr='#FF2A6C91');
+        background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzMwODVhYSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJhNmM5MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+        background-size: 100%;
+        background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #3085aa), color-stop(100%, #2a6c91));
+        background-image: -moz-linear-gradient(top, #3085aa 0%, #2a6c91 100%);
+        background-image: -webkit-linear-gradient(top, #3085aa 0%, #2a6c91 100%);
+        background-image: linear-gradient(to bottom, #3085aa 0%, #2a6c91 100%);
+        -webkit-top-left-radius: 6px;
+        -webkit-top-right-radius: 6px;
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px; }
+        @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+          /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+          #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs {
+            font-size: 1.125rem;
+            padding: 1.25rem 3.125rem;
+            -webkit-top-left-radius: 16px;
+            -webkit-top-right-radius: 16px;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px; } }
+        @media only screen and (min-width: 64.0625em) {
+          /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+          #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs {
+            font-size: 1.3125rem;
+            padding: 1.875rem 5rem;
+            -webkit-top-left-radius: 16px;
+            -webkit-top-right-radius: 16px;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px; } }
+        /* line 58, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs:hover {
+          background-color: #56b4d6;
+          *zoom: 1;
+          filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF56B4D6', endColorstr='#FF3085AA');
+          background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzU2YjRkNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzMwODVhYSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+          background-size: 100%;
+          background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #56b4d6), color-stop(100%, #3085aa));
+          background-image: -moz-linear-gradient(top, #56b4d6 0%, #3085aa 100%);
+          background-image: -webkit-linear-gradient(top, #56b4d6 0%, #3085aa 100%);
+          background-image: linear-gradient(to bottom, #56b4d6 0%, #3085aa 100%);
+          color: #FFFFFF; }
+          /* line 64, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+          #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs:hover > span {
+            color: #FFFFFF; }
+        /* line 69, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span {
+          position: relative; }
+          @media only screen and (min-width: 40.0625em) {
+            /* line 69, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+            #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span {
+              padding-left: 3rem; }
+              /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+              #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.sime:before, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.side:before, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.mercaton:before {
+                position: absolute;
+                left: 0; }
+              /* line 83, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+              #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.sime:before {
+                content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/icon-tab-sime.png"); }
+              /* line 89, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+              #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.side:before {
+                content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/icon-tab-side.png"); }
+              /* line 95, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+              #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title .activate-tabs > span.mercaton:before {
+                content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/icon-tab-mercaton.png"); } }
+      /* line 104, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title.active .activate-tabs {
+        color: #FFFFFF;
+        border-bottom: 0 !important;
+        background-color: #ff912e;
+        *zoom: 1;
+        filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FFFF912E', endColorstr='#FFC11410');
+        background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmOTEyZSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2MxMTQxMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+        background-size: 100%;
+        background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ff912e), color-stop(100%, #c11410));
+        background-image: -moz-linear-gradient(top, #ff912e 0%, #c11410 100%);
+        background-image: -webkit-linear-gradient(top, #ff912e 0%, #c11410 100%);
+        background-image: linear-gradient(to bottom, #ff912e 0%, #c11410 100%); }
+        /* line 111, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title.active .activate-tabs > span {
+          color: #FFFFFF; }
+        /* line 115, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-activate #activate-tabs-filter .tab-title.active .activate-tabs:hover {
+          cursor: default; }
+  /* line 126, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .activate-title {
+    font-family: 'AkzidenzGroteskBQ-BdCnd'; }
+    /* line 129, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .activate-title > span {
+      color: #EDB400; }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 134, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .activate-text {
+      text-align: justify; } }
+  /* line 143, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-text {
+    font-weight: 400; }
+  /* line 148, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-content {
+    font-size: 2.5rem;
+    background-color: rgba(255, 255, 255, 0.15); }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 148, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-content {
+        font-size: 4rem; } }
+  /* line 157, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-content-item-list {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.875rem;
+    -moz-border-radius: 8px;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+    margin-bottom: 0.875rem; }
+  /* line 165, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-check:before {
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/item-check-icon.png"); }
+  /* line 170, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-item-text {
+    font-size: 0.8125rem; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 170, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-item-text {
+        font-size: 1rem;
+        font-weight: 400; } }
+  /* line 182, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza {
+    padding-bottom: 1.5625rem;
+    position: relative; }
+    /* line 186, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next {
+      border-top: 1px solid #FFFFFF;
+      bottom: -7px;
+      cursor: pointer;
+      display: inline-block;
+      font-size: 3px;
+      /*set the size for arrow*/
+      height: 4em;
+      overflow: hidden;
+      position: absolute;
+      top: auto;
+      width: 4em; }
+      /* line 198, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:hover, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:hover {
+        border-top-color: #FFFFFF; }
+    /* line 203, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev {
+      right: 1.125rem;
+      left: auto;
+      border-left: 1px solid #FFFFFF;
+      transform: rotate(-45deg); }
+      /* line 209, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:hover {
+        border-left-color: #EDB400;
+        border-top-color: #EDB400; }
+      /* line 214, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:before {
+        content: ''; }
+    /* line 219, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next {
+      right: 0;
+      border-right: 1px solid #FFFFFF;
+      transform: rotate(45deg); }
+      /* line 224, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:hover {
+        border-right-color: #EDB400;
+        border-top-color: #EDB400; }
+      /* line 229, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:before {
+        content: ''; }
+    /* line 234, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots {
+      bottom: 0;
+      text-align: left;
+      width: auto; }
+      /* line 239, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li {
+        width: 8px;
+        height: 8px;
+        margin: 0 0.4375rem; }
+        /* line 244, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li button {
+          border-radius: 5px;
+          background-color: rgba(255, 255, 255, 0.3);
+          width: 6px;
+          height: 6px; }
+          /* line 251, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+          #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li button:before {
+            content: none; }
+        /* line 257, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li.slick-active button {
+          background-color: #EDB400;
+          border: 0;
+          -moz-box-shadow: 0px 0px 14px #EDB400;
+          -webkit-box-shadow: 0px 0px 14px #EDB400;
+          box-shadow: 0px 0px 14px #EDB400; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs {
+  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/convocatorias/dinamiza-programs-bg.png");
+  background-position: center;
+  background-repeat: no-repeat; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton {
+  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/mercaton/mercaton-bg.jpg") no-repeat center;
+  position: relative;
+  overflow: hidden; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton:before {
+    background-size: 100% 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/mercaton/mercaton-celebrate-bg.png"); }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-container {
+    padding: 2.5rem 0; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-container {
+        padding: 0; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-container {
+        padding: 2.5rem 0; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-logo {
+      margin: 2.5rem 0; } }
+  /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title {
+    font-family: 'AkzidenzGroteskBQ-BdCnd'; }
+  /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title-bold {
+    font-family: 'AkzidenzGroteskBQ-XBold';
+    margin-bottom: 2.625rem;
+    padding-bottom: 2.625rem;
+    position: relative; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title-bold {
+        font-size: 1.75rem; } }
+    /* line 46, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title-bold span {
+      color: #EDB400; }
+    /* line 50, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title-bold:after {
+      position: absolute;
+      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/mercaton/title-divline.png");
+      height: 13px;
+      width: 95px;
+      bottom: 28px;
+      left: 50%;
+      margin-left: -42px; }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 50, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-title-bold:after {
+          left: 0;
+          margin-left: 0; } }
+  /* line 66, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-button {
+    text-transform: none;
+    background-color: #0085F2;
+    *zoom: 1;
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF0067CE');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjdjZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #0067ce));
+    background-image: -moz-linear-gradient(top, #0085f2 0%, #0067ce 100%);
+    background-image: -webkit-linear-gradient(top, #0085f2 0%, #0067ce 100%);
+    background-image: linear-gradient(to bottom, #0085f2 0%, #0067ce 100%);
+    border: 0;
+    z-index: 5;
+    -moz-border-radius: 8px;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    padding: 1.25rem 4.375rem;
+    font-size: 1.3125rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 66, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-button {
+        padding: 1.25rem 1.875rem;
+        font-size: 1rem;
+        width: 100%; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 66, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-button {
+        padding: 0.9375rem 3.125rem; } }
+    /* line 88, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-button:hover {
+      color: #FFFFFF; }
+  /* line 95, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton .mercaton-categories-list .mercaton-categories-item img {
+    width: 140px;
+    height: auto; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats {
+  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/stats/dinamiza-stats-bg.jpg");
+  background-position: center;
+  background-repeat: no-repeat; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .stats-container {
+    padding: 2.5rem 0; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .stats-container {
+        padding: 1.25rem 0; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .stats-container {
+        padding: 1.875rem 0; } }
+  /* line 21, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .wrap-img-slider {
+    padding: 0 0.625rem; }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item {
+    -moz-border-radius: 33px;
+    -webkit-border-radius: 33px;
+    border-radius: 33px;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 1.75rem 2.125rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item {
+        padding: 1.25rem 0.75rem; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item {
+        padding: 1.25rem 1.0625rem; } }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item {
+        padding: 1.25rem; } }
+    /* line 42, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-number {
+      font-family: 'AkzidenzGroteskBQ-XBold';
+      position: relative;
+      font-size: 2.625rem;
+      color: #FFFFFF;
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-number {
+          font-size: 1.3125rem;
+          padding-bottom: 0.9375rem;
+          margin-bottom: 0.9375rem; } }
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-number {
+          font-size: 1.375rem;
+          padding-bottom: 1.5rem;
+          margin-bottom: 1.5rem; } }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-number {
+          font-size: 2rem;
+          padding-bottom: 1.5rem;
+          margin-bottom: 1.5rem; } }
+      /* line 68, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-number:after {
+        position: absolute;
+        content: '';
+        height: 1px;
+        width: 40px;
+        bottom: 0;
+        left: 50%;
+        margin-left: -20px;
+        background-color: #FFFFFF; }
+    /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-text {
+      color: #EDB400;
+      font-family: 'AkzidenzGroteskBQ-BdCnd';
+      font-size: 2.375rem;
+      line-height: 1.1;
+      margin-bottom: 0; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-text {
+          font-size: 1.3125rem; } }
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-text {
+          font-size: 1.4375rem; } }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+        /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-stats.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-stats .slick-stats-dinamiza .stats-item .stat-text {
+          font-size: 1.625rem; } }
+
+/* line 3, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box {
+  text-align: center;
+  background-color: #444444; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
+    padding: 3.75rem 0;
+    display: inline-block; }
+    @media only screen and (min-width: 75.0625em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
+        padding: 9.375rem 0; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
+        padding-left: 0.9375rem;
+        padding-right: 0.9375rem; } }
+    /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title {
+      font-weight: 400;
+      font-family: 'AkzidenzGroteskBQ-BdCnd';
+      margin-bottom: 1.5625rem;
+      padding-bottom: 1.5625rem;
+      position: relative;
+      text-align: left; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title {
+          text-align: center;
+          font-size: 1.3125rem; } }
+      /* line 33, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title:after {
+        background-color: #EDB400;
+        content: "";
+        display: block;
+        height: 2px;
+        position: absolute;
+        width: 50px;
+        bottom: 0; }
+        @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+          /* line 33, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+          #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title:after {
+            left: 50%;
+            margin-left: -25px; } }
+    /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
+      margin-bottom: 0.25rem;
+      text-align: left; }
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+        /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
+          font-size: 0.8125rem; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+        /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+        #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
+          text-align: center; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+#wrapper-land.wrapper-dinamiza #dinamiza-footer {
+  position: relative;
+  bottom: 0px;
+  z-index: 90;
+  background: #FFFFFF; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+  #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer {
+    background-color: #2E2E2E;
+    padding: 1.5625rem 0; }
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer * {
+      color: #FFFFFF; }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer .inst-copyright {
+      font-size: 0.875rem;
+      font-weight: 200;
+      color: #999999; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 17, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer .inst-copyright {
+          display: inline-block;
+          margin-bottom: 0.625rem; } }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer img#logo-bottom-inst {
+      width: auto;
+      height: auto;
+      max-width: 15rem;
+      max-height: 6.25rem; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer img#logo-bottom-inst {
+          margin: 0.9375rem 0; } }
+    /* line 41, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+    #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer {
+      width: auto;
+      display: table;
+      list-style: outside none none;
+      margin: 0;
+      display: inline-block; }
+      /* line 144, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid {
+        display: table-cell;
+        vertical-align: middle;
+        width: auto;
+        float: none; }
+        /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.has-image, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.short-col, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.has-image, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.short-col {
+          width: 1%; }
+          /* line 153, ../../resources/assets/sass/material/module/_listitems.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.has-image > img, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.short-col > img, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.has-image > img, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.short-col > img {
+            max-width: none;
+            width: 100%; }
+        /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.no-warp, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.no-wrap, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.no-warp, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.no-wrap {
+          white-space: nowrap; }
+        /* line 163, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li:not(:last-of-type), #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid:not(:last-of-type) {
+          padding-right: 0.5rem; }
+        /* line 169, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.vtop, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.vtop {
+          vertical-align: top; }
+        /* line 173, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.vcenter, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.vcenter {
+          vertical-align: middle; }
+        /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li.vbottom, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer .base-item-grid.vbottom {
+          vertical-align: bottom; }
+      /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-top > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-top .base-item-grid, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-top > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-top .base-item-grid {
+        vertical-align: top; }
+      /* line 189, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-center > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-center .base-item-grid, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-center > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-center .base-item-grid {
+        vertical-align: middle; }
+      /* line 195, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-bottom > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.align-bottom .base-item-grid, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-bottom > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.valign-bottom .base-item-grid {
+        vertical-align: bottom; }
+      /* line 201, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.no-spacing > li, #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.no-spacing .base-item-grid {
+        padding: 0 !important; }
+      @media only screen and (min-width: 0em) {
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-1 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-2 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(2n+2) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(2n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-3 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(3n+3) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(3n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-4 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(4n+4) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(4n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-5 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(5n+5) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(5n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-6 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(6n+6) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(6n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-7 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(7n+7) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(7n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-8 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(8n+8) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(8n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-9 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(9n+9) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(9n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-10 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(10n+10) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(10n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-11 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(11n+11) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(11n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-12 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(12n+12) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(12n+1) {
+            padding-left: 1.25rem; } }
+      @media only screen and (min-width: 30.0625em) {
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-1 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-1 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-2 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-2 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-2 > li:nth-of-type(2n+2) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-2 > li:nth-of-type(2n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-3 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-3 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-3 > li:nth-of-type(3n+3) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-3 > li:nth-of-type(3n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-4 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-4 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-4 > li:nth-of-type(4n+4) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-4 > li:nth-of-type(4n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-5 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-5 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-5 > li:nth-of-type(5n+5) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-5 > li:nth-of-type(5n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-6 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-6 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-6 > li:nth-of-type(6n+6) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-6 > li:nth-of-type(6n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-7 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-7 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-7 > li:nth-of-type(7n+7) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-7 > li:nth-of-type(7n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-8 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-8 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-8 > li:nth-of-type(8n+8) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-8 > li:nth-of-type(8n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-9 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-9 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-9 > li:nth-of-type(9n+9) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-9 > li:nth-of-type(9n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-10 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-10 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-10 > li:nth-of-type(10n+10) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-10 > li:nth-of-type(10n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-11 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-11 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-11 > li:nth-of-type(11n+11) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-11 > li:nth-of-type(11n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-12 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-12 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-12 > li:nth-of-type(12n+12) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.small-block-grid-12 > li:nth-of-type(12n+1) {
+            padding-left: 1.25rem; } }
+      @media only screen and (min-width: 40.0625em) {
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-1 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-2 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(2n+2) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(2n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-3 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(3n+3) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(3n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-4 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(4n+4) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(4n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-5 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(5n+5) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(5n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-6 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(6n+6) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(6n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-7 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(7n+7) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(7n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-8 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(8n+8) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(8n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-9 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(9n+9) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(9n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-10 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(10n+10) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(10n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-11 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(11n+11) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(11n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-12 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(12n+12) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(12n+1) {
+            padding-left: 1.25rem; } }
+      @media only screen and (min-width: 61.3125em) {
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-1 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-2 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(2n+2) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(2n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-3 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(3n+3) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(3n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-4 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(4n+4) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(4n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-5 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(5n+5) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(5n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-6 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(6n+6) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(6n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-7 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(7n+7) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(7n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-8 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(8n+8) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(8n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-9 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(9n+9) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(9n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-10 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(10n+10) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(10n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-11 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(11n+11) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(11n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-12 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(12n+12) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(12n+1) {
+            padding-left: 1.25rem; } }
+      @media only screen and (min-width: 64.0625em) {
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-1 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-1 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-1 > li:nth-of-type(1n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-2 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-2 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-2 > li:nth-of-type(2n+2) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-2 > li:nth-of-type(2n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-3 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-3 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-3 > li:nth-of-type(3n+3) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-3 > li:nth-of-type(3n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-4 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-4 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-4 > li:nth-of-type(4n+4) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-4 > li:nth-of-type(4n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-5 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-5 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-5 > li:nth-of-type(5n+5) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-5 > li:nth-of-type(5n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-6 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-6 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-6 > li:nth-of-type(6n+6) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-6 > li:nth-of-type(6n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-7 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-7 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-7 > li:nth-of-type(7n+7) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-7 > li:nth-of-type(7n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-8 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-8 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-8 > li:nth-of-type(8n+8) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-8 > li:nth-of-type(8n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-9 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-9 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-9 > li:nth-of-type(9n+9) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-9 > li:nth-of-type(9n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-10 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-10 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-10 > li:nth-of-type(10n+10) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-10 > li:nth-of-type(10n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-11 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-11 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-11 > li:nth-of-type(11n+11) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-11 > li:nth-of-type(11n+1) {
+            padding-left: 1.25rem; }
+        /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-12 {
+          margin-left: -1.25rem;
+          margin-right: -1.25rem; }
+          /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-12 > li:nth-of-type(n) {
+            padding: 0 1.25rem 0; }
+          /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-12 > li:nth-of-type(12n+12) {
+            padding-right: 1.25rem; }
+          /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer.large-block-grid-12 > li:nth-of-type(12n+1) {
+            padding-left: 1.25rem; } }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 41, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer {
+          margin-top: 0.625rem; } }
+      /* line 50, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+      #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li {
+        padding-right: 0.9375rem !important; }
+        /* line 53, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+        #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li a {
+          filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=40);
+          opacity: 0.4;
+          background-color: transparent; }
+          /* line 58, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li a:hover > i {
+            color: #EDB400; }
+          /* line 63, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-footer.scss */
+          #wrapper-land.wrapper-dinamiza #dinamiza-footer .copyright-social-footer ul.list-social-footer > li a:hover {
+            filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
+            opacity: 1; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+#wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners {
+  background-color: #F9F9F9;
+  position: relative;
+  overflow: hidden; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .partners-container {
+    padding: 2.5rem 0; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .partners-container {
+        padding: 1.25rem 0; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .partners-container {
+        padding: 1.875rem 0; } }
+  /* line 19, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners:before {
+    background-size: 100% 100%;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/partners/dinamiza-partners-bg.png"); }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .partners-subtitle {
+    color: #555555; }
+  /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .slick-dinamiza-partners .partners-slick-item {
+    display: inline-block;
+    vertical-align: middle;
+    float: none;
+    margin: 0 1.875rem; }
+    /* line 38, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .slick-dinamiza-partners .partners-slick-item > a {
+      display: block;
+      vertical-align: middle;
+      float: none; }
+      /* line 43, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .slick-dinamiza-partners .partners-slick-item > a .partners-slick-img {
+        margin: 0 auto; }
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners .slick-dinamiza-partners .partners-slick-item .partners-slick-img {
+      margin: 0 auto; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/sacudete/_sacudete-header.scss */
 #wrapper-land.wrapper-sena #header-land {
@@ -79846,6 +81282,21 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
+  /* line 9, ../../resources/assets/sass/landing/themes/dinamiza/_dinamiza-main.scss */
+  #wrapper-land.wrapper-dinamiza .section-land .section-title {
+    font-family: 'AkzidenzGroteskBQ-BdCnd';
+    font-size: 2.625rem;
+    position: relative;
+    color: #555555;
+    letter-spacing: 1.6px; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 9, ../../resources/assets/sass/landing/themes/dinamiza/_dinamiza-main.scss */
+      #wrapper-land.wrapper-dinamiza .section-land .section-title {
+        font-size: 1.5rem; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 9, ../../resources/assets/sass/landing/themes/dinamiza/_dinamiza-main.scss */
+      #wrapper-land.wrapper-dinamiza .section-land .section-title {
+        font-size: 2rem; } }
 
 /* line 1, ../../resources/assets/sass/landing/themes/sacudete/_sacudete-main.scss */
 #wrapper-land.wrapper-sacudete {
