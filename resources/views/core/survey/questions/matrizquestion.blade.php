@@ -58,7 +58,7 @@
 								<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
                         
                                     <td>
-                                        <ul class="disc no-bullets">
+                                        <ul class="no-bullet">
                                             <% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
                                                 <li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
                                             <% }) %>
