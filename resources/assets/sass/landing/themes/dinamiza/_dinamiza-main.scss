@@ -8,17 +8,17 @@
 	.section-land {
 		.section-title {
 			font-family: 'AkzidenzGroteskBQ-BdCnd';
-			font-size: rem-calc(42);
+			font-size: rem-calc(52);
 			position: relative;
 			color: $charcoal;
 			letter-spacing: 1.6px;
 
 			@media #{$mobile-only}, #{$small-only} {
-				font-size: rem-calc(24);
+				font-size: rem-calc(42);
 			}
 
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only} {
-				font-size: rem-calc(32);
+				font-size: rem-calc(48);
 			}
 		}
 	}
