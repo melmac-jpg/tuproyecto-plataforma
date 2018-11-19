@@ -308,7 +308,6 @@
                     </div>
                     <div class="tabs-content block-vpadding-top">
 
-
                         {{-- SECCIÓN SIME --}}
                         <div id="sime" class="content activate-content">
                             <div class="row">
@@ -411,7 +410,6 @@
                                 </div>
                             </div>
                         </div>
-
 
                         {{-- SECCIÓN SIDE --}}
                         <div id="side" class="content activate-content active">

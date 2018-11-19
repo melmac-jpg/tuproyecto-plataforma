@@ -906,21 +906,25 @@
 					<div class="tablet-6 columns">
 						<div id="section-product-discussion" class="panel-content radius">
 							<div class="" id="wrapper-posts-discussion">
-								@if (Auth::check())
-									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-product') ) !!}
-										<div class="textarea-post-discussion clearfix">
-											<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-											<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-											<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-										</div>
-										<input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
-									{!! Form::close() !!}
-								@endif
-
-								@include('public.noresults', ['message' => 'No hay discusiones'])
-								<section id="discussion-posts-wrap" class="">
-									{{-- Render Tasks template --}}
-								</section>
+                                @if (Auth::check())
+                                    <% if(!owner){ %>
+                                        {!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-product') ) !!}
+                                            <div class="textarea-post-discussion clearfix">
+                                                <textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+                                                <label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+                                                <button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+                                            </div>
+                                            <input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
+                                        {!! Form::close() !!}
+                                    <% } %>
+                                        
+                                    @include('public.noresults', ['message' => 'No hay discusiones'])
+                                    <section id="discussion-posts-wrap" class="">
+                                        {{-- Render Tasks template --}}
+                                    </section>
+                                @else
+                                    <span>Inicia sesión para realizar discusiones con el vendedor.</span>
+                                @endif
 							</div>
 						</div>
 					</div>
