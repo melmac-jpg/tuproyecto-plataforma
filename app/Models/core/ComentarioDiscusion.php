@@ -136,8 +136,7 @@ class ComentarioDiscusion extends Model
 	 */
    	public function notification($job, $data)
    	{
-   		try
-   		{
+   		try{
 			// Data discussion
             $discussion = Discusion::select('discucion.*', 'discucion_institucion.codigo_institucion as institucion', 
                 DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'usuario.correo_electronico')
@@ -172,7 +171,7 @@ class ComentarioDiscusion extends Model
 				->where('comentario_discucion.codigo_discucion', $discussion->codigo_discucion)
 				->whereNotIn('comentario.codigo_usuario', [$comment->codigo_usuario, $discussion->codigo_usuario])
             	->get();
-// dd($participants);
+
 			// Mail notification
 			$dataMail = [];
             $dataMail['_title'] = $data['title'];
@@ -184,7 +183,6 @@ class ComentarioDiscusion extends Model
 
 			foreach ($participants as $partaker) {
                 $dataMail['_to'] = $partaker->correo_electronico;
-                // $dataMail['_to'] = 'back1tuproyecto@gmail.com';
                 $dataMail['_to_name'] = ucwords(strtolower($partaker->nombre_usuario));
 				// Send Mail Notification
 				SendEmail::notification($dataMail);
@@ -193,7 +191,6 @@ class ComentarioDiscusion extends Model
 			if($data['owner_mail_code'] != $discussion->codigo_usuario) {
 				// Send Mail Owner post discussion
 				$dataMail['_to'] = $discussion->correo_electronico;
-				// $dataMail['_to'] = 'back1tuproyecto@gmail.com';
                 $dataMail['_to_name'] = ucwords(strtolower($discussion->nombre_usuario));
 				SendEmail::notification($dataMail);
 			}

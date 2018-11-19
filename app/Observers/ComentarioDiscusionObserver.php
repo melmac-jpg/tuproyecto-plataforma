@@ -23,27 +23,12 @@ class ComentarioDiscusionObserver
 			if( $userReceivedBy instanceof MDBUsuario && $notifyOwner['receivedBy'] !== Auth::user()->codigo_usuario ) {
 			   	// Broadcasting event
                 event(new Notification($notifyOwner));
-                
-            //     // Send mail to owner resource
-            //     // if(!empty($notifyOwner['dataByMailUserMail'])){
-            //     //     $data = [];
-            //     //     $data['_title'] = $notifyOwner['title'];
-            //     //     $data['url_discusion'] = $notifyOwner['url'];
-            //     //     $data['_subject'] = 'Notificación comentario';
-            //     //     $data['_to'] = $notifyOwner['dataByMailUserMail'];
-            //     //     $data['_inst'] = RegistroSesion::getInstitution();
-            //     //     $data['_owner_mail'] = Auth::user()->nombre_usuario;                
-            //     //     $data['_template'] = 'emails.discussion.comentarynotification';
-            //     //     $data['_to_name'] = ucwords(strtolower($notifyOwner['dataByMailUserName']));
-            //     //     SendEmail::notification($data);
-            //     // }
 			}
 
 			if(isset($notifyParticipants['receivedBy']) && is_array($notifyParticipants['receivedBy']) && count($notifyParticipants['receivedBy']) > 0) {
 				// Broadcasting event
 				event(new Notification($notifyParticipants));
-            }
-            
+            }            
 
             // Mail notification
 		    Queue::push('App\ComentarioDiscusion@notification',['codigo_comentario' => $model->codigo_comentario, 'codigo_discucion' => $model->codigo_discucion, 'codigo_institucion' => RegistroSesion::getInstitution(), 'url' => $notifyOwner['url'], 'title' => $notifyOwner['title'], 'owner_mail_code' => Auth::user()->codigo_usuario, 'owner_mail' => Auth::user()->nombre_usuario]);
@@ -91,29 +76,11 @@ class ComentarioDiscusionObserver
 		$discussionComment = ComentarioDiscusion::buildComment($discussionComment);
 		$participants = Discusion::getParticipants(['discussion' => $discussionComment->codigo_discucion]);
   
-        // Init attributes by mail
-        // $dataByMail['user_name'] = ''; 
-        // $dataByMail['user_email'] = '';
-
-        // if(empty($participants)){
-        //     if($discussion->codigo_modulo == Modulo::getModule('marketplace') && $discussion->codigo_usuario != Auth::user()->codigo_usuario){
-        //         $user = Usuario::find($discussion->codigo_usuario);
-        //         $dataByMail['user_name'] = $user->nombre_usuario;
-        //         $dataByMail['user_email'] = $user->correo_electronico;
-        //     }
-        // }
-
 		foreach($participants as $participant) {
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($participant->codigo_usuario);
             
 			if(is_numeric($codigo_usuario)) {
                 $participantCods[] = $codigo_usuario;
-
-                // if($discussion->codigo_modulo == Modulo::getModule('marketplace')){
-                //     $user = Usuario::find($codigo_usuario);
-                //     $dataByMail['user_name'] = $user->nombre_usuario;
-                //     $dataByMail['user_email'] = $user->correo_electronico;
-                // }
 			}
         }
 
@@ -126,9 +93,7 @@ class ComentarioDiscusionObserver
 			'image' => $discussionComment->imagen_usuario,
 			'content' => $discussion->texto_discucion,
 			'resource' => $discussion->codigo_discucion,
-            'module' => Modulo::getModule('discussion'),
-            // 'dataByMailUserName' => $dataByMail['user_name'],
-            // 'dataByMailUserMail' => $dataByMail['user_email']
+            'module' => Modulo::getModule('discussion')
 		];
 		$notifyParticipants = [
 			'title' => transtp('notifications.discussion_comment.titleAlt.general'),

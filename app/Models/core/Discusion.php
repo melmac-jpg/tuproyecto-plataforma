@@ -118,6 +118,7 @@ class Discusion extends Model
 	   			$dataOrigin->titulo_origen = '';
 	   			$dataOrigin->texto_origen = $advice->descripcion_asesoria;
 	   			$dataOrigin->usuario_origen = $advice->codigo_usuario;
+	   			$dataOrigin->seg_usuario_origen = $advice->seg_codigo_usuario;
 	   			$dataOrigin->url_origen = URL::route('mentoria.preguntas.show', ['preguntas' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)], false);
 	   			$dataOrigin->imagen_origen = '';
 	    	break;
