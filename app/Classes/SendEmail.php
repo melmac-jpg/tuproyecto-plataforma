@@ -25,7 +25,7 @@ class SendEmail {
 		if(!isset($data['_to']) || trim($data['_to']) == '') {
 			throw new \Exception('SendEmail Can not be empty _to');
 		}
-
+        
 		// Prepare data institution
 		$institution = Institucion::find(RegistroSesion::getInstitution());
 		if(!$institution instanceof Institucion) {
@@ -39,7 +39,8 @@ class SendEmail {
 		}
 
 		$data['_inst_color'] = Institucion::getColor($institution->codigo_institucion);
-		$data['_inst_name'] = $institution->nombre_institucion;
+        $data['_inst_name'] = $institution->nombre_institucion;
+        $data['_inst_slug'] = $institution->slug_institucion;
 		$data['_inst_img'] =  $institution->imagen_notificacion_mail ?: $institution->logo_institucion;
 
 		// Meta tags
