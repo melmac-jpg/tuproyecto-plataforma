@@ -12,7 +12,6 @@ app || (app = {});
 	app.MarketPlaceCreateProductView = Backbone.View.extend({
 
 		el: '#create-product-marketplace',
-        templateEntity: _.template( ($('#selector-entity-tpl').html() || '') ),
 		template: _.template( ($('#marketplace-create-product-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-product-create-tpl').html() || '') ),
 		events:{
@@ -136,11 +135,13 @@ app || (app = {});
 			this.setImgUploaderCrop();
 			this.ready();
 
+            this.$unitsProduct = this.$('.ui-spinner');
             this.$btnCallModal = this.$('#btn-modal-base-create-entity');
             this.$choiceEntitiesProduct = this.$('.choice-entities-product');
             this.$choiceModalityProduct = this.$('.choice-modality-product');
 
             this.$btnCallModal.addClass('disabled');
+            this.$unitsProduct.toggleClass('disabled', true);
             this.$choiceEntitiesProduct.toggleClass('disabled', true);
             this.$choiceModalityProduct.toggleClass('disabled', true);
 		},
@@ -502,6 +503,11 @@ app || (app = {});
             if(selector == window._tp.classProduct['service']){
                 this.$('.choice-modality-product').toggleClass('disabled', false);
                 this.$modality.attr('required', 'required');
+
+                this.$("input[name='cantidad_producto']").val('0');
+                this.$('#cantidad_producto').val('0');
+                this.$unitsProduct.toggleClass('disabled', true);
+                this.$unitsProduct.removeAttr('required');
             }else{
                 this.$modality.val(0);
 				this.$modality.trigger('change');
@@ -510,6 +516,9 @@ app || (app = {});
     			if( this.$modality.hasClass('initialized') ) {
                     this.$modality.material_select();
                 }
+
+                this.$unitsProduct.toggleClass('disabled', false);
+                this.$unitsProduct.attr('required', 'required');
 
                 this.$('.choice-modality-product').toggleClass('disabled', true);
                 this.$modality.removeAttr('required');

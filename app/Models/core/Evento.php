@@ -53,9 +53,16 @@ class Evento extends Model {
     public static function getUrlEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'imagen_usuario', 'nickname_usuario',
-			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario")
-		);
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'imagen_usuario', 'nickname_usuario', 'seo.*',
+            DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"),
+            DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
+            DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores')),
+            // Evaluate session user register in event
+            (Auth::check() ? 
+                DB::raw('(CASE WHEN usuario_evento.codigo_usuario_evento IS NULL THEN false ELSE true END) AS register') : DB::raw('false AS register')),
+            (Auth::check() ? 
+                DB::raw('usuario_evento.codigo_usuario_evento AS codigo_usuario_evento') : DB::raw('null AS codigo_usuario_evento'))		
+        );
 
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
@@ -66,7 +73,25 @@ class Evento extends Model {
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        
+        $query->leftJoin('core.seo', function($join){
+			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
+				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
+		});
+
+        // Evaluate session user register in event
+        if(Auth::check()) {
+            $query->leftJoin('core.usuario_institucion', function($join) {
+                $join->on('usuario_institucion.codigo_institucion', '=', 'evento_institucion.codigo_institucion');
+                $join->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
+            });
+
+            $query->leftJoin('core.usuario_evento', function($join) {
+                $join->on('usuario_institucion.codigo_usuario_institucion', '=', 'usuario_evento.codigo_usuario_institucion');
+                $join->on('usuario_evento.codigo_evento', '=', 'evento.codigo_evento');
+            });
+        }
 
 		$query->whereRaw("trim(lower(url_evento)) = trim(lower('$event'))");
 		$query->whereRaw("trim(lower(url_evento)) != ''");
@@ -81,13 +106,18 @@ class Evento extends Model {
     public static function getEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'seo.*');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
-		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+        $query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+        
+        $query->leftJoin('core.seo', function($join){
+			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
+				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
+		});
 
 		$query->where('evento.codigo_evento', $event);
 		return $query->first();
@@ -97,11 +127,10 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-		$query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
-			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario")
-		);
-		$query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-
+        $query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"));
+        
+        $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -283,6 +312,7 @@ class Evento extends Model {
 		$object->url_evento_organizador = $event->url_evento_organizador;
 		$object->nombre_evento = strip_tags($event->nombre_evento);
 		$object->descripcion_evento = $event->descripcion_evento;
+		$object->resumen_evento = $event->resumen_evento;
 		$object->lugar_evento = $event->lugar_evento;
 		$object->codigo_tipo_evento = $event->codigo_tipo_evento;
 		$object->codigo_ciudad = $event->codigo_ciudad;
@@ -301,18 +331,21 @@ class Evento extends Model {
 		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
 		$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 
-		$userEvent = UsuarioEvento::join('core.usuario_institucion', function($join) use($event){
-			$join->on('usuario_evento.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('codigo_evento', $event->codigo_evento)
-				->where('codigo_institucion', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
-			}
-		)->first();
+		// SEO
+		$object->nombre_facebook = $event->nombre_facebook;
+		$object->nombre_twitter = $event->nombre_twitter;
+		$object->descripcion_facebook = $event->descripcion_facebook;
+		$object->descripcion_twitter = $event->descripcion_twitter;
+		$object->imagen_facebook = $event->imagen_facebook;
+		$object->imagen_twitter = $event->imagen_twitter;
+        $object->url_canonica = $event->url_canonica;
+        $object->directivas = !empty($event->indexar_motores) ? "{$event->indexar_motores},{$event->enlaces_motores_busqueda}" : '';
+        $object->tags_content = $event->tags()->get()->implode('texto_tag', ',');
+        
+        $object->register = $event->register;
+        $object->codigo_usuario_evento = $event->codigo_usuario_evento;
 
-		if(!is_null($userEvent)){
-			$object->register = true;
-			$object->codigo_usuario_evento = $userEvent->codigo_usuario_evento;
-		}
+        // dd($object);
 
 		switch ($event->codigo_tipo_evento) {
 			case TipoEvento::getTypeEvent('mentoring'):
@@ -473,4 +506,9 @@ class Evento extends Model {
 	{
 		return $this->hasOne('App\UsuarioEvento', 'codigo_usuario_institucion', 'codigo_usuario_institucion');
 	}
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_evento', 'codigo_evento', 'codigo_tag');
+    }
 }

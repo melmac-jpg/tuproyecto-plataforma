@@ -67,6 +67,7 @@ var PATHS = {
 		 	libsPath +'/foundation/js/foundation/foundation.tab.js',
 		 	libsPath +'/foundation/js/foundation/foundation.tooltip.js',
 		 	libsPath +'/foundation/js/foundation/foundation.topbar.js',
+		 	libsPath +'/foundation/js/foundation/foundation.magellan.js',
 		 	libsPath +'/underscore/underscore.js',
 		 	libsPath +'/backbone/backbone.js',
 		 	libsPath +'/backbone.paginator/lib/backbone.paginator.js',
@@ -373,7 +374,7 @@ var PATHS = {
 			'views/previewpost.js',
 			'views/sectiontitle.js',
 			'views/eventmodal.js',
-			'views/mentoring/mentoringswitchroles.js',
+			'views/mentoring/mentoringbase.js',
 			'views/mentoring/mentoringquestionitem.js',
 			'views/mentoring/mentoringquestionitemgrid.js',
 			'views/mentoring/mentoringquestionlist.js',
@@ -416,6 +417,7 @@ var PATHS = {
 			'views/vote.js',
 			'views/userlikes.js',
 			'views/userlikeslist.js',
+			'views/project/projectbase.js',
 			'views/project/project.js',
 			'views/project/projectlist.js',
 			'views/project/projectitem.js',
@@ -545,12 +547,16 @@ var PATHS = {
 			'views/marketplace/marketplaceproductitem.js',
 			'views/marketplace/marketplacetrendingitem.js',
 			'views/marketplace/marketplacetrendinglist.js',
+			'views/marketplace/marketplacepromotionsitem.js',
+			'views/marketplace/marketplacepromotionslist.js',
 			'views/marketplace/marketplacepurchase.js',
 			'views/marketplace/discussionhide.js',
 			'views/marketplace/mybuylist.js',
 			'views/marketplace/mybuyitem.js',
 			'views/marketplace/saleslist.js',
 			'views/marketplace/salesitem.js',
+			'views/marketplace/promotionslist.js',
+			'views/marketplace/promotionsitem.js',
 			// 'views/marketplace/saledetaillist.js',
 			// 'views/marketplace/saledetailitem.js',
 			'views/marketplace/marketplaceproductactions.js',
@@ -795,25 +801,26 @@ elixir(function (mix) {
 		}
 
 		// Minify css
-	  // ----------
-	  if(!onlyApplication && !copiying) {
-		  mix.styles(PATHS.css['landing'],
-		  	elixir.config.publicPath +'/css/vendor-landing.min.css'
-		  )
-		}
-	  if(!onlyLanding && !copiying) {
-		  mix.styles(PATHS.css['app'],
-		  	elixir.config.publicPath +'/css/vendor.min.css'
-		  );
-		}
+        // ----------
+        if(!onlyApplication && !copiying) {
+            mix.styles(PATHS.css['landing'],
+                elixir.config.publicPath +'/css/vendor-landing.min.css'
+            )
+        }
+        
+        if(!onlyLanding && !copiying) {
+            mix.styles(PATHS.css['app'],
+                elixir.config.publicPath +'/css/vendor.min.css'
+            );
+        }
 
-	  // Copy files
-	  // ----------
-	  if(copiying || elixir.config.production) {
+        // Copy files
+        // ----------
+        if(copiying || elixir.config.production) {
 		 	for (var fileCopy in PATHS.copy) {
 		  	mix.copy( fileCopy, PATHS.copy[fileCopy] );
 		 	}
-	  }
+	    }
 	}
 
 	// Compile with browserify
@@ -842,25 +849,25 @@ elixir(function (mix) {
 	}
 
 	// Cache busting
-  // -------------
-  mix.version([
-  	'css/application.css',
-  	'css/vendor.min.css',
-  	'css/landing.css',
-  	'css/vendor-landing.min.css',
-  	'js/app.min.js',
-  	'js/landing.min.js',
-  	'js/vendor/vendor-landing.min.js',
-  	'js/vendor/vendor.min.js',
-  	'js/vendor/third-party.js',
-  	'js/bundle.js',
-  	'js/realtime.app.js',
-  	'js/component.js'
-  ]);
+    // -------------
+    mix.version([
+        'css/application.css',
+        'css/vendor.min.css',
+        'css/landing.css',
+        'css/vendor-landing.min.css',
+        'js/app.min.js',
+        'js/landing.min.js',
+        'js/vendor/vendor-landing.min.js',
+        'js/vendor/vendor.min.js',
+        'js/vendor/third-party.js',
+        'js/bundle.js',
+        'js/realtime.app.js',
+        'js/component.js'
+    ]);
 
-  // refresh automatically the browser
-  // --------------------------------
-  // mix.browserSync({
-  //     proxy: 'project.dev'
-  // });
+    // refresh automatically the browser
+    // --------------------------------
+    // mix.browserSync({
+    //     proxy: 'project.dev'
+    // });
 });

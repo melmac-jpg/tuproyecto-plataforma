@@ -38,13 +38,13 @@ export default function () {
 	*/
 	notificationSchema.statics.findResource = function (notify, user) {
 		var notifyQuery = this.findOne({
-			resource: notify.resource || null,
+			resource: notify.resource || null, 
 			module: notify.module || null,
 			institution: notify.institution,
             readBy: { $nin: [user] },
             deletedBy: { $nin: [user] },
 			receivedBy: { $in: [user] },
-			type: notify.type
+			type: notify.type != typeNotify['general'] ? notify.type : null
 
 		}, 'title type resource module receivedBy deliveredBy')
 		.populate(

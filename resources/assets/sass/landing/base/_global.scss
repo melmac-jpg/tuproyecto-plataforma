@@ -36,19 +36,26 @@
 // --------------------------------------------------------------------------
 
 .block-vpadding-top {
-	padding-top: rem-calc(50);
+	padding-top: rem-calc(15);
+
+	@media  #{$tablet-only}, #{$medium-only} {
+		padding-top: rem-calc(30);
+	}
+
+	@media #{$xlarge-up} {
+		padding-top: rem-calc(50);
+	}
 }
 
 .block-vpadding-bottom {
-	padding-bottom: rem-calc(50);
-}
+	padding-bottom: rem-calc(15);
 
-@media #{$small-only}, #{$mobile-only} {
-	.block-vpadding-top {
-		padding-top: rem-calc(30);
-	}
-	.block-vpadding-bottom {
+	@media  #{$tablet-only}, #{$medium-only} {
 		padding-bottom: rem-calc(30);
+	}
+
+	@media #{$xlarge-up} {
+		padding-bottom: rem-calc(50);
 	}
 }
 

@@ -231,7 +231,7 @@ app || (app = {});
                 validation: {
                     // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
                     itemLimit: 0,
-                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                    sizeLimit: (10 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
                 // Events handlers
                 callbacks: {
@@ -306,12 +306,12 @@ app || (app = {});
             var _this = this,
                 count = 0;
 
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
             if( success ) {
                 _.each(resp, function(file) {
-
                     var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', count);
                     this.itemWasLoaded($itemFile, file);
 
@@ -325,27 +325,15 @@ app || (app = {});
         */
         itemWasLoaded: function ($itemFile, fileObj) {
 
+            if(!fileObj.owner){
+                $itemFile.find('a').remove('.qq-upload-delete-selector');
+            }
+
+            // add address from file
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-             // if(!this.model.get('owner')){
-                // $itemFile.find(".qq-upload-delete").css('display', 'none');
-            // }
-
-            // $itemFile.find('select').addClass('qq-hide');
-
-            // if( fileObj['codigo_documento'] !== undefined ){
-            //     $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
-            //              .attr('selected', true);
-
-            //     $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
-            // }
-
-            // if ( fileObj['codigo_privacidad_contenido'] !== undefined ){
-            //     $itemFile.find('#codigo_privacidad_contenido option[value='+ fileObj['codigo_privacidad_contenido'] +']')
-            //              .attr('selected', true);
-
-            //     $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
-            // }
+            // add date from file
+            $itemFile.find('.date-file').html('<em>' +window.moment(fileObj.fecha_adjunto).format("dddd[,] DD [de] MMMM") +'</em>, '+ window.moment(fileObj.fecha_adjunto).format("YYYY") +' - <em>'+ window.moment(fileObj.fecha_adjunto).format("hh:mm A") + ' </em>');
 
             // reload plugins function
             this.onReadyFile();

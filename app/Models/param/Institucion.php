@@ -55,7 +55,9 @@ class Institucion extends Model {
 		}elseif (strpos(Request::getHost(), 'demo') !== false) {
 			return 'demo';
 		}elseif (strpos(Request::getHost(), 'emprendimientometropol') !== false) {
-			return 'creame';
+            return 'creame';
+        }elseif (strpos(Request::getHost(), 'dinamiza') !== false) {
+            return 'dinamiza';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}
@@ -302,7 +304,8 @@ class Institucion extends Model {
     */
     public static function hasPermission($permissionName)
     {
-        return Rol::hasPermission(RegistroSesion::getInstitution(), $permissionName);
+        $role = Rol::where('name', RegistroSesion::getInstitution())->first();
+        return $role->hasPermission($permissionName);
     }
 
 	/**
@@ -317,5 +320,10 @@ class Institucion extends Model {
     public function metas()
     {
         return $this->hasMany('App\MetaInstitucion','codigo_institucion','codigo_institucion');
+    }
+
+    public function social()
+    {
+        return $this->hasMany('App\RedSocialInstitucion','codigo_institucion', 'codigo_institucion');
     }
 }

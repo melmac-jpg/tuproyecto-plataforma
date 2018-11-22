@@ -64,7 +64,6 @@ var app = app || {};
             this.copyingText();
             this.configUiSlider();
 
-
             // Chart global options
             Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
             Chart.defaults.global.defaultFontSize = 13;

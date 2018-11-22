@@ -5,7 +5,44 @@
 	{{-- ------------------ Mentoring Templates JS -------------------- --}}
 	{{-- layout mentoring views --}}
 	<script type="text/template" id="rol-switch-mentoring-tpl">
+        <!-- module navigation -->
+		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <div class="tabs-container">
+                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                            <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+                            </li>
+                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
 
+        <!-- module responsive navigation -->
+        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Mentoría<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                            <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+                            </li>
+                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+                            </li>
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
 		{{-- Sub menu nav --}}
 		<div class="row">
 			<div class="small-12 columns">
@@ -27,50 +64,27 @@
 			<div class="small-12 columns">
 				<div id="container-sections-mentoring" class="panel-content radius">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
-						<div class="row">
-							<div class="small-12 columns">
-								<ul id="mentor-list-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
-									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
-									</li>
-									<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
-									</li>
-									<!--<li class="tab-title <%- tab == 'sesiones' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.sesiones.index') %>" title="Sesiones" aria-controls="mentoring-sessions">Sesiones</a>
-									</li>-->
-									<!--<li class="tab-title <%- tab == 'disponibilidad' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.disponibilidad.index') %>" title="Disponibilidad" aria-controls="mentoring-availability">Disponibilidad</a>
-									</li>-->
-								</ul>
-							</div>
-						</div>
 
 						<div class="row">
 							<div class="small-12 columns">
 								<div class="tabs-content section-content-mentoring">
 
 									<section class="content <%- tab == 'mentores' ? 'active' : '' %>" id="mentoring-mentors">
-										{{-- render mentoring mentors --}}
+										{{-- render mentoring mentors template id="mentor-list-tpl" --}}
 									</section>
 
 									<section class="content <%- tab == 'preguntas' ? 'active' : '' %>" id="mentoring-questions">
-										{{-- render mentoring questions --}}
-									</section>
-
-									<!--<section class="content <%- tab == 'sesiones' ? 'active' : '' %>" id="mentoring-sessions">
-										{{-- render mentoring sessions --}}
-									</section>
-
-									<section class="content <%- tab == 'disponibilidad' ? 'active' : '' %>" id="mentoring-availability">
-										{{-- render mentoring availability --}}
-										<div id="calendar-availability" class="calendar-availability"></div>
-									</section>-->
-
+										{{-- render mentoring questions template id="mentoring-viewquestions-tpl" --}}
+                                    </section>
+                                
 								</div>
 							</div>
 						</div>
-					<% } %>
+                    <% }else{ %>
+                        <section class="content" id="mentoring-create">
+                            {{-- render mentoring view create --}}
+                        </section>
+                    <% } %>
 				</div>
 			</div>
 		</div>
@@ -293,7 +307,7 @@
 			        <span class="thin-text text-sm gray-dark-text linear-span">Creado por
 			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>" class="inst-color-secondary"><%= window.Misc.strToNickname(nickname_usuario_emprendedor) %></a>
 			        	<%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %>
-			        </spa>
+			        </span>
 	    		</li>
 	    	</ul>
 	    </td>
@@ -1154,10 +1168,14 @@
 								<% if(!owner){ %>
 									<ul class="no-bullet">
 										<li>
-											<a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
+                                            <a href="<%- window.Misc.urlFull( Route.route('mentoria.preguntas.create', {'nickname': nickname_usuario}) ) %>" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
+                                                <i class="mdi mdi-presentation icon-btn vtop"></i>
+                                                Solicitar mentoría
+                                            </a>
+											<!--a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
 												<i class="mdi mdi-presentation icon-btn vtop"></i>
 												Solicitar mentoría
-											</a>
+											</a-->
 										</li>
 										<li>
 											<a href="#" title="" id="recommendation-mentor" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Recomendar a un colega!">

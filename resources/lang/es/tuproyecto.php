@@ -63,7 +63,7 @@ return [
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
 		'mycontent' => 'Mi contenido',
-		'main' => 'Principal',
+		'main' => 'Proyectos',
 		'remove' => 'Eliminar emprendimiento',
 		'businessmodel' => 'Modelo de negocio',
 
@@ -138,7 +138,7 @@ return [
 			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:'
 		],
 		'comment' => [
-			'notification' => 'Se ha registrado un nuevo comentario en la siguiente proceso: '
+			'notification' => 'Se ha registrado un nuevo comentario en el siguiente proceso: '
 		],
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
@@ -259,5 +259,9 @@ return [
 	'auth' => [
 		'user' => 'No existe una cuenta con el correo electrónico asociado.',
 		'password' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
-	],
+    ],
+    
+    'text_security' => [
+		'email' => ''
+	]
 ];

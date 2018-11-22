@@ -161,7 +161,9 @@
 	@import "material/module/progress-bars";
 	@import "material/module/tooltips";
 	@import "material/module/calendar";
+    @import "material/module/nav-module-bar";
 	@import "material/base/global";
+    
 // layouts
 // ------------------------------
 	// learn
@@ -182,6 +184,7 @@
 	@import "material/layout/sections/marketplace/marketplace-mypurchases";
 	@import "material/layout/sections/marketplace/marketplace-createproduct";
 	@import "material/layout/sections/marketplace/marketplace-evaluation";
+	@import "material/layout/sections/marketplace/marketplace-mypromotions";
 	// calendar
 	@import "material/layout/sections/calendar/event-main";
 	@import "material/layout/sections/calendar/event-browse";

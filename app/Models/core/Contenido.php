@@ -93,7 +93,9 @@ class Contenido extends Model {
 		$query = Contenido::query();
 		$query->select('contenido.*', 'tipo_contenido_insti.codigo_tipo_contenido','tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'nickname_usuario', 'imagen_usuario',
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
-			(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article'))
+			(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article')),
+            DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
+            DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores'))
 		);
 
 		$query->join('core.contenido_institucion', function($join) {
@@ -109,7 +111,12 @@ class Contenido extends Model {
     	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        
+        $query->leftJoin('core.seo', function($join){
+			$join->on('contenido.codigo_contenido', '=', 'seo.id_recurso')
+				->where('seo.codigo_modulo', Modulo::getModule('blog'));
+		});
 
 		$query->where(function($query)
 		{
@@ -333,7 +340,18 @@ class Contenido extends Model {
 		$object->imagen_usuario = $article->imagen_usuario;
 		$object->nickname_usuario = $article->nickname_usuario;
 
-		$object->url_profile = $article->usuario->getProfileUrl();
+        $object->url_profile = $article->usuario->getProfileUrl();
+        
+        // SEO
+		$object->nombre_facebook = $article->nombre_facebook;
+		$object->nombre_twitter = $article->nombre_twitter;
+		$object->descripcion_facebook = $article->descripcion_facebook;
+		$object->descripcion_twitter = $article->descripcion_twitter;
+		$object->imagen_facebook = $article->imagen_facebook;
+		$object->imagen_twitter = $article->imagen_twitter;
+        $object->url_canonica = $article->url_canonica;
+        $object->directivas = !empty($article->indexar_motores) ? "{$article->indexar_motores},{$article->enlaces_motores_busqueda}" : '';
+		$object->tags_content = $article->tags()->get()->implode('texto_tag', ',');
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$article->codigo_contenido, Recurso::getResource('blog.gestion')]);
@@ -361,4 +379,9 @@ class Contenido extends Model {
 	{
 		return $this->hasMany('App\ContenidoInstitucion', 'codigo_contenido', 'codigo_contenido');
 	}
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_contenido', 'codigo_contenido', 'codigo_tag');
+    }
 }

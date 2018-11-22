@@ -11,6 +11,8 @@ use Auth, Lang, Log, DB, TuProyecto, Input, SendEmail;
 
 use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\Usuario;
 
+use App\Rules\ValidIfLower;
+
 class OfertaController extends Controller
 {
 	/**
@@ -42,29 +44,32 @@ class OfertaController extends Controller
 	public function store(Request $request)
 	{
 		if ($request->ajax()) {
-			$purchase = new Compra;
-			if ($purchase->isValid($request->all())) {
+            $data = $request->all();
+            $purchase = new Compra;
 
-				// Decrypt src-params
-				list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
-				if(!$codigo_producto || !is_numeric($codigo_producto)) {
-					abort(403);
-				}
+            // Decrypt src-params
+            list($codigo_producto) = TuProyecto::decryptSrcParams($request->codigo_producto);
+            if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                abort(403);
+            }
 
-				$product = Producto::find($codigo_producto);
-				if(!$product instanceof Producto) {
-					abort(404);
-				}
-
-				$class = ClaseProducto::find($product->codigo_clase_producto);
+            $product = Producto::find($codigo_producto);
+            if(!$product instanceof Producto) {
+                abort(404);
+            }
+            
+            $data['precio_producto'] = $product->precio_producto;
+			if ($purchase->isValid($data)) {
+            
+                $class = ClaseProducto::find($product->codigo_clase_producto);
                 if(!$class instanceof ClaseProducto) {
                     abort(404);
                 }
-
-				$seller = Usuario::find($product->codigo_usuario);
-				if(!$seller instanceof Usuario){
-					abort(404);
-				}
+                
+                $seller = Usuario::find($product->codigo_usuario);
+                if(!$seller instanceof Usuario){
+                    abort(404);
+                }
 
                 // Only units to validate product classes that require it
                 if($class->manejo_unidades) {
@@ -77,40 +82,40 @@ class OfertaController extends Controller
                     }
                 }
 
-				DB::beginTransaction();
-				try {
-					// Purchase
-					$purchase->codigo_producto = $product->codigo_producto;
-					$purchase->valor_total_compra = $request->precio_oferta;
-					if($class->manejo_unidades) {
-						$purchase->unidad_producto = intval($request->unidades);
-					}
-					$purchase->codigo_usuario = Auth::user()->codigo_usuario;
-					$purchase->seg_codigo_usuario = $seller->codigo_usuario;
-					$purchase->codigo_estado = Estado::getState('offer');
-					$purchase->fecha_compra = date('Y-m-d');
-					$purchase->hora_compra = date('H:i:s');
-					$purchase->codigo_institucion = RegistroSesion::getInstitution();
-					$purchase->save();
+                DB::beginTransaction();
+                try {
+                    // Purchase
+                    $purchase->codigo_producto = $product->codigo_producto;
+                    $purchase->valor_total_compra = $request->valor_total_compra;
+                    if($class->manejo_unidades) {
+                        $purchase->unidad_producto = intval($request->unidades);
+                    }
+                    $purchase->codigo_usuario = Auth::user()->codigo_usuario;
+                    $purchase->seg_codigo_usuario = $seller->codigo_usuario;
+                    $purchase->codigo_estado = Estado::getState('offer');
+                    $purchase->fecha_compra = date('Y-m-d');
+                    $purchase->hora_compra = date('H:i:s');
+                    $purchase->codigo_institucion = RegistroSesion::getInstitution();
+                    $purchase->save();
 
-					// Send notification
-					$data = [];
-					$data['_template'] = 'emails.marketplace.offer';
-					$data['_inst'] = RegistroSesion::getInstitution();
-					$data['_subject'] = 'Oferta';
-					$data['_to'] = $seller->correo_electronico;
-					$data['_to_name'] = ucwords(strtolower($seller->nombre_usuario));
-					$data['_url_action'] = route('marketplace.ventas.index');
-					SendEmail::notification($data);
+                    // Send notification
+                    $data = [];
+                    $data['_template'] = 'emails.marketplace.offer';
+                    $data['_inst'] = RegistroSesion::getInstitution();
+                    $data['_subject'] = 'Oferta';
+                    $data['_to'] = $seller->correo_electronico;
+                    $data['_to_name'] = ucwords(strtolower($seller->nombre_usuario));
+                    $data['_url_action'] = route('marketplace.ventas.index');
+                    SendEmail::notification($data);
 
-					// Commit Transaction
-					DB::commit();
-					return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
-				}catch(\Exception $e){
-					DB::rollback();
-					Log::error($e->getMessage());
-					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-				}
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
 			}
 			return response()->json(['success' => false, 'errors' => $purchase->errors]);
 		}

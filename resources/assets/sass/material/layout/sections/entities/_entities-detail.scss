@@ -3,15 +3,13 @@
 %entities-detail {
 
 	#wrapper-detail-project {
-
-		.header-section {
+		.header-section { 
 			padding-bottom: rem-calc(65);
 		}
 
 		#project-header-content {
 			background-color: transparent;
-			padding: rem-calc(0 0 18);
-			margin-top: rem-calc(-45);
+			padding: rem-calc(0);
 			position: relative;
 			z-index: 81;
 

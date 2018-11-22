@@ -64,8 +64,10 @@ app || (app = {});
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
-            this.$el.append( this.$wrapViewMore );
-
+            if( window.Misc.checkSession(false) ) {
+                this.$el.append( this.$wrapViewMore );
+            }
+            
             // renference to elements
             this.$formDiscussion = this.$(this.parameters['formDiscussion']);
 

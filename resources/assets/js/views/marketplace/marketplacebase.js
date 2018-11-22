@@ -32,10 +32,13 @@ app || (app = {});
 				_.extend(this.parameters, opts.parameters);
 
 			// Init Attributes
-			this.marketPlaceTrendingList = new app.MarketPlaceList();
-			this.marketPlaceList = new app.MarketPlaceList();
 			this.buysList = new app.BuysList();
 			this.salesList = new app.SalesList();
+            this.promotionModel = new app.PromotionModel();
+			this.promotionsList = new app.PromotionsList();
+            this.marketPlaceList = new app.MarketPlaceList();
+            this.marketPlaceTrendingList = new app.MarketPlaceList();
+            this.marketplacePromotionsList = new app.PromotionsList();
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -92,7 +95,10 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
+                $(document).foundation();
 				$(document).foundation('tab', 'reflow');
+                // $(document).foundation('topbar', 'reflow');
+                // $(document).foundation('dropdown', 'reflow');
 			}
 
 			// reload plugins
@@ -109,7 +115,7 @@ app || (app = {});
 			var _this = this,
 				stuffTab = {
 					'browse' : function() {
-						_.each(['trending','browse'], function (value, index) {
+						_.each(['promotions', 'trending', 'browse'], function (value, index) {
 							_this.stuffAction(value);
 						});
 					},
@@ -156,8 +162,14 @@ app || (app = {});
 						});
 					},
 
+					'myPromotions': function () {
+						_.each(['myPromotions'], function (value, index) {
+							_this.stuffAction(value);
+						});
+					},
+
 					'default': function () {
-						_.each(['trending','browse'], function (value, index) {
+						_.each(['promotions', 'trending', 'browse'], function (value, index) {
 							_this.stuffAction(value);
 						});
 					}
@@ -193,6 +205,9 @@ app || (app = {});
 					'trending' : function() {
 						_this.getTrending();
 					},
+					'promotions' : function() {
+						_this.getPromotions();
+					},
 					'createSeller' : function() {
 						_this.getCreateSeller();
 					},
@@ -207,6 +222,9 @@ app || (app = {});
 					},
 					'mySales': function () {
 						_this.getMySales();
+					},
+					'myPromotions': function () {
+						_this.getMyPromotions();
 					},
 					'default': function () {
 						//
@@ -261,6 +279,24 @@ app || (app = {});
 		},
 
 		/**
+		* get results of marketplace promotions
+		*/
+		getPromotions: function () {
+
+			if( this.marketplacePromotionsListView instanceof Backbone.View ) {
+				this.marketplacePromotionsListView.stopListening();
+				this.marketplacePromotionsListView.undelegateEvents();
+			}
+
+			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView( {collection: this.marketplacePromotionsList} );
+
+			if( this.marketplacePromotionsListView.$el.length ) {
+				this.marketplacePromotionsListView.render();
+				this.marketplacePromotionsListView.trigger('getdata');
+			}
+		},
+
+		/**
 		* get marketplace create seller form
 		*/
 		getCreateSeller: function () {
@@ -289,10 +325,23 @@ app || (app = {});
 		* get marketplace create promotion form
 		*/
 		getCreatePromotion: function () {
+            if(!_.isUndefined(this.parameters.dataFilter['promotion'])){
+                this.promotionModel.set( {'codigo_promocion': this.parameters.dataFilter['promotion']}, {silent: true} );
+                this.promotionModel.fetch();
+            }
 
 			// Instance create promotion form for marketplace
-			this.marketPlaceCreatePromotionView = new app.MarketPlaceCreatePromotionView();
-			this.marketPlaceCreatePromotionView.render();
+			this.marketPlaceCreatePromotionView = new app.MarketPlaceCreatePromotionView({
+                model: this.promotionModel
+            });
+
+            if(_.isUndefined(this.parameters.dataFilter['promotion'])){
+                if(!_.isUndefined(this.promotionModel.get('codigo_promocion'))){
+                    this.promotionModel.clear({silent: true}).set(this.promotionModel.defaults);
+                }
+
+			    this.marketPlaceCreatePromotionView.render();
+            }
 		},
 
 		/**
@@ -325,6 +374,22 @@ app || (app = {});
 			this.salesListView = new app.SalesListView( {collection: this.salesList} );
 			this.salesListView.render();
 			this.salesList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
+		},
+
+		/**
+		* get results of myPromotions
+		*/
+		getMyPromotions: function () {
+
+			if( this.promotionsListView instanceof Backbone.View ) {
+				this.promotionsListView.stopListening();
+				this.promotionsListView.undelegateEvents();
+			}
+
+			// Intance and get Data of Sales list view
+			this.promotionsListView = new app.PromotionsListView( {collection: this.promotionsList} );
+			this.promotionsListView.render();
+			this.promotionsList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
 		}
 
 	});

@@ -7,10 +7,10 @@ use App\Events\LeaveNotification;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 use App\Models\mongodb\Usuario as MDBUsuario;
 
-use App\Discusion, App\Modulo, App\Estado;
+use App\Discusion, App\Modulo, App\Estado, App\Usuario, App\RegistroSesion;
 
 use MongoDB\BSON\ObjectID;
-use Log, Auth, TuProyecto;
+use Log, Auth, TuProyecto, SendEmail;
 
 class DiscusionObserver
 {
@@ -23,7 +23,22 @@ class DiscusionObserver
 			$userReceivedBy = MDBUsuario::where('cod', $notifyOwner['receivedBy'])->first();
 			if( $userReceivedBy instanceof MDBUsuario && $notifyOwner['receivedBy'] !== Auth::user()->codigo_usuario ) {
 			   	// Broadcasting event
-				event(new Notification($notifyOwner));
+                event(new Notification($notifyOwner));
+                
+                // Send mail to owner resource
+                if($notifyOwner['receivedBy'] != Auth::user()->codigo_usuario && !empty($notifyOwner['user_email'])){
+                    $data = [];
+                    $data['_title'] = $notifyOwner['title'];
+                    $data['url_discusion'] = $notifyOwner['url'];
+                    $data['_subject'] = 'Notificación comentario';
+                    // $data['_to'] = $notifyOwner['user_email'];
+                    $data['_to'] = 'back1tuproyecto@gmail.com';
+                    $data['_inst'] = RegistroSesion::getInstitution();
+                    $data['_owner_mail'] = Auth::user()->nombre_usuario;                
+                    $data['_template'] = 'emails.discussion.comentarynotification';
+                    $data['_to_name'] = ucwords(strtolower($notifyOwner['user_name']));
+                    SendEmail::notification($data);
+                }
 			}
 
 			if(isset($notifyParticipants['receivedBy']) && is_array($notifyParticipants['receivedBy']) && count($notifyParticipants['receivedBy']) > 0) {
@@ -65,10 +80,11 @@ class DiscusionObserver
 		$discussion = Discusion::getDataDiscussion($model->codigo_discucion);
 		if(!$discussion instanceof Discusion) {
 			throw new \Exception("Error getting discussion for notify.");
-		}
+        }
+       
 		$discussion = Discusion::buildDiscussion($discussion);
 		$participants = Discusion::getContentParticipants($discussion->codigo_modulo, $discussion->origin);
-
+       
 		// prepare notification data
 		$notifyOwner = [
 			'type' => MDBNotificacion::getType('discussion'),
@@ -89,7 +105,9 @@ class DiscusionObserver
 			if( !empty($discussion->origin->imagen_origen) ) {
 				$notifyOwner['image'] = $notifyParticipants['image'] = $discussion->origin->imagen_origen;
 			}
-		}
+        }
+        
+        $userReceivedMail = $discussion->origin->usuario_origen;
 
 		switch ($discussion->codigo_modulo) {
 			case Modulo::getModule('wall'):
@@ -117,9 +135,12 @@ class DiscusionObserver
 				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.call');
 			break;
 
-			case Modulo::getModule('mentoring'):
+            case Modulo::getModule('mentoring'):
+                $notifyOwner['receivedBy'] = $discussion->origin->usuario_origen == Auth::user()->codigo_usuario ? $discussion->origin->seg_usuario_origen : $discussion->origin->usuario_origen;
 				$notifyOwner['title'] = transtp('notifications.discussion.title.mentoring');
-				$notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.mentoring');
+                $notifyParticipants['title'] = transtp('notifications.discussion.titleAlt.mentoring');
+                
+                $userReceivedMail = $notifyOwner['receivedBy'];
 			break;
 
 			case Modulo::getModule('users'):
@@ -146,7 +167,12 @@ class DiscusionObserver
 					'module' => Modulo::getModule('discussion')
 				]);
 			break;
-		}
+        }
+        
+        $user = Usuario::find($userReceivedMail);
+
+        $notifyOwner['user_name'] = $user->nombre_usuario;
+        $notifyOwner['user_email'] = $user->correo_electronico;
 
 		return [$notifyOwner, $notifyParticipants];
 	}

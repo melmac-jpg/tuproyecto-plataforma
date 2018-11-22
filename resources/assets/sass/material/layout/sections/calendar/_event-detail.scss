@@ -69,7 +69,7 @@
 
 			.event-title {
 				font-weight: 700;
-				font-size: rem-calc(26);
+				font-size: rem-calc(18);
 				margin: rem-calc(20 0);
 
 				@media #{$tablet-only} {
@@ -203,7 +203,11 @@
 		  		width: 282px;
 		  	}
 
-		  	@media #{$tablet-up} {
+		  	@media #{$tablet-only} {
+		  		width: 320px;
+		  	}
+
+		  	@media #{$medium-up} {
 		  		width: 400px;
 		  	}
 

@@ -353,16 +353,9 @@
 	@import "landing/layout/sections/copo/copo-services";
 	@import "landing/layout/sections/copo/copo-testimonial";
 	@import "landing/layout/sections/copo/copo-study-cases";
+	@import "landing/layout/sections/copo/copo-partners";
 	@import "landing/layout/sections/copo/copo-contact";
 	@import "landing/layout/sections/copo/copo-footer-land";
-
-
-	// sena
-	@import "landing/layout/sections/sena/sena-header";
-	@import "landing/layout/sections/sena/sena-banner";
-	@import "landing/layout/sections/sena/sena-about";
-	@import "landing/layout/sections/sena/sena-news-land";
-	@import "landing/layout/sections/sena/sena-programs-land";
 
 	//copo emprendimieto
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-header";
@@ -372,8 +365,35 @@
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-community";
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-news";
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-management";
+	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-partners";
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-contact";
 	@import "landing/layout/sections/copo-emprendimiento/copo-emprendimiento-footer-land";
+
+	// sena
+	@import "landing/layout/sections/sena/sena-header";
+	@import "landing/layout/sections/sena/sena-banner";
+	@import "landing/layout/sections/sena/sena-about";
+	@import "landing/layout/sections/sena/sena-news-land";
+	@import "landing/layout/sections/sena/sena-programs-land";
+
+// dinamiza
+  @import "landing/layout/sections/dinamiza/dinamiza-header";
+  @import "landing/layout/sections/dinamiza/dinamiza-slider";
+	@import "landing/layout/sections/dinamiza/dinamiza-about";
+	@import "landing/layout/sections/dinamiza/dinamiza-activate";
+	@import "landing/layout/sections/dinamiza/dinamiza-programs";
+	@import "landing/layout/sections/dinamiza/dinamiza-mercaton";
+	@import "landing/layout/sections/dinamiza/dinamiza-stats";
+	@import "landing/layout/sections/dinamiza/dinamiza-contact";
+	@import "landing/layout/sections/dinamiza/dinamiza-footer";
+	@import "landing/layout/sections/dinamiza/dinamiza-partners";
+
+// sacudete
+	@import "landing/layout/sections/sacudete/sacudete-header";
+	@import "landing/layout/sections/sacudete/sacudete-banner";
+	@import "landing/layout/sections/sacudete/sacudete-about";
+	@import "landing/layout/sections/sacudete/sacudete-news-land";
+	@import "landing/layout/sections/sacudete/sacudete-programs-land";
 
 // states
 // -----------------------------
@@ -441,8 +461,14 @@
 	// copo
 	@import "landing/themes/copo/copo-main";
 
+	// copo emprendimiento
+	@import "landing/themes/copo-emprendimiento/copo-emprendimiento-main";
+
 	// sena
 	@import "landing/themes/sena/sena-main";
 
-	// copo emprendimiento
-	@import "landing/themes/copo-emprendimiento/copo-emprendimiento-main";
+	// dinamiza
+	@import "landing/themes/dinamiza/dinamiza-main";
+
+	// sacudete
+	@import "landing/themes/sacudete/sacudete-main";

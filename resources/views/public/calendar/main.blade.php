@@ -99,7 +99,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
-						<a href="" class="item-thumb">
+						<a href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" class="item-thumb">
 							<img src="<%- imagen_evento %>" alt="" onerror="if (this.src != '{{ config('tuproyecto.no_event_image') }}') this.src = '{{ config('tuproyecto.no_event_image') }}';">
 						</a>
 					</div>
@@ -107,7 +107,7 @@
 
 				<div class="mobile-9 tablet-8 medium-9 columns">
 					<div class="content-item-list content-roster-list">
-						<h4 class="title-item-list is-hovered ellipsis">
+						<h4 class="title-item-list ellipsis">
 							<a class="black-text" href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>"><%- window.Misc.maxLen(nombre_evento, 65) %></a>
 						</h4>
 
@@ -132,14 +132,14 @@
 							<ul class="card-user-entry inline-list-grid align-center no-spacing">
 								<li class="has-image">
 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
-										<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 									</a>
 								</li>
-								<li>
+								<li class="card-user-name">
 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
 								</li>
-								<li class="right">
-									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light gutter-right"></i>
+								<li>
+									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light right"></i>
 								</li>
 							</ul>
 						</div>
@@ -278,36 +278,11 @@
 												<i class="mdi mdi-share-variant mdi-21 gutter-right"></i>
 											</a>
 										</li>
-										{{-- <li>
-											<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-												<li class="left">
-													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-												</li>
-											</ul>
-											<a class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
-												<span class="data-count-likes text-xmd">5</span>
-											</a>
-										</li> --}}
 									</ul>
 								</div>
 							</div>
 						</div>
 					</div>
-
-					{{-- <div class="mobile-12 columns">
-						<dl class="define-summary-event">
-							<% if (!_.isUndefined(url_evento_organizador) && !_.isNull(url_evento_organizador) && window.Misc.isUrl(url_evento_organizador)) { %>
-							<dd>
-								<div class="row">
-									<div class="columns small-6 small-centered">
-										<a href="<%- url_evento_organizador %>" target="_blank" class="button radius expand small purple-blue">Participar en este evento</a>
-									</div>
-								</div>
-							</dd>
-							<% } %>
-						</dl>
-					</div> --}}
 				</div>
 			</div>
 
@@ -526,7 +501,7 @@
 			</h4>
 		</div>
 
-		<div class="content-description-event field-for-edit edit-field clearfix wrap-text" data-edit-template="infodescription">
+		<div class="content-description-event <% owner ? 'field-for-edit edit-field' : ''%> clearfix wrap-text" data-edit-template="infodescription">
 			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_evento) ? descripcion_evento : '' %><%= !window.Misc.stripTags(descripcion_evento) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
 		</div>
 		<div class="field-editing">

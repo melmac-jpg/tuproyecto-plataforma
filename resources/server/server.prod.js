@@ -39,11 +39,11 @@ export default async function (app) {
 	// include dependencies
 	const serverssl = https.Server(secureOpts, app);
 
-	// get notifications application
-	const notification = await ( await import(getAssetsPath('notify-realtime/notification', __dirname)) ).default(app);
+	// call to connection to app and resources
+    const connect = await (await import('./connect')).default(app);
 
 	// use websokect with socket.io
-    (await import('./io')).default(serverssl, notification.sessionStore);
+    (await import('./io')).default(serverssl, connect.sessionStore);
 
 	// Server ssl listening on port 8443
 	serverssl.listen(config.port, err => {

@@ -70,23 +70,35 @@ function buildTitle(notifyTitle, notify) {
 export function saveOne(notify, done) {
     const findUsers = Array.isArray(notify.receivedBy) ? notify.receivedBy : [notify.receivedBy];
 
+    // Notification all users
+    if(notify.isGlobal){        
+        let notification = {
+            ...notify,
+            title: buildTitle(notify.title, notify),
+            isGlobal: notify.isGlobal
+        };
+
+        notification = new Notification(notification);
+        notification.save(done);
+    }
+    
 	// check out, whether the user that receives to exists
 	User.find({ cod: { $in: findUsers } }, (err, users) => {
 		if(err) { console.log("Error look up the user to notify::", err) };
 
         if(!err && users) {
+            
             users.forEach(async user => {
                 let notification = null;
-                try { // save the notification for the current user or users
-                    notification = await Notification.findResource(notify, user);
-
+                try { // save the notification for the current user or users 
+                    notification = await Notification.findResource(notify, user); 
+                    
                     // check out if the user has already notified
                     if(notification) {
                         if(_.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined) {
                             notification.deliveredBy.push( notify.deliveredBy );
                             notification.title = buildTitle(notify.title, notification);
                             notification.updated = Date.now();
-
                             notification.save(done);
                         }
                     }else {

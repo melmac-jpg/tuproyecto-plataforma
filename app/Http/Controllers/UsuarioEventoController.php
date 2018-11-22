@@ -8,8 +8,6 @@ use TuProyecto, Auth, Log, DB, Lang;
 
 use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
 
-use App\Models\Bita\LogActivity;
-
 class UsuarioEventoController extends Controller
 {
 
@@ -123,10 +121,10 @@ class UsuarioEventoController extends Controller
 	 */
 	public function destroy($id)
 	{
-		$userEvent = UsuarioEvento::find($id);
-
+        $userEvent = UsuarioEvento::findOrFail($id);
+        
 		$event = Evento::find($userEvent->codigo_evento);
-		if(!$event instanceof Evento){
+		if(!$event instanceof Evento) {
 			abort(404);
 		}
 

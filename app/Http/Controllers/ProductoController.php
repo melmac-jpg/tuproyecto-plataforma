@@ -25,8 +25,9 @@ class ProductoController extends Controller {
         $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
         $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
 
-        $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
+        // $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
+
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -35,14 +36,17 @@ class ProductoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
-			if(Request::has('list')){
+			if(Request::has('user')){
+				return Response::json(Producto::productsByUser());
+			}
+
+			if(Request::has('list') || Request::has('dataId')){
 				return Response::json(Producto::productsList());
 			}
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -51,7 +55,12 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-		// only create products when user contains seller role
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		// Only create products when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.create' );
 		}
@@ -67,11 +76,24 @@ class ProductoController extends Controller {
 	 */
 	public function store()
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
 			$product = new Producto;
 			if ($product->isValid($data)) {
+
+				if(Input::has('seg_codigo_usuario') && Input::get('seg_codigo_usuario')){
+					// Decrypt src-params
+					list($seg_codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('seg_codigo_usuario'));
+					if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
+						abort(403);
+					}
+				}
 
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
@@ -80,7 +102,7 @@ class ProductoController extends Controller {
 	        	try {
 					// Product
 					$product->fill($data);
-					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') == 1 ? Auth::user()->codigo_usuario : Input::get('seg_codigo_usuario');
+					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') ? Auth::user()->codigo_usuario : $seg_codigo_usuario;
 
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
@@ -98,6 +120,7 @@ class ProductoController extends Controller {
 								$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
 					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+                                $attached->fecha_adjunto = date('Y-m-d H:i:s');
 					   			$attached->save();
 
 								// Product Attached
@@ -178,6 +201,11 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
 		if (Request::ajax()) {
 
 			// Decrypt src-params
@@ -271,6 +299,7 @@ class ProductoController extends Controller {
 									$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
 						   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 						   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+                                    $attached->fecha_adjunto = date('Y-m-d H:i:s');
 						   			$attached->save();
 
 									// Product Attached
@@ -312,6 +341,11 @@ class ProductoController extends Controller {
 	 */
 	public function destroy($id)
 	{
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+        
 		if (Request::ajax()) {
 
 			$product = Producto::find(Input::get('codigo_producto'));

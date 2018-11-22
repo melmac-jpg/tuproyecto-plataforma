@@ -46,8 +46,8 @@ class Curso extends Model {
 	public static function getCourseUrl($course, $category = null, $theme = null, $class = null )
 	{
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis', 'seo.*',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -55,8 +55,12 @@ class Curso extends Model {
 			// Advance
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso')),
 			// Usuario
-			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.codigo_usuario, 0) AS codigo_usuario') : DB::raw('0 AS codigo_usuario'))
-		);
+			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.codigo_usuario, 0) AS codigo_usuario') : DB::raw('0 AS codigo_usuario')),
+            DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
+            DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores'))
+        );
+        
+    	$query->join('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
         $query->join('aprende.curso_institucion', function($join) {
        		$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
@@ -93,6 +97,11 @@ class Curso extends Model {
 			if(Auth::check()) {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
+        });
+        
+        $query->leftJoin('core.seo', function($join){
+			$join->on('curso.codigo_curso', '=', 'seo.id_recurso')
+				->where('seo.codigo_modulo', Modulo::getModule('learn'));
 		});
 
 		$query->where('url_curso', '=', strtolower(trim($course)));
@@ -230,6 +239,18 @@ class Curso extends Model {
 		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
+		$object->url_tipo_curso = $course->url_tipo_curso;
+
+		// SEO
+		$object->nombre_facebook = $course->nombre_facebook;
+		$object->nombre_twitter = $course->nombre_twitter;
+		$object->descripcion_facebook = $course->descripcion_facebook;
+		$object->descripcion_twitter = $course->descripcion_twitter;
+		$object->imagen_facebook = $course->imagen_facebook;
+		$object->imagen_twitter = $course->imagen_twitter;
+        $object->url_canonica = $course->url_canonica;
+        $object->directivas = !empty($course->indexar_motores) ? "{$course->indexar_motores},{$course->enlaces_motores_busqueda}" : '';
+		$object->tags_content = $course->tags()->get()->implode('texto_tag', ',');
 
 		$datasponsors = $course->patrocinadores()->get();
 
@@ -282,5 +303,10 @@ class Curso extends Model {
     public function patrocinadores()
     {
         return $this->hasMany('App\PatrocinadorCurso','codigo_curso','codigo_curso');
+    }
+
+	public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_curso', 'codigo_curso', 'codigo_tag');
     }
 }

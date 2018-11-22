@@ -13,11 +13,16 @@
 			font-family: 'ACMESecretAgentBB';
 			font-weight: 300;
 			margin-bottom: 45px;
-			font-size: rem-calc(45);
-			line-height: 45px;
+			font-size: rem-calc(30);
+			line-height: 33px;
 			color: $charcoal;
 
-			@media #{$medium-up} {
+			@media #{$tablet-only}, #{$medium-only} {
+				font-size: rem-calc(34);
+				line-height: 34px;
+			}
+
+			@media #{$large-up} {
 				font-size: rem-calc(48);
 				line-height: 48px;
 			}

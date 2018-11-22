@@ -21,7 +21,6 @@ app || (app = {});
 		templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
-			'click #request-mentoring': 'onRequestMentoring',
 			'click #recommendation-mentor': 'onRecommendationMentor'
 		},
 		parameters: {
@@ -467,35 +466,6 @@ app || (app = {});
 		renderInfoSocials: function (model, value, opts) {
 			this.$('#mentor-socials-container').html( this.templateSocials(this.model.toJSON()) );
 			this.ready();
-		},
-
-		/**
-		* Event request mentoring
-		*/
-		onRequestMentoring: function (e) {
-
-			if( e !== undefined)
-				e.preventDefault();
-
-			 // Reference to view requestMentoring
-			if ( this.requestMentoring instanceof Backbone.View ){
-				this.requestMentoring.stopListening();
-				this.requestMentoring.undelegateEvents();
-				this.requestMentoring.remove();
-			}
-
-			this.requestMentoring = new app.RequestMentoringView({
-				model: this.model,
-				parameters: {
-				   //
-				}
-			});
-			this.$modalBaseMaterial.find('.inner-title-modal').html( '<i class="mdi mdi-presentation mdi-30 vcenter icon-title-modal"></i>'+ $(e.currentTarget).attr('area-title') ).removeClass('text-center');
-			this.$modalBaseMaterial.find('.content-modal').html( this.requestMentoring.render().el );
-			this.$modalBaseMaterial.foundation('reveal', 'open');
-
-			this.requestMentoring.renderTagsPost();
-			this.requestMentoring.ready();
 		},
 
 		/**

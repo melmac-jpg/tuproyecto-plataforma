@@ -51,8 +51,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
-	/*
+    /*
 	| Prefix Comunidad
 	*/
 	Route::group(['prefix' => 'comunidad', 'as' => 'comunidad.'], function()
@@ -82,7 +81,7 @@ Route::group(['middleware' => 'auth'], function()
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index', 'store']]);
 			});
 		});
-		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show','store']]);
+		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});
 	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
@@ -220,7 +219,7 @@ Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
 
-	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'ProyectoController@index'])->where('type', 'micontenido');
 	Route::get('{proyecto}', ['as' => 'proyecto', 'uses' => 'ProyectoController@showUrl']);
 
 	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
@@ -479,6 +478,16 @@ Route::group(['prefix' => 'step', 'as' => 'step.', 'middleware' => 'auth'], func
 	Route::resource('politicaventas', 'PoliticaVentasController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });
+
+/*
+| HelpDesk
+*/
+Route::resource('ayuda', 'AyudaController', ['only' => ['index']]);
+
+/*
+| LandingPage
+*/
+Route::get('{category}/{slug}', ['as' => 'landingpage', 'uses' => 'HomeController@landing'])->where('category', '^(?!.*api).*$');
 
 /*
 | Auth Landing

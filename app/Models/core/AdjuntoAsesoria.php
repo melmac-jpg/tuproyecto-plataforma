@@ -51,7 +51,7 @@ class AdjuntoAsesoria extends Model
 
    		$attachedUser = [];
 		$query = AdjuntoAsesoria::query();
-		$query->select('adjunto_asesoria.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_asesoria.codigo_asesoria', 'asesoria.codigo_asesoria');
+		$query->select('adjunto_asesoria.codigo_adjunto', 'codigo_tipo_adjunto', 'direccion_adjunto', 'nombre_adjunto', 'adjunto_asesoria.codigo_asesoria', 'asesoria.codigo_asesoria', 'adjunto_asesoria.codigo_usuario', 'fecha_adjunto');
     	$query->join('core.adjunto', 'adjunto_asesoria.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
     	
     	// $query->join('core.privacidad_contenido', 'adjunto_asesoria.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
@@ -86,13 +86,15 @@ class AdjuntoAsesoria extends Model
 		$object->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
 		$object->direccion_adjunto = $attached->direccion_adjunto;
 		$object->name = $attached->nombre_adjunto;
+        $object->owner = $attached->codigo_usuario == Auth::user()->codigo_usuario ? true : false;
+        $object->fecha_adjunto = $attached->fecha_adjunto;
 		return $object;
    	}
 
    	public static function getDataAttached($attached, $advice)
    	{
    		$query = AdjuntoAsesoria::query();
-		$query->select('adjunto_asesoria.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','codigo_asesoria');
+		$query->select('adjunto_asesoria.codigo_adjunto', 'codigo_tipo_adjunto', 'direccion_adjunto', 'nombre_adjunto', 'codigo_asesoria', 'adjunto_asesoria.codigo_usuario', 'fecha_adjunto');
     	$query->join('core.adjunto', 'adjunto_asesoria.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
 
 		$query->where('adjunto_asesoria.codigo_estado', '=', Estado::getState('active'));

@@ -1,14 +1,5 @@
 @extends('layout.core.layout')
 
-@section('meta_description') {{ Lang::get('forum.description') }} @stop
-@section('meta_image') {{{ Config::get('tuproyecto.image_forum') }}} @stop
-@section('meta_url') {{ Request::url() }} @stop
-@if(isset($forum))
-	@section('meta_title'){{{ $forum->metatitle() }}} @stop
-@else
-	@section('meta_title') {{ Lang::get('forum.forum') }} @stop
-@endif
-
 @section('content')
 	<section id="foro-wrapper">
 		<div class="row collapse top-section">

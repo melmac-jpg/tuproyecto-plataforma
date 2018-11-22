@@ -56,6 +56,8 @@ return [
 
 	'no_event_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg',
 
+	'no_promotion_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-product-promo-image.svg',
+
 	/*
 	|--------------------------------------------------------------------------
 	| Twitter cards

@@ -24,6 +24,40 @@
 	{{-- Section Blogs --}}
 	<script type="text/template" id="blog-list-tpl">
 
+        <!-- module navigation -->
+        <!--div id="blog-submenu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="blog-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <li class="tab-title">
+                            <a href="" title="" class="linkto-inst-color">Artículos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div-->
+
+        <!-- module responsive navigation -->
+        <!--div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Artículos<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                        <li class="">
+                            <a href="" title="">Artículos principal</a>
+                        </li>
+                        @if( Auth::check() )                                    
+                            <li>
+                                <a href=""><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear evento</a>
+                            </li>
+                        @endif
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div-->
+
 		<div id="content-article-main">
 			<% if( $.inArray(tab,['createArticle']) != -1 ){ %>
 			<div class="row">

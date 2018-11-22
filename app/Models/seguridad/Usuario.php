@@ -120,8 +120,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			{
 				$query = self::query();
 				$query->join('core.usuario_institucion', function($join) use ($institution) {
-				$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-					->where('usuario_institucion.codigo_institucion', '=', $institution->codigo_institucion);
+					$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+						->where('usuario_institucion.codigo_institucion', '=', $institution->codigo_institucion);
 				});
 				$query->where('usuario.identificacion_usuario', $data['identificacion_usuario']);
 				$query->where('usuario.tipo_identificacion_usuario', $data['tipo_identificacion_usuario']);
@@ -333,7 +333,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'nivel_educacion_usuario.nombre_nivel_educacion',
+		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))
 		);
@@ -520,6 +520,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->codigo_nivel_educacion = $user->codigo_nivel_educacion;
 		$object->codigo_profesion_persona = $user->codigo_profesion_persona;
 		$object->codigo_ocupacion_persona = $user->codigo_ocupacion_persona;
+		$object->last_income = session('last_income');
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;

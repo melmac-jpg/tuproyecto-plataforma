@@ -11,6 +11,7 @@ app || (app = {});
 
     app.AppRouter = new( Backbone.Router.extend({
         routes : {
+            'mentoria/preguntas/create': 'getMentoringQuestionCreate',
             'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
@@ -43,6 +44,8 @@ app || (app = {});
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/ventas/promocion/create': 'getMarketPlaceCreatePromotion',
+            'marketplace/ventas/promocion/:promocion/edit': 'getMarketPlaceEditPromotion',
+            'marketplace/ventas/promocion(/)(?*queryString)': 'getMarketPlacePromotions',
             'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
@@ -104,7 +107,7 @@ app || (app = {});
             this.previewPost = new app.PreviewPostView( {model: this.urlMetaDataModel} );
 
             /*Mentoring Resources*/
-            this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
+            this.baseMetoring = new app.BaseMentoringView();
 
             this.adviceModel = new app.AdviceModel();
             this.mentorModel = new app.MentorModel();
@@ -117,7 +120,8 @@ app || (app = {});
             this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
 
             /*Project Resources*/
-            this.projectList = new app.ProjectList();
+            this.baseProjectView = new app.BaseProjectView();
+            // this.projectList = new app.ProjectList();
             this.groupList = new app.GroupList();
             this.projectCreateView = new app.ProjectCreateView({ model: new app.ProjectModel() });
 
@@ -181,7 +185,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.13|localhost)/gi) != '-1' )
+            if( document.domain.search(/(192.168.0.10|localhost)/gi) != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -321,8 +325,8 @@ app || (app = {});
 
             queries.v || (queries.v = 'list');
 
-            this.metoringSwitchRoles.parameters = {'tab': 'preguntas', 'dataFilter': queries};
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'tab': 'preguntas', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         /**
@@ -337,8 +341,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = { 'tab': 'preguntas', 'action': question };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = { 'tab': 'preguntas', 'action': question };
+            this.baseMetoring.render();
 
             // render view question detail
             this.adviceModel.idAttribute = 'url_asesoria';
@@ -366,8 +370,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
+            this.baseMetoring.render();
 
             // render view session detail
             this.adviceModel.idAttribute = 'url_mentoria';
@@ -392,8 +396,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+            this.baseMetoring.render();
 
             this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
 
@@ -418,8 +422,8 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+            this.baseMetoring.render();
 
             this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
 
@@ -460,14 +464,9 @@ app || (app = {});
                 dataFilter: queries
             };
 
-            if ( this.projectListView instanceof Backbone.View ){
-                this.projectListView.stopListening();
-                this.projectListView.undelegateEvents();
-            }
-
-            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
-            this.projectListView.render();
-            this.projectListView.trigger('getdata');
+            // Render view marketplace base
+            this.baseProjectView.parameters = parameters;
+            this.baseProjectView.render();
         },
 
         /**
@@ -476,20 +475,22 @@ app || (app = {});
         * @param String show
         */
         getProject: function (project, tab) {
+            this.projectModel = new app.ProjectModel();
+            this.projectModel.idAttribute = 'url_nickname';
+            this.projectModel.set({'url_nickname': project}, {silent: true});
 
             tab || (tab = 'basico');
 
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.idAttribute = 'url_nickname';
-            this.projectModel.set({'url_nickname': project}, {'silent':true});
+            var parameters = {
+                tab: tab,
+                type: 'detail',
+                dataFilter: {},
+                project: this.projectModel
+            };
 
-            if ( this.projectView instanceof Backbone.View ){
-                this.projectView.stopListening();
-                this.projectView.undelegateEvents();
-            }
-
-            this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
-            this.projectModel.fetch();
+            // Render view marketplace base
+            this.baseProjectView.parameters = parameters;
+            this.baseProjectView.render();
         },
 
         /**
@@ -803,6 +804,22 @@ app || (app = {});
         },
 
         /**
+        * get my marketplace promotions
+        */
+        getMarketPlacePromotions: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myPromotions',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
         * show create form seller promotion marketplace
         */
         getMarketPlaceCreatePromotion: function () {
@@ -810,6 +827,21 @@ app || (app = {});
                 tab: 'createPromotion',
                 action: '',
                 dataFilter: {v:'list'}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show edit form promotion marketplace
+        */
+        getMarketPlaceEditPromotion: function (promotion) {
+            var parameters = {
+                tab: 'createPromotion',
+                action: '',
+                dataFilter: {promotion: promotion}
             };
 
             // Render view marketplace base
@@ -1313,8 +1345,8 @@ app || (app = {});
         */
         getMentoringCreateMentor: function () {
 
-            this.metoringSwitchRoles.parameters = {'action': 'mentor' };
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'action': 'mentor' };
+            this.baseMetoring.render();
         },
 
         /**
@@ -1323,8 +1355,18 @@ app || (app = {});
         getMentorsMain: function (queryString) {
 
             var queries = this.parseQueryString(queryString);
-            this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
-            this.metoringSwitchRoles.render();
+            this.baseMetoring.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
+            this.baseMetoring.render();
+        },
+
+        /**
+        * show view create question mentoring
+        */
+        getMentoringQuestionCreate: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            this.baseMetoring.parameters = {'tab': 'crearpregunta', 'action': 'crearpregunta', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         /**

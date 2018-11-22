@@ -115,6 +115,10 @@ class Producto extends BaseModel {
 
 		// User Product
 		$query->join('seguridad.usuario', 'producto.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		// Enterprise
@@ -123,11 +127,6 @@ class Producto extends BaseModel {
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
-			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
 
         $query->join('core.categoria_producto_insti', function($join) {
             $join->on('producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti')
@@ -296,8 +295,39 @@ class Producto extends BaseModel {
 			$query->whereRaw("producto.nombre_producto ILIKE '%".Input::get('q')."%'");
 		}
 
+		if(Input::has('dataId')){
+			$query->where("producto.codigo_producto", Input::get('dataId'));
+		}
+
 		$query->orderBy('nombre_producto', 'asc');
 		return $query->limit(50)->get();
+	}
+
+	/*
+	* Product list all
+	*/
+	public static function productsByUser()
+	{
+		$query = Producto::query();
+		$query->join('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+
+		$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+		$query->where('producto.codigo_usuario', '=', Input::get('user'));
+		$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
+
+		$query->orderBy('nombre_producto', 'asc');
+		// Total entries
+		$total_entries = $query->count();
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $data;
+   		return $response;
 	}
 
    	/**
@@ -446,10 +476,8 @@ class Producto extends BaseModel {
    	/**
 	 * Defining Relations
 	*/
-
 	public function usuario()
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
-
 }

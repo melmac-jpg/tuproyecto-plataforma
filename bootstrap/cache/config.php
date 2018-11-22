@@ -421,8 +421,8 @@
     'port' => '587',
     'from' => 
     array (
-      'address' => 'hello@example.com',
-      'name' => 'Example',
+      'address' => 'info@tuproyecto.com',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -555,15 +555,15 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => NULL,
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (
       'model' => 'App\\Usuario',
-      'key' => NULL,
-      'secret' => NULL,
+      'key' => 'pk_test_PusmBBxmdVmMBWs42wQvDa2q',
+      'secret' => 'sk_test_QppK8z53FGHgPxlYfYUZKMnO',
     ),
     'twitter' => 
     array (
@@ -631,6 +631,7 @@
     'no_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg',
     'no_project_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg',
     'no_event_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/pruebas/events-wall-3.jpg',
+    'no_promotion_image' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-product-promo-image.svg',
     'twitter_creator' => '@TuProyectoTweet',
     'social_facebook' => 'https://www.facebook.com/pages/Tuproyectocom/172218829608483',
     'social_twitter' => 'https://twitter.com/TuProyectoTweet',

@@ -40,7 +40,7 @@
 													<span class="user-location-middot">&bull;</span>
 
 													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-													<i class="mdi mdi-map-marker mdi-18 vcenter gray-light-text"></i>
+													<i class="mdi mdi-map-marker mdi-16 vcenter gray-light-text"></i>
 														<span class="text-location field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
 													<% } %>
 													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
@@ -81,17 +81,17 @@
 															{{-- Render buttons follows --}}
 														</ul>
 
-														<% if(mentor){ %>
-															<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc"  area-title="¡Solicitar Mentoría!">
-																<i class="mdi mdi-presentation mdi-16 vcenter"></i>
-																Solicitar mentoría
-															</a>
+                                                        <% if(mentor){ %>
+                                                            <a href="<%- window.Misc.urlFull( Route.route('mentoria.preguntas.create', {'nickname': nickname_usuario}) ) %>" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc" area-title="¡Solicitar Mentoría!">
+                                                                <i class="mdi mdi-presentation mdi-16 vcenter"></i>
+                                                                Solicitar mentoría
+                                                            </a>
 														<% } %>
 													</div>
 												<% } %>
 											@endif
 
-											<div id="user-socials-container" class="">
+											<div id="user-socials-container">
 												<ul class="socials-user-profile">
 													<li>
 														<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
@@ -123,6 +123,13 @@
 													@endif
 												</ul>
 											</div>
+											@if (Auth::check())
+												<% if(owner && !_.isEmpty(last_income)) { %>
+													<div class="user-last-login">
+														<span>Último ingreso: <b class="inst-color-secondary"><%- window.moment(last_income).format("dddd D [de] MMMM, YYYY [a las] LT a") %></b></span>
+													</div>
+												<% } %>
+											@endif
 										</div>
 									</div>
 								</div>

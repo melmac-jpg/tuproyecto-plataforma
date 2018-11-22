@@ -10,13 +10,13 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.RequestMentoringView = Backbone.View.extend({
-
+        el: '#mentoring-create',
         template: _.template( ($('#request-mentoring-tpl').html() || '') ),
         events: {
             'submit #form-request-mentoring': 'onStore'
         },
         parameters: {
-            // listComments: {}
+            //
         },
 
         /**
@@ -56,21 +56,21 @@ app || (app = {});
             this.adviceModel = new app.AdviceModel();
 
             // Events Listener
+            this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
+            this.listenTo( this.adviceModel, "request", this.loadSpinner );
             this.listenTo( this.adviceModel, "sync", this.responseServer );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
-            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoría').attr('area-title');
         },
 
         /*
         * Render View Element
         */
-        render: function(){
+        render: function(){            
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
@@ -79,9 +79,9 @@ app || (app = {});
             //Init Attributes
             this.$formCreate = this.$('#form-request-mentoring');
 
-            if( _.has($.fn, 'foundation') )
+            if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
-
+            }
 
             return this;
         },
@@ -98,6 +98,7 @@ app || (app = {});
         */
         afterRender: function () {
             this.ready();
+            this.renderTagsPost();
         },
 
         /**
@@ -112,20 +113,25 @@ app || (app = {});
             }
 
             // reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
-            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') ){
                 window.initComponent.select2Trigger();
+            }
 
-            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') ){
                 window.initComponent.chosenTrigger();
+            }
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
+            if( typeof window.initComponent.initConfigForm == 'function' ){
                 window.initComponent.initConfigForm();
+            }
 
-            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' ){
                 window.initComponent.select2Trigger();
+            }
 
         },
 
@@ -146,7 +152,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-            // window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -159,7 +165,6 @@ app || (app = {});
                 text = resp.success ?
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
-
 
             if( _.isObject( resp.errors ) ){
 

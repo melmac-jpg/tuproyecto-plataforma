@@ -6,7 +6,6 @@
 	{{-- marketplace filter menu  --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
-
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar</span>
@@ -15,7 +14,6 @@
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
-
 			<div id="slide-out" class="content-filters-sidemenu">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace')) !!}
 					<ul class="side-nav-slide">
@@ -100,7 +98,6 @@
 								</div>
 							</div>
 						</li>
-						<li class="divider"></li>
 						<li>
 							<div class="row">
 								<div class="mobile-12 small-11 small-centered columns">
@@ -118,59 +115,97 @@
 	<script type="text/template" id="marketplace-list-tpl">
 
 		{{-- Top marketplace header --}}
-		<div class="content-header-panel no-shadow with-gradient header-section">
+
+		<!-- module navigation -->
+		<div id="marketplace-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
 			<div class="row">
 				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">
-						Marketplace
-						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-							<i class="mdi mdi-cart-outline"></i>
-						</span>
-					</h2>
+                    <div class="tabs-container">
+                        <ul id="marketplace-tabs-navs" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                            <li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
+                                <a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace" clas="">Catálogo</a>
+                            </li>
+                            @if( Auth::check() )
+                                <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
+                                </li>
+                                <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
+                                </li>
+                                <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
+                                </li>
+                                @if(Auth::user()->hasRole(['seller', 'super-admin']))
+                                    <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                    </li>
+                                    <li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
+                                    </li>
+                                @endif
+
+                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
+                                    <li class="tab-title has-dropdown tab-more" data-options role="navigation">
+                                        <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+                                        <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
+                                            <li>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                            </li>
+                                            <li>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                @endif
+                            @endif
+                        </ul>
+                    </div>
 				</div>
 			</div>
 		</div>
 
-		{{-- submenu navigation marketplace --}}
-		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
-			<div class="row">
-				<div class="small-12 columns">
-					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs tabs-route" data-tab data-tab-init="is_hover:false">
-						<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
-							<a href="<%- Route.route('marketplace.index') %>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-						</li>
-						@if( Auth::check() )
-							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Mis Compras ({{ Auth::user()->institucion->contador_compras }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
-							</li>
-							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
-							</li>
-							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
-								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
-										Crear Producto
-									</a>
-								</li>
-								<li class="tab-title right <%- tab == 'createPromotion' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.ventas.promocion.create') %>" class="link-option-submenu">
-										<i class="mdi mdi-sale mdi-21 vcenter icon-tab"></i>
-										Crear Promoción
-									</a>
-								</li>
-							@endif
-						@endif
-					</ul>
-				</div>
-			</div>
-		</div>
+        <!-- module responsive navigation -->
+        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Marketplace<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                            <li class="<%- tab == 'browse' ? 'active' : '' %>">
+                                <a href="<%- Route.route('marketplace.index') %>">Catálogo</a>
+                            </li>
+                            @if( Auth::check() )
+                                <li class="<%- tab == 'myBuys' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.compras.index') %>">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
+                                </li>
+                                <li class="<%- tab == 'mySales' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.ventas.index') %>">Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
+                                </li>
+                                <li class="<%- tab == 'myFavorites' ? 'active' : '' %>">
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
+                                </li>
+                                @if(Auth::user()->hasRole(['seller', 'super-admin']))
+                                    <li class="<%- tab == 'myProducts' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                    </li>
+                                    <li class="<%- tab == 'myPromotions' ? 'active' : '' %>">
+                                        <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
+                                    </li>
+                                @endif
+                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
+                                    <li>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                    </li>
+                                    <li>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
+                                    </li>
+                                @endif
+                            @endif
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div>
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
@@ -186,6 +221,18 @@
 						</div>
 
 						<div class="fx-col-content">
+							{{-- marketplace promotions --}}
+							<div class="row">
+								<div class="small-12 columns">
+									<div id="content-marketplace-promotions-list" class="content-data-list content-marketplace-promotions-list h-hollow-bottom">
+										@include('public.noresults', ['message' => 'No hay promociones'])
+										<ul id='marketplace-product-promotions-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
+											<!-- Render marketplace promotions list -->
+										</ul>
+									</div>
+								</div>
+							</div>
+
 							{{-- marketplace trending --}}
 							@if( App\RegistroSesion::institution()->lista_favoritos_marketplace )
 								<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
@@ -203,12 +250,12 @@
 							@endif
 
 							{{-- content create seller --}}
-							@if( Auth::check() && !Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
-								<div id="content-create-seller">
+                            @if( Auth::check() && App\Institucion::hasPermission('create-products') && !Auth::user()->hasRole(['seller']) )
+                                <div id="content-create-seller">
 									<div class="row">
 										<div class="small-12 columns">
 											<p class="text-md clean-bottom text-center">
-												Aún no eres un proveedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un proveedor</a> Crea productos para publicarlos.
+												Aún no eres un proveedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button tiny sky-blue radius btn-lowerc btn-bold">Sé un proveedor</a> crea productos para publicarlos.
 											</p>
 										</div>
 									</div>
@@ -329,6 +376,34 @@
 														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
+														</ul>
+													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+												</section>
+												<section class="content <%- $.inArray(tab,['myPromotions']) != -1 ? 'active' : '' %>" id="my-promotions">
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
+													<div class="content-data-list">
+														@include('public.noresults', ['message' => 'No tienes promociones.'])
+														<ul id='my-promotions-list' class="mobile-block-grid-1 small-block-grid-2 browse-list-mask list-my-promotions">
+															<!-- Render promotions list -->
 														</ul>
 													</div>
 													<ul class="inline-list-grid no-bullet align-center">
@@ -497,6 +572,23 @@
 							</ul>
 						</div>
 					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- item promotions list --}}
+	<script type="text/template" id="promotions-product-item-list-tpl">
+		<div style="position:relative;height:100%" class="clearfix">
+			<div class="item-wrap-list radius">
+				<div class="top-item-list no-border">
+					<% if(promo){ %>
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+					<% }else{ %>
+						<a href="<%- Route.route('marketplace.index', {user: codigo_usuario}) %>">
+					<% } %>
+							<img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
+						</a>
 				</div>
 			</div>
 		</div>
@@ -814,21 +906,25 @@
 					<div class="tablet-6 columns">
 						<div id="section-product-discussion" class="panel-content radius">
 							<div class="" id="wrapper-posts-discussion">
-								@if (Auth::check())
-									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-product') ) !!}
-										<div class="textarea-post-discussion clearfix">
-											<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-											<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-											<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-										</div>
-										<input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
-									{!! Form::close() !!}
-								@endif
-
-								@include('public.noresults', ['message' => 'No hay discusiones'])
-								<section id="discussion-posts-wrap" class="">
-									{{-- Render Tasks template --}}
-								</section>
+                                @if (Auth::check())
+                                    <% if(!owner){ %>
+                                        {!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-product') ) !!}
+                                            <div class="textarea-post-discussion clearfix">
+                                                <textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+                                                <label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+                                                <button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+                                            </div>
+                                            <input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
+                                        {!! Form::close() !!}
+                                    <% } %>
+                                        
+                                    @include('public.noresults', ['message' => 'No hay discusiones'])
+                                    <section id="discussion-posts-wrap" class="">
+                                        {{-- Render Tasks template --}}
+                                    </section>
+                                @else
+                                    <span>Inicia sesión para realizar discusiones con el vendedor.</span>
+                                @endif
 							</div>
 						</div>
 					</div>
@@ -852,7 +948,7 @@
 
 	{{-- Image main promotion create template --}}
 	<script type="text/template" id="main-image-promotion-create-tpl">
-		<img src="<%- imagen_promocion %>" alt="<%- nombre_promocion %>" title="<%- nombre_promocion %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<img src="<%- imagen_promocion %>" alt="" title="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_promotion_image') }}') this.src = '{{ config('tuproyecto.no_promotion_image') }}';">
 		<button id="change-image-promotion" class="edit-photo change-photo small">
 			<div class="edit-photo-content">
 				<i class="mdi mdi-camera mdi-24 vcenter"></i>
@@ -1207,6 +1303,15 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</script>
+
+		{{-- My promotions list item --}}
+		<script type="text/template" id="my-promotions-item-list-tpl">
+			<div class="clearfix user-promotion-item radius-tablet-up">
+				<a href="<%= Route.route('marketplace.ventas.promocion.edit', {'promocion': codigo_promocion}) %>" class="item-thumb radius">
+					<img src="<%- imagen_promocion %>" alt="" title="" class="">
+				</a>
 			</div>
 		</script>
 
@@ -1699,7 +1804,9 @@
 					</div>
 				</div>
 			</div>
-		</script>
+        </script>
+        
+        {{-- Render tempalte item agreement sale activity --}}
 		<script type="text/template" id="item-agreement-sale-activity-tpl">
 			<td><%- desc_actividad_acuerdo %></td>
 			<td>

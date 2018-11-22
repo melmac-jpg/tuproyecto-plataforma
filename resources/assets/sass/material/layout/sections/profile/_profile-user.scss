@@ -163,6 +163,20 @@
 			#user-entrepreneurship-container {
 				width: auto;
 			}
+
+			.socials-user-profile {
+				margin-bottom: rem-calc(15);
+			}
+
+			.user-last-login {
+				font-size: rem-calc(12);
+				color: $charcoal;
+				opacity: 0.6;
+
+				> span b {
+					font-weight: normal;
+				}
+			}
 		}
 	}
 

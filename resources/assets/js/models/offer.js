@@ -16,7 +16,7 @@ app || (app = {});
 		},
 		idAttribute: 'codigo_compra',
 		defaults: {
-			'precio_oferta': 0,
+			'valor_total_compra': 0,
 			'unidades': 0
 		}
 	});

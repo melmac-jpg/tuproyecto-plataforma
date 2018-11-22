@@ -10,6 +10,11 @@
 		.title-section-land {
 			font-weight: 300;
 			font-family: 'Ubuntu', sans-serif;
+
+            @media #{$tablet-only}, #{$medium-only} {
+                font-size: 27px;
+                margin-top: rem-calc(20);
+            }
 		}
 	}
 
@@ -23,11 +28,6 @@
 
 		.copyright-social-footer {
 			background-color: $jet;
-
-			.list-social-footer {
-				.footer-social-icons {
-				}
-			}
 		}
 	}
 
@@ -45,13 +45,14 @@
 		@extend %copo-services !optional;
 		@extend %copo-testimonial !optional;
 		@extend %copo-study-cases !optional;
+		@extend %copo-partners !optional;
 		@extend %copo-contact !optional;
 
-		#copo-services, #copo-testimonial, #copo-study-cases {
-			padding: rem-calc(40 0);
+		#copo-services, #copo-testimonial {
+			padding: rem-calc(0);
 
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-				padding: rem-calc(0);
+			@media only screen and (min-width: 1440px) {
+				padding: rem-calc(40 0);
 			}
 		}
 	}

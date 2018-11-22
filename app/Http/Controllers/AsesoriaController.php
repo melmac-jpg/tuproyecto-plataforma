@@ -3,14 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests;
-
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
 
-use Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-
-use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad;
+use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad, App\Modulo;
+use App\Events\Notification;
 
 class AsesoriaController extends Controller {
 
@@ -20,6 +18,7 @@ class AsesoriaController extends Controller {
     public function __construct()
     {
         $this->middleware('auth');
+        $this->middleware('subscription', ['only' => ['store', 'create']]);
     }
 
 	/**
@@ -42,7 +41,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function create()
 	{
-		//
+		return view('core.mentoring.main');
 	}
 
 
@@ -241,8 +240,8 @@ class AsesoriaController extends Controller {
 
 					// rejected institution advice
 					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
-					->where('codigo_institucion', '=', RegistroSesion::getInstitution())
-					->update(['codigo_estado' => Estado::getState('rejected')]);
+					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+					    ->update(['codigo_estado' => Estado::getState('rejected')]);
 
 					// Send notification
 					$data = [];
@@ -254,6 +253,16 @@ class AsesoriaController extends Controller {
 					$data['_url_action'] = route('mentoria.index');
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
+
+                    // Broadcasting event
+                    event(new Notification([
+                        'title' => 'Solicitud de mentoría rechazada',
+                        'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
+                        'url' => route('mentoria.preguntas.index'),
+                        'receivedBy' => $advice->emprendedor,
+                        'module' => Modulo::getModule('mentoring'),
+                        'resource' => $advice->codigo_asesoria
+                    ]));
 
 					// Commit Transaction
 					DB::commit();
@@ -293,10 +302,9 @@ class AsesoriaController extends Controller {
 			if($advice->codigo_estado == Estado::getState('pending')){
 				DB::beginTransaction();
 				try {
-
 					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
-					->where('codigo_institucion', '=', RegistroSesion::getInstitution())
-					->update(['codigo_estado' => Estado::getState('active')]);
+					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+					    ->update(['codigo_estado' => Estado::getState('active')]);
 
 					// Send notification
 					$data = [];
@@ -308,6 +316,16 @@ class AsesoriaController extends Controller {
 					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
+
+                    // Broadcasting event
+                    event(new Notification([
+                        'title' => 'Solicitud de mentoría aceptada',
+                        'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
+                        'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
+                        'receivedBy' => $advice->emprendedor,
+                        'module' => Modulo::getModule('mentoring'),
+                        'resource' => $advice->codigo_asesoria
+                    ]));
 
 					// Commit Transaction
 					DB::commit();

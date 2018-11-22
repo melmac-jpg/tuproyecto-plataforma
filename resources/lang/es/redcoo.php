@@ -48,5 +48,9 @@ return [
 	// Auth
 	'auth' => [
 		'user' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.'
-	],
+    ],
+    
+    'text_security' => [
+        'email' =>  '<p>Coomeva no solicita ni solicitará información de sus datos de acceso a este portal por ningún tipo de medio así como datos económicos.</p> <p>Lo anterior significa que en nuestras comunicaciones, no se le solicitará la clave de acceso a Red Coomeva.</p>'
+	]
 ];

@@ -121,6 +121,10 @@ app || (app = {});
             this.$eventsBrowse.append( this.templateEvents({id: date}) );
             this.$('#date-events-'+date).html( this.templateDateEvents({date: date}) );
             this.$('#calendar-events-list-'+date).append( view.render().el );
+
+            if( typeof window.initComponent.configEllipsis == 'function' ) {
+                window.initComponent.configEllipsis();
+            }
         },
 
         /**

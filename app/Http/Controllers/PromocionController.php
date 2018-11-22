@@ -4,10 +4,28 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use Auth;
+use TuProyecto, Auth, Log, DB;
+
+use App\Promocion, App\DetallePromocion, App\Producto, App\Estado, App\RegistroSesion, App\UsuarioInstitucion, App\Institucion;
 
 class PromocionController extends Controller
 {
+    /**
+     * Instantiate a new PromocionController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index', 'show']]);
+        $this->middleware('intended', ['only' => ['index', 'show']]);
+
+        $this->middleware('ability:super-admin,view,marketplace', ['only' => ['index', 'show']]);
+        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store']]);
+        $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
+        $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
+
+        // $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
+    }
+
 	/**
      * Display a listing of the resource.
      *
@@ -16,9 +34,9 @@ class PromocionController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-			return 'entraaaaaa';
+			return response()->json( Promocion::promotions( $request->all() ) );
 		}
-		abort(404);
+		return view('public/marketplace/main');
     }
 
     /**
@@ -28,7 +46,12 @@ class PromocionController extends Controller
      */
     public function create()
     {
-		// only create products when user contains seller role
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		// Only create promotions when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.promocion.create' );
 		}
@@ -44,7 +67,66 @@ class PromocionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+        if($request->ajax()){
+			$data = $request->all();
+
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
+				->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+
+			$promotion = new Promocion;
+			if ($promotion->isValid($data)) {
+
+				DB::beginTransaction();
+	        	try {
+					// Promotion
+					$promotion->fill($data);
+					$promotion->codigo_estado = Estado::getState('pending');
+					$promotion->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$promotion->fecha_creacion_promocion = date("Y-m-d H:i:s");
+		   			$promotion->save();
+
+					$message = 'El anuncio se ha creado correctamente.';
+
+					if($request->has('codigo_producto') && !empty($request->codigo_producto)){
+						$product = Producto::find($request->codigo_producto);
+						if(!$product instanceof Producto){
+							abort(404);
+						}
+
+						$promotionDetail = new DetallePromocion;
+						$promotionDetail->codigo_producto = $request->codigo_producto;
+						$promotionDetail->codigo_promocion = $promotion->codigo_promocion;
+						$promotionDetail->codigo_estado = Estado::getState('pending');
+						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+						$promotionDetail->porcentaje_descuento_promocion = $request->porcentaje_descuento_promocion;
+						$promotionDetail->save();
+
+						$message = 'La promoción se ha creado correctamente.';
+					}
+
+		   			// Prepare response
+					$response = $promotion;
+					$response->codigo_promocion = TuProyecto::encryptSrcParams([$promotion->codigo_promocion]);
+					$response->message = $message;
+					$response->success = true;
+
+					// Commit Transaction
+					DB::commit();
+					return response()->json($response);
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+				}
+			}
+			return response()->json(array('success' => false, 'errors' => $promotion->errors));
+		}
+		abort(404);
     }
 
     /**
@@ -53,9 +135,22 @@ class PromocionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+		// Decrypt src-params
+		list($codigo_promocion) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
+			abort(403);
+		}
+
+		$promotion = Promocion::promotion( $codigo_promocion );
+		if(!$promotion instanceof Promocion){
+			throw new \Exception("No se encontró el id: $codigo_promocion");
+		}
+
+		if($request->ajax()){
+			return response()->json( Promocion::buildPromotion($promotion) );
+		}
     }
 
     /**
@@ -64,9 +159,29 @@ class PromocionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		// Decrypt src-params
+		list($codigo_promocion) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
+			abort(403);
+		}
+
+		$promotion = Promocion::promotion( $codigo_promocion );
+		if(!$promotion instanceof Promocion){
+			throw new \Exception("No se encontró el id: $codigo_promocion");
+		}
+
+		if($request->ajax()){
+			return response()->json( Promocion::buildPromotion($promotion) );
+		}
+
+		return view('public/marketplace/main');
     }
 
     /**
@@ -78,6 +193,81 @@ class PromocionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        // Only create products when institucion has permission create-products
+        if(!Institucion::hasPermission('create-products')) {
+            abort(403);
+        }
+
+		if($request->ajax()){
+			$data = $request->all();
+
+			// Decrypt src-params
+			list($codigo_promocion) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
+				abort(403);
+			}
+
+			$promotion = Promocion::find($codigo_promocion);
+			if(!$promotion instanceof Promocion){
+				abort(404);
+			}
+
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
+				->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+
+			if ($promotion->isValid($data)) {
+
+				DB::beginTransaction();
+	        	try {
+					// Promotion
+					$promotion->fill($data);
+		   			$promotion->save();
+
+					$message = 'El anuncio se ha editado correctamente.';
+
+					if($request->has('codigo_producto') && !empty($request->codigo_producto)){
+						$product = Producto::find($request->codigo_producto);
+						if(!$product instanceof Producto){
+							throw new \Exception("No se ha encontrado el código: $request->codigo_producto");
+						}
+
+						$promotionDetail = DetallePromocion::where('codigo_promocion', $promotion->codigo_promocion)->first();
+						$promotionDetail->codigo_producto = $request->codigo_producto;
+						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+						$promotionDetail->porcentaje_descuento_promocion = $request->porcentaje_descuento_promocion;
+						$promotionDetail->save();
+
+						$message = 'La promoción se ha editado correctamente.';
+					}
+
+		   			// Prepare response
+					$response = $promotion;
+					$response->codigo_promocion = TuProyecto::encryptSrcParams([$promotion->codigo_promocion]);
+					$response->message = $message;
+					$response->success = true;
+
+					// Commit Transaction
+					DB::commit();
+					return response()->json($response);
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+				}
+			}
+			return response()->json(array('success' => false, 'errors' => $promotion->errors));
+		}
+		abort(404);
+    }
+
+    /**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+        // 
     }
 }

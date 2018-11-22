@@ -74,13 +74,19 @@
 
 			      @media #{$mobile-only} {
 								font-size: rem-calc(32);
-								letter-spacing: 10px;
+								letter-spacing: 4px;
 			      }
 
 						@media #{$medium-only}, #{$large-only} {
 							font-size: rem-calc(70);
 							line-height: 1.2;
 							padding-bottom: rem-calc(45);
+						}
+
+						.text-overflow-center {
+					    margin-left: -100%;
+					    margin-right: -100%;
+					    text-align: center;
 						}
 					}
 
@@ -116,7 +122,7 @@
 				li {
 					width: 8px;
 					height: 8px;
-					margin-right: rem-calc(15);
+					margin: rem-calc(0 7);
 
 					button {
 		  			border-radius: 5px;
