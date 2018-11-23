@@ -229,7 +229,7 @@
 						<div class="row align-middle">
 							<div class="small-12 large-11 xlarge-12 columns mobile-centered">
 								<div class="slider-content text-center">
-									<H5 class="slick-title-1 paragraph-hpadding-both">ACTIVAMOS EL DESARROLLO LOCAL</H5>
+									<H5 class="slick-title-1 paragraph-hpadding-both">ACTIVAMOS EL DESARROLLO ECONÓMICO LOCAL</H5>
 								</div>
 							</div>
 						</div>
@@ -253,7 +253,7 @@
                             <div class="mobile-12 tablet-8 columns small-only-text-center mobile-only-text-center">
                                 <div class="about-text-box">
                                     <h3 class="title-small about-title">Nosotros</h3>
-                                    <p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa que activa el desarrollo económico de la ciudad, brindamos acceso a herramientas de desarrollo empresarial, laboral y de networking generando conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
+                                    <p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa de la Secretaría de Desarrollo Económico de la Alcaldía de Santiago de Cali que activa el desarrollo económico de la ciudad, brindando acceso a herramientas de desarrollo empresarial, laboral y de networking activando la generación de conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
                                 </div>
                             </div>
                         </div>
@@ -307,6 +307,8 @@
                         </div>
                     </div>
                     <div class="tabs-content block-vpadding-top">
+
+                        {{-- SECCIÓN SIME --}}
                         <div id="sime" class="content activate-content">
                             <div class="row">
                                 <div class="small-12 columns">
@@ -409,18 +411,13 @@
                             </div>
                         </div>
 
+                        {{-- SECCIÓN SIDE --}}
                         <div id="side" class="content activate-content active">
                             <div class="row">
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema de Desarrollo Empresarial? (<span
                                     >SIDE</span>)</h2>
-                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p>
-                                    <p class="activate-text white-text activate-content-text">Conectamos la oferta de servicios y programas de las diferentes entidades de apoyo con las necesidades de empresarios en las diferentes fases del ciclo empresarial en la que se encuentran:</p>
-                                    <p class="activate-text white-text activate-content-text">-Ideación (creación de una idea de negocio o desarrollo de un prototipo de producto o servicio)</p>
-                                    <p class="activate-text white-text activate-content-text">-Arranque (puesta en marcha o validación del negocio y gestión de primeros clientes)</p>
-                                    <p class="activate-text white-text activate-content-text">-Crecimiento (aceleración y posicionamiento del negocio existente)</p>
-                                    <p class="activate-text white-text activate-content-text">-Consolidación (negocio competitivo y en proceso de expansión: diversificación de mercados y desarrollo de estrategias de adaptación)</p>
-                                    <p class="activate-text white-text activate-content-text">El Sistema de Desarrollo Empresarial está conformado por 58 entidades entre instituciones públicas, académicas y privadas, que ofrecen herramientas para impulsar el crecimiento y la consolidación de los negocios.</p>
+                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, pues articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p><p class="activate-text white-text activate-content-text">Conectamos la oferta de programas y servicios que ofrecen las entidades de apoyo, las cuales benefician a empresarios y emprendedores que hacen parte de las distintas fases del ciclo empresarial. Nuestro sistema está conformado por 58 aliados entre instituciones públicas, académicas y privadas, brindando herramientas para impulsar el crecimiento y la consolidación de nuevos negocios.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -461,7 +458,7 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Descubre en tiempo real convocatorias de negocios con los sectores público y privado.
+                                                            Descubre convocatorias de negocio con los sectores público y privado en tiempo real.
                                                         </li> 
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
@@ -525,14 +522,15 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- mercatón --}}
+
+                        {{-- SECCIÓN  MERCATÓN ACTÍVATE --}}
                         <div id="mercaton" class="content activate-content">
-                        <div class="row">
+                            <div class="row">
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el <span
                                     >Mercatón Web</span>?</h2>
                                     <p class="activate-text white-text activate-content-text">Plataforma digital de comercio colaborativo que permite visibilizar, promover y activar conexiones de valor que potencializan la generación de ingresos y oportunidades de los empresarios y emprendimientos locales.</p>
-                                    <p class="activate-text white-text activate-content-text">Nuestro objetivo es generar escenarios para visibilizar y promover iniciativas de los empresarios y emprendedores locales incentivando la interacción entre estos y la comunidad caleña. A su vez, propiciamos espacios de networking como herramienta de generación de conexiones de valor para nuestros usuarios consolidando una comunidad empresarial.</p>
+                                    <p class="activate-text white-text activate-content-text">Nuestro objetivo es generar escenarios para visibilizar y promover iniciativas de los empresarios y emprendedores locales, incentivando la interacción entre estos y la comunidad caleña. A su vez, propiciamos espacios de networking como herramienta competitiva para la generación de conexiones de valor, fortaleciendo lazos de confianza y consolidando la comunidad empresarial local.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -644,6 +642,8 @@
                                 </div>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
             </section>
@@ -674,14 +674,14 @@
                 </div>
             </section>
             @endif --}}
-            {{-- mercatón --}}
+            {{-- dinamiza mercatón --}}
             <section id="dinamiza-mercaton" class="block-vpadding-both" data-stellar-background-ratio="0.5">
                 <div class="mercaton-container">
                     <div class="row">
-                        <div class="mobile-12 tablet-6 columns">
+                        <div class="mobile-12 tablet-5 columns">
                             <img class="mercaton-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/mercaton/mercaton-logo.png" alt="logo mercatón">
                         </div>
-                        <div class="mobile-12 tablet-6 columns">
+                        <div class="mobile-12 tablet-7 columns">
                             <div class="mobile-only-text-center small-only-text-center">
                                 <h1 class="mercaton-title-bold white-text">Haz parte de nuestra comunidad y <span>APOYA EL EMPRENDIMIENTO LOCAL</span></h1>
                                 <a class="button xlarge mercaton-button" href="{{ route('marketplace.index') }}">Conócelas aquí</a>

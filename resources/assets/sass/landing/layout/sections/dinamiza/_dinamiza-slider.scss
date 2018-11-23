@@ -11,20 +11,20 @@
 			z-index: 76;
 			top: 150px;
 			left: 50%;
-			margin-left: -250px;
-			width: 500px;
+			margin-left: -300px;
+			width: 600px;
 
 			@media #{$mobile-only}, #{$small-only} {
 				margin-bottom: 0;
-				margin-left: -120px;
-				width: 240px;
+				margin-left: -170px;
+				width: 340px;
 				top: 120px;
 			}
 
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 				margin-bottom: rem-calc(0);
-				width: 420px;
-				margin-left: -210px;
+				width: 500px;
+				margin-left: -250px;
 				left: 50%;
 				top: 130px;
 			}
