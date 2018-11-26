@@ -493,7 +493,7 @@ class Encuesta extends Model {
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $fase->codigo_fase)->where('codigo_modulo', Modulo::getModule('phases'))->first();
 
-		}else{dd($request->all());
+		}else{
 			// Default register
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule( $request->module ))->first();
 		}

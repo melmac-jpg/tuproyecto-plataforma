@@ -139,7 +139,6 @@ class CartaCompromisoController extends Controller
 				// Export pdf
 				$pdf = App::make('dompdf.wrapper');
 
-				// dd($dataCommitment);
 				switch ($dataCommitment->codigo_clase_emprendimiento) {
 					case ClaseEmprendimiento::getTypeClass('project'):
 						$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());

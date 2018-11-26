@@ -238,16 +238,18 @@
 			<li class="has-image"><i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i></li>
 			<li><span class="lighter-text gray-base-text"><%= message %></span></li>
 		</ul>
-	</div>
-	<div class="row">
-		<div class="small-12 columns save-section text-right">
-			<ul class="inline-list-items">
-				<li>
-					<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
-				</li>
-			</ul>
-		</div>
-	</div>
+    </div>
+    <% if(!no_cancel){ %>
+        <div class="row">
+            <div class="small-12 columns save-section text-right">
+                <ul class="inline-list-items">
+                    <li>
+                        <a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    <% } %>
 </script>
 
 <script type="text/template" id="invalid-message-apply-program-user-tpl">
@@ -336,8 +338,7 @@
 						</button>
 					<% } %>
 				</div>
-				<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
-				<small class="error">Campo obligatorio</small>
+				<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 			</div>
 		</div>
 
