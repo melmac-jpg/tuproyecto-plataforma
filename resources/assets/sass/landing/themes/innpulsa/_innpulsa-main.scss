@@ -15,6 +15,24 @@
   */
 
   #main-land {
+
+    .section-land {
+      .section-title {
+        font-family: 'FuturaStd-Bold';
+        font-size: rem-calc(34);
+        text-transform: uppercase;
+
+        @media #{$mobile-only}, #{$small-only} {
+          font-size: rem-calc(24);
+        }
+
+        @media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+          font-size:rem-calc(26);
+        }
+      }
+    }
+
+
     #partners-land {
       padding-bottom: 0;
     }
@@ -49,9 +67,16 @@
 
 
   @extend %innpulsa-header !optional;
-  @extend %innpulsa-banner !optional;
+  @extend %innpulsa-video-tabs !optional;
 
   #{$main-land} {
+    @extend %innpulsa-banner !optional;
+    @extend %innpulsa-requirements !optional;
+    @extend %innpulsa-about !optional;
+    @extend %innpulsa-emprendedores !optional;
+    @extend %innpulsa-team !optional;
+
+
     @extend %innpulsa-partners-land !optional;
     @extend %innpulsa-about-subscribe !optional;
     @extend %innpulsa-aldea-benefits !optional;
@@ -67,6 +92,4 @@
     * =========================
     */
   }
-
-
 }
