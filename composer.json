@@ -8,7 +8,6 @@
 		"php": ">=7.0.0",
 		"algolia/algoliasearch-client-php": "1.7.*",
 		"arielcr/numero-a-letras": "dev-master",
-		"artesaos/seotools": "^0.12.0",
 		"artisaninweb/laravel-soap": "0.3.*",
 		"aws/aws-sdk-php-laravel": "~3.0",
 		"barryvdh/laravel-dompdf": "^0.8.2",
