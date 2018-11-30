@@ -660,7 +660,9 @@
 		                			@foreach ($programs as $program)
 				                		<div class="row">
 							                <div class="mobile-12 tablet-12 medium-4 columns">
-						                        <img src="{{ $program->imagen_convocatoria }}" alt="">
+							                	<a href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}">
+						                        	<img src="{{ $program->imagen_convocatoria }}" alt="">
+						                        </a>
 						                    </div>
 						                    <div class="mobile-12 tablet-12 medium-8 columns">
 						                    	<a class="programs-title" href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}" title="{{ $program->nombre_convocatoria  }}">{{ $program->nombre_convocatoria }}</a>
@@ -740,10 +742,12 @@
 	                				@foreach ($events as $event)
 				                		<div class="row">
 							                <div class="mobile-12 tablet-12 medium-4 columns">
-						                        <img src="{{ $event->imagen_evento }}" alt="">
+							                	<a href="{{ route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">
+						                        	<img src="{{ $event->imagen_evento }}" alt="">
+						                        </a>
 						                    </div>
 						                    <div class="mobile-12 tablet-12 medium-8 columns">
-						                       <a class="events-title-anchor-land evento-title" href="{{ URL::route('calendario.evento.show', $event->url_evento) }}" title="{{-- {{ $event->nombre_evento }} --}}">{{{ $event->nombre_evento }}}</a>
+						                       <a class="events-title-anchor-land evento-title" href="{{ route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">{{{ $event->nombre_evento }}}</a>
 						                       <p class="event-date-place">
 						                       		<span class="event-date-day">
 														{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>

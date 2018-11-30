@@ -1,7 +1,8 @@
 <?php
 
 return [
-	'mail.subject' => 'Confirmación Inscripción Primer Reto',
+    'mail.subject' => 'Confirmación Inscripción Primer Reto',
+    'mail.program' => 'Confirmación Inscripción en el programa',
 	'mail.body' => 'Acabas de completar el formulario de inscripción. Bienvenido a ALDEA, emprendamos juntos una Aventura que nos conecta.<br/>En un plazo aproximado de 60 días nos pondremos en contacto contigo y te comunicaremos el resultado de tu postulación.
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',

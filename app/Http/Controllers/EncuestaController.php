@@ -443,7 +443,8 @@ class EncuestaController extends Controller
 
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-						$survey->callback($user, $request, $userSurvey);
+                        $survey->callback($user, $request, $userSurvey);
+                        
 					}
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
@@ -452,10 +453,9 @@ class EncuestaController extends Controller
 						}
 					}
 
-
 					$response->success = true;
-					$response->respuestas = $answers;
-
+					$response->respuestas = $answers;                    
+                    
 					// Commit Transaction
 					DB::commit();
 					return response()->json($response);
