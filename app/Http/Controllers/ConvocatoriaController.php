@@ -217,7 +217,11 @@ class ConvocatoriaController extends Controller {
 		        $next = date('Y-m-d', strtotime("+$program->tiempo_espera_nueva_aplicacion day", strtotime($register->fecha_registro_convocatoria)));
 		        if( $next > date('Y-m-d') ) {
                     return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregisterapply', ['project' => $user->nombre_usuario, 'next' => $next]), 'applied' => true]);
-		        }
+                }
+                
+                if($register->bloqueo_nueva_aplicacion){
+                    return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregister', ['project' => $user->nombre_usuario]), 'applied' => true, 'nombre_usuario' => $user->nombre_usuario, 'no_cancel' => $register->bloqueo_nueva_aplicacion]);
+                }
 			}else {
 
 				// Valid multiple user application in program

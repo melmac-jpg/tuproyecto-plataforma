@@ -46,8 +46,9 @@
 		@extend %dinamiza-mercaton !optional;
 		@extend %dinamiza-stats !optional;
 		@extend %dinamiza-partners !optional;
-		@extend %dinamiza-contact !optional;
-        
+    @extend %dinamiza-contact !optional;
+		@extend %dinamiza-events !optional;
+
 	}
 
 	@extend %dinamiza-footer !optional;

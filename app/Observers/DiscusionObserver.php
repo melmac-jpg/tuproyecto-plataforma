@@ -31,8 +31,7 @@ class DiscusionObserver
                     $data['_title'] = $notifyOwner['title'];
                     $data['url_discusion'] = $notifyOwner['url'];
                     $data['_subject'] = 'Notificación comentario';
-                    // $data['_to'] = $notifyOwner['user_email'];
-                    $data['_to'] = 'back1tuproyecto@gmail.com';
+                    $data['_to'] = $notifyOwner['user_email'];
                     $data['_inst'] = RegistroSesion::getInstitution();
                     $data['_owner_mail'] = Auth::user()->nombre_usuario;                
                     $data['_template'] = 'emails.discussion.comentarynotification';

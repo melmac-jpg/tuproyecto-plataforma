@@ -115,7 +115,7 @@
                         
                         <tr>
                             <td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
-                                <table border="0" cellspacing="0" cellpadding="0" width="90%" style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">
+                                <table border="0" cellspacing="0" cellpadding="0" width="90%" style="{{ $font_family }} {{ $font_size_text_3 }} {{ $text_color_2 }}">
                                     <tr>
                                         <td>
                                             {!! transtp('text_security.email', [], $_inst_slug) !!}

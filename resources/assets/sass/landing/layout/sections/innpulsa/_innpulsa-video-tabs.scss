@@ -1,0 +1,145 @@
+%innpulsa-video-tabs {
+	#innpulsa-video-tabs {
+		height: 100%;
+
+		.fullscreen-bg__video {
+			height: 100%;
+	    width: auto;
+	    min-height: 1080px;
+	    min-width: 1920px;
+	    left: 50%;
+	    top: 50%;
+	    position: absolute;
+	    // margin-left: -960px;
+	    // margin-top: -540px;
+			@include translate(-50%, -50%);
+			opacity: .15;
+		}
+
+		.banner-video {
+			height: 100%;
+			margin: 0;
+
+			.wrap-img-banner {
+				height: 100%;
+				overflow: hidden;
+				position: relative;
+			}
+
+			.banner-video-content {
+				display: table;
+				position: absolute;
+				top: 0;
+				left: 0;
+				height: 100%;
+				width: 100%;
+
+		    > .row {
+		    	height: 100%
+		    }
+
+				.banner-content {
+					display: table-cell;
+    			vertical-align: middle;
+
+					.aldea-logo {
+						width: 300px;
+						margin-bottom: 100px;
+
+						@media #{$mobile-only}, #{$small-only} {
+							width: 140px;
+							margin-bottom: 20px;
+						}
+
+						@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+							width: 240px;
+							margin-bottom: 50px;
+						}
+					}
+
+					.banner-title-1 {
+						color: $innpulsa-bright-red-color;
+						font-size: rem-calc(38);
+						line-height: 1.3;
+						text-align: center;
+						font-family: 'FuturaStd-Bold';
+						margin-bottom: 80px;
+
+						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+							font-size: rem-calc(15);
+							margin-bottom: 10px;
+						}
+
+						@media #{$medium-only}, #{$large-only} {
+							font-size: rem-calc(28);
+							line-height: 1.2;
+							margin-bottom: 60px;
+						}
+					}
+
+					.steps-list {
+						margin-bottom: 80px;
+
+						@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only} {
+							margin-bottom: 10px;
+						}
+					}
+
+					.step-image {
+						width: 165px;
+
+						@media #{$mobile-only}, #{$small-only} {
+							width: 80px;
+						}
+
+						@media #{$tablet-only}, #{$medium-only} {
+							width: 120px;
+						}
+
+						@media #{$large-only}, #{$xlarge-only} {
+							width: 130px;
+						}
+					}
+
+					.step-text {
+						color: $innpulsa-bright-red-color;
+						font-size: rem-calc(24);
+						line-height: 1.3;
+						font-family: 'FuturaStd-Heavy';
+						margin-bottom: 80px;
+
+						@media #{$mobile-only}, #{$small-only} {
+							font-size: rem-calc(17);
+						}
+
+						@media #{$tablet-only}, #{$medium-only} {
+							font-size: rem-calc(18);
+						}
+
+						@media #{$large-only}, #{$xlarge-only} {
+							font-size: rem-calc(21);
+						}
+					}
+
+					.signin-button {
+						background-color: $innpulsa-bright-red-color;
+						font-size: rem-calc(30);
+						font-family: 'FuturaStd-Bold';
+
+						@media #{$mobile-only}, #{$small-only} {
+							font-size: rem-calc(21);
+						}
+
+						@media #{$tablet-only}, #{$medium-only} {
+							font-size: rem-calc(26);
+						}
+
+						&:hover {
+							color: $white;
+						}
+					}
+				}
+			}
+		}
+	}
+}

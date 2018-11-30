@@ -834,8 +834,17 @@
 														<span class="vertical-separator">&VerticalSeparator;</span>
 														<%- nombre_ciudad %>, <%- nombre_pais %>
 													<% } %>
-												</span>
-											</li>
+                                                </span>
+                                            </li>
+                                            <% if(visibility_info_provider){ %>
+                                                <li>
+                                                    <span class="gray-dark-text text-sm linear-span">
+                                                        <% if(!_.isNull(movil_usuario)){ %><span><%- movil_usuario %> &middot;</span><% } %>
+                                                        <% if(!_.isNull(telefono_usuario)){ %><span><%- telefono_usuario %> &middot;</span><% } %>
+                                                        <span><%- correo_electronico %></span>
+                                                    </span>
+                                                </li>  
+                                            <% } %>
 											<li>
 												<div class="stars-rating stars-18 readonly disabled">
 													<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
@@ -855,7 +864,7 @@
 												</div>
 											</li>
 										</ul>
-									</li>
+                                    </li>
 								</ul>
 							</div>
 
