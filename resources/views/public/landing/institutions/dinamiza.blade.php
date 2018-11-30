@@ -642,38 +642,42 @@
                                 </div>
                             </div>
                         </div>
-
-
                     </div>
                 </div>
             </section>
             {{-- convocatorias --}}
-            {{-- @if(isset($programs) && count($programs) > 0)
-            <section id="dinamiza-programs" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
-                @if(isset($parameters['title_convocatorias']) && $parameters['title_convocatorias'])
-                <div class="row">
-                    <div class="mobile-12 columns">
-                        <h2 class="section-title text-center white-text">{{{ isset($parameters['title_convocatorias']) ? $parameters['title_convocatorias'] : '' }}}</h2>
-                    </div>
-                </div>
-                @endif
-                <div class="slick-convocatorias-dinamiza">
-                    @foreach ($programs as $program)
-                        <div class="row">
-                            <div class="mobile-12 tablet-12 medium-4 centered columns">
-                                <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/convocatorias/convocatorias.png" alt="">
-                            </div>
-                            <div class="mobile-12 tablet-12 medium-6 centered columns">
-                                <h3 class="title-medium about-title">{{ $program->nombre_convocatoria }}</h3>
-                                <p class="text-paragraph-normal">El Sistema Municipal de Empleo (SIME) busca organizar , articular y vincular las diferentes instituciones inmersas en el ecosistema laboral, con el fin de ayudar a las personas</p>
-                                <i class="mdi mdi-16 circle-outline icon-circle mdi-account "></i>
-                                <span>3 participantes</span>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-            @endif --}}
+            @if(isset($programs) && count($programs) > 0)
+	            <section id="dinamiza-programs" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
+	                <div class="row">
+	                    <div class="mobile-12 columns">
+	                        <h2 class="section-title text-center paragraph-vpadding-bottom">Convocatorias</h2>
+	                    </div>
+	                </div>
+	                <div class="row">
+	                	<div class="mobile-12 columns">
+	                		@if(isset($programs))
+					            <div class="slick-convocatorias-dinamiza">
+		                			@foreach ($programs as $program)
+				                		<div class="row">
+							                <div class="mobile-12 tablet-12 medium-4 columns">
+						                        <img src="{{ $program->imagen_convocatoria }}" alt="">
+						                    </div>
+						                    <div class="mobile-12 tablet-12 medium-8 columns">
+						                    	<a class="programs-title" href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}" title="{{ $program->nombre_convocatoria  }}">{{ $program->nombre_convocatoria }}</a>
+						                        <p class="text-paragraph-normal">{{ $program->resumen_convocatoria }}</p>
+						                        <p>
+							                        <i class="mdi mdi-16 circle-outline icon-circle mdi-account"></i>
+	                                				<span>3 participantes</span>
+	                            				</p>
+						                    </div>
+						                </div>
+					                @endforeach
+						        </div>
+		               		@endif
+			            </div>
+	                </div>
+	            </section>
+            @endif
             {{-- dinamiza mercatón --}}
             <section id="dinamiza-mercaton" class="block-vpadding-both" data-stellar-background-ratio="0.5">
                 <div class="mercaton-container">
@@ -723,61 +727,43 @@
             </section>
 
             @if(isset($events) && count($events) > 0)
-
 	            <section id="dinamiza-events" class="section-land block-vpadding-both">
-
-	                {{-- @if(isset($parameters['title_eventos'])) --}}
-		                <div class="row">
-		                    <div class="mobile-12 columns">
-		                        <h2 class="section-title text-center paragraph-vpadding-bottom">Próximos eventos</h2>
-		                    </div>
-		                </div>
-	                {{-- @endif --}}
-
-
-		                <div class="row">
-
-		                	<div class="mobile-12 columns">
-
-		                		@if(isset($events))
-		                			@foreach ($events as $event)
-
-
-					                	<div class="slick-events-dinamiza">
-					                		<div class="row">
-								                <div class="mobile-12 tablet-12 medium-4 columns">
-
-							                        <img src="{{ $event->imagen_evento }}" alt="">
-
-							                    </div>
-
-							                    <div class="mobile-12 tablet-12 medium-8 columns">
-							                       <a class="events-title-anchor-land evento-title" href="{{ URL::route('calendario.evento.show', $event->url_evento) }}" title="{{-- {{ $event->nombre_evento }} --}}">{{{ $event->nombre_evento }}}</a>
-							                       <p class="event-date-place">
-							                       		<span class="event-date-day">
-															{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
-															@if(isset($event->fecha_fin_evento) && !is_null($event->fecha_fin_evento) && $event->fecha_fin_evento != $event->fecha_evento && $event->fecha_fin_evento != '')
-																{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
-															@endif
-														</span>
-														<br>
-														<span>{{{ $event->lugar_evento }}}, </span>
-							                       		<span>{{ $event->nombre_ciudad }}</span>
-							                       	</p>
-							                        <p class="text-paragraph-normal">{{ $event->resumen_evento }}</p>
-							                    </div>
-							                </div>
+	                <div class="row">
+	                    <div class="mobile-12 columns">
+	                        <h2 class="section-title text-center paragraph-vpadding-bottom">Próximos eventos</h2>
+	                    </div>
+	                </div>
+	                <div class="row">
+	                	<div class="mobile-12 columns">
+	                		@if(isset($events))
+	                			<div class="slick-events-dinamiza">
+	                				@foreach ($events as $event)
+				                		<div class="row">
+							                <div class="mobile-12 tablet-12 medium-4 columns">
+						                        <img src="{{ $event->imagen_evento }}" alt="">
+						                    </div>
+						                    <div class="mobile-12 tablet-12 medium-8 columns">
+						                       <a class="events-title-anchor-land evento-title" href="{{ URL::route('calendario.evento.show', $event->url_evento) }}" title="{{-- {{ $event->nombre_evento }} --}}">{{{ $event->nombre_evento }}}</a>
+						                       <p class="event-date-place">
+						                       		<span class="event-date-day">
+														{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
+														@if(isset($event->fecha_fin_evento) && !is_null($event->fecha_fin_evento) && $event->fecha_fin_evento != $event->fecha_evento && $event->fecha_fin_evento != '')
+															{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
+														@endif
+													</span>
+													<br>
+													<span>{{{ $event->lugar_evento }}}, </span>
+						                       		<span>{{ $event->nombre_ciudad }}</span>
+						                       	</p>
+						                        <p class="text-paragraph-normal">{{ $event->resumen_evento }}</p>
+						                    </div>
 						                </div>
-
-					                @endforeach
-			               		@endif
-
-				            </div>
-		                </div>
-
-
+				                	@endforeach
+				                </div>
+		               		@endif
+			            </div>
+	                </div>
 	            </section>
-
             @endif
 
             {{-- stats --}}

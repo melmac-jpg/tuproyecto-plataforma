@@ -34,7 +34,7 @@
 						<ul class="inline-list-grid vcenter">
 							<li class="text-sm">¿No has encontrado la solución a tus preguntas?</li>
 							<li>
-								<a href="" class="button sky-blue xtiny expand radius btn-clean-margin">Contáctanos aquí</a>
+								<a href="http://www.coomeva.com.co/ss/coomeva/digital/contactenos.html" class="button sky-blue xtiny expand radius btn-clean-margin">Contáctanos aquí</a>
 							</li>
 						</ul>
 					</div>
@@ -76,22 +76,6 @@
 												</div>
 												<div class="collapsible-body">
 													<p>¡Hola!, Lo Ideal es que selecciones el círculo de tu preferencia sobre el cual te interese recibir información permanente. Sin embargo actualmente la plataforma te permite realizar la suscripción a los círculos que desees.</p><p>¡Feliz día!</p>
-												</div>
-											</li>
-											<li class="collapsible-list-item">
-												<div class="collapsible-header">¿Cómo me suscribo a algún círculo de profesionales?
-													<i class="right mdi mdi-chevron-right"></i>
-												</div>
-												<div class="collapsible-body">
-													<p>¡Hola!, Para suscribirte a alguno de los círculos de profesionales debes seguir estos pasos:</p><p>1. Ingresar a Red Coomeva.</p><p>2. En el módulo Comunidad ubícate en la parte izquierda superior y elige el círculo de profesionales al cual perteneces o de los cuáles desees recibir información. 3. Suscríbete haciendo click.</p><p>4. Del mismo modo puedes retirarte del círculo escogido haciendo clic.</p><p>¡Feliz día!</p>
-												</div>
-											</li>
-                                            <li class="collapsible-list-item">
-												<div class="collapsible-header">¿Cómo hago para dejar de pertenecer a un círculo?
-													<i class="right mdi mdi-chevron-right"></i>
-												</div>
-												<div class="collapsible-body">
-													<p>¡Hola!, Para dejar de pertenecer a alguno de los círculos de profesionales debes seguir estos pasos:</p><p>1. Ingresa a Red Coomeva.</p><p>2. En el módulo Comunidad ubícate en la parte superior izquierda y elige el círculo al cual no deseas pertenecer.</p><p>3. Suscríbete o cancela tu suscripción haciendo clic. Quedamos pendientes, recuerda que estamos aquí para ayudarte.</p><p>¡Feliz día!</p>
 												</div>
 											</li>
                                             <li class="collapsible-list-item">
@@ -180,7 +164,7 @@
 												</div>
 											</li>
 											<li class="collapsible-list-item">
-												<div class="collapsible-header">¿Qué hago si por algún motivo cancelan alguno de los Eventos y ya pagué, a dónde me dirijo? 
+												<div class="collapsible-header">¿Qué hago si por algún motivo cancelan alguno de los Eventos y ya pagué, a dónde me dirijo?
 													<i class="right mdi mdi-chevron-right"></i>
 												</div>
 												<div class="collapsible-body">
@@ -555,7 +539,7 @@
 									<div class="small-12 columns">
 										<ul class="collapsible" data-collapsible="accordion">
 											<li class="collapsible-list-item">
-												<div class="collapsible-header">¿Qué temas trata el blog? 
+												<div class="collapsible-header">¿Qué temas trata el blog?
 													<i class="right mdi mdi-chevron-right"></i>
 												</div>
 												<div class="collapsible-body">

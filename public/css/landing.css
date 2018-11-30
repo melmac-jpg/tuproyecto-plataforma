@@ -70687,9 +70687,67 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
 #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs {
-  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/convocatorias/dinamiza-programs-bg.png");
-  background-position: center;
-  background-repeat: no-repeat; }
+  position: relative;
+  overflow: hidden;
+  padding: 5rem;
+  background-color: #F6F6F6; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs {
+      padding: 2.5rem 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs {
+      padding: 3.125rem 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs {
+      padding: 1.875rem 0; } }
+  /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs:before {
+    background-size: 100% 100%;
+    width: 110%;
+    position: absolute;
+    bottom: -4px;
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/convocatorias/dinamiza-programs-bg.png");
+    left: -10px; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs:before {
+        width: 200%;
+        left: -50%; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs:before {
+        width: 150%;
+        left: -25%; } }
+  /* line 39, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs .programs-title {
+    font-family: 'AkzidenzGroteskBQ-BdCnd';
+    margin-bottom: 1.375rem;
+    padding-bottom: 1.375rem;
+    position: relative;
+    font-size: 2rem;
+    color: #555555;
+    display: block; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs .programs-title {
+        font-size: 1.75rem; } }
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs .programs-title:after {
+      position: absolute;
+      content: '';
+      width: 50px;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #FFDB27; }
+  /* line 63, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs .programs-date-place {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    color: #555555; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
 #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton {
