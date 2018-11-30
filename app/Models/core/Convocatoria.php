@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Input, Auth, Lang, URL, DB, Request, Cache;
+use Input, Auth, Lang, URL, DB, Request, Cache, Log, SendEmail;
 
 use TuProyecto;
 
@@ -27,7 +27,7 @@ class Convocatoria extends Model {
 			case 'external': return 2;
 			default: return 'Not type identified';
 		endswitch;
-	}
+    }
 
 	public static function getProgramList()
     {
@@ -327,5 +327,54 @@ class Convocatoria extends Model {
 	public function documentos()
 	{
 		return $this->hasMany('App\AdjuntoConvocatoria','codigo_convocatoria','codigo_convocatoria');
+    }
+    
+    public function notification($job, $parameters)
+	{
+        $program_aplication_number = "";
+        $program_aplication_date = "";
+   		try {               
+            // Data User            
+            $query = Usuario::query();
+            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){                
+                $query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+                $query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+                $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+                $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+                $query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);                
+            }else{
+                $query->select('usuario.nombre_usuario as nombre_usuario', 'usuario.correo_electronico as correo_electronico');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }   
+            $user = $query->first();  
+            
+            $program_register = RegistroConvocatoria::getUsersPrograms($parameters['codigo_convocatoria'], $parameters['codigo_usuario']);
+
+            if($program_register instanceof RegistroConvocatoria){
+                $program_aplication_number = $program_register->numero_registro_convocatoria;
+                $program_aplication_date = $program_register->fecha_registro_convocatoria;
+            }            
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.program');
+			$data['_template'] = 'emails.program.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+            $data['program_name'] = $parameters['nombre_convocatoria'];
+            $data['program_aplication_number'] = $program_aplication_number;
+            $data['program_aplication_date'] = $program_aplication_date;
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Notification general', $e->getMessage()));
+		}
 	}
 }
