@@ -57,7 +57,7 @@
 
                         <div class="small-12 columns">
                             <div class="text-center">
-                                <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">POSTÚLATE</a>
+                                <a class="button xlarge signin-button" href="register">POSTÚLATE</a>
                             </div>
                         </div>
                     </div>
