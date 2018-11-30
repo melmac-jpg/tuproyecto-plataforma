@@ -347,8 +347,6 @@ class Evento extends Model {
         $object->register = $event->register;
         $object->codigo_usuario_evento = $event->codigo_usuario_evento;
 
-        // dd($object);
-
 		switch ($event->codigo_tipo_evento) {
 			case TipoEvento::getTypeEvent('mentoring'):
 				$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);

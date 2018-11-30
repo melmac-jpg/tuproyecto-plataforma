@@ -36,7 +36,7 @@
 
 						@foreach( App\SectorInteres::getInterests() as $interest )
 							<% if(respuesta == '{{ $interest->codigo_sector_interes }}') { %>
-								<p class="text-md">{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</p>
+								<p class="text-md">{{ str_pad($interest->codigo_sector_interes,4,'0',STR_PAD_LEFT).' - '.$interest->nombre_sector_interes }}</p>
 							<% } %>
 						@endforeach
 
@@ -158,7 +158,7 @@
 							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica">
 								<option value=""></option>
 								@foreach( App\SectorInteres::getInterests() as $interest)
-									<option value="{{ $interest->codigo_sector_interes }}" <%- respuesta == '{{ $interest->codigo_sector_interes }}' ? 'selected': ''%>>{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
+									<option value="{{ $interest->codigo_sector_interes }}" <%- respuesta == '{{ $interest->codigo_sector_interes }}' ? 'selected': ''%>>{{ str_pad($interest->codigo_sector_interes,4,'0',STR_PAD_LEFT).' - '.$interest->nombre_sector_interes }}</option>
 								@endforeach
 							</select>
 						</div>
@@ -319,7 +319,7 @@
 			<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica">
 				<option value=""></option>
 				@foreach( App\SectorInteres::getInterests() as $interest)
-					<option value="{{ $interest->codigo_sector_interes }}" <%- respuesta == '{{ $interest->codigo_sector_interes }}' ? 'selected': ''%>>{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
+					<option value="{{ $interest->codigo_sector_interes }}" <%- respuesta == '{{ $interest->codigo_sector_interes }}' ? 'selected': ''%>>{{ str_pad($interest->codigo_sector_interes,4,'0',STR_PAD_LEFT).' - '.$interest->nombre_sector_interes }}</option>
 				@endforeach
 			</select>
 		</div>

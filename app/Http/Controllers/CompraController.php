@@ -54,7 +54,9 @@ class CompraController extends Controller
 		$product = Producto::getProductUrl($request->get('product'));
 		if(!$product instanceof Producto) {
 			abort(404);
-		}
+        }
+        
+        $product = Producto::buildProduct( $product );
 
 		return view('public/marketplace/main');
 	}

@@ -17,6 +17,14 @@ class SectorInteres extends Model {
 
    	protected $primaryKey = 'codigo_sector_interes';
 
+    public static function getClass($class) {
+        switch ($class) :
+            case 'sections': return 1;
+            case 'children': return 2;
+            default: return 'Not class identified';
+		endswitch;
+    } 
+
     public static function getInterests()
     {
         if (Cache::has('_reasons_interests_ciiu')) {
@@ -26,6 +34,7 @@ class SectorInteres extends Model {
         return Cache::rememberForever('_reasons_interests_ciiu', function() {
             $query = SectorInteres::query();
             $query->select('codigo_sector_interes', 'nombre_sector_interes');
+            $query->where('clase_sector_interes', self::getClass('children'));
             $query->orderby('codigo_sector_interes', 'asc');
             $query->orderby('nombre_sector_interes', 'asc');
             return $query->get();
