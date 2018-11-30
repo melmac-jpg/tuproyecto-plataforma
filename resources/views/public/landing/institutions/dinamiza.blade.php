@@ -665,10 +665,10 @@
 						                    <div class="mobile-12 tablet-12 medium-8 columns">
 						                    	<a class="programs-title" href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}" title="{{ $program->nombre_convocatoria  }}">{{ $program->nombre_convocatoria }}</a>
 						                        <p class="text-paragraph-normal">{{ $program->resumen_convocatoria }}</p>
-						                        <p>
-							                        <i class="mdi mdi-16 circle-outline icon-circle mdi-account"></i>
-	                                				<span>3 participantes</span>
-	                            				</p>
+
+						                        <i class="mdi mdi-16 circle-outline icon-circle mdi-account participantes-icon"></i>
+                                				<span>3 participantes</span>
+
 						                    </div>
 						                </div>
 					                @endforeach
