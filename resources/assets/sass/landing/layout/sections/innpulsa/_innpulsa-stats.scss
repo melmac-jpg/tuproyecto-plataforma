@@ -1,45 +1,43 @@
 %innpulsa-stats {
-	#innpulsa-stats {
-		background-color: $white;
+  #innpulsa-stats {
+    background-color: $white;
 
-		@media #{$tablet-only} {
-			padding-bottom: 0;
-		}
+    @media #{$tablet-only} {
+      padding-bottom: 0;
+    }
 
-		&.section-land {
-			.title-section-land {
-				color: $innpulsa-dark-blue-color;
-				font-weight: normal;
-			}
-		}
+    &.section-land {
+      .title-section-land {
+        color: $innpulsa-dark-blue-color;
+        font-weight: normal;
+      }
+    }
 
-		.title-section-land {
-			color: $black;
-			font-weight: 400;
-		}
+    .title-section-land {
+      color: $black;
+      font-weight: 400;
+    }
 
-		.innpulsa-stats-boxes {
-			// background-color: $white;
-	    padding: rem-calc(50 0 36 0);
-	  	// @include radius($global-radius);
-	  	// @include box-shadow($box-shadow-item);
+    .innpulsa-stats-boxes {
+      // background-color: $white;
+      padding: rem-calc(50 0 36 0);
+      // @include radius($global-radius);
+      // @include box-shadow($box-shadow-item);
 
-			.stats-number {
-				font-size: rem-calc(32);
-				font-weight: bold;
-				color: $innpulsa-dark-blue-color;
-				display: block;
-			}
+      .stats-number {
+        font-size: rem-calc(32);
+        font-weight: bold;
+        color: $innpulsa-dark-blue-color;
+        display: block;
+      }
 
-			.stats-numbers-title {
-				color: $innpulsa-dark-blue-color;
-				font-size: rem-calc(22);
-				font-weight: 400;
-				padding-top: rem-calc(10);
-				padding-bottom: rem-calc(10);
-			}
-		}
-	}
+      .stats-numbers-title {
+        color: $innpulsa-dark-blue-color;
+        font-size: rem-calc(22);
+        font-weight: 400;
+        padding-top: rem-calc(10);
+        padding-bottom: rem-calc(10);
+      }
+    }
+  }
 }
-
-

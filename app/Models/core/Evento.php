@@ -58,10 +58,10 @@ class Evento extends Model {
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores')),
             // Evaluate session user register in event
-            (Auth::check() ? 
+            (Auth::check() ?
                 DB::raw('(CASE WHEN usuario_evento.codigo_usuario_evento IS NULL THEN false ELSE true END) AS register') : DB::raw('false AS register')),
-            (Auth::check() ? 
-                DB::raw('usuario_evento.codigo_usuario_evento AS codigo_usuario_evento') : DB::raw('null AS codigo_usuario_evento'))		
+            (Auth::check() ?
+                DB::raw('usuario_evento.codigo_usuario_evento AS codigo_usuario_evento') : DB::raw('null AS codigo_usuario_evento'))
         );
 
 		$query->join('core.evento_institucion', function($join) {
@@ -74,7 +74,7 @@ class Evento extends Model {
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-        
+
         $query->leftJoin('core.seo', function($join){
 			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
@@ -113,7 +113,7 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
         $query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
-        
+
         $query->leftJoin('core.seo', function($join){
 			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
@@ -127,9 +127,9 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-        $query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        $query->select('evento.resumen_evento','evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"));
-        
+
         $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
@@ -280,6 +280,7 @@ class Evento extends Model {
 						$object->imagen_usuario = $event->imagen_usuario;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
 						$object->imagen_evento = $event->imagen_evento;
+						$object->resumen_evento = $event->resumen_evento;
 						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 					break;
 				}
@@ -322,6 +323,7 @@ class Evento extends Model {
 		$object->hora_inicio_evento = $event->hora_inicio_evento;
 		$object->hora_fin_evento = $event->hora_fin_evento;
 		$object->imagen_evento = $event->imagen_evento;
+		$object->resumen_evento = $event->resumen_evento;
 		$object->nombre_usuario = isset($event->nombre_usuario) ? $event->nombre_usuario : '';
 		$object->nickname_usuario = isset($event->nickname_usuario) ? $event->nickname_usuario : '';
 		$object->imagen_usuario = isset($event->imagen_usuario) ? $event->imagen_usuario : '';
@@ -341,7 +343,7 @@ class Evento extends Model {
         $object->url_canonica = $event->url_canonica;
         $object->directivas = !empty($event->indexar_motores) ? "{$event->indexar_motores},{$event->enlaces_motores_busqueda}" : '';
         $object->tags_content = $event->tags()->get()->implode('texto_tag', ',');
-        
+
         $object->register = $event->register;
         $object->codigo_usuario_evento = $event->codigo_usuario_evento;
 

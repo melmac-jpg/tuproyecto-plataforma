@@ -543,6 +543,162 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
 
+                '.innpulsa-requirements-slick-tabs': {
+                    dots: false,
+                    slidesToShow: 5,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '30px',
+                    adaptiveHeight: false,
+                    variableWidth: false,
+                    verticalSwiping: true,
+                    asNavFor: '.slick-content',
+                    focusOnSelect: true,
+                    swipeToSlide: true,
+                    responsive: [
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 5,
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '20px',
+                                centerMode: true,
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '20px',
+                                centerMode: true,
+                                arrows: true
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '80px',
+                                centerMode: true,
+                                arrows: true
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+
+                '.innpulsa-about-slick-tabs': {
+                    dots: false,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: false,
+                    centerPadding: '30px',
+                    adaptiveHeight: false,
+                    variableWidth: false,
+                    verticalSwiping: true,
+                    asNavFor: '.slick-content',
+                    focusOnSelect: true,
+                    swipeToSlide: true,
+                    responsive: [
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 4,
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 4,
+                                centerPadding: '20px',
+                                centerMode: false,
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '40px',
+                                centerMode: false,
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '80px',
+                                centerMode: true,
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+
+                '.innpulsa-slick-stats': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                    pauseOnHover: false,
+                    centerMode: true,
+                    infinite: true,
+                    speed: 2000,
+                    cssEase: 'ease',
+                    // fade: true,
+                    arrows: false,
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                slidesToShow: 3,
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                            }
+                        }
+                    ]
+                },
+
                 '.slick-content-five-activearrow': {
                     slidesToShow: 1,
                     slidesToScroll: 1,
@@ -1581,8 +1737,31 @@ var app = app || {};
                         // instead of a settings object
                     ]
                 },
-                
+
                 '.slick-convocatorias-dinamiza': {
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    // fade: true,
+                    arrows: true,
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+
+                '.slick-events-dinamiza': {
                     dots: true,
                     slidesToShow: 1,
                     slidesToScroll: 1,
@@ -1646,7 +1825,7 @@ var app = app || {};
                         }
                     ]
                 },
-                
+
                 '.slick-dinamiza-partners': {
                     dots: false,
                     slidesToShow: 6,

@@ -332,7 +332,7 @@
 													<h5 class="projects-title-anchor-land title-small">Paqua</h5>
 												</div>
 												<div class="projects-text-box">
-													<p class="text-paragraph-medium">Paqua es un emprendimiento que se dedica a la agricultura urbana y a que todos nos arriesguemos a tener un cultivo en casa, se adapta tanto a espacios en el hogar como a espacios en los techos de los edificios.</p>
+													<p class="text-paragraph-medium">Paqua es un emprendimiento que se dedica a la agricultura urbana y a que todos nos arriesguemos a tener un cultivo en casa, se adapta tanto a espacios en el hogar como a espacios en los techos de los edificios.</p>
 												</div>
 											</div>
 										</div>
@@ -347,7 +347,7 @@
 													<h5 class="projects-title-anchor-land title-small">Valencia Producciones</h5>
 												</div>
 												<div class="projects-text-box">
-													<p class="text-paragraph-medium">Valencia Producciones es un emprendimiento que innova en el proceso de efectos visuales para Cine y televisión, así como en la producción y contenidos digitales. Valencia Producciones cuenta con Smart Films que es el primer festival de cine hecho con celulares en Colombia.</p>
+													<p class="text-paragraph-medium">Valencia Producciones es un emprendimiento que innova en el proceso de efectos visuales para Cine y televisión, así como en la producción y contenidos digitales. Valencia Producciones cuenta con Smart Films que es el primer festival de cine hecho con celulares en Colombia.</p>
 												</div>
 											</div>
 										</div>
@@ -362,7 +362,7 @@
 													<h5 class="projects-title-anchor-land title-small">Smart Coin</h5>
 												</div>
 												<div class="projects-text-box">
-													<p class="text-paragraph-medium">Smart Coin presta el servicio de cambio de monedas, sin necesidad de CONTARLAS, CLASIFICARLAS o SEPARARLAS.</p>
+													<p class="text-paragraph-medium">Smart Coin presta el servicio de cambio de monedas, sin necesidad de CONTARLAS, CLASIFICARLAS o SEPARARLAS.</p>
 												</div>
 											</div>
 										</div>
