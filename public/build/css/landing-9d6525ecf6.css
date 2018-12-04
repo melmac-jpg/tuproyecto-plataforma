@@ -65008,59 +65008,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 74, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next:before {
         content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/projects/arrow-right-projects.png"); }
-  /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land {
-    background-color: transparent; }
-    /* line 84, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land {
-      background-color: #FBFBFB; }
-      /* line 87, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .item-projects-video {
-        -webkit-top-left-radius: 4px;
-        -webkit-top-right-radius: 4px;
-        border-top-left-radius: 4px;
-        border-top-right-radius: 4px; }
-      /* line 91, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-item-title {
-        background-color: transparent;
-        overflow: hidden;
-        font-size: 1.5rem;
-        height: 3.125rem;
-        padding: 0.375rem 0.5rem 0;
-        margin: 0; }
-        /* line 99, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-item-title .projects-title-anchor-land {
-          font-weight: 300; }
-      /* line 108, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-text-box {
-        padding: 0.375rem 0.5rem 0; }
-        /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-text-box > p {
-          text-align: justify; }
-      /* line 117, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-image-land {
-        background-color: transparent; }
-        /* line 120, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-image-land img {
-          border-radius: 3px 3px 0 0;
-          width: 100%;
-          height: auto; }
-      /* line 127, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .projects-description-land {
-        background-color: transparent;
-        margin: 0;
-        padding-bottom: 0; }
-      /* line 133, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .bottom-item-list {
-        border: none;
-        background-color: transparent;
-        margin: 0 0 0.625rem 0;
-        padding-top: 0.25rem; }
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .list-projects-land .item-projects .projects-item-land .bottom-item-list .projects-bottom-land {
-          border: 0;
-          padding: 0 0.5rem;
-          font-size: 0.75rem; }
+  /* line 83, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-feature-projects .projects-text-box > p {
+    text-align: justify; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats {

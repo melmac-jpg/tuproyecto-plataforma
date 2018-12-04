@@ -77,73 +77,13 @@
 			}
 		}
 
-		.list-projects-land {
-			background-color: transparent;
+		.slick-feature-projects {
 
-			.item-projects {
-				.projects-item-land {
-					background-color: $gray-lighter;
-
-					.item-projects-video {
-						@include side-radius(top, $global-radius);
-					}
-
-					.projects-item-title {
-						background-color: transparent;
-						overflow: hidden;
-						font-size: rem-calc(24);
-						height: rem-calc(50);
-						padding: rem-calc(6 8 0);
-						margin: 0;
-
-						.projects-title-anchor-land {
-							font-weight: 300;
-
-							// &:hover {
-							// 	color: $innpulsa-bright-red-color;
-							// }
-						}
-					}
-
-					.projects-text-box {
-						padding: rem-calc(6 8 0);
-
-            > p {
-              text-align: justify;
-            }
-					}
-
-
-					.projects-image-land {
-						background-color: transparent;
-
-						img {
-							border-radius: 3px 3px 0 0;
-							width: 100%;
-							height: auto;
-						}
-					}
-
-					.projects-description-land {
-						background-color: transparent;
-						margin: 0;
-						padding-bottom: 0;
-					}
-
-					.bottom-item-list {
-						border: none;
-						background-color: transparent;
-						margin: rem-calc(0 0 10 0);
-						padding-top: rem-calc(4);
-
-						.projects-bottom-land {
-							border: 0;
-							padding: rem-calc(0 8);
-							font-size: rem-calc(12);
-						}
-					}
-				}
-			}
+			.projects-text-box {
+        > p {
+          text-align: justify;
+        }
+      }
 		}
 	}
 }
