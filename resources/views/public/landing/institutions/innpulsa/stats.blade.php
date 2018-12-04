@@ -1,4 +1,4 @@
-<section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5">
+<section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5" data-magellan-destination="innpulsa-stats">
 	<div class="text-center paragraph-vpadding-both">
 		<h2 class="section-title white-text">Impacto aldea</h2>
 	</div>

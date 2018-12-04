@@ -108,6 +108,10 @@
 						font-family: 'FuturaStd-Heavy';
 						margin-bottom: 80px;
 
+            > a {
+              color: $innpulsa-bright-red-color;
+            }
+
 						@media #{$mobile-only}, #{$small-only} {
 							font-size: rem-calc(17);
 						}

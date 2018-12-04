@@ -1,6 +1,6 @@
 %innpulsa-stats {
   #innpulsa-stats {
-    background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.svg');
+    background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.png');
     padding-top: rem-calc(80);
     background-color: $innpulsa-dark-blue-color;
     overflow: hidden;
@@ -10,32 +10,35 @@
       padding-top: rem-calc(30);
     }
 
-    @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-      padding-top: rem-calc(50);
-    }
-
     @media #{$tablet-only} {
       padding-bottom: 0;
     }
 
-    &:before {
-      background-size: 100% 100%;
-      width: 110%;
-      position: absolute;
-      bottom: -4px;
-      content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-city-bottom-bg.svg');
-      left: -10px;
+    @media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+      padding-top: rem-calc(50);
+    }
 
-      @media #{$mobile-only}, #{$small-only} {
-        width: 200%;
-        left: -50%;
-      }
+    @media #{$tablet-up} {
+      &:before {
+        background-size: 100% 100%;
+        width: 110%;
+        position: absolute;
+        bottom: -4px;
+        content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-city-bottom-bg.png');
+        left: -10px;
 
-      @media #{$tablet-only}, #{$medium-only}, #{$large-only} {
-        width: 150%;
-        left: -25%;
+        @media #{$mobile-only}, #{$small-only} {
+          width: 200%;
+          left: -50%;
+        }
+
+        @media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+          width: 150%;
+          left: -25%;
+        }
       }
     }
+
 
     &.section-land {
       .title-section-land {

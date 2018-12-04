@@ -66,7 +66,7 @@ class LoginController extends Controller
             ]);
         }
 
-        // Validate state user 
+        // Validate state user
         $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
         if(!$userInstitution instanceof UsuarioInstitucion) {
             throw ValidationException::withMessages([
@@ -80,7 +80,7 @@ class LoginController extends Controller
                 $this->username() => [trans('auth.locked')],
             ]);
         }
-        
+
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
         // the login attempts for this application. We'll key this by the username and
         // the IP address of the client making these requests into this application.
@@ -153,7 +153,7 @@ class LoginController extends Controller
     {
         try{
             $user = Socialite::with($provider)->user();
-            if(is_object($user) && isset($user->id)) {  
+            if(is_object($user) && isset($user->id)) {
                 $data['correo_electronico'] = $user->getEmail() ?: '';
                 $data['tipo_credencial'] = $provider;
                 $data['credencial'] = $user->id;
@@ -172,7 +172,7 @@ class LoginController extends Controller
         }catch(\Exception $e){
             Log::error($e->getMessage());
             abort(500);
-        } 
+        }
     }
 
     /**

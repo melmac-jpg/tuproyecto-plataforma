@@ -441,9 +441,10 @@ var app = app || {};
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
                         {
-                            breakpoint: 1025,
+                            breakpoint: 1280,
                             settings: {
-                                slidesToShow: 3
+                                slidesToShow: 3,
+                                arrows: false
                             }
                         },
                         {
@@ -1064,49 +1065,6 @@ var app = app || {};
                             settings: {
                                 slidesToShow: 1,
                                 slidesToScroll: 1,
-                                centerPadding: '0px',
-                                arrows: false
-                            }
-                        }
-                        // You can unslick at a given breakpoint now by adding:
-                        // settings: "unslick"
-                        // instead of a settings object
-                    ]
-                    // pauseOnDotsHover: true
-                },
-                '.slick-feature-projects': {
-                    dots: false,
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    centerMode: false,
-                    infinite: true,
-                    speed: 350,
-                    cssEase: 'ease',
-                    arrows: true,
-                    centerPadding: '40px',
-                    adaptiveHeight: true,
-                    verticalSwiping: false,
-                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-                    nextArrow: '<button type="button" class="slick-next">Next</button>',
-                    responsive: [
-                        {
-                            breakpoint: 1025,
-                            settings: {
-                                slidesToShow: 3
-                            }
-                        },
-                        {
-                            breakpoint: 641,
-                            settings: {
-                                slidesToShow: 2,
-                                centerPadding: '0px',
-                                arrows: false
-                            }
-                        },
-                        {
-                            breakpoint: 481,
-                            settings: {
-                                slidesToShow: 1,
                                 centerPadding: '0px',
                                 arrows: false
                             }
@@ -1903,13 +1861,15 @@ var app = app || {};
                         {
                             breakpoint: 640,
                             settings: {
-                                arrows: false
+                                arrows: false,
+                                adaptiveHeight: true
                             }
                         },
                         {
                             breakpoint: 480,
                             settings: {
-                                arrows: false
+                                arrows: false,
+                                adaptiveHeight: true
                             }
                         }
                         // You can unslick at a given breakpoint now by adding:

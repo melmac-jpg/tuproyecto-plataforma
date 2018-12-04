@@ -26,7 +26,9 @@
                                     <img class="step-image" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/banner/step-1.svg" alt="paso A">
                                 </li>
                                 <li class="step-text text-left">
-                                   Revisa los términos y condiciones
+                                	<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/adenda-aldea-2018.pdf" download>
+                                   		Revisa los términos y condiciones
+                                   	</a>
                                 </li>
                             </ul>
                         </div>
