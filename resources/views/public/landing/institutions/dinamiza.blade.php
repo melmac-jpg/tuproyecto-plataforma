@@ -1,7 +1,6 @@
 @extends('layout.landing.layout')
 @section('content')
     <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
-
         <div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
 			<span></span>

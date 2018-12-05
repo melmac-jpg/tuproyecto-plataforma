@@ -31,7 +31,7 @@
       }
     }
 
-    .team-name {
+    .team-name, .team-charge {
       color: $innpulsa-dark-blue-color;
     }
 
@@ -44,6 +44,7 @@
       color: $black;
       font-weight: normal;
       text-align: justify;
+      font-size: rem-calc(18);
 
       @media #{$mobile-only}, #{$small-only} {
         text-align: left;
