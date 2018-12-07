@@ -1,6 +1,238 @@
 %innpulsa-header {
-	#{$header-land}{
-		background-color: $white;
-		@include box-shadow($box-shadow-item);
+	#innpulsa-header {
+		border-top: 0;
+
+		.sticky-top-menu {
+			&.sticky-menu-limit {
+				background-color: rgba($white, .85);
+			}
+		}
+
+		.top-bar {
+			@include transition(all 300ms ease-in-out);
+
+			.toggle-topbar {
+				&.menu-icon {
+					> a {
+						color: $innpulsa-bright-red-color;
+
+						span {
+							&:after {
+								box-shadow: 0 0 0 1px $innpulsa-bright-red-color, 0 7px 0 1px $innpulsa-bright-red-color, 0 14px 0 1px $innpulsa-bright-red-color
+							}
+						}
+					}
+				}
+			}
+
+			&.expanded {
+				@include transition(all 300ms ease-in-out);
+
+				@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+					height: 405px;
+				}
+
+				.toggle-topbar {
+					> a {
+						color: $innpulsa-bright-red-color;
+					}
+				}
+			}
+
+			.title-area, .topbar-section {
+				.innpulsa-inst-logo {
+					width: 120px;
+				}
+			}
+
+			.top-bar-section {
+				width: 100%;
+				
+				.innpulsa-inst-logo {
+					width: 170px;
+					display: none;
+					
+					@media #{$medium-up} {
+						display: inline-block;
+					}						
+					
+					> a {
+						display: inline-block;
+
+						@media only screen and (max-width: 1300px) {
+							> img {
+								width: 100px;
+								height: auto;
+							}
+						}
+					}
+				}
+
+				.innpulsa-menu {
+					background: rgba(255, 255, 255, 0.85);
+					width: 100%;
+
+					@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+						padding-right: 0;
+						background: rgba(255, 255, 255, 0.95);
+					}
+
+					.innpulsa-menu-list {
+						width: auto;
+    					margin: 0 auto;
+
+						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+							padding: rem-calc(20 0);
+
+							> li {
+								display: block;
+							}
+						}
+					}
+
+					@media #{$medium-up} {
+						background: transparent;
+					}
+
+					.login {
+						@media #{$medium-up} {
+							display: none;
+						}
+					}
+
+					.item-list {
+						@media only screen and (max-width: 1300px) {
+							> a {
+								font-size: rem-calc(14);
+							}
+						}
+
+						&.active {
+							> a {
+								color: rgba($innpulsa-bright-red-color, 1);
+							}
+						}
+
+						&:hover {
+							> a {
+								color: rgba($innpulsa-bright-red-color, 1);
+							}
+						}
+
+						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+							> a {
+								padding-left: 0;
+							}
+						}
+
+						> a, li > a {
+							text-align: center;
+							text-transform: none;
+							font-size: rem-calc(18);
+							color: $innpulsa-bright-red-color;
+
+							@media #{$medium-only}, #{$large-only} {
+								font-size: rem-calc(14);
+							}
+						}
+
+						.innpulsa-menu-dropdown {
+							@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+								background-color: rgba(0, 0, 0, 0.8);
+								padding-top: 20px;
+								height: 400px;
+							}
+
+							.title {
+								&.back {
+									> h5 {
+										> a {
+											color: transparent;
+											position: relative;
+											width: 100%;
+											@extend %font-mdi;
+
+											&:before {
+												content: mdi('chevron-double-left');
+												color: $white;
+												position: absolute;
+												left: 50%;
+												margin-left: -9px;
+											}
+										}
+									}
+								}
+							}
+
+							> li {
+								&:hover {
+									> a {
+										@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+											color: $innpulsa-bright-red-color;
+										}
+
+										background-color: rgba($white, 0.6);
+									}
+								}
+
+								> a {
+									text-transform: capitalize;
+							    line-height: 2.5;
+								}
+							}
+
+							@media #{$medium-up} {
+								background: rgba(0, 0, 0, 0.6);
+								border: 1px solid $base;
+						    padding: 18px 0;
+						    border-radius: 4px;
+						    margin-top: -10px;
+						    width: 200px;
+						    left: 50%;
+						    margin-left: -100px;
+							}
+						}
+					}
+				}
+
+				.singin-buttons-top-menu {
+					.login {
+						> a {
+							@media #{$medium-only}, #{$large-only} {
+								font-size: rem-calc(14);
+							}
+						}
+					}
+
+					.help {
+						> a {
+							span i {
+								font-size: 18px;
+
+								@media #{$xlarge-up} {
+									font-size: 24px;
+								}
+							}
+						}
+					}
+				}
+
+				.dropdown {
+					background: rgba(0, 0, 0, 0.5);
+				}
+
+				ul  {
+					li > a {
+						color: $innpulsa-bright-red-color;
+						text-transform: none;
+						font-size: rem-calc(18);
+
+						&:hover:not(.button):not(.inst-logo) {
+							color: $innpulsa-bright-red-color;
+						}
+					}
+				}
+			}
+		}
 	}
 }

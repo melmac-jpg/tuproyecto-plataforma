@@ -93,12 +93,12 @@ class RedCoomeva
 					}
 
 					// SMS verification
-					if(isset($soapResponse->celular) && !empty($soapResponse->celular)) {
+					if(isset($soapResponse->email) && isset($soapResponse->celular) && !empty($soapResponse->celular)) {
 						$sns = AWS::createClient('sns');
 				        $args = [
 				            "SenderID" => 'RedCoomeva',
-				            "SMSType" => 'Transactional',
-				            "Message" => 'Verificar tu cuenta es fácil - simplemente inicia sesión y haz clic en el siguiente enlace '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
+                            "SMSType" => 'Transactional',
+                            "Message" => "Hemos registrado tu solicitud, enviamos un correo electrónico a {$soapResponse->email} para continuar con el proceso.",
 				            "PhoneNumber" => "+57 {$soapResponse->celular}"
 				        ];
 				        $sns->publish($args);

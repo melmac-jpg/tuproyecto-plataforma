@@ -1,114 +1,114 @@
 %innpulsa-achievements {
-	#innpulsa-achievements {
+  #innpulsa-achievements {
 
-		padding-top: 0;
+    padding-top: 0;
 
-		@media #{$mobile-only}, #{$small-only} {
-			display: none;
-		}
+    @media #{$mobile-only}, #{$small-only} {
+      display: none;
+    }
 
-		&.section-land {
-			.title-section-land {
-				color: $innpulsa-dark-blue-color;
-				font-weight: normal;
-			}
-		}
+    &.section-land {
+      .title-section-land {
+        color: $innpulsa-dark-blue-color;
+        font-weight: normal;
+      }
+    }
 
-		#innpulsa-colombia-map {
-			> svg {
-				@media #{$large-up} {
-					height: 750px;
-				}
-			}
-		}
+    #innpulsa-colombia-map {
+      > svg {
+        @media #{$large-up} {
+          height: 750px;
+        }
+      }
+    }
 
-		#map-content-box, .map-content-box {
-			padding: rem-calc(25);
-			border: 1px solid $moon;
-			margin-top: 100px;
-			width: 90%;
-			@include radius(30px);
+    #map-content-box, .map-content-box {
+      padding: rem-calc(25);
+      border: 1px solid $moon;
+      margin-top: 100px;
+      width: 90%;
+      @include radius(30px);
 
-			@media #{$tablet-only} {
-				width: 85%;
-				padding: 20px 10px;
-				@include radius(20px);
-			}
+      @media #{$tablet-only} {
+        width: 85%;
+        padding: 20px 10px;
+        @include radius(20px);
+      }
 
-			.achievements-region-name {
-				color: $innpulsa-light-red-color;
-				font-weight: 900;
-				font-size: rem-calc(35);
-				margin-bottom: 24px;
-				line-height: 30px;
+      .achievements-region-name {
+        color: $innpulsa-light-red-color;
+        font-weight: 900;
+        font-size: rem-calc(35);
+        margin-bottom: 0;
+        line-height: 30px;
 
-				@media #{$tablet-only} {
-					font-size: rem-calc(24);
-					line-height: 26px;
-				}
+        @media #{$tablet-only} {
+          font-size: rem-calc(24);
+          line-height: 26px;
+        }
 
-			}
+      }
 
-			.region-map-marker {
-				color: $base;
-				font-size: rem-calc(31);
-			}
+      .region-map-marker {
+        color: $base;
+        font-size: rem-calc(31);
+      }
 
-			.map-content-first-list {
-				border-bottom: 1px solid $moon;
-				margin-bottom: 20px;
-			}
+      .map-content-first-list {
+        border-bottom: 1px solid $moon;
+        margin-bottom: 20px;
+      }
 
-			.map-content-first-list, .map-content-second-list  {
-				.region-icon {
-					color: $innpulsa-dark-yellow-color;
-					font-size: rem-calc(27);
-					line-height: 38px;
+      .map-content-first-list, .map-content-second-list  {
+        .region-icon {
+          color: $innpulsa-dark-yellow-color;
+          font-size: rem-calc(27);
+          line-height: 38px;
 
-					@media #{$tablet-only} {
-						line-height: 25px;
-					}
-				}
+          @media #{$tablet-only} {
+            line-height: 25px;
+          }
+        }
 
-				.benefited-companies-number, .benefited-projects-number {
-					margin-bottom: 0;
-					color: $innpulsa-light-red-color;
-					font-size: rem-calc(28);
-					font-weight: 900;
+        .benefited-companies-number, .benefited-projects-number {
+          margin-bottom: 0;
+          color: $innpulsa-light-red-color;
+          font-size: rem-calc(28);
+          font-weight: 900;
 
-					@media #{$tablet-only} {
-    				font-size: 22px;
-    				line-height: 25px;
-    			}
-				}
+          @media #{$tablet-only} {
+            font-size: 22px;
+            line-height: 25px;
+          }
+        }
 
-				.benefited-companies-text, .benefited-projects-text {
-					color: $innpulsa-dark-blue-color;
-					font-size: rem-calc(28);
-					line-height: 30px;
-    			margin-left: 2px;
-    			padding-top: rem-calc(4);
+        .benefited-companies-text, .benefited-projects-text {
+          color: $innpulsa-dark-blue-color;
+          font-size: rem-calc(28);
+          line-height: 30px;
+          margin-left: 2px;
+          padding-top: rem-calc(4);
 
-    			@media #{$tablet-only} {
-    				padding-top: 0;
-    				font-size: 22px;
-    				line-height: 25px;
-    			}
-				}
-			}
+          @media #{$tablet-only} {
+            padding-top: 0;
+            font-size: 22px;
+            line-height: 25px;
+          }
+        }
+      }
 
 
-			.map-content-box-stats-list {
-				list-style: none;
-				margin-left: 0;
+      .map-content-box-stats-list {
+        list-style: none;
+        margin-left: 0;
 
-				.achievements-item-list {
-					.achievements-item-icon {
-						color: $innpulsa-dark-yellow-color;
-					}
-				}
+        .achievements-item-list {
+          .achievements-item-icon {
+            color: $innpulsa-dark-yellow-color;
+          }
+        }
 
-			}
-		}
-	}
+      }
+    }
+  }
 }

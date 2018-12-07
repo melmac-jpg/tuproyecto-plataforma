@@ -298,6 +298,13 @@
 
   // innpulsa
   @import "landing/layout/sections/innpulsa/innpulsa-header";
+  @import "landing/layout/sections/innpulsa/innpulsa-video-tabs";
+  @import "landing/layout/sections/innpulsa/innpulsa-requirements";
+  @import "landing/layout/sections/innpulsa/innpulsa-about";
+  @import "landing/layout/sections/innpulsa/innpulsa-emprendedores";
+	@import "landing/layout/sections/innpulsa/innpulsa-team";
+
+
   @import "landing/layout/sections/innpulsa/innpulsa-banner";
   @import "landing/layout/sections/innpulsa/innpulsa-partners-land";
   @import "landing/layout/sections/innpulsa/innpulsa-about-subscribe";
@@ -386,7 +393,8 @@
 	@import "landing/layout/sections/dinamiza/dinamiza-stats";
 	@import "landing/layout/sections/dinamiza/dinamiza-contact";
 	@import "landing/layout/sections/dinamiza/dinamiza-footer";
-	@import "landing/layout/sections/dinamiza/dinamiza-partners";
+  @import "landing/layout/sections/dinamiza/dinamiza-partners";
+	@import "landing/layout/sections/dinamiza/dinamiza-events";
 
 // sacudete
 	@import "landing/layout/sections/sacudete/sacudete-header";

@@ -1,7 +1,6 @@
 @extends('layout.landing.layout')
 @section('content')
     <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
-
         <div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
 			<span></span>
@@ -253,7 +252,7 @@
                             <div class="mobile-12 tablet-8 columns small-only-text-center mobile-only-text-center">
                                 <div class="about-text-box">
                                     <h3 class="title-small about-title">Nosotros</h3>
-                                    <p class="text-paragraph-normal about-text about-text-left">Somos una plataforma colaborativa de la Secretaría de Desarrollo Económico de la Alcaldía de Santiago de Cali que activa el desarrollo económico de la ciudad, brindando acceso a herramientas de desarrollo empresarial, laboral y de networking activando la generación de conexiones de valor para los empresarios y emprendedores del municipio de Santiago de Cali.</p>
+                                    <p class="text-paragraph-normal about-text about-text-left">Plataforma colaborativa liderada por la Alcaldía de Santiago de Cali a través de la Secretaría de Desarrollo Económico, que activa el desarrollo económico de la ciudad brindando acceso a herramientas de desarrollo empresarial, laboral y de networking, promoviendo la generación de conexiones de valor para los empresarios y emprendedores del Municipio de Santiago de Cali.</p>
                                 </div>
                             </div>
                         </div>
@@ -268,7 +267,7 @@
                             <div class="mobile-12 tablet-8 tablet-pull-4 columns mobile-only-text-center small-only-text-center">
                                 <div class="about-text-box">
                                     <h3 class="title-small about-title tablet-text-right title-right">Nuestro propósito</h3>
-                                    <p class="text-paragraph-normal about-text about-text-right">Buscamos consolidar la comunidad empresarial caleña facilitando interacciones entre los diferentes actores económicos de la ciudad, promoviendo conexiones empresariales, laborales y comerciales que le generen valor al desarrollo económico del municipio.</p><p class="text-paragraph-normal about-text about-text-right">Mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking buscamos que el empresario y emprendedor focalice sus esfuerzos en oportunidades de mejora, visibilizando y promoviendo sus productos y servicios con los demás actores del ecosistema empresarial local, logrando no solo generar ingresos y oportunidades sino ampliar sus mercados y llegar a nuevos públicos.</p>
+                                    <p class="text-paragraph-normal about-text about-text-right">Buscamos consolidar la comunidad empresarial caleña facilitando interacciones entre los diferentes actores económicos de la ciudad, promoviendo conexiones empresariales, laborales y comerciales que le generen valor al desarrollo económico del municipio.</p><p class="text-paragraph-normal about-text about-text-right">Mediante el acceso a herramientas de desarrollo empresarial, laboral y de networking buscamos que el empresario y emprendedor focalice sus esfuerzos en oportunidades de mejora, visibilizando y promoviendo sus productos y servicios con los demás actores del ecosistema empresarial local.</p>
                                 </div>
                             </div>
                         </div>
@@ -314,7 +313,7 @@
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema Municipal de Empleo? (<span
                                     >SIME</span>)</h2>
-                                    <p class="activate-text white-text activate-content-text">El Sistema Municipal de Empleo (SIME) busca organizar, articular y vincular las diferentes instituciones inmersas en el ecosistema laboral con el fin de ayudar a las personas a encontrar un empleo conveniente y a su vez ayudar a las empresas a contratar trabajadores acordes a sus necesidades.</p>
+                                    <p class="activate-text white-text activate-content-text">El Sistema Municipal de Empleo (SIME) busca organizar, articular y vincular las diferentes instituciones inmersas en el ecosistema laboral, con el fin de ayudar a las personas a encontrar un empleo conveniente y a su vez ayudar a las empresas a contratar trabajadores acordes a sus necesidades.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -347,7 +346,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Define tu perfil profesional por formación y experiencia.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -355,7 +354,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Aumenta tus posibilidades laborales participando de ferias de empleo y capacitaciones pertinentes.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -363,7 +362,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Visualiza el movimiento de tu Hoja de Vida y los avances en tus procesos de formación.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -385,7 +384,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Da a conocer tus ofertas laborales participando con nosotros de las ferias de empleo.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -393,15 +392,15 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Sé nuestro aliado y ofrece tus formaciones de titulación como técnico laboral por competencias o grados superiores.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Ayúdanos a identificar las necesidades del mercado y juntos lograremos tener la mano de obra más calificada y con mejores rendimientos.
-                                                        </li> 
+                                                            Ayúdanos a identificar las necesidades del mercado y juntos lograremos tener un recurso humano más calificado y competitivo.
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -417,7 +416,7 @@
                                 <div class="small-12 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema de Desarrollo Empresarial? (<span
                                     >SIDE</span>)</h2>
-                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, pues articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p><p class="activate-text white-text activate-content-text">Conectamos la oferta de programas y servicios que ofrecen las entidades de apoyo, las cuales benefician a empresarios y emprendedores que hacen parte de las distintas fases del ciclo empresarial. Nuestro sistema está conformado por 58 aliados entre instituciones públicas, académicas y privadas, brindando herramientas para impulsar el crecimiento y la consolidación de nuevos negocios.</p>
+                                    <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, pues articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p><p class="activate-text white-text activate-content-text">Conectamos la oferta de servicios y programas de las diferentes entidades de apoyo, beneficiando empresarios en las diferentes fases del ciclo empresarial en la que se encuentran. Nuestro sistema está conformado por 58 entidades, entre instituciones públicas, académicas y privadas, que ofrecen herramientas para impulsar el crecimiento y la consolidación de los negocios.</p>
                                 </div>
                                 {{-- <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
@@ -451,7 +450,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Haz visible tu negocio y conéctate con nuevos aliados para tu empresa.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -459,15 +458,15 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Descubre convocatorias de negocio con los sectores público y privado en tiempo real.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Encuentra todos los días nuevas noticias de gran interés para tu empresa. 
-                                                        </li> 
+                                                            Enrútate hacia el crecimiento de tu empresa.
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -475,7 +474,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Fortalece las capacidades de tu negocio con las herramientas y programas del Sistema de Desarrollo Empresarial de Cali.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -497,7 +496,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Comparte las convocatorias de programas, eventos y noticias de tu entidad con empresarios del Sistema de Desarrollo Empresarial de Cali.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -505,7 +504,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Agiliza el registro de participantes en tus eventos.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -513,7 +512,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Encuentra aliados, para la solución de problemáticas de tu organización y el desarrollo de nuevos servicios.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -562,8 +561,8 @@
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Encuentra un amplio catálogo de productos y servicios.
-                                                        </li> 
+                                                            Encuentra un amplio catálogo de productos y servicios de las empresas locales.
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -571,7 +570,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Conoce el directorio empresarial más grande de la ciudad.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -579,7 +578,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Participa en las principales ferias y festivales de la ciudad.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -587,7 +586,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Haz parte de la comunidad empresarial que activa el desarrollo económico de la ciudad.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -609,7 +608,7 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Visibiliza y promociona productos y servicios a toda la comunidad nacional.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
@@ -617,23 +616,23 @@
                                                         </li>
                                                         <li class="white-text activate-item-text">
                                                             Conviértete en proveedor del Mercatón Web y posiciona tu negocio a nivel nacional.
-                                                        </li> 
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Haz parte del directorio empresarial más grande de la ciudad.
-                                                        </li> 
+                                                            Haz parte del directorio empresarial más grande de la ciudad y conecta con nuevas oportunidades de negocio.
+                                                        </li>
                                                     </ul>
                                                     <ul class="inline-list-grid valign-top activate-content-item-list">
                                                         <li class="image">
                                                             <span class="activate-icon-check"></span>
                                                         </li>
                                                         <li class="white-text activate-item-text">
-                                                            Inscríbete y participa en nuestra plataforma de comercio colaborativo en la ciudad como “El Mercatón”.
-                                                        </li> 
+                                                             Inscríbete y participa en nuestra plataforma de comercio colaborativo “El Mercatón” La feria del emprendimiento local.
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -642,38 +641,44 @@
                                 </div>
                             </div>
                         </div>
-
-
                     </div>
                 </div>
             </section>
             {{-- convocatorias --}}
-            {{-- @if(isset($programs) && count($programs) > 0)
-            <section id="dinamiza-programs" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
-                @if(isset($parameters['title_convocatorias']) && $parameters['title_convocatorias'])
-                <div class="row">
-                    <div class="mobile-12 columns">
-                        <h2 class="section-title text-center white-text">{{{ isset($parameters['title_convocatorias']) ? $parameters['title_convocatorias'] : '' }}}</h2>
-                    </div>
-                </div>
-                @endif
-                <div class="slick-convocatorias-dinamiza">
-                    @foreach ($programs as $program)
-                        <div class="row">
-                            <div class="mobile-12 tablet-12 medium-4 centered columns">
-                                <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/convocatorias/convocatorias.png" alt="">
-                            </div>
-                            <div class="mobile-12 tablet-12 medium-6 centered columns">
-                                <h3 class="title-medium about-title">{{ $program->nombre_convocatoria }}</h3>
-                                <p class="text-paragraph-normal">El Sistema Municipal de Empleo (SIME) busca organizar , articular y vincular las diferentes instituciones inmersas en el ecosistema laboral, con el fin de ayudar a las personas</p>
-                                <i class="mdi mdi-16 circle-outline icon-circle mdi-account "></i>
-                                <span>3 participantes</span>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-            @endif --}}
+            @if(isset($programs) && count($programs) > 0)
+	            <section id="dinamiza-programs" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
+	                <div class="row">
+	                    <div class="mobile-12 columns">
+	                        <h2 class="section-title text-center paragraph-vpadding-bottom">Convocatorias</h2>
+	                    </div>
+	                </div>
+	                <div class="row">
+	                	<div class="mobile-12 columns">
+	                		@if(isset($programs))
+					            <div class="slick-convocatorias-dinamiza">
+		                			@foreach ($programs as $program)
+				                		<div class="row">
+							                <div class="mobile-12 tablet-12 medium-4 columns">
+							                	<a href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}">
+						                        	<img src="{{ $program->imagen_convocatoria }}" alt="">
+						                        </a>
+						                    </div>
+						                    <div class="mobile-12 tablet-12 medium-8 columns">
+						                    	<a class="programs-title" href="{{ route('convocatoria.convocatoria', $program->url_convocatoria) }}" title="{{ $program->nombre_convocatoria  }}">{{ $program->nombre_convocatoria }}</a>
+						                        <p class="text-paragraph-normal">{{ $program->resumen_convocatoria }}</p>
+
+						                        <i class="mdi mdi-16 circle-outline icon-circle mdi-account participantes-icon"></i>
+                                				<span>3 participantes</span>
+
+						                    </div>
+						                </div>
+					                @endforeach
+						        </div>
+		               		@endif
+			            </div>
+	                </div>
+	            </section>
+            @endif
             {{-- dinamiza mercatón --}}
             <section id="dinamiza-mercaton" class="block-vpadding-both" data-stellar-background-ratio="0.5">
                 <div class="mercaton-container">
@@ -722,6 +727,48 @@
                 </div>
             </section>
 
+            @if(isset($events) && count($events) > 0)
+	            <section id="dinamiza-events" class="section-land block-vpadding-both">
+	                <div class="row">
+	                    <div class="mobile-12 columns">
+	                        <h2 class="section-title text-center paragraph-vpadding-bottom">Próximos eventos</h2>
+	                    </div>
+	                </div>
+	                <div class="row">
+	                	<div class="mobile-12 columns">
+	                		@if(isset($events))
+	                			<div class="slick-events-dinamiza">
+	                				@foreach ($events as $event)
+				                		<div class="row">
+							                <div class="mobile-12 tablet-12 medium-4 columns">
+							                	<a href="{{ route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">
+						                        	<img src="{{ $event->imagen_evento }}" alt="">
+						                        </a>
+						                    </div>
+						                    <div class="mobile-12 tablet-12 medium-8 columns">
+						                       <a class="events-title-anchor-land evento-title" href="{{ route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">{{{ $event->nombre_evento }}}</a>
+						                       <p class="event-date-place">
+						                       		<span class="event-date-day">
+														{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
+														@if(isset($event->fecha_fin_evento) && !is_null($event->fecha_fin_evento) && $event->fecha_fin_evento != $event->fecha_evento && $event->fecha_fin_evento != '')
+															{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
+														@endif
+													</span>
+													<br>
+													<span>{{{ $event->lugar_evento }}}, </span>
+						                       		<span>{{ $event->nombre_ciudad }}</span>
+						                       	</p>
+						                        <p class="text-paragraph-normal">{{ $event->resumen_evento }}</p>
+						                    </div>
+						                </div>
+				                	@endforeach
+				                </div>
+		               		@endif
+			            </div>
+	                </div>
+	            </section>
+            @endif
+
             {{-- stats --}}
              <section id="dinamiza-stats" class="section-land block-vpadding-both" data-stellar-background-ratio="0">
                 <div class="stats-container">
@@ -751,8 +798,8 @@
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
-                                <h3 class="title-medium stat-number">520</h3>
-                                <p class="stat-text">Emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
+                                <h3 class="title-medium stat-number">550</h3>
+                                <p class="stat-text">emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
@@ -775,12 +822,12 @@
                         </div>
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
-                                <h3 class="title-medium stat-number">10,8%</h3>
-                                <p class="stat-text">Tasa de desempleo en Cali con una disminución del 1.3% en comparación con el trimestre junio - agosto de 2017</p>
+                                <h3 class="title-medium stat-number">11,1%</h3>
+                                <p class="stat-text">tasa de desempleo en Cali con una dismunusión del 0,8% en comparación con el trimestre agosto-octubre de 2017</p>
                             </div>
                         </div>
                     </div>
-                </div>                
+                </div>
             </section>
             {{-- copo partners --}}
 			@if(isset($partners) && count($partners) > 0)
@@ -802,7 +849,7 @@
                                     @else
                                         <img class="partners-slick-img" src="{{{ ($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')) }}}" alt="{{{ $partner->nombre_aliado }}}">
                                     @endif
-                                    
+
                                 </div>
                             @endforeach
                         @endif
@@ -821,7 +868,7 @@
 								<p class="dinamiza-contact-subtext white-text">Centro Administrativo Municipal (CAM)</p>
 								<p class="dinamiza-contact-subtext white-text">Colombia, Cali Avenida 2 Norte #10 - 70.</p>
 								<p class="dinamiza-contact-subtext white-text">Tel: 57 (2) 887 9020</p>
-								<p class="dinamiza-contact-subtext white-text">contactenos@cali.gov.co</p>
+								<p class="dinamiza-contact-subtext white-text">dinamiza@cali.gov.co</p>
 							</div>
 						</div>
 					</div>
