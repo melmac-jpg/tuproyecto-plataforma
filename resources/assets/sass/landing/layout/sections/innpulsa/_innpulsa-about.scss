@@ -3,7 +3,7 @@
 
 		.about-tabs-header {
 			background-color: $innpulsa-dark-blue-color;
-			padding-top: rem-calc(80);
+			padding-top: rem-calc(80 0 110);
 
 			@media #{$mobile-only}, #{$small-only} {
 				padding-top: rem-calc(30);
@@ -114,11 +114,11 @@
       margin-bottom: 0;
 
       @media #{$mobile-only}, #{$small-only} {
-        padding: rem-calc(15 0 30);
+        padding: rem-calc(15 0 40);
       }
 
       @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-        padding: rem-calc(50 0 70);
+        padding: rem-calc(50 0 80);
       }
 
       &:after {
@@ -152,6 +152,12 @@
 
         @media #{$tablet-up} {
           font-size: rem-calc(24);
+        }
+      }
+
+      .about-video {
+        @media #{$tablet-up} {
+          margin-top: rem-calc(40);
         }
       }
 

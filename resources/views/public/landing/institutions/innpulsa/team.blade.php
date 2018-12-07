@@ -6,8 +6,7 @@
 	</div>
 	<div class="row">
 		<div class="small-10 small-centered columns">
-
-			<div class="slick-slider-testimonial">
+			<div class="slick-slider-innpulsa-team">
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/america-castiblanco.png" alt="">
@@ -20,7 +19,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/sergio-mendoza.png" alt="">
@@ -33,7 +31,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/darlin-rodriguez.png" alt="">
@@ -46,7 +43,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/carol-rodriguez.png" alt="">
@@ -59,7 +55,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/catalina-franco.png" alt="">
@@ -72,7 +67,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/diana-urrea.png" alt="">
@@ -85,7 +79,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/moises-carrillo.png" alt="">
@@ -98,8 +91,6 @@
 						</div>
 					</li>
 				</ul>
-
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/yeimi-hernandez.png" alt="">
@@ -112,7 +103,6 @@
 						</div>
 					</li>
 				</ul>
-
 				<ul class="inline-list-grid">
 					<li class="has-image vtop">
 						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/diego-alvarado.png" alt="">
@@ -126,7 +116,6 @@
 					</li>
 				</ul>
 			</div>
-
 		</div>
 	</div>
 </section>

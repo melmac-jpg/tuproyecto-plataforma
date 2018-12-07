@@ -1,8 +1,8 @@
 <section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5" data-magellan-destination="innpulsa-stats">
-	<div class="text-center paragraph-vpadding-both">
+	<div class="text-center">
 		<h2 class="section-title white-text">Impacto aldea</h2>
 	</div>
-	<div class="innpulsa-slick-stats block-vpadding-top">
+	<div class="innpulsa-slick-stats">
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
                 <h3 class="title-medium stat-number">3.413</h3>
@@ -12,7 +12,7 @@
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
                 <h3 class="title-medium stat-number">$12.280</h3>
-                <p class="stats-numbers-text white-text">Millones en llaves <br>399 emprendimientos</p>
+                <p class="stats-numbers-text white-text">Millones en llaves destinadas a 399 emprendimientos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
@@ -52,11 +52,12 @@
 		<div class="row ">
 			<div class="small-7 columns">
 				<div id="innpulsa-colombia-map" class="innpulsa-colombia-map-box">
+					{{-- map render --}}
 				</div>
 			</div>
 			<div class="small-5 columns">
 				<div id="map-content-box" class="map-content-box">
-					{{-- Render department info template --}}
+					{{-- department info render --}}
 				</div>
 			</div>
 		</div>
@@ -65,7 +66,7 @@
 	{{-- javascript template --}}
 	<script type="text/template" id="department-map-tpl">
 
-		<ul class="inline-list-grid align-center">
+		<ul class="inline-list-grid align-center region-list">
 			<li class="has-image">
 				<i class="mdi mdi-map-marker region-map-marker"></i>
 			</li>

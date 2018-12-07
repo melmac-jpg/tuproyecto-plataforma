@@ -3,15 +3,15 @@
 		background-color: $innpulsa-bright-red-color;
 		background-position: center bottom;
 		background-repeat: no-repeat;
-    padding: rem-calc(80 0);
+    padding: rem-calc(60 0 80);
     overflow: hidden;
 
     @media #{$mobile-only}, #{$small-only} {
-      padding: rem-calc(30 0);
+      padding: rem-calc(0 0 30);
     }
 
     @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-      padding: rem-calc(50 0);
+      padding: rem-calc(30 0 50);
     }
 
 		&.section-land {
@@ -36,6 +36,10 @@
 			}
 		}
 
+    .projects-title {
+      font-family: 'FuturaStd-Heavy';
+    }
+
 		.slick-browse {
       overflow: visible;
 
@@ -49,14 +53,13 @@
 				&:hover {
 					border-top-color: $white;
 				}
-
 			}
 
 			.slick-prev {
         left: -80px;
 
-        @media #{$large-only}, #{$xlarge-only} {
-          left: -40px;
+        @media #{$tablet-only}, #{$medium-only} {
+          left: -60px;
         }
 
         &:before {
@@ -67,8 +70,8 @@
 			.slick-next {
 				right: -80px;
 
-        @media #{$large-only}, #{$xlarge-only} {
-          right: -40px;
+        @media #{$tablet-only}, #{$medium-only} {
+          right: -60px;
         }
 
         &:before {
