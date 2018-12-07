@@ -22,7 +22,7 @@
 					<img class="features-section-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/selectrain/features-img.jpg">
 				</div>
 				<div class="tablet-12 medium-8 columns">
-					<p class="features-section-text">Cada usuario tiene su pagina de perfil, en donde se puede observar toda la información que comparta un candidato.</p>
+					<p class="features-section-text">Cada usuario tiene su página de perfil, en donde se puede observar toda la información que comparta un candidato.</p>
 				</div>
 			</div>
 		</article>
