@@ -25382,9 +25382,9 @@ if ($) {
   var _clone = _.clone;
   var _each = _.each;
   var _pick = _.pick;
-  var _contains = _.includes;
+  var _contains = _.contains;
   var _isEmpty = _.isEmpty;
-  var _pairs = _.pairs || _.toPairs;
+  var _pairs = _.pairs;
   var _invert = _.invert;
   var _isArray = _.isArray;
   var _isFunction = _.isFunction;
@@ -25406,10 +25406,10 @@ if ($) {
 
   function queryStringToParams (qs) {
     var kvp, k, v, ls, params = {}, decode = decodeURIComponent;
-    var kvps = qs.split("&");
+    var kvps = qs.split('&');
     for (var i = 0, l = kvps.length; i < l; i++) {
       var param = kvps[i];
-      kvp = param.split("="), k = kvp[0], v = kvp[1];
+      kvp = param.split('='), k = kvp[0], v = kvp[1];
       if (v == null) v = true;
       k = decode(k), v = decode(v), ls = params[k];
       if (_isArray(ls)) ls.push(v);
@@ -25536,13 +25536,13 @@ if ($) {
        You can override the default state by extending this class or specifying
        them in `options.queryParams` object hash to the constructor.
 
-       @property {string|function():string} currentPage = "page"
-       @property {string|function():string} pageSize = "per_page"
-       @property {string|function():string} totalPages = "total_pages"
-       @property {string|function():string} totalRecords = "total_entries"
-       @property {string|function():string} sortKey = "sort_by"
-       @property {string|function():string} order = "order"
-       @property {Object} directions = {"-1": "asc", "1": "desc"} - A map for
+       @property {string} currentPage = "page"
+       @property {string} pageSize = "per_page"
+       @property {string} totalPages = "total_pages"
+       @property {string} totalRecords = "total_entries"
+       @property {string} sortKey = "sort_by"
+       @property {string} order = "order"
+       @property {string} directions = {"-1": "asc", "1": "desc"} - A map for
        translating a PageableCollection#state.order constant to the ones your
        server API accepts.
     */
@@ -25640,9 +25640,7 @@ if ($) {
       models = models.slice();
 
       if (mode != "server" && state.totalRecords == null && !_isEmpty(models)) {
-        // Can't use models.length naively here because Backbone.Collection will
-        // dedupe by `idAttribute`
-        state.totalRecords = this.length;
+        state.totalRecords = models.length;
       }
 
       this.switchMode(mode, _extend({fetch: false,
@@ -25668,7 +25666,9 @@ if ($) {
         // make sure the models in the current page and full collection have the
         // same references
         if (!_isEmpty(models)) {
+          this.reset(models, _extend({silent: true}, options));
           this.getPage(state.currentPage);
+          models.splice.apply(models, [0, models.length].concat(this.models));
         }
       }
 
@@ -25817,7 +25817,7 @@ if ($) {
             }
             else if (removedIndex >= pageStart && removedIndex < pageEnd) {
               if (nextModel = fullCol.at(pageEnd - 1)) {
-                runOnceAtLastHandler(pageCol, event, function () {
+                runOnceAtLastHandler(pageCol, event, function() {
                   pageCol.push(nextModel, {onRemove: true});
                 });
               }
@@ -25892,8 +25892,6 @@ if ($) {
 
        @private
 
-       @param {Object} state
-
        @throws {TypeError} If `totalRecords`, `pageSize`, `currentPage` or
        `firstPage` is not a finite integer.
 
@@ -25932,7 +25930,7 @@ if ($) {
         state.lastPage = firstPage === 0 ? max(0, totalPages - 1) : totalPages || firstPage;
 
         if (mode == "infinite") {
-          if (!links[currentPage]) {
+          if (!links[currentPage + '']) {
             throw new RangeError("No link found for page " + currentPage);
           }
         }
@@ -25942,7 +25940,7 @@ if ($) {
           throw new RangeError("`currentPage` must be firstPage <= currentPage " +
                                (firstPage ? "<" : "<=") +
                                " totalPages if " + firstPage + "-based. Got " +
-                               currentPage + ".");
+                               currentPage + '.');
         }
       }
 
@@ -26253,7 +26251,6 @@ if ($) {
        current page of this collection to the page for the provided item offset
        in client mode.
 
-       @param {number} offset
        @param {Object} options {@linkPageableCollection#getPage} options.
 
        @chainable
@@ -26264,7 +26261,7 @@ if ($) {
       if (offset < 0) {
         throw new RangeError("`offset must be > 0`");
       }
-      offset = finiteInt(offset, "offset");
+      offset = finiteInt(offset);
 
       var page = floor(offset / this.state.pageSize);
       if (this.state.firstPage !== 0) page++;
@@ -26325,12 +26322,12 @@ if ($) {
         var relations = ["first", "prev", "next"];
         _each(linkHeader.split(","), function (linkValue) {
           var linkParts = linkValue.split(";");
-          var url = linkParts[0].replace(URL_TRIM_RE, "");
+          var url = linkParts[0].replace(URL_TRIM_RE, '');
           var params = linkParts.slice(1);
           _each(params, function (param) {
             var paramParts = param.split("=");
-            var key = paramParts[0].replace(PARAM_TRIM_RE, "");
-            var value = paramParts[1].replace(PARAM_TRIM_RE, "");
+            var key = paramParts[0].replace(PARAM_TRIM_RE, '');
+            var value = paramParts[1].replace(PARAM_TRIM_RE, '');
             if (key == "rel" && _contains(relations, value)) links[value] = url;
           });
         });
@@ -26368,19 +26365,14 @@ if ($) {
        new code is encouraged to overridePageableCollection#parseState
        andPageableCollection#parseRecords instead.
 
-       @fires PageableCollection#pageable:state:change
-
        @param {Object} resp The deserialized response data from the server.
-       @param {Object} options The options for the ajax request
+       @param {Object} the options for the ajax request
 
        @return {Array.<Object>} An array of model objects
     */
     parse: function (resp, options) {
       var newState = this.parseState(resp, _clone(this.queryParams), _clone(this.state), options);
-      if (newState) {
-        this.state = this._checkState(_extend({}, this.state, newState));
-        if (!(options || {}).silent) this.trigger("pageable:state:change", this.state);
-      }
+      if (newState) this.state = this._checkState(_extend({}, this.state, newState));
       return this.parseRecords(resp, options);
     },
 
@@ -26497,7 +26489,7 @@ if ($) {
       // dedup query params
       var url = options.url || this.url || "";
       if (_isFunction(url)) url = url.call(this);
-      var qsi = url.indexOf("?");
+      var qsi = url.indexOf('?');
       if (qsi != -1) {
         _extend(data, queryStringToParams(url.slice(qsi + 1)));
         url = url.slice(0, qsi);
@@ -26506,49 +26498,47 @@ if ($) {
       options.url = url;
       options.data = data;
 
-      // pick the appropriate query param keys to map according to the mode
+      // map params except directions
       var queryParams = this.mode == "client" ?
-          _pick(this.queryParams, "sortKey") :
-          _omit(_pick(this.queryParams, _keys(PageableProto.queryParams)),
-                "order", "directions", "totalPages", "totalRecords");
+        _pick(this.queryParams, "sortKey", "order") :
+        _omit(_pick(this.queryParams, _keys(PageableProto.queryParams)),
+              "directions");
 
-      // map the query params to the data object used by the underlying ajax lib
-      // to construct the query string
-      _each(queryParams, function (v, k) {
-        v = _isFunction(v) ? v.call(this) : v;
+      var thisCopy = _.clone(this);
+      _.each(queryParams, function (v, k) {
+        v = _isFunction(v) ? v.call(thisCopy) : v;
         if (state[k] != null && v != null && _.isUndefined(data[v])) {
           data[v] = state[k];
         }
       }, this);
 
-      var sortKey = _isFunction(this.queryParams.sortKey) ?
-          this.queryParams.sortKey.call(this) :
-          this.queryParams.sortKey;
-
-      var order = _isFunction(this.queryParams.order) ?
-          this.queryParams.order.call(this) :
-          this.queryParams.order;
-
-      if (sortKey != null && state.sortKey != null &&
-          order != null && state.order != null) {
-        if (_isArray(state.order)) {
-          data[order] = [];
-          for (var i = 0; i < state.order.length; i++) {
-            data[order].push(this.queryParams.directions[state.order[i]]);
+      // fix up sorting parameters
+      var i;
+      if (state.sortKey && state.order) {
+        var o = _isFunction(queryParams.order) ?
+          queryParams.order.call(thisCopy) :
+          queryParams.order;
+          if (!_isArray(state.order)) {
+              data[o] = this.queryParams.directions[state.order + ""];
           }
-        }
-        else {
-          data[order] = this.queryParams.directions[state.order + ""];
-        }
+          else {
+              data[o] = [];
+              for (i = 0; i < state.order.length; i += 1) {
+                  data[o].push(this.queryParams.directions[state.order[i]]);
+              }
+          }
       }
+      else if (!state.sortKey) delete data[queryParams.order];
 
       // map extra query parameters
       var extraKvps = _pairs(_omit(this.queryParams,
-                                   _keys(PageableProto.queryParams)));
-      for (var i = 0; i < extraKvps.length; i++) {
-        var kvp = extraKvps[i];
-        var v = kvp[1];
-        v = _isFunction(v) ? v.call(this) : v;
+                                   _keys(PageableProto.queryParams))),
+          kvp,
+          v;
+      for (i = 0; i < extraKvps.length; i++) {
+        kvp = extraKvps[i];
+        v = kvp[1];
+        v = _isFunction(v) ? v.call(thisCopy) : v;
         if (v != null) data[kvp[0]] = v;
       }
 
@@ -26607,8 +26597,6 @@ if ($) {
        @param {(function(Backbone.Model, string): Object) | string} sortValue -
        See PageableCollection#setSorting.
 
-       @return {function(Backbone.Model, string): number}
-
        See [Backbone.Collection.comparator](http://backbonejs.org/#Collection-comparator).
     */
     _makeComparator: function (sortKey, order, sortValue) {
@@ -26619,11 +26607,9 @@ if ($) {
 
       if (!sortKey || !order) return;
 
-      if (!sortValue) {
-        sortValue = function (model, attr) {
-          return model.get(attr);
-        };
-      }
+      if (!sortValue) sortValue = function (model, attr) {
+        return model.get(attr);
+      };
 
       return function (left, right) {
         var l = sortValue(left, sortKey), r = sortValue(right, sortKey), t;
@@ -26659,8 +26645,6 @@ if ($) {
        `"client"`, `"server"` otherwise.
        @param {boolean} options.full = true
        @param {(function(Backbone.Model, string): Object) | string} options.sortValue
-
-       @return {PageableCollection} this
     */
     setSorting: function (sortKey, order, options) {
 
@@ -39732,9 +39716,9 @@ jQuery(window).on('load', function(){
 
             mom = createUTC([2000, 1]).day(i);
             if (strict && !this._fullWeekdaysParse[i]) {
-                this._fullWeekdaysParse[i] = new RegExp('^' + this.weekdays(mom, '').replace('.', '\\.?') + '$', 'i');
-                this._shortWeekdaysParse[i] = new RegExp('^' + this.weekdaysShort(mom, '').replace('.', '\\.?') + '$', 'i');
-                this._minWeekdaysParse[i] = new RegExp('^' + this.weekdaysMin(mom, '').replace('.', '\\.?') + '$', 'i');
+                this._fullWeekdaysParse[i] = new RegExp('^' + this.weekdays(mom, '').replace('.', '\.?') + '$', 'i');
+                this._shortWeekdaysParse[i] = new RegExp('^' + this.weekdaysShort(mom, '').replace('.', '\.?') + '$', 'i');
+                this._minWeekdaysParse[i] = new RegExp('^' + this.weekdaysMin(mom, '').replace('.', '\.?') + '$', 'i');
             }
             if (!this._weekdaysParse[i]) {
                 regex = '^' + this.weekdays(mom, '') + '|^' + this.weekdaysShort(mom, '') + '|^' + this.weekdaysMin(mom, '');
@@ -40537,7 +40521,7 @@ jQuery(window).on('load', function(){
 
     function preprocessRFC2822(s) {
         // Remove comments and folding whitespace and replace multiple-spaces with a single space
-        return s.replace(/\([^)]*\)|[\n\t]/g, ' ').replace(/(\s\s+)/g, ' ').replace(/^\s\s*/, '').replace(/\s\s*$/, '');
+        return s.replace(/\([^)]*\)|[\n\t]/g, ' ').replace(/(\s\s+)/g, ' ').trim();
     }
 
     function checkWeekday(weekdayStr, parsedInput, config) {
@@ -42716,7 +42700,7 @@ jQuery(window).on('load', function(){
     // Side effect imports
 
 
-    hooks.version = '2.22.2';
+    hooks.version = '2.22.1';
 
     setHookCallback(createLocal);
 
@@ -44532,10 +44516,9 @@ jQuery(window).on('load', function(){
 });
 
 (function() {
-  var $, AbstractChosen, Chosen, SelectParser,
-    bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; },
-    extend = function(child, parent) { for (var key in parent) { if (hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; },
-    hasProp = {}.hasOwnProperty;
+  var $, AbstractChosen, Chosen, SelectParser, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
 
   SelectParser = (function() {
     function SelectParser() {
@@ -44552,24 +44535,24 @@ jQuery(window).on('load', function(){
     };
 
     SelectParser.prototype.add_group = function(group) {
-      var group_position, i, len, option, ref, results1;
+      var group_position, option, _i, _len, _ref, _results;
       group_position = this.parsed.length;
       this.parsed.push({
         array_index: group_position,
         group: true,
-        label: group.label,
+        label: this.escapeExpression(group.label),
         title: group.title ? group.title : void 0,
         children: 0,
         disabled: group.disabled,
         classes: group.className
       });
-      ref = group.childNodes;
-      results1 = [];
-      for (i = 0, len = ref.length; i < len; i++) {
-        option = ref[i];
-        results1.push(this.add_option(option, group_position, group.disabled));
+      _ref = group.childNodes;
+      _results = [];
+      for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+        option = _ref[_i];
+        _results.push(this.add_option(option, group_position, group.disabled));
       }
-      return results1;
+      return _results;
     };
 
     SelectParser.prototype.add_option = function(option, group_position, group_disabled) {
@@ -44603,26 +44586,46 @@ jQuery(window).on('load', function(){
       }
     };
 
+    SelectParser.prototype.escapeExpression = function(text) {
+      var map, unsafe_chars;
+      if ((text == null) || text === false) {
+        return "";
+      }
+      if (!/[\&\<\>\"\'\`]/.test(text)) {
+        return text;
+      }
+      map = {
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#x27;",
+        "`": "&#x60;"
+      };
+      unsafe_chars = /&(?!\w+;)|[\<\>\"\'\`]/g;
+      return text.replace(unsafe_chars, function(chr) {
+        return map[chr] || "&amp;";
+      });
+    };
+
     return SelectParser;
 
   })();
 
   SelectParser.select_to_array = function(select) {
-    var child, i, len, parser, ref;
+    var child, parser, _i, _len, _ref;
     parser = new SelectParser();
-    ref = select.childNodes;
-    for (i = 0, len = ref.length; i < len; i++) {
-      child = ref[i];
+    _ref = select.childNodes;
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      child = _ref[_i];
       parser.add_node(child);
     }
     return parser.parsed;
   };
 
   AbstractChosen = (function() {
-    function AbstractChosen(form_field, options1) {
+    function AbstractChosen(form_field, options) {
       this.form_field = form_field;
-      this.options = options1 != null ? options1 : {};
-      this.label_click_handler = bind(this.label_click_handler, this);
+      this.options = options != null ? options : {};
       if (!AbstractChosen.browser_is_supported()) {
         return;
       }
@@ -44636,21 +44639,17 @@ jQuery(window).on('load', function(){
     }
 
     AbstractChosen.prototype.set_default_values = function() {
-      this.click_test_action = (function(_this) {
-        return function(evt) {
-          return _this.test_active_click(evt);
-        };
-      })(this);
-      this.activate_action = (function(_this) {
-        return function(evt) {
-          return _this.activate_field(evt);
-        };
-      })(this);
+      var _this = this;
+      this.click_test_action = function(evt) {
+        return _this.test_active_click(evt);
+      };
+      this.activate_action = function(evt) {
+        return _this.activate_field(evt);
+      };
       this.active_field = false;
       this.mouse_on_container = false;
       this.results_showing = false;
       this.result_highlighted = null;
-      this.is_rtl = this.options.rtl || /\bchosen-rtl\b/.test(this.form_field.className);
       this.allow_single_deselect = (this.options.allow_single_deselect != null) && (this.form_field.options[0] != null) && this.form_field.options[0].text === "" ? this.options.allow_single_deselect : false;
       this.disable_search_threshold = this.options.disable_search_threshold || 0;
       this.disable_search = this.options.disable_search || false;
@@ -44664,8 +44663,7 @@ jQuery(window).on('load', function(){
       this.display_disabled_options = this.options.display_disabled_options != null ? this.options.display_disabled_options : true;
       this.include_group_label_in_selected = this.options.include_group_label_in_selected || false;
       this.max_shown_results = this.options.max_shown_results || Number.POSITIVE_INFINITY;
-      this.case_sensitive_search = this.options.case_sensitive_search || false;
-      return this.hide_results_on_select = this.options.hide_results_on_select != null ? this.options.hide_results_on_select : true;
+      return this.case_sensitive_search = this.options.case_sensitive_search || false;
     };
 
     AbstractChosen.prototype.set_default_text = function() {
@@ -44676,7 +44674,6 @@ jQuery(window).on('load', function(){
       } else {
         this.default_text = this.options.placeholder_text_single || this.options.placeholder_text || AbstractChosen.default_single_text;
       }
-      this.default_text = this.escape_html(this.default_text);
       return this.results_none_found = this.form_field.getAttribute("data-no_results_text") || this.options.no_results_text || AbstractChosen.default_no_result_text;
     };
 
@@ -44697,13 +44694,12 @@ jQuery(window).on('load', function(){
     };
 
     AbstractChosen.prototype.input_focus = function(evt) {
+      var _this = this;
       if (this.is_multiple) {
         if (!this.active_field) {
-          return setTimeout(((function(_this) {
-            return function() {
-              return _this.container_mousedown();
-            };
-          })(this)), 50);
+          return setTimeout((function() {
+            return _this.container_mousedown();
+          }), 50);
         }
       } else {
         if (!this.active_field) {
@@ -44713,31 +44709,22 @@ jQuery(window).on('load', function(){
     };
 
     AbstractChosen.prototype.input_blur = function(evt) {
+      var _this = this;
       if (!this.mouse_on_container) {
         this.active_field = false;
-        return setTimeout(((function(_this) {
-          return function() {
-            return _this.blur_test();
-          };
-        })(this)), 100);
-      }
-    };
-
-    AbstractChosen.prototype.label_click_handler = function(evt) {
-      if (this.is_multiple) {
-        return this.container_mousedown(evt);
-      } else {
-        return this.activate_field();
+        return setTimeout((function() {
+          return _this.blur_test();
+        }), 100);
       }
     };
 
     AbstractChosen.prototype.results_option_build = function(options) {
-      var content, data, data_content, i, len, ref, shown_results;
+      var content, data, data_content, shown_results, _i, _len, _ref;
       content = '';
       shown_results = 0;
-      ref = this.results_data;
-      for (i = 0, len = ref.length; i < len; i++) {
-        data = ref[i];
+      _ref = this.results_data;
+      for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+        data = _ref[_i];
         data_content = '';
         if (data.group) {
           data_content = this.result_add_group(data);
@@ -44788,11 +44775,9 @@ jQuery(window).on('load', function(){
       }
       option_el = document.createElement("li");
       option_el.className = classes.join(" ");
-      if (option.style) {
-        option_el.style.cssText = option.style;
-      }
+      option_el.style.cssText = option.style;
       option_el.setAttribute("data-option-array-index", option.array_index);
-      option_el.innerHTML = option.highlighted_html || option.html;
+      option_el.innerHTML = option.search_text;
       if (option.title) {
         option_el.title = option.title;
       }
@@ -44814,7 +44799,7 @@ jQuery(window).on('load', function(){
       }
       group_el = document.createElement("li");
       group_el.className = classes.join(" ");
-      group_el.innerHTML = group.highlighted_html || this.escape_html(group.label);
+      group_el.innerHTML = group.search_text;
       if (group.title) {
         group_el.title = group.title;
       }
@@ -44834,18 +44819,18 @@ jQuery(window).on('load', function(){
     };
 
     AbstractChosen.prototype.reset_single_select_options = function() {
-      var i, len, ref, result, results1;
-      ref = this.results_data;
-      results1 = [];
-      for (i = 0, len = ref.length; i < len; i++) {
-        result = ref[i];
+      var result, _i, _len, _ref, _results;
+      _ref = this.results_data;
+      _results = [];
+      for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+        result = _ref[_i];
         if (result.selected) {
-          results1.push(result.selected = false);
+          _results.push(result.selected = false);
         } else {
-          results1.push(void 0);
+          _results.push(void 0);
         }
       }
-      return results1;
+      return _results;
     };
 
     AbstractChosen.prototype.results_toggle = function() {
@@ -44864,20 +44849,19 @@ jQuery(window).on('load', function(){
       }
     };
 
-    AbstractChosen.prototype.winnow_results = function(options) {
-      var escapedQuery, fix, i, len, option, prefix, query, ref, regex, results, results_group, search_match, startpos, suffix, text;
+    AbstractChosen.prototype.winnow_results = function() {
+      var escapedSearchText, option, regex, results, results_group, searchText, startpos, text, zregex, _i, _len, _ref;
       this.no_results_clear();
       results = 0;
-      query = this.get_search_text();
-      escapedQuery = query.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
-      regex = this.get_search_regex(escapedQuery);
-      ref = this.results_data;
-      for (i = 0, len = ref.length; i < len; i++) {
-        option = ref[i];
+      searchText = this.get_search_text();
+      escapedSearchText = searchText.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+      zregex = new RegExp(escapedSearchText, 'i');
+      regex = this.get_search_regex(escapedSearchText);
+      _ref = this.results_data;
+      for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+        option = _ref[_i];
         option.search_match = false;
         results_group = null;
-        search_match = null;
-        option.highlighted_html = '';
         if (this.include_option_in_results(option)) {
           if (option.group) {
             option.group_match = false;
@@ -44890,20 +44874,17 @@ jQuery(window).on('load', function(){
             }
             results_group.active_options += 1;
           }
-          text = option.group ? option.label : option.text;
+          option.search_text = option.group ? option.label : option.html;
           if (!(option.group && !this.group_search)) {
-            search_match = this.search_string_match(text, regex);
-            option.search_match = search_match != null;
+            option.search_match = this.search_string_match(option.search_text, regex);
             if (option.search_match && !option.group) {
               results += 1;
             }
             if (option.search_match) {
-              if (query.length) {
-                startpos = search_match.index;
-                prefix = text.slice(0, startpos);
-                fix = text.slice(startpos, startpos + query.length);
-                suffix = text.slice(startpos + query.length);
-                option.highlighted_html = (this.escape_html(prefix)) + "<em>" + (this.escape_html(fix)) + "</em>" + (this.escape_html(suffix));
+              if (searchText.length) {
+                startpos = option.search_text.search(zregex);
+                text = option.search_text.substr(0, startpos + searchText.length) + '</em>' + option.search_text.substr(startpos + searchText.length);
+                option.search_text = text.substr(0, startpos) + '<em>' + text.substr(startpos);
               }
               if (results_group != null) {
                 results_group.group_match = true;
@@ -44915,45 +44896,48 @@ jQuery(window).on('load', function(){
         }
       }
       this.result_clear_highlight();
-      if (results < 1 && query.length) {
+      if (results < 1 && searchText.length) {
         this.update_results_content("");
-        return this.no_results(query);
+        return this.no_results(searchText);
       } else {
         this.update_results_content(this.results_option_build());
-        if (!(options != null ? options.skip_highlight : void 0)) {
-          return this.winnow_results_set_highlight();
-        }
+        return this.winnow_results_set_highlight();
       }
     };
 
     AbstractChosen.prototype.get_search_regex = function(escaped_search_string) {
-      var regex_flag, regex_string;
-      regex_string = this.search_contains ? escaped_search_string : "(^|\\s|\\b)" + escaped_search_string + "[^\\s]*";
-      if (!(this.enable_split_word_search || this.search_contains)) {
-        regex_string = "^" + regex_string;
-      }
+      var regex_anchor, regex_flag;
+      regex_anchor = this.search_contains ? "" : "^";
       regex_flag = this.case_sensitive_search ? "" : "i";
-      return new RegExp(regex_string, regex_flag);
+      return new RegExp(regex_anchor + escaped_search_string, regex_flag);
     };
 
     AbstractChosen.prototype.search_string_match = function(search_string, regex) {
-      var match;
-      match = regex.exec(search_string);
-      if (!this.search_contains && (match != null ? match[1] : void 0)) {
-        match.index += 1;
+      var part, parts, _i, _len;
+      if (regex.test(search_string)) {
+        return true;
+      } else if (this.enable_split_word_search && (search_string.indexOf(" ") >= 0 || search_string.indexOf("[") === 0)) {
+        parts = search_string.replace(/\[|\]/g, "").split(" ");
+        if (parts.length) {
+          for (_i = 0, _len = parts.length; _i < _len; _i++) {
+            part = parts[_i];
+            if (regex.test(part)) {
+              return true;
+            }
+          }
+        }
       }
-      return match;
     };
 
     AbstractChosen.prototype.choices_count = function() {
-      var i, len, option, ref;
+      var option, _i, _len, _ref;
       if (this.selected_option_count != null) {
         return this.selected_option_count;
       }
       this.selected_option_count = 0;
-      ref = this.form_field.options;
-      for (i = 0, len = ref.length; i < len; i++) {
-        option = ref[i];
+      _ref = this.form_field.options;
+      for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+        option = _ref[_i];
         if (option.selected) {
           this.selected_option_count += 1;
         }
@@ -44963,109 +44947,60 @@ jQuery(window).on('load', function(){
 
     AbstractChosen.prototype.choices_click = function(evt) {
       evt.preventDefault();
-      this.activate_field();
       if (!(this.results_showing || this.is_disabled)) {
         return this.results_show();
       }
     };
 
-    AbstractChosen.prototype.keydown_checker = function(evt) {
-      var ref, stroke;
-      stroke = (ref = evt.which) != null ? ref : evt.keyCode;
-      this.search_field_scale();
-      if (stroke !== 8 && this.pending_backstroke) {
-        this.clear_backstroke();
-      }
-      switch (stroke) {
-        case 8:
-          this.backstroke_length = this.get_search_field_value().length;
-          break;
-        case 9:
-          if (this.results_showing && !this.is_multiple) {
-            this.result_select(evt);
-          }
-          this.mouse_on_container = false;
-          break;
-        case 13:
-          if (this.results_showing) {
-            evt.preventDefault();
-          }
-          break;
-        case 27:
-          if (this.results_showing) {
-            evt.preventDefault();
-          }
-          break;
-        case 32:
-          if (this.disable_search) {
-            evt.preventDefault();
-          }
-          break;
-        case 38:
-          evt.preventDefault();
-          this.keyup_arrow();
-          break;
-        case 40:
-          evt.preventDefault();
-          this.keydown_arrow();
-          break;
-      }
-    };
-
     AbstractChosen.prototype.keyup_checker = function(evt) {
-      var ref, stroke;
-      stroke = (ref = evt.which) != null ? ref : evt.keyCode;
+      var stroke, _ref;
+      stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
       this.search_field_scale();
       switch (stroke) {
         case 8:
           if (this.is_multiple && this.backstroke_length < 1 && this.choices_count() > 0) {
-            this.keydown_backstroke();
+            return this.keydown_backstroke();
           } else if (!this.pending_backstroke) {
             this.result_clear_highlight();
-            this.results_search();
+            return this.results_search();
           }
           break;
         case 13:
           evt.preventDefault();
           if (this.results_showing) {
-            this.result_select(evt);
+            return this.result_select(evt);
           }
           break;
         case 27:
           if (this.results_showing) {
             this.results_hide();
           }
-          break;
+          return true;
         case 9:
-        case 16:
-        case 17:
-        case 18:
         case 38:
         case 40:
+        case 16:
         case 91:
+        case 17:
+        case 18:
           break;
         default:
-          this.results_search();
-          break;
+          return this.results_search();
       }
     };
 
     AbstractChosen.prototype.clipboard_event_checker = function(evt) {
-      if (this.is_disabled) {
-        return;
-      }
-      return setTimeout(((function(_this) {
-        return function() {
-          return _this.results_search();
-        };
-      })(this)), 50);
+      var _this = this;
+      return setTimeout((function() {
+        return _this.results_search();
+      }), 50);
     };
 
     AbstractChosen.prototype.container_width = function() {
       if (this.options.width != null) {
         return this.options.width;
       } else {
-        return this.form_field.offsetWidth + "px";
+        return "" + this.form_field.offsetWidth + "px";
       }
     };
 
@@ -45106,18 +45041,6 @@ jQuery(window).on('load', function(){
       tmp = document.createElement("div");
       tmp.appendChild(element);
       return tmp.innerHTML;
-    };
-
-    AbstractChosen.prototype.get_single_html = function() {
-      return "<a class=\"chosen-single chosen-default\">\n  <span>" + this.default_text + "</span>\n  <div><b></b></div>\n</a>\n<div class=\"chosen-drop\">\n  <div class=\"chosen-search\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" />\n  </div>\n  <ul class=\"chosen-results\"></ul>\n</div>";
-    };
-
-    AbstractChosen.prototype.get_multi_html = function() {
-      return "<ul class=\"chosen-choices\">\n  <li class=\"search-field\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" value=\"" + this.default_text + "\" />\n  </li>\n</ul>\n<div class=\"chosen-drop\">\n  <ul class=\"chosen-results\"></ul>\n</div>";
-    };
-
-    AbstractChosen.prototype.get_no_results_html = function(terms) {
-      return "<li class=\"no-results\">\n  " + this.results_none_found + " <span>" + (this.escape_html(terms)) + "</span>\n</li>";
     };
 
     AbstractChosen.browser_is_supported = function() {
@@ -45164,16 +45087,18 @@ jQuery(window).on('load', function(){
     }
   });
 
-  Chosen = (function(superClass) {
-    extend(Chosen, superClass);
+  Chosen = (function(_super) {
+    __extends(Chosen, _super);
 
     function Chosen() {
-      return Chosen.__super__.constructor.apply(this, arguments);
+      _ref = Chosen.__super__.constructor.apply(this, arguments);
+      return _ref;
     }
 
     Chosen.prototype.setup = function() {
       this.form_field_jq = $(this.form_field);
-      return this.current_selectedIndex = this.form_field.selectedIndex;
+      this.current_selectedIndex = this.form_field.selectedIndex;
+      return this.is_rtl = this.form_field_jq.hasClass("chosen-rtl");
     };
 
     Chosen.prototype.set_up_html = function() {
@@ -45188,17 +45113,17 @@ jQuery(window).on('load', function(){
       }
       container_props = {
         'class': container_classes.join(' '),
+        'style': "width: " + (this.container_width()) + ";",
         'title': this.form_field.title
       };
       if (this.form_field.id.length) {
         container_props.id = this.form_field.id.replace(/[^\w]/g, '_') + "_chosen";
       }
       this.container = $("<div />", container_props);
-      this.container.width(this.container_width());
       if (this.is_multiple) {
-        this.container.html(this.get_multi_html());
+        this.container.html('<ul class="chosen-choices"><li class="search-field"><input type="text" value="' + this.default_text + '" class="default" autocomplete="off" style="width:25px;" /></li></ul><div class="chosen-drop"><ul class="chosen-results"></ul></div>');
       } else {
-        this.container.html(this.get_single_html());
+        this.container.html('<a class="chosen-single chosen-default"><span>' + this.default_text + '</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" /></div><ul class="chosen-results"></ul></div>');
       }
       this.form_field_jq.hide().after(this.container);
       this.dropdown = this.container.find('div.chosen-drop').first();
@@ -45225,139 +45150,91 @@ jQuery(window).on('load', function(){
     };
 
     Chosen.prototype.register_observers = function() {
-      this.container.on('touchstart.chosen', (function(_this) {
-        return function(evt) {
-          _this.container_mousedown(evt);
-        };
-      })(this));
-      this.container.on('touchend.chosen', (function(_this) {
-        return function(evt) {
-          _this.container_mouseup(evt);
-        };
-      })(this));
-      this.container.on('mousedown.chosen', (function(_this) {
-        return function(evt) {
-          _this.container_mousedown(evt);
-        };
-      })(this));
-      this.container.on('mouseup.chosen', (function(_this) {
-        return function(evt) {
-          _this.container_mouseup(evt);
-        };
-      })(this));
-      this.container.on('mouseenter.chosen', (function(_this) {
-        return function(evt) {
-          _this.mouse_enter(evt);
-        };
-      })(this));
-      this.container.on('mouseleave.chosen', (function(_this) {
-        return function(evt) {
-          _this.mouse_leave(evt);
-        };
-      })(this));
-      this.search_results.on('mouseup.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_mouseup(evt);
-        };
-      })(this));
-      this.search_results.on('mouseover.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_mouseover(evt);
-        };
-      })(this));
-      this.search_results.on('mouseout.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_mouseout(evt);
-        };
-      })(this));
-      this.search_results.on('mousewheel.chosen DOMMouseScroll.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_mousewheel(evt);
-        };
-      })(this));
-      this.search_results.on('touchstart.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_touchstart(evt);
-        };
-      })(this));
-      this.search_results.on('touchmove.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_touchmove(evt);
-        };
-      })(this));
-      this.search_results.on('touchend.chosen', (function(_this) {
-        return function(evt) {
-          _this.search_results_touchend(evt);
-        };
-      })(this));
-      this.form_field_jq.on("chosen:updated.chosen", (function(_this) {
-        return function(evt) {
-          _this.results_update_field(evt);
-        };
-      })(this));
-      this.form_field_jq.on("chosen:activate.chosen", (function(_this) {
-        return function(evt) {
-          _this.activate_field(evt);
-        };
-      })(this));
-      this.form_field_jq.on("chosen:open.chosen", (function(_this) {
-        return function(evt) {
-          _this.container_mousedown(evt);
-        };
-      })(this));
-      this.form_field_jq.on("chosen:close.chosen", (function(_this) {
-        return function(evt) {
-          _this.close_field(evt);
-        };
-      })(this));
-      this.search_field.on('blur.chosen', (function(_this) {
-        return function(evt) {
-          _this.input_blur(evt);
-        };
-      })(this));
-      this.search_field.on('keyup.chosen', (function(_this) {
-        return function(evt) {
-          _this.keyup_checker(evt);
-        };
-      })(this));
-      this.search_field.on('keydown.chosen', (function(_this) {
-        return function(evt) {
-          _this.keydown_checker(evt);
-        };
-      })(this));
-      this.search_field.on('focus.chosen', (function(_this) {
-        return function(evt) {
-          _this.input_focus(evt);
-        };
-      })(this));
-      this.search_field.on('cut.chosen', (function(_this) {
-        return function(evt) {
-          _this.clipboard_event_checker(evt);
-        };
-      })(this));
-      this.search_field.on('paste.chosen', (function(_this) {
-        return function(evt) {
-          _this.clipboard_event_checker(evt);
-        };
-      })(this));
+      var _this = this;
+      this.container.bind('touchstart.chosen', function(evt) {
+        _this.container_mousedown(evt);
+        return evt.preventDefault();
+      });
+      this.container.bind('touchend.chosen', function(evt) {
+        _this.container_mouseup(evt);
+        return evt.preventDefault();
+      });
+      this.container.bind('mousedown.chosen', function(evt) {
+        _this.container_mousedown(evt);
+      });
+      this.container.bind('mouseup.chosen', function(evt) {
+        _this.container_mouseup(evt);
+      });
+      this.container.bind('mouseenter.chosen', function(evt) {
+        _this.mouse_enter(evt);
+      });
+      this.container.bind('mouseleave.chosen', function(evt) {
+        _this.mouse_leave(evt);
+      });
+      this.search_results.bind('mouseup.chosen', function(evt) {
+        _this.search_results_mouseup(evt);
+      });
+      this.search_results.bind('mouseover.chosen', function(evt) {
+        _this.search_results_mouseover(evt);
+      });
+      this.search_results.bind('mouseout.chosen', function(evt) {
+        _this.search_results_mouseout(evt);
+      });
+      this.search_results.bind('mousewheel.chosen DOMMouseScroll.chosen', function(evt) {
+        _this.search_results_mousewheel(evt);
+      });
+      this.search_results.bind('touchstart.chosen', function(evt) {
+        _this.search_results_touchstart(evt);
+      });
+      this.search_results.bind('touchmove.chosen', function(evt) {
+        _this.search_results_touchmove(evt);
+      });
+      this.search_results.bind('touchend.chosen', function(evt) {
+        _this.search_results_touchend(evt);
+      });
+      this.form_field_jq.bind("chosen:updated.chosen", function(evt) {
+        _this.results_update_field(evt);
+      });
+      this.form_field_jq.bind("chosen:activate.chosen", function(evt) {
+        _this.activate_field(evt);
+      });
+      this.form_field_jq.bind("chosen:open.chosen", function(evt) {
+        _this.container_mousedown(evt);
+      });
+      this.form_field_jq.bind("chosen:close.chosen", function(evt) {
+        _this.input_blur(evt);
+      });
+      this.search_field.bind('blur.chosen', function(evt) {
+        _this.input_blur(evt);
+      });
+      this.search_field.bind('keyup.chosen', function(evt) {
+        _this.keyup_checker(evt);
+      });
+      this.search_field.bind('keydown.chosen', function(evt) {
+        _this.keydown_checker(evt);
+      });
+      this.search_field.bind('focus.chosen', function(evt) {
+        _this.input_focus(evt);
+      });
+      this.search_field.bind('cut.chosen', function(evt) {
+        _this.clipboard_event_checker(evt);
+      });
+      this.search_field.bind('paste.chosen', function(evt) {
+        _this.clipboard_event_checker(evt);
+      });
       if (this.is_multiple) {
-        return this.search_choices.on('click.chosen', (function(_this) {
-          return function(evt) {
-            _this.choices_click(evt);
-          };
-        })(this));
+        return this.search_choices.bind('click.chosen', function(evt) {
+          _this.choices_click(evt);
+        });
       } else {
-        return this.container.on('click.chosen', function(evt) {
+        return this.container.bind('click.chosen', function(evt) {
           evt.preventDefault();
         });
       }
     };
 
     Chosen.prototype.destroy = function() {
-      $(this.container[0].ownerDocument).off('click.chosen', this.click_test_action);
-      if (this.form_field_label.length > 0) {
-        this.form_field_label.off('click.chosen');
-      }
+      $(this.container[0].ownerDocument).unbind("click.chosen", this.click_test_action);
       if (this.search_field[0].tabIndex) {
         this.form_field_jq[0].tabIndex = this.search_field[0].tabIndex;
       }
@@ -45367,39 +45244,41 @@ jQuery(window).on('load', function(){
     };
 
     Chosen.prototype.search_field_disabled = function() {
-      this.is_disabled = this.form_field.disabled || this.form_field_jq.parents('fieldset').is(':disabled');
-      this.container.toggleClass('chosen-disabled', this.is_disabled);
-      this.search_field[0].disabled = this.is_disabled;
-      if (!this.is_multiple) {
-        this.selected_item.off('focus.chosen', this.activate_field);
-      }
+      this.is_disabled = this.form_field_jq[0].disabled;
       if (this.is_disabled) {
+        this.container.addClass('chosen-disabled');
+        this.search_field[0].disabled = true;
+        if (!this.is_multiple) {
+          this.selected_item.unbind("focus.chosen", this.activate_action);
+        }
         return this.close_field();
-      } else if (!this.is_multiple) {
-        return this.selected_item.on('focus.chosen', this.activate_field);
+      } else {
+        this.container.removeClass('chosen-disabled');
+        this.search_field[0].disabled = false;
+        if (!this.is_multiple) {
+          return this.selected_item.bind("focus.chosen", this.activate_action);
+        }
       }
     };
 
     Chosen.prototype.container_mousedown = function(evt) {
-      var ref;
-      if (this.is_disabled) {
-        return;
-      }
-      if (evt && ((ref = evt.type) === 'mousedown' || ref === 'touchstart') && !this.results_showing) {
-        evt.preventDefault();
-      }
-      if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
-        if (!this.active_field) {
-          if (this.is_multiple) {
-            this.search_field.val("");
-          }
-          $(this.container[0].ownerDocument).on('click.chosen', this.click_test_action);
-          this.results_show();
-        } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
+      if (!this.is_disabled) {
+        if (evt && evt.type === "mousedown" && !this.results_showing) {
           evt.preventDefault();
-          this.results_toggle();
         }
-        return this.activate_field();
+        if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
+          if (!this.active_field) {
+            if (this.is_multiple) {
+              this.search_field.val("");
+            }
+            $(this.container[0].ownerDocument).bind('click.chosen', this.click_test_action);
+            this.results_show();
+          } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
+            evt.preventDefault();
+            this.results_toggle();
+          }
+          return this.activate_field();
+        }
       }
     };
 
@@ -45430,20 +45309,16 @@ jQuery(window).on('load', function(){
     };
 
     Chosen.prototype.close_field = function() {
-      $(this.container[0].ownerDocument).off("click.chosen", this.click_test_action);
+      $(this.container[0].ownerDocument).unbind("click.chosen", this.click_test_action);
       this.active_field = false;
       this.results_hide();
       this.container.removeClass("chosen-container-active");
       this.clear_backstroke();
       this.show_search_field_default();
-      this.search_field_scale();
-      return this.search_field.blur();
+      return this.search_field_scale();
     };
 
     Chosen.prototype.activate_field = function() {
-      if (this.is_disabled) {
-        return;
-      }
       this.container.addClass("chosen-container-active");
       this.active_field = true;
       this.search_field.val(this.search_field.val());
@@ -45466,7 +45341,7 @@ jQuery(window).on('load', function(){
       this.results_data = SelectParser.select_to_array(this.form_field);
       if (this.is_multiple) {
         this.search_choices.find("li.search-choice").remove();
-      } else {
+      } else if (!this.is_multiple) {
         this.single_set_selected_text();
         if (this.disable_search || this.form_field.options.length <= this.disable_search_threshold) {
           this.search_field[0].readOnly = true;
@@ -45521,7 +45396,7 @@ jQuery(window).on('load', function(){
       this.container.addClass("chosen-with-drop");
       this.results_showing = true;
       this.search_field.focus();
-      this.search_field.val(this.get_search_field_value());
+      this.search_field.val(this.search_field.val());
       this.winnow_results();
       return this.form_field_jq.trigger("chosen:showing_dropdown", {
         chosen: this
@@ -45553,12 +45428,19 @@ jQuery(window).on('load', function(){
     };
 
     Chosen.prototype.set_label_behavior = function() {
+      var _this = this;
       this.form_field_label = this.form_field_jq.parents("label");
       if (!this.form_field_label.length && this.form_field.id.length) {
         this.form_field_label = $("label[for='" + this.form_field.id + "']");
       }
       if (this.form_field_label.length > 0) {
-        return this.form_field_label.on('click.chosen', this.label_click_handler);
+        return this.form_field_label.bind('click.chosen', function(evt) {
+          if (_this.is_multiple) {
+            return _this.container_mousedown(evt);
+          } else {
+            return _this.activate_field();
+          }
+        });
       }
     };
 
@@ -45591,13 +45473,14 @@ jQuery(window).on('load', function(){
     };
 
     Chosen.prototype.search_results_mouseout = function(evt) {
-      if ($(evt.target).hasClass("active-result") || $(evt.target).parents('.active-result').first()) {
+      if ($(evt.target).hasClass("active-result" || $(evt.target).parents('.active-result').first())) {
         return this.result_clear_highlight();
       }
     };
 
     Chosen.prototype.choice_build = function(item) {
-      var choice, close_link;
+      var choice, close_link,
+        _this = this;
       choice = $('<li />', {
         "class": "search-choice"
       }).html("<span>" + (this.choice_label(item)) + "</span>");
@@ -45608,11 +45491,9 @@ jQuery(window).on('load', function(){
           "class": 'search-choice-close',
           'data-option-array-index': item.array_index
         });
-        close_link.on('click.chosen', (function(_this) {
-          return function(evt) {
-            return _this.choice_destroy_link_click(evt);
-          };
-        })(this));
+        close_link.bind('click.chosen', function(evt) {
+          return _this.choice_destroy_link_click(evt);
+        });
         choice.append(close_link);
       }
       return this.search_container.before(choice);
@@ -45628,12 +45509,8 @@ jQuery(window).on('load', function(){
 
     Chosen.prototype.choice_destroy = function(link) {
       if (this.result_deselect(link[0].getAttribute("data-option-array-index"))) {
-        if (this.active_field) {
-          this.search_field.focus();
-        } else {
-          this.show_search_field_default();
-        }
-        if (this.is_multiple && this.choices_count() > 0 && this.get_search_field_value().length < 1) {
+        this.show_search_field_default();
+        if (this.is_multiple && this.choices_count() > 0 && this.search_field.val().length < 1) {
           this.results_hide();
         }
         link.parents('li').first().remove();
@@ -45647,7 +45524,7 @@ jQuery(window).on('load', function(){
       this.single_set_selected_text();
       this.show_search_field_default();
       this.results_reset_cleanup();
-      this.trigger_form_field_change();
+      this.form_field_jq.trigger("change");
       if (this.active_field) {
         return this.results_hide();
       }
@@ -45684,22 +45561,13 @@ jQuery(window).on('load', function(){
         } else {
           this.single_set_selected_text(this.choice_label(item));
         }
-        if (this.is_multiple && (!this.hide_results_on_select || (evt.metaKey || evt.ctrlKey))) {
-          if (evt.metaKey || evt.ctrlKey) {
-            this.winnow_results({
-              skip_highlight: true
-            });
-          } else {
-            this.search_field.val("");
-            this.winnow_results();
-          }
-        } else {
+        if (!((evt.metaKey || evt.ctrlKey) && this.is_multiple)) {
           this.results_hide();
-          this.show_search_field_default();
         }
+        this.show_search_field_default();
         if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
-          this.trigger_form_field_change({
-            selected: this.form_field.options[item.options_index].value
+          this.form_field_jq.trigger("change", {
+            'selected': this.form_field.options[item.options_index].value
           });
         }
         this.current_selectedIndex = this.form_field.selectedIndex;
@@ -45732,7 +45600,7 @@ jQuery(window).on('load', function(){
         if (this.results_showing) {
           this.winnow_results();
         }
-        this.trigger_form_field_change({
+        this.form_field_jq.trigger("change", {
           deselected: this.form_field.options[result_data.options_index].value
         });
         this.search_field_scale();
@@ -45752,16 +45620,8 @@ jQuery(window).on('load', function(){
       return this.selected_item.addClass("chosen-single-with-deselect");
     };
 
-    Chosen.prototype.get_search_field_value = function() {
-      return this.search_field.val();
-    };
-
     Chosen.prototype.get_search_text = function() {
-      return $.trim(this.get_search_field_value());
-    };
-
-    Chosen.prototype.escape_html = function(text) {
-      return $('<div/>').text(text).html();
+      return $('<div/>').text($.trim(this.search_field.val())).html();
     };
 
     Chosen.prototype.winnow_results_set_highlight = function() {
@@ -45775,7 +45635,8 @@ jQuery(window).on('load', function(){
 
     Chosen.prototype.no_results = function(terms) {
       var no_results_html;
-      no_results_html = this.get_no_results_html(terms);
+      no_results_html = $('<li class="no-results">' + this.results_none_found + ' "<span></span>"</li>');
+      no_results_html.find("span").first().html(terms);
       this.search_results.append(no_results_html);
       return this.form_field_jq.trigger("chosen:no_results", {
         chosen: this
@@ -45840,37 +45701,70 @@ jQuery(window).on('load', function(){
       return this.pending_backstroke = null;
     };
 
-    Chosen.prototype.search_field_scale = function() {
-      var div, i, len, style, style_block, styles, width;
-      if (!this.is_multiple) {
-        return;
+    Chosen.prototype.keydown_checker = function(evt) {
+      var stroke, _ref1;
+      stroke = (_ref1 = evt.which) != null ? _ref1 : evt.keyCode;
+      this.search_field_scale();
+      if (stroke !== 8 && this.pending_backstroke) {
+        this.clear_backstroke();
       }
-      style_block = {
-        position: 'absolute',
-        left: '-1000px',
-        top: '-1000px',
-        display: 'none',
-        whiteSpace: 'pre'
-      };
-      styles = ['fontSize', 'fontStyle', 'fontWeight', 'fontFamily', 'lineHeight', 'textTransform', 'letterSpacing'];
-      for (i = 0, len = styles.length; i < len; i++) {
-        style = styles[i];
-        style_block[style] = this.search_field.css(style);
+      switch (stroke) {
+        case 8:
+          this.backstroke_length = this.search_field.val().length;
+          break;
+        case 9:
+          if (this.results_showing && !this.is_multiple) {
+            this.result_select(evt);
+          }
+          this.mouse_on_container = false;
+          break;
+        case 13:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 32:
+          if (this.disable_search) {
+            evt.preventDefault();
+          }
+          break;
+        case 38:
+          evt.preventDefault();
+          this.keyup_arrow();
+          break;
+        case 40:
+          evt.preventDefault();
+          this.keydown_arrow();
+          break;
       }
-      div = $('<div />').css(style_block);
-      div.text(this.get_search_field_value());
-      $('body').append(div);
-      width = div.width() + 25;
-      div.remove();
-      if (this.container.is(':visible')) {
-        width = Math.min(this.container.outerWidth() - 10, width);
-      }
-      return this.search_field.width(width);
     };
 
-    Chosen.prototype.trigger_form_field_change = function(extra) {
-      this.form_field_jq.trigger("input", extra);
-      return this.form_field_jq.trigger("change", extra);
+    Chosen.prototype.search_field_scale = function() {
+      var div, f_width, h, style, style_block, styles, w, _i, _len;
+      if (this.is_multiple) {
+        h = 0;
+        w = 0;
+        style_block = "position:absolute; left: -1000px; top: -1000px; display:none;";
+        styles = ['font-size', 'font-style', 'font-weight', 'font-family', 'line-height', 'text-transform', 'letter-spacing'];
+        for (_i = 0, _len = styles.length; _i < _len; _i++) {
+          style = styles[_i];
+          style_block += style + ":" + this.search_field.css(style) + ";";
+        }
+        div = $('<div />', {
+          'style': style_block
+        });
+        div.text(this.search_field.val());
+        $('body').append(div);
+        w = div.width() + 25;
+        div.remove();
+        f_width = this.container.outerWidth();
+        if (w > f_width - 10) {
+          w = f_width - 10;
+        }
+        return this.search_field.css({
+          'width': w + 'px'
+        });
+      }
     };
 
     return Chosen;
@@ -45880,7 +45774,7 @@ jQuery(window).on('load', function(){
 }).call(this);
 
 /*!
- * Select2 4.0.5
+ * Select2 4.0.3
  * https://select2.github.io
  *
  * Released under the MIT license
@@ -45890,33 +45784,19 @@ jQuery(window).on('load', function(){
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.
     define(['jquery'], factory);
-  } else if (typeof module === 'object' && module.exports) {
+  } else if (typeof exports === 'object') {
     // Node/CommonJS
-    module.exports = function (root, jQuery) {
-      if (jQuery === undefined) {
-        // require('jQuery') returns a factory that requires window to
-        // build a jQuery instance, we normalize how we use modules
-        // that require this pattern but the window provided is a noop
-        // if it's defined (how jquery works)
-        if (typeof window !== 'undefined') {
-          jQuery = require('jquery');
-        }
-        else {
-          jQuery = require('jquery')(root);
-        }
-      }
-      factory(jQuery);
-      return jQuery;
-    };
+    factory(require('jquery'));
   } else {
     // Browser globals
     factory(jQuery);
   }
-} (function (jQuery) {
+}(function (jQuery) {
   // This is needed so we can catch the AMD loader configuration and use it
   // The inner file should be wrapped (by `banner.start.js`) in a function that
   // returns the AMD loader references.
-  var S2 =(function () {
+  var S2 =
+(function () {
   // Restore the Select2 AMD loader so it can be used
   // Needed mostly in the language files, where the loader is not inserted
   if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) {
@@ -45925,11 +45805,13 @@ jQuery(window).on('load', function(){
 var S2;(function () { if (!S2 || !S2.requirejs) {
 if (!S2) { S2 = {}; } else { require = S2; }
 /**
- * @license almond 0.3.3 Copyright jQuery Foundation and other contributors.
- * Released under MIT license, http://github.com/requirejs/almond/LICENSE
+ * @license almond 0.3.1 Copyright (c) 2011-2014, The Dojo Foundation All Rights Reserved.
+ * Available via the MIT or new BSD license.
+ * see: http://github.com/jrburke/almond for details
  */
 //Going sloppy to avoid 'use strict' string cost, but strict practices should
 //be followed.
+/*jslint sloppy: true */
 /*global setTimeout: false */
 
 var requirejs, require, define;
@@ -45957,58 +45839,60 @@ var requirejs, require, define;
      */
     function normalize(name, baseName) {
         var nameParts, nameSegment, mapValue, foundMap, lastIndex,
-            foundI, foundStarMap, starI, i, j, part, normalizedBaseParts,
+            foundI, foundStarMap, starI, i, j, part,
             baseParts = baseName && baseName.split("/"),
             map = config.map,
             starMap = (map && map['*']) || {};
 
         //Adjust any relative paths.
-        if (name) {
-            name = name.split('/');
-            lastIndex = name.length - 1;
+        if (name && name.charAt(0) === ".") {
+            //If have a base name, try to normalize against it,
+            //otherwise, assume it is a top-level require that will
+            //be relative to baseUrl in the end.
+            if (baseName) {
+                name = name.split('/');
+                lastIndex = name.length - 1;
 
-            // If wanting node ID compatibility, strip .js from end
-            // of IDs. Have to do this here, and not in nameToUrl
-            // because node allows either .js or non .js to map
-            // to same file.
-            if (config.nodeIdCompat && jsSuffixRegExp.test(name[lastIndex])) {
-                name[lastIndex] = name[lastIndex].replace(jsSuffixRegExp, '');
-            }
+                // Node .js allowance:
+                if (config.nodeIdCompat && jsSuffixRegExp.test(name[lastIndex])) {
+                    name[lastIndex] = name[lastIndex].replace(jsSuffixRegExp, '');
+                }
 
-            // Starts with a '.' so need the baseName
-            if (name[0].charAt(0) === '.' && baseParts) {
-                //Convert baseName to array, and lop off the last part,
-                //so that . matches that 'directory' and not name of the baseName's
-                //module. For instance, baseName of 'one/two/three', maps to
-                //'one/two/three.js', but we want the directory, 'one/two' for
-                //this normalization.
-                normalizedBaseParts = baseParts.slice(0, baseParts.length - 1);
-                name = normalizedBaseParts.concat(name);
-            }
+                //Lop off the last part of baseParts, so that . matches the
+                //"directory" and not name of the baseName's module. For instance,
+                //baseName of "one/two/three", maps to "one/two/three.js", but we
+                //want the directory, "one/two" for this normalization.
+                name = baseParts.slice(0, baseParts.length - 1).concat(name);
 
-            //start trimDots
-            for (i = 0; i < name.length; i++) {
-                part = name[i];
-                if (part === '.') {
-                    name.splice(i, 1);
-                    i -= 1;
-                } else if (part === '..') {
-                    // If at the start, or previous value is still ..,
-                    // keep them so that when converted to a path it may
-                    // still work when converted to a path, even though
-                    // as an ID it is less than ideal. In larger point
-                    // releases, may be better to just kick out an error.
-                    if (i === 0 || (i === 1 && name[2] === '..') || name[i - 1] === '..') {
-                        continue;
-                    } else if (i > 0) {
-                        name.splice(i - 1, 2);
-                        i -= 2;
+                //start trimDots
+                for (i = 0; i < name.length; i += 1) {
+                    part = name[i];
+                    if (part === ".") {
+                        name.splice(i, 1);
+                        i -= 1;
+                    } else if (part === "..") {
+                        if (i === 1 && (name[2] === '..' || name[0] === '..')) {
+                            //End of the line. Keep at least one non-dot
+                            //path segment at the front so it can be mapped
+                            //correctly to disk. Otherwise, there is likely
+                            //no path mapping for a path starting with '..'.
+                            //This can still fail, but catches the most reasonable
+                            //uses of ..
+                            break;
+                        } else if (i > 0) {
+                            name.splice(i - 1, 2);
+                            i -= 2;
+                        }
                     }
                 }
-            }
-            //end trimDots
+                //end trimDots
 
-            name = name.join('/');
+                name = name.join("/");
+            } else if (name.indexOf('./') === 0) {
+                // No baseName, so this is ID is resolved relative
+                // to baseUrl, pull off the leading dot.
+                name = name.substring(2);
+            }
         }
 
         //Apply map config if available.
@@ -46121,39 +46005,32 @@ var requirejs, require, define;
         return [prefix, name];
     }
 
-    //Creates a parts array for a relName where first part is plugin ID,
-    //second part is resource ID. Assumes relName has already been normalized.
-    function makeRelParts(relName) {
-        return relName ? splitPrefix(relName) : [];
-    }
-
     /**
      * Makes a name map, normalizing the name, and using a plugin
      * for normalization if necessary. Grabs a ref to plugin
      * too, as an optimization.
      */
-    makeMap = function (name, relParts) {
+    makeMap = function (name, relName) {
         var plugin,
             parts = splitPrefix(name),
-            prefix = parts[0],
-            relResourceName = relParts[1];
+            prefix = parts[0];
 
         name = parts[1];
 
         if (prefix) {
-            prefix = normalize(prefix, relResourceName);
+            prefix = normalize(prefix, relName);
             plugin = callDep(prefix);
         }
 
         //Normalize according
         if (prefix) {
             if (plugin && plugin.normalize) {
-                name = plugin.normalize(name, makeNormalize(relResourceName));
+                name = plugin.normalize(name, makeNormalize(relName));
             } else {
-                name = normalize(name, relResourceName);
+                name = normalize(name, relName);
             }
         } else {
-            name = normalize(name, relResourceName);
+            name = normalize(name, relName);
             parts = splitPrefix(name);
             prefix = parts[0];
             name = parts[1];
@@ -46200,14 +46077,13 @@ var requirejs, require, define;
     };
 
     main = function (name, deps, callback, relName) {
-        var cjsModule, depName, ret, map, i, relParts,
+        var cjsModule, depName, ret, map, i,
             args = [],
             callbackType = typeof callback,
             usingExports;
 
         //Use name if no relName
         relName = relName || name;
-        relParts = makeRelParts(relName);
 
         //Call the callback to define the module, if necessary.
         if (callbackType === 'undefined' || callbackType === 'function') {
@@ -46216,7 +46092,7 @@ var requirejs, require, define;
             //Default to [require, exports, module] if no deps
             deps = !deps.length && callback.length ? ['require', 'exports', 'module'] : deps;
             for (i = 0; i < deps.length; i += 1) {
-                map = makeMap(deps[i], relParts);
+                map = makeMap(deps[i], relName);
                 depName = map.f;
 
                 //Fast path CommonJS standard dependencies.
@@ -46272,7 +46148,7 @@ var requirejs, require, define;
             //deps arg is the module name, and second arg (if passed)
             //is just the relName.
             //Normalize module name, if it contains . or ..
-            return callDep(makeMap(deps, makeRelParts(callback)).f);
+            return callDep(makeMap(deps, callback).f);
         } else if (!deps.splice) {
             //deps is a config object, not an array.
             config = deps;
@@ -47736,7 +47612,7 @@ S2.define('select2/selection/search',[
     var $search = $(
       '<li class="select2-search select2-search--inline">' +
         '<input class="select2-search__field" type="search" tabindex="-1"' +
-        ' autocomplete="off" autocorrect="off" autocapitalize="none"' +
+        ' autocomplete="off" autocorrect="off" autocapitalize="off"' +
         ' spellcheck="false" role="textbox" aria-autocomplete="list" />' +
       '</li>'
     );
@@ -49090,7 +48966,7 @@ S2.define('select2/data/select',[
       }
     }
 
-    if (data.id !== undefined) {
+    if (data.id) {
       option.value = data.id;
     }
 
@@ -49449,10 +49325,7 @@ S2.define('select2/data/tags',[
           }, true)
         );
 
-        var optionText = (option.text || '').toUpperCase();
-        var paramsTerm = (params.term || '').toUpperCase();
-
-        var checkText = optionText === paramsTerm;
+        var checkText = option.text === params.term;
 
         if (checkText || checkChildren) {
           if (child) {
@@ -49790,7 +49663,7 @@ S2.define('select2/dropdown/search',[
     var $search = $(
       '<span class="select2-search select2-search--dropdown">' +
         '<input class="select2-search__field" type="search" tabindex="-1"' +
-        ' autocomplete="off" autocorrect="off" autocapitalize="none"' +
+        ' autocomplete="off" autocorrect="off" autocapitalize="off"' +
         ' spellcheck="false" role="textbox" />' +
       '</span>'
     );
@@ -49843,7 +49716,7 @@ S2.define('select2/dropdown/search',[
     });
 
     container.on('focus', function () {
-      if (!container.isOpen()) {
+      if (container.isOpen()) {
         self.$search.focus();
       }
     });
@@ -51626,9 +51499,9 @@ S2.define('jquery.select2',[
   return select2;
 }));
 
-/*! Select2 4.0.5 | https://github.com/select2/select2/blob/master/LICENSE.md */
+/*! Select2 4.0.3 | https://github.com/select2/select2/blob/master/LICENSE.md */
 
-(function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var e=jQuery.fn.select2.amd;return e.define("select2/i18n/es",[],function(){return{errorLoading:function(){return"No se pudieron cargar los resultados"},inputTooLong:function(e){var t=e.input.length-e.maximum,n="Por favor, elimine "+t+" car";return t==1?n+="ácter":n+="acteres",n},inputTooShort:function(e){var t=e.minimum-e.input.length,n="Por favor, introduzca "+t+" car";return t==1?n+="ácter":n+="acteres",n},loadingMore:function(){return"Cargando más resultados…"},maximumSelected:function(e){var t="Sólo puede seleccionar "+e.maximum+" elemento";return e.maximum!=1&&(t+="s"),t},noResults:function(){return"No se encontraron resultados"},searching:function(){return"Buscando…"}}}),{define:e.define,require:e.require}})();
+(function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var e=jQuery.fn.select2.amd;return e.define("select2/i18n/es",[],function(){return{errorLoading:function(){return"La carga falló"},inputTooLong:function(e){var t=e.input.length-e.maximum,n="Por favor, elimine "+t+" car";return t==1?n+="ácter":n+="acteres",n},inputTooShort:function(e){var t=e.minimum-e.input.length,n="Por favor, introduzca "+t+" car";return t==1?n+="ácter":n+="acteres",n},loadingMore:function(){return"Cargando más resultados…"},maximumSelected:function(e){var t="Sólo puede seleccionar "+e.maximum+" elemento";return e.maximum!=1&&(t+="s"),t},noResults:function(){return"No se encontraron resultados"},searching:function(){return"Buscando…"}}}),{define:e.define,require:e.require}})();
 ;(function($, window, document, undefined) {
 
 	var pluginName = 'stellar',
