@@ -1,70 +1,48 @@
-<section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5">
-	<div class="text-center paragraph-vpadding-both">
+<section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5" data-magellan-destination="innpulsa-stats">
+	<div class="text-center">
 		<h2 class="section-title white-text">Impacto aldea</h2>
 	</div>
-
-
-
-	<div class="innpulsa-slick-stats block-vpadding-top">
+	<div class="innpulsa-slick-stats">
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">67</h3>
-                <p class="stats-numbers-text white-text">Crecimiento en ventas</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">63</h3>
-                <p class="stats-numbers-text white-text">Crecimiento en empleados</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">107%</h3>
-                <p class="stats-numbers-text white-text">Crecimiento en clientes</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">520</h3>
-                <p class="stats-numbers-text white-text">Emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">3 inversión</h3>
-                <h3 class="title-medium stat-number">4 Créditos</h3>
-                <p class="stats-numbers-text white-text">Crecimiento en financiación</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">2361</h3>
+                <h3 class="title-medium stat-number">3.413</h3>
                 <p class="stats-numbers-text white-text">Postulaciones</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">178</h3>
-                <p class="stats-numbers-text white-text">Empresas beneficiadas con llave</p>
+                <h3 class="title-medium stat-number">$12.280</h3>
+                <p class="stats-numbers-text white-text">Millones en llaves destinadas a 399 emprendimientos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">$6.320</h3>
-                <p class="stats-numbers-text white-text">Recursos entregados</p>
+                <h3 class="title-medium stat-number">827</h3>
+                <p class="stats-numbers-text white-text">Acuerdos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">351</h3>
-                <p class="stats-numbers-text white-text">Acuerdos de negociación firmados</p>
+                <h3 class="title-medium stat-number">95</h3>
+                <p class="stats-numbers-text white-text">Empresas</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">$0</h3>
-                <p class="stats-numbers-text white-text">Recursos adjudicados campital semilla</p>
+                <h3 class="title-medium stat-number">60%</h3>
+                <p class="stats-numbers-text white-text">Crecimiento en ventas</p>
+            </div>
+        </div>
+        <div class="wrap-img-slider">
+            <div class="stats-item text-center">
+                <h3 class="title-medium stat-number">42</h3>
+                <p class="stats-numbers-text white-text">Crecimiento en empleados</p>
+            </div>
+        </div>
+        <div class="wrap-img-slider">
+            <div class="stats-item text-center">
+                <h3 class="title-medium stat-number">47%</h3>
+                <p class="stats-numbers-text white-text">Crecimiento en clientes</p>
             </div>
         </div>
     </div>
@@ -74,11 +52,12 @@
 		<div class="row ">
 			<div class="small-7 columns">
 				<div id="innpulsa-colombia-map" class="innpulsa-colombia-map-box">
+					{{-- map render --}}
 				</div>
 			</div>
 			<div class="small-5 columns">
 				<div id="map-content-box" class="map-content-box">
-					{{-- Render department info template --}}
+					{{-- department info render --}}
 				</div>
 			</div>
 		</div>
@@ -87,7 +66,7 @@
 	{{-- javascript template --}}
 	<script type="text/template" id="department-map-tpl">
 
-		<ul class="inline-list-grid align-center">
+		<ul class="inline-list-grid align-center region-list">
 			<li class="has-image">
 				<i class="mdi mdi-map-marker region-map-marker"></i>
 			</li>

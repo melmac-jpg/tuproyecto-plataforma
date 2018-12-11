@@ -72,7 +72,7 @@
 						</li>
 						<li>
 							<h6 class="innpulsa-benefits-item-title">EVENTOS</h6>
-							<p class="innpulsa-benefits-item-text text-paragraph-normal">Participación en actividades relevantes del ecosistema emprendedor</p>
+							<p class="innpulsa-benefits-item-text text-paragraph-normal">Participación en actividades relevantes del ecosistema emprendedor.</p>
 						</li>
 					</ul>
 				</li>

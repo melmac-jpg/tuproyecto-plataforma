@@ -26,7 +26,9 @@
                                     <img class="step-image" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/banner/step-1.svg" alt="paso A">
                                 </li>
                                 <li class="step-text text-left">
-                                   Revisa los términos y condiciones
+                                	<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/adenda-aldea-2018.pdf" target="_blank" download>
+                                   		Revisa los términos y condiciones
+                                   	</a>
                                 </li>
                             </ul>
                         </div>
@@ -57,7 +59,7 @@
 
                         <div class="small-12 columns">
                             <div class="text-center">
-                                <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">POSTÚLATE</a>
+                                <a class="button xlarge signin-button" href="register">POSTÚLATE</a>
                             </div>
                         </div>
                     </div>

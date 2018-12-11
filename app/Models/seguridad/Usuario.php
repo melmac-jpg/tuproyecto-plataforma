@@ -481,7 +481,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$person->save();
 
 			// User institution
-			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+            UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
 			// Return
 			return $user;

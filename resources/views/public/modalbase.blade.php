@@ -139,7 +139,7 @@
 {{-- terms policy templates  --}}
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">
-		<span class="gray-dark-text text-sm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
+		<span class="gray-dark-text text-sm"><strong>Al registrarse en esta plataforma, aceptas nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} y {!! link_to_route('privacidad', 'política de datos', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.<strong></span>
 	</p>
 </script>
 

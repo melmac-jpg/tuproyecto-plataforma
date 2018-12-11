@@ -59,31 +59,31 @@
                 <div class="tabs-content slick-content">
                     <section class="content active" id="panel2-3">
                         <div class="requirements-content text-center">
-                            <h2 class="requirements-title">Diferencial en el mercado:</h2>
+                            <h2 class="requirements-title">Diferencial en el mercado</h2>
                             <p class="requirements-content-text black-text">Tienen productos y/o servicios que solucionan problemas desatendidos, latentes o insatisfechos y configuran nuevas formas de generar valor. Se caracterizan por superar paradigmas usuales, romper fronteras, transformar industrias, logrando generar riqueza y desarrollo económico.</p>
                         </div>
                     </section>
                     <section class="content" id="panel2-4">
                         <div class="requirements-content text-center">
-                            <h2 class="requirements-title">Equipo de trabajo:</h2>
-                            <p class="requirements-content-text black-text">cuentan con mínimo 2 personas que lideran y dirigen la consolidación y crecimiento de la compañía, que se arriesgan y ambicionan crecer aceleradamente.</p>
+                            <h2 class="requirements-title">Equipo de trabajo</h2>
+                            <p class="requirements-content-text black-text">Cuentan con mínimo 2 personas que lideran y dirigen la consolidación y crecimiento de la compañía, que se arriesgan y ambicionan crecer aceleradamente.</p>
                         </div>
                     </section>
                     <section class="content" id="panel2-5">
                         <div class="requirements-content text-center">
-                            <h2 class="requirements-title">Potencial de escala:</h2>
-                            <p class="requirements-content-text black-text">proyectan sus soluciones en otras regiones o latitudes nacionales e internacionales y entienden que necesitan capacidades para poder replicarse.</p>
+                            <h2 class="requirements-title">Potencial de escala</h2>
+                            <p class="requirements-content-text black-text">Proyectan sus soluciones en otras regiones o latitudes nacionales e internacionales y entienden que necesitan capacidades para poder replicarse.</p>
                         </div>
                     </section>
                     <section class="content" id="panel2-6">
                         <div class="requirements-content text-center">
-                            <h2 class="requirements-title">Validación de mercado/ventas:</h2>
-                            <p class="requirements-content-text black-text">tiene un prototipo validado o ya cuentan con frecuencia en ventas, a estos se les clasifica dentro de innovadores dado que ventas es un indicador de éxito y la innovación está asociada al éxito en el mercado.</p>
+                            <h2 class="requirements-title">Validación de mercado/ventas</h2>
+                            <p class="requirements-content-text black-text">Tiene un prototipo validado o ya cuentan con frecuencia en ventas, a estos se les clasifica dentro de innovadores dado que ventas es un indicador de éxito y la innovación está asociada al éxito en el mercado.</p>
                         </div>
                     </section>
                     <section class="content" id="panel2-7">
                         <div class="requirements-content text-center">
-                           <h2 class="requirements-title">(Falta título):</h2>
+                           <h2 class="requirements-title">TIEMPO DE OPERACIÓN</h2>
                             <p class="requirements-content-text black-text">Cuentan con menos de 7 años de operación comercial, es decir están enmarcado de cero a siete años (0-7) en ventas.</p>
                         </div>
                     </section>

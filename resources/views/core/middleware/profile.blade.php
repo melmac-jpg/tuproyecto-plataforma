@@ -117,31 +117,32 @@
 								<label class="active" for="movil_usuario">Celular</label>
 							</div>
 						</div>
+                        
+                        @if($institution->datos_complementarios)
+                            <div class="row">
+                                <div class="small-12 columns input-field">
+                                    <select name="codigo_nivel_educacion" id="codigo_nivel_educacion" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
+                                        <option value="" disabled selected>Seleccione</option>
+                                        @foreach( App\NivelEducacion::getLevels() as $level)
+                                            <option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="codigo_nivel_educacion">Nivel educación</label>
+                                </div>
+                            </div>
 
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="codigo_nivel_educacion" id="codigo_nivel_educacion" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
-									<option value="" disabled selected>Seleccione</option>
-									@foreach( App\NivelEducacion::getLevels() as $level)
-										<option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
-									@endforeach
-								</select>
-								<label for="codigo_nivel_educacion">Nivel educación</label>
-							</div>
-						</div>
+                            <div id="step-profile-professions">
+                                {{-- Render template id="professions-profile-tpl" --}}
+                            </div>
 
-
-						<div id="step-profile-professions">
-							{{-- Render template id="professions-profile-tpl" --}}
-						</div>
-
-						<div class="row">
-							<div class="tablet-12 columns input-field">
-								<select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_ocupacion_persona) !== 'undefined' ? codigo_ocupacion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
-								</select>
-								<label for="codigo_ocupacion_persona">Ocupación</label>
-							</div>
-						</div>
+                            <div class="row">
+                                <div class="tablet-12 columns input-field">
+                                    <select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_ocupacion_persona) !== 'undefined' ? codigo_ocupacion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                                    </select>
+                                    <label for="codigo_ocupacion_persona">Ocupación</label>
+                                </div>
+                            </div>
+                        @endif
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
 					</div>
@@ -172,7 +173,8 @@
 
 	{{-- Identification template --}}
 	<script type="text/template" id="identification-user-tpl">
-		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
-		<label for="identificacion_usuario">Número de identificación</label>
+		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" pattern=".{4,}" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
+        <label for="identificacion_usuario">Número de identificación</label>
+        <small class="error">¡Mínimo 4 caracteres!</small>
 	</script>
 @stop
