@@ -751,9 +751,9 @@
 						                       		<span class="event-date-day">
 														{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
 													</span>
-													<span class="event-date-day">-
+													<span class="event-date-day">
 														@if(isset($event->fecha_fin_evento) && !is_null($event->fecha_fin_evento) && $event->fecha_fin_evento != $event->fecha_evento && $event->fecha_fin_evento != '')
-															{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
+															- {{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
 														@endif
 													</span>
 													<br>
@@ -831,7 +831,7 @@
                     </div>
                 </div>
             </section>
-            {{-- copo partners --}}
+            {{-- dinamiza partners --}}
 			@if(isset($partners) && count($partners) > 0)
             <section id="dinamiza-partners" class="block-vpadding-both section-land">
                 <div class="partners-container">
