@@ -801,7 +801,7 @@
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">550</h3>
-                                <p class="stat-text">emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
+                                <p class="stat-text">Emprendedores promovidos y visibilizados en Plataformas de Comercio Colaborativo</p>
                             </div>
                         </div>
                         <div class="wrap-img-slider">
@@ -825,7 +825,7 @@
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">11,1%</h3>
-                                <p class="stat-text">tasa de desempleo en Cali con una disminución del 0,8% en comparación con el trimestre agosto-octubre de 2017</p>
+                                <p class="stat-text">Tasa de desempleo en Cali con una disminución del 0,8% en comparación con el trimestre agosto-octubre de 2017</p>
                             </div>
                         </div>
                     </div>
