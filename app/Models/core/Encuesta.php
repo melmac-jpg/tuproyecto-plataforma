@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
 
 class Encuesta extends Model {
 	/**
@@ -387,6 +387,10 @@ class Encuesta extends Model {
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
 			Terpel::challenge($user, $userSurvey);
+        }
+        
+        if(in_array($this->codigo_encuesta, [Dinamiza::$challenge])) {
+			Dinamiza::challenge($user, $userSurvey);
 		}
    	}
 

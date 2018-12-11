@@ -825,7 +825,7 @@
                         <div class="wrap-img-slider">
                             <div class="stats-item text-center">
                                 <h3 class="title-medium stat-number">11,1%</h3>
-                                <p class="stat-text">tasa de desempleo en Cali con una dismunusión del 0,8% en comparación con el trimestre agosto-octubre de 2017</p>
+                                <p class="stat-text">tasa de desempleo en Cali con una disminución del 0,8% en comparación con el trimestre agosto-octubre de 2017</p>
                             </div>
                         </div>
                     </div>
