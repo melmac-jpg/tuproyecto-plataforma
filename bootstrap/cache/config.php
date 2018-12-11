@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
+    'key' => 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -66,9 +66,8 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      37 => 'Laravel\\Cashier\\CashierServiceProvider',
-      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -161,7 +160,7 @@
     'version' => 'latest',
     'ua_append' => 
     array (
-      0 => 'L5MOD/3.1.0',
+      0 => 'L5MOD/3.3.1',
     ),
     'credentials' => 
     array (
@@ -194,7 +193,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'redis',
+    'default' => 'array',
     'stores' => 
     array (
       'apc' => 
@@ -417,7 +416,7 @@
   ),
   'mail' => 
   array (
-    'driver' => 'log',
+    'driver' => 'smtp',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 

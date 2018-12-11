@@ -1,4 +1,16 @@
 <?php return array (
+  'laravelcollective/html' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Collective\\Html\\HtmlServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
+    ),
+  ),
   'intervention/image' => 
   array (
     'providers' => 
@@ -19,36 +31,6 @@
     'aliases' => 
     array (
       'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
-    ),
-  ),
-  'laravelcollective/html' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
-    ),
-  ),
-  'nesbot/carbon' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Carbon\\Laravel\\ServiceProvider',
-    ),
-  ),
-  'aws/aws-sdk-php-laravel' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Aws\\Laravel\\AwsServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'AWS' => 'Aws\\Laravel\\AwsFacade',
     ),
   ),
   'barryvdh/laravel-dompdf' => 
@@ -87,12 +69,22 @@
       0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     ),
   ),
-  'jenssegers/mongodb' => 
+  'nesbot/carbon' => 
   array (
     'providers' => 
     array (
-      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
+      0 => 'Carbon\\Laravel\\ServiceProvider',
+    ),
+  ),
+  'aws/aws-sdk-php-laravel' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Aws\\Laravel\\AwsServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'AWS' => 'Aws\\Laravel\\AwsFacade',
     ),
   ),
 );
