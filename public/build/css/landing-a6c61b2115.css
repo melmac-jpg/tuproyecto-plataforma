@@ -49525,7 +49525,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49535,7 +49535,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49545,7 +49545,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49555,7 +49555,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54258,7 +54258,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -63995,15 +63995,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       width: 100%; }
       /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .top-bar-section .innpulsa-inst-logo {
-        width: 170px;
         display: none; }
         @media only screen and (min-width: 61.3125em) {
           /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .top-bar-section .innpulsa-inst-logo {
-            display: inline-block; } }
-        /* line 59, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+            display: table-cell; } }
+        /* line 58, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .top-bar-section .innpulsa-inst-logo > a {
-          display: inline-block; }
+          display: inline-block;
+          width: 170px; }
           @media only screen and (max-width: 1300px) {
             /* line 63, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .top-bar-section .innpulsa-inst-logo > a > img {
@@ -65093,7 +65093,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .stats-item {
     padding: 1.25rem 0.3125rem;
     background-color: #EE3A43;
-    margin: 1.25rem; }
+    margin: 1.25rem 0.625rem; }
     /* line 43, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .stats-item .stat-number {
       font-size: 2rem;
@@ -66656,15 +66656,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       width: 100%; }
       /* line 37, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo {
-        width: 170px;
         display: none; }
         @media only screen and (min-width: 61.3125em) {
           /* line 37, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo {
-            display: inline-block; } }
-        /* line 45, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            display: table-cell; } }
+        /* line 44, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo > a {
-          display: inline-block; }
+          display: inline-block;
+          width: 170px; }
           @media only screen and (max-width: 1300px) {
             /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo > a > img {
@@ -70818,8 +70818,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
 #wrapper-land.wrapper-dinamiza #dinamiza-slider {
   height: 100%;
-  position: relative; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  position: relative;
+  background-color: #001C3D; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
     margin: 0 auto;
     padding-bottom: 3.75rem;
@@ -70831,21 +70832,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     margin-left: -300px;
     width: 600px; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
         margin-bottom: 0;
         margin-left: -170px;
         width: 340px;
         top: 120px; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-      /* line 6, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
         margin-bottom: 0;
         width: 500px;
         margin-left: -250px;
         left: 50%;
         top: 130px; } }
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo:after {
       position: absolute;
       content: '';
@@ -70855,7 +70856,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       left: 50%;
       margin-left: -20px;
       background-color: #FFFFFF; }
-  /* line 44, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 45, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button {
     position: absolute;
     border: 0;
@@ -70879,14 +70880,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     margin-left: -147px;
     bottom: 20%; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 44, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 45, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button {
         font-size: 1rem;
         margin-left: -133px; } }
-    /* line 74, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 75, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button:hover {
       color: #FFFFFF; }
-  /* line 79, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img {
     height: 100%;
     width: auto;
@@ -70899,47 +70900,47 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -ms-transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%); }
-  /* line 92, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 93, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza {
     height: 100%;
     margin: 0; }
-    /* line 96, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list {
       height: 100%; }
-      /* line 99, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 100, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list .slick-track {
         height: 100%; }
-    /* line 104, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 105, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .wrap-img-slider {
       height: 100%; }
-    /* line 108, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 109, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content {
       position: absolute;
       top: 60px;
       width: 100%;
       height: 100%; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 115, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 116, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:before {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           top: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-top.png"); }
-        /* line 123, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 124, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:after {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           bottom: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-bottom.png"); } }
-      /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 133, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content > .row {
         height: 100%; }
-      /* line 136, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 137, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
         margin-top: -5rem; }
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
           color: #FFFFFF;
           text-align: center;
@@ -70951,46 +70952,46 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding-bottom: 2.8125rem;
           letter-spacing: 3px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 1.875rem;
               line-height: 1.1;
               margin-bottom: 0.875rem;
               letter-spacing: 1px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 2.5rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 139, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 3rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
-    /* line 178, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 179, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
       bottom: 60px; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 178, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 179, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
           bottom: 13%; } }
-      /* line 185, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 186, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li {
         width: 8px;
         height: 8px;
         margin: 0 0.4375rem; }
-        /* line 190, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 191, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button {
           border-radius: 5px;
           background-color: rgba(255, 255, 255, 0.3);
           width: 6px;
           height: 6px; }
-          /* line 197, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          /* line 198, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
           #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button:before {
             content: none; }
-        /* line 203, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 204, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li.slick-active button {
           background-color: #FFFFFF;
           border: 0;

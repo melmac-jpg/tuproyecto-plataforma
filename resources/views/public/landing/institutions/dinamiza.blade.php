@@ -329,7 +329,7 @@
                             </div>
                             <div class="row">
                                 <div class="small-12 columns">
-                                    <h3 class="activate-title white-text paragraph-vpadding-both">Beneficios para nuestros usuarios y aliados de nuestra herramienta <span>Sistema Municipal de Empleo</span></h3>
+                                    <h3 class="activate-title white-text paragraph-vpadding-both">Beneficios para nuestros usuarios y aliados del <span>Sistema Municipal de Empleo</span>.</h3>
                                 </div>
                                 <div class="small-6 columns">
                                     <ul class="inline-list-grid valign-top activate-content-section">
@@ -433,7 +433,7 @@
 
                             <div class="row">
                                 <div class="small-12 columns">
-                                    <h3 class="activate-title white-text paragraph-vpadding-bottom">Beneficios  para nuestros usuarios y aliados de nuestra herramienta <span>Sistema de Desarrollo Empresarial</span></h3>
+                                    <h3 class="activate-title white-text paragraph-vpadding-bottom">Beneficios para nuestros usuarios y aliados del <span>Sistema de Desarrollo Empresarial</span>.</h3>
                                 </div>
                                 <div class="small-6 columns">
                                     <ul class="inline-list-grid valign-top activate-content-section">
@@ -545,7 +545,7 @@
                             </div>
                             <div class="row">
                                 <div class="small-12 columns">
-                                    <h3 class="activate-title white-text paragraph-vpadding-bottom">Beneficios para nuestros usuarios y aliados de nuestra herramienta <span>Sistema de Desarrollo Empresarial</span></h3>
+                                    <h3 class="activate-title white-text paragraph-vpadding-bottom"> Beneficios para nuestra comunidad y empresario/emprendedor del <span>Mercatón Web</span>.</h3>
                                 </div>
                                 <div class="small-6 columns">
                                     <ul class="inline-list-grid valign-top activate-content-section">
@@ -668,7 +668,7 @@
 						                        <p class="text-paragraph-normal">{{ $program->resumen_convocatoria }}</p>
 
 						                        <i class="mdi mdi-16 circle-outline icon-circle mdi-account participantes-icon"></i>
-                                				<span>3 participantes</span>
+                                				<span>{{ $program->contador_inscritos }} participantes</span>
 
 						                    </div>
 						                </div>
@@ -750,6 +750,8 @@
 						                       <p class="event-date-place">
 						                       		<span class="event-date-day">
 														{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
+													</span>
+													<span class="event-date-day">-
 														@if(isset($event->fecha_fin_evento) && !is_null($event->fecha_fin_evento) && $event->fecha_fin_evento != $event->fecha_evento && $event->fecha_fin_evento != '')
 															{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
 														@endif

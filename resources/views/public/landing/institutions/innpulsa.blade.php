@@ -73,6 +73,7 @@
 								</a>
 							</li>
 						</ul>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/mintic-logo.png" alt="Mintic logo">
 					</div>
 				</div>
 			</div>
