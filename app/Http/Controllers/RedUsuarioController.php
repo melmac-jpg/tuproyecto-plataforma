@@ -185,12 +185,12 @@ class RedUsuarioController extends Controller {
 	{
 		try{
   			// Decrypt src-params
-			list($seg_usuario) = TuProyecto::decryptSrcParams(Input::get('seg'));
+			list($seg_usuario) = TuProyecto::decryptSrcParams($request->seg);
 			if(!$seg_usuario || !is_numeric($seg_usuario)) {
 				abort(403);
 			}
-
-			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
+            
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($request->u);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				abort(403);
 			}
@@ -210,7 +210,7 @@ class RedUsuarioController extends Controller {
 			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'basico']);
 
 		}catch(\Exception $e){
-    		Log::error($e->getMessage());
+    		Log::error($e);
     		return Redirect::route('home');
 		}
 	}
