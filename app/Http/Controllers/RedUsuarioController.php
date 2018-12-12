@@ -184,7 +184,6 @@ class RedUsuarioController extends Controller {
 	public function confirm(Request $request)
 	{
 		try{
-            dd($request->all());
   			// Decrypt src-params
 			list($seg_usuario) = TuProyecto::decryptSrcParams(Input::get('seg'));
 			if(!$seg_usuario || !is_numeric($seg_usuario)) {
