@@ -610,7 +610,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$data['_subject'] = trans('app.confirm.mail.subject');
 		$data['_to'] = $this->correo_electronico;
-		$data['_url_action'] = URL::route('usuario.confirmacion', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
+		$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
 
 		SendEmail::notification($data);
    	}
