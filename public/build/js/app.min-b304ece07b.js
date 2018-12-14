@@ -38299,7 +38299,14 @@ app || (app = {});
 				this.marketplacePromotionsListView.undelegateEvents();
 			}
 
-			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView( {collection: this.marketplacePromotionsList} );
+			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView({
+                collection: this.marketplacePromotionsList,
+                parameters: {
+                    dataFilter: {
+                        view: true
+                    }
+                }
+            });
 
 			if( this.marketplacePromotionsListView.$el.length ) {
 				this.marketplacePromotionsListView.render();
@@ -38692,6 +38699,9 @@ app || (app = {});
             'change .editable #edit-gallery-product': 'onEditGallery',
             'click #product-offer': 'onOffer'
         },
+        // parameters: {
+        //     params: {}
+        // },
 
         /**
         * Constructor Method
@@ -38953,6 +38963,9 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
+
+            // console.log('params: ', this.paremeters.params);
+            
 
             if(this.model.get('manejo_unidades')) {
                 queries.quantity = data.unidades;
@@ -55831,7 +55844,7 @@ app || (app = {});
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
             'marketplace/:tab/entregables/:purchase': 'getDeliverablesAgreement',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getMarketPlaceProduct',
+            'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
@@ -56550,8 +56563,10 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product) {
-
-            var _this = this;
+            // var queries = {};
+            // if(!_.isNull(queryString)){
+            //     queries = this.parseQueryString(queryString);
+            // }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -56562,7 +56577,9 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+                model: this.marketPlaceModel
+            });
             this.marketPlaceModel.fetch();
         },
 

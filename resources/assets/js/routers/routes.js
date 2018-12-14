@@ -52,7 +52,7 @@ app || (app = {});
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
             'marketplace/:tab/entregables/:purchase': 'getDeliverablesAgreement',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getMarketPlaceProduct',
+            'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
@@ -771,8 +771,10 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product) {
-
-            var _this = this;
+            // var queries = {};
+            // if(!_.isNull(queryString)){
+            //     queries = this.parseQueryString(queryString);
+            // }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -783,7 +785,9 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+                model: this.marketPlaceModel
+            });
             this.marketPlaceModel.fetch();
         },
 

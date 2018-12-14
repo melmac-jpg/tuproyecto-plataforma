@@ -15,5 +15,21 @@ class DetallePromocion extends Model
 
 	protected $primaryKey = 'codigo_detalle_promocion';
 
-	public $timestamps = false;
+    public $timestamps = false;
+    
+    public static function detailPromotionByProduct(array $filters = [])
+    {
+        $query = DetallePromocion::query();
+        $query->join('core.promocion', function($join) use($filters){
+            $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
+                ->where('promocion.fecha_fin_promocion', '>=', date("Y-m-d"))
+                ->where('detalle_promocion.codigo_producto', '=', $filters['codigo_producto']);
+        });
+
+        if(isset($filters['codigo_promocion']) && !empty($filters['codigo_promocion'])){
+            $query->where('promocion.codigo_promocion', '<>', $filters['codigo_promocion']);
+        }
+
+        return $query->first();
+    }
 }

@@ -583,12 +583,12 @@
 			<div class="item-wrap-list radius">
 				<div class="top-item-list no-border">
 					<% if(promo){ %>
-						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) %>" title="<%- nombre_producto %>">
 					<% }else{ %>
 						<a href="<%- Route.route('marketplace.index', {user: codigo_usuario}) %>">
 					<% } %>
-							<img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
-						</a>
+                        <img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
+                    </a>
 				</div>
 			</div>
 		</div>

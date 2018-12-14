@@ -27,6 +27,9 @@ app || (app = {});
             'change .editable #edit-gallery-product': 'onEditGallery',
             'click #product-offer': 'onOffer'
         },
+        // parameters: {
+        //     params: {}
+        // },
 
         /**
         * Constructor Method
@@ -288,6 +291,9 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
+
+            // console.log('params: ', this.paremeters.params);
+            
 
             if(this.model.get('manejo_unidades')) {
                 queries.quantity = data.unidades;
