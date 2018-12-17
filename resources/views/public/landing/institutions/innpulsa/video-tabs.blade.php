@@ -1,7 +1,6 @@
 <section id="innpulsa-video-tabs">
     <figure class="banner-video">
         <div class="wrap-img-banner">
-
             <video loop muted autoplay poster="img/videoframe.jpg" class="fullscreen-bg__video">
                 <source src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/videos/landing/web_default.webm" type="video/webm">
                 <source src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/videos/landing/web_default.mp4" type="video/mp4">

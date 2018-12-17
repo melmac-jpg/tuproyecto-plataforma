@@ -2,6 +2,7 @@
 	#dinamiza-slider {
 		height: 100%;
 		position: relative;
+    background-color: #001C3D;
 
 		.dinamiza-logo {
 			margin: 0 auto;
@@ -50,22 +51,22 @@
 			@include filter-gradient($dinamiza-light-blue-color, $dinamiza-dark-blue-color, vertical);
 			@include background-image(linear-gradient(top, rgba($dinamiza-light-blue-color,1) 0%,rgba($dinamiza-dark-blue-color,1) 100%));
 			@include border-radius(8px);
-			
+
 			padding: rem-calc(20 90);
 			font-size: rem-calc(21);
 			left: 50%;
 			margin-left: -147px;
-			
+
 
 			bottom: 20%;
 
 
-			
+
 			@media #{$mobile-only}, #{$small-only} {
 				font-size: rem-calc(16);
 				margin-left: -133px;
 			}
-			
+
 
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 

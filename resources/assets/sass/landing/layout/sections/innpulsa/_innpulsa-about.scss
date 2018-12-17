@@ -3,7 +3,7 @@
 
 		.about-tabs-header {
 			background-color: $innpulsa-dark-blue-color;
-			padding-top: rem-calc(80 0 110);
+			padding-top: rem-calc(80);
 
 			@media #{$mobile-only}, #{$small-only} {
 				padding-top: rem-calc(30);
@@ -46,11 +46,7 @@
 
 		.about-tabs-wrapper {
 			background-color: $innpulsa-dark-blue-color;
-			padding-top: rem-calc(80);
-
-			@media #{$mobile-only}, #{$small-only} {
-				padding-top: rem-calc(30);
-			}
+			padding-top: rem-calc(30);
 
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 				padding-top: rem-calc(50);

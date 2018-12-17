@@ -48,8 +48,9 @@
     44 => 'Aws\\Laravel\\AwsServiceProvider',
     45 => 'Zizaco\\Entrust\\EntrustServiceProvider',
     46 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    47 => 'Laravel\\Cashier\\CashierServiceProvider',
-    48 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    47 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    48 => 'Laravel\\Cashier\\CashierServiceProvider',
+    49 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'eager' => 
   array (
@@ -80,8 +81,9 @@
     24 => 'Lord\\Laroute\\LarouteServiceProvider',
     25 => 'Zizaco\\Entrust\\EntrustServiceProvider',
     26 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    27 => 'Laravel\\Cashier\\CashierServiceProvider',
-    28 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    27 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    28 => 'Laravel\\Cashier\\CashierServiceProvider',
+    29 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
   ),
   'deferred' => 
   array (

@@ -112,27 +112,33 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
-	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
 	Route::patch('socialnetworks/{usuario}', ['as' => 'socialnetworks', 'uses' => 'UsuarioController@socialNetworks']);
-
 	Route::get('auth', ['as' => 'auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 	Route::get('usernameavailable', ['as' => 'usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
-	Route::get('confirmacion/{email}', ['as' => 'confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 
 	/*
 	| Prefix Verify email user
 	*/
 	Route::get('valid', ['as' => 'valid.email', 'uses' => 'UsuarioController@verifyEmail']);
 
+    /*
+	| Prefix RedUsuario
+	*/
+	Route::group(['prefix' => 'redusuario', 'as' => 'redusuario.'], function()
+	{
+        Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'RedUsuarioController@confirm']);
+    });
+    Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
+
 	/*
 	| Prefix Confirmar Email
 	*/
 	Route::group(['prefix' => 'confirmacion', 'as' => 'confirmacion.'], function()
 	{
-		Route::get('confirmar', ['as' => 'confirmar', 'uses' => 'RedUsuarioController@confirm']);
+        Route::get('{email}', ['as' => 'confirmar', 'uses' => 'UsuarioController@confirmAccount']);
 		Route::post('correo', ['as' => 'email', 'uses' => 'UsuarioController@sendMailConfirmation']);
 	});
 
