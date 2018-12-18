@@ -1262,7 +1262,7 @@
 									<span class="gray-dark-text text-sm"><%- id %></span>
 								</li>
 								<li>
-									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.seller') }}</label>
+									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.purchaser') }}</label>
 									<div class="card-user-info">
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">

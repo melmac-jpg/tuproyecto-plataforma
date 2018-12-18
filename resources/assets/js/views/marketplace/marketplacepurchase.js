@@ -62,11 +62,12 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                 window.initComponent.spinnerTrigger();
 
                 // validate product quantity
-                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+                this.$fldQuantity.sspinner('option', 'max', this.model.get('cantidad_producto') );
 
                 // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
                 //     this.$fldQuantity.spinner('option', 'disabled', true );
@@ -116,8 +117,16 @@ app || (app = {});
                     return function () {
                         if(!_.isUndefined(re.success)) {
 	                        if( re.success ){
+                                var data = {
+                                    shipping: re.codigo_compra
+                                };
+
+                                if(!_.isEmpty(re.promotion_code)){
+                                    data.promotion_code = re.promotion_code
+                                }
+
 	                            // rediret continue purchase shipping
-                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', {shipping: re.codigo_compra} )) );
+                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', data )) );
                                 return;
 	                        }
 	                   		window.Misc.showAlertBox( conf );
@@ -135,6 +144,10 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
+
+            if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
+                data.promotion_code = this.parameters.dataFilter['promotion_code'];
+            }
 
             this.purchaseModel.save( data, {wait:true} );
         },

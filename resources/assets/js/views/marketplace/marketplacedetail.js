@@ -27,15 +27,20 @@ app || (app = {});
             'change .editable #edit-gallery-product': 'onEditGallery',
             'click #product-offer': 'onOffer'
         },
-        // parameters: {
-        //     params: {}
-        // },
+        parameters: {
+            params: {}
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+
+            // extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
             //Init Attribute
             this.discussionList = new app.DiscussionList();
@@ -291,9 +296,10 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
-
-            // console.log('params: ', this.paremeters.params);
-            
+        
+            if(!_.isEmpty(this.parameters.params)){
+                _.extend(queries, this.parameters.params);
+            }
 
             if(this.model.get('manejo_unidades')) {
                 queries.quantity = data.unidades;

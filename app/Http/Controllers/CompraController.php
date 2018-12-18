@@ -122,11 +122,19 @@ class CompraController extends Controller
 					$purchase->fecha_compra = date('Y-m-d');
 					$purchase->hora_compra = date('H:i:s');
 					$purchase->codigo_institucion = RegistroSesion::getInstitution();
-					$purchase->save();
+                    $purchase->save();
+                    
+                    $response = new \stdClass();
+                    $response->codigo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
+                    $response->success = true;
+
+                    if($request->has('promotion_code') && !empty($request->promotion_code)){
+                        $response->promotion_code = $request->promotion_code;
+                    }
 
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
+					return response()->json( $response );
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());

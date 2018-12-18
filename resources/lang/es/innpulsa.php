@@ -39,6 +39,7 @@ return [
 	'marketplace' => [
 		'products' => 'Mis Servicios',
 		'seller' => 'Asesor',
+        'purchaser' => 'Comprador',
 
 		'product' => [
 			'abstract' => 'Descripción del servicio'

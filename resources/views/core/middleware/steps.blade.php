@@ -6,7 +6,7 @@
 		<div class="mobile-12 columns">
 			<div class="card">
 			    <div class="card-content registration-user-header white-bg">
-			      <h3 class="registration-process-title">Crea tu perfil en cuatro pasos</h3>
+			      <h3 class="registration-process-title">Crea tu perfil en {{ App\RegistroSesion::institution()->pasos_complementarios_registro ? 'cuatro' : 'dos' }} pasos</h3>
 			    </div>
 			    <div class="card-tabs registration-process-menu">
 			      <ul class="tabs tabs-fixed-width" data-tab>

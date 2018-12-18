@@ -136,7 +136,6 @@ class ConfirmarCompraController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-
 		if (!$request->ajax()) {
 
 			// Decrypt src-params

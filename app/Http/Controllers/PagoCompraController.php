@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Log, Auth;
 
-use App\Producto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion;
+use App\Producto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion, App\Promocion;
 
 class PagoCompraController extends Controller
 {
@@ -113,6 +113,15 @@ class PagoCompraController extends Controller
         $data['purchase'] = $purchase;
         $data['product'] = $product;
 
+        if($request->has('promotion_code') && !empty($request->promotion_code)){
+            $promotion = Promocion::find($request->promotion_code);
+            if(!$promotion instanceof Promocion) {
+                abort(404);
+            }
+            
+            $data['promotion_code'] = $request->promotion_code;
+        }
+
         return view('public/marketplace/purchase/purchase')->with($data);
     }
 
@@ -164,7 +173,16 @@ class PagoCompraController extends Controller
                 if($request->has('payment')) {
                     $request->session()->put("payment_$purchase->codigo_compra", $request->get('payment'));
                 }
-                return redirect()->route('marketplace.compras.confirm.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
+
+                $data = [
+                    'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])
+                ];
+
+                if($request->has('promotion_code') && !empty($request->promotion_code)){
+                    $data['promotion_code'] = $request->promotion_code;
+                }
+
+                return redirect()->route('marketplace.compras.confirm.edit', $data);
             }catch(\Exception $e){
                 Log::error($e->getMessage());
                 abort(500);

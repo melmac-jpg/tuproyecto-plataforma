@@ -36,7 +36,7 @@ app || (app = {});
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'blog(/)(?*queryString)': 'getBlogMain',
-            'marketplace/compras/payment/:payment/edit': 'getPayment',
+            'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/compras': 'getMarketPlaceBuyer',
@@ -770,11 +770,12 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getMarketPlaceProduct: function (product) {
-            // var queries = {};
-            // if(!_.isNull(queryString)){
-            //     queries = this.parseQueryString(queryString);
-            // }
+        getMarketPlaceProduct: function (product, queryString) {
+            var queries = {};
+            
+            if(!_.isNull(queryString)){
+                queries = this.parseQueryString(queryString);
+            }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -786,7 +787,10 @@ app || (app = {});
             }
 
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
-                model: this.marketPlaceModel
+                model: this.marketPlaceModel,
+                parameters: {
+                    params: queries
+                }
             });
             this.marketPlaceModel.fetch();
         },
@@ -1310,10 +1314,14 @@ app || (app = {});
         /**
         * Init Main Payment
         */
-        getPayment: function (payment) {
-
+        getPayment: function (payment, queryString) {
             var parameters = { 'purchase': payment };
-            this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
+            
+            if(!_.isNull(queryString)){
+                parameters.promotion_code = queryString;
+            }
+
+            this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters: parameters} );
             this.marketplacePaymentView.render();
         },
 
