@@ -180,7 +180,7 @@ class RedUsuario extends Model
 
 	    $data['_to'] = $user->correo_electronico;
 
-    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
+    	$data['_url_confirm'] = URL::route('usuario.redusuario.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
     	$data['_to_name'] = $user->nombre_usuario;
 
 	   	SendEmail::notification($data);

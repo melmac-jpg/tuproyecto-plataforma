@@ -101,8 +101,8 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', 'acuerdo_producto', 'producto_oferta',
-		 	DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
+		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto',
+		 	DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'producto.contador_like', 'precio_producto', 'producto.codigo_clase_producto', 'nombre_categoria_producto','producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'entity.nombre_usuario as nombre_entidad', 'modalidad_prestacion_servicio', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', DB::raw(sprintf('%s %s', Producto::$raw_product_modality, 'as modalidad_texto')),
 			// Favorite
 			(Auth::check() ?
@@ -336,15 +336,17 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta',
-			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto',
-			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"), 'producto.codigo_clase_producto', 'producto.codigo_iva_producto','valor_iva_producto',
-			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto','valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario',
+			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 
+			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"), 
+			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw(sprintf('%s %s', Producto::$raw_product_modality, 'as modalidad_texto')),
 			// Favorite
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
-			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
+            (Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
+            // ,
+            // (Input::has('promotion_code') ? DB::raw("(SELECT detalle_promocion.porcentaje_descuento_promocion ) AS precio_producto") : 'precio_producto')
 		);
 
 		// Enterprise
@@ -372,7 +374,16 @@ class Producto extends BaseModel {
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+        $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+        // if(Input::has('promotion_code')){
+        //     $query->join('core.detalle_promocion', 'producto.codigo_producto', '=', 'detalle_promocion.codigo_producto');
+    
+        //     $query->join('core.promocion', function($join){
+        //         $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
+        //             ->where('detalle_promocion.codigo_promocion', Input::get('promotion_code'));
+        //     });
+        // }
 
 		if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {

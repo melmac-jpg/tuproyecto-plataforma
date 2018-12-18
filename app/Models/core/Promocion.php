@@ -94,7 +94,11 @@ class Promocion extends Model
 
 		if(isset($filters['type']) && $filters['type'] == 'owner'){
 			$query->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		}
+        }
+
+        if(isset($filters['view']) && !empty($filters['view'])){
+            $query->where('promocion.fecha_fin_promocion', '>=', date("Y-m-d"));
+        }
 
 		// Total entries
 		$total_entries = $query->count();
@@ -121,6 +125,7 @@ class Promocion extends Model
 	{
 		$object = new \stdClass();
 		$object->codigo_promocion = TuProyecto::encryptSrcParams([$promotion->codigo_promocion]);
+		$object->promotion_code = $promotion->codigo_promocion;
 		$object->codigo_estado = $promotion->codigo_estado;
 		$object->fecha_inicio_promocion = $promotion->fecha_inicio_promocion;
 		$object->fecha_fin_promocion = $promotion->fecha_fin_promocion;

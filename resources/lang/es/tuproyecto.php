@@ -148,7 +148,8 @@ return [
 	// Marketplace
 	'marketplace' => [
 		'products' => 'Mis Productos',
-		'seller' => 'Vendedor',
+        'seller' => 'Vendedor',
+        'purchaser' => 'Comprador',
 
 		'product' => [
 			'abstract' => 'Descripción del producto'

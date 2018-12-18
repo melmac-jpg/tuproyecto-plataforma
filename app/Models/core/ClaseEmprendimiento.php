@@ -45,7 +45,8 @@ class ClaseEmprendimiento extends Model {
 		}
 
 		return Cache::rememberForever($cache, function() {
-			$query = ClaseEmprendimiento::query();
+            $query = ClaseEmprendimiento::query();
+            $query->select('clase_emprendimiento_insti.codigo_clase_empre_insti', DB::raw('COALESCE(clase_emprendimiento_insti.nombre_clase_empren_insti, clase_emprendimiento.nombre_clase_emprendimiento) AS class_name'));
 			$query->join('core.clase_emprendimiento_insti', function($join) {
 				$join->on('clase_emprendimiento.codigo_clase_emprendimiento', '=', 'clase_emprendimiento_insti.codigo_clase_emprendimiento')
 					->where('clase_emprendimiento_insti.codigo_institucion', '=', RegistroSesion::getInstitution())

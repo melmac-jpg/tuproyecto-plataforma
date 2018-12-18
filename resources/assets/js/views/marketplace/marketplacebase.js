@@ -288,7 +288,14 @@ app || (app = {});
 				this.marketplacePromotionsListView.undelegateEvents();
 			}
 
-			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView( {collection: this.marketplacePromotionsList} );
+			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView({
+                collection: this.marketplacePromotionsList,
+                parameters: {
+                    dataFilter: {
+                        view: true
+                    }
+                }
+            });
 
 			if( this.marketplacePromotionsListView.$el.length ) {
 				this.marketplacePromotionsListView.render();

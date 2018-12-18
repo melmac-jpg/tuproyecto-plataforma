@@ -20,7 +20,7 @@
 								<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="choice-filter-class" required data-placeholder="Selecciona un tipo" placeholder="Selecciona un tipo">
 									<option value="" selected disabled>Selecciona un tipo</option>
 									@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-										<option value="{{ $value->codigo_clase_empre_insti }}">{{ $value->nombre_clase_emprendimiento }}</option>
+										<option value="{{ $value->codigo_clase_empre_insti }}">{{ $value->class_name }}</option>
 									@endforeach
 								</select>
 								<label>Tipo:</label>

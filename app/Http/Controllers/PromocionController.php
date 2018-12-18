@@ -50,10 +50,10 @@ class PromocionController extends Controller
         if(!Institucion::hasPermission('create-products')) {
             abort(403);
         }
-
+ 
 		// Only create promotions when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
-        	return redirect()->route( 'marketplace.ventas.promocion.create' );
+        	return redirect()->route( 'marketplace.ventas.index' );
 		}
 
 		return view('public/marketplace/main');
@@ -76,7 +76,14 @@ class PromocionController extends Controller
 			$data = $request->all();
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
-				->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+                ->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+
+            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){   
+                $valPromotion = DetallePromocion::detailPromotionByProduct( $request->all() );
+                if($valPromotion instanceof DetallePromocion){
+                    return response()->json(['success' => false, 'errors' => 'Hay una promoción activa para este producto, verifique.']);
+                }
+            }
 
 			$promotion = new Promocion;
 			if ($promotion->isValid($data)) {
@@ -213,7 +220,16 @@ class PromocionController extends Controller
 			}
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
-				->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+                ->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+                
+            $promotionDetail = DetallePromocion::where('codigo_promocion', $promotion->codigo_promocion)->first();
+
+            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){  
+                $valPromotion = DetallePromocion::detailPromotionByProduct( $promotionDetail->toArray() );
+                if($valPromotion instanceof DetallePromocion){
+                    return response()->json(['success' => false, 'errors' => 'Hay una promoción activa para este producto, verifique.']);
+                }
+            }
 
 			if ($promotion->isValid($data)) {
 
@@ -231,7 +247,6 @@ class PromocionController extends Controller
 							throw new \Exception("No se ha encontrado el código: $request->codigo_producto");
 						}
 
-						$promotionDetail = DetallePromocion::where('codigo_promocion', $promotion->codigo_promocion)->first();
 						$promotionDetail->codigo_producto = $request->codigo_producto;
 						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $product->precio_producto;
 						$promotionDetail->porcentaje_descuento_promocion = $request->porcentaje_descuento_promocion;

@@ -583,12 +583,12 @@
 			<div class="item-wrap-list radius">
 				<div class="top-item-list no-border">
 					<% if(promo){ %>
-						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) %>" title="<%- nombre_producto %>">
 					<% }else{ %>
 						<a href="<%- Route.route('marketplace.index', {user: codigo_usuario}) %>">
 					<% } %>
-							<img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
-						</a>
+                        <img src="<%- imagen_promocion %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="">
+                    </a>
 				</div>
 			</div>
 		</div>
@@ -1262,7 +1262,7 @@
 									<span class="gray-dark-text text-sm"><%- id %></span>
 								</li>
 								<li>
-									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.seller') }}</label>
+									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.purchaser') }}</label>
 									<div class="card-user-info">
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">

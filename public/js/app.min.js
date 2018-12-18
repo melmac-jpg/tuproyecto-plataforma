@@ -38299,7 +38299,14 @@ app || (app = {});
 				this.marketplacePromotionsListView.undelegateEvents();
 			}
 
-			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView( {collection: this.marketplacePromotionsList} );
+			this.marketplacePromotionsListView = new app.MarketplacePromotionsListView({
+                collection: this.marketplacePromotionsList,
+                parameters: {
+                    dataFilter: {
+                        view: true
+                    }
+                }
+            });
 
 			if( this.marketplacePromotionsListView.$el.length ) {
 				this.marketplacePromotionsListView.render();
@@ -38692,12 +38699,20 @@ app || (app = {});
             'change .editable #edit-gallery-product': 'onEditGallery',
             'click #product-offer': 'onOffer'
         },
+        parameters: {
+            params: {}
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+
+            // extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
             //Init Attribute
             this.discussionList = new app.DiscussionList();
@@ -38953,6 +38968,10 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
+        
+            if(!_.isEmpty(this.parameters.params)){
+                _.extend(queries, this.parameters.params);
+            }
 
             if(this.model.get('manejo_unidades')) {
                 queries.quantity = data.unidades;
@@ -40153,11 +40172,12 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                 window.initComponent.spinnerTrigger();
 
                 // validate product quantity
-                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+                this.$fldQuantity.sspinner('option', 'max', this.model.get('cantidad_producto') );
 
                 // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
                 //     this.$fldQuantity.spinner('option', 'disabled', true );
@@ -40207,8 +40227,16 @@ app || (app = {});
                     return function () {
                         if(!_.isUndefined(re.success)) {
 	                        if( re.success ){
+                                var data = {
+                                    shipping: re.codigo_compra
+                                };
+
+                                if(!_.isEmpty(re.promotion_code)){
+                                    data.promotion_code = re.promotion_code
+                                }
+
 	                            // rediret continue purchase shipping
-                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', {shipping: re.codigo_compra} )) );
+                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', data )) );
                                 return;
 	                        }
 	                   		window.Misc.showAlertBox( conf );
@@ -40226,6 +40254,10 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
+
+            if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
+                data.promotion_code = this.parameters.dataFilter['promotion_code'];
+            }
 
             this.purchaseModel.save( data, {wait:true} );
         },
@@ -55815,7 +55847,7 @@ app || (app = {});
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'blog(/)(?*queryString)': 'getBlogMain',
-            'marketplace/compras/payment/:payment/edit': 'getPayment',
+            'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/compras': 'getMarketPlaceBuyer',
@@ -55831,7 +55863,7 @@ app || (app = {});
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
             'marketplace/:tab/entregables/:purchase': 'getDeliverablesAgreement',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getMarketPlaceProduct',
+            'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
@@ -56549,9 +56581,12 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getMarketPlaceProduct: function (product) {
-
-            var _this = this;
+        getMarketPlaceProduct: function (product, queryString) {
+            var queries = {};
+            
+            if(!_.isNull(queryString)){
+                queries = this.parseQueryString(queryString);
+            }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -56562,7 +56597,12 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+                model: this.marketPlaceModel,
+                parameters: {
+                    params: queries
+                }
+            });
             this.marketPlaceModel.fetch();
         },
 
@@ -57085,10 +57125,14 @@ app || (app = {});
         /**
         * Init Main Payment
         */
-        getPayment: function (payment) {
-
+        getPayment: function (payment, queryString) {
             var parameters = { 'purchase': payment };
-            this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
+            
+            if(!_.isNull(queryString)){
+                parameters.promotion_code = queryString;
+            }
+
+            this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters: parameters} );
             this.marketplacePaymentView.render();
         },
 
