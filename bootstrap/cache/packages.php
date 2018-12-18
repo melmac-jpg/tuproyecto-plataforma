@@ -1,26 +1,4 @@
 <?php return array (
-  'barryvdh/laravel-dompdf' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'PDF' => 'Barryvdh\\DomPDF\\Facade',
-    ),
-  ),
-  'artisaninweb/laravel-soap' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
-    ),
-  ),
   'intervention/image' => 
   array (
     'providers' => 
@@ -32,22 +10,15 @@
       'Image' => 'Intervention\\Image\\Facades\\Image',
     ),
   ),
-  'laravel/cashier' => 
+  'artisaninweb/laravel-soap' => 
   array (
     'providers' => 
     array (
-      0 => 'Laravel\\Cashier\\CashierServiceProvider',
-    ),
-  ),
-  'laravel/socialite' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+      0 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
-      'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
+      'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
   'laravelcollective/html' => 
@@ -69,11 +40,59 @@
       0 => 'Carbon\\Laravel\\ServiceProvider',
     ),
   ),
+  'aws/aws-sdk-php-laravel' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Aws\\Laravel\\AwsServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'AWS' => 'Aws\\Laravel\\AwsFacade',
+    ),
+  ),
+  'barryvdh/laravel-dompdf' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'PDF' => 'Barryvdh\\DomPDF\\Facade',
+    ),
+  ),
+  'laravel/cashier' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Laravel\\Cashier\\CashierServiceProvider',
+    ),
+  ),
+  'laravel/socialite' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
+    ),
+  ),
   'spatie/laravel-activitylog' => 
   array (
     'providers' => 
     array (
       0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
+    ),
+  ),
+  'jenssegers/mongodb' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     ),
   ),
 );

@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'o8ZoWHjxfACoxDZ35ENf2yIt6B6yjSPz',
+    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -193,7 +193,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'array',
+    'default' => 'redis',
     'stores' => 
     array (
       'apc' => 
