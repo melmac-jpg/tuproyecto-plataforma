@@ -401,7 +401,12 @@
 	@import "landing/layout/sections/sacudete/sacudete-banner";
 	@import "landing/layout/sections/sacudete/sacudete-about";
 	@import "landing/layout/sections/sacudete/sacudete-news-land";
-	@import "landing/layout/sections/sacudete/sacudete-programs-land";
+  @import "landing/layout/sections/sacudete/sacudete-programs-land";
+
+// fundación bolívar
+  @import "landing/layout/sections/bolivar/bolivar-banner";
+	@import "landing/layout/sections/bolivar/bolivar-about";
+
 
 // states
 // -----------------------------
@@ -479,4 +484,7 @@
 	@import "landing/themes/dinamiza/dinamiza-main";
 
 	// sacudete
-	@import "landing/themes/sacudete/sacudete-main";
+  @import "landing/themes/sacudete/sacudete-main";
+
+  // fundación bolívar
+	@import "landing/themes/bolivar/bolivar-main";

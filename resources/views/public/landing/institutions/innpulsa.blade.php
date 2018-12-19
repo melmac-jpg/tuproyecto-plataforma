@@ -16,7 +16,7 @@
         {{-- banner video section --}}
         @include('public.landing.institutions.innpulsa.video-tabs')
 
-		 {{-- banner  --}}
+		 {{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
 

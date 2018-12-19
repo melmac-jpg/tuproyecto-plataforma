@@ -1,0 +1,111 @@
+%bolivar-about {
+  #bolivar-about {
+    background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/about/bolivar-about-bg.png') $white 50% 30%/cover no-repeat;
+
+    padding: rem-calc(80 0);
+
+    @media #{$mobile-only}, #{$small-only} {
+      padding: rem-calc(20 0);
+    }
+
+    @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+      padding: rem-calc(60 0);
+    }
+
+    .about-img-box {
+
+      &.about-img-left {
+        text-align: center;
+
+        @media #{$tablet-up} {
+          text-align: right;
+        }
+      }
+
+      &.about-img-right {
+        text-align: center;
+
+        @media #{$tablet-up} {
+          text-align: left;
+        }
+      }
+
+      .about-img {
+        @media #{$mobile-only}, #{$small-only} {
+          width: 160px;
+          margin-bottom: 30px;
+        }
+
+        @media #{$tablet-only}, #{$medium-only} {
+          width: 300px;
+        }
+
+        @media #{$large-only}, #{$xlarge-only} {
+          width: 400px;
+        }
+      }
+    }
+
+    .about-text-box {
+
+      .about-title {
+        font-size: rem-calc(42);
+        margin-bottom: rem-calc(23);
+        padding-bottom: rem-calc(23);
+        position: relative;
+        color: $charcoal;
+        letter-spacing: 1.6px;
+
+        @media #{$mobile-only}, #{$small-only} {
+          font-size: rem-calc(24);
+        }
+
+        @media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+          font-size: rem-calc(32);
+        }
+      }
+
+      .about-list {
+        list-style: none;
+
+        .about-text-list {
+          padding-left: rem-calc(20);
+          position: relative;
+          margin-bottom: 0;
+
+          &:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+          }
+        }
+      }
+
+      .about-text {
+        font-weight: 300;
+        font-size: rem-calc(20);
+        line-height: 1.3;
+
+        @media #{$mobile-only}, #{$small-only} {
+          font-size: rem-calc(17);
+        }
+
+        @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+          font-size: rem-calc(19);
+        }
+
+        @media #{$tablet-up} {
+          text-align: justify;
+
+          &.about-text-left {
+            padding-right: rem-calc(30);
+          }
+
+          &.about-text-right {
+            padding-left: rem-calc(30);
+          }
+        }
+      }
+    }
+  }
+}
