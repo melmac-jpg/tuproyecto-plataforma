@@ -54,7 +54,9 @@ app || (app = {});
             'avg_purchase_user': 0,
             'message_categorias_marketplace': false,
 			'modalidad_prestacion_servicio': '',
-			'modalidad_texto': ''
+            'modalidad_texto': '',
+            'descuento': 0,
+            'porcentaje_descuento': ''
         },
 
         /**

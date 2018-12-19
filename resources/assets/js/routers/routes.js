@@ -771,15 +771,19 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product, queryString) {
-            var queries = {};
-            
+            var queries = {},
+                data = {
+                    'url_producto': product
+                };
+
             if(!_.isNull(queryString)){
                 queries = this.parseQueryString(queryString);
+                data.promotion_code = queries;
             }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
-            this.marketPlaceModel.set( {'url_producto': product}, {'silent':true} );
+            this.marketPlaceModel.set( data, {'silent':true} );
 
             if ( this.marketPlaceDetailView instanceof Backbone.View ){
                 this.marketPlaceDetailView.stopListening();

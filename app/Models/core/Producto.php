@@ -107,7 +107,10 @@ class Producto extends BaseModel {
 			// Favorite
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
-			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
+			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito')),
+            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion / 100 * precio_producto ELSE null END) AS descuento"),
+            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion ELSE null END) AS porcentaje_descuento"),
+            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.codigo_promocion ELSE null END) AS promotion_code")
 		);
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
@@ -134,6 +137,13 @@ class Producto extends BaseModel {
                 ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
         });
         $query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
+
+        $query->leftJoin('core.detalle_promocion', function($join){
+            $join->on('producto.codigo_producto', '=', 'detalle_promocion.codigo_producto')
+                ->where('detalle_promocion.codigo_estado', Estado::getState('active'));
+        });
+
+        $query->leftJoin('core.promocion', 'detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion');
 
         if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
@@ -336,7 +346,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto','valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario',
+		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario',
 			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 
 			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"), 
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto',
@@ -344,9 +354,9 @@ class Producto extends BaseModel {
 			// Favorite
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
-            (Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
-            // ,
-            // (Input::has('promotion_code') ? DB::raw("(SELECT detalle_promocion.porcentaje_descuento_promocion ) AS precio_producto") : 'precio_producto')
+            (Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito')),
+            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion / 100 * precio_producto ELSE null END) AS descuento"),
+            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion ELSE null END) AS porcentaje_descuento")
 		);
 
 		// Enterprise
@@ -376,14 +386,12 @@ class Producto extends BaseModel {
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
         $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-        // if(Input::has('promotion_code')){
-        //     $query->join('core.detalle_promocion', 'producto.codigo_producto', '=', 'detalle_promocion.codigo_producto');
-    
-        //     $query->join('core.promocion', function($join){
-        //         $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
-        //             ->where('detalle_promocion.codigo_promocion', Input::get('promotion_code'));
-        //     });
-        // }
+        $query->leftJoin('core.detalle_promocion', 'producto.codigo_producto', '=', 'detalle_promocion.codigo_producto');
+
+        $query->leftJoin('core.promocion', function($join){
+            $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
+                ->where('detalle_promocion.codigo_estado', Estado::getState('active'));
+        });
 
 		if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
@@ -445,6 +453,9 @@ class Producto extends BaseModel {
 		$object->domicilio_producto = $product->domicilio_producto;
 		$object->acuerdo_producto = $product->acuerdo_producto;
 		$object->producto_oferta = $product->producto_oferta;
+		$object->descuento = $product->descuento;
+		$object->porcentaje_descuento = $product->porcentaje_descuento;
+		$object->promotion_code = $product->promotion_code;
 
 		// Data user seller
 		$object->nombre_usuario = $product->nombre_usuario;
