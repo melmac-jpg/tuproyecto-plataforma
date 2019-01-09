@@ -22,8 +22,8 @@ class DetallePromocion extends Model
         $query = DetallePromocion::query();
         $query->join('core.promocion', function($join) use($filters){
             $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
-                ->where('promocion.fecha_fin_promocion', '>=', date("Y-m-d"))
-                ->where('detalle_promocion.codigo_producto', '=', $filters['codigo_producto']);
+                ->where('detalle_promocion.codigo_producto', '=', $filters['codigo_producto'])
+                ->where('detalle_promocion.codigo_estado', '=', Estado::getState('active'));
         });
 
         if(isset($filters['codigo_promocion']) && !empty($filters['codigo_promocion'])){

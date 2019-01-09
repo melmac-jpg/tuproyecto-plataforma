@@ -162,7 +162,7 @@ class ProductoController extends Controller {
 	{
 		$product = Producto::getProductUrl($url);
 		if(!$product instanceof Producto) {
-            App::abort(404);
+            abort(404);
 		}
 
 		// Only owner user and product active
@@ -173,10 +173,11 @@ class ProductoController extends Controller {
 		}
 
 		if (Request::ajax()) {
-			$response = Producto::buildProduct($product);
-			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
-			return Response::json($response);
-		}
+            $response = Producto::buildProduct($product);
+            $response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
+            return Response::json($response);
+        }
+        
 		return View::make('public/marketplace/main');
 	}
 

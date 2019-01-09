@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Log, DB, TuProyecto, Input, SendEmail;
 
-use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion, App\Usuario, App\Institucion, Custom\Innpulsa, App\AcuerdoCompra, App\AsignacionMarketplace;
+use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion, App\Usuario, App\Institucion, Custom\Innpulsa, App\AcuerdoCompra, App\AsignacionMarketplace, App\DetallePromocion;
 
 class CompraController extends Controller
 {
@@ -106,22 +106,31 @@ class CompraController extends Controller
 					if( intval($request->get('unidades')) > $product->cantidad_producto) {
 						return response()->json([ 'success' => false, 'errors' => trans('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
 					}
-				}
-
+                }
+                
 				DB::beginTransaction();
 				try {
 					// Purchase
 					$purchase->codigo_producto = $product->codigo_producto;
 					if($class->manejo_unidades) {
 						$purchase->unidad_producto = intval($request->unidades);
-					}
-					$purchase->valor_total_compra = $product->precio_producto;
+                    }
+
+                    $valor_total_compra = $product->precio_producto;
+                    
+                    if($request->has('promotion_code') && !empty($request->promotion_code)){
+                        $promotion = DetallePromocion::where('codigo_promocion', $request->promotion_code)->first();
+                        $valor_total_compra = ($promotion->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+                    }
+
+					$purchase->valor_total_compra = $valor_total_compra;
 					$purchase->codigo_usuario = Auth::user()->codigo_usuario;
 					$purchase->seg_codigo_usuario = $seller->codigo_usuario;
 					$purchase->codigo_estado = Estado::getState('pending');
 					$purchase->fecha_compra = date('Y-m-d');
 					$purchase->hora_compra = date('H:i:s');
 					$purchase->codigo_institucion = RegistroSesion::getInstitution();
+					$purchase->codigo_promocion = $request->has('promotion_code') && !empty($request->promotion_code) ? $request->promotion_code : null;
                     $purchase->save();
                     
                     $response = new \stdClass();

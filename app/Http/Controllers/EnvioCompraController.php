@@ -92,7 +92,7 @@ class EnvioCompraController extends Controller
             abort(403);
         }
 
-        $product = Producto::find($purchase->codigo_producto);
+        $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
         if(!$product instanceof Producto) {
             abort(404);
         }

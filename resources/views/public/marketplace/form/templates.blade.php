@@ -256,7 +256,24 @@
 							{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns">
-				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xbg normal-text">iva incl.</em></span>
+                            <% if(descuento > 0){ %> 
+                                <span class="gray-light-text heavy-text text-line-through">
+                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                </span>
+                                <br>
+                                <span class="gray-light-text heavy-text text-xbg">
+                                    (-<%- porcentaje_descuento %>%)
+                                </span>
+                                <span class="gray-dark-text heavy-text text-xbg">
+                                    <%- window.copCurrencyF.to(parseFloat(descuento)) %>
+                                    <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                </span>
+                            <% }else{ %>    
+                                <span class="gray-dark-text heavy-text text-xbg">
+                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                    <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                </span>
+                            <% } %>
 						</div>
 					</div>
 				</div>

@@ -514,7 +514,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-4 tablet-4 xxlarge-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+						<a href="<%= !_.isNull(promotion_code) ? Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) : Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
@@ -522,7 +522,7 @@
 				<div class="mobile-8 tablet-8 xxlarge-9 columns">
 					<div class="content-item-list">
 						<h6 class="title-trending-marketplace bold-header">
-							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
+							<a href="<%= !_.isNull(promotion_code) ? Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) : Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
 								<%- nombre_producto %>
 							</a>
 						</h6>
@@ -558,7 +558,24 @@
 									<ul class="inline-list-items">
 										<% if(precio_producto) {%>
 										<li>
-											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xlg normal-text">iva incl.</em></span>
+                                            <% if(descuento > 0){ %> 
+                                                <span class="gray-light-text heavy-text text-line-through">
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                </span>
+                                                <br>
+                                                <span class="gray-light-text heavy-text text-xbg">
+                                                    (-<%- porcentaje_descuento %>%)
+                                                </span>
+                                                <span class="gray-dark-text heavy-text text-xbg">
+                                                    <%- window.copCurrencyF.to(parseFloat(descuento)) %>
+                                                    <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                                </span>
+                                            <% }else{ %>    
+                                                <span class="gray-dark-text heavy-text text-xbg">
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                    <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                                </span>
+                                            <% } %>
 										</li>
 										<% } %>
 										<li>
@@ -627,14 +644,15 @@
 				</div>
 			</div>
 		</div>
-	</script>
+    </script>
+    
 	{{-- view product roster on list --}}
 	<script type="text/template" id="product-roster-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-4 tablet-4 xxlarge-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+						<a href="<%= !_.isNull(promotion_code) ? Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) : Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 						</a>
 					</div>
@@ -642,7 +660,7 @@
 				<div class="mobile-8 tablet-8 xxlarge-9 columns">
 					<div class="content-item-list text-left content-roster-list">
 						<h5 class="title-item-list black-text is-hovered ellipsis is-truncated">
-							<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>">
+							<a href="<%= !_.isNull(promotion_code) ? Route.route('marketplace.show', {'marketplace': url_producto, promotion_code: promotion_code}) : Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 							<%- nombre_producto %>
 							</a>
 						</h5>
@@ -652,7 +670,22 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-									<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+                                    <% if(descuento > 0){ %> 
+                                        <span class="gray-light-text heavy-text text-line-through">
+                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                        </span>
+                                        <br>
+                                        <span class="gray-light-text heavy-text text-xbg">
+                                            (-<%- porcentaje_descuento %>%)
+                                        </span>
+                                        <span class="gray-dark-text heavy-text text-xbg">
+                                            <%- window.copCurrencyF.to(parseFloat(descuento)) %>
+                                        </span>
+                                    <% }else{ %>    
+                                        <span class="gray-dark-text heavy-text text-xbg">
+                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                        </span>
+                                    <% } %>
 								</li>
 								<li>
 									<span class="right">
@@ -1439,7 +1472,24 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+                                                                                <% if(descuento > 0){ %> 
+                                                                                    <span class="gray-light-text heavy-text text-line-through">
+                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                                                    </span>
+                                                                                    <br>
+                                                                                    <span class="gray-light-text heavy-text text-xbg">
+                                                                                        (-<%- porcentaje_descuento %>%)
+                                                                                    </span>
+                                                                                    <span class="gray-dark-text heavy-text text-xbg">
+                                                                                        <%- window.copCurrencyF.to(parseFloat(descuento)) %>
+                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                                                                    </span>
+                                                                                <% }else{ %>    
+                                                                                    <span class="gray-dark-text heavy-text text-xbg">
+                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                                                                    </span>
+                                                                                <% } %>
 																			</li>
 																		</ul>
 																	</div>

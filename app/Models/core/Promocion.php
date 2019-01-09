@@ -62,10 +62,12 @@ class Promocion extends Model
 
 	public static function promotion($promotion_code)
 	{
-		$query = Promocion::query();
-		$query->leftJoin('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
-		$query->leftJoin('core.producto', function($join){
-			$join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
+        $query = Promocion::query();
+        $query->select('promocion.*', 'detalle_promocion.*');
+		$query->join('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
+		$query->join('core.producto', function($join){
+            $join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
+                ->where('detalle_promocion.codigo_estado', Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 		$query->where('promocion.codigo_promocion', $promotion_code);
@@ -89,7 +91,7 @@ class Promocion extends Model
 		});
 
 		if(!isset($filters['type'])){
-			$query->where('promocion.codigo_estado', Estado::getState('active'));
+            $query->where('detalle_promocion.codigo_estado', Estado::getState('active'));
 		}
 
 		if(isset($filters['type']) && $filters['type'] == 'owner'){
