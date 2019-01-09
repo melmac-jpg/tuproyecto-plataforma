@@ -54,7 +54,6 @@
         padding-bottom: rem-calc(23);
         position: relative;
         color: $charcoal;
-        letter-spacing: 1.6px;
 
         @media #{$mobile-only}, #{$small-only} {
           font-size: rem-calc(24);
@@ -67,13 +66,17 @@
 
       .about-list {
         list-style: none;
+        margin-bottom: rem-calc(30);
+        color: $charcoal;
 
         .about-text-list {
           padding-left: rem-calc(20);
           position: relative;
           margin-bottom: 0;
+          color: $monsoon;
 
           &:before {
+            color: $aluminum;
             content: '•';
             position: absolute;
             left: 0;
@@ -96,14 +99,6 @@
 
         @media #{$tablet-up} {
           text-align: justify;
-
-          &.about-text-left {
-            padding-right: rem-calc(30);
-          }
-
-          &.about-text-right {
-            padding-left: rem-calc(30);
-          }
         }
       }
     }

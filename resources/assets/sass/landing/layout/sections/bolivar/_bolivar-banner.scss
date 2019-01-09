@@ -53,25 +53,35 @@
             font-weight: 700;
             font-size: rem-calc(52);
             line-height: 1.2;
-            padding-bottom: rem-calc(45);
-            letter-spacing: 3px;
+            padding-bottom: rem-calc(50);
+            margin-bottom: rem-calc(50);
+            position: relative;
+
+            &:after {
+              position: absolute;
+              content: '';
+              height: 3px;
+              background-color: $white;
+              width: 50px;
+              bottom: 0;
+
+              left: 50%;
+              margin-left: -25px;
+            }
 
             @media #{$mobile-only}, #{$small-only} {
               font-size: rem-calc(30);
               line-height: 1.1;
               margin-bottom: rem-calc(14);
-              letter-spacing: 1px;
             }
 
             @media #{$tablet-only} {
               font-size: rem-calc(40);
-              letter-spacing: 1px;
               padding-bottom: rem-calc(25);
             }
 
             @media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
               font-size: rem-calc(48);
-              letter-spacing: 1px;
               padding-bottom: rem-calc(25);
             }
 
@@ -80,6 +90,26 @@
             //   margin-right: -100%;
             //   text-align: center;
             // }
+          }
+
+          .signin-button {
+            border: 0;
+            text-shadow: 2px 2px 0px rgba($black, 0.2);
+            background-color: #FF755A; // Old browsers
+            @include filter-gradient(#FF755A, #DD3717, vertical);
+            @include background-image(linear-gradient(top, rgba(#FF755A,1) 0%,rgba(#DD3717,1) 100%));
+            @include border-radius(8px);
+
+            padding: rem-calc(20 90);
+            font-size: rem-calc(21);
+
+            @media #{$mobile-only}, #{$small-only} {
+              font-size: rem-calc(16);
+            }
+
+            &:hover {
+              color: $white;
+            }
           }
         }
       }

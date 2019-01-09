@@ -7,9 +7,10 @@
 
 			<div class="slick-slider-content">
 				<div class="row align-middle">
-					<div class="small-12 large-11 xlarge-12 columns mobile-centered">
+					<div class="small-12 tablet-10 xlarge-9 columns mobile-centered">
 						<div class="slider-content text-center">
 							<H5 class="slick-title-1 paragraph-hpadding-both">Llegó el momento para fortalecer su empresa</H5>
+							<a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
                         </div>
 					</div>
 				</div>
