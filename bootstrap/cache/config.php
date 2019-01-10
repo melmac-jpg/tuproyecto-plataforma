@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
+    'key' => 'o8ZoWHjxfACoxDZ35ENf2yIt6B6yjSPz',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -66,9 +66,8 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      37 => 'Laravel\\Cashier\\CashierServiceProvider',
-      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -157,16 +156,16 @@
   ),
   'aws' => 
   array (
-    'credentials' => 
-    array (
-      'key' => 'AKIAIHA6MKLO5U7CECGA',
-      'secret' => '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',
-    ),
     'region' => 'us-west-2',
     'version' => 'latest',
     'ua_append' => 
     array (
-      0 => 'L5MOD/3.3.0',
+      0 => 'L5MOD/3.1.0',
+    ),
+    'credentials' => 
+    array (
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
     ),
   ),
   'broadcasting' => 

@@ -11,7 +11,7 @@
 		</div>
 
 		{{-- Header --}}
-		@include('public.landing.header')
+		@include('public.landing.institutions.bolivar.header')
 
 		{{-- banner video section --}}
         @include('public.landing.institutions.bolivar.banner')
