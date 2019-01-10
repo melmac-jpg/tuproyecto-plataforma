@@ -202,8 +202,8 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission edit
+        if(!Institucion::hasPermission('edit')) {
             abort(403);
         }
 
