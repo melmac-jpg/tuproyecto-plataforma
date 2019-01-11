@@ -120,7 +120,7 @@ class CompraController extends Controller
                     
                     if($request->has('promotion_code') && !empty($request->promotion_code)){
                         $promotion = DetallePromocion::where('codigo_promocion', $request->promotion_code)->first();
-                        $valor_total_compra = ($promotion->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+                        $valor_total_compra = doubleval($product->precio_producto - (($promotion->porcentaje_descuento_promocion / 100) * $product->precio_producto));
                     }
 
 					$purchase->valor_total_compra = $valor_total_compra;

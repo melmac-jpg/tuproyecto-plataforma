@@ -59635,7 +59635,7 @@ var app = app || {};
         window.copCurrencyF = wNumb({
             mark: ',',
             thousand: '.',
-            decimals: 0,
+            decimals: 2,
             prefix: '$',
             negativeBefore: '- '
         });

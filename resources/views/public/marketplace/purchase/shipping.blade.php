@@ -48,7 +48,7 @@
 											<ul class="no-bullet options-bottom-item">
 												<li>
 													<span class="text-xlg dark-text heavy-text">
-														${{ number_format($purchase->valor_total_compra,0,',','.') }}
+														${{ number_format($purchase->valor_total_compra,2,',','.') }}
 														<em class="gray-light-text text-xlg normal-text">iva incluido.</em>
 													</span>
 												</li>
