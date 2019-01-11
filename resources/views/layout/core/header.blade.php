@@ -150,9 +150,15 @@
 		@if (Auth::check())
 			<ul class="inline-list-grid menu-nav-user">
 				<li>
-					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
-						{!! HTML::image(Auth::user()->imagen_usuario) !!}
+					{{-- <a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
+						<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
+					</a> --}}
+
+					<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
+		    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 					</a>
+
+
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 						<li>
 							<a href="{{ url(Auth::user()->getProfileUrl()) }}">

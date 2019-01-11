@@ -35,6 +35,7 @@
 				font-size: rem-calc(15);
 				list-style: none;
 				line-height: 30px;
+        height: 58px;
 
 				&:nth-child(even) {
 					background-color: $gray-light-alt;
@@ -102,6 +103,7 @@
 			.plans-checkbox {
 				padding: rem-calc(12 7);
 				line-height: 30px;
+        height: 58px;
 
 				&:nth-child(even) {
 					background-color: $gray-light-alt;
@@ -225,6 +227,7 @@
 							.accordion-plan-text {
 								color: $monsoon;
 								line-height: 13px;
+                margin-top: rem-calc(10);
 							}
 						}
 					}
@@ -232,6 +235,7 @@
 
 				.accordion-plans-content-list {
 					margin-left: 0;
+          margin-bottom: rem-calc(20);
 
 					.accordion-plans-content-item {
 						list-style: none;
