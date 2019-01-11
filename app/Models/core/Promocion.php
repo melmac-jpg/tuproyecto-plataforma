@@ -72,7 +72,7 @@ class Promocion extends Model
 		});
 		$query->where('promocion.codigo_promocion', $promotion_code);
 		return $query->first();
-	}
+    }
 
 	public static function promotions(array $filters = [])
 	{

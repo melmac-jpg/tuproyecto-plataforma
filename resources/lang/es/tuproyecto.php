@@ -264,5 +264,12 @@ return [
     
     'text_security' => [
 		'email' => ''
-	]
+    ],
+    
+    'event' => [
+        'button' => [
+            'participate' => 'Participar',
+            'stopparticipating' => 'Dejar de participar'
+        ]
+    ]
 ];
