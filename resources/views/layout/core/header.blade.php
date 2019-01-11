@@ -56,7 +56,7 @@
 										<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
 											<ul class="inline-list-grid valign-center">
 												<li>{{ Lang::get('app.profile') }}</li>
-												<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-24 vcenter"></i></li>
+												<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
 											</ul>
 										</a>
 									</li>
@@ -79,17 +79,20 @@
 												<li class="has-image text-right"><i class="mdi mdi-account-search mdi-24 vcenter"></i></li>
 											</ul>
 										</a>
-									</li>
-									{{-- Other roles --}}
-									<li class=""><hr class="no-margin"></li>
-									<li>
-										<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
-											<ul class="inline-list-grid valign-center">
-												<li>{{ transtp('menu.evaluations') }}</li>
-												<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
-											</ul>
-										</a>
-									</li>
+                                    </li>
+                                    
+                                    {{-- Other roles --}}
+                                    @if(Auth::user()->hasRole(['jurado', 'super-admin']))
+                                        <li class=""><hr class="no-margin"></li>
+                                        <li>
+                                            <a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+                                                <ul class="inline-list-grid valign-center">
+                                                    <li>{{ transtp('menu.evaluations') }}</li>
+                                                    <li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+                                                </ul>
+                                            </a>
+                                        </li>
+                                    @endif
 
 									<li class=""><hr class="no-margin"></li>
 									<li>
@@ -151,14 +154,15 @@
 			<ul class="inline-list-grid menu-nav-user">
 				<li>
 					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
-						{!! HTML::image(Auth::user()->imagen_usuario) !!}
+		    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 					</a>
+
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 						<li>
 							<a href="{{ url(Auth::user()->getProfileUrl()) }}">
 								<ul class="inline-list-grid valign-center">
 									<li>{{ Lang::get('app.profile') }}</li>
-									<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-24 vcenter"></i></li>
+									<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
 								</ul>
 							</a>
 						</li>
@@ -169,16 +173,20 @@
 									<li class="has-image text-right"><i class="mdi mdi-account-search mdi-24 vcenter"></i></li>
 								</ul>
 							</a>
-						</li>
-						<li class="divider"><hr class="no-margin"></li>
-						<li>
-							<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
-								<ul class="inline-list-grid valign-center">
-									<li>{{ transtp('menu.evaluations') }}</li>
-									<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
-								</ul>
-							</a>
-						</li>
+                        </li>
+                        
+                        @if(Auth::user()->hasRole(['jurado', 'super-admin']))
+                            <li class="divider"><hr class="no-margin"></li>
+                            <li>
+                                <a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+                                    <ul class="inline-list-grid valign-center">
+                                        <li>{{ transtp('menu.evaluations') }}</li>
+                                        <li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+                                    </ul>
+                                </a>
+                            </li>
+                        @endif 
+
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">

@@ -46,8 +46,8 @@ class PromocionController extends Controller
      */
     public function create()
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
  
@@ -67,8 +67,8 @@ class PromocionController extends Controller
      */
     public function store(Request $request)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
@@ -86,7 +86,7 @@ class PromocionController extends Controller
             }
 
 			$promotion = new Promocion;
-			if ($promotion->isValid($data)) {
+			if($promotion->isValid($data)) {
 
 				DB::beginTransaction();
 	        	try {
@@ -168,8 +168,8 @@ class PromocionController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
@@ -200,8 +200,8 @@ class PromocionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
