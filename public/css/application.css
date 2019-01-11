@@ -23572,10 +23572,10 @@ html, html a, html .discussion-post-box .post-content-box .text-description-post
     color: #6d6d6d; }
 
 /* line 385, ../../resources/assets/sass/material/base/_fonts.scss */
-.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > *:hover, .wrap-publishied-entries .text-description-entry > h1 > *:focus, .wrap-publishied-entries .text-description-entry h2 > *:hover, .wrap-publishied-entries .text-description-entry h2 > *:focus, .wrap-publishied-entries .text-description-entry h3 > *:hover, .wrap-publishied-entries .text-description-entry h3 > *:focus, .wrap-publishied-entries .text-description-entry h4 > *:hover, .wrap-publishied-entries .text-description-entry h4 > *:focus, .wrap-publishied-entries .text-description-entry h5 > *:hover, .wrap-publishied-entries .text-description-entry h5 > *:focus, .wrap-publishied-entries .text-description-entry h6 > *:hover, .wrap-publishied-entries .text-description-entry h6 > *:focus {
+.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > :hover, .wrap-publishied-entries .text-description-entry > h1 > :focus, .wrap-publishied-entries .text-description-entry h2 > :hover, .wrap-publishied-entries .text-description-entry h2 > :focus, .wrap-publishied-entries .text-description-entry h3 > :hover, .wrap-publishied-entries .text-description-entry h3 > :focus, .wrap-publishied-entries .text-description-entry h4 > :hover, .wrap-publishied-entries .text-description-entry h4 > :focus, .wrap-publishied-entries .text-description-entry h5 > :hover, .wrap-publishied-entries .text-description-entry h5 > :focus, .wrap-publishied-entries .text-description-entry h6 > :hover, .wrap-publishied-entries .text-description-entry h6 > :focus {
   color: #1e1e1e !important; }
   /* line 388, ../../resources/assets/sass/material/base/_fonts.scss */
-  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:focus *:not(a) {
+  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > :focus *:not(a) {
     color: #1e1e1e; }
 
 /* line 393, ../../resources/assets/sass/material/base/_fonts.scss */
@@ -51441,7 +51441,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51451,7 +51451,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51461,7 +51461,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51471,7 +51471,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54645,10 +54645,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 233, ../../resources/assets/sass/material/module/_editors.scss */
@@ -72199,26 +72199,27 @@ ul.format-countdown > li {
     padding: 0.75rem 1.0625rem;
     font-size: 0.9375rem;
     list-style: none;
-    line-height: 30px; }
-    /* line 39, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    line-height: 30px;
+    height: 58px; }
+    /* line 40, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-items-list .pricing-item:nth-child(even) {
       background-color: #F7F7F7; }
-/* line 45, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+/* line 46, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
 #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes {
   border: 1px solid #CCCCCC;
   margin-right: 10px;
   border-radius: 4px; }
-  /* line 50, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 51, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes.premium {
     border: 1px solid #777777; }
-    /* line 53, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 54, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes.premium .pricing-plans-title {
       background-color: #777777;
       color: #FFFFFF; }
-    /* line 59, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 60, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes.premium .pricing-plans-head .price-number {
       color: #777777; }
-  /* line 66, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 67, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .pricing-plans-title {
     padding: 0.625rem 0.4375rem;
     font-size: 1.125rem;
@@ -72226,53 +72227,54 @@ ul.format-countdown > li {
     background-color: #DDDDDD;
     margin-bottom: 10px;
     margin-top: 0; }
-  /* line 75, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 76, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .pricing-plans-head {
     padding: 0.625rem 0.4375rem;
     height: 6.25rem; }
-    /* line 79, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 80, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .pricing-plans-head .price-number {
       font-size: 1.375rem;
       font-weight: 600;
       color: #000000;
       margin-bottom: 3px;
       display: block; }
-    /* line 87, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 88, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .pricing-plans-head .plans-payment-month {
       color: #888888;
       display: block;
       height: 15px; }
-    /* line 93, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 94, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .pricing-plans-head .plans-payment-annual {
       color: #888888;
       display: block;
       height: 30px; }
-  /* line 102, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 103, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .plans-checkbox {
     padding: 0.75rem 0.4375rem;
-    line-height: 30px; }
-    /* line 106, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    line-height: 30px;
+    height: 58px; }
+    /* line 108, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .plans-checkbox:nth-child(even) {
       background-color: #F7F7F7; }
-    /* line 110, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 112, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .plans-checkbox .plans-checkbox-icon {
       color: #DDDDDD;
       font-size: 1.625rem; }
-      /* line 115, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 117, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .plans-checkbox .plans-checkbox-icon.mdi-check:before {
         color: #777777; }
-      /* line 121, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 123, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .plans-checkbox .plans-checkbox-icon.mdi-close:before {
         color: #DDDDDD; }
-  /* line 128, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 130, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices .pricing-plans-boxes .button {
     font-size: 0.75rem;
     margin: 10px; }
 @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-  /* line 136, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 138, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-large-devices {
     display: none; } }
-/* line 145, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+/* line 147, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
 #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item {
   background-color: #FFFFFF;
   margin-bottom: 15px !important;
@@ -72280,47 +72282,47 @@ ul.format-countdown > li {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-  /* line 152, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 154, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.premium {
     border: 1px solid #000000; }
-    /* line 156, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 158, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.premium .accordion-plan-name {
       color: #000000; }
-    /* line 160, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 162, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item.premium .accordion-plan-price-number {
       color: #000000; }
-  /* line 180, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 182, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor {
     display: block;
     background-color: #FFFFFF;
     text-decoration: none;
     border-radius: 4px; }
-    /* line 186, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    /* line 188, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list {
       margin-left: 0; }
-      /* line 189, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 191, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item {
         list-style: none; }
-        /* line 192, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        /* line 194, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
         #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item.head-item-title {
           border-bottom: 1px solid #DDDDDD;
           padding-bottom: 0.625rem;
           margin-bottom: 11px; }
-        /* line 198, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        /* line 200, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
         #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-name {
           display: inline;
           font-size: 1.5rem;
           font-weight: 400; }
-        /* line 204, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        /* line 206, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
         #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-price-number {
           font-size: 1.5rem; }
-        /* line 208, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        /* line 210, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
         #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more {
           color: #777777;
           font-size: 0.875rem;
           font-weight: 600;
           position: relative; }
-          /* line 214, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+          /* line 216, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
           #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-more:after {
             -moz-transition: all 250ms ease-out;
             -o-transition: all 250ms ease-out;
@@ -72331,14 +72333,16 @@ ul.format-countdown > li {
             line-height: 13px;
             position: absolute;
             bottom: 2px; }
-        /* line 225, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        /* line 227, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
         #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .accordion-plan-text {
           color: #777777;
-          line-height: 13px; }
-  /* line 233, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+          line-height: 13px;
+          margin-top: 0.625rem; }
+  /* line 236, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list {
-    margin-left: 0; }
-    /* line 236, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+    margin-left: 0;
+    margin-bottom: 1.25rem; }
+    /* line 240, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
     #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item {
       list-style: none;
       color: #444444;
@@ -72346,7 +72350,7 @@ ul.format-countdown > li {
       font-size: 0.9375rem;
       line-height: 30px;
       position: relative; }
-      /* line 245, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 249, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item.accordion-icon:after {
         font-size: 21px;
         position: absolute;
@@ -72354,25 +72358,25 @@ ul.format-countdown > li {
         right: 0;
         padding-right: 10px;
         margin-top: -10.5px; }
-      /* line 256, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 260, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item.accordion-icon.icon-check:after {
         content: "\F12C";
         color: #777777; }
-      /* line 263, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 267, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item.accordion-icon.icon-close:after {
         content: "\F156";
         color: #DDDDDD; }
-      /* line 270, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+      /* line 274, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item:nth-child(even) {
         background-color: #F7F7F7; }
-  /* line 277, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 281, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-pricing-content {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
 @media only screen and (min-width: 64.0625em) {
-  /* line 285, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 289, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
 

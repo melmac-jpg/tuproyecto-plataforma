@@ -62,12 +62,15 @@
 									  		<a class="accordion-plan-anchor" href="#panel_{{ $plan->codigo_plan }}">
 												<ul class="accordion-plans-head-list">
 													<li class="accordion-plans-head-item head-item-title">
-												    	<h6 class="accordion-plan-name">{{ $plan->nombre_plan }}</h6>
-												    	<span class="accordion-plan-price-number right">{{ $plan->pago_plan ? "$$plan->precio_plan" : ($plan->texto_boton_plan ? "$plan->texto_boton_plan" : 'COMPRAR') }}</span>
+														<div>
+													    	<h6 class="accordion-plan-name">{{ $plan->nombre_plan }}</h6>
+													    	<span class="accordion-plan-price-number right">{{ $plan->pago_plan ? "$$plan->precio_plan" : ($plan->texto_boton_plan ? "$plan->texto_boton_plan" : 'COMPRAR') }}</span>
+													    	<h6 class="accordion-plan-text text-xsm">{{ $plan->descripcion_plan }}</h6>
+														</div>
+
 													</li>
 													<li class="accordion-plans-head-item">
 														<span class="accordion-plan-more">Ver más</span>
-														<span class="accordion-plan-text text-xsm right">{{ $plan->descripcion_plan }}</span>
 													</li>
 												</ul>
 											</a>
@@ -79,6 +82,7 @@
 														<li class="accordion-plans-content-item accordion-icon {{ in_array($advantage->codigo_beneficio_plan, $items) ? 'icon-check' : 'icon-close' }}">{{ $advantage->descripcion_beneficio_plan }}</li>
 													@endforeach
 													</ul>
+													<a href="{{ $plan->url_boton_plan ? $plan->url_boton_plan : route('comprar.index', ['suscription' => $plan->url_plan]) }}" class="button xmedium button-inst-secondary radius expand">{{ $plan->texto_boton_plan ? "$plan->texto_boton_plan" : 'COMPRAR' }}</a>
 												@endif
 										    </div>
 									  	</li>
