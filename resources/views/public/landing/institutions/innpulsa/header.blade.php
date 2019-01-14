@@ -4,7 +4,7 @@
 			<ul class="title-area">
 				<li class="name">
 					<h1 class="hide-for-medium-up">
-						<a class="innpulsa-inst-logo" href="#">
+						<a class="innpulsa-inst-logo" href="{{ App\RegistroSesion::getCommunityRoot() }}">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" alt="">
 						</a>
 					</h1>
@@ -14,7 +14,7 @@
 			<section class="left top-bar-section">
 				<ul class="inline-list-grid no-spacing clearfix">
 					<li class="innpulsa-inst-logo">
-						<a href="#">
+						<a href="{{ App\RegistroSesion::getCommunityRoot() }}">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" alt="">
 						</a>
 					</li>
