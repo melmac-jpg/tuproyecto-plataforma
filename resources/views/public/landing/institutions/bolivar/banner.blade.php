@@ -10,7 +10,7 @@
 					<div class="small-12 tablet-10 xlarge-9 columns mobile-centered">
 						<div class="slider-content text-center">
 							<H5 class="slick-title-1 paragraph-hpadding-both">Llegó el momento para fortalecer su empresa</H5>
-							<a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
+							<a class="button xlarge signin-button" href="http://convocatoriaemprendepais.com/convocatoria">REGÍSTRESE</a>
                         </div>
 					</div>
 				</div>

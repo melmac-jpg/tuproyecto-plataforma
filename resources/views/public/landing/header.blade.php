@@ -80,7 +80,7 @@
 					<li class="left-nav-top-bar">
 						{{-- Left Nav Section --}}
 						<div class="left wrap-inst-logo show-for-medium-up">
-							<a href="{{ URL::route('comunidad.index') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+							<a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
 							</a>
 						</div>
