@@ -9,7 +9,7 @@ use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
-use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion;
+use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion;
 
 class Producto extends BaseModel {
 
@@ -474,6 +474,9 @@ class Producto extends BaseModel {
             $object->telefono_usuario = $product->telefono_usuario;
             $object->correo_electronico = $product->correo_electronico;
         }
+
+        // marketplace recommendation
+        $object->recomendaciones = Institucion::find(RegistroSesion::getInstitution())->marketplaceRecommendation()->get();
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);

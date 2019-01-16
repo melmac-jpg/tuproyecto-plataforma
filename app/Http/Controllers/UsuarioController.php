@@ -9,7 +9,7 @@ use Artisaninweb\SoapWrapper\SoapWrapper;
 
 use Custom\RedCoomeva;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal, App\ListaOcupacion, App\LocalidadCiudad, App\BarrioLocalidad, App\Estrato, App\TipoVivienda, App\SectorTrabajo, App\Autodenominacion, App\GrupoPoblacional, App\GrupoComunitario, App\GrupoSocial, App\NivelIdioma;
 
 use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
 
@@ -303,8 +303,21 @@ class UsuarioController extends Controller {
 	 */
 	public function confirmprofile()
 	{
-		$institution = RegistroSesion::institution();
-		return view('core.middleware.profile', compact('institution'));
+        $stratum = Estrato::stratum();
+        $homeboss = Persona::$homeboss;
+		$zone = BarrioLocalidad::zone([]);
+        $disability = Persona::$disability;
+        $maritalStatus = Usuario::$maritalStatus;
+		$workSector = SectorTrabajo::workSector();
+		$socialGroup = GrupoSocial::socialGroup();
+		$housingType = TipoVivienda::housingType();
+		$locations = LocalidadCiudad::locations([]);
+        $institution = RegistroSesion::institution();
+        $languageLevel = NivelIdioma::languageLevel();
+		$communityGroup = GrupoComunitario::communityGroup();
+		$selfDomination = Autodenominacion::selfDomination();
+		$populationGroup = GrupoPoblacional::populationGroup();
+		return view('core.middleware.profile', compact('institution', 'zone', 'stratum', 'locations', 'housingType', 'workSector', 'selfDomination', 'populationGroup', 'communityGroup', 'socialGroup', 'languageLevel', 'homeboss', 'disability', 'maritalStatus'));
 	}
 
 	/**
