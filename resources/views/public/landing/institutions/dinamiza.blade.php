@@ -16,9 +16,6 @@
                         <li class="name">
                             <ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
                                 @if(Auth::guest())
-                                    {{-- <li>
-                                        <a href="{{ URL::route('register') }}" class="button xtiny radius button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
-                                    </li> --}}
                                     <li>
                                         <a href="{{ URL::route('login') }}" title="Iniciar sesión" class="small icon-login-land">
                                             <i class="mdi mdi-24 mdi-account-key"></i>
@@ -79,7 +76,7 @@
                             <li class="left-nav-top-bar">
                                 {{-- Left Nav Section --}}
                                 <div class="left wrap-inst-logo show-for-medium-up">
-                                    <a href="{{ URL::route('comunidad.index') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+                                    <a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
                                     {!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
                                     </a>
                                 </div>
@@ -107,9 +104,6 @@
                                                 <li class="no-warp">
                                                     <a href="{{ URL::route('login') }}" class="xtiny color-as-link">Iniciar Sesión</a>
                                                 </li>
-                                                {{-- <li class="no-warp">
-                                                    <a href="{{ URL::route('register') }}" class="button radius xtiny button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
-                                                </li> --}}
                                             </ul>
                                         </li>
                                         <li>
@@ -234,9 +228,11 @@
 						</div>
 					</div>
 				</div>
-			</figure>
-             <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
-		</section>
+            </figure>
+            @if (Auth::guest())
+                <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
+            @endif    
+        </section>
 
         <div id="main-land" class="main-section">
             {{-- about --}}

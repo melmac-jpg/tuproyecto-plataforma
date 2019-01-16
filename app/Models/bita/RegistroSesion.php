@@ -49,6 +49,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_name', $institution->nombre_institucion);
 		Session::put('_inst_img', $institution->logo_institucion);
         Session::put('_inst_home', $institution->home);
+        Session::put('_inst_community_root', $institution->raiz_comunidad);
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 
@@ -128,8 +129,15 @@ class RegistroSesion extends Model {
 		return session('_inst_recaptcha_key', (self::institution()->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key')) );
     }
 
+    public static function getCommunityRoot() {
+        $community_root = session('_inst_community_root', self::institution()->raiz_comunidad);
+        if($community_root) {
+            return route('comunidad.index');
+        }
+        return route('home');
+    }
+
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());
     }
-
 }

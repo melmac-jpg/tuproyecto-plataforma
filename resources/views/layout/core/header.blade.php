@@ -6,7 +6,7 @@
 				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
 					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
-						<a href="{{ URL::route('comunidad.index') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+						<a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 						</a>
 					</div>
@@ -134,7 +134,7 @@
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
 			<li class="has-image">
-				<a href="{{ URL::route('comunidad.index') }}" class="inst-logo">
+				<a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="inst-logo">
 					{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 				</a>
 			</li>
