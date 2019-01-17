@@ -382,7 +382,7 @@ class ProyectoController extends Controller {
 	public function showUrl($id, $tab = null)
 	{
 		// Type encrypt params
-		switch (Input::has('type')) {
+		switch (Input::get('type')) {
 		    case 'encrypt':
 				// Decrypt src-params
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
