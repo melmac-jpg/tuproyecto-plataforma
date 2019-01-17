@@ -2,7 +2,7 @@
 
 @section('evaluator.content')
 
-		{{-- ------------------ Evaluator Templates JS -------------------- --}}
+	{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
@@ -89,18 +89,51 @@
 	{{-- Base content evaluator --}}
 	<script type="text/template" id="evaluation-project-base-tpl">
 
-		<div class="content-header-panel no-shadow with-gradient header-section">
-			<div class="row">
-				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">
-						{{ transtp('evaluations.title') }}
-						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-							<i class="mdi mdi-file-chart"></i>
-						</span>
-					</h2>
-				</div>
-			</div>
-		</div>
+		<!-- module navigation -->
+        <div id="evaluation-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="evaluation-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <li class="tab-title active">
+                            <a href="#" title="" class="linkto-inst-color">Inicio</a>
+                        </li>
+						<li class="tab-title has-dropdown tab-more" data-options role="navigation">
+                            <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+                            <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
+                                <li>
+                                    <a href="#" class="mdi mdi-plus drop-icon-left">Crear evaluación</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- module responsive navigation -->
+        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Principal<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+
+                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+
+                            <li class="active">
+                                <a href="#" title="">Evaluaciones</a>
+                            </li>
+                                {{-- <li>
+                                    <a href="#"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear proyecto</a>
+                                </li> --}}
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+
 
 		<div id="evaluation-inner-content">
 			{{-- Render templates content --}}
@@ -110,6 +143,7 @@
 
 	{{-- List evaluation projects --}}
 	<script type="text/template" id="evaluation-project-list-tpl">
+
 		<div class="row mobile-collapse tablet-uncollapse">
 			<div class="small-12 columns">
 
@@ -239,19 +273,6 @@
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
-
-		<div class="content-header-panel no-shadow with-gradient header-section">
-			<div class="row">
-				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">
-						{{ transtp('evaluations.title') }}
-						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-							<i class="mdi mdi-file-chart"></i>
-						</span>
-					</h2>
-				</div>
-			</div>
-		</div>
 
 		{{-- content project detail --}}
 		<div id="evaluation-project-detail-content">

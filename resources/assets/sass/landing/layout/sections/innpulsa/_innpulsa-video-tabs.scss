@@ -131,6 +131,10 @@
 						@media #{$large-only}, #{$xlarge-only} {
 							font-size: rem-calc(21);
 						}
+
+            &.step-link {
+              text-decoration: underline;
+            }
 					}
 
 					.signin-button {
