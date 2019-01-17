@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Validator, Input, Auth, DB;
 
-class Persona extends Model
+class Persona extends BaseModel
 {
     /**
 	 * The database table used by the model.
@@ -21,7 +21,28 @@ class Persona extends Model
 
    	public $timestamps = false;
 
-   	protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona'];
+    protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma'];
+       
+    /**
+	 * The attributes nulleables from the model.
+	 *
+	 * @var array
+	 */
+    protected $nullable = ['estado_civil_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma'];
+    
+    /**
+	 * Homeboss status
+	 *
+	 * @var array
+	 */
+    public static $homeboss = ['true' => 'Sí', 'false' => 'No'];
+     
+    /**
+	 * Disability status
+	 *
+	 * @var array
+	 */
+ 	public static $disability = ['true' => 'Sí', 'false' => 'No'];
 
 	public function isValid($data)
 	{

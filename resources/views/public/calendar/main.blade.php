@@ -394,13 +394,13 @@
 
 	{{-- template edit event title --}}
 	<script type="text/template" id="participate-event-tpl">
-		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">Participar</a>
+		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">{{ transtp('event.button.participate') }}</a>
 	</script>
 
 	{{-- template edit event title --}}
 	<script type="text/template" id="registered-event-tpl">
 		<a href="" id="button-stop-participating-event" target="_blank" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
-			<i class="mdi mdi-close icon-btn"></i>Dejar de Participar</a>
+			<i class="mdi mdi-close icon-btn"></i>{{ transtp('event.button.stopparticipating') }}</a>
 	</script>
 
 	{{-- template edit event title --}}

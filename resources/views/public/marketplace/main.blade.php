@@ -945,6 +945,23 @@
 						</div>
 					</div>
 
+                    <% if(!_.isEmpty(recomendaciones)){ %>
+                        <div class="tablet-6 columns">
+                            <div class="panel-content radius">
+                                <h6 class="dark-text bold-header">Recomendaciones de seguridad en la compra</h6>
+                                <div id="section-product-recommendation">
+                                    <ul class="wrapper-more-list align-center">
+                                        <% _.each(recomendaciones, function(value, key){ %>
+                                            <li class="has-image no-wrap text-justify gray-base-text">
+                                                <span class="text-justify gray-base-text wrap-text normal-text text-xsm"><%- value.nombre_reco_marketplace %></span>
+                                            </li>
+                                        <% }) %>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                    
 					<div class="tablet-6 columns">
 						<div id="section-product-discussion" class="panel-content radius">
 							<div class="" id="wrapper-posts-discussion">

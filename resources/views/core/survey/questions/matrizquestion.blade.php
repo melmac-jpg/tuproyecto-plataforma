@@ -45,7 +45,7 @@
 
 								<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
 
-									<td class="text-right"><%- Globalize.formatNumber(parseFloat(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), { style: "percent", round: 'round' }) %></td>
+									<td class="text-right"><%- Globalize.formatNumber(parseInt(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])/100, { style: "percent", round: 'round', }) %></td>
 
 								<% } else if(typeField == window._tp.typeQuestionField['cities']) { %>
 

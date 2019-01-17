@@ -9,7 +9,7 @@ use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
-use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion;
+use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion;
 
 class Producto extends BaseModel {
 
@@ -142,8 +142,6 @@ class Producto extends BaseModel {
             $join->on('producto.codigo_producto', '=', 'detalle_promocion.codigo_producto')
                 ->where('detalle_promocion.codigo_estado', Estado::getState('active'));
         });
-
-        $query->leftJoin('core.promocion', 'detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion');
 
         if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
@@ -386,10 +384,8 @@ class Producto extends BaseModel {
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
         $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-        $query->leftJoin('core.detalle_promocion', 'producto.codigo_producto', '=', 'detalle_promocion.codigo_producto');
-
-        $query->leftJoin('core.promocion', function($join){
-            $join->on('detalle_promocion.codigo_promocion', '=', 'promocion.codigo_promocion')
+        $query->leftJoin('core.detalle_promocion', function($join){
+            $join->on('producto.codigo_producto', '=', 'detalle_promocion.codigo_producto')
                 ->where('detalle_promocion.codigo_estado', Estado::getState('active'));
         });
 
@@ -453,7 +449,7 @@ class Producto extends BaseModel {
 		$object->domicilio_producto = $product->domicilio_producto;
 		$object->acuerdo_producto = $product->acuerdo_producto;
 		$object->producto_oferta = $product->producto_oferta;
-		$object->descuento = $product->descuento;
+		$object->descuento = !is_null($product->descuento) ? doubleval($product->precio_producto - $product->descuento) : $product->descuento;
 		$object->porcentaje_descuento = $product->porcentaje_descuento;
 		$object->promotion_code = $product->promotion_code;
 
@@ -478,6 +474,9 @@ class Producto extends BaseModel {
             $object->telefono_usuario = $product->telefono_usuario;
             $object->correo_electronico = $product->correo_electronico;
         }
+
+        // marketplace recommendation
+        $object->recomendaciones = Institucion::find(RegistroSesion::getInstitution())->marketplaceRecommendation()->get();
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);

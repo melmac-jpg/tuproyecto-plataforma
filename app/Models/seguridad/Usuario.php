@@ -42,14 +42,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad'];
 
 	/**
 	 * The attributes nulleables from the model.
 	 *
 	 * @var array
 	 */
-	protected $nullable = ['fecha_nacimiento_usuario'];
+	protected $nullable = ['fecha_nacimiento_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad'];
 
  	/**
 	 * Marital status
@@ -59,7 +59,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
  	public static $maritalStatus = [1 => 'Soltero', 2 => 'Casado', 3 => 'Divorciado', 4 => 'Viudo', 5 => 'Union Libre'];
 
  	/**
-	 * Marital status
+	 * Gender status
 	 *
 	 * @var array
 	 */
@@ -389,7 +389,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getUserId($id)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario')
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma', 'estado_civil_persona'
 		);
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->whereRaw("usuario.codigo_usuario = $id");
@@ -563,7 +563,24 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 			// attachment
 			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
- 		}
+        }
+         
+        if(RegistroSesion::institution()->datos_socio_economicos){
+            $object->jefe_hogar = $user->jefe_hogar;
+            $object->discapacidad = $user->discapacidad;
+            $object->codigo_tipo_vivienda = $user->codigo_tipo_vivienda;
+            $object->codigo_estrato = $user->codigo_estrato;
+            $object->codigo_lista_ocupacion = $user->codigo_lista_ocupacion;
+            $object->codigo_autodenominacion = $user->codigo_autodenominacion;
+            $object->codigo_grupo_poblacional = $user->codigo_grupo_poblacional;
+            $object->codigo_grupo_comunitario = $user->codigo_grupo_comunitario;
+            $object->codigo_grupo_social = $user->codigo_grupo_social;
+            $object->codigo_sector_trabajo = $user->codigo_sector_trabajo;
+            $object->cor_codigo_ciudad = $user->cor_codigo_ciudad;
+            $object->codigo_nivel_idioma = $user->codigo_nivel_idioma;
+            $object->codigo_localidad_ciudad = $user->codigo_localidad_ciudad;
+            $object->codigo_barrio_localidad = $user->codigo_barrio_localidad;
+        }
 
 		$object->contador_gamification = $user->contador_gamification;
 		$object->posicion_gamification = $user->posicion_gamification;
