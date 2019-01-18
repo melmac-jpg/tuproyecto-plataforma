@@ -231,7 +231,7 @@
             </figure>
             @if (Auth::guest())
                 <a class="button xlarge signin-button" href="http://dinamiza.cali.gov.co/register">REGÍSTRATE</a>
-            @endif    
+            @endif
         </section>
 
         <div id="main-land" class="main-section">
@@ -275,7 +275,6 @@
                 <div class="activate-container">
                     <div class="row">
                         <div class="mobile-12 columns">
-
                             <h2 class="section-title text-center white-text">Actívate</h2>
                             <p class="white-text text-center">Ingresa y obtén los diferentes beneficios de cada una de nuestras herramientas</p>
                         </div>
@@ -306,22 +305,28 @@
                         {{-- SECCIÓN SIME --}}
                         <div id="sime" class="content activate-content">
                             <div class="row">
-                                <div class="small-12 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema Municipal de Empleo? (<span
                                     >SIME</span>)</h2>
                                     <p class="activate-text white-text activate-content-text">El Sistema Municipal de Empleo (SIME) busca organizar, articular y vincular las diferentes instituciones inmersas en el ecosistema laboral, con el fin de ayudar a las personas a encontrar un empleo conveniente y a su vez ayudar a las empresas a contratar trabajadores acordes a sus necesidades.</p>
                                 </div>
-                                {{-- <div class="small-12 medium-6 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
                                     <div class="slick-carousel-activate-dinamiza">
                                         <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/sime/paso1.png" alt="">
                                         </div>
                                         <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/sime/paso2.png" alt="">
+                                        </div>
+                                        <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/sime/paso3.png" alt="">
+                                        </div>
+                                         <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/sime/paso4.png" alt="">
                                         </div>
                                     </div>
-                                </div> --}}
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="small-12 columns">
@@ -409,22 +414,25 @@
                         {{-- SECCIÓN SIDE --}}
                         <div id="side" class="content activate-content active">
                             <div class="row">
-                                <div class="small-12 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h2 class="activate-title white-text">¿Qué es el Sistema de Desarrollo Empresarial? (<span
                                     >SIDE</span>)</h2>
                                     <p class="activate-text white-text activate-content-text">En el Sistema de Desarrollo Empresarial (SIDE) fortalecemos a los emprendedores y empresarios del municipio de Santiago de Cali, pues articulamos y propiciamos el trabajo en conjunto con las entidades de apoyo que hacen parte del ecosistema de emprendimiento e innovación de la ciudad.</p><p class="activate-text white-text activate-content-text">Conectamos la oferta de servicios y programas de las diferentes entidades de apoyo, beneficiando empresarios en las diferentes fases del ciclo empresarial en la que se encuentran. Nuestro sistema está conformado por 58 entidades, entre instituciones públicas, académicas y privadas, que ofrecen herramientas para impulsar el crecimiento y la consolidación de los negocios.</p>
                                 </div>
-                                {{-- <div class="small-12 medium-6 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
                                     <div class="slick-carousel-activate-dinamiza">
                                         <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/side/step1.png" alt="">
                                         </div>
                                         <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/side/step2.png" alt="">
+                                        </div>
+                                        <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/side/step3.png" alt="">
                                         </div>
                                     </div>
-                                </div> --}}
+                                </div>
                             </div>
 
                             <div class="row">
@@ -521,23 +529,29 @@
                         {{-- SECCIÓN  MERCATÓN ACTÍVATE --}}
                         <div id="mercaton" class="content activate-content">
                             <div class="row">
-                                <div class="small-12 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h2 class="activate-title white-text">¿Qué es el <span
                                     >Mercatón Web</span>?</h2>
                                     <p class="activate-text white-text activate-content-text">Plataforma digital de comercio colaborativo que permite visibilizar, promover y activar conexiones de valor que potencializan la generación de ingresos y oportunidades de los empresarios y emprendimientos locales.</p>
                                     <p class="activate-text white-text activate-content-text">Nuestro objetivo es generar escenarios para visibilizar y promover iniciativas de los empresarios y emprendedores locales, incentivando la interacción entre estos y la comunidad caleña. A su vez, propiciamos espacios de networking como herramienta competitiva para la generación de conexiones de valor, fortaleciendo lazos de confianza y consolidando la comunidad empresarial local.</p>
                                 </div>
-                                {{-- <div class="small-12 medium-6 columns">
+                                <div class="small-12 medium-6 columns">
                                     <h3 class="activate-title white-text">¿Cómo funciona?</h3>
                                     <div class="slick-carousel-activate-dinamiza">
-                                        <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                       <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/mercaton/paso1.png" alt="">
                                         </div>
                                         <div class="wrap-img-slider">
-                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/carousel-no-img.png" alt="">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/mercaton/paso2.png" alt="">
+                                        </div>
+                                        <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/mercaton/paso3.png" alt="">
+                                        </div>
+                                        <div class="wrap-img-slider">
+                                            <img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/mercaton/paso4.png" alt="">
                                         </div>
                                     </div>
-                                </div> --}}
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="small-12 columns">

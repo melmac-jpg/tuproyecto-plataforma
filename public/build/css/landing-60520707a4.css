@@ -49525,7 +49525,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49535,7 +49535,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49545,7 +49545,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49555,7 +49555,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54262,7 +54262,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -54430,11 +54430,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners, .slick-slider-dinamiza, .slick-carousel-activate-dinamiza, .slick-stats-dinamiza, .slick-dinamiza-partners, .innpulsa-slick-stats, .slick-slider-innpulsa-team, .slick-feature-projects, .slick-slider-default {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel, .slick-copo-emprendimiento-news, .slick-copo-emprendimiento-partners, .slick-slider-dinamiza, .slick-carousel-activate-dinamiza, .slick-stats-dinamiza, .slick-dinamiza-partners, .innpulsa-slick-stats, .slick-slider-innpulsa-team, .slick-feature-projects, .slick-slider-default, .slick-carousel-activate-dinamiza {
   position: relative;
   min-height: 80px; }
   /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before, .slick-slider-dinamiza:before, .slick-carousel-activate-dinamiza:before, .slick-stats-dinamiza:before, .slick-dinamiza-partners:before, .innpulsa-slick-stats:before, .slick-slider-innpulsa-team:before, .slick-feature-projects:before, .slick-slider-default:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before, .slick-copo-emprendimiento-news:before, .slick-copo-emprendimiento-partners:before, .slick-slider-dinamiza:before, .slick-carousel-activate-dinamiza:before, .slick-stats-dinamiza:before, .slick-dinamiza-partners:before, .innpulsa-slick-stats:before, .slick-slider-innpulsa-team:before, .slick-feature-projects:before, .slick-slider-default:before, .slick-carousel-activate-dinamiza:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -54466,14 +54466,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide, .slick-slider-dinamiza .wrap-img-slider, .slick-slider-dinamiza .slick-slide, .slick-carousel-activate-dinamiza .wrap-img-slider, .slick-carousel-activate-dinamiza .slick-slide, .slick-stats-dinamiza .wrap-img-slider, .slick-stats-dinamiza .slick-slide, .slick-dinamiza-partners .wrap-img-slider, .slick-dinamiza-partners .slick-slide, .innpulsa-slick-stats .wrap-img-slider, .innpulsa-slick-stats .slick-slide, .slick-slider-innpulsa-team .wrap-img-slider, .slick-slider-innpulsa-team .slick-slide, .slick-feature-projects .wrap-img-slider, .slick-feature-projects .slick-slide, .slick-slider-default .wrap-img-slider, .slick-slider-default .slick-slide {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide, .slick-copo-emprendimiento-news .wrap-img-slider, .slick-copo-emprendimiento-news .slick-slide, .slick-copo-emprendimiento-partners .wrap-img-slider, .slick-copo-emprendimiento-partners .slick-slide, .slick-slider-dinamiza .wrap-img-slider, .slick-slider-dinamiza .slick-slide, .slick-carousel-activate-dinamiza .wrap-img-slider, .slick-carousel-activate-dinamiza .slick-slide, .slick-stats-dinamiza .wrap-img-slider, .slick-stats-dinamiza .slick-slide, .slick-dinamiza-partners .wrap-img-slider, .slick-dinamiza-partners .slick-slide, .innpulsa-slick-stats .wrap-img-slider, .innpulsa-slick-stats .slick-slide, .slick-slider-innpulsa-team .wrap-img-slider, .slick-slider-innpulsa-team .slick-slide, .slick-feature-projects .wrap-img-slider, .slick-feature-projects .slick-slide, .slick-slider-default .wrap-img-slider, .slick-slider-default .slick-slide, .slick-carousel-activate-dinamiza .wrap-img-slider, .slick-carousel-activate-dinamiza .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list, .slick-slider-dinamiza .slick-list, .slick-carousel-activate-dinamiza .slick-list, .slick-stats-dinamiza .slick-list, .slick-dinamiza-partners .slick-list, .innpulsa-slick-stats .slick-list, .slick-slider-innpulsa-team .slick-list, .slick-feature-projects .slick-list, .slick-slider-default .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list, .slick-copo-emprendimiento-news .slick-list, .slick-copo-emprendimiento-partners .slick-list, .slick-slider-dinamiza .slick-list, .slick-carousel-activate-dinamiza .slick-list, .slick-stats-dinamiza .slick-list, .slick-dinamiza-partners .slick-list, .innpulsa-slick-stats .slick-list, .slick-slider-innpulsa-team .slick-list, .slick-feature-projects .slick-list, .slick-slider-default .slick-list, .slick-carousel-activate-dinamiza .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -54481,13 +54481,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before, .slick-slider-dinamiza.slick-initialized:before, .slick-carousel-activate-dinamiza.slick-initialized:before, .slick-stats-dinamiza.slick-initialized:before, .slick-dinamiza-partners.slick-initialized:before, .innpulsa-slick-stats.slick-initialized:before, .slick-slider-innpulsa-team.slick-initialized:before, .slick-feature-projects.slick-initialized:before, .slick-slider-default.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before, .slick-copo-emprendimiento-news.slick-initialized:before, .slick-copo-emprendimiento-partners.slick-initialized:before, .slick-slider-dinamiza.slick-initialized:before, .slick-carousel-activate-dinamiza.slick-initialized:before, .slick-stats-dinamiza.slick-initialized:before, .slick-dinamiza-partners.slick-initialized:before, .innpulsa-slick-stats.slick-initialized:before, .slick-slider-innpulsa-team.slick-initialized:before, .slick-feature-projects.slick-initialized:before, .slick-slider-default.slick-initialized:before, .slick-carousel-activate-dinamiza.slick-initialized:before {
     content: none; }
   /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide, .slick-slider-dinamiza.slick-initialized .wrap-img-slider, .slick-slider-dinamiza.slick-initialized .slick-slide, .slick-carousel-activate-dinamiza.slick-initialized .wrap-img-slider, .slick-carousel-activate-dinamiza.slick-initialized .slick-slide, .slick-stats-dinamiza.slick-initialized .wrap-img-slider, .slick-stats-dinamiza.slick-initialized .slick-slide, .slick-dinamiza-partners.slick-initialized .wrap-img-slider, .slick-dinamiza-partners.slick-initialized .slick-slide, .innpulsa-slick-stats.slick-initialized .wrap-img-slider, .innpulsa-slick-stats.slick-initialized .slick-slide, .slick-slider-innpulsa-team.slick-initialized .wrap-img-slider, .slick-slider-innpulsa-team.slick-initialized .slick-slide, .slick-feature-projects.slick-initialized .wrap-img-slider, .slick-feature-projects.slick-initialized .slick-slide, .slick-slider-default.slick-initialized .wrap-img-slider, .slick-slider-default.slick-initialized .slick-slide {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide, .slick-copo-emprendimiento-news.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-news.slick-initialized .slick-slide, .slick-copo-emprendimiento-partners.slick-initialized .wrap-img-slider, .slick-copo-emprendimiento-partners.slick-initialized .slick-slide, .slick-slider-dinamiza.slick-initialized .wrap-img-slider, .slick-slider-dinamiza.slick-initialized .slick-slide, .slick-carousel-activate-dinamiza.slick-initialized .wrap-img-slider, .slick-carousel-activate-dinamiza.slick-initialized .slick-slide, .slick-stats-dinamiza.slick-initialized .wrap-img-slider, .slick-stats-dinamiza.slick-initialized .slick-slide, .slick-dinamiza-partners.slick-initialized .wrap-img-slider, .slick-dinamiza-partners.slick-initialized .slick-slide, .innpulsa-slick-stats.slick-initialized .wrap-img-slider, .innpulsa-slick-stats.slick-initialized .slick-slide, .slick-slider-innpulsa-team.slick-initialized .wrap-img-slider, .slick-slider-innpulsa-team.slick-initialized .slick-slide, .slick-feature-projects.slick-initialized .wrap-img-slider, .slick-feature-projects.slick-initialized .slick-slide, .slick-slider-default.slick-initialized .wrap-img-slider, .slick-slider-default.slick-initialized .slick-slide, .slick-carousel-activate-dinamiza.slick-initialized .wrap-img-slider, .slick-carousel-activate-dinamiza.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list, .slick-slider-dinamiza.slick-initialized .slick-list, .slick-carousel-activate-dinamiza.slick-initialized .slick-list, .slick-stats-dinamiza.slick-initialized .slick-list, .slick-dinamiza-partners.slick-initialized .slick-list, .innpulsa-slick-stats.slick-initialized .slick-list, .slick-slider-innpulsa-team.slick-initialized .slick-list, .slick-feature-projects.slick-initialized .slick-list, .slick-slider-default.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list, .slick-copo-emprendimiento-news.slick-initialized .slick-list, .slick-copo-emprendimiento-partners.slick-initialized .slick-list, .slick-slider-dinamiza.slick-initialized .slick-list, .slick-carousel-activate-dinamiza.slick-initialized .slick-list, .slick-stats-dinamiza.slick-initialized .slick-list, .slick-dinamiza-partners.slick-initialized .slick-list, .innpulsa-slick-stats.slick-initialized .slick-list, .slick-slider-innpulsa-team.slick-initialized .slick-list, .slick-feature-projects.slick-initialized .slick-list, .slick-slider-default.slick-initialized .slick-list, .slick-carousel-activate-dinamiza.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
@@ -70842,9 +70842,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
         margin-bottom: 0;
-        margin-left: -170px;
-        width: 340px;
-        top: 120px; } }
+        margin-left: -120px;
+        width: 240px;
+        top: 100px; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
       /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .dinamiza-logo {
@@ -70890,11 +70890,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 45, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button {
         font-size: 1rem;
-        margin-left: -133px; } }
-    /* line 75, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        margin-left: -103px;
+        padding: 0.9375rem 3.75rem; } }
+    /* line 67, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .signin-button:hover {
       color: #FFFFFF; }
-  /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 72, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slider-img {
     height: 100%;
     width: auto;
@@ -70907,47 +70908,47 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -ms-transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%); }
-  /* line 93, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+  /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
   #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza {
     height: 100%;
     margin: 0; }
-    /* line 97, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 89, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list {
       height: 100%; }
-      /* line 100, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 92, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-list .slick-track {
         height: 100%; }
-    /* line 105, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .wrap-img-slider {
       height: 100%; }
-    /* line 109, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 101, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content {
       position: absolute;
       top: 60px;
       width: 100%;
       height: 100%; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 116, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 108, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:before {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           top: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-top.png"); }
-        /* line 124, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 116, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content:after {
           background-size: 100% 100%;
           width: 100%;
           position: absolute;
           bottom: 0;
           content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/slider/slider-grid-bg-bottom.png"); } }
-      /* line 133, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 125, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content > .row {
         height: 100%; }
-      /* line 137, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 129, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content {
         margin-top: -5rem; }
-        /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
           color: #FFFFFF;
           text-align: center;
@@ -70959,46 +70960,46 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding-bottom: 2.8125rem;
           letter-spacing: 3px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
-              font-size: 1.875rem;
+              font-size: 1.5rem;
               line-height: 1.1;
               margin-bottom: 0.875rem;
               letter-spacing: 1px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 2.5rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+            /* line 132, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
             #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-slider-content .slider-content .slick-title-1 {
               font-size: 3rem;
               letter-spacing: 1px;
               padding-bottom: 1.5625rem; } }
-    /* line 179, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+    /* line 171, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
     #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
       bottom: 60px; }
       @media only screen and (min-width: 40.0625em) {
-        /* line 179, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 171, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots {
           bottom: 13%; } }
-      /* line 186, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+      /* line 178, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
       #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li {
         width: 8px;
         height: 8px;
         margin: 0 0.4375rem; }
-        /* line 191, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 183, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button {
           border-radius: 5px;
           background-color: rgba(255, 255, 255, 0.3);
           width: 6px;
           height: 6px; }
-          /* line 198, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+          /* line 190, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
           #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li button:before {
             content: none; }
-        /* line 204, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
+        /* line 196, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
         #wrapper-land.wrapper-dinamiza #dinamiza-slider .slick-slider-dinamiza .slick-dots li.slick-active button {
           background-color: #FFFFFF;
           border: 0;
@@ -71226,36 +71227,44 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 129, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .activate-title > span {
       color: #FFDB27; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 135, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .slick-carousel-activate-dinamiza {
+      margin-bottom: 1.875rem; } }
+  /* line 141, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .wrap-img-slider > img {
+    margin: 0 auto;
+    width: 100%; }
   @media only screen and (min-width: 40.0625em) {
-    /* line 134, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    /* line 147, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .tabs-content .activate-text {
       text-align: justify; } }
-  /* line 141, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 154, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate #sime, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate #side, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate #mercaton {
     overflow: visible;
     height: 800px; }
-  /* line 151, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 160, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-text {
     font-weight: 300;
     font-size: 1.25rem;
     line-height: 1.3; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 151, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 160, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-text {
         font-size: 1.0625rem; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-      /* line 151, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 160, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-text {
         font-size: 1.1875rem; } }
-  /* line 167, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 176, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-content {
     font-size: 2.5rem;
     background-color: rgba(255, 255, 255, 0.15); }
     @media only screen and (min-width: 40.0625em) {
-      /* line 167, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 176, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-content {
         font-size: 4rem; } }
-  /* line 176, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 185, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-content-item-list {
     background-color: rgba(255, 255, 255, 0.15);
     padding: 0.875rem;
@@ -71263,21 +71272,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-border-radius: 8px;
     border-radius: 8px;
     margin-bottom: 0.875rem; }
-  /* line 184, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 193, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-icon-check:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/activate/item-check-icon.png"); }
-  /* line 189, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 198, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-item-text {
     font-size: 0.8125rem; }
     @media only screen and (min-width: 40.0625em) {
-      /* line 189, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 198, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .activate-content .activate-content-section .activate-item-text {
         font-size: 1rem; } }
-  /* line 200, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+  /* line 209, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza {
     padding-bottom: 1.5625rem;
     position: relative; }
-    /* line 204, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    /* line 213, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next {
       border-top: 1px solid #FFFFFF;
       bottom: -7px;
@@ -71290,54 +71299,54 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       position: absolute;
       top: auto;
       width: 4em; }
-      /* line 216, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 225, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:hover, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:hover {
         border-top-color: #FFFFFF; }
-    /* line 221, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    /* line 230, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev {
       right: 1.125rem;
       left: auto;
       border-left: 1px solid #FFFFFF;
       transform: rotate(-45deg); }
-      /* line 227, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 236, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:hover {
         border-left-color: #FFDB27;
         border-top-color: #FFDB27; }
-      /* line 232, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 241, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-prev:before {
         content: ''; }
-    /* line 237, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    /* line 246, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next {
       right: 0;
       border-right: 1px solid #FFFFFF;
       transform: rotate(45deg); }
-      /* line 242, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 251, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:hover {
         border-right-color: #FFDB27;
         border-top-color: #FFDB27; }
-      /* line 247, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 256, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-next:before {
         content: ''; }
-    /* line 252, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+    /* line 261, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots {
       bottom: 0;
       text-align: left;
       width: auto; }
-      /* line 257, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+      /* line 266, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li {
         width: 8px;
         height: 8px;
         margin: 0 0.4375rem; }
-        /* line 262, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        /* line 271, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li button {
           border-radius: 5px;
           background-color: rgba(255, 255, 255, 0.3);
           width: 6px;
           height: 6px; }
-          /* line 269, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+          /* line 278, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
           #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li button:before {
             content: none; }
-        /* line 275, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
+        /* line 284, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-activate.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-activate .slick-carousel-activate-dinamiza .slick-dots li.slick-active button {
           background-color: #FFDB27;
           border: 0;
