@@ -121,7 +121,8 @@ class AdjuntoUsuarioController extends Controller {
 								->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
 						});
 						$query->where('institucion_documento.codigo_institucion', $attachedUser->codigo_institucion);
-						$query->where('institucion_documento.clasificacion_documento_institucion', Documento::getClass('entity'));
+                        $query->where('institucion_documento.clasificacion_documento_institucion', Documento::getClass('entity'));
+                        $query->where('institucion_documento.codigo_estado', Estado::getState('active'));
 						$query->where('institucion_documento.documento_requerido', true);
 						$required = $query->get();
 
@@ -134,7 +135,7 @@ class AdjuntoUsuarioController extends Controller {
 								break;
 							}
 						}
-
+                        
 						// Commit Transaction
 						DB::commit();
 						return Response::json($response);

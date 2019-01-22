@@ -66,7 +66,7 @@ return [
 		'main' => 'Proyectos',
 		'remove' => 'Eliminar emprendimiento',
 		'businessmodel' => 'Modelo de negocio',
-
+        
 		'project' => [
 			'stage' => 'Etapa',
 			'industry' => 'Industria',
@@ -77,7 +77,11 @@ return [
 				'industry' => 'Selecciona industria',
 				'city' => 'Selecciona ciudad'
 			],
-			'conversations' => 'Conversaciones',
+            'conversations' => 'Conversaciones',
+            'documents' => [
+                'title' => 'Documentos',
+                'description' => 'En esta sección podrás subir imágenes y documentos que complementen la información de tu proyecto.'
+            ],
 			'creator' => 'Creador',
 			'city' => 'Ciudad'
 		],

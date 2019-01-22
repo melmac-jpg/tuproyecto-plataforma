@@ -18,7 +18,14 @@ return [
 	'entities' => [
 		'entity' => 'Asesor de servicio',
 		'create' => 'Registro de proyecto',
-		'submit' => 'Registrar'
+        'submit' => 'Registrar',
+        
+        'project' => [
+            'documents' => [
+                'title' => 'Vinculación',
+                'description' => 'En esta sección debes adjuntar los siguientes documentos de tu emprendimiento: Cámara de Comercio con una vigencia no mayor a 3 meses, RUT y cédula del representante legal. Al terminar el proceso de validación de los documentos, te enviaremos una notificación con tu Carta de Compromiso de participación en el programa y podrás ingresar al Marketplace.'
+            ],
+        ]
 	],
 
 	// Evaluaciones
