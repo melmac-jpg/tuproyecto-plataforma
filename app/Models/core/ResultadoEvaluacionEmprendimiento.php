@@ -57,12 +57,13 @@ class ResultadoEvaluacionEmprendimiento extends Model
 		switch ($this->codigo_evaluacion_emprendimiento) {
 			case Innpulsa::$evaluation_challenge_1_2:
 				$score = Innpulsa::scoreChallenge_1_2($register);
+                break;
+            case Innpulsa::$evaluation_challenge_empodera_1_2:                
+                $score = Innpulsa::scoreChallengeEmpodera_1_2($register);                
 				break;
-
 			case Innpulsa::$evaluation_challenge_2:
 				$score = Innpulsa::scoreChallenge_2($register);
 				break;
-
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
 				break;

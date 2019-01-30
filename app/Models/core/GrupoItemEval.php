@@ -28,16 +28,25 @@ class GrupoItemEval extends Model
 			case 'enterprising_team': return 5;
 			case 'market': return 6;
 			case 'product': return 7;
-			case 'productive_chains': return 8;
+            case 'productive_chains': return 8;
+            
+            case 'average_differential_empodera': return 20;
+			case 'average_commercial_empodera': return 21;
+			case 'validation_commercial_empodera': return 22;
+			case 'average_work_team_empodera': return 23;
+			case 'enterprising_team_empodera': return 24;
+			case 'market_empodera': return 25;
+			case 'product_empodera': return 26;
+			case 'productive_chains_empodera': return 27;
 			default: return 'Not average identified';
 		endswitch;
 	}
 
 	public function averageGroup(RegistroFaseUsuario $register)
 	{
-		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('average_differential'), self::getGroup('average_commercial'), self::getGroup('validation_commercial'), self::getGroup('average_work_team'), self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
-		{
-			return Innpulsa::averageGroup($this, $register);
+        if(in_array($this->codigo_grupo_item_eval, [self::getGroup('average_differential'), self::getGroup('average_commercial'), self::getGroup('validation_commercial'), self::getGroup('average_work_team'), self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains'), self::getGroup('average_differential_empodera'), self::getGroup('average_commercial_empodera'), self::getGroup('validation_commercial_empodera'), self::getGroup('average_work_team_empodera'), self::getGroup('enterprising_team_empodera'), self::getGroup('market_empodera'), self::getGroup('product_empodera'), self::getGroup('productive_chains_empodera')]))
+		{            
+            return Innpulsa::averageGroup($this, $register);
 		}
 		return null;
 	}
