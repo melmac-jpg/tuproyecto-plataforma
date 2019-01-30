@@ -563,7 +563,7 @@
 									<a href="#project-discussion" title="{{ transtp('entities.project.conversations') }}" class="get-discussion-project">{{ transtp('entities.project.conversations') }}</a>
 								</li>
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
-									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
+									<a href="#project-document" title="{{ transtp('entities.project.documents.title') }}" class="get-documents-project">{{ transtp('entities.project.documents.title') }}</a>
 								</li>
 								<% if( (owner || creator || permissions.see_bussines_model) && modelo_negocio_institucion) { %>
 									<li class="tab-title  <%- tab=='modelodenegocio' ? 'active' : '' %>">

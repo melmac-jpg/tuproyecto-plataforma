@@ -41,7 +41,17 @@
 												<label class="label radius">{{ Lang::get('user.search') }}</label>
 												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
 											</a>
-										</li>
+                                        </li>
+                                        
+                                        @if(Auth::user()->hasRole(['jurado', 'super-admin']))
+                                            <li>
+                                                <a href="{{ URL::route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+                                                    <label class="label radius">{{ transtp('menu.evaluations') }}</label>
+                                                    <span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-clipboard-text"></i></span>
+                                                </a>
+                                            </li>
+                                        @endif 
+
 										<li>
 											<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 												<label class="label radius">{{ Lang::get('app.logout') }}</label>
@@ -70,7 +80,7 @@
 					<li class="left-nav-top-bar">
 						{{-- Left Nav Section --}}
 						<div class="left wrap-inst-logo show-for-medium-up">
-							<a href="{{ URL::route('comunidad.index') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+							<a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
 							</a>
 						</div>
@@ -142,7 +152,20 @@
 												</ul>
 											</a>
 										</li>
-										<li class="divider"><hr class="no-margin"></li>
+                                        
+                                        @if(Auth::user()->hasRole(['jurado', 'super-admin']))
+                                            <li class="divider"><hr class="no-margin"></li>
+                                            <li>
+                                                <a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+                                                    <ul class="inline-list-grid valign-center">
+                                                        <li>{{ transtp('menu.evaluations') }}</li>
+                                                        <li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+                                                    </ul>
+                                                </a>
+                                            </li>
+                                        @endif 
+
+                                        <li class="divider"><hr class="no-margin"></li>
 										<li>
 											<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 												<ul class="inline-list-grid valign-center">

@@ -328,4 +328,9 @@ class Institucion extends Model {
     {
         return $this->hasMany('App\RedSocialInstitucion','codigo_institucion', 'codigo_institucion');
     }
+
+    public function marketplaceRecommendation()
+    {
+        return $this->hasMany('App\RecomendacionMarketplace','codigo_institucion', 'codigo_institucion')->where('codigo_estado', Estado::getState('active'));
+    }
 }

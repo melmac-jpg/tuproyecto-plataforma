@@ -204,7 +204,7 @@ body {
 	*/
 	#project-wrapper {
     @include margin-top-module-menu;
-        
+
 		@extend %entities-main !optional;
 
 		#project-content {
@@ -245,6 +245,8 @@ body {
 	* ==============================
 	*/
 	#evaluation-project-wrapper {
+    @include margin-top-module-menu;
+
 		@extend %evaluator-main !optional;
 
 		#evaluation-project-content {

@@ -59,19 +59,19 @@
 												<li>
                                                     @if(!is_null($purchase->descuento)) 
                                                         <span class="text-xlg dark-text heavy-text text-line-through">
-                                                            ${{ number_format($purchase->valor_total_compra,0,',','.') }}
+                                                            ${{ number_format($purchase->valor_total_compra,2,',','.') }}
                                                         </span>
                                                         <br>
                                                         <span class="gray-light-text heavy-text text-xbg">
                                                             (-{{ $purchase->porcentaje_descuento }}%)
                                                         </span>
                                                         <span class="gray-dark-text heavy-text text-xbg">
-                                                            ${{ number_format($purchase->descuento,0,',','.') }}
+                                                            ${{ number_format($purchase->descuento,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
                                                         </span>
-                                                    @else    
+                                                    @else   
                                                         <span class="text-xlg dark-text heavy-text">
-                                                            ${{ number_format($purchase->valor_total_compra,0,',','.') }}
+                                                            ${{ number_format($purchase->valor_total_compra,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
                                                         </span>
                                                     @endif

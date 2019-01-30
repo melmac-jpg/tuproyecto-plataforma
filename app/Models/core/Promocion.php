@@ -67,12 +67,12 @@ class Promocion extends Model
 		$query->join('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
 		$query->join('core.producto', function($join){
             $join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
-                ->where('detalle_promocion.codigo_estado', Estado::getState('active'))
+                // ->where('detalle_promocion.codigo_estado', Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 		$query->where('promocion.codigo_promocion', $promotion_code);
 		return $query->first();
-	}
+    }
 
 	public static function promotions(array $filters = [])
 	{

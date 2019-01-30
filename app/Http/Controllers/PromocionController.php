@@ -46,8 +46,8 @@ class PromocionController extends Controller
      */
     public function create()
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
  
@@ -67,12 +67,20 @@ class PromocionController extends Controller
      */
     public function store(Request $request)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
         if($request->ajax()){
+            $promotion_days = RegistroSesion::institution()->dias_maximos_promo;
+            if(!is_null($promotion_days)){
+                $validationDate = (strtotime($request->fecha_fin_promocion) - strtotime($request->fecha_inicio_promocion)) / (60 * 60 * 24);
+                if($validationDate > $promotion_days){
+                    return response()->json(['success' => false, 'errors' => "El intervalo entre la fecha de inicio y la fecha fin no puede ser superior a $promotion_days días, verifique."]);
+                }
+            }
+
 			$data = $request->all();
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
@@ -86,7 +94,7 @@ class PromocionController extends Controller
             }
 
 			$promotion = new Promocion;
-			if ($promotion->isValid($data)) {
+			if($promotion->isValid($data)) {
 
 				DB::beginTransaction();
 	        	try {
@@ -150,10 +158,18 @@ class PromocionController extends Controller
 			abort(403);
 		}
 
-		$promotion = Promocion::promotion( $codigo_promocion );
-		if(!$promotion instanceof Promocion){
-			throw new \Exception("No se encontró el id: $codigo_promocion");
-		}
+		$validationType = Promocion::find($codigo_promocion);
+		if(!$validationType instanceof Promocion){
+            throw new \Exception("No se encontró el id: $codigo_promocion");
+        }
+        
+        if($validationType->tipo_promocion == Promocion::getTypePromo('promotion')){
+            $promotion = Promocion::promotion( $codigo_promocion );
+        }
+
+        if($validationType->tipo_promocion == Promocion::getTypePromo('advertisement')){
+            $promotion = $validationType;
+        }
 
 		if($request->ajax()){
 			return response()->json( Promocion::buildPromotion($promotion) );
@@ -168,8 +184,8 @@ class PromocionController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
@@ -177,12 +193,20 @@ class PromocionController extends Controller
 		list($codigo_promocion) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
 			abort(403);
-		}
+        }
+        
+        $validationType = Promocion::find($codigo_promocion);
+		if(!$validationType instanceof Promocion){
+            throw new \Exception("No se encontró el id: $codigo_promocion");
+        }
+        
+        if($validationType->tipo_promocion == Promocion::getTypePromo('promotion')){
+            $promotion = Promocion::promotion( $codigo_promocion );
+        }
 
-		$promotion = Promocion::promotion( $codigo_promocion );
-		if(!$promotion instanceof Promocion){
-			throw new \Exception("No se encontró el id: $codigo_promocion");
-		}
+        if($validationType->tipo_promocion == Promocion::getTypePromo('advertisement')){
+            $promotion = $validationType;
+        }
 
 		if($request->ajax()){
 			return response()->json( Promocion::buildPromotion($promotion) );
@@ -200,12 +224,20 @@ class PromocionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // Only create products when institucion has permission create-products
-        if(!Institucion::hasPermission('create-products')) {
+        // Only create products when institucion has permission create-promotion
+        if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
 
 		if($request->ajax()){
+            $promotion_days = RegistroSesion::institution()->dias_maximos_promo;
+            if(!is_null($promotion_days)){
+                $validationDate = (strtotime($request->fecha_fin_promocion) - strtotime($request->fecha_inicio_promocion)) / (60 * 60 * 24);
+                if($validationDate > $promotion_days){
+                    return response()->json(['success' => false, 'errors' => "El intervalo entre la fecha de inicio y la fecha fin no puede ser superior a $promotion_days días, verifique."]);
+                }
+            }
+            
 			$data = $request->all();
 
 			// Decrypt src-params

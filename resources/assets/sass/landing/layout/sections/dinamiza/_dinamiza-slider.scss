@@ -17,9 +17,9 @@
 
 			@media #{$mobile-only}, #{$small-only} {
 				margin-bottom: 0;
-				margin-left: -170px;
-				width: 340px;
-				top: 120px;
+				margin-left: -120px;
+				width: 240px;
+				top: 100px;
 			}
 
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
@@ -56,20 +56,12 @@
 			font-size: rem-calc(21);
 			left: 50%;
 			margin-left: -147px;
-
-
 			bottom: 20%;
-
-
 
 			@media #{$mobile-only}, #{$small-only} {
 				font-size: rem-calc(16);
-				margin-left: -133px;
-			}
-
-
-			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-
+				margin-left: -103px;
+        padding: rem-calc(15 60);
 			}
 
 			&:hover {
@@ -149,7 +141,7 @@
 						letter-spacing: 3px;
 
 						@media #{$mobile-only}, #{$small-only} {
-							font-size: rem-calc(30);
+							font-size: rem-calc(24);
 							line-height: 1.1;
 							margin-bottom: rem-calc(14);
 							letter-spacing: 1px;

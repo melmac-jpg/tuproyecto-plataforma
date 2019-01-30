@@ -70,7 +70,7 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 
-	&#user-tabs-filter, &#project-tabs-navs, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#project-tabs-filter, &#marketplace-tabs-filter, &#marketplace-tabs-navs, &#evaluation-tabs-filter, &#help-tabs-filter {
+	&#user-tabs-filter, &#project-tabs-navs, &#call-tabs-filter, &#learn-tabs-filter, &#mentor-list-tabs-filter, &#project-tabs-navs, &#project-tabs-filter, &#marketplace-tabs-filter, &#marketplace-tabs-navs, &#evaluation-tabs-navs, &#evaluation-tabs-filter, &#help-tabs-filter {
 		dd, .tab-title {
 			margin: rem-calc(0 10);
 
@@ -90,7 +90,7 @@ $tabs-menu-height: rem-calc(50) !default;
       overflow: visible;
     }
   }
-  
+
   dd, .tab-title {
   	float: none;
   	display: inline-block;
@@ -151,7 +151,7 @@ $tabs-menu-height: rem-calc(50) !default;
           @include side-radius(bottom, $global-radius);
         }
       }
-      
+
       &:hover, &.active {
         > a {
           border-bottom-color: transparent;
