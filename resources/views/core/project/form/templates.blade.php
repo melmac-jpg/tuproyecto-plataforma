@@ -311,7 +311,7 @@
 			<div class="small-12 medium-9 medium-centered columns">
 				<p class="text-center">Archivos adjuntos</p>
 				<% if(owner){ %>
-					<small class="description-field-form text-center">En esta sección podrás subir imágenes y documentos que complementen la información de tu proyecto</small>
+					<small class="description-field-form text-center">{{ transtp('entities.project.documents.description') }}</small>
 				<% } %>
 			</div>
 		</div>

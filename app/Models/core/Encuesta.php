@@ -379,7 +379,10 @@ class Encuesta extends Model {
 			if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
 				// Queue email Innpulsa
 				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
-            }else {                
+            }else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])){
+				// Queue email Innpulsa
+				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+            }else{                
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
 		}
@@ -406,6 +409,14 @@ class Encuesta extends Model {
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			// Aldea valid apply first challenge
 			$valid = Innpulsa::validFirstChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
+		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
+			// Aldea valid apply first challenge empodera
+			$valid = Innpulsa::validFirstChallengeEmpodera($userSurvey, $request);
 			if(!$valid->success) {
 				$response->error = $valid->data;
 				return $response;
@@ -521,6 +532,8 @@ class Encuesta extends Model {
 		$score = 0;
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			$score = Innpulsa::scoreChallenge_1($userSurvey);
+		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
+			$score = Innpulsa::scoreChallengeEmpodera_1($userSurvey);
 		}
 		return $score;
 	}

@@ -90,25 +90,17 @@
 	<script type="text/template" id="evaluation-project-base-tpl">
 
 		<!-- module navigation -->
-        <div id="evaluation-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+        {{-- <div id="evaluation-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="evaluation-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
                         <li class="tab-title active">
-                            <a href="#" title="" class="linkto-inst-color">Inicio</a>
-                        </li>
-						<li class="tab-title has-dropdown tab-more" data-options role="navigation">
-                            <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
-                            <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
-                                <li>
-                                    <a href="#" class="mdi mdi-plus drop-icon-left">Crear evaluación</a>
-                                </li>
-                            </ul>
+                            <a href="{{ route('evaluacion.index') }}" title="" class="linkto-inst-color">Inicio</a>
                         </li>
                     </ul>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- module responsive navigation -->
         <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
