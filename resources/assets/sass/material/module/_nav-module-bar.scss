@@ -9,8 +9,8 @@
 
 // desktop navigation
 
-.wrapper-module-menu-section { 
-  &#project-menu-nav, &#learn-menu-nav, &#marketplace-menu-nav {
+.wrapper-module-menu-section {
+  &#project-menu-nav, &#learn-menu-nav, &#marketplace-menu-nav, &#evaluation-menu-nav {
     position: fixed;
     width: 100%;
     top: 65px;
@@ -103,7 +103,7 @@
           display: block;
 
           &:hover {
-            background-color: transparent; 
+            background-color: transparent;
           }
 
           &:first-child {

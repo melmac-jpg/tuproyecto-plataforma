@@ -3,7 +3,7 @@
 return [
     'mail.subject' => 'Confirmación Inscripción Primer Reto',
     'mail.program' => 'Confirmación Inscripción en el programa',
-	'mail.body' => '¡Bienvenido a ALDEA, emprendamos juntos una Aventura que nos conecta!<br/>Acabas de completar el formulario de inscripción, en un plazo aproximado de 30 días nos pondremos en contacto contigo para comunicarte el resultado de tu postulación.
+	'mail.body' => 'Bienvenido/a a ALDEA, emprendamos juntos una Aventura que nos conecta.<br/>Acabas de completar el formulario de inscripción, en un plazo aproximado de 60 días nos pondremos en contacto contigo y te comunicaremos el resultado de tu postulación.
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
 
@@ -18,7 +18,14 @@ return [
 	'entities' => [
 		'entity' => 'Asesor de servicio',
 		'create' => 'Registro de proyecto',
-		'submit' => 'Registrar'
+        'submit' => 'Registrar',
+        
+        'project' => [
+            'documents' => [
+                'title' => 'Vinculación',
+                'description' => 'En esta sección debes adjuntar los siguientes documentos de tu emprendimiento: Cámara de Comercio con una vigencia no mayor a 3 meses, RUT y cédula del representante legal. Al terminar el proceso de validación de los documentos, te enviaremos una notificación con tu Carta de Compromiso de participación en el programa y podrás ingresar al Marketplace.'
+            ],
+        ]
 	],
 
 	// Evaluaciones

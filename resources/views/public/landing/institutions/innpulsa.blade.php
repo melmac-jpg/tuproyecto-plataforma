@@ -19,7 +19,6 @@
 		 {{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
-
             {{-- requisitos --}}
             @include('public.landing.institutions.innpulsa.requirements')
 

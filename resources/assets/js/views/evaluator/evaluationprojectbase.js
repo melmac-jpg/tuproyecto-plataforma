@@ -89,7 +89,9 @@ app || (app = {});
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');
-			}
+                $(document).foundation();
+                $(document).foundation('tab', 'reflow');
+            }
 
 			// reload plugins
 			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
