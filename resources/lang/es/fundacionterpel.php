@@ -33,7 +33,7 @@ return [
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Postula tu proyecto',
-		'wmessage' => '<p>Solo puedes postular un proyecto para que represente tu <strong class="inst-color-secondary">Institución Educativa</strong>.</p>',
+		'wmessage' => '<p>Postula los proyectos que representarán a tu <strong class="inst-color-secondary">Institución Educativa</strong>.</p>',
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong> si lo has creado anteriormente, de lo contrario debes crearlo haciendo click en el botón “más” (+).',
 		'discussions' => 'Preguntas Frecuentes'
 	],
