@@ -327,19 +327,19 @@
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-projectsboard">
-								<h6 class="dfc-colombia-stats-number white-text">507</h6>
+								<h6 class="dfc-colombia-stats-number white-text">651</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">PROYECTOS<br> IMPLEMENTADOS</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-teaching">
-								<h6 class="dfc-colombia-stats-number white-text">7.970</h6>
+								<h6 class="dfc-colombia-stats-number white-text">10.3320</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">DOCENTES</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-study">
-								<h6 class="dfc-colombia-stats-number white-text">221.872</h6>
+								<h6 class="dfc-colombia-stats-number white-text">308.572</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">ESTUDIANTES</span>
 							</div>
 						</li>
