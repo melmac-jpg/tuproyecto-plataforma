@@ -54238,6 +54238,7 @@ app || (app = {});
 		},
 		parameters: {
 			section: '',
+            evaluation: null,
 			dataFilter: {}
 		},
 
@@ -54342,6 +54343,10 @@ app || (app = {});
 					_this.getEvaluationList();
 				},
 
+                'evaluation': function (params) {
+					_this.getEvaluation();
+				},
+
 				'default': function (params) {
 					_this.getEvaluationList();
 				}
@@ -54371,8 +54376,24 @@ app || (app = {});
 			});
 			this.evaluationListView.render();
 			this.evaluationListView.trigger('getData');
-		}
+		},
 
+        /**
+		* get evaluation detail
+		*/
+		getEvaluation: function () {
+            
+            this.projectEvaluationModel = new app.ProjectEvaluationModel();
+            this.projectEvaluationModel.set({'url_asignacion_jurado': this.parameters.evaluation}, {'silent':true});
+
+            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
+                this.evaluationProjectDetailView.stopListening();
+                this.evaluationProjectDetailView.undelegateEvents();
+            }
+
+            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
+            this.projectEvaluationModel.fetch();
+        }
 	});
 
 })(jQuery, this, this.document);
@@ -54709,7 +54730,7 @@ app || (app = {});
 
 	app.EvaluationProjectDetailView = Backbone.View.extend({
 
-		el: '#evaluation-project-content',
+		el: '#evaluation-inner-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
 		templateProject: _.template( ($('#project-info-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
@@ -57261,7 +57282,6 @@ app || (app = {});
         * show list evaluator
         */
         getEvaluationProjectsMain: function (queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -57277,18 +57297,13 @@ app || (app = {});
         * show view evaluator
         */
         getEvaluationProject: function (evaluation) {
+            var parameters = {
+                section: 'evaluation',
+                evaluation: evaluation
+            };
 
-            this.projectEvaluationModel = new app.ProjectEvaluationModel();
-            this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
-
-
-            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
-                this.evaluationProjectDetailView.stopListening();
-                this.evaluationProjectDetailView.undelegateEvents();
-            }
-
-            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch();
+            this.evaluationProjectBase.parameters = parameters;
+            this.evaluationProjectBase.render();
         },
 
         /**
