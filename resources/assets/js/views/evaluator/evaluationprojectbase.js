@@ -17,6 +17,7 @@ app || (app = {});
 		},
 		parameters: {
 			section: '',
+            evaluation: null,
 			dataFilter: {}
 		},
 
@@ -121,6 +122,10 @@ app || (app = {});
 					_this.getEvaluationList();
 				},
 
+                'evaluation': function (params) {
+					_this.getEvaluation();
+				},
+
 				'default': function (params) {
 					_this.getEvaluationList();
 				}
@@ -150,8 +155,24 @@ app || (app = {});
 			});
 			this.evaluationListView.render();
 			this.evaluationListView.trigger('getData');
-		}
+		},
 
+        /**
+		* get evaluation detail
+		*/
+		getEvaluation: function () {
+            
+            this.projectEvaluationModel = new app.ProjectEvaluationModel();
+            this.projectEvaluationModel.set({'url_asignacion_jurado': this.parameters.evaluation}, {'silent':true});
+
+            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
+                this.evaluationProjectDetailView.stopListening();
+                this.evaluationProjectDetailView.undelegateEvents();
+            }
+
+            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
+            this.projectEvaluationModel.fetch();
+        }
 	});
 
 })(jQuery, this, this.document);

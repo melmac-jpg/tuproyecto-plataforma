@@ -11,7 +11,7 @@ app || (app = {});
 
 	app.EvaluationProjectDetailView = Backbone.View.extend({
 
-		el: '#evaluation-project-content',
+		el: '#evaluation-inner-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
 		templateProject: _.template( ($('#project-info-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),

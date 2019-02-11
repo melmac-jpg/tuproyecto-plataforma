@@ -1448,7 +1448,6 @@ app || (app = {});
         * show list evaluator
         */
         getEvaluationProjectsMain: function (queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -1464,18 +1463,13 @@ app || (app = {});
         * show view evaluator
         */
         getEvaluationProject: function (evaluation) {
+            var parameters = {
+                section: 'evaluation',
+                evaluation: evaluation
+            };
 
-            this.projectEvaluationModel = new app.ProjectEvaluationModel();
-            this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
-
-
-            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
-                this.evaluationProjectDetailView.stopListening();
-                this.evaluationProjectDetailView.undelegateEvents();
-            }
-
-            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch();
+            this.evaluationProjectBase.parameters = parameters;
+            this.evaluationProjectBase.render();
         },
 
         /**
