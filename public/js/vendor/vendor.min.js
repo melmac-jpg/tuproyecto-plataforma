@@ -31146,7 +31146,7 @@ function closure ( target, options ){
 
     AbstractChosen.prototype.choice_label = function(item) {
       if (this.include_group_label_in_selected && (item.group_label != null)) {
-        return "<b class='group-name'>" + (this.escape_html(item.group_label)) + "</b>" + item.html;
+        return "<b class='group-name'>" + item.group_label + "</b>" + item.html;
       } else {
         return item.html;
       }
@@ -66915,11 +66915,11 @@ else {
 /*! 2016-08-18 */
 
 /**
- * jquery.Jcrop.js v0.9.15
+ * jquery.Jcrop.js v0.9.12
  * jQuery Image Cropping Plugin - released under MIT License 
  * Author: Kelly Hallman <khallman@gmail.com>
  * http://github.com/tapmodo/Jcrop
- * Copyright (c) 2008-2018 Tapmodo Interactive LLC {{{
+ * Copyright (c) 2008-2013 Tapmodo Interactive LLC {{{
  *
  * Permission is hereby granted, free of charge, to any person
  * obtaining a copy of this software and associated documentation

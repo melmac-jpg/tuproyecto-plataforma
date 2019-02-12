@@ -86,15 +86,21 @@
 			</div>
 		</div>
     </script>
-    
+
 	{{-- Base content evaluator --}}
 	<script type="text/template" id="evaluation-project-base-tpl">
+
 
 		<!-- module navigation -->
         <div id="evaluation-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="evaluation-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+
+                    	<li class="tab-title left">
+                            <a class="tabs-back-button mdi mdi-chevron-left vcenter tab-icon-left" href="" title="">Volver</a>
+                    	</li>
+
                         <li class="tab-title active">
                             <a href="<%- Route.route('evaluacion.index') %>" title="" class="linkto-inst-color">Inicio</a>
                         </li>
