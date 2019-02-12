@@ -96,11 +96,9 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="evaluation-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-
                     	<li class="tab-title left">
                             <a class="tabs-back-button mdi mdi-chevron-left vcenter tab-icon-left" href="" title="">Volver</a>
                     	</li>
-
                         <li class="tab-title active">
                             <a href="<%- Route.route('evaluacion.index') %>" title="" class="linkto-inst-color">Inicio</a>
                         </li>
@@ -114,6 +112,8 @@
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
+                        <a href="#" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-right vcenter"></i>Volver</a>
+                        
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Principal<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
                         <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="active">

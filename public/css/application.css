@@ -57678,17 +57678,17 @@ ul.tags-icon-list {
     .wrapper-module-responsive-nav {
       top: 65px; } }
   /* line 33, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-  .wrapper-module-responsive-nav .sub-nav button {
+  .wrapper-module-responsive-nav .sub-nav button, .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a {
     text-transform: none;
     margin-bottom: 0;
     padding: 0.6875rem 1.0625rem 0.6875rem 1.375rem;
     border: 0;
     font-size: 0.875rem; }
     /* line 40, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-    .wrapper-module-responsive-nav .sub-nav button:focus {
+    .wrapper-module-responsive-nav .sub-nav button:focus, .wrapper-module-responsive-nav .sub-nav a:focus, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:focus {
       background-color: rgba(0, 0, 0, 0.1); }
     /* line 44, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-    .wrapper-module-responsive-nav .sub-nav button:after {
+    .wrapper-module-responsive-nav .sub-nav button:after, .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a:after, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:after, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:after {
       border: none; }
   /* line 49, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
   .wrapper-module-responsive-nav .sub-nav .f-dropdown {
