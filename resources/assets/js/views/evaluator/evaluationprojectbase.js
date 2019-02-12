@@ -55,7 +55,9 @@ app || (app = {});
 		* Render view element
 		*/
 		render: function () {
-			var attributes = {};
+			var attributes = {
+                section: this.parameters.section
+            };
 
 			this.$el.html( this.template(attributes) );
 

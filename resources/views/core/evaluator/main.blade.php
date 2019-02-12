@@ -89,8 +89,6 @@
 
 	{{-- Base content evaluator --}}
 	<script type="text/template" id="evaluation-project-base-tpl">
-
-        <% console.log('TemplateBase', Backbone.history) %>
 		<!-- module navigation -->
         <div id="evaluation-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
@@ -101,7 +99,7 @@
                             <a href="javascript:history.back();" class="tabs-back-button mdi mdi-chevron-left vcenter tab-icon-left button-history-back" title="Volver">Volver</a>
                     	</li>
 
-                        <li class="tab-title">
+                        <li class="tab-title <%- section == 'evaluationList' ? 'active' : '' %>">
                             <a href="<%- Route.route('evaluacion.index') %>" title="Inicio" class="linkto-inst-color">Inicio</a>
                         </li>
                     </ul>
@@ -114,9 +112,11 @@
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
+                        <a href="javascript:history.back();" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-right vcenter"></i>Volver</a>
+                        
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Principal<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
                         <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
-                            <li class="active">
+                            <li class="<%- section == 'evaluationList' ? 'active' : '' %>">
                                 <a href="<%- Route.route('evaluacion.index') %>" title="">Evaluaciones</a>
                             </li>
                         </ul>
