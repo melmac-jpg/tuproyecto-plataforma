@@ -141,7 +141,8 @@
 	
 	<script type="text/template" id="purchase-confirm-offer-tpl">
 		<p><?php echo e(transtp('marketplace.offer.seller.confirmation')); ?></p>
-	</script>
+    </script>
+    
 
 	
 	<script type="text/template" id="purchase-cancel-offer-tpl">
@@ -151,7 +152,14 @@
 	
 	<script type="text/template" id="purchase-confirm-cancel-tpl">
 		<p>¿Desea cancelar la compra?</p>
+    </script>
+    
+    
+	<script type="text/template" id="purchase-store-confirm-tpl">
+        <p><?php echo e(transtp('marketplace.purchase.store.confirmation')); ?></p>
+        
 	</script>
+
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

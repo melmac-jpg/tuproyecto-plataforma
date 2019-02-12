@@ -40230,15 +40230,16 @@ app || (app = {});
                         if(!_.isUndefined(re.success)) {
 	                        if( re.success ){
                                 var data = {
-                                    shipping: re.codigo_compra
+                                    shipping: re.codigo_compra,
+                                    purchase: re.codigo_compra
                                 };
 
                                 if(!_.isEmpty(re.promotion_code)){
                                     data.promotion_code = re.promotion_code
                                 }
-
-	                            // rediret continue purchase shipping
-                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', data )) );
+                              
+                               
+                                window.Misc.redirect( window.Misc.urlFull(Route.route( re.redirect, data)) );
                                 return;
 	                        }
 	                   		window.Misc.showAlertBox( conf );
@@ -40253,15 +40254,34 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-
+            var _this = this
+            console.log('onStore method called!');
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
+            nombre_producto = this.model.get('nombre_producto');
+            
 
             if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
                 data.promotion_code = this.parameters.dataFilter['promotion_code'];
             }
 
-            this.purchaseModel.save( data, {wait:true} );
+            this.confirmOffer = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    template: _.template( ($('#purchase-store-confirm-tpl').html() || '') ),
+                    titleConfirm : 'Compra de "' + nombre_producto + '"' ,
+                    onConfirm: function () {
+                        
+                 
+                        _this.purchaseModel.save( data, {wait:true} );
+                
+                    
+                    }
+                }
+            });
+            this.confirmOffer.render();
+
+            // this.purchaseModel.save( data, {wait:true} );            
         },
    });
 

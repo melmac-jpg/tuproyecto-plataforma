@@ -32,7 +32,8 @@
 							<p class="clean-bottom desc-product-purchase gray-dark-text text-md ellipsis">{{ $product->resumen_producto }}</p>
 						</li>
 					</ul>
-				</li>
+                </li>
+                @if($shipping)
 				<li>
 					<h4 class="sky-blue-text thin-header">
 						<i class="mdi mdi-package-variant mdi-36 vcenter gray-light"></i>
@@ -41,7 +42,8 @@
 					<div>
 						<span class="text-md dark-text lighter-text">{{ $shipping->nombre_tipo_envio }} <span class="light-text">{{ $shipping->descripcion_tipo_envio }}</span></span>
 					</div>
-				</li>
+                </li>
+                @endif
 				<li>
 					<h4 class="sky-blue-text thin-header">
 						<i class="mdi mdi-cash-multiple mdi-36 vcenter gray-light"></i>

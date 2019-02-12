@@ -4,7 +4,11 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Validator, TuProyecto, DB, Input, Auth, Config;
+use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
+
+use  App\Institucion;
+
+use Custom\Innpulsa;
 
 class Compra extends Model
 {
@@ -328,4 +332,89 @@ class Compra extends Model
     {
         return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
     }
+
+    /**
+     *  Prepare and send the notification email after a succesful purchase
+     * @param  App\TipoPago|false  $payment 
+     * @param  App\TipoEnvio|false  $shipping 
+	 * @return true|Response
+     */
+    public function sendEmailPurchase( $payment, $shipping)
+    {
+       
+        
+        $product = Producto::find($this->codigo_producto);
+        if(!$product instanceof Producto) {
+            abort(404);
+        }
+
+        $seller = Usuario::find($product->codigo_usuario);
+				if(!$seller instanceof Usuario){
+					abort(404);
+                }
+
+        $purchaser = Usuario::find(Auth::user()->codigo_usuario);
+			    if(!$purchaser instanceof Usuario){
+				    abort(404);
+			    }
+
+        if($payment)
+        {
+            if(!$payment instanceof TipoPago) {
+                abort(404);
+            }
+        }
+        
+        if($shipping)
+        {
+            if(!$shipping instanceof TipoEnvio) {
+                abort(404);
+            }
+        }
+
+       	// Mail notification
+		$data = [];
+		$data['_subject'] = Lang::get('purchase.confirm.sale.subject', ['product' => $product->nombre_producto]);
+        $data['_template'] = 'emails.purchase.notificationsale';
+
+
+		// Data Template
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('innpulsa'):
+                $proyectEntity = Innpulsa::getProyectEntity($this);
+                if(!$purchaser instanceof Usuario){
+                    abort(404);
+                }
+                $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario;
+                
+			break;
+			default:
+				$data['_name_entity_user_action'] = '';
+			break;
+        }
+        
+        $data['_name_user_action'] = $purchaser->nombre_usuario;
+        $data['_url_user_action'] = $purchaser->getProfileUrl();
+        $data['_to'] = $seller->correo_electronico;
+        $data['_to_name'] = $seller->nombre_usuario;
+        $data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$this->url_producto], false);
+        $data['_name_product'] = $product->nombre_producto;
+        $data['_image_product'] = $product->imagen_producto;
+        $data['_total_value_purchase'] = $this->valor_total_compra;
+        $data['_total_value_points'] = $this->valor_total_puntos;
+        $data['_product_unit'] = $this->unidad_producto;
+        $data['_payment'] = $payment->nombre_tipo_pago;
+        $data['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
+        $data['_email_purchaser'] = $purchaser->correo_electronico;
+        $data['_phones_purchaser'] = sprintf('%s %s %s', $purchaser->telefono_usuario, '-' , $purchaser->movil_usuario);
+
+        SendEmail::notification($data);
+
+        
+        Log::debug('Sucess!!!');
+        Log::debug(['data'=>$data, '$purchaser'=>$purchaser, 'purchase'=>$this]);
+        
+
+        return true;
+    } 
 }

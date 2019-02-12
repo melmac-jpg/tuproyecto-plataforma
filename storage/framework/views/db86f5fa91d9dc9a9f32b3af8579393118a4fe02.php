@@ -157,13 +157,7 @@
 		<?php if(Auth::check()): ?>
 			<ul class="inline-list-grid menu-nav-user">
 				<li>
-<<<<<<< HEAD
-					
-
-					<a href="#" class="avatar" data-options="align:bottom" data-dropdown="user-opt">
-=======
 					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
->>>>>>> ddf984d6cc7fce871c034f4ca14c3fa5a78ac9ce
 		    			<img src="<?php echo e(Auth::user()->imagen_usuario); ?>" alt="<?php echo e(Auth::user()->nombre_usuario); ?>" onerror="imageDefault(this, '<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</a>
 
