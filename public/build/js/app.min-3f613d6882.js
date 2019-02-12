@@ -54739,7 +54739,8 @@ app || (app = {});
 		events: {
 			'submit #form-evaluation-project': 'onStore',
 			'click .to-return-evaluation': 'onReturnStage',
-			'click .edit-field': 'onRenderToEdit'
+			'click .edit-field': 'onRenderToEdit',
+            'click .button-history-back' : 'OnBack' 
 		},
 		parameters: {
 		  //
@@ -54848,6 +54849,12 @@ app || (app = {});
 
 			this.ready();
 		},
+
+        onBack: function (e) {
+            e.preventDefault();
+            
+            console.log('onBack', Backbone.history)
+        },
 
 		/**
 		* Fires before of run render function

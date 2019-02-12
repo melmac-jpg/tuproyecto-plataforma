@@ -13,7 +13,7 @@ app || (app = {});
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-project-base-tpl').html() || '') ),
 		events: {
-		  //
+            // 
 		},
 		parameters: {
 			section: '',
