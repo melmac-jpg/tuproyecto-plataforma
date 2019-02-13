@@ -78,7 +78,7 @@
 					</div>
 					<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 						<div class="flex-video widescreen vimeo about-video">
-							<iframe width="560" height="315" src="https://www.youtube.com/embed/de6vKcE8jLI?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+							<iframe width="560" height="315" src="https://www.youtube.com/embed/6NnhtRjKh2Y?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 						</div>
 					</div>
 				</div>
@@ -89,8 +89,8 @@
 			<div class="row">
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-program-head-box text-center">
-						<h1 class="title-section-land">CONVOCATORIA DISEÑA EL CAMBIO 2018</h1>
-						<p class="designforchange-program-dates">Fecha de inicio: <span>15 de marzo</span> - Fecha de cierre: <span>18 de octubre</span></p>
+						<h1 class="title-section-land">RETO DISEÑA EL CAMBIO 2019</h1>
+						<p class="designforchange-program-dates">Fecha de inicio: <span>4 de febrero</span> - Fecha de cierre: <span>30 de agosto</span></p>
 						<p class="designforchange-program-text">Invitamos a estudiantes y profesores a compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad. <span>Participa siguiendo estos 3 pasos:</span></p>
 					</div>
 				</div>
@@ -139,7 +139,7 @@
 				<div class="row">
 					<div class="medium-12 columns">
 						<div class="text-center">
-							<a href="https://www.youtube.com/watch?v=CWppSnjSRPo&feature=youtu.be" class="button medium radius btn-lowerc designforchange-program-button">Ver video tutorial de cómo aplicar</a>
+							<a target="_blank" href="https://disenaelcambio.fundacionterpel.org/blog/general/como-aplicar-a-disena-el-cambio-2019" class="button medium radius btn-lowerc designforchange-program-button">Ver cómo aplicar</a>
 						</div>
 					</div>
 				</div>
@@ -232,22 +232,22 @@
 				</div>
 				<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 					<div class="flex-video widescreen vimeo dfc-successful-projects-video">
-						<iframe width="560" height="315" src="https://www.youtube.com/embed/LEypBQa9NTs?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
 				</div>
 			</div>
 			<div class="row">
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/proyectos-finalistas-disena-el-cambio-2017-2">
-							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-proyectos-finalistas-2017.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyectos finalistas 2017</h5>
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyectos-finalistas-2018">
+							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/922738617.jpg" alt="">
+							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyectos finalistas 2018</h5>
 						</a>
 					</div>
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/disena-el-cambio-en-otros-paises">
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/disena-el-cambio-en-otros-paises-2018">
 							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-otros-paises.jpg" alt="">
 							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Diseña el cambio en otros países</h5>
 						</a>
@@ -255,17 +255,17 @@
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/premiacion-2017">
-							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-premiacion-2017.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación Diseña el Cambio 2017</h5>
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/premiacion-disena-el-cambio-2018">
+							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/1806253725.jpg" alt="">
+							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación Diseña el Cambio 2018</h5>
 						</a>
 					</div>
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/proyecto-ganador-disena-el-cambio-2017">
-							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-proyecto-ganador-2017.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyecto Ganador 2017</h5>
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyecto-ganador-2018">
+							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/87021431.jpg" alt="">
+							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyecto Ganador 2018</h5>
 						</a>
 					</div>
 				</div>
@@ -277,9 +277,9 @@
 				<div class="medium-6 columns">
 					<div class="terpel-dfc-faq-box">
 						<h2 class="title-section-land text-left">PREGUNTAS FRECUENTES</h2>
-						<p class="dfc-faq-text title-small">¿Tienes dudas con respecto a <span>Diseña el Cambio 2018</span> y el uso de nuestra plataforma?</p>
+						<p class="dfc-faq-text title-small">¿Tienes dudas con el reto <span>Diseña el Cambio 2019</span> y el uso de nuestra plataforma?</p>
 						<p class="dfc-faq-text title-small">Aquí podrás resolver cada una de ellas.</p>
-						<p class="dfc-faq-text title-small">Si tienes una duda o inquietud adicional, escríbenos por el <span>botón de ayuda.</span></p>
+						<p class="dfc-faq-text title-small">Si tienes una duda o inquietud adicional, escríbenos por el <span><a target="_blank" href="http://ayudadisenaelcambio.coposoftware.com/">botón de ayuda.</a></span></p>
 					</div>
 				</div>
 				<div class="medium-6 columns">
@@ -312,7 +312,7 @@
 				<div class="medium-12 columns">
 					<div class="text-center stats-dfc-head-box">
 						<h2 class="title-section-land text-center white-text">DISEÑA EL CAMBIO EN COLOMBIA</h2>
-						<p class="title-small head-text">Durante estos 6 años hemos contribuido a un cambio positivo en las diferentes comunidades de Colombia, los niños y jóvenes se han convertido en personas líderes, brindando soluciones de desarrollo e innovación a diferentes problemáticas de su entorno.</p>
+						<p class="title-small head-text">Durante estos 7 años hemos contribuido a un cambio positivo en las diferentes comunidades de Colombia, los niños y jóvenes se han convertido en personas líderes, brindando soluciones de desarrollo e innovación a diferentes problemáticas de su entorno.</p>
 					</div>
 				</div>
 			</div>
@@ -327,19 +327,19 @@
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-projectsboard">
-								<h6 class="dfc-colombia-stats-number white-text">507</h6>
+								<h6 class="dfc-colombia-stats-number white-text">651</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">PROYECTOS<br> IMPLEMENTADOS</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-teaching">
-								<h6 class="dfc-colombia-stats-number white-text">7.970</h6>
+								<h6 class="dfc-colombia-stats-number white-text">10.3320</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">DOCENTES</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-study">
-								<h6 class="dfc-colombia-stats-number white-text">221.872</h6>
+								<h6 class="dfc-colombia-stats-number white-text">308.572</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">ESTUDIANTES</span>
 							</div>
 						</li>

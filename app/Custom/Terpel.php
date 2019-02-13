@@ -12,7 +12,7 @@ class Terpel
 {
 	public static $register = 31;
 
-	public static $challenge = 75;
+	public static $challenge = 99;
 
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
@@ -41,17 +41,17 @@ class Terpel
 		}
 
 		// Valid survey
-		if(isset($request['pregunta_2152'])) {
-			$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', 2152)
-				->where('texto_respuesta_encuesta', $request['pregunta_2152'])
-				->where('codigo_usuario_encuesta', '!=', $userSurvey->codigo_usuario_encuesta)
-				->first();
-			if($answer instanceof RespuestaEncuesta) {
-				$response->success = false;
-				$response->data = "Ya se encuentra registrada una institución con este código DANE.";
-				return $response;
-			}
-		}
+		// if(isset($request['pregunta_2152'])) {
+		// 	$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', 2152)
+		// 		->where('texto_respuesta_encuesta', $request['pregunta_2152'])
+		// 		->where('codigo_usuario_encuesta', '!=', $userSurvey->codigo_usuario_encuesta)
+		// 		->first();
+		// 	if($answer instanceof RespuestaEncuesta) {
+		// 		$response->success = false;
+		// 		$response->data = "Ya se encuentra registrada una institución con este código DANE.";
+		// 		return $response;
+		// 	}
+		// }
 
 		if(isset($request['current_page']) && $request['current_page'] == 2) {
 			// Validar maximo 1 tematicas por proyecto
@@ -60,7 +60,7 @@ class Terpel
 			$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
-			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 177);
+			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 236);
 			$thematics = $query->get();
 
 			$ctrThematics = 0;
@@ -82,7 +82,7 @@ class Terpel
 				return $response;
 			}			
 
-			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [2174,2176,2178,2180,2182,2184,2186,2190,2192])->delete();
+			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [3293,3295,3297,3299,3300,3302,3304,3306,3307])->delete();
 		}
 
 
@@ -94,7 +94,7 @@ class Terpel
 			$query_spheres->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query_spheres->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query_spheres->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
-			$query_spheres->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 175);
+			$query_spheres->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 240);
 			$spheres = $query_spheres->get();
 
 			$ctrSpheres = 0;
@@ -111,7 +111,7 @@ class Terpel
 				return $response;
 			}
 
-			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [2213,2224,2235])->delete();
+			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [3327,3337,3348])->delete();
 		}
 		return $response;
 	}
@@ -121,12 +121,12 @@ class Terpel
 		$query = RespuestaEncuesta::query();
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [2151, 2197,2198,2199,2205,2248, 2201, 2205]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [3269, 3310,3311,3312,3314,3318, 3361]);
 		$query->orderBy('respuesta_encuesta.codigo_respuesta_encuesta', 'asc');
 		$answers = $query->get();
 
 		// Institucion
-		$institution = $answers->where('codigo_pregunta_encuesta', 2151)->first();
+		$institution = $answers->where('codigo_pregunta_encuesta', 3269)->first();
 		if(!is_null($institution) && $institution instanceof RespuestaEncuesta) {
 			$user->cargo_entidad = $institution->texto_respuesta_encuesta;
 		}
@@ -135,7 +135,7 @@ class Terpel
 		$html = '<dl>';
 		foreach ($answers as $answer)
 		{
-			if(!in_array($answer->codigo_pregunta_encuesta, [2151])) {
+			if(!in_array($answer->codigo_pregunta_encuesta, [3269])) {
 				$html.= "<dt>{$answer->texto_pregunta_encuesta}</dt>";
 				$html.= "<dd>{$answer->texto_respuesta_encuesta}</dd>";
 			}

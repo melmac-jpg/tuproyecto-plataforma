@@ -66,9 +66,8 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      37 => 'Laravel\\Cashier\\CashierServiceProvider',
-      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Laravel\\Cashier\\CashierServiceProvider',
+      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -422,8 +421,8 @@
     'port' => '587',
     'from' => 
     array (
-      'address' => 'hello@example.com',
-      'name' => 'Example',
+      'address' => 'info@tuproyecto.com',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -556,9 +555,9 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => NULL,
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (

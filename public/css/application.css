@@ -12422,8 +12422,13 @@ th.hide-for-touch {
 /* MaterialDesignIcons.com */
 @font-face {
   font-family: "Material Design Icons";
+<<<<<<< HEAD
   src: url("fonts/materialdesignicons-webfont.eot?v=2.4.85");
   src: url("fonts/materialdesignicons-webfont.eot?#iefix&v=2.4.85") format("embedded-opentype"), url("fonts/materialdesignicons-webfont.woff2?v=2.4.85") format("woff2"), url("fonts/materialdesignicons-webfont.woff?v=2.4.85") format("woff"), url("fonts/materialdesignicons-webfont.ttf?v=2.4.85") format("truetype"), url("fonts/materialdesignicons-webfont.svg?v=2.4.85#materialdesigniconsregular") format("svg");
+=======
+  src: url("fonts/materialdesignicons-webfont.eot?v=2.8.94");
+  src: url("fonts/materialdesignicons-webfont.eot?#iefix&v=2.8.94") format("embedded-opentype"), url("fonts/materialdesignicons-webfont.woff2?v=2.8.94") format("woff2"), url("fonts/materialdesignicons-webfont.woff?v=2.8.94") format("woff"), url("fonts/materialdesignicons-webfont.ttf?v=2.8.94") format("truetype"), url("fonts/materialdesignicons-webfont.svg?v=2.8.94#materialdesigniconsregular") format("svg");
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   font-weight: normal;
   font-style: normal; }
 /* line 1, ../../resources/assets/libs/mdi/scss/_core.scss */
@@ -12515,6 +12520,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F008"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-account-child:before {
+  content: "\FA88"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-account-child-circle:before {
+  content: "\FA89"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-circle:before {
   content: "\F009"; }
 
@@ -12523,6 +12539,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F00A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-account-details:before {
+  content: "\F631"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-edit:before {
   content: "\F6BB"; }
 
@@ -12547,6 +12570,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F00D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-account-minus-outline:before {
+  content: "\FAEB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-multiple:before {
   content: "\F00E"; }
 
@@ -12595,6 +12625,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F015"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-account-remove-outline:before {
+  content: "\FAEC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-search:before {
   content: "\F016"; }
 
@@ -12607,14 +12644,28 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F630"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-account-settings-variant:before {
   content: "\F631"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+=======
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-star:before {
   content: "\F017"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-account-supervisor:before {
+  content: "\FA8A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-account-supervisor-circle:before {
+  content: "\FA8B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-account-switch:before {
   content: "\F019"; }
 
@@ -12743,6 +12794,217 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F02B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-alpha-a:before {
+  content: "\41"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-a-box:before {
+  content: "\FAED"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-b:before {
+  content: "\42"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-b-box:before {
+  content: "\FAEE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-c:before {
+  content: "\43"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-c-box:before {
+  content: "\FAEF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-d:before {
+  content: "\44"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-d-box:before {
+  content: "\FAF0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-e:before {
+  content: "\45"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-e-box:before {
+  content: "\FAF1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-f:before {
+  content: "\46"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-f-box:before {
+  content: "\FAF2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-g:before {
+  content: "\47"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-g-box:before {
+  content: "\FAF3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-h:before {
+  content: "\48"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-h-box:before {
+  content: "\FAF4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-i:before {
+  content: "\49"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-i-box:before {
+  content: "\FAF5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-j:before {
+  content: "\4A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-j-box:before {
+  content: "\FAF6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-k:before {
+  content: "\4B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-k-box:before {
+  content: "\FAF7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-l:before {
+  content: "\4C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-l-box:before {
+  content: "\FAF8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-m:before {
+  content: "\4D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-m-box:before {
+  content: "\FAF9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-n:before {
+  content: "\4E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-n-box:before {
+  content: "\FAFA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-o:before {
+  content: "\4F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-o-box:before {
+  content: "\FAFB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-p:before {
+  content: "\50"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-p-box:before {
+  content: "\FAFC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-q:before {
+  content: "\51"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-q-box:before {
+  content: "\FAFD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-r:before {
+  content: "\52"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-r-box:before {
+  content: "\FAFE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-s:before {
+  content: "\53"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-s-box:before {
+  content: "\FAFF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-t:before {
+  content: "\54"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-t-box:before {
+  content: "\FB00"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-u:before {
+  content: "\55"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-u-box:before {
+  content: "\FB01"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-v:before {
+  content: "\56"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-v-box:before {
+  content: "\FB02"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-w:before {
+  content: "\57"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-w-box:before {
+  content: "\FB03"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-x:before {
+  content: "\58"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-x-box:before {
+  content: "\FB04"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-y:before {
+  content: "\59"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-y-box:before {
+  content: "\FB05"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-z:before {
+  content: "\5A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-alpha-z-box:before {
+  content: "\FB06"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-alphabetical:before {
   content: "\F02C"; }
 
@@ -12767,6 +13029,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F02F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-ampersand:before {
+  content: "\FA8C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-amplifier:before {
   content: "\F030"; }
 
@@ -12779,6 +13048,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F032"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-android-auto:before {
+  content: "\FA8D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-android-debug-bridge:before {
   content: "\F033"; }
 
@@ -12815,10 +13091,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5D8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-animation-outline:before {
+  content: "\FA8E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-animation-play:before {
   content: "\F939"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-animation-play-outline:before {
+  content: "\FA8F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-anvil:before {
   content: "\F89A"; }
 
@@ -12867,10 +13157,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F614"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-approval:before {
   content: "\F790"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+=======
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-apps:before {
   content: "\F03B"; }
 
@@ -12907,10 +13200,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F042"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-bottom-left-bold-outline:before {
+  content: "\F9B6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-bottom-left-thick:before {
+  content: "\F9B7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-bottom-right:before {
   content: "\F043"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-bottom-right-bold-outline:before {
+  content: "\F9B8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-bottom-right-thick:before {
+  content: "\F9B9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-collapse:before {
   content: "\F615"; }
 
@@ -12943,6 +13258,25 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F84C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-decision:before {
+  content: "\F9BA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-decision-auto:before {
+  content: "\F9BB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-decision-auto-outline:before {
+  content: "\F9BC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-decision-outline:before {
+  content: "\F9BD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-down:before {
   content: "\F045"; }
 
@@ -12971,6 +13305,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F049"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-down-bold-outline:before {
+  content: "\F9BE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-down-box:before {
   content: "\F6BF"; }
 
@@ -13047,6 +13388,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F051"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-left-bold-outline:before {
+  content: "\F9BF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-left-box:before {
   content: "\F6C0"; }
 
@@ -13059,6 +13407,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F053"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-left-right-bold-outline:before {
+  content: "\F9C0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-left-thick:before {
   content: "\F04E"; }
 
@@ -13091,6 +13446,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F058"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-right-bold-outline:before {
+  content: "\F9C1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-right-box:before {
   content: "\F6C1"; }
 
@@ -13119,10 +13481,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F05B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-top-left-bold-outline:before {
+  content: "\F9C2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-top-left-thick:before {
+  content: "\F9C3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-top-right:before {
   content: "\F05C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-top-right-bold-outline:before {
+  content: "\F9C4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-arrow-top-right-thick:before {
+  content: "\F9C5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-up:before {
   content: "\F05D"; }
 
@@ -13151,10 +13535,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F061"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-up-bold-outline:before {
+  content: "\F9C6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-up-box:before {
   content: "\F6C2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-arrow-up-down-bold-outline:before {
+  content: "\F9C7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-arrow-up-drop-circle:before {
   content: "\F062"; }
 
@@ -13171,6 +13569,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F802"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-aspect-ratio:before {
+  content: "\FA23"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-assistant:before {
   content: "\F064"; }
 
@@ -13231,6 +13636,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F804"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-babel:before {
+  content: "\FA24"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-baby:before {
   content: "\F06C"; }
 
@@ -13255,6 +13667,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F850"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-balloon:before {
+  content: "\FA25"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-ballot:before {
+  content: "\F9C8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-ballot-outline:before {
+  content: "\F9C9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bandcamp:before {
   content: "\F674"; }
 
@@ -13263,6 +13690,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F070"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bank-transfer:before {
+  content: "\FA26"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bank-transfer-in:before {
+  content: "\FA27"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bank-transfer-out:before {
+  content: "\FA28"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-barcode:before {
   content: "\F071"; }
 
@@ -13555,6 +13997,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F09B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bell-off-outline:before {
+  content: "\FA90"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bell-outline:before {
   content: "\F09C"; }
 
@@ -13563,6 +14012,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F09D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bell-plus-outline:before {
+  content: "\FA91"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bell-ring:before {
   content: "\F09E"; }
 
@@ -13575,10 +14031,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0A0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bell-sleep-outline:before {
+  content: "\FA92"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-beta:before {
   content: "\F0A1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-betamax:before {
+  content: "\F9CA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bible:before {
   content: "\F0A2"; }
 
@@ -13691,6 +14161,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0BA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-book-lock:before {
+  content: "\F799"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-book-lock-open:before {
+  content: "\F79A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-book-minus:before {
   content: "\F5D9"; }
 
@@ -13699,6 +14180,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0BB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-book-multiple-minus:before {
+  content: "\FA93"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-book-multiple-plus:before {
+  content: "\FA94"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-book-multiple-remove:before {
+  content: "\FA95"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-book-multiple-variant:before {
   content: "\F0BC"; }
 
@@ -13719,12 +14215,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5DB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-book-secure:before {
   content: "\F799"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-unsecure:before {
   content: "\F79A"; }
+=======
+.mdi-book-remove:before {
+  content: "\FA96"; }
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-variant:before {
@@ -13739,10 +14240,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0C1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bookmark-minus:before {
+  content: "\F9CB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bookmark-minus-outline:before {
+  content: "\F9CC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bookmark-music:before {
   content: "\F0C2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bookmark-off:before {
+  content: "\F9CD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bookmark-off-outline:before {
+  content: "\F9CE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bookmark-outline:before {
   content: "\F0C3"; }
 
@@ -13867,6 +14390,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F637"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-braille:before {
+  content: "\F9CF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-brain:before {
+  content: "\F9D0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bridge:before {
   content: "\F618"; }
 
@@ -13883,10 +14417,36 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0D8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-briefcase-edit:before {
+  content: "\FA97"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-briefcase-minus:before {
+  content: "\FA29"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-briefcase-outline:before {
   content: "\F813"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-briefcase-plus:before {
+  content: "\FA2A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-briefcase-remove:before {
+  content: "\FA2B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-briefcase-search:before {
+  content: "\FA2C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-briefcase-upload:before {
   content: "\F0D9"; }
 
@@ -13943,6 +14503,25 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0E4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bug-check:before {
+  content: "\FA2D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bug-check-outline:before {
+  content: "\FA2E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bug-outline:before {
+  content: "\FA2F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-bulldozer:before {
+  content: "\FB07"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bulletin-board:before {
   content: "\F0E5"; }
 
@@ -13951,6 +14530,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0E6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bullhorn-outline:before {
+  content: "\FB08"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bullseye:before {
   content: "\F5DD"; }
 
@@ -13963,6 +14549,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0E7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-bus-alert:before {
+  content: "\FA98"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-bus-articulated-end:before {
   content: "\F79B"; }
 
@@ -14007,10 +14600,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0EC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calculator-variant:before {
+  content: "\FA99"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-calendar:before {
   content: "\F0ED"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calendar-alert:before {
+  content: "\FA30"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-calendar-blank:before {
   content: "\F0EE"; }
 
@@ -14027,6 +14634,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8A6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calendar-export:before {
+  content: "\FB09"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-calendar-heart:before {
+  content: "\F9D1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-calendar-import:before {
+  content: "\FB0A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-calendar-multiple:before {
   content: "\F0F1"; }
 
@@ -14035,6 +14657,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0F2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calendar-multiselect:before {
+  content: "\FA31"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-calendar-plus:before {
   content: "\F0F3"; }
 
@@ -14055,6 +14684,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F94B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calendar-star:before {
+  content: "\F9D2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-calendar-text:before {
   content: "\F0F5"; }
 
@@ -14063,6 +14699,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0F6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-calendar-week:before {
+  content: "\FA32"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-calendar-week-begin:before {
+  content: "\FA33"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-call-made:before {
   content: "\F0F7"; }
 
@@ -14191,6 +14838,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7A5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-caps-lock:before {
+  content: "\FA9A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-car:before {
   content: "\F10B"; }
 
@@ -14307,10 +14961,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F116"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cash-refund:before {
+  content: "\FA9B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cash-usd:before {
   content: "\F117"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cassette:before {
+  content: "\F9D3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cast:before {
   content: "\F118"; }
 
@@ -14347,6 +15015,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F11D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cellphone-arrow-down:before {
+  content: "\F9D4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cellphone-basic:before {
   content: "\F11E"; }
 
@@ -14387,6 +15062,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F94F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cellphone-screenshot:before {
+  content: "\FA34"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cellphone-settings:before {
   content: "\F123"; }
 
@@ -14495,10 +15177,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5E1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-check-decagram:before {
+  content: "\F790"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-check-outline:before {
   content: "\F854"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-checkbook:before {
+  content: "\FA9C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-checkbox-blank:before {
   content: "\F12E"; }
 
@@ -14619,18 +15315,94 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F140"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-chevron-down-box:before {
+  content: "\F9D5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-down-box-outline:before {
+  content: "\F9D6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-down-circle:before {
+  content: "\FB0B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-down-circle-outline:before {
+  content: "\FB0C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-chevron-left:before {
   content: "\F141"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-chevron-left-box:before {
+  content: "\F9D7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-left-box-outline:before {
+  content: "\F9D8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-left-circle:before {
+  content: "\FB0D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-left-circle-outline:before {
+  content: "\FB0E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-chevron-right:before {
   content: "\F142"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-chevron-right-box:before {
+  content: "\F9D9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-right-box-outline:before {
+  content: "\F9DA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-right-circle:before {
+  content: "\FB0F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-right-circle-outline:before {
+  content: "\FB10"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-chevron-up:before {
   content: "\F143"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-chevron-up-box:before {
+  content: "\F9DB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-up-box-outline:before {
+  content: "\F9DC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-up-circle:before {
+  content: "\FB11"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-chevron-up-circle-outline:before {
+  content: "\FB12"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-chili-hot:before {
   content: "\F7B1"; }
 
@@ -14647,7 +15419,11 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F61A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-christiantiy:before {
+=======
+.mdi-christianity:before {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   content: "\F952"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -14663,10 +15439,56 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8D4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-circle-medium:before {
+  content: "\F9DD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-circle-outline:before {
   content: "\F765"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-circle-slice-1:before {
+  content: "\FA9D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-2:before {
+  content: "\FA9E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-3:before {
+  content: "\FA9F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-4:before {
+  content: "\FAA0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-5:before {
+  content: "\FAA1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-6:before {
+  content: "\FAA2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-7:before {
+  content: "\FAA3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-slice-8:before {
+  content: "\FAA4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-circle-small:before {
+  content: "\F9DE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cisco-webex:before {
   content: "\F145"; }
 
@@ -14675,6 +15497,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F146"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-city-variant:before {
+  content: "\FA35"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-city-variant-outline:before {
+  content: "\FA36"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-clipboard:before {
   content: "\F147"; }
 
@@ -14727,6 +15560,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F14E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-clipboard-text-outline:before {
+  content: "\FA37"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-clippy:before {
   content: "\F14F"; }
 
@@ -14811,6 +15651,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F15F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cloud-alert:before {
+  content: "\F9DF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cloud-braces:before {
   content: "\F7B4"; }
 
@@ -14843,6 +15690,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F166"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-cloud-question:before {
+  content: "\FA38"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cloud-search:before {
   content: "\F955"; }
 
@@ -14955,6 +15809,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F640"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-collapse-all:before {
+  content: "\FAA5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-collapse-all-outline:before {
+  content: "\FAA6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-color-helper:before {
   content: "\F179"; }
 
@@ -14979,6 +15844,25 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F17E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-comment-arrow-left:before {
+  content: "\F9E0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-comment-arrow-left-outline:before {
+  content: "\F9E1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-comment-arrow-right:before {
+  content: "\F9E2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-comment-arrow-right-outline:before {
+  content: "\F9E3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-comment-check:before {
   content: "\F17F"; }
 
@@ -14987,6 +15871,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F180"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-comment-eye:before {
+  content: "\FA39"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-comment-eye-outline:before {
+  content: "\FA3A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-comment-multiple:before {
   content: "\F85E"; }
 
@@ -14999,6 +15894,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F182"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-comment-plus:before {
+  content: "\F9E4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-comment-plus-outline:before {
   content: "\F183"; }
 
@@ -15027,6 +15929,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F187"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-comment-search:before {
+  content: "\FA3B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-comment-search-outline:before {
+  content: "\FA3C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-comment-text:before {
   content: "\F188"; }
 
@@ -15075,6 +15988,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6CA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-contain:before {
+  content: "\FA3D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-contain-end:before {
+  content: "\FA3E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-contain-start:before {
+  content: "\FA3F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-content-copy:before {
   content: "\F18F"; }
 
@@ -15107,6 +16035,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F61B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-content-save-settings-outline:before {
+  content: "\FB13"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-contrast:before {
   content: "\F195"; }
 
@@ -15167,6 +16102,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F675"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-credit-card-refund:before {
+  content: "\FAA7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-credit-card-scan:before {
   content: "\F19D"; }
 
@@ -15215,6 +16157,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F958"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-crystal-ball:before {
+  content: "\FB14"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-cube:before {
   content: "\F1A6"; }
 
@@ -15299,6 +16248,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1B0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-currency-php:before {
+  content: "\F9E5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-currency-rub:before {
   content: "\F1B1"; }
 
@@ -15355,6 +16311,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1B8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-database-check:before {
+  content: "\FAA8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-database-export:before {
   content: "\F95D"; }
 
@@ -15363,6 +16326,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F95C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-database-lock:before {
+  content: "\FAA9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-database-minus:before {
   content: "\F1B9"; }
 
@@ -15431,6 +16401,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5E8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-delete-outline:before {
+  content: "\F9E6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-delete-restore:before {
   content: "\F818"; }
 
@@ -15463,10 +16440,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1C4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-desktop-mac-dashboard:before {
+  content: "\F9E7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-desktop-tower:before {
   content: "\F1C5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-desktop-tower-monitor:before {
+  content: "\FAAA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-details:before {
   content: "\F1C6"; }
 
@@ -15555,6 +16546,7 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F641"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-discord:before {
   content: "\F66F"; }
 
@@ -15571,6 +16563,28 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F95F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+=======
+.mdi-disc:before {
+  content: "\F5EE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-disc-alert:before {
+  content: "\F1D1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-disc-player:before {
+  content: "\F95F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-discord:before {
+  content: "\F66F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-dishwasher:before {
+  content: "\FAAB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-disqus:before {
   content: "\F1D2"; }
 
@@ -15587,6 +16601,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1D5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-dlna:before {
+  content: "\FA40"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-dna:before {
   content: "\F683"; }
 
@@ -15607,6 +16628,25 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F867"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-doctor:before {
+  content: "\FA41"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-dog:before {
+  content: "\FA42"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-dog-service:before {
+  content: "\FAAC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-dog-side:before {
+  content: "\FA43"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-dolby:before {
   content: "\F6B2"; }
 
@@ -15635,6 +16675,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F868"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-dot-net:before {
+  content: "\FAAD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-dots-horizontal:before {
   content: "\F1D8"; }
 
@@ -15659,6 +16706,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1DA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-download-multiple:before {
+  content: "\F9E8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-download-network:before {
   content: "\F6F3"; }
 
@@ -15715,6 +16769,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7C4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-ear-hearing-off:before {
+  content: "\FA44"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-earth:before {
   content: "\F1E7"; }
 
@@ -15735,6 +16796,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-egg:before {
+  content: "\FAAE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-egg-easter:before {
+  content: "\FAAF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-eight-track:before {
+  content: "\F9E9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-eject:before {
   content: "\F1EA"; }
 
@@ -15763,6 +16839,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6CE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-email-check:before {
+  content: "\FAB0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-email-check-outline:before {
+  content: "\FAB1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-email-lock:before {
+  content: "\F1F1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-email-open:before {
   content: "\F1EF"; }
 
@@ -15775,6 +16866,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1F0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-email-plus:before {
+  content: "\F9EA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-email-plus-outline:before {
+  content: "\F9EB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-email-search:before {
   content: "\F960"; }
 
@@ -15783,14 +16885,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F961"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-email-secure:before {
   content: "\F1F1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+=======
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-email-variant:before {
   content: "\F5F0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-ember:before {
+  content: "\FB15"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-emby:before {
   content: "\F6B3"; }
 
@@ -15839,6 +16951,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1FA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-engine-off:before {
+  content: "\FA45"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-engine-off-outline:before {
+  content: "\FA46"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-engine-outline:before {
   content: "\F1FB"; }
 
@@ -15863,6 +16986,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1FF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-et:before {
+  content: "\FAB2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ethereum:before {
   content: "\F869"; }
 
@@ -15899,10 +17029,28 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F205"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-exit-run:before {
+  content: "\FA47"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-exit-to-app:before {
   content: "\F206"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-expand-all:before {
+  content: "\FAB3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-expand-all-outline:before {
+  content: "\FAB4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-exponent:before {
   content: "\F962"; }
 
@@ -15975,6 +17123,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F20E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-facebook-workplace:before {
+  content: "\FB16"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-factory:before {
   content: "\F20F"; }
 
@@ -16003,6 +17158,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6D2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-feature-search:before {
+  content: "\FA48"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-feature-search-outline:before {
+  content: "\FA49"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-fedora:before {
   content: "\F8DA"; }
 
@@ -16019,6 +17185,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F73A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-file-alert:before {
+  content: "\FA4A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-alert-outline:before {
+  content: "\FA4B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-cabinet:before {
+  content: "\FAB5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-file-chart:before {
   content: "\F215"; }
 
@@ -16047,6 +17228,25 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F21A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-file-document-box-multiple:before {
+  content: "\FAB6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-document-box-multiple-outline:before {
+  content: "\FAB7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-document-box-outline:before {
+  content: "\F9EC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-document-outline:before {
+  content: "\F9ED"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-file-download:before {
   content: "\F964"; }
 
@@ -16087,6 +17287,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F221"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-file-move:before {
+  content: "\FAB8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-file-multiple:before {
   content: "\F222"; }
 
@@ -16131,6 +17338,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F86E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-file-replace:before {
+  content: "\FB17"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-replace-outline:before {
+  content: "\FB18"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-file-restore:before {
   content: "\F670"; }
 
@@ -16147,6 +17365,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8DB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-file-upload:before {
+  content: "\FA4C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-file-upload-outline:before {
+  content: "\FA4D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-file-video:before {
   content: "\F22B"; }
 
@@ -16323,10 +17552,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F249"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-floppy-variant:before {
+  content: "\F9EE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-flower:before {
   content: "\F24A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-flower-outline:before {
+  content: "\F9EF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-flower-tulip:before {
+  content: "\F9F0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-flower-tulip-outline:before {
+  content: "\F9F1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-folder:before {
   content: "\F24B"; }
 
@@ -16335,6 +17586,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F24C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-folder-clock:before {
+  content: "\FAB9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-folder-clock-outline:before {
+  content: "\FABA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-folder-download:before {
   content: "\F24D"; }
 
@@ -16491,6 +17753,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F754"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-format-annotation-minus:before {
+  content: "\FABB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-format-annotation-plus:before {
   content: "\F646"; }
 
@@ -16535,6 +17804,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6D5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-format-font-size-decrease:before {
+  content: "\F9F2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-format-font-size-increase:before {
+  content: "\F9F3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-format-header-1:before {
   content: "\F26B"; }
 
@@ -16599,6 +17879,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F277"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-format-letter-case:before {
+  content: "\FB19"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-format-letter-case-lower:before {
+  content: "\FB1A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-format-letter-case-upper:before {
+  content: "\FB1B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-format-line-spacing:before {
   content: "\F278"; }
 
@@ -16899,10 +18194,28 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F73B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-gesture-pinch:before {
+  content: "\FABC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-gesture-spread:before {
+  content: "\FABD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-gesture-swipe-down:before {
   content: "\F73C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-gesture-swipe-horizontal:before {
+  content: "\FABE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-gesture-swipe-left:before {
   content: "\F73D"; }
 
@@ -16915,6 +18228,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F73F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-gesture-swipe-vertical:before {
+  content: "\FABF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-gesture-tap:before {
   content: "\F740"; }
 
@@ -16931,6 +18251,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2A0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-ghost-off:before {
+  content: "\F9F4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-gift:before {
   content: "\F2A1"; }
 
@@ -17079,6 +18406,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6DB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-google-lens:before {
+  content: "\F9F5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-google-maps:before {
   content: "\F5F5"; }
 
@@ -17111,6 +18445,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2BE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-google-spreadsheet:before {
+  content: "\F9F6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-google-translate:before {
   content: "\F2BF"; }
 
@@ -17183,6 +18524,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F624"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-hail:before {
+  content: "\FAC0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-hamburger:before {
   content: "\F684"; }
 
@@ -17191,10 +18539,44 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-hand:before {
+  content: "\FA4E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hand-okay:before {
+  content: "\FA4F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hand-peace:before {
+  content: "\FA50"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hand-peace-variant:before {
+  content: "\FA51"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hand-pointing-down:before {
+  content: "\FA52"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hand-pointing-left:before {
+  content: "\FA53"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-hand-pointing-right:before {
   content: "\F2C7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-hand-pointing-up:before {
+  content: "\FA54"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-hanger:before {
   content: "\F2C8"; }
 
@@ -17275,6 +18657,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6DF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-heart-multiple:before {
+  content: "\FA55"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-heart-multiple-outline:before {
+  content: "\FA56"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-heart-off:before {
   content: "\F758"; }
 
@@ -17287,6 +18680,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5F6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-helicopter:before {
+  content: "\FAC1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-help:before {
   content: "\F2D6"; }
 
@@ -17319,6 +18719,41 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2D9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-hexagon-slice-1:before {
+  content: "\FAC2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagon-slice-2:before {
+  content: "\FAC3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagon-slice-3:before {
+  content: "\FAC4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagon-slice-4:before {
+  content: "\FAC5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagon-slice-5:before {
+  content: "\FAC6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagon-slice-6:before {
+  content: "\FAC7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagram:before {
+  content: "\FAC8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-hexagram-outline:before {
+  content: "\FAC9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-high-definition:before {
   content: "\F7CE"; }
 
@@ -17427,6 +18862,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2DF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-horseshoe:before {
+  content: "\FA57"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-hospital:before {
   content: "\F2E0"; }
 
@@ -17471,6 +18913,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F649"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-human-female-boy:before {
+  content: "\FA58"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-human-female-female:before {
+  content: "\FA59"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-human-female-girl:before {
+  content: "\FA5A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-human-greeting:before {
   content: "\F64A"; }
 
@@ -17487,10 +18944,28 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F64D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-human-male-boy:before {
+  content: "\FA5B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-human-male-female:before {
   content: "\F2E8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-human-male-girl:before {
+  content: "\FA5C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-human-male-male:before {
+  content: "\FA5D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-human-pregnant:before {
   content: "\F5CF"; }
 
@@ -17567,6 +19042,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2F8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-image-move:before {
+  content: "\F9F7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-image-multiple:before {
   content: "\F2F9"; }
 
@@ -17647,6 +19129,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F301"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-ip:before {
+  content: "\FA5E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-ip-network:before {
+  content: "\FA5F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-islam:before {
   content: "\F978"; }
 
@@ -17743,6 +19236,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F311"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-keyboard-settings:before {
+  content: "\F9F8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-keyboard-settings-outline:before {
+  content: "\F9F9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-keyboard-tab:before {
   content: "\F312"; }
 
@@ -17755,6 +19259,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F744"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-knife:before {
+  content: "\F9FA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-knife-military:before {
+  content: "\F9FB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-kodi:before {
   content: "\F314"; }
 
@@ -17763,10 +19278,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F315"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-label-off:before {
+  content: "\FACA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-label-off-outline:before {
+  content: "\FACB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-label-outline:before {
   content: "\F316"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-label-variant:before {
+  content: "\FACC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-label-variant-outline:before {
+  content: "\FACD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ladybug:before {
   content: "\F82C"; }
 
@@ -17819,6 +19356,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F31D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-language-java:before {
+  content: "\FB1C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-language-javascript:before {
   content: "\F31E"; }
 
@@ -17843,6 +19387,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7D3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-language-ruby-on-rails:before {
+  content: "\FACE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-language-swift:before {
   content: "\F6E4"; }
 
@@ -17871,6 +19422,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F325"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-laravel:before {
+  content: "\FACF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-lastfm:before {
   content: "\F326"; }
 
@@ -17895,6 +19453,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F329"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-layers-off-outline:before {
+  content: "\F9FC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-layers-outline:before {
+  content: "\F9FD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-lead-pencil:before {
   content: "\F64F"; }
 
@@ -17979,6 +19548,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F336"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-lighthouse:before {
+  content: "\F9FE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-lighthouse-on:before {
+  content: "\F9FF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-link:before {
   content: "\F337"; }
 
@@ -18011,6 +19591,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8EC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-litecoin:before {
+  content: "\FA60"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-loading:before {
   content: "\F771"; }
 
@@ -18099,6 +19686,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F346"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-lyft:before {
+  content: "\FB1D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-magnet:before {
   content: "\F347"; }
 
@@ -18119,6 +19713,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F34A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-magnify-minus-cursor:before {
+  content: "\FA61"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-magnify-minus-outline:before {
   content: "\F6EB"; }
 
@@ -18127,6 +19728,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F34B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-magnify-plus-cursor:before {
+  content: "\FA62"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-magnify-plus-outline:before {
   content: "\F6EC"; }
 
@@ -18143,6 +19751,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F34D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-map-legend:before {
+  content: "\FA00"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-map-marker:before {
   content: "\F34E"; }
 
@@ -18215,6 +19830,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F355"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-mastodon:before {
+  content: "\FAD0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-mastodon-variant:before {
+  content: "\FAD1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-material-design:before {
   content: "\F985"; }
 
@@ -18247,6 +19873,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F35A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-meetup:before {
+  content: "\FAD2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-memory:before {
   content: "\F35B"; }
 
@@ -18267,10 +19900,32 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F35E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-menu-left-outline:before {
+  content: "\FA01"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-menu-right:before {
   content: "\F35F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-menu-right-outline:before {
+  content: "\FA02"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-menu-swap:before {
+  content: "\FA63"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-menu-swap-outline:before {
+  content: "\FA64"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-menu-up:before {
   content: "\F360"; }
 
@@ -18287,6 +19942,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F362"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-message-alert-outline:before {
+  content: "\FA03"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-message-bulleted:before {
   content: "\F6A1"; }
 
@@ -18415,6 +20077,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F373"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-mini-sd:before {
+  content: "\FA04"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-minidisc:before {
+  content: "\FA05"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-minus:before {
   content: "\F374"; }
 
@@ -18463,6 +20136,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F989"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-monitor-dashboard:before {
+  content: "\FA06"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-monitor-multiple:before {
   content: "\F37A"; }
 
@@ -18547,6 +20227,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F386"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-music-circle-outline:before {
+  content: "\FAD3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-music-note:before {
   content: "\F387"; }
 
@@ -18767,6 +20454,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-0:before {
+  content: "\30"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-0-box:before {
   content: "\F3A1"; }
 
@@ -18779,6 +20473,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-1:before {
+  content: "\31"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-1-box:before {
   content: "\F3A4"; }
 
@@ -18791,6 +20492,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-2:before {
+  content: "\32"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-2-box:before {
   content: "\F3A7"; }
 
@@ -18803,6 +20511,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-3:before {
+  content: "\33"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-3-box:before {
   content: "\F3AA"; }
 
@@ -18815,6 +20530,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3AC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-4:before {
+  content: "\34"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-4-box:before {
   content: "\F3AD"; }
 
@@ -18827,6 +20549,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3AF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-5:before {
+  content: "\35"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-5-box:before {
   content: "\F3B0"; }
 
@@ -18839,6 +20568,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3B2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-6:before {
+  content: "\36"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-6-box:before {
   content: "\F3B3"; }
 
@@ -18851,6 +20587,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3B5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-7:before {
+  content: "\37"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-7-box:before {
   content: "\F3B6"; }
 
@@ -18863,6 +20606,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3B8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-8:before {
+  content: "\38"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-8-box:before {
   content: "\F3B9"; }
 
@@ -18875,6 +20625,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3BB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-numeric-9:before {
+  content: "\39"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-numeric-9-box:before {
   content: "\F3BC"; }
 
@@ -18987,6 +20744,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F018"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-origin:before {
+  content: "\FB2B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ornament:before {
   content: "\F3CF"; }
 
@@ -19231,7 +20995,11 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3F7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-phone-locked:before {
+=======
+.mdi-phone-lock:before {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   content: "\F3F8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -19347,6 +21115,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F408"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-pinwheel:before {
+  content: "\FAD4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-pinwheel-outline:before {
+  content: "\FAD5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-pipe:before {
   content: "\F7E4"; }
 
@@ -19359,6 +21138,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F888"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-pirate:before {
+  content: "\FA07"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-pistol:before {
   content: "\F702"; }
 
@@ -19495,6 +21281,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F41D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-pokemon-go:before {
+  content: "\FA08"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-poker-chip:before {
   content: "\F82F"; }
 
@@ -19595,6 +21388,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F905"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-powershell:before {
+  content: "\FA09"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-prescription:before {
   content: "\F705"; }
 
@@ -19623,6 +21423,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F706"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-printer-wireless:before {
+  content: "\FA0A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-priority-high:before {
   content: "\F603"; }
 
@@ -19671,6 +21478,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F431"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-puzzle-outline:before {
+  content: "\FA65"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-qi:before {
   content: "\F998"; }
 
@@ -19699,6 +21513,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F435"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-quality-low:before {
+  content: "\FA0B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-quality-medium:before {
+  content: "\FA0C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-quicktime:before {
   content: "\F436"; }
 
@@ -19715,6 +21540,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F438"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-radiator-disabled:before {
+  content: "\FAD6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-radiator-off:before {
+  content: "\FAD7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-radio:before {
   content: "\F439"; }
 
@@ -19807,6 +21643,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F44F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-reflect-horizontal:before {
+  content: "\FA0D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-reflect-vertical:before {
+  content: "\FA0E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-refresh:before {
   content: "\F450"; }
 
@@ -19815,6 +21662,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F451"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-registered-trademark:before {
+  content: "\FA66"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-relative-scale:before {
   content: "\F452"; }
 
@@ -19875,6 +21729,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F45C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-resistor:before {
+  content: "\FB1F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-resistor-nodes:before {
+  content: "\FB20"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-resize:before {
+  content: "\FA67"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-resize-bottom-right:before {
   content: "\F45D"; }
 
@@ -19907,10 +21776,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F70A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-rhombus-medium:before {
+  content: "\FA0F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-rhombus-outline:before {
   content: "\F70B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-rhombus-split:before {
+  content: "\FA10"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ribbon:before {
   content: "\F460"; }
 
@@ -19935,6 +21818,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6A8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-robot-industrial:before {
+  content: "\FB21"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-robot-vacuum:before {
   content: "\F70C"; }
 
@@ -19979,6 +21869,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F469"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-router-wireless-settings:before {
+  content: "\FA68"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-routes:before {
   content: "\F46A"; }
 
@@ -20007,6 +21904,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F46E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-safe:before {
+  content: "\FA69"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-sale:before {
   content: "\F46F"; }
 
@@ -20063,6 +21967,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F474"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-scissors-cutting:before {
+  content: "\FA6A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-screen-rotation:before {
   content: "\F475"; }
 
@@ -20131,6 +22042,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F88E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-security-account-outline:before {
+  content: "\FA11"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-security-close:before {
   content: "\F99B"; }
 
@@ -20159,6 +22077,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F486"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-select-compare:before {
+  content: "\FAD8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-select-drag:before {
+  content: "\FA6B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-select-inverse:before {
   content: "\F487"; }
 
@@ -20171,6 +22100,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F489"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-selection-drag:before {
+  content: "\FA6C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-selection-off:before {
   content: "\F776"; }
 
@@ -20179,7 +22115,11 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F48A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-send-secure:before {
+=======
+.mdi-send-lock:before {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   content: "\F7EC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -20263,6 +22203,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F494"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-settings-helper:before {
+  content: "\FA6D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-settings-outline:before {
   content: "\F8BA"; }
 
@@ -20319,10 +22266,44 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F499"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-shield-plus:before {
+  content: "\FAD9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-shield-plus-outline:before {
+  content: "\FADA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-shield-remove:before {
+  content: "\FADB"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-shield-remove-outline:before {
+  content: "\FADC"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ship-wheel:before {
   content: "\F832"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-shoe-formal:before {
+  content: "\FB22"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-shoe-heel:before {
+  content: "\FB23"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-shopify:before {
+  content: "\FADD"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-shopping:before {
   content: "\F49A"; }
 
@@ -20399,6 +22380,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F713"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-signal-5g:before {
+  content: "\FA6E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-signal-cellular-1:before {
   content: "\F8BB"; }
 
@@ -20431,6 +22419,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F60A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-silo:before {
+  content: "\FB24"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-silverware:before {
   content: "\F4A3"; }
 
@@ -20439,6 +22434,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4A4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-silverware-fork-knife:before {
+  content: "\FA6F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-silverware-spoon:before {
   content: "\F4A5"; }
 
@@ -20459,6 +22461,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4A9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-sina-weibo:before {
+  content: "\FADE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-sitemap:before {
   content: "\F4AA"; }
 
@@ -20523,6 +22532,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4B3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-smog:before {
+  content: "\FA70"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-smoke-detector:before {
   content: "\F392"; }
 
@@ -20559,6 +22575,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4B9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-solar-power:before {
+  content: "\FA71"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-solid:before {
   content: "\F68C"; }
 
@@ -20679,6 +22702,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F665"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-spray-bottle:before {
+  content: "\FADF"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-square:before {
   content: "\F763"; }
 
@@ -20695,6 +22725,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4CB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-square-medium:before {
+  content: "\FA12"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-square-medium-outline:before {
+  content: "\FA13"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-square-outline:before {
   content: "\F762"; }
 
@@ -20707,6 +22748,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F9A2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-square-small:before {
+  content: "\FA14"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-squeegee:before {
+  content: "\FAE0"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-ssh:before {
   content: "\F8BF"; }
 
@@ -20735,6 +22787,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4CE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-star-box:before {
+  content: "\FA72"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-star-box-outline:before {
+  content: "\FA73"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-star-circle:before {
   content: "\F4CF"; }
 
@@ -20747,6 +22810,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F9A4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-star-four-points:before {
+  content: "\FAE1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-star-four-points-outline:before {
+  content: "\FAE2"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-star-half:before {
   content: "\F4D0"; }
 
@@ -20759,6 +22833,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4D2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-star-three-points:before {
+  content: "\FAE3"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-star-three-points-outline:before {
+  content: "\FAE4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-steam:before {
   content: "\F4D3"; }
 
@@ -20831,6 +22916,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4DE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-strava:before {
+  content: "\FB25"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-subdirectory-arrow-left:before {
   content: "\F60C"; }
 
@@ -20839,6 +22931,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F60D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-subtitles:before {
+  content: "\FA15"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-subtitles-outline:before {
+  content: "\FA16"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-subway:before {
   content: "\F6AB"; }
 
@@ -20911,6 +23014,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F786"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-symfony:before {
+  content: "\FAE5"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-sync:before {
   content: "\F4E6"; }
 
@@ -20927,10 +23037,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-tab-minus:before {
+  content: "\FB26"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-tab-plus:before {
   content: "\F75B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-tab-remove:before {
+  content: "\FB27"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-tab-unselected:before {
   content: "\F4EA"; }
 
@@ -20939,6 +23063,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4EB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-table-border:before {
+  content: "\FA17"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-table-column:before {
   content: "\F834"; }
 
@@ -20975,6 +23106,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F835"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-table-plus:before {
+  content: "\FA74"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-table-remove:before {
+  content: "\FA75"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-table-row:before {
   content: "\F836"; }
 
@@ -21059,10 +23201,24 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4FD"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-tape-measure:before {
+  content: "\FB28"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-target:before {
   content: "\F4FE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-target-variant:before {
+  content: "\FA76"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-taxi:before {
   content: "\F4FF"; }
 
@@ -21079,6 +23235,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F501"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-telescope:before {
+  content: "\FB29"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-television:before {
   content: "\F502"; }
 
@@ -21299,6 +23462,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F522"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-toggle-switch-off-outline:before {
+  content: "\FA18"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-toggle-switch-outline:before {
+  content: "\FA19"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-toilet:before {
   content: "\F9AA"; }
 
@@ -21379,6 +23553,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F891"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-trademark:before {
+  content: "\FA77"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-traffic-light:before {
   content: "\F52B"; }
 
@@ -21423,6 +23604,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5CA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-trash-can:before {
+  content: "\FA78"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-trash-can-outline:before {
+  content: "\FA79"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-treasure-chest:before {
   content: "\F725"; }
 
@@ -21492,10 +23684,24 @@ form input[type="checkbox"].md-radio + label:before,
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tshirt-crew:before {
+<<<<<<< HEAD
+=======
+  content: "\FA7A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-tshirt-crew-outline:before {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   content: "\F53F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tshirt-v:before {
+<<<<<<< HEAD
+=======
+  content: "\FA7B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-tshirt-v-outline:before {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   content: "\F540"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -21647,6 +23853,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7FB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-variable:before {
+  content: "\FAE6"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-vector-arrange-above:before {
   content: "\F554"; }
 
@@ -21655,6 +23868,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F555"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-vector-bezier:before {
+  content: "\FAE7"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-vector-circle:before {
   content: "\F556"; }
 
@@ -21739,6 +23959,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F565"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-vhs:before {
+  content: "\FA1A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-vibrate:before {
   content: "\F566"; }
 
@@ -21799,6 +24026,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F569"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-video-vintage:before {
+  content: "\FA1B"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-view-agenda:before {
   content: "\F56A"; }
 
@@ -21819,6 +24053,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F56E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-view-dashboard-outline:before {
+  content: "\FA1C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-view-dashboard-variant:before {
   content: "\F842"; }
 
@@ -21875,10 +24116,21 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F893"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-visualstudio:before {
   content: "\F610"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+=======
+.mdi-visual-studio:before {
+  content: "\F610"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-visual-studio-code:before {
+  content: "\FA1D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-vk:before {
   content: "\F579"; }
 
@@ -21935,6 +24187,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F75C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-vote:before {
+  content: "\FA1E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-vote-outline:before {
+  content: "\FA1F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-vpn:before {
   content: "\F582"; }
 
@@ -22291,6 +24554,17 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5B3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-windows-classic:before {
+  content: "\FA20"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-wiper:before {
+  content: "\FAE8"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-wordpress:before {
   content: "\F5B4"; }
 
@@ -22335,6 +24609,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F74A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-xbox-controller-battery-charging:before {
+  content: "\FA21"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-xbox-controller-battery-empty:before {
   content: "\F74B"; }
 
@@ -22383,6 +24664,13 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7FE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
+=======
+.mdi-yahoo:before {
+  content: "\FB2A"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .mdi-yammer:before {
   content: "\F788"; }
 
@@ -22415,9 +24703,75 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F448"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+<<<<<<< HEAD
 .mdi-zip-box:before {
   content: "\F5C4"; }
 
+=======
+.mdi-z-wave:before {
+  content: "\FAE9"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zend:before {
+  content: "\FAEA"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zip-box:before {
+  content: "\F5C4"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zip-disk:before {
+  content: "\FA22"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-aquarius:before {
+  content: "\FA7C"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-aries:before {
+  content: "\FA7D"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-cancer:before {
+  content: "\FA7E"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-capricorn:before {
+  content: "\FA7F"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-gemini:before {
+  content: "\FA80"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-leo:before {
+  content: "\FA81"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-libra:before {
+  content: "\FA82"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-pisces:before {
+  content: "\FA83"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-sagittarius:before {
+  content: "\FA84"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-scorpio:before {
+  content: "\FA85"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-taurus:before {
+  content: "\FA86"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-zodiac-virgo:before {
+  content: "\FA87"; }
+
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 /* line 7, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-blank:before {
   content: "\F68C";
@@ -22879,6 +25233,7 @@ form input[type="checkbox"].md-radio + label:before,
       opacity: 0.75; }
 
 /* App Components */
+<<<<<<< HEAD
 /* line 1, ../../resources/assets/sass/material/base/_sprite.scss */
 .tp-icon {
   background: url('../../img/sprite-css-tuproyecto-tmp.png') no-repeat;
@@ -22911,6 +25266,8 @@ form input[type="checkbox"].md-radio + label:before,
     width: 2rem;
     height: 2rem; }
 
+=======
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 /* line 2, ../../resources/assets/sass/material/base/_icons.scss */
 .social-facebook-lt:before {
   content: "f"; }
@@ -33557,35 +35914,59 @@ ul.pagination {
   position: absolute;
   height: 100%;
   display: none;
+<<<<<<< HEAD
   margin: 0 20px;
   line-height: 56px; }
   /* line 199, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  line-height: 56px; }
+  /* line 198, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .tabs-back-button:hover {
     text-decoration: none;
     color: #FFFFFF; }
 
+<<<<<<< HEAD
 /* line 215, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd:hover > a, .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd.active > a, .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title.active > a {
   border-width: 3px; }
 /* line 220, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 214, ../../resources/assets/sass/material/module/_tabs.scss */
+.tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd:hover > a, .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd.active > a, .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title.active > a {
+  border-width: 3px; }
+/* line 219, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .tabs-sub-nav dd > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd > a, .tabs-sub-nav .tab-title > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav .tab-title > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title > a {
   position: relative;
   top: 0;
   background-color: transparent;
   border-width: 3px; }
 
+<<<<<<< HEAD
 /* line 235, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title.active > a {
   color: #FFFFFF;
   border-bottom-color: #FFFFFF; }
 /* line 241, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 234, ../../resources/assets/sass/material/module/_tabs.scss */
+.tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title.active > a {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF; }
+/* line 240, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .tab-title > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt .tab-title > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title > a {
   position: relative;
   top: 0;
   background-color: transparent;
   color: #FFFFFF; }
 
+<<<<<<< HEAD
 /* line 251, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 250, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .tabs-sidemenu {
   display: table;
   height: 3.125rem;
@@ -33595,12 +35976,20 @@ ul.pagination {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box; }
+<<<<<<< HEAD
   /* line 260, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 259, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .tabs-sidemenu dd, .tabs-sidemenu .tab-title {
     display: table-cell;
     vertical-align: top;
     float: none; }
+<<<<<<< HEAD
     /* line 265, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 264, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-sidemenu dd > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd > a, .tabs-sidemenu .tab-title > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu .tab-title > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title > a {
       height: 100%;
       padding: 0 0.625rem;
@@ -33608,23 +35997,41 @@ ul.pagination {
       color: #999999;
       text-align: center;
       border-bottom: none; }
+<<<<<<< HEAD
       /* line 273, ../../resources/assets/sass/material/module/_tabs.scss */
       .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd > a > *, .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title > a > * {
         vertical-align: middle; }
     /* line 279, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+      /* line 272, ../../resources/assets/sass/material/module/_tabs.scss */
+      .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd > a > *, .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title > a > * {
+        vertical-align: middle; }
+    /* line 278, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-sidemenu dd:hover > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd:hover > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd:hover > a, .tabs-sidemenu dd.active > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd.active > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd.active > a, .tabs-sidemenu .tab-title:hover > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title:hover > a, .tabs-sidemenu .tab-title.active > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title.active > a {
       background-color: #000000;
       color: #FFFFFF;
       border-bottom: none; }
+<<<<<<< HEAD
   /* line 287, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-sidemenu ~ .tabs-content {
     background-color: #EEEEEE; }
     /* line 290, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 286, ../../resources/assets/sass/material/module/_tabs.scss */
+  .tabs-sidemenu ~ .tabs-content {
+    background-color: #EEEEEE; }
+    /* line 289, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-sidemenu ~ .tabs-content .no-results-filter {
       background-color: #FFFFFF;
       padding: 0.625rem 1.25rem; }
 
+<<<<<<< HEAD
 /* line 302, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 301, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .content-tabs-choice {
   position: relative;
   padding: 1.875rem 1.875rem 0;
@@ -33632,11 +36039,19 @@ ul.pagination {
   -moz-box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5);
   -webkit-box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5);
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5); }
+<<<<<<< HEAD
   /* line 308, ../../resources/assets/sass/material/module/_tabs.scss */
   .content-tabs-choice .tabs-title {
     padding: 0;
     margin: 0 0 1.5625rem; }
   /* line 313, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 307, ../../resources/assets/sass/material/module/_tabs.scss */
+  .content-tabs-choice .tabs-title {
+    padding: 0;
+    margin: 0 0 1.5625rem; }
+  /* line 312, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .content-tabs-choice .circle-icon-tabs {
     min-width: 1em;
     min-height: 1em;
@@ -33701,7 +36116,11 @@ ul.pagination {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
+<<<<<<< HEAD
     /* line 330, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 329, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .content-tabs-choice .circle-icon-tabs:after {
       content: '';
       position: absolute;
@@ -33716,7 +36135,11 @@ ul.pagination {
       -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
       box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
       /* line 313, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+      /* line 312, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
       .content-tabs-choice .circle-icon-tabs {
         min-width: 1em;
         min-height: 1em;
@@ -33772,7 +36195,11 @@ ul.pagination {
             -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; } }
 
+<<<<<<< HEAD
 /* line 356, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 355, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .tabs-choice {
   background-color: #000000;
   display: table;
@@ -33780,24 +36207,40 @@ ul.pagination {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box; }
+<<<<<<< HEAD
   /* line 363, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 362, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .tabs-choice dd, .tabs-choice .tab-title {
     display: table-cell;
     vertical-align: top;
     float: none; }
+<<<<<<< HEAD
     /* line 368, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 367, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-choice dd > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd > a, .tabs-choice .tab-title > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice .tab-title > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title > a {
       background: transparent;
       color: rgba(255, 255, 255, 0.8);
       border-bottom: 5px solid transparent;
       font-size: 1rem;
       font-weight: 300; }
+<<<<<<< HEAD
     /* line 379, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 378, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-choice dd:hover > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd:hover > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd:hover > a, .tabs-choice dd.active > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd.active > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd.active > a, .tabs-choice .tab-title:hover > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title:hover > a, .tabs-choice .tab-title.active > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title.active > a {
       color: #FFFFFF;
       border-bottom: 5px solid #FFFFFF; }
 
+<<<<<<< HEAD
 /* line 388, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+/* line 387, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 .tabs-progress-bar {
   list-style: outside none none;
   position: relative;
@@ -33809,7 +36252,11 @@ ul.pagination {
   -webkit-justify-content: space-between;
   justify-content: space-between;
   margin-left: 0; }
+<<<<<<< HEAD
   /* line 400, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 399, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .tabs-progress-bar .bar {
     position: absolute;
     top: 50%;
@@ -33823,7 +36270,11 @@ ul.pagination {
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     overflow: hidden; }
+<<<<<<< HEAD
     /* line 411, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 410, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar .bar__fill {
       display: block;
       background: #BD8044;
@@ -33833,6 +36284,7 @@ ul.pagination {
       -webkit-transition: ease-out 0.5s;
       -webkit-transition-delay: 0.1s;
       transition: ease-out 0.5s 0.1s; }
+<<<<<<< HEAD
   /* line 419, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-progress-bar dd, .tabs-progress-bar .tab-title {
     position: relative;
@@ -33842,6 +36294,17 @@ ul.pagination {
       display: block;
       cursor: pointer; }
       /* line 427, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 418, ../../resources/assets/sass/material/module/_tabs.scss */
+  .tabs-progress-bar dd, .tabs-progress-bar .tab-title {
+    position: relative;
+    color: #AC9585; }
+    /* line 422, ../../resources/assets/sass/material/module/_tabs.scss */
+    .tabs-progress-bar dd > a, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar dd > a, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar dd > a, .tabs-progress-bar .tab-title > a, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar .tab-title > a, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar .tab-title > a {
+      display: block;
+      cursor: pointer; }
+      /* line 426, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
       .tabs-progress-bar dd > a:before, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a:before, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar dd > a:before, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar dd > a:before, .tabs-progress-bar .tab-title > a:before, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a:before, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar .tab-title > a:before, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar .tab-title > a:before {
         content: '';
         position: absolute;
@@ -33856,30 +36319,52 @@ ul.pagination {
         -ms-transform: translate(-50%, -50%);
         -webkit-transform: translate(-50%, -50%);
         transform: translate(-50%, -50%); }
+<<<<<<< HEAD
         /* line 437, ../../resources/assets/sass/material/module/_tabs.scss */
         .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a:before, .discussion-post-box .post-content-box .text-description-post .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar .tab-title > a:before {
           background: rgba(0, 0, 0, 0.1); }
     /* line 443, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+        /* line 436, ../../resources/assets/sass/material/module/_tabs.scss */
+        .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a:before, .discussion-post-box .post-content-box .text-description-post .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar .tab-title > a:before {
+          background: rgba(0, 0, 0, 0.1); }
+    /* line 442, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar dd .bullet, .tabs-progress-bar .tab-title .bullet {
       background: #FFFFFF;
       -moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044;
       -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044; }
+<<<<<<< HEAD
     /* line 451, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 450, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar dd.active .bullet, .tabs-progress-bar .tab-title.active .bullet {
       -moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044;
       -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044; }
+<<<<<<< HEAD
     /* line 457, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 456, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar dd.active ~ .tab-title .bullet, .tabs-progress-bar .tab-title.active ~ .tab-title .bullet {
       background: #CCCCCC;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
+<<<<<<< HEAD
     /* line 462, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd.active ~ .tab-title .text-phase, .tabs-progress-bar .tab-title.active ~ .tab-title .text-phase {
       color: #8D8D8D; }
     /* line 468, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 461, ../../resources/assets/sass/material/module/_tabs.scss */
+    .tabs-progress-bar dd.active ~ .tab-title .text-phase, .tabs-progress-bar .tab-title.active ~ .tab-title .text-phase {
+      color: #8D8D8D; }
+    /* line 467, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar dd .text-phase, .tabs-progress-bar .tab-title .text-phase {
       min-width: 6.25rem;
       position: absolute;
@@ -33895,7 +36380,11 @@ ul.pagination {
       transform: translate(-50%, 0);
       text-align: center;
       color: #BA7C3F; }
+<<<<<<< HEAD
   /* line 483, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+  /* line 482, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
   .tabs-progress-bar .bullet {
     z-index: 1;
     position: relative;
@@ -33911,7 +36400,11 @@ ul.pagination {
     -webkit-transition-delay: 0.1s;
     transition: ease 0.3s 0.1s; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
     /* line 496, ../../resources/assets/sass/material/module/_tabs.scss */
+=======
+    /* line 495, ../../resources/assets/sass/material/module/_tabs.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     .tabs-progress-bar dd .text-phase, .tabs-progress-bar .tab-title .text-phase {
       overflow: hidden;
       width: 4.375rem;
@@ -57711,17 +60204,28 @@ ul.tags-icon-list {
     .wrapper-module-responsive-nav {
       top: 65px; } }
   /* line 33, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+<<<<<<< HEAD
   .wrapper-module-responsive-nav .sub-nav button {
+=======
+  .wrapper-module-responsive-nav .sub-nav button, .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
     text-transform: none;
     margin-bottom: 0;
     padding: 0.6875rem 1.0625rem 0.6875rem 1.375rem;
     border: 0;
     font-size: 0.875rem; }
     /* line 40, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+<<<<<<< HEAD
     .wrapper-module-responsive-nav .sub-nav button:focus {
       background-color: rgba(0, 0, 0, 0.1); }
     /* line 44, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
     .wrapper-module-responsive-nav .sub-nav button:after {
+=======
+    .wrapper-module-responsive-nav .sub-nav button:focus, .wrapper-module-responsive-nav .sub-nav a:focus, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:focus {
+      background-color: rgba(0, 0, 0, 0.1); }
+    /* line 44, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
+    .wrapper-module-responsive-nav .sub-nav button:after, .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a:after, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:after, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:after {
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
       border: none; }
   /* line 49, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
   .wrapper-module-responsive-nav .sub-nav .f-dropdown {
@@ -71886,6 +74390,7 @@ ul.format-countdown > li {
     border-top: none;
     margin-top: 1.25rem; }
 
+<<<<<<< HEAD
 /* line 6, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
 #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content {
   margin-top: 1.25rem; }
@@ -72047,6 +74552,166 @@ ul.format-countdown > li {
         padding-left: 1.5625rem;
         padding-right: 1.5625rem; }
 /* line 214, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+=======
+/* line 9, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation {
+  padding: 0; }
+  /* line 12, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation {
+    list-style: outside none none;
+    margin: 0; }
+    /* line 16, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li {
+      padding: 0; }
+      /* line 19, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li:last-of-type {
+        border-bottom: none; }
+      /* line 23, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .info-inner-evaluation {
+        padding: 0.75rem 0.9375rem; }
+      /* line 27, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .image-project-evaluation {
+        width: 100%;
+        height: auto;
+        -webkit-top-left-radius: 4px;
+        -webkit-top-right-radius: 4px;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px; }
+      /* line 33, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation {
+        margin: 0;
+        list-style: outside none none; }
+        /* line 37, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li {
+          padding-bottom: 1.25rem; }
+          /* line 40, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+          #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li label {
+            margin-bottom: 0.625rem; }
+          /* line 44, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+          #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li p {
+            margin-bottom: 0; }
+  /* line 53, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation .description-project-evaluation .wrapper-more {
+    display: inline; }
+/* line 60, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .card-creator-info {
+  margin-left: -0.9375rem;
+  margin-right: -0.9375rem;
+  padding: 0.9375rem 0.9375rem; }
+/* line 69, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation {
+  padding: 0; }
+  /* line 72, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation {
+    padding: 0 1.25rem;
+    background-color: #FFFFFF;
+    -webkit-top-left-radius: 4px;
+    -webkit-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1.25rem; }
+    /* line 79, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation ul.tabs-project-evaluation {
+      border-bottom: none; }
+  /* line 84, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0; }
+    /* line 91, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h1, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h2, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h3, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h4, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h5, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h6 {
+      padding: 1.5625rem 1.5625rem 0 1.5625rem; }
+    /* line 95, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel {
+      top: 0px;
+      left: 0px;
+      right: 0px;
+      -moz-box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box; }
+      /* line 101, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel .hpanel-title {
+        font-size: 1.25rem; }
+    /* line 106, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation:not(.with-header) {
+      padding: 0; }
+    /* line 110, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .data-result-average {
+      margin-top: 0.875rem; }
+  /* line 117, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > dd, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > li {
+    margin: 0; }
+  /* line 123, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation {
+    padding: 1.5625rem; }
+    /* line 131, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > .label {
+      margin-bottom: 0.3125rem;
+      white-space: normal;
+      text-align: left; }
+    /* line 137, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > p {
+      margin-bottom: 1.5625rem; }
+  /* line 145, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation #info-calification-evaluation .inner-section-evaluation:hover {
+    background-color: #F7F7F7; }
+  /* line 152, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation {
+    margin-bottom: 1.25rem; }
+    /* line 155, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc {
+      -webkit-border-bottom-left-radius: 4px;
+      -webkit-border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      border-top-left-radius: 4px;
+      margin-bottom: 0;
+      height: auto;
+      width: 100%; }
+      /* line 161, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc p, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc p {
+        margin-bottom: 0.9375rem; }
+    /* line 166, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value {
+      width: 100%;
+      height: auto;
+      margin-bottom: 0;
+      -webkit-border-bottom-right-radius: 4px;
+      -webkit-border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      border-top-right-radius: 4px; }
+      /* line 172, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value span, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        -moz-transform: translateY(-50%) translateX(-50%);
+        -ms-transform: translateY(-50%) translateX(-50%);
+        -webkit-transform: translateY(-50%) translateX(-50%);
+        transform: translateY(-50%) translateX(-50%); }
+      /* line 180, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value .data-result-average tr:nth-of-type(even), #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value .data-result-average tr:nth-of-type(even) {
+        background-color: transparent; }
+  /* line 189, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average {
+    margin-bottom: 1.5625rem; }
+    /* line 193, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:first-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:first-child {
+      padding-left: 1.5625rem; }
+    /* line 194, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:last-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:last-child {
+      padding-right: 1.5625rem; }
+  /* line 200, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list {
+    margin-top: 1.25rem; }
+    /* line 203, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list > li {
+      padding-left: 1.5625rem;
+      padding-right: 1.5625rem; }
+/* line 213, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+>>>>>>> 86313cc73c9357c028a9d5589a982d010711d34f
 #main-wrap #evaluation-project-wrapper #evaluation-project-content #container-form-industry {
   width: 22.5rem; }
 

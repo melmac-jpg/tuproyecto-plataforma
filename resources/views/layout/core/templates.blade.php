@@ -1557,8 +1557,8 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
-					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach

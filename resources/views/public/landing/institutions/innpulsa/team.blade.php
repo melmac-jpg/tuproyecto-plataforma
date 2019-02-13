@@ -14,8 +14,8 @@
 					<li>
 						<div>
 							<h3 class="team-name">América Castiblanco</h3>
-							<p class="team-charge">Directora</p>
-							<p class="text-paragraph-large team-text-quotee">Actual Directora de Emprendimiento de iNNpulsa Colombia y columnista de temas de emprendimiento e innovación en la Revista Javeriana. Ingeniera industrial de la Pontificia Universidad Javeriana (Colombia), con maestría en Innovación para el desarrollo empresarial del Instituto Tecnológico de Monterrey (México) y MBA en Gestión de Negocios en la IBMEC (Brasil).</p><p class="text-paragraph-large team-text-quotee">Tal vez su nombre le reveló el placer por el descubrimiento. Le fascina conocer nuevas culturas, nuevos territorios, nuevos sabores y en general nuevas experiencias. Ama hacer deporte, tomar café (sola o acompañada), escuchar música, ver atardeceres y amaneceres y sobre todas las cosas: leer libros y personas; estos, más que pasatiempos, son fuentes de energía y vitalidad. Por temporadas mide la vida en función de viajes, le gusta la gente auténtica y que goza de un coraje saludable. Su frase favorita es: lo que hacemos en la vida, tiene eco en la eternidad.</p>
+							<p class="team-charge">Vicepresidenta de Aceleración y Escalamiento <br>Actual Vicepresidenta de Aceleración y Emprendimiento</p>
+							<p class="text-paragraph-large team-text-quotee">Actual Vicepresidenta de Aceleración y Emprendimiento de iNNpulsa Colombia y columnista de temas de emprendimiento e innovación en la Revista Javeriana. Ingeniera industrial de la Pontificia Universidad Javeriana (Colombia), con maestría en Innovación para el desarrollo empresarial del Instituto Tecnológico de Monterrey (México) y MBA en Gestión de Negocios en la IBMEC (Brasil).</p><p class="text-paragraph-large team-text-quotee">Tal vez su nombre le reveló el placer por el descubrimiento. Le fascina conocer nuevas culturas, nuevos territorios, nuevos sabores y en general nuevas experiencias. Ama hacer deporte, tomar café (sola o acompañada), escuchar música, ver atardeceres y amaneceres y sobre todas las cosas: leer libros y personas; estos, más que pasatiempos, son fuentes de energía y vitalidad. Por temporadas mide la vida en función de viajes, le gusta la gente auténtica y que goza de un coraje saludable. Su frase favorita es: lo que hacemos en la vida, tiene eco en la eternidad.</p>
 						</div>
 					</li>
 				</ul>
@@ -26,7 +26,7 @@
 					<li>
 						<div>
 							<h3 class="team-name">Sergio Mendoza</h3>
-							<p class="team-charge">Coordinador</p>
+							<p class="team-charge">Director de Aceleración y Emprendimiento</p>
 							<p class="text-paragraph-large team-text-quotee">Economista, especializado en Alta Gerencia, Finanzas y Negocios Internacionales, con 15 años de experiencia en estructuración y gerencia de programas de innovación, emprendimiento y desarrollo empresarial. Co-diseñador y Líder del programa ALDEA de iNNpulsa Colombia. </p><p class="text-paragraph-large team-text-quotee">Más santandereano que la pepitoria, amante del buen vallenato y la tradición cultural, amigo y compañero de muchos. “Bromista profesional”, elocuente y alérgico al calor. Solucionador audaz y comprometido con las causas de los demás y le gusta la gente sincera y comprometida; ama compartir tiempo con su familia y jugar Xbox con Juan Diego, su hijo. Su lugar perfecto es junto a los que ama.</p>
 						</div>
 					</li>
