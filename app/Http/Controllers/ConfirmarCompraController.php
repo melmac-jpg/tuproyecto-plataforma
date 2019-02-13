@@ -11,7 +11,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input, Session, App, Validator;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
+use App\Producto, App\ClaseProducto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
 
 class ConfirmarCompraController extends Controller
 {
@@ -89,31 +89,38 @@ class ConfirmarCompraController extends Controller
 			abort(404);
 		}
 
-		// Validate secure transaction, only the buyer
-		if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-			abort(403);
-		}
+        // Validate existence of product
+        $product = Producto::find($purchase->codigo_producto);
+        if(!$product instanceof Producto) {
+            abort(404);
+        }
 
-		// Validate previus requierement
-		if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
+
+		     // Validate secure transaction, only the buyer
+             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);
+            }
+
+		// Validate previus requierement for Servicios
+		if (($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) && !$request->session()->has("shipping_$purchase->codigo_compra")) {
 			return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
-		}
-
+		} 
+ 
 		// Validate previus requierement
 		if (!$request->session()->has("payment_$purchase->codigo_compra")) {
 			return redirect()->route('marketplace.compras.payment.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
 		}
 
-		$product = Producto::find($purchase->codigo_producto);
-		if(!$product instanceof Producto) {
-			abort(404);
-		}
+       // Check if shipping exists for Servicios
+        $shipping = false;
+        if($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) {
 
-		$shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
-		if(!$shipping instanceof TipoEnvio) {
-			abort(404);
-		}
-
+		    $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
+		    if(!$shipping instanceof TipoEnvio) {
+			    abort(404);
+            }
+        }
+ 
 		$payment = TipoPago::find($request->session()->get("payment_$purchase->codigo_compra"));
 		if(!$payment instanceof TipoPago) {
 			abort(404);
@@ -123,7 +130,7 @@ class ConfirmarCompraController extends Controller
 			'purchase' => $purchase,
 			'product' => $product,
 			'shipping' => $shipping,
-			'payment' => $payment
+            'payment' => $payment
 		]);
 	}
 
@@ -158,11 +165,17 @@ class ConfirmarCompraController extends Controller
 			if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
 				abort(403);
 			}
+           
+           // Check if shipping exists for Servicio
+            $shipping = false;
+            if( ($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) ) {
+    
+                $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
+                if(!$shipping instanceof TipoEnvio) {
+                    abort(404);
+                }
+            }
 
-			$shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
-			if(!$shipping instanceof TipoEnvio) {
-				abort(404);
-			}
 
 			$payment = TipoPago::find($request->session()->get("payment_$purchase->codigo_compra"));
 			if(!$payment instanceof TipoPago) {
@@ -172,7 +185,7 @@ class ConfirmarCompraController extends Controller
 			DB::beginTransaction();
 			try {
 
-				$purchase->codigo_tipo_envio = $shipping->codigo_tipo_envio;
+				      
 				$purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
 				$purchase->codigo_estado = Estado::getState('confirm');
 				$purchase->save();
@@ -188,39 +201,7 @@ class ConfirmarCompraController extends Controller
 					$purchase->consumeVoucher();
 				}
 
-				// Mail notification
-				$data = [];
-				$data['_subject'] = Lang::get('purchase.confirm.sale.subject', ['product' => $product->nombre_producto]);
-				$data['_template'] = 'emails.purchase.notificationsale';
-
-				// Data Template
-				switch (RegistroSesion::getInstitution()) {
-					case Institucion::getInstitution('innpulsa'):
-						$proyectEntity = Innpulsa::getProyectEntity($purchase);
-						$data['_name_entity_user_action'] = $proyectEntity->nombre_usuario;
-					break;
-					default:
-						$data['_name_entity_user_action'] = '';
-					break;
-				}
-
-				$data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
-				$data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
-				$data['_url_user_action'] = $purchase->purchaser->getProfileUrl();
-				$data['_to'] = $purchase->seller->correo_electronico;
-				$data['_to_name'] = $purchase->seller->nombre_usuario;
-				$data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$purchase->url_producto], false);
-				$data['_name_product'] = $product->nombre_producto;
-				$data['_image_product'] = $product->imagen_producto;
-				$data['_total_value_purchase'] = $purchase->valor_total_compra;
-				$data['_total_value_points'] = $purchase->valor_total_puntos;
-				$data['_product_unit'] = $purchase->unidad_producto;
-				$data['_payment'] = $payment->nombre_tipo_pago;
-				$data['_shipping'] = $shipping->nombre_tipo_envio;
-				$data['_email_purchaser'] = $purchase->purchaser->correo_electronico;
-				$data['_phones_purchaser'] = sprintf('%s %s %s', $purchase->purchaser->telefono_usuario, '-' , $purchase->purchaser->movil_usuario);
-
-				SendEmail::notification($data);
+				$purchase->sendEmailPurchase($payment, $shipping);
 
 				DB::commit();
 				return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
@@ -254,6 +235,8 @@ class ConfirmarCompraController extends Controller
 	{
 		if (!$request->ajax()) {
 
+                        
+           
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {

@@ -625,7 +625,8 @@
 					<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>">
 					<%- nombre_producto %>
 					</a>
-				</h5>
+                </h5>
+                <p class="nombre-entidad-list-item  ellipsis is-truncated"> <span class="dark-text"> <%- nombre_entidad %> </span></p>
 				<p class="category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_producto %></p>
 
 				<div class="bottom-item-list card-action">
@@ -664,7 +665,9 @@
 							<%- nombre_producto %>
 							</a>
 						</h5>
-						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_producto %></p>
+                        <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_producto %></p>
+                        <p class="nombre-entidad-list-item  ellipsis is-truncated"><span class="dark-text"> <%- nombre_entidad %> </span></p>
+                        <span class="product-nombre-entidad-middot">&bull;</span>
 						<p class="category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_producto %></p>
 
 						<div class="content-bottom-item-roster card-action">

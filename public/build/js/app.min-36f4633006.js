@@ -40230,15 +40230,16 @@ app || (app = {});
                         if(!_.isUndefined(re.success)) {
 	                        if( re.success ){
                                 var data = {
-                                    shipping: re.codigo_compra
+                                    shipping: re.codigo_compra,
+                                    purchase: re.codigo_compra
                                 };
 
                                 if(!_.isEmpty(re.promotion_code)){
                                     data.promotion_code = re.promotion_code
                                 }
-
-	                            // rediret continue purchase shipping
-                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.shipping.edit', data )) );
+                              
+                               
+                                window.Misc.redirect( window.Misc.urlFull(Route.route( re.redirect, data)) );
                                 return;
 	                        }
 	                   		window.Misc.showAlertBox( conf );
@@ -40253,15 +40254,34 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-
+            var _this = this
+            console.log('onStore method called!');
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
+            nombre_producto = this.model.get('nombre_producto');
+            
 
             if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
                 data.promotion_code = this.parameters.dataFilter['promotion_code'];
             }
 
-            this.purchaseModel.save( data, {wait:true} );
+            this.confirmOffer = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    template: _.template( ($('#purchase-store-confirm-tpl').html() || '') ),
+                    titleConfirm : 'Compra de "' + nombre_producto + '"' ,
+                    onConfirm: function () {
+                        
+                 
+                        _this.purchaseModel.save( data, {wait:true} );
+                
+                    
+                    }
+                }
+            });
+            this.confirmOffer.render();
+
+            // this.purchaseModel.save( data, {wait:true} );            
         },
    });
 
@@ -54234,11 +54254,10 @@ app || (app = {});
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-project-base-tpl').html() || '') ),
 		events: {
-            // 
+		  //
 		},
 		parameters: {
 			section: '',
-            evaluation: null,
 			dataFilter: {}
 		},
 
@@ -54276,9 +54295,7 @@ app || (app = {});
 		* Render view element
 		*/
 		render: function () {
-			var attributes = {
-                section: this.parameters.section
-            };
+			var attributes = {};
 
 			this.$el.html( this.template(attributes) );
 
@@ -54347,10 +54364,6 @@ app || (app = {});
 					_this.getEvaluationList();
 				},
 
-                'evaluation': function (params) {
-					_this.getEvaluation();
-				},
-
 				'default': function (params) {
 					_this.getEvaluationList();
 				}
@@ -54380,24 +54393,8 @@ app || (app = {});
 			});
 			this.evaluationListView.render();
 			this.evaluationListView.trigger('getData');
-		},
+		}
 
-        /**
-		* get evaluation detail
-		*/
-		getEvaluation: function () {
-            
-            this.projectEvaluationModel = new app.ProjectEvaluationModel();
-            this.projectEvaluationModel.set({'url_asignacion_jurado': this.parameters.evaluation}, {'silent':true});
-
-            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
-                this.evaluationProjectDetailView.stopListening();
-                this.evaluationProjectDetailView.undelegateEvents();
-            }
-
-            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch();
-        }
 	});
 
 })(jQuery, this, this.document);
@@ -54734,7 +54731,7 @@ app || (app = {});
 
 	app.EvaluationProjectDetailView = Backbone.View.extend({
 
-		el: '#evaluation-inner-content',
+		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
 		templateProject: _.template( ($('#project-info-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
@@ -57286,6 +57283,7 @@ app || (app = {});
         * show list evaluator
         */
         getEvaluationProjectsMain: function (queryString) {
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -57301,13 +57299,18 @@ app || (app = {});
         * show view evaluator
         */
         getEvaluationProject: function (evaluation) {
-            var parameters = {
-                section: 'evaluation',
-                evaluation: evaluation
-            };
 
-            this.evaluationProjectBase.parameters = parameters;
-            this.evaluationProjectBase.render();
+            this.projectEvaluationModel = new app.ProjectEvaluationModel();
+            this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
+
+
+            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
+                this.evaluationProjectDetailView.stopListening();
+                this.evaluationProjectDetailView.undelegateEvents();
+            }
+
+            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
+            this.projectEvaluationModel.fetch();
         },
 
         /**

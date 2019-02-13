@@ -139,7 +139,8 @@
 	{{-- section confirm offer product --}}
 	<script type="text/template" id="purchase-confirm-offer-tpl">
 		<p>{{ transtp('marketplace.offer.seller.confirmation') }}</p>
-	</script>
+    </script>
+    
 
 	{{-- section confirm offer product --}}
 	<script type="text/template" id="purchase-cancel-offer-tpl">
@@ -149,5 +150,12 @@
 	{{-- section Confirm Offer Product --}}
 	<script type="text/template" id="purchase-confirm-cancel-tpl">
 		<p>¿Desea cancelar la compra?</p>
+    </script>
+    
+    {{-- section confirm purchase store --}}
+	<script type="text/template" id="purchase-store-confirm-tpl">
+        <p>{{ transtp('marketplace.purchase.store.confirmation') }}</p>
+        
 	</script>
+
 @stop

@@ -22879,38 +22879,6 @@ form input[type="checkbox"].md-radio + label:before,
       opacity: 0.75; }
 
 /* App Components */
-/* line 1, ../../resources/assets/sass/material/base/_sprite.scss */
-.tp-icon {
-  background: url('../../img/sprite-css-tuproyecto-tmp.png') no-repeat;
-  background-size: cover;
-  display: inline-block;
-  vertical-align: middle; }
-  /* line 7, ../../resources/assets/sass/material/base/_sprite.scss */
-  .tp-icon.tp-icon-cup {
-    background-position: 0 0px;
-    width: 2rem;
-    height: 2rem; }
-  /* line 12, ../../resources/assets/sass/material/base/_sprite.scss */
-  .tp-icon.tp-icon-star {
-    background-position: 25% 0;
-    width: 2rem;
-    height: 2rem; }
-  /* line 17, ../../resources/assets/sass/material/base/_sprite.scss */
-  .tp-icon.tp-icon-crown {
-    background-position: 50% 0;
-    width: 2rem;
-    height: 2rem; }
-  /* line 23, ../../resources/assets/sass/material/base/_sprite.scss */
-  .tp-icon.tp-icon-shooting {
-    background-position: 75% 0;
-    width: 2rem;
-    height: 2rem; }
-  /* line 28, ../../resources/assets/sass/material/base/_sprite.scss */
-  .tp-icon.tp-icon-projects {
-    background-position: 100% 0;
-    width: 2rem;
-    height: 2rem; }
-
 /* line 2, ../../resources/assets/sass/material/base/_icons.scss */
 .social-facebook-lt:before {
   content: "f"; }
@@ -33557,35 +33525,34 @@ ul.pagination {
   position: absolute;
   height: 100%;
   display: none;
-  margin: 0 20px;
   line-height: 56px; }
-  /* line 199, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 198, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-back-button:hover {
     text-decoration: none;
     color: #FFFFFF; }
 
-/* line 215, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 214, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd:hover > a, .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd.active > a, .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title:hover > a, .tabs-sub-nav .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title.active > a {
   border-width: 3px; }
-/* line 220, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 219, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav dd > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav dd > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav dd > a, .tabs-sub-nav .tab-title > a, .tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav .tab-title > a, .tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav .tab-title > a {
   position: relative;
   top: 0;
   background-color: transparent;
   border-width: 3px; }
 
-/* line 235, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 234, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd:hover > a, .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd.active > a, .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title:hover > a, .tabs-sub-nav-alt .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title.active > a {
   color: #FFFFFF;
   border-bottom-color: #FFFFFF; }
-/* line 241, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 240, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt dd > a, .tabs-sub-nav-alt .tab-title > a, .tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sub-nav-alt .tab-title > a, .tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sub-nav-alt .tab-title > a {
   position: relative;
   top: 0;
   background-color: transparent;
   color: #FFFFFF; }
 
-/* line 251, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 250, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-sidemenu {
   display: table;
   height: 3.125rem;
@@ -33595,12 +33562,12 @@ ul.pagination {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box; }
-  /* line 260, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 259, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-sidemenu dd, .tabs-sidemenu .tab-title {
     display: table-cell;
     vertical-align: top;
     float: none; }
-    /* line 265, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 264, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-sidemenu dd > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd > a, .tabs-sidemenu .tab-title > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu .tab-title > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title > a {
       height: 100%;
       padding: 0 0.625rem;
@@ -33608,23 +33575,23 @@ ul.pagination {
       color: #999999;
       text-align: center;
       border-bottom: none; }
-      /* line 273, ../../resources/assets/sass/material/module/_tabs.scss */
+      /* line 272, ../../resources/assets/sass/material/module/_tabs.scss */
       .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd > a > *, .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a > *, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu .tab-title > a > *, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a > *, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title > a > * {
         vertical-align: middle; }
-    /* line 279, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 278, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-sidemenu dd:hover > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd:hover > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd:hover > a, .tabs-sidemenu dd.active > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-sidemenu dd.active > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu dd.active > a, .tabs-sidemenu .tab-title:hover > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title:hover > a, .tabs-sidemenu .tab-title.active > a, .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-sidemenu .tab-title.active > a {
       background-color: #000000;
       color: #FFFFFF;
       border-bottom: none; }
-  /* line 287, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 286, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-sidemenu ~ .tabs-content {
     background-color: #EEEEEE; }
-    /* line 290, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 289, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-sidemenu ~ .tabs-content .no-results-filter {
       background-color: #FFFFFF;
       padding: 0.625rem 1.25rem; }
 
-/* line 302, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 301, ../../resources/assets/sass/material/module/_tabs.scss */
 .content-tabs-choice {
   position: relative;
   padding: 1.875rem 1.875rem 0;
@@ -33632,11 +33599,11 @@ ul.pagination {
   -moz-box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5);
   -webkit-box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5);
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.5); }
-  /* line 308, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 307, ../../resources/assets/sass/material/module/_tabs.scss */
   .content-tabs-choice .tabs-title {
     padding: 0;
     margin: 0 0 1.5625rem; }
-  /* line 313, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 312, ../../resources/assets/sass/material/module/_tabs.scss */
   .content-tabs-choice .circle-icon-tabs {
     min-width: 1em;
     min-height: 1em;
@@ -33701,7 +33668,7 @@ ul.pagination {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-    /* line 330, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 329, ../../resources/assets/sass/material/module/_tabs.scss */
     .content-tabs-choice .circle-icon-tabs:after {
       content: '';
       position: absolute;
@@ -33716,7 +33683,7 @@ ul.pagination {
       -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
       box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 313, ../../resources/assets/sass/material/module/_tabs.scss */
+      /* line 312, ../../resources/assets/sass/material/module/_tabs.scss */
       .content-tabs-choice .circle-icon-tabs {
         min-width: 1em;
         min-height: 1em;
@@ -33772,7 +33739,7 @@ ul.pagination {
             -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; } }
 
-/* line 356, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 355, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-choice {
   background-color: #000000;
   display: table;
@@ -33780,24 +33747,24 @@ ul.pagination {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box; }
-  /* line 363, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 362, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-choice dd, .tabs-choice .tab-title {
     display: table-cell;
     vertical-align: top;
     float: none; }
-    /* line 368, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 367, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-choice dd > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd > a, .tabs-choice .tab-title > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice .tab-title > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title > a {
       background: transparent;
       color: rgba(255, 255, 255, 0.8);
       border-bottom: 5px solid transparent;
       font-size: 1rem;
       font-weight: 300; }
-    /* line 379, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 378, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-choice dd:hover > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd:hover > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd:hover > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd:hover > a, .tabs-choice dd.active > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post dd.active > a, .discussion-post-box .post-content-box .text-description-post .tabs-choice dd.active > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice dd.active > a, .tabs-choice .tab-title:hover > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title:hover > a, .tabs-choice .tab-title.active > a, .tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-choice .tab-title.active > a {
       color: #FFFFFF;
       border-bottom: 5px solid #FFFFFF; }
 
-/* line 388, ../../resources/assets/sass/material/module/_tabs.scss */
+/* line 387, ../../resources/assets/sass/material/module/_tabs.scss */
 .tabs-progress-bar {
   list-style: outside none none;
   position: relative;
@@ -33809,7 +33776,7 @@ ul.pagination {
   -webkit-justify-content: space-between;
   justify-content: space-between;
   margin-left: 0; }
-  /* line 400, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 399, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-progress-bar .bar {
     position: absolute;
     top: 50%;
@@ -33823,7 +33790,7 @@ ul.pagination {
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     overflow: hidden; }
-    /* line 411, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 410, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar .bar__fill {
       display: block;
       background: #BD8044;
@@ -33833,15 +33800,15 @@ ul.pagination {
       -webkit-transition: ease-out 0.5s;
       -webkit-transition-delay: 0.1s;
       transition: ease-out 0.5s 0.1s; }
-  /* line 419, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 418, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-progress-bar dd, .tabs-progress-bar .tab-title {
     position: relative;
     color: #AC9585; }
-    /* line 423, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 422, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd > a, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar dd > a, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar dd > a, .tabs-progress-bar .tab-title > a, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar .tab-title > a, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar .tab-title > a {
       display: block;
       cursor: pointer; }
-      /* line 427, ../../resources/assets/sass/material/module/_tabs.scss */
+      /* line 426, ../../resources/assets/sass/material/module/_tabs.scss */
       .tabs-progress-bar dd > a:before, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a:before, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar dd > a:before, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar dd > a:before, .tabs-progress-bar .tab-title > a:before, .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a:before, .discussion-post-box .post-content-box .text-description-post .tabs-progress-bar .tab-title > a:before, .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-progress-bar .tab-title > a:before {
         content: '';
         position: absolute;
@@ -33856,30 +33823,30 @@ ul.pagination {
         -ms-transform: translate(-50%, -50%);
         -webkit-transform: translate(-50%, -50%);
         transform: translate(-50%, -50%); }
-        /* line 437, ../../resources/assets/sass/material/module/_tabs.scss */
+        /* line 436, ../../resources/assets/sass/material/module/_tabs.scss */
         .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post dd > a:before, .discussion-post-box .post-content-box .text-description-post .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar dd > a:before, .show-radius .tabs-progress-bar .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-content-box .text-description-post .tab-title > a:before, .show-radius .tabs-progress-bar .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .show-radius .tabs-progress-bar .tab-title > a:before {
           background: rgba(0, 0, 0, 0.1); }
-    /* line 443, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 442, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd .bullet, .tabs-progress-bar .tab-title .bullet {
       background: #FFFFFF;
       -moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044;
       -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 6px #BD8044; }
-    /* line 451, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 450, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd.active .bullet, .tabs-progress-bar .tab-title.active .bullet {
       -moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044;
       -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 10px #BD8044; }
-    /* line 457, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 456, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd.active ~ .tab-title .bullet, .tabs-progress-bar .tab-title.active ~ .tab-title .bullet {
       background: #CCCCCC;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
-    /* line 462, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 461, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd.active ~ .tab-title .text-phase, .tabs-progress-bar .tab-title.active ~ .tab-title .text-phase {
       color: #8D8D8D; }
-    /* line 468, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 467, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd .text-phase, .tabs-progress-bar .tab-title .text-phase {
       min-width: 6.25rem;
       position: absolute;
@@ -33895,7 +33862,7 @@ ul.pagination {
       transform: translate(-50%, 0);
       text-align: center;
       color: #BA7C3F; }
-  /* line 483, ../../resources/assets/sass/material/module/_tabs.scss */
+  /* line 482, ../../resources/assets/sass/material/module/_tabs.scss */
   .tabs-progress-bar .bullet {
     z-index: 1;
     position: relative;
@@ -33911,7 +33878,7 @@ ul.pagination {
     -webkit-transition-delay: 0.1s;
     transition: ease 0.3s 0.1s; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 496, ../../resources/assets/sass/material/module/_tabs.scss */
+    /* line 495, ../../resources/assets/sass/material/module/_tabs.scss */
     .tabs-progress-bar dd .text-phase, .tabs-progress-bar .tab-title .text-phase {
       overflow: hidden;
       width: 4.375rem;
@@ -57711,17 +57678,17 @@ ul.tags-icon-list {
     .wrapper-module-responsive-nav {
       top: 65px; } }
   /* line 33, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-  .wrapper-module-responsive-nav .sub-nav button {
+  .wrapper-module-responsive-nav .sub-nav button, .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a {
     text-transform: none;
     margin-bottom: 0;
     padding: 0.6875rem 1.0625rem 0.6875rem 1.375rem;
     border: 0;
     font-size: 0.875rem; }
     /* line 40, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-    .wrapper-module-responsive-nav .sub-nav button:focus {
+    .wrapper-module-responsive-nav .sub-nav button:focus, .wrapper-module-responsive-nav .sub-nav a:focus, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:focus {
       background-color: rgba(0, 0, 0, 0.1); }
     /* line 44, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
-    .wrapper-module-responsive-nav .sub-nav button:after {
+    .wrapper-module-responsive-nav .sub-nav button:after, .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-content-box .text-description-post a:after, .discussion-post-box .post-content-box .text-description-post .wrapper-module-responsive-nav .sub-nav a:after, .wrapper-module-responsive-nav .sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:after, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wrapper-module-responsive-nav .sub-nav a:after {
       border: none; }
   /* line 49, ../../resources/assets/sass/material/module/_nav-module-bar.scss */
   .wrapper-module-responsive-nav .sub-nav .f-dropdown {
@@ -71886,167 +71853,164 @@ ul.format-countdown > li {
     border-top: none;
     margin-top: 1.25rem; }
 
-/* line 6, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content {
-  margin-top: 1.25rem; }
-  /* line 10, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation {
-    padding: 0; }
-    /* line 13, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation {
-      list-style: outside none none;
-      margin: 0; }
-      /* line 17, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li {
-        padding: 0; }
-        /* line 20, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li:last-of-type {
-          border-bottom: none; }
-        /* line 24, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .info-inner-evaluation {
-          padding: 0.75rem 0.9375rem; }
-        /* line 28, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .image-project-evaluation {
-          width: 100%;
-          height: auto;
-          -webkit-top-left-radius: 4px;
-          -webkit-top-right-radius: 4px;
-          border-top-left-radius: 4px;
-          border-top-right-radius: 4px; }
-        /* line 34, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation {
-          margin: 0;
-          list-style: outside none none; }
-          /* line 38, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-          #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li {
-            padding-bottom: 1.25rem; }
-            /* line 41, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-            #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li label {
-              margin-bottom: 0.625rem; }
-            /* line 45, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-            #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li p {
-              margin-bottom: 0; }
-    /* line 54, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation .description-project-evaluation .wrapper-more {
-      display: inline; }
-  /* line 61, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .card-creator-info {
-    margin-left: -0.9375rem;
-    margin-right: -0.9375rem;
-    padding: 0.9375rem 0.9375rem; }
-  /* line 70, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation {
-    padding: 0; }
-    /* line 73, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation {
-      padding: 0 1.25rem;
-      background-color: #FFFFFF;
-      -webkit-top-left-radius: 4px;
-      -webkit-top-right-radius: 4px;
-      border-top-left-radius: 4px;
-      border-top-right-radius: 4px;
-      -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-      -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
-      margin-bottom: 1.25rem; }
-      /* line 80, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation ul.tabs-project-evaluation {
+/* line 9, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation {
+  padding: 0; }
+  /* line 12, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation {
+    list-style: outside none none;
+    margin: 0; }
+    /* line 16, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li {
+      padding: 0; }
+      /* line 19, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li:last-of-type {
         border-bottom: none; }
-    /* line 85, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation {
-      padding-top: 0;
-      padding-left: 0;
-      padding-right: 0; }
-      /* line 92, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h1, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h2, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h3, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h4, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h5, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h6 {
-        padding: 1.5625rem 1.5625rem 0 1.5625rem; }
-      /* line 96, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel {
-        top: 0px;
-        left: 0px;
-        right: 0px;
-        -moz-box-sizing: border-box;
-        -webkit-box-sizing: border-box;
-        box-sizing: border-box; }
-        /* line 102, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel .hpanel-title {
-          font-size: 1.25rem; }
-      /* line 107, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation:not(.with-header) {
-        padding: 0; }
-      /* line 111, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .data-result-average {
-        margin-top: 0.875rem; }
-    /* line 118, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > dd, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > li {
-      margin: 0; }
-    /* line 124, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation {
-      padding: 1.5625rem; }
-      /* line 132, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > .label {
-        margin-bottom: 0.3125rem;
-        white-space: normal;
-        text-align: left; }
-      /* line 138, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > p {
-        margin-bottom: 1.5625rem; }
-    /* line 146, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation #info-calification-evaluation .inner-section-evaluation:hover {
-      background-color: #F7F7F7; }
-    /* line 153, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation {
-      margin-bottom: 1.25rem; }
-      /* line 156, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc {
-        -webkit-border-bottom-left-radius: 4px;
-        -webkit-border-top-left-radius: 4px;
-        border-bottom-left-radius: 4px;
-        border-top-left-radius: 4px;
-        margin-bottom: 0;
-        height: auto;
-        width: 100%; }
-        /* line 162, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc p, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc p {
-          margin-bottom: 0.9375rem; }
-      /* line 167, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value {
+      /* line 23, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .info-inner-evaluation {
+        padding: 0.75rem 0.9375rem; }
+      /* line 27, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li .image-project-evaluation {
         width: 100%;
         height: auto;
-        margin-bottom: 0;
-        -webkit-border-bottom-right-radius: 4px;
-        -webkit-border-top-right-radius: 4px;
-        border-bottom-right-radius: 4px;
+        -webkit-top-left-radius: 4px;
+        -webkit-top-right-radius: 4px;
+        border-top-left-radius: 4px;
         border-top-right-radius: 4px; }
-        /* line 173, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value span, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value span {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          -moz-transform: translateY(-50%) translateX(-50%);
-          -ms-transform: translateY(-50%) translateX(-50%);
-          -webkit-transform: translateY(-50%) translateX(-50%);
-          transform: translateY(-50%) translateX(-50%); }
-        /* line 181, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value .data-result-average tr:nth-of-type(even), #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value .data-result-average tr:nth-of-type(even) {
-          background-color: transparent; }
-    /* line 190, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average {
+      /* line 33, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation {
+        margin: 0;
+        list-style: outside none none; }
+        /* line 37, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+        #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li {
+          padding-bottom: 1.25rem; }
+          /* line 40, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+          #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li label {
+            margin-bottom: 0.625rem; }
+          /* line 44, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+          #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation ul.list-info-project-evaluation > li ul.list-info-inner-evaluation > li p {
+            margin-bottom: 0; }
+  /* line 53, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .info-project-evaluation .description-project-evaluation .wrapper-more {
+    display: inline; }
+/* line 60, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .card-creator-info {
+  margin-left: -0.9375rem;
+  margin-right: -0.9375rem;
+  padding: 0.9375rem 0.9375rem; }
+/* line 69, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+#main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation {
+  padding: 0; }
+  /* line 72, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation {
+    padding: 0 1.25rem;
+    background-color: #FFFFFF;
+    -webkit-top-left-radius: 4px;
+    -webkit-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1.25rem; }
+    /* line 79, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .submenu-project-evaluation ul.tabs-project-evaluation {
+      border-bottom: none; }
+  /* line 84, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0; }
+    /* line 91, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h1, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h2, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h3, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h4, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h5, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation > h6 {
+      padding: 1.5625rem 1.5625rem 0 1.5625rem; }
+    /* line 95, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel {
+      top: 0px;
+      left: 0px;
+      right: 0px;
+      -moz-box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box; }
+      /* line 101, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .content-header-panel .hpanel-title {
+        font-size: 1.25rem; }
+    /* line 106, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation:not(.with-header) {
+      padding: 0; }
+    /* line 110, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-project-evaluation .data-result-average {
+      margin-top: 0.875rem; }
+  /* line 117, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > dd, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-contect-evaluation > li {
+    margin: 0; }
+  /* line 123, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation {
+    padding: 1.5625rem; }
+    /* line 131, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > .label {
+      margin-bottom: 0.3125rem;
+      white-space: normal;
+      text-align: left; }
+    /* line 137, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .inner-section-evaluation > p {
       margin-bottom: 1.5625rem; }
-      /* line 194, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:first-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:first-child {
-        padding-left: 1.5625rem; }
-      /* line 195, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:last-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:last-child {
-        padding-right: 1.5625rem; }
-    /* line 201, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list {
-      margin-top: 1.25rem; }
-      /* line 204, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
-      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list > li {
-        padding-left: 1.5625rem;
-        padding-right: 1.5625rem; }
-/* line 214, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  /* line 145, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation #info-calification-evaluation .inner-section-evaluation:hover {
+    background-color: #F7F7F7; }
+  /* line 152, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation {
+    margin-bottom: 1.25rem; }
+    /* line 155, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc {
+      -webkit-border-bottom-left-radius: 4px;
+      -webkit-border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      border-top-left-radius: 4px;
+      margin-bottom: 0;
+      height: auto;
+      width: 100%; }
+      /* line 161, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-desc p, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-desc p {
+        margin-bottom: 0.9375rem; }
+    /* line 166, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value {
+      width: 100%;
+      height: auto;
+      margin-bottom: 0;
+      -webkit-border-bottom-right-radius: 4px;
+      -webkit-border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      border-top-right-radius: 4px; }
+      /* line 172, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value span, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        -moz-transform: translateY(-50%) translateX(-50%);
+        -ms-transform: translateY(-50%) translateX(-50%);
+        -webkit-transform: translateY(-50%) translateX(-50%);
+        transform: translateY(-50%) translateX(-50%); }
+      /* line 180, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+      #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .content-score-result .panel-score-result-value .data-result-average tr:nth-of-type(even), #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .panel-score-result-value .data-result-average tr:nth-of-type(even) {
+        background-color: transparent; }
+  /* line 189, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average {
+    margin-bottom: 1.5625rem; }
+    /* line 193, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:first-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:first-child {
+      padding-left: 1.5625rem; }
+    /* line 194, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr td:last-child, #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .info-panel-evaluation .data-result-average tr th:last-child {
+      padding-right: 1.5625rem; }
+  /* line 200, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+  #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list {
+    margin-top: 1.25rem; }
+    /* line 203, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
+    #main-wrap #evaluation-project-wrapper #evaluation-project-content #evaluation-project-detail-content .panel-content-project-evaluation .categories-product-list > li {
+      padding-left: 1.5625rem;
+      padding-right: 1.5625rem; }
+/* line 213, ../../resources/assets/sass/material/layout/sections/evaluator/_evaluator-detail.scss */
 #main-wrap #evaluation-project-wrapper #evaluation-project-content #container-form-industry {
   width: 22.5rem; }
 
