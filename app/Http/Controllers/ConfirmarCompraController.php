@@ -11,7 +11,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input, Session, App, Validator;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
 
 class ConfirmarCompraController extends Controller
 {
@@ -95,11 +95,10 @@ class ConfirmarCompraController extends Controller
             abort(404);
         }
 
-
-		     // Validate secure transaction, only the buyer
-             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-                abort(403);
-            }
+        // Validate secure transaction, only the buyer
+        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+        abort(403);
+        }
 
 		// Validate previus requierement for Servicios
 		if (($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) && !$request->session()->has("shipping_$purchase->codigo_compra")) {
@@ -201,6 +200,7 @@ class ConfirmarCompraController extends Controller
 					$purchase->consumeVoucher();
 				}
 
+                // Send notification email 
 				$purchase->sendEmailPurchase($payment, $shipping);
 
 				DB::commit();
@@ -235,8 +235,7 @@ class ConfirmarCompraController extends Controller
 	{
 		if (!$request->ajax()) {
 
-                        
-           
+                             
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {

@@ -159,10 +159,8 @@ app || (app = {});
                     titleConfirm : 'Compra de "' + nombre_producto + '"' ,
                     onConfirm: function () {
                         
-                 
                         _this.purchaseModel.save( data, {wait:true} );
                 
-                    
                     }
                 }
             });

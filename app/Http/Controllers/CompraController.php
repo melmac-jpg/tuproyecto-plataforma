@@ -58,7 +58,6 @@ class CompraController extends Controller
         
         $product = Producto::buildProduct( $product );
 
-     
 		return view('public/marketplace/main');
 	}
 
@@ -72,12 +71,8 @@ class CompraController extends Controller
 	{
 		if ($request->ajax()) {
             $data = $request->all();
-            
 
             $purchase = new Compra;
-
-          
-                        
 
             // Decrypt src-params
             list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
@@ -103,14 +98,10 @@ class CompraController extends Controller
 					abort(404);
                 }
 
-
                 $purchaser = Usuario::find(Auth::user()->codigo_usuario);
 			    if(!$purchaser instanceof Usuario){
 				    abort(404);
 			    }
-
-                
-                
 
 				// Only units to validate product classes that require it
 				if($class->manejo_unidades) {
@@ -148,7 +139,6 @@ class CompraController extends Controller
                     
                     $response = new \stdClass();
                    
-
                     switch (RegistroSesion::getInstitution()) {
                         case Institucion::getInstitution('innpulsa'):
   
@@ -166,29 +156,18 @@ class CompraController extends Controller
                             // Recursive function valid vouchers
 					        $purchase->consumeVoucher();
                             
-                            
-                            
+                            // Send email notification 
                             $purchase->sendEmailPurchase($payment,false);
 
-                            
                             $response->redirect = 'marketplace.compras.success';
                             
-
-
                         break;
                         default:
                             $purchase->codigo_estado = Estado::getState('pending');
                             $purchase->save();
                             $response->redirect = 'marketplace.compras.shipping.edit';
-
                         
                     }
-
-                        
-
-        
-                  
-                    
                     
                     $response->codigo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
                     $response->success = true;

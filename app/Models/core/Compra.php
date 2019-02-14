@@ -341,22 +341,20 @@ class Compra extends Model
      */
     public function sendEmailPurchase( $payment, $shipping)
     {
-       
-        
         $product = Producto::find($this->codigo_producto);
         if(!$product instanceof Producto) {
             abort(404);
         }
 
         $seller = Usuario::find($product->codigo_usuario);
-				if(!$seller instanceof Usuario){
-					abort(404);
-                }
+        if(!$seller instanceof Usuario){
+            abort(404);
+        }
 
         $purchaser = Usuario::find(Auth::user()->codigo_usuario);
-			    if(!$purchaser instanceof Usuario){
-				    abort(404);
-			    }
+        if(!$purchaser instanceof Usuario){
+            abort(404);
+        }
 
         if($payment)
         {
@@ -409,11 +407,6 @@ class Compra extends Model
         $data['_phones_purchaser'] = sprintf('%s %s %s', $purchaser->telefono_usuario, '-' , $purchaser->movil_usuario);
 
         SendEmail::notification($data);
-
-        
-        Log::debug('Sucess!!!');
-        Log::debug(['data'=>$data, '$purchaser'=>$purchaser, 'purchase'=>$this]);
-        
 
         return true;
     } 

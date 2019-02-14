@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Log, Auth;
 
-use App\Producto, App\Compra, App\Promocion;
+use App\Producto, App\ClaseProducto, App\Compra, App\Promocion;
 
 class EnvioCompraController extends Controller
 {
@@ -91,10 +91,7 @@ class EnvioCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
-
-   
-
-       
+ 
        //  Check If exists promotion code 
         if($request->has('promotion_code') && !empty($request->promotion_code)){
             $promotion = Promocion::find($request->promotion_code);
@@ -103,21 +100,15 @@ class EnvioCompraController extends Controller
             }
             $data['promotion_code'] = $request->promotion_code;
         }
-
-       
-       
-      
-       
+   
        // Find product
         $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
         if(!$product instanceof Producto) {
             abort(404);
         }
 
-        
-
         // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)          
-        if( ($product->codigo_clase_producto == 3) ) {
+        if( ($product->codigo_clase_producto == ClaseProducto::getClassProduct('service')) ) {
 
             try {
 
@@ -133,14 +124,10 @@ class EnvioCompraController extends Controller
             }
 
         }
-
-      
+ 
         $data['action']= 'shipping' ;    
         $data['purchase'] = $purchase;
         $data['product'] = $product;
-        
-
-
 
         return view('public/marketplace/purchase/purchase', $data);
     }

@@ -98,16 +98,14 @@ class PagoCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
-        
-        // Validate previus requierement
-
-      
+              
         // Check if shipping exists for Servicios  
         if ( ($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) && !$request->session()->has("shipping_$purchase->codigo_compra") ) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
 
-
+        // Validate previus requierements    
+           
         $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 
         if($typePayment instanceof TipoPagoInstitucion) {
