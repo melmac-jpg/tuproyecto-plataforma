@@ -14,7 +14,7 @@
 					<li>
 						<div>
 							<h3 class="team-name">América Castiblanco</h3>
-							<p class="team-charge">Vicepresidenta de Aceleración y Escalamiento <br>Actual Vicepresidenta de Aceleración y Emprendimiento</p>
+							<p class="team-charge">Vicepresidenta de Aceleración y Emprendimiento</p>
 							<p class="text-paragraph-large team-text-quotee">Actual Vicepresidenta de Aceleración y Emprendimiento de iNNpulsa Colombia y columnista de temas de emprendimiento e innovación en la Revista Javeriana. Ingeniera industrial de la Pontificia Universidad Javeriana (Colombia), con maestría en Innovación para el desarrollo empresarial del Instituto Tecnológico de Monterrey (México) y MBA en Gestión de Negocios en la IBMEC (Brasil).</p><p class="text-paragraph-large team-text-quotee">Tal vez su nombre le reveló el placer por el descubrimiento. Le fascina conocer nuevas culturas, nuevos territorios, nuevos sabores y en general nuevas experiencias. Ama hacer deporte, tomar café (sola o acompañada), escuchar música, ver atardeceres y amaneceres y sobre todas las cosas: leer libros y personas; estos, más que pasatiempos, son fuentes de energía y vitalidad. Por temporadas mide la vida en función de viajes, le gusta la gente auténtica y que goza de un coraje saludable. Su frase favorita es: lo que hacemos en la vida, tiene eco en la eternidad.</p>
 						</div>
 					</li>
