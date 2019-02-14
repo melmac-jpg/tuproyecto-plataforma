@@ -51,7 +51,7 @@ return [
 			'placeholder' => [
 				'description' => 'Cuéntanos de qué se trata tu proyecto.',
 				'stage' => 'Selecciona tiempo',
-				'industry' => 'Selecciona tipo'
+				'industry' => 'Selecciona institución',
 			],
 			'conversations' => 'Recomendaciones',
 			'creator' => 'Docente líder'

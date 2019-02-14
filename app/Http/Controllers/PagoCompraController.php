@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Log, Auth;
 
-use App\Producto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion, App\Promocion;
+use App\Producto, App\ClaseProducto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion, App\Promocion;
 
 class PagoCompraController extends Controller
 {
@@ -82,8 +82,15 @@ class PagoCompraController extends Controller
             abort(403);
         }
 
+
         $purchase = Compra::find($codigo_compra);
         if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+        
+        // Validate existence of product
+        $product = Producto::find($purchase->codigo_producto);
+        if(!$product instanceof Producto) {
             abort(404);
         }
 
@@ -91,17 +98,14 @@ class PagoCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
-
-        // Validate previus requierement
-        if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
+              
+        // Check if shipping exists for Servicios  
+        if ( ($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) && !$request->session()->has("shipping_$purchase->codigo_compra") ) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
 
-        $product = Producto::find($purchase->codigo_producto);
-        if(!$product instanceof Producto) {
-            abort(404);
-        }
-
+        // Validate previus requierements    
+           
         $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 
         if($typePayment instanceof TipoPagoInstitucion) {
@@ -112,6 +116,7 @@ class PagoCompraController extends Controller
         $data['action'] = 'payment';
         $data['purchase'] = $purchase;
         $data['product'] = $product;
+
 
         if($request->has('promotion_code') && !empty($request->promotion_code)){
             $promotion = Promocion::find($request->promotion_code);

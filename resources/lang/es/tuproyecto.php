@@ -184,7 +184,10 @@ return [
 			'success' => '¡Felicitaciones, has finalizado tu compra!',
 			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.',
 			'product' => 'Producto',
-			'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.'
+            'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.',
+            'store' => [
+				'confirmation' => '¿Estás seguro que deseas realizar esta compra?'
+			]
 		],
 
 		'offer' => [

@@ -10,6 +10,10 @@ class SendEmail {
 	 * Prepare and send email using SQS.
 	 *
 	 * @param data $array
+     * @throws \Exception if _template is empty
+     * @throws \Exception if _subject is empty
+     * @throws \Exception if _to is empty
+     * @throws \Exception if institution is not defined
 	 */
     public static function notification($data)
     {
@@ -35,7 +39,7 @@ class SendEmail {
 		}
 
 		if(!$institution instanceof Institucion) {
-			throw new \Exception('SendEmail Can not be defined institution');
+			throw new \Exception('SendEmail Can not be undefined institution');
 		}
 
 		$data['_inst_color'] = Institucion::getColor($institution->codigo_institucion);

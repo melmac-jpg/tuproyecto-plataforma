@@ -13,7 +13,7 @@ app || (app = {});
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-project-base-tpl').html() || '') ),
 		events: {
-		  //
+            // 
 		},
 		parameters: {
 			section: '',
@@ -55,7 +55,9 @@ app || (app = {});
 		* Render view element
 		*/
 		render: function () {
-			var attributes = {};
+			var attributes = {
+                section: this.parameters.section
+            };
 
 			this.$el.html( this.template(attributes) );
 
@@ -90,7 +92,9 @@ app || (app = {});
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');
-			}
+                $(document).foundation();
+                $(document).foundation('tab', 'reflow');
+            }
 
 			// reload plugins
 			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
