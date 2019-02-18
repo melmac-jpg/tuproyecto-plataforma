@@ -1,0 +1,185 @@
+<?php $__env->startSection('meta_description'); ?> <?php echo e(Lang::get('forum.description')); ?> <?php $__env->stopSection(); ?>
+<?php $__env->startSection('meta_image'); ?> <?php echo e(Config::get('tuproyecto.image_forum')); ?> <?php $__env->stopSection(); ?>
+<?php $__env->startSection('meta_url'); ?> <?php echo e(Request::url()); ?> <?php $__env->stopSection(); ?>
+<?php if(isset($forum)): ?>
+	<?php $__env->startSection('meta_title'); ?><?php echo e($forum->metatitle()); ?> <?php $__env->stopSection(); ?>
+<?php else: ?>
+	<?php $__env->startSection('meta_title'); ?> <?php echo e(Lang::get('forum.forum')); ?> <?php $__env->stopSection(); ?>
+<?php endif; ?>
+
+<?php $__env->startSection('content'); ?>
+	<section id="foro-wrapper">
+		<div class="row collapse top-section">
+
+			<div class="small-12 columns">
+				<div class="row">
+
+					<div class="medium-7 columns">
+						<div class="row collapse tool-sub-section">
+							<div class="small-12 columns">
+								<div class="block-tool-section">
+									<div class="section-title inst-color-invert">
+										<?php /* Render section title */ ?>
+									</div>
+								</div>
+							</div>
+							<?php /* <div class="small-2 columns">
+								<ul class="small-block-grid-1 list-tool-section">
+									<li>
+										<?php echo HTML::link('#', 'Crear Tema', array('class' => 'button tiny expand create-theme')); ?>
+
+									</li>
+								</ul>
+							</div> */ ?>
+						</div>
+					</div>
+
+					<div class="large-3 columns">
+						<?php /* Next Events */ ?>
+						<?php echo $__env->make('public/nextevents', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					</div>
+
+					<div class="medium-2 columns">
+						<?php /* Social include */ ?>
+						<?php echo $__env->make('public/social', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+						<?php /* <div class="content-search-form inst-bgcolor inst-color">
+							<?php echo Form::open( array('action' => null, 'id' => 'search-form-forum') ); ?>
+
+								<div class="row collapse">
+									<div class="large-12 columns">
+										<div class="row collapse">
+											<div class="large-10 columns">
+												<?php echo Form::text('filter', '', array('placeholder' => 'Busqueda...')); ?>
+
+											</div>
+											<div class="large-2 columns">
+												<button class="postfix btn-search">
+													<i class="fa fa-search"></i>
+												</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							<?php echo Form::close(); ?>
+
+						</div> */ ?>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+		<div class="row">
+			<div class="large-9 columns">
+				<div class="create-post-forum hidesoft">
+					<?php if(Auth::check()): ?>
+						<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-forum') ); ?>
+
+							<fieldset>
+								<a href="" class="create-theme close content-close">&times;</a>
+								<div class="row">
+									<div class="large-12 columns">
+										<label for="titulo_foro">
+											<span class="required-star">*</span>
+											Titulo del tema
+										</label>
+										<small class="description-field-form">Si no sabes que escribir o necesitas asesoria puedes escribir tu pregunta y un asesor o la comunidad te ayudará</small>
+										<?php echo Form::text('titulo_foro', null,
+											array(
+												'class' => '',
+												'placeholder' => 'Titulo',
+												'autofocus' => 'autofocus',
+												'required' => 'required',
+												'pattern' => "^.{1,125}$"
+											)); ?>
+
+									</div>
+								</div>
+								<div class="row">
+									<div class="large-12 columns">
+										<label for="descripcion_foro">
+											<span class="required-star">*</span>
+											Descripción
+										</label>
+										<?php echo Form::textarea('descripcion_foro', null,
+											array(
+												'class' => '',
+												'rows' => '3',
+												'placeholder' => 'Descripción',
+												'required' => 'required'
+											)); ?>
+
+									</div>
+								</div>
+								<div class="row">
+									<div class="large-8 columns">
+										<label for="codigo_categoria_foro">
+											<span class="required-star">*</span>
+											Categoría
+										</label>
+										<?php echo Form::select('codigo_categoria_foro', array('' => Lang::get('app.default.select')) + $categories, '',
+											array(
+												'required' => 'required',
+												'data-placeholder' => 'Elige una categoria.'
+											)); ?>
+
+									</div>
+								</div>
+								<div class="row">
+									<div class="large-8 columns">
+										<small class="description-field-form">
+											Selecciona los tags que esten relacionados con tu pregunta (Opcional)
+										</small>
+										<?php echo Form::text('tags_foro', null,
+											array(
+												'class' => '',
+												'id' => 'tags_foro',
+												'placeholder' => 'Agrega una etiqueta.'
+											)); ?>
+
+									</div>
+								</div>
+								<div class="row collapse">
+									<div class="large-12 columns"><hr></div>
+								</div>
+								<div class="row">
+									<div class="right large-2 columns text-right">
+										<?php echo Form::submit('Crear', array('class' => 'button tiny expand')); ?>
+
+									</div>
+								</div>
+							</fieldset>
+						<?php echo Form::close(); ?>
+
+					<?php else: ?>
+						<?php echo $__env->make('public.unauth', array('message' => Lang::get('forum.unauth.theme')), array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					<?php endif; ?>
+				</div>
+				<div class="forum-content-rules hidesoft">
+					<a href="#" class="show-forum-rules close content-close">&times;</a>
+					<?php echo Lang::get('forum.rules'); ?>
+
+				</div>
+				<section id="forum-wrap" class="forum-wrap">
+
+					<?php /* Forum dinamic content  */ ?>
+					<?php echo $__env->yieldContent('forum.content'); ?>
+
+				</section>
+			</div>
+			<div class="large-3 columns">
+				<aside class="data-aside">
+					<div class="key-words">
+						<div class="title-section">
+							<h6 class="inner-title-section text-center">Palabras Clave</h6>
+						</div>
+						<div class="tagcloud-forum"></div>
+					</div>
+				</aside>
+			</div>
+		</div>
+	</section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
