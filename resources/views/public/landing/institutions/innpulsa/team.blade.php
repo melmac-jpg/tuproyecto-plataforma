@@ -103,18 +103,6 @@
 						</div>
 					</li>
 				</ul>
-				<ul class="inline-list-grid">
-					<li class="has-image vtop">
-						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/diego-alvarado.png" alt="">
-					</li>
-					<li>
-						<div>
-							<h3 class="team-name">Diego Alvarado</h3>
-							<p class="team-charge">Analista</p>
-							<p class="text-paragraph-large team-text-quotee">Economista con experiencia en manejo de bases de datos y análisis de información, elaboración de informes, seguimiento y ejecución de convenios y programas de apoyo a empresarios y emprendedores. </p><p class="text-paragraph-large team-text-quotee">Apasionado por la música y el baloncesto. No le gustan las verduras ni el sushi. Amante de los gatos y sus raíces boyacenses, le encanta ir a Paipa, lugar que lo vio crecer. En sus ratos libres le gusta reunirse y compartir con sus amigos y familia.  Es un saxofonista de corazón y a pesar de su estatura triunfó en el baloncesto gracias a su rapidez y reflejos; le dicen la tecla rápida en el Excel, le encantaría conocer el mundo y es creyente de que hay que vivir la vida al máximo.</p>
-						</div>
-					</li>
-				</ul>
 			</div>
 		</div>
 	</div>
