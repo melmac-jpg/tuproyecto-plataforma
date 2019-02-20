@@ -51,6 +51,12 @@
             "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
             "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
             "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+        },
+        {
+            "domain": "dinamiza.cali.gov.co",
+            "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
+            "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
+            "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
         }
     ]
 }
