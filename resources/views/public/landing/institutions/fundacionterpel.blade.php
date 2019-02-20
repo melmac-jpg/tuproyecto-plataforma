@@ -333,7 +333,7 @@
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-teaching">
-								<h6 class="dfc-colombia-stats-number white-text">10.3320</h6>
+								<h6 class="dfc-colombia-stats-number white-text">10.332</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">DOCENTES</span>
 							</div>
 						</li>

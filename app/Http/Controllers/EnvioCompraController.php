@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Log, Auth;
 
-use App\Producto, App\Compra, App\Promocion;
+use App\Producto, App\ClaseProducto, App\Compra, App\Promocion;
 
 class EnvioCompraController extends Controller
 {
@@ -81,7 +81,7 @@ class EnvioCompraController extends Controller
         if(!$codigo_compra || !is_numeric($codigo_compra)) {
             abort(403);
         }
-
+            
         $purchase = Compra::find($codigo_compra);
         if(!$purchase instanceof Compra) {
             abort(404);
@@ -91,26 +91,43 @@ class EnvioCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
-
-        $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
-        if(!$product instanceof Producto) {
-            abort(404);
-        }
-
-        $data = [
-            'action' => 'shipping', 
-            'purchase' => $purchase, 
-            'product' => $product
-        ];
-
+ 
+       //  Check If exists promotion code 
         if($request->has('promotion_code') && !empty($request->promotion_code)){
             $promotion = Promocion::find($request->promotion_code);
             if(!$promotion instanceof Promocion) {
                 abort(404);
             }
-            
             $data['promotion_code'] = $request->promotion_code;
         }
+   
+       // Find product
+        $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
+        if(!$product instanceof Producto) {
+            abort(404);
+        }
+
+        // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)          
+        if( ($product->codigo_clase_producto == ClaseProducto::getClassProduct('service')) ) {
+
+            try {
+
+                $data = [
+                    'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])
+                ];
+
+      
+                return redirect()->route('marketplace.compras.payment.edit', $data);
+            }catch(\Exception $e){
+                Log::error($e->getMessage());
+                abort(500);
+            }
+
+        }
+ 
+        $data['action']= 'shipping' ;    
+        $data['purchase'] = $purchase;
+        $data['product'] = $product;
 
         return view('public/marketplace/purchase/purchase', $data);
     }

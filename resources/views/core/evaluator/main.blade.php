@@ -86,7 +86,6 @@
 			</div>
 		</div>
     </script>
-
 	{{-- Base content evaluator --}}
 	<script type="text/template" id="evaluation-project-base-tpl">
 		<!-- module navigation -->

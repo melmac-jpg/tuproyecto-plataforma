@@ -16,14 +16,13 @@
 						</div>
 					@endif	
 					<div id="purchase-submenu-tabs">
-						{{-- submenu navigation purchase --}}
+                        {{-- submenu navigation purchase --}}
 						<ul id="purchase-tabs-filter" class="tabs-sub-nav tabs-route inline-list-grid" data-tab-init="is_hover:false">
-							<li class="tab-title payment {{ in_array($action, ['shipping','payment','confirm']) ? 'active' : '' }}">
-								<a href="{{ route('marketplace.compras.shipping.edit', ['shipping' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Envío" aria-controls="shipping-purchase">Envío</a>
-							</li>
-							<li class="tab-title {{ in_array($action, ['payment','confirm']) ? 'active' : '' }}">
-								<a href="{{ route('marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Pago" aria-controls="payment-purchase">Pago</a>
-							</li>
+                            @if( $product->codigo_clase_producto != 3))
+							    <li class="tab-title payment {{ in_array($action, ['shipping','payment','confirm']) ? 'active' : '' }}">
+								    <a href="{{ route('marketplace.compras.shipping.edit', ['shipping' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Envío" aria-controls="shipping-purchase">Envío</a>
+                                </li>
+                            @endif
 							<li class="tab-title {{ in_array($action, ['confirm']) ? 'active' : '' }}">
 								<a href="{{ route('marketplace.compras.confirm.edit', ['confirm' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
 							</li>
