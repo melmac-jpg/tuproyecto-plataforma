@@ -1,7 +1,0 @@
-<?php $__env->startSection('content'); ?>
-	<p>
-		<span><p align="justify"><?php echo Lang::get('project.mail.create.body', ['url_call' => URL::route('convocatoria.index'),'url_mentoring' => URL::route('mentoria.index'),'url_proyecto' =>$_inst_url.$url_proyecto]); ?></p></span>
-	</p>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('emails.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

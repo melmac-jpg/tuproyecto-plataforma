@@ -667,7 +667,7 @@
 						</h5>
                         <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_producto %></p>
                         <span class="nombre-entidad-list-item dark-text text-sm bold-text"> <%- nombre_entidad %> </span>
-                        <span class="">&bull;</span>
+                        <span class="product-nombre-entidad-middot">&bull;</span>
 						<span class="category-list-item upper-text text-sm"><%- nombre_categoria_producto %></span>
 
 						<div class="content-bottom-item-roster card-action">
