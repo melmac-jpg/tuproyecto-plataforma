@@ -64,6 +64,19 @@ class Compra extends Model
     }
 
     /**
+	 * Domain 1 Compra, 2 Oferta.
+	 *
+	 * @var string $type
+	 */
+    public static function getTypePurchase($type) {
+        switch ($type):
+            case 'compra': return 1;
+            case 'oferta': return 2;
+            default: return 'Not type identified';
+        endswitch;
+    }
+
+    /**
 	 * SQL used to validate the state of purchase.
 	 *
 	 * @var string
@@ -409,5 +422,30 @@ class Compra extends Model
         SendEmail::notification($data);
 
         return true;
-    } 
+    }
+    
+    public function completeOfferPurchase()
+    { 
+
+                $this->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
+                $payment = TipoPago::find($this->codigo_tipo_pago);
+                $this->codigo_estado = Estado::getState('confirm');
+                $this->save();
+
+                $totalVoucher = DetalleVoucher::getBalanceVoucher();
+
+                return redirect()->route('marketplace.compras.index')->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
+
+                if($totalVoucher < $this->valor_total_compra){
+                    return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
+                }
+                
+                // Recursive function valid vouchers
+                $this->consumeVoucher();
+                
+                // Send email notification 
+                $this->sendEmailPurchase($payment,false);
+
+                return $this;
+    }
 }

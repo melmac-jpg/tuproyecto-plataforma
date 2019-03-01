@@ -11,7 +11,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input, Session, App, Validator;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\ClaseProducto, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
 
 class ConfirmarCompraController extends Controller
 {
@@ -234,8 +234,8 @@ class ConfirmarCompraController extends Controller
 	public function success(Request $request, $id)
 	{
 		if (!$request->ajax()) {
-
-                             
+                     
+            
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {

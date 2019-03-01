@@ -96,6 +96,7 @@ class OfertaController extends Controller
                     $purchase->fecha_compra = date('Y-m-d');
                     $purchase->hora_compra = date('H:i:s');
                     $purchase->codigo_institucion = RegistroSesion::getInstitution();
+                    $purchase->tipo_compra = Compra::getTypePurchase('oferta');
                     $purchase->save();
 
                     // Send notification
