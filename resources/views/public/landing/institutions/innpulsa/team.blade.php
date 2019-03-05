@@ -14,8 +14,8 @@
 					<li>
 						<div>
 							<h3 class="team-name">América Castiblanco</h3>
-							<p class="team-charge">Vicepresidenta de Aceleración y Escalamiento <br>Actual Vicepresidenta de Aceleración y Emprendimiento</p>
-							<p class="text-paragraph-large team-text-quotee">Actual Directora de Emprendimiento de iNNpulsa Colombia y columnista de temas de emprendimiento e innovación en la Revista Javeriana. Ingeniera industrial de la Pontificia Universidad Javeriana (Colombia), con maestría en Innovación para el desarrollo empresarial del Instituto Tecnológico de Monterrey (México) y MBA en Gestión de Negocios en la IBMEC (Brasil).</p><p class="text-paragraph-large team-text-quotee">Tal vez su nombre le reveló el placer por el descubrimiento. Le fascina conocer nuevas culturas, nuevos territorios, nuevos sabores y en general nuevas experiencias. Ama hacer deporte, tomar café (sola o acompañada), escuchar música, ver atardeceres y amaneceres y sobre todas las cosas: leer libros y personas; estos, más que pasatiempos, son fuentes de energía y vitalidad. Por temporadas mide la vida en función de viajes, le gusta la gente auténtica y que goza de un coraje saludable. Su frase favorita es: lo que hacemos en la vida, tiene eco en la eternidad.</p>
+							<p class="team-charge">Vicepresidenta de Aceleración y Emprendimiento</p>
+							<p class="text-paragraph-large team-text-quotee">Actual Vicepresidenta de Aceleración y Emprendimiento de iNNpulsa Colombia y columnista de temas de emprendimiento e innovación en la Revista Javeriana. Ingeniera industrial de la Pontificia Universidad Javeriana (Colombia), con maestría en Innovación para el desarrollo empresarial del Instituto Tecnológico de Monterrey (México) y MBA en Gestión de Negocios en la IBMEC (Brasil).</p><p class="text-paragraph-large team-text-quotee">Tal vez su nombre le reveló el placer por el descubrimiento. Le fascina conocer nuevas culturas, nuevos territorios, nuevos sabores y en general nuevas experiencias. Ama hacer deporte, tomar café (sola o acompañada), escuchar música, ver atardeceres y amaneceres y sobre todas las cosas: leer libros y personas; estos, más que pasatiempos, son fuentes de energía y vitalidad. Por temporadas mide la vida en función de viajes, le gusta la gente auténtica y que goza de un coraje saludable. Su frase favorita es: lo que hacemos en la vida, tiene eco en la eternidad.</p>
 						</div>
 					</li>
 				</ul>
@@ -100,18 +100,6 @@
 							<h3 class="team-name">Yeimy Hernández</h3>
 							<p class="team-charge">Analista</p>
 							<p class="text-paragraph-large team-text-quotee">Estudiante de economía y tecnóloga en Gestión Bancaria y de entidades financieras, con experiencia en el análisis de información, construcción de informes de gestión, ejecución de programas de apoyo al emprendimiento, atención al cliente y seguimiento contractual.</p><p class="text-paragraph-large team-text-quotee">Sus pecas son reconocidas a la distancia, sus compañeros la señalan como la tierna del equipo, es sensible y comprometida con las causas animales y hoy tiene cuatro hermosos hijos caninos. Anda en bici por la gigante Bogotá, vive con su amado romeo, es emprendedora y luchadora, sus sueños son más grandes que su tamaño. Le encanta la gente dinámica, casi nunca usa la palabra NO y sus abrazos son reconocidos a donde quiera que va.</p>
-						</div>
-					</li>
-				</ul>
-				<ul class="inline-list-grid">
-					<li class="has-image vtop">
-						<img class="team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/team/diego-alvarado.png" alt="">
-					</li>
-					<li>
-						<div>
-							<h3 class="team-name">Diego Alvarado</h3>
-							<p class="team-charge">Analista</p>
-							<p class="text-paragraph-large team-text-quotee">Economista con experiencia en manejo de bases de datos y análisis de información, elaboración de informes, seguimiento y ejecución de convenios y programas de apoyo a empresarios y emprendedores. </p><p class="text-paragraph-large team-text-quotee">Apasionado por la música y el baloncesto. No le gustan las verduras ni el sushi. Amante de los gatos y sus raíces boyacenses, le encanta ir a Paipa, lugar que lo vio crecer. En sus ratos libres le gusta reunirse y compartir con sus amigos y familia.  Es un saxofonista de corazón y a pesar de su estatura triunfó en el baloncesto gracias a su rapidez y reflejos; le dicen la tecla rápida en el Excel, le encantaría conocer el mundo y es creyente de que hay que vivir la vida al máximo.</p>
 						</div>
 					</li>
 				</ul>

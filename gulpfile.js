@@ -807,7 +807,7 @@ elixir(function (mix) {
                 elixir.config.publicPath +'/css/vendor-landing.min.css'
             )
         }
-        
+
         if(!onlyLanding && !copiying) {
             mix.styles(PATHS.css['app'],
                 elixir.config.publicPath +'/css/vendor.min.css'

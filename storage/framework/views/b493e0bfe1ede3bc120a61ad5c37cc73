@@ -1,0 +1,128 @@
+<?php $__env->startSection('content'); ?>
+	<section id="mentoring-wrapper">
+
+		<?php /* <a href="#" class="button tiny expand create-mentoring">Solicitud</a> */ ?>
+
+		<section id="user-wrapper">
+
+			<section id="mentoring-content" class="mentoring-content">
+				<?php /* Mentoring dinamic content  */ ?>
+				<?php echo $__env->yieldContent('mentoring.content'); ?>
+			</section>
+
+		</section>
+
+		<?php /* Modal agendar mentoria */ ?>
+		<div id="modal-schedule-mentoring" class="reveal-modal-main medium clearfix" data-reveal>
+			<?php /* Title modal */ ?>
+			<div class="title-modal-top">
+				<h3 class="inner-title-modal text-center">Agendar mentoría</h3>
+			</div>
+			<?php /* Content modal */ ?>
+			<div class="content-modal">
+				<?php /* Render calendar mentoring */ ?>
+			</div>
+			<?php /* Footer modal */ ?>
+			<div class="footer-modal">
+				<div class="row">
+					<div class="small-12 medium-3 medium-offset-9 columns">
+						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+					</div>
+				</div>
+			</div>
+			<a class="close content-close close-reveal-modal">&#215;</a>
+
+			<?php /* Modal to schedule event for adviser */ ?>
+			<div id="modal-schedule-adviser" class="modal-adviser-schedule clearfix" role="dialog">
+				<?php /* Content modal */ ?>
+				<div class="content-modal"></div>
+			</div>
+		</div>
+
+		<?php /* Content modal Image */ ?>
+		<div id="modal-image-mentor-profile" class="reveal-modal-main xmedium clearfix" data-reveal>
+			<?php /* Title modal */ ?>
+			<?php echo Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-mentor-profile-crop')); ?>
+
+				<div class="title-modal-top">
+					<h3 class="inner-title-modal text-center">Editar foto de perfil</h3>
+				</div>
+				<?php /* Content modal */ ?>
+				<div class="content-modal">
+					<div class="row">
+						<div class="tablet-6 columns">
+							<label class="label-terms">Ajustar foto</label>
+							<div id="uploader-image-mentor-profile" class="uploader-avatar"></div>
+						</div>
+						<div class="tablet-6 columns">
+							<label class="label-terms">Vista previa</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="tablet-6 columns">
+							<div id="image-crop-mentor-profile" class="crop-mentor-profile-img crop-avatar-img">
+								<img id="image-mentor-profile-tocrop" src="" class="image-to-crop" />
+							</div>
+
+							<input type="hidden" id="crop_type" name="crop_type" />
+							<input type="hidden" id="file_name" name="file_name" />
+							<input type="hidden" id="file_type" name="file_type" />
+							<input type="hidden" class="crop-x" name="x" />
+							<input type="hidden" class="crop-y" name="y" />
+							<input type="hidden" class="crop-w" name="w" />
+							<input type="hidden" class="crop-h" name="h" />
+						</div>
+						<div class="tablet-6 columns">
+							<div id="preview-mentor-profile-avatar" class="crop-preview-mentor-profile crop-preview-avatar">
+								<img id="mentor-profile-preview-tocrop" src="" />
+							</div>
+						</div>
+					</div>
+				</div>
+				<?php /* Footer modal */ ?>
+				<div class="footer-modal">
+					<div class="row">
+						<div class="tablet-3 tablet-offset-6 columns end">
+							<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+						</div>
+						<div class="tablet-3 columns">
+							<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+						</div>
+					</div>
+				</div>
+			<?php echo Form::close(); ?>
+
+			<a class="close content-close close-reveal-modal">&#215;</a>
+		</div>
+
+		<?php /* Modal base Message Contact */ ?>
+		<div id="modal-mentor-other-specialty-tp" class="reveal-modal-main xsmall clearfix" data-reveal>
+			<?php echo Form::open(array('url' => null, 'data-abide' => '', 'id' => 'form-mentor-other-specialty')); ?>
+
+				<?php /* Title modal */ ?>
+				<div class="title-modal-top">
+					<h6 class="inner-title-modal text-center">Escribe cuál es la especialidad.</h6>
+				</div>
+				<?php /* Content modal */ ?>
+				<div class="content-modal">
+					<h4 class="thin-header sky-blue-text">¿Cuál?</h4>
+					<input type="text" name="descripcion_especialidad" id="descripcion_especialidad" placeholder="¿Cuál?" required class="validate">
+				</div>
+				<?php /* Footer modal */ ?>
+				<div class="footer-modal">
+					<div>
+						<a href="#" class="button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
+						<button type="submit" class="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin">Guardar</button>
+					</div>
+				</div>
+			<?php echo Form::close(); ?>
+
+			<a class="close content-close close-reveal-modal">&#215;</a>
+		</div>
+	</section>
+
+	<?php /* Templates edit forms */ ?>
+	<?php echo $__env->make('core.mentoring.form.templates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

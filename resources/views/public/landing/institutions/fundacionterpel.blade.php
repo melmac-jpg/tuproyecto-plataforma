@@ -139,7 +139,7 @@
 				<div class="row">
 					<div class="medium-12 columns">
 						<div class="text-center">
-							<a href="https://www.youtube.com/watch?v=CWppSnjSRPo&feature=youtu.be" class="button medium radius btn-lowerc designforchange-program-button">Ver video tutorial de cómo aplicar</a>
+							<a target="_blank" href="https://disenaelcambio.fundacionterpel.org/blog/general/como-aplicar-a-disena-el-cambio-2019" class="button medium radius btn-lowerc designforchange-program-button">Ver cómo aplicar</a>
 						</div>
 					</div>
 				</div>
@@ -239,7 +239,7 @@
 			<div class="row">
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/proyectos-finalistas-disena-el-cambio-2017-2">
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyectos-finalistas-2018">
 							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/922738617.jpg" alt="">
 							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyectos finalistas 2018</h5>
 						</a>
@@ -247,7 +247,7 @@
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/disena-el-cambio-en-otros-paises">
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/disena-el-cambio-en-otros-paises-2018">
 							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-otros-paises.jpg" alt="">
 							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Diseña el cambio en otros países</h5>
 						</a>
@@ -255,7 +255,7 @@
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/premiacion-2017">
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/premiacion-disena-el-cambio-2018">
 							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/1806253725.jpg" alt="">
 							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación Diseña el Cambio 2018</h5>
 						</a>
@@ -263,7 +263,7 @@
 				</div>
 				<div class="mobile-6 small-3 columns">
 					<div>
-						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/proyecto-ganador-disena-el-cambio-2017">
+						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyecto-ganador-2018">
 							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/87021431.jpg" alt="">
 							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyecto Ganador 2018</h5>
 						</a>
@@ -327,19 +327,19 @@
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-projectsboard">
-								<h6 class="dfc-colombia-stats-number white-text">507</h6>
+								<h6 class="dfc-colombia-stats-number white-text">651</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">PROYECTOS<br> IMPLEMENTADOS</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-teaching">
-								<h6 class="dfc-colombia-stats-number white-text">7.970</h6>
+								<h6 class="dfc-colombia-stats-number white-text">10.332</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">DOCENTES</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-study">
-								<h6 class="dfc-colombia-stats-number white-text">221.872</h6>
+								<h6 class="dfc-colombia-stats-number white-text">308.572</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">ESTUDIANTES</span>
 							</div>
 						</li>

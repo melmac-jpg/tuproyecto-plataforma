@@ -1,0 +1,20 @@
+<?php if(isset($event)): ?>
+	<?php $__env->startSection('title_site'); ?><?php echo e(trim($event->nombre_evento)); ?><?php $__env->stopSection(); ?>
+	<?php $__env->startSection('meta_url'); ?><?php echo e(URL::route('calendario.evento.show', ['evento' => $event->url_evento])); ?><?php $__env->stopSection(); ?>
+	<?php $__env->startSection('meta_title'); ?><?php echo e(trim($event->nombre_evento)); ?><?php $__env->stopSection(); ?>
+	<?php $__env->startSection('meta_description'); ?><?php echo e($event->resumen_evento ? : trim($event->nombre_evento)); ?><?php $__env->stopSection(); ?>
+	<?php $__env->startSection('meta_image'); ?><?php echo e($event->imagen_evento ? $event->imagen_evento : Config::get('tuproyecto.image_forum')); ?><?php $__env->stopSection(); ?>
+<?php else: ?>
+	<?php $__env->startSection('meta_url'); ?><?php echo e(Request::url()); ?><?php $__env->stopSection(); ?>
+<?php endif; ?>
+
+<?php $__env->startSection('content'); ?>
+	<section id="calendar-wrapper">
+		<section id="calendar-content" class="calendar-content">
+			<?php /* Calendar dinamic content  */ ?>
+			<?php echo $__env->yieldContent('calendar.content'); ?>
+		</section>
+	</section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

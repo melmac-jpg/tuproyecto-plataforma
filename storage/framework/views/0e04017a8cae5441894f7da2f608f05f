@@ -1,0 +1,31 @@
+<?php /**/ // $topGamification = PuntoUsuario::getTopGamification(); /**/ ?>
+<?php /* <div class="gamification no-border-aside">
+	<div class="title-section">
+		<h6 class="inner-title-section  text-center">Ranking General</h6>
+	</div>
+	<table class="user-ranking-list" width="242">
+		<tbody>
+			<?php foreach($topGamification as $user): ?>
+				<tr <?php if(Auth::check() && Auth::user()->codigo_usuario == $user->codigo_usuario): ?> class="auth-user-reg" <?php endif; ?>>
+					<th width="40" id="item-collaborator" class="text-center">
+						<?php echo e($user->posicion_gamification); ?>.
+					</th>
+					<td width="40" headers="item-collaborator" class="text-center">
+						<a href="<?php echo e(URL::route('usuario.nickname', $user->nickname_usuario)); ?>"
+						 class="avatar-user">
+							<?php echo e(HTML::image($user->imagen_usuario, $user->nickname_usuario, array('title' => $user->getName()))); ?>
+
+						</a>
+					</td>
+					<td width="113" headers="item-collaborator">
+						<span class="nameuser-tbl"><?php echo e($user->nickname()); ?></span>
+						<span class="light-text-tbl"><?php echo e($user->sigla_institucion); ?></span>
+					</td>
+					<td width="49" headers="item-collaborator" class="text-right">
+						<?php echo e($user->contador_gamification); ?><sup>pts</sup>
+					</td>
+				</tr>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
+</div> */ ?>

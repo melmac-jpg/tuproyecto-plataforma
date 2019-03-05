@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\Institucion;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion;
 
 class Innpulsa
 {
@@ -35,6 +35,8 @@ class Innpulsa
     public static $challenge_empodera = 92;
 
     public static $program_challenge_empodera = 198;
+
+    public static $stage_challenge_empodera = 204;
 
     public static $stage_challenge_empodera_1_2 = 212;
 
@@ -151,18 +153,36 @@ class Innpulsa
 	 */
 	public static function aldeaReport(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
-		$report = new \stdClass();
-		// Empresa
-		$report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
+        $report = new \stdClass();
+        
+        switch ($userSurvey->codigo_encuesta) {
+			case self::$challenge:
+				// Empresa
+                $report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
 
-		// Diagnostico
-		$report->data_admin_management = self::getResultScoreAdminManagement($answers);
-		$report->data_human_management = self::getResultScoreHumanManagement($answers);
-		$report->data_financial_management = self::getResultScoreFinancialManagement($answers);
-		$report->data_commercial_management = self::getResultScoreCommercialManagement($answers);
-		$report->data_production_management = self::getResultScoreProductionManagement($answers);
-		$report->data_general = self::getResultGeneral($answers, $userSurvey, $report);
+                // Diagnostico
+                $report->data_admin_management = self::getResultScoreAdminManagement($answers, $userSurvey);
+                $report->data_human_management = self::getResultScoreHumanManagement($answers, $userSurvey);
+                $report->data_financial_management = self::getResultScoreFinancialManagement($answers, $userSurvey);
+                $report->data_commercial_management = self::getResultScoreCommercialManagement($answers, $userSurvey);
+                $report->data_production_management = self::getResultScoreProductionManagement($answers, $userSurvey);
+                $report->data_general = self::getResultGeneral($answers, $userSurvey, $report);
+                return $report;
+            break;
+            case self::$challenge_empodera:
+                $report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 2805)->first()->answer)->nombre_sector_economico;
 
+                // Diagnostico
+                $report->data_admin_management = self::getResultScoreAdminManagement($answers, $userSurvey);
+                $report->data_human_management = self::getResultScoreHumanManagement($answers, $userSurvey);
+                $report->data_financial_management = self::getResultScoreFinancialManagement($answers, $userSurvey);
+                $report->data_commercial_management = self::getResultScoreCommercialManagement($answers, $userSurvey);
+                $report->data_production_management = self::getResultScoreProductionManagement($answers, $userSurvey);
+                $report->data_general = self::getResultGeneral($answers, $userSurvey, $report);
+                return $report;
+			break;
+		}
+		
 		// Financiero
 		// $report->cash_flow = self::getCashFlow($answers);
 		// @$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
@@ -171,14 +191,45 @@ class Innpulsa
 		// $report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
 		// $report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
 		// $report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
-		return $report;
+		
 	}
 
 	public static function getResultGeneral(Collection $answers, UsuarioEncuesta $userSurvey, $report)
 	{
 		$result = new \stdClass();
 		$texto_respuesta = '';
-		$texto_carta = '';
+        $texto_carta = '';
+        
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_program_challenge = self::$program_challenge;
+                $general_stage_challenge = self::$stage_challenge;                
+                $general_stage_challenge_1_2 = self::$stage_challenge_1_2;
+                
+                $validacion_comercial_1 = 1256; 
+                $validacion_comercial_2 = 1667;
+
+                $validacion_venta_1 = 1395; 
+                $validacion_venta_2 = 1851;
+                $validacion_venta_3 = 1258;
+                $validacion_venta_4 = 1259;
+                $validacion_venta_5 = 1260;                
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_program_challenge = self::$program_challenge_empodera;
+                $general_stage_challenge = self::$stage_challenge_empodera;                
+                $general_stage_challenge_1_2 = self::$stage_challenge_empodera_1_2;
+                
+                $validacion_comercial_1 = 2817;
+                $validacion_comercial_2 = '';
+                
+                $validacion_venta_1 = 2878;
+                $validacion_venta_2 = '';
+                $validacion_venta_3 = 2875;
+                $validacion_venta_4 = 2876;
+                $validacion_venta_5 = 2877;
+            break;
+        }
 
 		// Nombre usuario
 		$query = Usuario::query();
@@ -196,8 +247,8 @@ class Innpulsa
 		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
-        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
+        $query->where('registro_convocatoria.codigo_convocatoria', $general_program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', $general_stage_challenge);
         $registered = $query->first();
         $proximo_registro = date('Y-m-d', strtotime("+$registered->tiempo_espera_nueva_aplicacion day", strtotime($registered->fecha_registro_convocatoria)));
 
@@ -242,8 +293,8 @@ class Innpulsa
         $query->join('core.resultado_evaluacion_emprendimiento', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
-        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
+        $query->where('registro_convocatoria.codigo_convocatoria', $general_program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', $general_stage_challenge_1_2);
         $scoring_1_2 = $query->first();
 
         // Registe reto 1.2
@@ -252,8 +303,8 @@ class Innpulsa
         $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
 		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
-        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
+        $query->where('registro_convocatoria.codigo_convocatoria', $general_program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', $general_stage_challenge_1_2);
         $register_1_2 = $query->first();
 
         // Validaciones
@@ -284,19 +335,18 @@ class Innpulsa
 						</li>
 					</ul>
 				</div>'
-			);
-
+			);            
 
 			// Validacion comercial
-			if($answers->where('question_id', 1256)->first()->option_code_y == 1667)
+			if($answers->where('question_id', $validacion_comercial_1)->first()->option_code_y == $validacion_comercial_2)
 			{
 				// Validacion con ventas
-				$vcomencial = $answers->where('question_id', 1395)->first();
-				if($vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851)
+				$vcomencial = $answers->where('question_id', $validacion_venta_1)->first();
+				if($vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == $validacion_venta_2)
 				{
-					$_1258 = $answers->where('question_id', 1258)->first();
-					$_1259 = $answers->where('question_id', 1259)->first();
-					$_1260 = $answers->where('question_id', 1260)->first();
+					$_1258 = $answers->where('question_id', $validacion_venta_3)->first();
+					$_1259 = $answers->where('question_id', $validacion_venta_4)->first();
+					$_1260 = $answers->where('question_id', $validacion_venta_5)->first();
 
 					$ventas = 0;
 					if($_1258 instanceof RespuestaEncuesta) $ventas += $_1258->answer;
@@ -312,9 +362,9 @@ class Innpulsa
 					$texto_respuesta = $recomendacion_c;
 				}
 			}else{
-				$_1258 = $answers->where('question_id', 1258)->first();
-				$_1259 = $answers->where('question_id', 1259)->first();
-				$_1260 = $answers->where('question_id', 1260)->first();
+				$_1258 = $answers->where('question_id', $validacion_venta_1)->first();
+				$_1259 = $answers->where('question_id', $validacion_venta_2)->first();
+				$_1260 = $answers->where('question_id', $validacion_venta_3)->first();
 				$ventas = 0;
 				if($_1258 instanceof RespuestaEncuesta) $ventas += $_1258->answer;
 				if($_1259 instanceof RespuestaEncuesta) $ventas += $_1259->answer;
@@ -461,23 +511,41 @@ class Innpulsa
 	    return round($average,1);
 	}
 
-	public static function getResultScoreAdminManagement(Collection $answers)
+	public static function getResultScoreAdminManagement(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_1 = 1261;
+                $general_2 = 1262;
+                $general_3 = 1263;
+                $general_4 = 1264;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 1234;
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_1 = 2865;
+                $general_2 = 2866;
+                $general_3 = 2867;
+                $general_4 = 2868;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 2805;
+            break;
+        }
 		$result = new \stdClass();
-		$score_admin_management = $answers->where('question_id', 1261)->first()->score_option+$answers->where('question_id', 1262)->first()->score_option+$answers->where('question_id', 1263)->first()->score_option + $answers->where('question_id', 1264)->first()->score_option;
+		$score_admin_management = $answers->where('question_id', $general_1)->first()->score_option+$answers->where('question_id', $general_2)->first()->score_option+$answers->where('question_id', $general_3)->first()->score_option + $answers->where('question_id', $general_4)->first()->score_option;
 		$texto_respuesta = "";
 
 		// Average General
-		$averageGeneral = Innpulsa::getAverages([1261, 1262, 1263, 1264]);
+		$averageGeneral = Innpulsa::getAverages($average_general);
 
 		// Answer Sector
-		$sector = $answers->where('question_id', 1234)->first();
+		$sector = $answers->where('question_id', $answer_sector)->first();
 		// Sector Economic
 		$activityEconomic = SectorInteres::find($sector->answer)->first();
 
 		if($activityEconomic instanceof SectorInteres){
 			// Average Sector
-			$averageEconomy = Innpulsa::getAverages([1261, 1262, 1263, 1264], $activityEconomic->codigo_sector_economico);
+			$averageEconomy = Innpulsa::getAverages($average_general, $activityEconomic->codigo_sector_economico);
 		}
 
 		if($score_admin_management<8){
@@ -495,21 +563,40 @@ class Innpulsa
 		return $result;
 	}
 
-	public static function getResultScoreHumanManagement(Collection $answers)
+	public static function getResultScoreHumanManagement(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
-		$result = new \stdClass();
-		$score_human_management = $answers->where('question_id', 1265)->first()->score_option+$answers->where('question_id', 1266)->first()->score_option+$answers->where('question_id', 1267)->first()->score_option+$answers->where('question_id', 1268)->first()->score_option;
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_1 = 1265;
+                $general_2 = 1266;
+                $general_3 = 1267;
+                $general_4 = 1268;
+                $average_general = [1265, 1266, 1267, 1268];
+                $answer_sector = 1234;
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_1 = 2861;
+                $general_2 = 2862;
+                $general_3 = 2863;
+                $general_4 = 2864;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 2805;
+            break;
+        }
 
-		$averageGeneral = Innpulsa::getAverages([1265, 1266, 1267, 1268]);
+		$result = new \stdClass();
+		$score_human_management = $answers->where('question_id', $general_1)->first()->score_option+$answers->where('question_id', $general_2)->first()->score_option+$answers->where('question_id', $general_3)->first()->score_option+$answers->where('question_id', $general_4)->first()->score_option;
+
+		$averageGeneral = Innpulsa::getAverages($average_general);
 
 		// Answer Sector
-		$sector = $answers->where('question_id', 1234)->first();
+		$sector = $answers->where('question_id', $answer_sector)->first();
 		// Sector Economic
 		$activityEconomic = SectorInteres::find($sector->answer)->first();
 
 		if($activityEconomic instanceof SectorInteres){
 			// Average Sector
-			$averageEconomy = Innpulsa::getAverages([1265, 1266, 1267, 1268], $activityEconomic->codigo_sector_economico);
+			$averageEconomy = Innpulsa::getAverages($average_general, $activityEconomic->codigo_sector_economico);
 		}
 
 		$texto_respuesta = "";
@@ -528,21 +615,39 @@ class Innpulsa
 		return $result;
 	}
 
-	public static function getResultScoreFinancialManagement(Collection $answers)
+	public static function getResultScoreFinancialManagement(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_1 = 1269;
+                $general_2 = 1270;
+                $general_3 = 1271;
+                $general_4 = 1272;
+                $average_general = [1269, 1270, 1271, 1272];
+                $answer_sector = 1234;
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_1 = 2840;
+                $general_2 = 2841;
+                $general_3 = 2842;
+                $general_4 = 2843;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 2805;
+            break;
+        }
 		$result = new \stdClass();
-		@$score_financial_management = $answers->where('question_id', 1269)->first()->score_option + $answers->where('question_id', 1270)->first()->score_option + $answers->where('question_id', 1271)->first()->score_option+$answers->where('question_id', 1272)->first()->score_option;
+		@$score_financial_management = $answers->where('question_id', $general_1)->first()->score_option + $answers->where('question_id', $general_2)->first()->score_option + $answers->where('question_id', $general_3)->first()->score_option+$answers->where('question_id', $general_4)->first()->score_option;
 
-		$averageGeneral = Innpulsa::getAverages([1269, 1270, 1271, 1272]);
+		$averageGeneral = Innpulsa::getAverages($average_general);
 
 		// Answer Sector
-		$sector = $answers->where('question_id', 1234)->first();
+		$sector = $answers->where('question_id', $answer_sector)->first();
 		// Sector Economic
 		$activityEconomic = SectorInteres::find($sector->answer)->first();
 
 		if($activityEconomic instanceof SectorInteres){
 			// Average Sector
-			$averageEconomy = Innpulsa::getAverages([1269, 1270, 1271, 1272], $activityEconomic->codigo_sector_economico);
+			$averageEconomy = Innpulsa::getAverages($average_general, $activityEconomic->codigo_sector_economico);
 		}
 
 		$texto_respuesta = "";
@@ -561,21 +666,39 @@ class Innpulsa
 		return $result;
 	}
 
-	public static function getResultScoreCommercialManagement(Collection $answers)
+	public static function getResultScoreCommercialManagement(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_1 = 1273;
+                $general_2 = 1274;
+                $general_3 = 1275;
+                $general_4 = 1276;
+                $average_general = [1273, 1274, 1275, 1276];
+                $answer_sector = 1234;
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_1 = 2853;
+                $general_2 = 2854;
+                $general_3 = 2855;
+                $general_4 = 2856;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 2805;
+            break;
+        }
 		$result = new \stdClass();
-		$score_comercial_management = $answers->where('question_id', 1273)->first()->score_option + $answers->where('question_id', 1274)->first()->score_option + $answers->where('question_id', 1275)->first()->score_option + $answers->where('question_id', 1276)->first()->score_option;
+		$score_comercial_management = $answers->where('question_id', $general_1)->first()->score_option + $answers->where('question_id', $general_2)->first()->score_option + $answers->where('question_id', $general_3)->first()->score_option + $answers->where('question_id', $general_4)->first()->score_option;
 
-		$averageGeneral = Innpulsa::getAverages([1273, 1274, 1275, 1276]);
+		$averageGeneral = Innpulsa::getAverages($average_general);
 
 		// Answer Sector
-		$sector = $answers->where('question_id', 1234)->first();
+		$sector = $answers->where('question_id', $answer_sector)->first();
 		// Sector Economic
 		$activityEconomic = SectorInteres::find($sector->answer)->first();
 
 		if($activityEconomic instanceof SectorInteres){
 			// Average Sector
-			$averageEconomy = Innpulsa::getAverages([1273, 1274, 1275, 1276], $activityEconomic->codigo_sector_economico);
+			$averageEconomy = Innpulsa::getAverages($average_general, $activityEconomic->codigo_sector_economico);
 		}
 
 		$texto_respuesta = "";
@@ -594,21 +717,39 @@ class Innpulsa
 		return $result;
 	}
 
-	public static function getResultScoreProductionManagement(Collection $answers)
+	public static function getResultScoreProductionManagement(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
+        switch ($userSurvey->codigo_encuesta) {
+            case Innpulsa::$challenge:
+                $general_1 = 1277;
+                $general_2 = 1278;
+                $general_3 = 1279;
+                $general_4 = 1280;
+                $average_general = [1277, 1278, 1279, 1280];
+                $answer_sector = 1234;
+            break;
+            case Innpulsa::$challenge_empodera:
+                $general_1 = 2857;
+                $general_2 = 2858;
+                $general_3 = 2859;
+                $general_4 = 2860;
+                $average_general = [$general_1, $general_2, $general_3, $general_4];
+                $answer_sector = 2805;
+            break;
+        }
 		$result = new \stdClass();
-		$score_production_management = $answers->where('question_id', 1277)->first()->score_option+$answers->where('question_id', 1278)->first()->score_option+$answers->where('question_id', 1279)->first()->score_option+$answers->where('question_id', 1280)->first()->score_option;
+		$score_production_management = $answers->where('question_id', $general_1)->first()->score_option+$answers->where('question_id', $general_2)->first()->score_option+$answers->where('question_id', $general_3)->first()->score_option+$answers->where('question_id', $general_4)->first()->score_option;
 
-		$averageGeneral = Innpulsa::getAverages([1277, 1278, 1279, 1280]);
+		$averageGeneral = Innpulsa::getAverages($average_general);
 
 		// Answer Sector
-		$sector = $answers->where('question_id', 1234)->first();
+		$sector = $answers->where('question_id', $answer_sector)->first();
 		// Sector Economic
 		$activityEconomic = SectorInteres::find($sector->answer)->first();
 
 		if($activityEconomic instanceof SectorInteres){
 			// Average Sector
-			$averageEconomy = Innpulsa::getAverages([1277, 1278, 1279, 1280], $activityEconomic->codigo_sector_economico);
+			$averageEconomy = Innpulsa::getAverages($average_general, $activityEconomic->codigo_sector_economico);
 		}
 
 		$texto_respuesta = "";
@@ -2027,4 +2168,6 @@ class Innpulsa
         $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
         return $query->first()->total_evaluation;
     }
+
+
 }

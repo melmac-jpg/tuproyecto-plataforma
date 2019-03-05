@@ -7,8 +7,8 @@
     "start": "NODE_ENV=production node resources/server/index.js"
   },
   "author": {
-    "name": "Robinson Perdomo (@krobing)",
-    "email": "linkrobin1024@gmail.com",
+    "name": "Copo Software",
+    "email": "comercial@tuproyecto.com",
     "url": "https://coposoftware.com"
   },
   "browserify": {

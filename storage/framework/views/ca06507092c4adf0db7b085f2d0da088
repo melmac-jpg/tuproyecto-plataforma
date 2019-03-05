@@ -1,0 +1,15 @@
+<?php $__env->startSection('content'); ?>
+
+	<section id="course-wrapper">
+
+		<section id="course-content" class="course-content">
+			<?php /* Course dinamic content  */ ?>
+			<?php echo $__env->yieldContent('learn.content'); ?>
+		</section>
+
+	</section>
+	<?php /* Templates edit forms */ ?>
+	<?php echo $__env->make('core.project.form.templates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

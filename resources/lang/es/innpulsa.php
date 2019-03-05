@@ -65,7 +65,8 @@ return [
 		'purchase' => [
 			'seller' => 'Datos del asesor',
 			'instructions' => 'Solo debes comunicarte con tu asesor para acordar el pago y el envío.',
-			'product' => 'Servicio'
+            'product' => 'Servicio',
+            'voucherinsufficient' => 'El saldo que tienes es inferior al precio del producto/servicio que estas adquiriendo'
 		],
 
 		'offer' => [
