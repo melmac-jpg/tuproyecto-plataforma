@@ -30,7 +30,7 @@
                                 <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                 <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                     <li>
-                                        <a href="<?php echo e(route('proyecto.create')); ?>" class="mdi mdi-plus drop-icon-left">Crear proyecto</a>
+                                        <a href="<?php echo e(route('proyecto.create')); ?>" class="mdi mdi-plus drop-icon-left"><?php echo e(transtp('entities.createentity')); ?></a>
                                     </li>
                                 </ul>
                             </li>
@@ -58,7 +58,7 @@
 
                             <?php if( Auth::check() ): ?>                                    
                                 <li>
-                                    <a href="<?php echo e(route('proyecto.create')); ?>"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear proyecto</a>
+                                    <a href="<?php echo e(route('proyecto.create')); ?>"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i><?php echo e(transtp('entities.createentity')); ?></a>
                                 </li>
                             <?php endif; ?>
                         </ul>

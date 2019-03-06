@@ -85,6 +85,11 @@ class CompraController extends Controller
                 abort(404);
             }
 
+            $institution = Institucion::find(RegistroSesion::getInstitution());
+			if(!$institution instanceof Institucion){
+				abort(404);
+			}
+
             $data['precio_producto'] = $product->precio_producto;
 			if ($purchase->isValid($data)) {
 
@@ -139,33 +144,33 @@ class CompraController extends Controller
                     
                     $response = new \stdClass();
                    
-                    switch (RegistroSesion::getInstitution()) {
-                        case Institucion::getInstitution('innpulsa'):
-  
-                            $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
-                            $payment = TipoPago::find($purchase->codigo_tipo_pago);
-                            $purchase->codigo_estado = Estado::getState('confirm');
-                            $purchase->save();
+                    if($institution->pasos_compra) {
 
-                            $totalVoucher = DetalleVoucher::getBalanceVoucher();
-    
-					        if($totalVoucher < $purchase->valor_total_compra){
-						        return response()->json(['success' => false, 'errors' => Lang::get('innpulsa.marketplace.purchase.voucherinsufficient')]);
-					        }
-                            
-                            // Recursive function valid vouchers
-					        $purchase->consumeVoucher();
-                            
-                            // Send email notification 
-                            $purchase->sendEmailPurchase($payment,false);
+                        $purchase->codigo_estado = Estado::getState('pending');
+                        $purchase->save();
+                        $response->redirect = 'marketplace.compras.shipping.edit';
+                    }   
+                    else{
+                    
+                        $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
+                        $payment = TipoPago::find($purchase->codigo_tipo_pago);
+                        $purchase->codigo_estado = Estado::getState('confirm');
+                        $purchase->save();
 
-                            $response->redirect = 'marketplace.compras.success';
-                            
-                        break;
-                        default:
-                            $purchase->codigo_estado = Estado::getState('pending');
-                            $purchase->save();
-                            $response->redirect = 'marketplace.compras.shipping.edit';
+                        $totalVoucher = DetalleVoucher::getBalanceVoucher();
+
+                        if($totalVoucher < $purchase->valor_total_compra){
+                            DB::rollback();
+                            return response()->json(['success' => false, 'errors' => Lang::get('innpulsa.marketplace.purchase.voucherinsufficient')]);
+                        }
+                        
+                        // Recursive function valid vouchers
+                        $purchase->consumeVoucher();
+                        
+                        // Send email notification 
+                        $purchase->sendEmailPurchase($payment,false);
+
+                        $response->redirect = 'marketplace.compras.success';
                         
                     }
                     

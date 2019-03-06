@@ -55,6 +55,7 @@ class Kernel extends HttpKernel
         'subscription' => \App\Http\Middleware\Subscription::class,
         'intended' => \App\Http\Middleware\Intended::class,
         'ability' => \App\Http\Middleware\EntrustAbility::class,
-        'react' => \App\Http\Middleware\React::class
+        'react' => \App\Http\Middleware\React::class,
+        'pasos_compra' => \App\Http\Middleware\PasosCompra::class,
     ];
 }
