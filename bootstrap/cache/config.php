@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1',
+    'key' => 'tKki4v0PdDQolF0YFcotNPmtjPr3EZm8',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -66,8 +66,9 @@
       33 => 'Aws\\Laravel\\AwsServiceProvider',
       34 => 'Zizaco\\Entrust\\EntrustServiceProvider',
       35 => 'Barryvdh\\DomPDF\\ServiceProvider',
-      36 => 'Laravel\\Cashier\\CashierServiceProvider',
-      37 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+      36 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+      37 => 'Laravel\\Cashier\\CashierServiceProvider',
+      38 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
     ),
     'aliases' => 
     array (
@@ -160,7 +161,7 @@
     'version' => 'latest',
     'ua_append' => 
     array (
-      0 => 'L5MOD/3.3.1',
+      0 => 'L5MOD/3.1.0',
     ),
     'credentials' => 
     array (
@@ -416,13 +417,13 @@
   ),
   'mail' => 
   array (
-    'driver' => 'smtp',
+    'driver' => 'log',
     'host' => 'smtp.gmail.com',
     'port' => '587',
     'from' => 
     array (
-      'address' => 'hello@example.com',
-      'name' => 'Example',
+      'address' => 'info@tuproyecto.com',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -555,15 +556,15 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => NULL,
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (
       'model' => 'App\\Usuario',
-      'key' => NULL,
-      'secret' => NULL,
+      'key' => 'pk_test_PusmBBxmdVmMBWs42wQvDa2q',
+      'secret' => 'sk_test_QppK8z53FGHgPxlYfYUZKMnO',
     ),
     'twitter' => 
     array (
