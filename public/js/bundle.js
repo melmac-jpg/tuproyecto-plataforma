@@ -123862,19 +123862,19 @@ var FormatOptions = [
 
 },{}],500:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "development",
+    "NODE_ENV": "production",
     "TEST": false,
-    "port": 3001,
-    "host": "http://localhost",
+    "port": 8443,
+    "host": "https://coposoftware.com",
     "db": {
         "name": "tuproyecto",
-        "host": "localhost",
-        "username": "",
-        "password": ""
+        "host": "172.31.44.90",
+        "username": "tuproyecto",
+        "password": "mongoTupr0y3ct0"
     },
     "redis": {
         "port": 6379,
-        "host": "localhost"
+        "host": "172.31.44.90"
     },
     "session": {
         "secret": "TuProyecto",

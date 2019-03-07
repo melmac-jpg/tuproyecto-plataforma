@@ -77,6 +77,10 @@ class InformeController extends Controller
 			case Innpulsa::$challenge:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
+            break;
+            case Innpulsa::$challenge_empodera:
+				$response->identificacion_usuario = $user->identificacion_usuario;
+				$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 			break;
 		}
 
