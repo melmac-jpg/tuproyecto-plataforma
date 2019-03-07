@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
-use  App\Institucion;
+use  App\Institucion, App\ConsumoVoucher;
 
 use Custom\Innpulsa;
 
@@ -346,6 +346,11 @@ class Compra extends Model
         return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
     }
 
+    public function consumedVoucher()
+    {
+        return $this->hasOne('App\ConsumoVoucher','codigo_compra','codigo_consumo_voucher');
+    }
+
     /**
      *  Prepare and send the notification email after a succesful purchase
      * @param  App\TipoPago|false  $payment 
@@ -424,28 +429,4 @@ class Compra extends Model
         return true;
     }
     
-    public function completeOfferPurchase()
-    { 
-
-                $this->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
-                $payment = TipoPago::find($this->codigo_tipo_pago);
-                $this->codigo_estado = Estado::getState('confirm');
-                $this->save();
-
-                $totalVoucher = DetalleVoucher::getBalanceVoucher();
-
-                return redirect()->route('marketplace.compras.index')->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
-
-                if($totalVoucher < $this->valor_total_compra){
-                    return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
-                }
-                
-                // Recursive function valid vouchers
-                $this->consumeVoucher();
-                
-                // Send email notification 
-                $this->sendEmailPurchase($payment,false);
-
-                return $this;
-    }
 }

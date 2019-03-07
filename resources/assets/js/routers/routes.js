@@ -946,15 +946,15 @@ app || (app = {});
         */
         getPurchaseOrder: function (queryString) {
             var queries = this.parseQueryString(queryString);
-
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
                 return;
             }
+            var purchase_id =  queries.purchase || '' 
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
-            this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+            this.marketPlaceModel.set( {'url_producto': queries.product, 'purchase':purchase_id}, {'silent':true} );
 
             if ( this.marketPlacePurchaseView instanceof Backbone.View ){
                 this.marketPlacePurchaseView.stopListening();

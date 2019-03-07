@@ -25,38 +25,42 @@ class PasosCompra
     
 		    if(!$institucion->pasos_compra){
 
-                if($request->has('product')) {
-                    return redirect()->route('marketplace.compras.create', ['product'=>$request->input('product')]);
-                }
-                
                 $params = $request->route()->parameters();
 
-                $actions = ['shipping','payment', 'confirm'];
+                $actions = ['shipping','payment', 'confirm', 'purchase','codigo_compra'];
                 $action = array_keys($params)[0];
 
                 $purchase_id = null;
                 if (!empty($action) && in_array($action, $actions)) {
                     $purchase_id = $request->route($action);
+                }elseif ($request->query('purchase')) {
+                    $purchase_id = $request->query('purchase');
+                }elseif ($request->query('codigo_compra')) {
+                    $purchase_id = $request->query('codigo_compra');
                 }
         
                 if($purchase_id) {
-            
                     list($codigo_compra) = TuProyecto::decryptSrcParams($purchase_id);
                     if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                        abort(403);
+                        Log::error(sprintf('%s:%s', 'App\Http\Middleware\PasosCompra', 'El código de la compra no es válido'));
+                        abort(404);
                     }
 
                     $purchase = Compra::find($codigo_compra);
                     if(!$purchase instanceof Compra) {
-                                abort(404);
+                        Log::error(sprintf('%s:%s', 'App\Http\Middleware\PasosCompra', 'No existe la compra'));
+                        abort(404);
                     }
 
                     // Find product
-                    $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
+                    $product = Producto::find($purchase->codigo_producto);
                     if(!$product instanceof Producto) {
+                        Log::error(sprintf('%s:%s', 'App\Http\Middleware\PasosCompra', 'No se encuentra al producto'));
                         abort(404);
                     }
                 } 
+ 
+                return redirect()->route('marketplace.compras.create', ['product'=>$product->url_producto, 'purchase'=>$purchase_id]);
             }        				
 		}
         

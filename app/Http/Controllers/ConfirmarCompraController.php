@@ -186,16 +186,18 @@ class ConfirmarCompraController extends Controller
 
 				      
 				$purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
-				$purchase->codigo_estado = Estado::getState('confirm');
-				$purchase->save();
-
+				
 				if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
 
 					// Valid balance user vouchers
 					$totalVoucher = DetalleVoucher::getBalanceVoucher();
 					if($totalVoucher < $purchase->valor_total_compra){
-						return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
-					}
+						return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
+                    }
+                    
+                    $purchase->codigo_estado = Estado::getState('confirm');
+                    $purchase->save();
+                
 					// Recursive function valid vouchers
 					$purchase->consumeVoucher();
 				}
@@ -245,8 +247,8 @@ class ConfirmarCompraController extends Controller
 			$purchase = Compra::find($codigo_compra);
 			if(!$purchase instanceof Compra) {
 				abort(404);
-			}
-
+            }
+   
 			// Validate secure transaction, only the buyer
 			if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
 				abort(403);

@@ -61,14 +61,16 @@ class AcuerdoController extends Controller
 				// Decrypt src-params
 				list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
 				if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                    Log::error(sprintf('%s:%s', 'AcuerdoController:store', 'el codigo de compra no es valido'));
 					App::abort(403);
 				}
 
 				$purchase = Compra::find($codigo_compra);
 				if(!$purchase instanceof Compra) {
+                    Log::error(sprintf('%s:%s', 'AcuerdoController:store', 'No se encuentra la compra'));
 					abort(404);
-				}
-
+                }
+                
 				DB::beginTransaction();
 				try {
 					// Purchase agreement
@@ -153,8 +155,8 @@ class AcuerdoController extends Controller
 					}
 
 					// Commit Transaction
-					DB::commit();
-					return response()->json(['success' => true, 'toedit' => true, 'message' => transtp('marketplace.agreement.create'), 'codigo_acuerdo_compra' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
+                    DB::commit();
+                    return response()->json(['success' => true, 'toedit' => true, 'message' => transtp('marketplace.agreement.create'), 'codigo_acuerdo_compra' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error(sprintf('%s:%s', 'AcuerdoController:store', $e->getMessage()));
