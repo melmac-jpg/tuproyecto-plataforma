@@ -72,39 +72,59 @@ class CompraController extends Controller
 		if ($request->ajax()) {
             $data = $request->all();
 
-            $purchase = new Compra;
-
             // Decrypt src-params
             list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
             if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                Log::error(sprintf('%s:%s', 'CompraController:store', 'el codigo del producto no es numerico'));
                 abort(403);
+            }
+            
+            list($codigo_compra) = TuProyecto::decryptSrcParams($request->get('purchase') );
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                $codigo_compra = null;
+            }
+            
+            $purchase = Compra::find($codigo_compra);
+			if(!$purchase instanceof Compra) {
+                $purchase = new Compra;
+			}elseif ($purchase->codigo_estado === Estado::getState('offer')) {
+                return response()->json([ 'success' => false, 'errors' => transtp('marketplace.offer.waiting') ]);
+
+            }elseif ($purchase->codigo_estado !== Estado::getState('pending')) {
+                return response()->json([ 'success' => false, 'errors' => transtp('marketplace.purchase.already') ]);
+
             }
 
             $product = Producto::find($codigo_producto);
             if(!$product instanceof Producto) {
+                Log::error(sprintf('%s:%s', 'CompraController:store', 'No es posible encontrar el producto'));
                 abort(404);
             }
 
             $institution = Institucion::find(RegistroSesion::getInstitution());
 			if(!$institution instanceof Institucion){
+                Log::error(sprintf('%s:%s', 'CompraController:store', 'No es posible encontrar la institucion'));
 				abort(404);
-			}
-
+            }
+            
             $data['precio_producto'] = $product->precio_producto;
 			if ($purchase->isValid($data)) {
 
 				$class = ClaseProducto::find($product->codigo_clase_producto);
 				if(!$class instanceof ClaseProducto) {
+                    Log::error(sprintf('%s:%s', 'CompraController:store', 'No se encuentra la clase de Producto'));
 					abort(404);
 				}
 
 				$seller = Usuario::find($product->codigo_usuario);
 				if(!$seller instanceof Usuario){
+                    Log::error(sprintf('%s:%s', 'CompraController:store', 'No se encuentra al vendedor'));
 					abort(404);
                 }
 
                 $purchaser = Usuario::find(Auth::user()->codigo_usuario);
 			    if(!$purchaser instanceof Usuario){
+                    Log::error(sprintf('%s:%s', 'CompraController:store', 'No se encuentra al comprador'));
 				    abort(404);
 			    }
 
@@ -127,7 +147,12 @@ class CompraController extends Controller
 						$purchase->unidad_producto = intval($request->unidades);
                     }
 
-                    $valor_total_compra = $product->precio_producto;
+                    if(!empty($purchase->valor_total_compra) && $purchase->valor_total_compra > 0){
+                        $valor_total_compra = $purchase->valor_total_compra;
+                    }else {
+                        $valor_total_compra = $product->precio_producto;
+                    }
+                    
                     
                     if($request->has('promotion_code') && !empty($request->promotion_code)){
                         $promotion = DetallePromocion::where('codigo_promocion', $request->promotion_code)->first();
@@ -141,31 +166,32 @@ class CompraController extends Controller
 					$purchase->hora_compra = date('H:i:s');
 					$purchase->codigo_institucion = RegistroSesion::getInstitution();
                     $purchase->codigo_promocion = $request->has('promotion_code') && !empty($request->promotion_code) ? $request->promotion_code : null;
-                    
+                    $purchase->codigo_estado = Estado::getState('pending');
+                    $purchase->save();
+
                     $response = new \stdClass();
                    
                     if($institution->pasos_compra) {
-
-                        $purchase->codigo_estado = Estado::getState('pending');
-                        $purchase->save();
+                        
                         $response->redirect = 'marketplace.compras.shipping.edit';
                     }   
                     else{
                     
                         $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
                         $payment = TipoPago::find($purchase->codigo_tipo_pago);
-                        $purchase->codigo_estado = Estado::getState('confirm');
-                        $purchase->save();
-
+                        
                         $totalVoucher = DetalleVoucher::getBalanceVoucher();
-
+                        
                         if($totalVoucher < $purchase->valor_total_compra){
                             DB::rollback();
                             return response()->json(['success' => false, 'errors' => Lang::get('innpulsa.marketplace.purchase.voucherinsufficient')]);
                         }
                         
-                        // Recursive function valid vouchers
+                        // Recursive function valid vouchers                  
                         $purchase->consumeVoucher();
+
+                        $purchase->codigo_estado = Estado::getState('confirm');
+                        $purchase->save();
                         
                         // Send email notification 
                         $purchase->sendEmailPurchase($payment,false);

@@ -182,7 +182,8 @@ return [
 
 		'purchase' => [
 			'seller' => 'Datos del vendedor',
-			'success' => '¡Felicitaciones, has finalizado tu compra!',
+            'success' => '¡Felicitaciones, has finalizado tu compra!',
+            'already'=>'Ya esta compra fue realizada con anterioridad',
 			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.',
 			'product' => 'Producto',
             'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.',
@@ -192,7 +193,8 @@ return [
 		],
 
 		'offer' => [
-			'confirmation' => 'Recuerda: Una vez ofertado no podrá ser modificado el valor.',
+            'confirmation' => 'Recuerda: Una vez ofertado no podrá ser modificado el valor.',
+            'waiting' => 'Esperando aprobación de la oferta por parte del vendedor',
 			'success' => '¡Felicitaciones, has realizado una oferta!',
 			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',

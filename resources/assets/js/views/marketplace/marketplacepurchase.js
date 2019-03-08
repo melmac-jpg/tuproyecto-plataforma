@@ -30,6 +30,14 @@ app || (app = {});
 
             //Init Attribute
             this.purchaseModel = new app.PurchaseModel();
+
+            if(!_.isEmpty(this.parameters.dataFilter['purchase'])){
+                purchase = this.parameters.dataFilter['purchase'];
+                this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
+                this.purchaseModel.fetch();
+
+            }
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -52,6 +60,7 @@ app || (app = {});
         render: function() {
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
+            attributes.precio_oferta = this.purchaseModel.get('valor_total_compra') || 0;
 
             this.$el.html( this.template(attributes) );
 
@@ -147,9 +156,12 @@ app || (app = {});
             data.codigo_producto = this.model.get('codigo_producto');
             nombre_producto = this.model.get('nombre_producto');
             
-
             if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
                 data.promotion_code = this.parameters.dataFilter['promotion_code'];
+            }
+
+            if(!_.isEmpty(this.parameters.dataFilter['purchase'])){
+                data.purchase = this.parameters.dataFilter['purchase'];
             }
 
             this.confirmOffer = new app.ConfirmWindow({
@@ -158,15 +170,13 @@ app || (app = {});
                     template: _.template( ($('#purchase-store-confirm-tpl').html() || '') ),
                     titleConfirm : 'Compra de "' + nombre_producto + '"' ,
                     onConfirm: function () {
-                        
-                        _this.purchaseModel.save( data, {wait:true} );
+                        var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
+                        _this.purchaseModel.save( data, { wait:'true', type:'post', url:purchase_url} );
                 
                     }
                 }
             });
-            this.confirmOffer.render();
-
-            // this.purchaseModel.save( data, {wait:true} );            
+            this.confirmOffer.render();         
         },
    });
 
