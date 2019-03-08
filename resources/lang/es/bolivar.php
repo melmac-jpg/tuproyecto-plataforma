@@ -4,5 +4,5 @@ return [
 	// Entidades
 	'entities' => [
         'createentity' => 'Crear empresa',
-	],
+	]
 ];
