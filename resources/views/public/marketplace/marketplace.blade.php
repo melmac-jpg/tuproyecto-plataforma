@@ -6,7 +6,7 @@
 			{{-- MarketPlace dinamic content --}}
 			@yield('marketplace.content')
 		</section>
-	</section>
+    </section>
 
 	{{-- modal crop image product --}}
 	<div id="modal-image-product" class="reveal-modal-main xmedium clearfix" data-reveal>

@@ -114,7 +114,25 @@ class EnvioCompraController extends Controller
 
         // If is a request from an Innpulsa offer then complete purchase and redirect
         if(!$institution->pasos_compra) {
-            $purchase->completeOfferPurchase();
+            
+            $totalVoucher = DetalleVoucher::getBalanceVoucher();
+            $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
+            $payment = TipoPago::find($purchase->codigo_tipo_pago);
+
+            if(!$totalVoucher < $purchase->valor_total_compra){
+                return redirect()->route('marketplace.compras.index')->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
+            }
+            
+
+            $purchase->codigo_estado = Estado::getState('confirm');
+            $purchase->save();
+
+            // Recursive function valid vouchers
+             $purchase->consumeVoucher();
+            
+            // Send email notification 
+            $purchase->sendEmailPurchase($payment,false);
+
             return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
         }
 
