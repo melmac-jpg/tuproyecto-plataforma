@@ -65,7 +65,8 @@ return [
 		'mycontent' => 'Mi contenido',
 		'main' => 'Proyectos',
 		'remove' => 'Eliminar emprendimiento',
-		'businessmodel' => 'Modelo de negocio',
+        'businessmodel' => 'Modelo de negocio',
+        'createentity' => 'Crear emprendimiento',
         
 		'project' => [
 			'stage' => 'Etapa',

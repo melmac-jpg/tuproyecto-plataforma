@@ -58,7 +58,7 @@ class Institucion extends Model {
             return 'creame';
         }elseif (strpos(Request::getHost(), 'dinamiza') !== false) {
             return 'dinamiza';
-        }elseif (strpos(Request::getHost(), 'convocatoriaemprendepais') !== false) {
+        }elseif (strpos(Request::getHost(), 'comunidademprendepais') !== false) {
             return 'bolivar';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
