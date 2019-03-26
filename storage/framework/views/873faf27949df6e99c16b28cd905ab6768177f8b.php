@@ -4,7 +4,7 @@
 			
 			<?php echo $__env->yieldContent('marketplace.content'); ?>
 		</section>
-	</section>
+    </section>
 
 	
 	<div id="modal-image-product" class="reveal-modal-main xmedium clearfix" data-reveal>

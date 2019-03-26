@@ -13,6 +13,7 @@
 			$font_family = "font-family:$font;";
 			$font_size_text = "font-size:13.5px;";
 			$font_size_text_2 = "font-size:18px;";
+			$font_size_text_3 = "font-size:12px;";
 			$font_weight_light = "font-weight:lighter;";
 			$font_color_white = "color:$color_white;";
 			$color_inst_alt = $bgcolor_inst; // #ff5656
@@ -110,7 +111,20 @@
 	                                </tr>
 	                            </table>
 	                        </td>
-	                    </tr>
+                        </tr>
+                        
+                        <tr>
+                            <td align="<?php echo e($table_inner_align); ?>" valign="top" style="<?php echo e($bg_gray_1); ?> <?php echo e($borders); ?>">
+                                <table border="0" cellspacing="0" cellpadding="0" width="90%" style="<?php echo e($font_family); ?> <?php echo e($font_size_text_3); ?> <?php echo e($text_color_2); ?>">
+                                    <tr>
+                                        <td>
+                                            <?php echo transtp('text_security.email', [], $_inst_slug); ?>
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
 
 	                	
 						<tr>

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
-use  App\Institucion;
+use  App\Institucion, App\ConsumoVoucher;
 
 use Custom\Innpulsa;
 
@@ -59,6 +59,19 @@ class Compra extends Model
         switch ($type):
             case 'seller': return 1;
             case 'purchaser': return 2;
+            default: return 'Not type identified';
+        endswitch;
+    }
+
+    /**
+	 * Domain 1 Compra, 2 Oferta.
+	 *
+	 * @var string $type
+	 */
+    public static function getTypePurchase($type) {
+        switch ($type):
+            case 'compra': return 1;
+            case 'oferta': return 2;
             default: return 'Not type identified';
         endswitch;
     }
@@ -333,6 +346,11 @@ class Compra extends Model
         return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
     }
 
+    public function consumedVoucher()
+    {
+        return $this->hasOne('App\ConsumoVoucher','codigo_compra','codigo_consumo_voucher');
+    }
+
     /**
      *  Prepare and send the notification email after a succesful purchase
      * @param  App\TipoPago|false  $payment 
@@ -409,5 +427,6 @@ class Compra extends Model
         SendEmail::notification($data);
 
         return true;
-    } 
+    }
+    
 }

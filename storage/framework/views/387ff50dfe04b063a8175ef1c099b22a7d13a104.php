@@ -667,7 +667,7 @@
 						</h5>
                         <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_producto %></p>
                         <span class="nombre-entidad-list-item dark-text text-sm bold-text"> <%- nombre_entidad %> </span>
-                        <span class="">&bull;</span>
+                        <span class="product-nombre-entidad-middot">&bull;</span>
 						<span class="category-list-item upper-text text-sm"><%- nombre_categoria_producto %></span>
 
 						<div class="content-bottom-item-roster card-action">
@@ -1507,6 +1507,11 @@
                                                                                         <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
+                                                                                <% }else if(precio_oferta > 0){ %>    
+                                                                                    <span class="gray-dark-text heavy-text text-xbg">
+                                                                                        <%- precio_oferta > 0 ? window.copCurrencyF.to(parseFloat(precio_oferta)) : ''%> 
+                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
+                                                                                    </span>   
                                                                                 <% }else{ %>    
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
@@ -1524,11 +1529,17 @@
 											</ul>
 										</div>
 										<div class="row">
-											<div class="mobile-12 small-11 tablet-4 medium-3 tablet-centered columns">
-												<?php echo Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']); ?>
+                                            <div class="mobile-12 small-3 small-offset-1 medium-3 columns">
+                                                        <a href="<?php echo e(route('marketplace.index')); ?>" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
+                                            </div>
+											<div class="mobile-12 small-4 tablet-4 medium-4 columns">
+												<?php echo Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']); ?>
 
-											</div>
-										</div>
+                                            </div>                                            
+                                            <div class="mobile-12 small-3 medium-3 columns end">
+                                                <a href="<?php echo e(route('marketplace.compras.index')); ?>" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+                                            </div>
+                                        </div>
 									<?php echo Form::close(); ?>
 
 								</div>

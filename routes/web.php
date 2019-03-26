@@ -353,10 +353,14 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
 
-		Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
-		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
-		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
-		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
+        Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
+
+        Route::group(['middleware' => ['pasos_compra']], function () {
+            Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit','update']]);
+		    Route::resource('payment', 'PagoCompraController', ['only' => ['edit','update']]);
+		    Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit','update']]);
+        });
+      
 		Route::get('success/{purchase}', ['as' => 'success', 'uses' => 'ConfirmarCompraController@success']);
 		Route::get('validvoucher/{purchase}', ['as' => 'validvoucher', 'uses' => 'CompraController@validVoucher']);
 	});

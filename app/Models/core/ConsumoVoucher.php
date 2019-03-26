@@ -15,5 +15,13 @@ class ConsumoVoucher extends Model
 
    	protected $primaryKey = 'codigo_consumo_voucher';
 	
-	public $timestamps = false;
+    public $timestamps = false;
+    
+     /**
+     * Get the App\Compra that owns the comment.
+     */
+    public function compra()
+    {
+        return $this->belongsTo('App\Compra');
+    }
 }

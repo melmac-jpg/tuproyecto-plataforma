@@ -232,7 +232,7 @@ app || (app = {});
                 validation: {
                     // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
                     itemLimit: 0,
-                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                    sizeLimit: (12 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
                 // Events handlers
                 callbacks: {

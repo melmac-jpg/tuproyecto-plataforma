@@ -21,6 +21,7 @@ app || (app = {});
             'codigo_clase_producto': 0,
             'nombre_producto': '',
             'descripcion_producto': '',
+            'purchase':'',
             'precio_producto': 0,
             'codigo_iva_producto': 0,
             'imagen_producto': '',

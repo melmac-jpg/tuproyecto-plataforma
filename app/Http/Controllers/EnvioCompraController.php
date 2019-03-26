@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Log, Auth;
+use TuProyecto, Log, Lang, Auth;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\Promocion;
+use App\RegistroSesion, App\Institucion, App\Estado, App\Producto, App\TipoPago, App\ClaseProducto, App\DetalleVoucher, App\Compra, App\Promocion, Custom\Innpulsa;
 
 class EnvioCompraController extends Controller
 {
@@ -106,23 +106,49 @@ class EnvioCompraController extends Controller
         if(!$product instanceof Producto) {
             abort(404);
         }
+        
+        $institution = Institucion::find(RegistroSesion::getInstitution());
+        if(!$institution instanceof Institucion){
+            abort(404);
+        }
+
+        // If is a request from an Innpulsa offer then complete purchase and redirect
+        if(!$institution->pasos_compra) {
+            
+            $totalVoucher = DetalleVoucher::getBalanceVoucher();
+            $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
+            $payment = TipoPago::find($purchase->codigo_tipo_pago);
+
+            if(!$totalVoucher < $purchase->valor_total_compra){
+                return redirect()->route('marketplace.compras.index')->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
+            }
+            
+
+            $purchase->codigo_estado = Estado::getState('confirm');
+            $purchase->save();
+
+            // Recursive function valid vouchers
+             $purchase->consumeVoucher();
+            
+            // Send email notification 
+            $purchase->sendEmailPurchase($payment,false);
+
+            return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
+        }
 
         // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)          
-        if( ($product->codigo_clase_producto == ClaseProducto::getClassProduct('service')) ) {
-
+        if($product->codigo_clase_producto == ClaseProducto::getClassProduct('service') ) {
             try {
 
                 $data = [
                     'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])
                 ];
 
-      
                 return redirect()->route('marketplace.compras.payment.edit', $data);
             }catch(\Exception $e){
                 Log::error($e->getMessage());
                 abort(500);
             }
-
         }
  
         $data['action']= 'shipping' ;    
