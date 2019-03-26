@@ -70688,114 +70688,1400 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     color: #0bb2ad; }
   /* line 18, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
   #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .singin-buttons-top-menu > li:first-child > a {
-    color: #0bb2ad; }
-  /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+    color: #888888;
+    -moz-border-radius: 24px;
+    -webkit-border-radius: 24px;
+    border-radius: 24px;
+    border-color: #FC7323 !important;
+    text-transform: none;
+    letter-spacing: normal;
+    padding-left: 40px;
+    padding-right: 40px;
+    font-weight: 400; }
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+    #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .singin-buttons-top-menu > li:first-child > a:hover {
+      border-color: #0bb2ad !important; }
+  /* line 39, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
   #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu > li .has-icon-help > span i {
     color: #0bb2ad; }
-  /* line 36, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
+  /* line 47, ../../resources/assets/sass/landing/layout/sections/sena/_sena-header.scss */
   #wrapper-land.wrapper-sena #header-land #nav-menus-grid .right-top-menu .menu-icon-custom .md-hamburger__layer {
     background-color: #0bb2ad; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
 #wrapper-land.wrapper-sena #sena-banner {
-  padding-bottom: 0; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-  #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
-    margin: 0;
+  height: 100%;
+  position: relative;
+  background-color: #FFFFFF; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .banner-img {
+    height: 100%;
+    width: auto;
+    min-height: 1080px;
+    min-width: 1920px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+  /* line 20, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .sena-banner-container {
+    height: 100%;
+    margin: 0; }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .wrap-img-banner {
+    height: 100%; }
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .sena-banner-content {
+    display: table;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%; }
+    /* line 36, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .sena-banner-content:before {
+      background-size: 100% 100%;
+      width: 100%;
+      position: absolute;
+      bottom: -4px;
+      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/banner/sena-people-silhouette.svg"); }
+  /* line 45, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .banner-content {
+    display: table-cell;
+    vertical-align: middle; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 45, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .banner-content {
+        text-align: center; } }
+    /* line 53, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .banner-content img {
+      display: block;
+      margin: 0 auto; }
+  /* line 59, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .title-1 {
     position: relative;
-    height: 50rem;
-    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-banner-img.jpg") 50% 30%/cover no-repeat;
-    padding-top: 15.5rem; }
-    @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 6, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner {
-        padding-top: 13.75rem; } }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .fondo-emprender-logo {
-      margin-bottom: 1.25rem; }
-    /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-      font-size: 2.375rem;
-      padding-bottom: 2.8125rem;
-      margin-bottom: 2.8125rem;
-      position: relative;
-      font-weight: 700; }
-      /* line 28, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1:after {
-        background-color: #0bb2ad;
-        content: "";
-        display: block;
-        height: 4px;
-        position: absolute;
-        left: 50%;
-        margin-left: -25px;
-        width: 50px;
-        bottom: 0; }
-      @media only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 3rem;
-          line-height: 1.1;
-          margin-bottom: 27px; } }
-      @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 2rem; } }
-      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 21, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-        #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-title-1 {
-          font-size: 2.5rem;
-          line-height: 1.2;
-          padding-bottom: 2.8125rem; } }
-    /* line 57, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-    #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
-      font-weight: 300;
-      margin-bottom: 1.25rem; }
+    font-weight: 400;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem; }
+    /* line 68, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .title-1:after {
+      content: '';
+      width: 50px;
+      height: 3px;
+      left: 0;
+      bottom: 0;
+      position: absolute;
+      background-color: #FC7323; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .title-1 {
+        font-size: 1.5rem;
+        line-height: 1.1;
+        margin-bottom: 0.875rem; }
+        /* line 83, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+        #wrapper-land.wrapper-sena #sena-banner .title-1:after {
+          left: 50%;
+          margin-left: -25px; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .title-1 {
+        font-size: 2.375rem;
+        letter-spacing: 1px;
+        padding-bottom: 1.5625rem; } }
+    @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .title-1 {
+        font-size: 3rem;
+        padding-bottom: 1.5625rem; } }
+    /* line 100, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .title-1 span {
+      font-weight: 700;
+      color: #0bb2ad; }
+  /* line 106, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner h2, #wrapper-land.wrapper-sena #sena-banner p {
+    font-weight: 400;
+    font-family: 'Ubuntu', sans-serif;
+    line-height: 1.3; }
+  /* line 112, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .subtitle {
+    color: #888888;
+    font-size: 1.875rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 112, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .subtitle {
+        font-size: 1.125rem;
+        line-height: 1.1; } }
+  /* line 122, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .subtitle-2 {
+    color: #888888;
+    font-size: 1.3125rem;
+    margin-bottom: 3.125rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 122, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .subtitle-2 {
+        font-size: 0.875rem;
+        line-height: 1.1;
+        margin-bottom: 1.5625rem; } }
+  /* line 134, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .signin-button {
+    line-height: 1.3;
+    font-weight: 400;
+    padding: 0.9375rem 5rem;
+    -moz-border-radius: 32px;
+    -webkit-border-radius: 32px;
+    border-radius: 32px;
+    text-transform: none;
+    font-family: 'Ubuntu', sans-serif;
+    line-height: 1.3;
+    font-weight: 400; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 64, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-      #wrapper-land.wrapper-sena #sena-banner .content-image-banner .banner-text {
+      /* line 134, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .signin-button {
+        width: 100%;
+        padding: 0.9375rem 2.5rem; } }
+    /* line 149, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+    #wrapper-land.wrapper-sena #sena-banner .signin-button:hover {
+      color: #FFFFFF; }
+@-webkit-keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0); }
+  40% {
+    -webkit-transform: translateY(-20px);
+    -moz-transform: translateY(-20px);
+    -ms-transform: translateY(-20px);
+    transform: translateY(-20px); }
+  60% {
+    -webkit-transform: translateY(-10px);
+    -moz-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px); } }
+@-moz-keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0); }
+  40% {
+    -webkit-transform: translateY(-20px);
+    -moz-transform: translateY(-20px);
+    -ms-transform: translateY(-20px);
+    transform: translateY(-20px); }
+  60% {
+    -webkit-transform: translateY(-10px);
+    -moz-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px); } }
+@-ms-keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0); }
+  40% {
+    -webkit-transform: translateY(-20px);
+    -moz-transform: translateY(-20px);
+    -ms-transform: translateY(-20px);
+    transform: translateY(-20px); }
+  60% {
+    -webkit-transform: translateY(-10px);
+    -moz-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px); } }
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0); }
+  40% {
+    -webkit-transform: translateY(-20px);
+    -moz-transform: translateY(-20px);
+    -ms-transform: translateY(-20px);
+    transform: translateY(-20px); }
+  60% {
+    -webkit-transform: translateY(-10px);
+    -moz-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+    transform: translateY(-10px); } }
+  /* line 196, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .arrow {
+    display: block;
+    position: absolute;
+    left: 50%;
+    margin-left: -25px;
+    width: 50px;
+    height: 50px;
+    border-top: 1px solid #0bb2ad;
+    border-left: 1px solid #0bb2ad;
+    transform: rotate(-135deg);
+    bottom: -150px; }
+    @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 196, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+      #wrapper-land.wrapper-sena #sena-banner .arrow {
+        bottom: -100px; } }
+  /* line 213, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
+  #wrapper-land.wrapper-sena #sena-banner .bounce {
+    -webkit-animation: bounce 2s infinite;
+    -moz-animation: bounce 2s infinite;
+    -ms-animation: bounce 2s infinite;
+    animation: bounce 2s infinite; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+#wrapper-land.wrapper-sena #main-land #sena-benefits {
+  background-color: #DFF4F3;
+  padding: 5rem 0;
+  overflow: hidden; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-benefits {
+      padding: 1.875rem 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-benefits {
+      padding: 3.125rem 0; } }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits:before {
+    position: absolute;
+    top: 300px;
+    left: 0;
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/benefits/bg-2.png"); }
+  /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits:after {
+    position: absolute;
+    top: 127px;
+    right: 0;
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/benefits/bg-1.png"); }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-benefits:before {
+      left: -346px;
+      top: 264px; }
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-benefits:after {
+      width: auto;
+      top: -20px; } }
+  /* line 41, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits p {
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 400;
+    font-size: 1.3125rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-benefits p {
+        font-size: 0.875rem; } }
+  /* line 51, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .section-title {
+    font-weight: 700; }
+  /* line 55, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .subtitle {
+    font-size: 1.75rem;
+    color: #0bb2ad; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 55, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-benefits .subtitle {
         font-size: 1.125rem; } }
-  /* line 71, ../../resources/assets/sass/landing/layout/sections/sena/_sena-banner.scss */
-  #wrapper-land.wrapper-sena #sena-banner .content-banner {
-    margin-top: -6.375rem; }
+  /* line 65, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list > li {
+    margin-bottom: 1.25rem; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 65, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list > li {
+        margin-bottom: 3.75rem; } }
+  /* line 74, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list .has-image > img {
+    width: 100px; }
+    @media only screen and (min-width: 75.0625em) {
+      /* line 74, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list .has-image > img {
+        width: 200px; } }
+  /* line 83, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list h3 {
+    font-weight: 700;
+    font-family: 'Ubuntu', sans-serif; }
+  /* line 88, ../../resources/assets/sass/landing/layout/sections/sena/_sena-benefits.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-benefits .benefits-list p {
+    color: #135F60; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
 #wrapper-land.wrapper-sena #main-land #sena-about {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center;
   padding: 5rem 0; }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about {
-      padding: 3.125rem 0; } }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
     #wrapper-land.wrapper-sena #main-land #sena-about {
       padding: 1.875rem 0; } }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-  #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
-    margin-top: 0.625rem; }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about .about-video {
-      margin-top: 0; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-    #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
-      margin-top: 0.625rem; } }
-  /* line 31, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
-  #wrapper-land.wrapper-sena #main-land #sena-about .about-title {
-    margin-bottom: 0.625rem;
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about {
+      padding: 3.125rem 0; } }
+  /* line 13, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about p, #wrapper-land.wrapper-sena #main-land #sena-about ul, #wrapper-land.wrapper-sena #main-land #sena-about li, #wrapper-land.wrapper-sena #main-land #sena-about a, #wrapper-land.wrapper-sena #main-land #sena-about h4 {
+    font-family: 'Ubuntu', sans-serif; }
+  /* line 17, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about a {
+    font-weight: 400;
+    color: #888888;
+    text-transform: none;
+    -moz-border-radius: 32px;
+    -webkit-border-radius: 32px;
+    border-radius: 32px;
+    padding-left: 3.125rem;
+    padding-right: 3.125rem; }
+  /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks {
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks {
+        padding: 1.875rem 0; } }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 26, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks {
+        padding: 3.125rem 0; } }
+    /* line 39, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks:first-child {
+      padding: 0; }
+      /* line 42, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks:first-child:before {
+        content: none; }
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks:before {
+      position: absolute;
+      bottom: -37px;
+      right: -14px;
+      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/about/square-pattern-bg.png"); }
+    /* line 55, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .about-content-blocks:nth-child(odd):before {
+      left: -14px;
+      right: auto; }
+  /* line 62, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .section-title {
+    font-weight: 700;
+    margin-bottom: 0.9375rem;
+    position: relative;
+    padding-bottom: 1.25rem;
+    margin-top: 0; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 62, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .section-title {
+        margin-top: 1.25rem; } }
+    @media only screen and (min-width: 75.0625em) {
+      /* line 62, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .section-title {
+        margin-bottom: 1.25rem; } }
+    /* line 77, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .section-title:after {
+      content: '';
+      width: 50px;
+      height: 1px;
+      left: 0;
+      bottom: 0;
+      position: absolute;
+      background-color: #DDDDDD; }
+  /* line 88, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .subtitle {
+    color: #0bb2ad;
+    font-size: 1.625rem;
+    font-weight: 400;
+    line-height: 1.3; }
+  /* line 95, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .benefits-list {
+    margin-bottom: 2.5rem; }
+    /* line 98, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-about .benefits-list > li {
+      padding-left: 50px;
+      line-height: 190%;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      color: #666666; }
+      /* line 105, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .benefits-list > li:before {
+        position: absolute;
+        left: 15px;
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/about/check.png"); }
+  /* line 116, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .diagnosis-list .has-image > img {
+    width: 87px; }
+  /* line 122, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-about .about-img {
+    display: block;
+    margin: 0 auto;
+    width: 420px; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 122, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .about-img {
+        width: 280px; } }
+    @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 122, ../../resources/assets/sass/landing/layout/sections/sena/_sena-about.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-about .about-img {
+        width: 320px; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+#wrapper-land.wrapper-sena #main-land #sena-community {
+  background-color: #DFF4F3;
+  padding: 5rem 0; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community {
+      padding: 1.875rem 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community {
+      padding: 3.125rem 0; } }
+  /* line 14, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-community .section-title {
+    font-weight: 700; }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-community .section-subtitle {
+    font-family: 'Ubuntu', sans-serif;
     color: #0bb2ad; }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 23, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-content-item {
+      padding: 0 1.875rem; } }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 29, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-content-item.top-items {
+      margin-top: 6.25rem; } }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-content-item.bottom-items {
+      margin-top: 0.9375rem; } }
+  @media only screen and (min-width: 64.0625em) {
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-content-item.bottom-items {
+      margin-top: 3.125rem; } }
+  /* line 46, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list {
+    margin-bottom: 0.75rem; }
+    /* line 50, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .has-image img {
+      width: 101px; }
+    /* line 55, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list p {
+      color: #135F60; }
+    /* line 59, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list h3 {
+      font-weight: 700; }
+    /* line 63, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list h3, #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list p {
+      font-family: 'Ubuntu', sans-serif; }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 68, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list > li {
+        display: block;
+        text-align: center;
+        width: auto;
+        padding-right: 0; }
+        /* line 74, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list > li:first-child {
+          margin-bottom: 12px; } }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 82, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-list-item > p {
+        font-size: 0.8125rem; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 89, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-icon {
+        width: 60px; }
+      /* line 94, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-list-item > h6 {
+        font-size: 0.875rem; }
+      /* line 98, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-list-item > p {
+        font-size: 0.75rem; } }
+    @media only screen and (min-width: 1440px) {
+      /* line 105, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-icon {
+        width: 100px;
+        height: auto; }
+      /* line 111, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-list-item > h6 {
+        font-size: 1.3125rem;
+        font-weight: normal;
+        margin-bottom: 0.875rem; }
+      /* line 117, ../../resources/assets/sass/landing/layout/sections/sena/_sena-community.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-community .comunidad-list .comunidad-list-item > p {
+        font-size: 0.9375rem; } }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
-#wrapper-land.wrapper-sena #main-land #news-land {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-news-bg.jpg") no-repeat center; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/sena/_sena-news-land.scss */
-  #wrapper-land.wrapper-sena #main-land #news-land .title-section-land {
-    color: #FFFFFF; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-programs-land.scss */
-#wrapper-land.wrapper-sena #main-land #programs-land {
-  background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sena/sena-about-bg.png") no-repeat center; }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+#wrapper-land.wrapper-sena #main-land #sena-contact {
+  padding: 5rem 0; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact {
+      padding: 1.875rem 0; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact {
+      padding: 3.125rem 0; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact #logo-bottom-inst {
+      width: 140px;
+      display: block;
+      margin-bottom: 30px;
+      margin: 0 auto; } }
+  /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+  #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer {
+    width: auto;
+    display: table;
+    list-style: outside none none;
+    margin: 0;
+    display: inline-block; }
+    /* line 144, ../../resources/assets/sass/material/module/_listitems.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid {
+      display: table-cell;
+      vertical-align: middle;
+      width: auto;
+      float: none; }
+      /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.has-image, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.short-col, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.has-image, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.short-col {
+        width: 1%; }
+        /* line 153, ../../resources/assets/sass/material/module/_listitems.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.has-image > img, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.short-col > img, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.has-image > img, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.short-col > img {
+          max-width: none;
+          width: 100%; }
+      /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.no-warp, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.no-wrap, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.no-warp, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.no-wrap {
+        white-space: nowrap; }
+      /* line 163, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li:not(:last-of-type), #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid:not(:last-of-type) {
+        padding-right: 0.5rem; }
+      /* line 169, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.vtop, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.vtop {
+        vertical-align: top; }
+      /* line 173, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.vcenter, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.vcenter {
+        vertical-align: middle; }
+      /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li.vbottom, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer .base-item-grid.vbottom {
+        vertical-align: bottom; }
+    /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-top > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-top .base-item-grid, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-top > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-top .base-item-grid {
+      vertical-align: top; }
+    /* line 189, ../../resources/assets/sass/material/module/_listitems.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-center > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-center .base-item-grid, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-center > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-center .base-item-grid {
+      vertical-align: middle; }
+    /* line 195, ../../resources/assets/sass/material/module/_listitems.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-bottom > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.align-bottom .base-item-grid, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-bottom > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.valign-bottom .base-item-grid {
+      vertical-align: bottom; }
+    /* line 201, ../../resources/assets/sass/material/module/_listitems.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.no-spacing > li, #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.no-spacing .base-item-grid {
+      padding: 0 !important; }
+    @media only screen and (min-width: 0em) {
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-1 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-2 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(2n+2) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-2 > li:nth-of-type(2n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-3 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(3n+3) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-3 > li:nth-of-type(3n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-4 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(4n+4) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-4 > li:nth-of-type(4n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-5 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(5n+5) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-5 > li:nth-of-type(5n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-6 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(6n+6) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-6 > li:nth-of-type(6n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-7 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(7n+7) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-7 > li:nth-of-type(7n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-8 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(8n+8) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-8 > li:nth-of-type(8n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-9 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(9n+9) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-9 > li:nth-of-type(9n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-10 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(10n+10) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-10 > li:nth-of-type(10n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-11 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(11n+11) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-11 > li:nth-of-type(11n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-12 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(12n+12) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.mobile-block-grid-12 > li:nth-of-type(12n+1) {
+          padding-left: 1.25rem; } }
+    @media only screen and (min-width: 30.0625em) {
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-1 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-1 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-2 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-2 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-2 > li:nth-of-type(2n+2) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-2 > li:nth-of-type(2n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-3 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-3 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-3 > li:nth-of-type(3n+3) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-3 > li:nth-of-type(3n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-4 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-4 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-4 > li:nth-of-type(4n+4) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-4 > li:nth-of-type(4n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-5 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-5 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-5 > li:nth-of-type(5n+5) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-5 > li:nth-of-type(5n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-6 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-6 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-6 > li:nth-of-type(6n+6) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-6 > li:nth-of-type(6n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-7 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-7 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-7 > li:nth-of-type(7n+7) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-7 > li:nth-of-type(7n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-8 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-8 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-8 > li:nth-of-type(8n+8) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-8 > li:nth-of-type(8n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-9 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-9 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-9 > li:nth-of-type(9n+9) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-9 > li:nth-of-type(9n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-10 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-10 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-10 > li:nth-of-type(10n+10) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-10 > li:nth-of-type(10n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-11 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-11 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-11 > li:nth-of-type(11n+11) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-11 > li:nth-of-type(11n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-12 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-12 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-12 > li:nth-of-type(12n+12) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.small-block-grid-12 > li:nth-of-type(12n+1) {
+          padding-left: 1.25rem; } }
+    @media only screen and (min-width: 40.0625em) {
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-1 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-2 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(2n+2) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-2 > li:nth-of-type(2n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-3 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(3n+3) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-3 > li:nth-of-type(3n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-4 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(4n+4) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-4 > li:nth-of-type(4n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-5 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(5n+5) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-5 > li:nth-of-type(5n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-6 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(6n+6) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-6 > li:nth-of-type(6n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-7 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(7n+7) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-7 > li:nth-of-type(7n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-8 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(8n+8) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-8 > li:nth-of-type(8n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-9 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(9n+9) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-9 > li:nth-of-type(9n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-10 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(10n+10) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-10 > li:nth-of-type(10n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-11 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(11n+11) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-11 > li:nth-of-type(11n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-12 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(12n+12) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.tablet-block-grid-12 > li:nth-of-type(12n+1) {
+          padding-left: 1.25rem; } }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-1 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-2 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(2n+2) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-2 > li:nth-of-type(2n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-3 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(3n+3) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-3 > li:nth-of-type(3n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-4 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(4n+4) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-4 > li:nth-of-type(4n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-5 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(5n+5) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-5 > li:nth-of-type(5n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-6 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(6n+6) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-6 > li:nth-of-type(6n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-7 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(7n+7) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-7 > li:nth-of-type(7n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-8 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(8n+8) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-8 > li:nth-of-type(8n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-9 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(9n+9) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-9 > li:nth-of-type(9n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-10 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(10n+10) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-10 > li:nth-of-type(10n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-11 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(11n+11) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-11 > li:nth-of-type(11n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-12 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(12n+12) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.medium-block-grid-12 > li:nth-of-type(12n+1) {
+          padding-left: 1.25rem; } }
+    @media only screen and (min-width: 64.0625em) {
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-1 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-1 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-1 > li:nth-of-type(1n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-2 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-2 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-2 > li:nth-of-type(2n+2) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-2 > li:nth-of-type(2n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-3 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-3 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-3 > li:nth-of-type(3n+3) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-3 > li:nth-of-type(3n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-4 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-4 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-4 > li:nth-of-type(4n+4) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-4 > li:nth-of-type(4n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-5 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-5 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-5 > li:nth-of-type(5n+5) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-5 > li:nth-of-type(5n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-6 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-6 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-6 > li:nth-of-type(6n+6) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-6 > li:nth-of-type(6n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-7 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-7 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-7 > li:nth-of-type(7n+7) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-7 > li:nth-of-type(7n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-8 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-8 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-8 > li:nth-of-type(8n+8) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-8 > li:nth-of-type(8n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-9 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-9 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-9 > li:nth-of-type(9n+9) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-9 > li:nth-of-type(9n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-10 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-10 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-10 > li:nth-of-type(10n+10) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-10 > li:nth-of-type(10n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-11 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-11 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-11 > li:nth-of-type(11n+11) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-11 > li:nth-of-type(11n+1) {
+          padding-left: 1.25rem; }
+      /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-12 {
+        margin-left: -1.25rem;
+        margin-right: -1.25rem; }
+        /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-12 > li:nth-of-type(n) {
+          padding: 0 1.25rem 0; }
+        /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-12 > li:nth-of-type(12n+12) {
+          padding-right: 1.25rem; }
+        /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer.large-block-grid-12 > li:nth-of-type(12n+1) {
+          padding-left: 1.25rem; } }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer {
+        margin-top: 0.625rem; } }
+    /* line 31, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+    #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li {
+      padding-right: 0.9375rem !important; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 35, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li:last-child {
+          padding-right: 0 !important; } }
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+      #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li a {
+        filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=40);
+        opacity: 0.4; }
+        /* line 44, ../../resources/assets/sass/landing/layout/sections/sena/_sena-contact.scss */
+        #wrapper-land.wrapper-sena #main-land #sena-contact ul.list-social-footer > li a:hover {
+          filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
+          opacity: 1; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
 #wrapper-land.wrapper-dinamiza #header-land {
@@ -82452,16 +83738,37 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Structure styles
   * =========================
   */ }
-  /* line 18, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  /* line 10, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena .section-land .section-title {
+    font-weight: 400;
+    font-family: 'Ubuntu', sans-serif;
+    line-height: 1.3; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 10, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+      #wrapper-land.wrapper-sena .section-land .section-title {
+        font-size: 27px;
+        margin-top: 1.25rem; } }
+  /* line 29, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
   #wrapper-land.wrapper-sena .section-land .title-section-land {
     font-weight: 300; }
-  /* line 26, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  /* line 37, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
   #wrapper-land.wrapper-sena #main-land {
     /**
     * =========================
     * Sections styles
     * =========================
     */ }
+  /* line 51, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena #footer-land .copyright-social-footer {
+    background-color: #135F60; }
+  /* line 55, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena #footer-land span, #wrapper-land.wrapper-sena #footer-land a, #wrapper-land.wrapper-sena #footer-land b {
+    font-weight: 400;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 0.75rem; }
+  /* line 61, ../../resources/assets/sass/landing/themes/sena/_sena-main.scss */
+  #wrapper-land.wrapper-sena #footer-land b {
+    color: #0bb2ad; }
 
 /* line 1, ../../resources/assets/sass/landing/themes/dinamiza/_dinamiza-main.scss */
 #wrapper-land.wrapper-dinamiza {
