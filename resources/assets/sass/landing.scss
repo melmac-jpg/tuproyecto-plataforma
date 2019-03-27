@@ -379,9 +379,10 @@
 	// sena
 	@import "landing/layout/sections/sena/sena-header";
 	@import "landing/layout/sections/sena/sena-banner";
-	@import "landing/layout/sections/sena/sena-about";
-	@import "landing/layout/sections/sena/sena-news-land";
-	@import "landing/layout/sections/sena/sena-programs-land";
+  @import "landing/layout/sections/sena/sena-benefits";
+  @import "landing/layout/sections/sena/sena-about";
+  @import "landing/layout/sections/sena/sena-community";
+	@import "landing/layout/sections/sena/sena-contact";
 
 // dinamiza
   @import "landing/layout/sections/dinamiza/dinamiza-header";

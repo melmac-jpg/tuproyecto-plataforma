@@ -1,25 +1,13 @@
 <?php return array (
-  'laravelcollective/html' => 
+  'barryvdh/laravel-dompdf' => 
   array (
     'providers' => 
     array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
+      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
     ),
     'aliases' => 
     array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
-    ),
-  ),
-  'intervention/image' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Image' => 'Intervention\\Image\\Facades\\Image',
+      'PDF' => 'Barryvdh\\DomPDF\\Facade',
     ),
   ),
   'artisaninweb/laravel-soap' => 
@@ -33,15 +21,15 @@
       'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
-  'barryvdh/laravel-dompdf' => 
+  'intervention/image' => 
   array (
     'providers' => 
     array (
-      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
+      0 => 'Intervention\\Image\\ImageServiceProvider',
     ),
     'aliases' => 
     array (
-      'PDF' => 'Barryvdh\\DomPDF\\Facade',
+      'Image' => 'Intervention\\Image\\Facades\\Image',
     ),
   ),
   'laravel/cashier' => 
@@ -62,11 +50,16 @@
       'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
     ),
   ),
-  'spatie/laravel-activitylog' => 
+  'laravelcollective/html' => 
   array (
     'providers' => 
     array (
-      0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
+      0 => 'Collective\\Html\\HtmlServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
     ),
   ),
   'nesbot/carbon' => 
@@ -76,15 +69,11 @@
       0 => 'Carbon\\Laravel\\ServiceProvider',
     ),
   ),
-  'aws/aws-sdk-php-laravel' => 
+  'spatie/laravel-activitylog' => 
   array (
     'providers' => 
     array (
-      0 => 'Aws\\Laravel\\AwsServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'AWS' => 'Aws\\Laravel\\AwsFacade',
+      0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     ),
   ),
 );
