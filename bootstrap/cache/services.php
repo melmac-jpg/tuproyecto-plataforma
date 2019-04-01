@@ -23,17 +23,17 @@
     19 => 'Illuminate\\Translation\\TranslationServiceProvider',
     20 => 'Illuminate\\Validation\\ValidationServiceProvider',
     21 => 'Illuminate\\View\\ViewServiceProvider',
-    22 => 'Intervention\\Image\\ImageServiceProvider',
-    23 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    24 => 'Collective\\Html\\HtmlServiceProvider',
-    25 => 'Carbon\\Laravel\\ServiceProvider',
-    26 => 'Aws\\Laravel\\AwsServiceProvider',
-    27 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    22 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    23 => 'Aws\\Laravel\\AwsServiceProvider',
+    24 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    25 => 'Intervention\\Image\\ImageServiceProvider',
+    26 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    27 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     28 => 'Laravel\\Cashier\\CashierServiceProvider',
     29 => 'Laravel\\Socialite\\SocialiteServiceProvider',
-    30 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
-    31 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-    32 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
+    30 => 'Collective\\Html\\HtmlServiceProvider',
+    31 => 'Carbon\\Laravel\\ServiceProvider',
+    32 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     33 => 'App\\Providers\\AppServiceProvider',
     34 => 'App\\Providers\\AuthServiceProvider',
     35 => 'App\\Providers\\EventServiceProvider',
@@ -63,13 +63,13 @@
     7 => 'Illuminate\\Pagination\\PaginationServiceProvider',
     8 => 'Illuminate\\Session\\SessionServiceProvider',
     9 => 'Illuminate\\View\\ViewServiceProvider',
-    10 => 'Intervention\\Image\\ImageServiceProvider',
-    11 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
-    12 => 'Carbon\\Laravel\\ServiceProvider',
-    13 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    10 => 'Artisaninweb\\SoapWrapper\\ServiceProvider',
+    11 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    12 => 'Intervention\\Image\\ImageServiceProvider',
+    13 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
     14 => 'Laravel\\Cashier\\CashierServiceProvider',
-    15 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
-    16 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
+    15 => 'Carbon\\Laravel\\ServiceProvider',
+    16 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
     17 => 'App\\Providers\\AppServiceProvider',
     18 => 'App\\Providers\\AuthServiceProvider',
     19 => 'App\\Providers\\EventServiceProvider',
@@ -181,13 +181,13 @@
     'translation.loader' => 'Illuminate\\Translation\\TranslationServiceProvider',
     'validator' => 'Illuminate\\Validation\\ValidationServiceProvider',
     'validation.presence' => 'Illuminate\\Validation\\ValidationServiceProvider',
+    'aws' => 'Aws\\Laravel\\AwsServiceProvider',
+    'Aws\\Sdk' => 'Aws\\Laravel\\AwsServiceProvider',
+    'Laravel\\Socialite\\Contracts\\Factory' => 'Laravel\\Socialite\\SocialiteServiceProvider',
     'html' => 'Collective\\Html\\HtmlServiceProvider',
     'form' => 'Collective\\Html\\HtmlServiceProvider',
     'Collective\\Html\\HtmlBuilder' => 'Collective\\Html\\HtmlServiceProvider',
     'Collective\\Html\\FormBuilder' => 'Collective\\Html\\HtmlServiceProvider',
-    'aws' => 'Aws\\Laravel\\AwsServiceProvider',
-    'Aws\\Sdk' => 'Aws\\Laravel\\AwsServiceProvider',
-    'Laravel\\Socialite\\Contracts\\Factory' => 'Laravel\\Socialite\\SocialiteServiceProvider',
   ),
   'when' => 
   array (
@@ -227,16 +227,16 @@
     'Illuminate\\Validation\\ValidationServiceProvider' => 
     array (
     ),
-    'Collective\\Html\\HtmlServiceProvider' => 
+    'Aws\\Laravel\\AwsServiceProvider' => 
     array (
     ),
-    'Aws\\Laravel\\AwsServiceProvider' => 
+    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
     array (
     ),
     'Laravel\\Socialite\\SocialiteServiceProvider' => 
     array (
     ),
-    'Jenssegers\\Mongodb\\MongodbQueueServiceProvider' => 
+    'Collective\\Html\\HtmlServiceProvider' => 
     array (
     ),
     'App\\Providers\\PasswordResetServiceProvider' => 
