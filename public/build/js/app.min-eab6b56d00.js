@@ -4760,7 +4760,8 @@ app || (app = {});
             'url_adjunto': '',
             'codigo_curso': 0,
             'objetivo_tema_curso': '',
-            'adjuntos': []
+            'adjuntos': [],
+            'codigo_estado': '',
         },
 
         /**
@@ -34173,7 +34174,6 @@ app || (app = {});
 			this.referenceToSections();
 
 			this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
-
 			return this;
 		},
 
@@ -34187,7 +34187,7 @@ app || (app = {});
 				collection: this.courseThemeList,
 				attributes: {
 					'type': this.attributes.type,
-					'viewTheme': 'CourseThemeItemView'
+					'viewTheme': 'CourseThemeItemView',
 				}
 			});
 
@@ -34360,7 +34360,7 @@ app || (app = {});
         * Render all view category of the collection
         */
         addAll: function () {
-            this.$themeCourseData.html('');
+            this.$themeCourseData.html();
             this.collection.forEach( this.addOne, this );
         },
 
@@ -58255,7 +58255,7 @@ var app = app || {};
                     var $el = $(el),
                         defaults = {},
                         settings = {};
-
+                    
                     // set limit scroll
                     if( $el.is('[data-limitscroll]') ){
                         defaults['bottomSpacing'] = $el.data('limitscroll');
