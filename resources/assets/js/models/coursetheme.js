@@ -21,7 +21,8 @@ app || (app = {});
             'url_adjunto': '',
             'codigo_curso': 0,
             'objetivo_tema_curso': '',
-            'adjuntos': []
+            'adjuntos': [],
+            'codigo_estado': '',
         },
 
         /**

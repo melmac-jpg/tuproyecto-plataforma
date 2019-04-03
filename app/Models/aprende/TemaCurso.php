@@ -37,7 +37,7 @@ class TemaCurso extends Model {
 		$query = TemaCurso::query();
 		$query->select('adjunto_tema.url_adjunto','tema_curso.codigo_tema_curso','tema_curso.codigo_curso','tema_curso.nombre_tema_curso',
 			'tema_curso.objetivo_tema_curso','tema_curso.url_tema_curso','adjunto_tema.codigo_adjunto','adjunto.direccion_adjunto', 'adjunto_tema.url_adjunto', 'adjunto.codigo_tipo_adjunto',
-			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto',
+			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado',
 			// state_review
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
 				DB::raw('false AS state_review') )
@@ -46,8 +46,12 @@ class TemaCurso extends Model {
 			$join->on('tema_curso.codigo_curso', '=', 'curso.codigo_curso')
 				->where('tema_curso.codigo_estado', '=', Estado::getState('active'));
 		});
+		$query->join('aprende.contenido_curso', function($join) {
+			$join->on('contenido_curso.codigo_tema_curso', '=', 'tema_curso.codigo_tema_curso')
+				->where('contenido_curso.codigo_estado', '=', Estado::getState('active'));
+		});
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
-		$query->leftJoin('aprende.adjunto_tema', 'aprende.adjunto_tema.codigo_tema_curso','=', 'aprende.tema_curso.codigo_tema_curso');
+		$query->leftJoin('aprende.adjunto_tema', 'aprende.adjunto_tema.codigo_contenido_curso','=', 'aprende.contenido_curso.codigo_contenido_curso');
 		$query->leftJoin('core.adjunto', 'core.adjunto.codigo_adjunto', '=', 'aprende.adjunto_tema.codigo_adjunto');
 
 		if(Auth::check()) {
@@ -109,6 +113,7 @@ class TemaCurso extends Model {
 						$attachment->codigo_tipo_adjunto = $item->codigo_tipo_adjunto;
 						$attachment->state_review = $item->state_review;
 						$attachment->srcparams = TuProyecto::encryptSrcParams([$item->codigo_tema_curso, $item->codigo_adjunto]);
+						$attachment->codigo_estado = $item->codigo_estado;
 
 						if(Input::has('advance') && Input::get('advance') && ($item->codigo_tipo_adjunto == TipoAdjunto::getTypeAttached('flash')) ) {
 							$attachment->includeparams = sprintf("?email=%s&curso=%s&tema=%s&escena=%s&evaluacion=%s&tiempo=%s", Auth::user()->correo_electronico, $item->codigo_curso,

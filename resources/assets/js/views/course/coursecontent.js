@@ -78,7 +78,6 @@ app || (app = {});
 			this.referenceToSections();
 
 			this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
-
 			return this;
 		},
 
@@ -92,7 +91,7 @@ app || (app = {});
 				collection: this.courseThemeList,
 				attributes: {
 					'type': this.attributes.type,
-					'viewTheme': 'CourseThemeItemView'
+					'viewTheme': 'CourseThemeItemView',
 				}
 			});
 
