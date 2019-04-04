@@ -24,7 +24,7 @@
     'timezone' => 'America/Bogota',
     'locale' => 'es',
     'fallback_locale' => 'es',
-    'key' => 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1',
+    'key' => 'o8ZoWHjxfACoxDZ35ENf2yIt6B6yjSPz',
     'cipher' => 'AES-256-CBC',
     'log' => 'single',
     'log_level' => 'debug',
@@ -160,7 +160,7 @@
     'version' => 'latest',
     'ua_append' => 
     array (
-      0 => 'L5MOD/3.3.1',
+      0 => 'L5MOD/3.1.0',
     ),
     'credentials' => 
     array (
@@ -421,8 +421,8 @@
     'port' => '587',
     'from' => 
     array (
-      'address' => 'hello@example.com',
-      'name' => 'Example',
+      'address' => 'info@tuproyecto.com',
+      'name' => 'CopoSoftware',
     ),
     'encryption' => 'tls',
     'username' => 'info@tuproyecto.com',
@@ -555,15 +555,15 @@
     ),
     'ses' => 
     array (
-      'key' => NULL,
-      'secret' => NULL,
-      'region' => NULL,
+      'key' => 'AKIAIHA6MKLO5U7CECGA',
+      'secret' => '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',
+      'region' => 'us-west-2',
     ),
     'stripe' => 
     array (
       'model' => 'App\\Usuario',
-      'key' => NULL,
-      'secret' => NULL,
+      'key' => 'pk_test_PusmBBxmdVmMBWs42wQvDa2q',
+      'secret' => 'sk_test_QppK8z53FGHgPxlYfYUZKMnO',
     ),
     'twitter' => 
     array (

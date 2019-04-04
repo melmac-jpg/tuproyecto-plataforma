@@ -58,12 +58,10 @@ class HomeController extends Controller {
         if($institution instanceof Institucion) {
             // Compile style institution
             Institucion::compileStyleLanding($institution);
-
             // Data prepare
             RegistroSesion::dataPrepare($institution);
 
             $data = Institucion::getLandingData($institution);
-
             // Landing page personalization
             if($institution->personalizacion_landing) {
                 return view("public.landing.institutions.{$institution->slug_institucion}", $data);
