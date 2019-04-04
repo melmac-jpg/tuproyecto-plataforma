@@ -1,4 +1,16 @@
 <?php return array (
+  'laravelcollective/html' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Collective\\Html\\HtmlServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Form' => 'Collective\\Html\\FormFacade',
+      'Html' => 'Collective\\Html\\HtmlFacade',
+    ),
+  ),
   'intervention/image' => 
   array (
     'providers' => 
@@ -21,16 +33,11 @@
       'SoapWrapper' => 'Artisaninweb\\SoapWrapper\\Facade',
     ),
   ),
-  'laravelcollective/html' => 
+  'laravel/cashier' => 
   array (
     'providers' => 
     array (
-      0 => 'Collective\\Html\\HtmlServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Form' => 'Collective\\Html\\FormFacade',
-      'Html' => 'Collective\\Html\\HtmlFacade',
+      0 => 'Laravel\\Cashier\\CashierServiceProvider',
     ),
   ),
   'spatie/laravel-activitylog' => 
@@ -38,14 +45,6 @@
     'providers' => 
     array (
       0 => 'Spatie\\Activitylog\\ActivitylogServiceProvider',
-    ),
-  ),
-  'jenssegers/mongodb' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
     ),
   ),
   'nesbot/carbon' => 
@@ -75,13 +74,6 @@
     'aliases' => 
     array (
       'PDF' => 'Barryvdh\\DomPDF\\Facade',
-    ),
-  ),
-  'laravel/cashier' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Laravel\\Cashier\\CashierServiceProvider',
     ),
   ),
   'laravel/socialite' => 
