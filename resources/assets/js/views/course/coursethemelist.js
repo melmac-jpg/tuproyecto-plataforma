@@ -66,7 +66,7 @@ app || (app = {});
         * Render all view category of the collection
         */
         addAll: function () {
-            this.$themeCourseData.html('');
+            this.$themeCourseData.html();
             this.collection.forEach( this.addOne, this );
         },
 

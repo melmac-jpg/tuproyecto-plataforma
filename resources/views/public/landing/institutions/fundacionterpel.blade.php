@@ -90,7 +90,7 @@
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-program-head-box text-center">
 						<h1 class="title-section-land">RETO DISEÑA EL CAMBIO 2019</h1>
-						<p class="designforchange-program-dates">Fecha de inicio: <span>4 de febrero</span> - Fecha de cierre: <span>30 de agosto</span></p>
+						<p class="designforchange-program-dates">Fecha de inicio: <span>4 de febrero</span> - Fecha de cierre: <span>9 de agosto</span></p>
 						<p class="designforchange-program-text">Invitamos a estudiantes y profesores a compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad. <span>Participa siguiendo estos 3 pasos:</span></p>
 					</div>
 				</div>
