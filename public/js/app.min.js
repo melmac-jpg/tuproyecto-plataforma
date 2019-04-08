@@ -40217,7 +40217,7 @@ app || (app = {});
         render: function() {
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
-            attributes.precio_oferta = this.purchaseModel.get('valor_total_compra') || 0;
+            attributes.precioOferta = this.purchaseModel.get('valor_total_compra') || 0;
 
             this.$el.html( this.template(attributes) );
 

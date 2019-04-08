@@ -1504,9 +1504,9 @@
                                                                                         <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
-                                                                                <% }else if(precio_oferta > 0){ %>    
+                                                                                <% }else if( (typeof precioOferta !== 'undefined') && precioOferta > 0){ %>
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_oferta > 0 ? window.copCurrencyF.to(parseFloat(precio_oferta)) : ''%> 
+                                                                                        <%- precioOferta > 0 ? window.copCurrencyF.to(parseFloat(precioOferta)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>   
                                                                                 <% }else{ %>    
