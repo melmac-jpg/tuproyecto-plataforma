@@ -4,8 +4,12 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
+    "content-hash": "98ea408390f2d3b824de60369334e190",
+=======
     "hash": "3dc768bfeba6098a5eaeecee642ee1da",
     "content-hash": "90741ddc2e340a98ff7575c479a88509",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -206,6 +210,18 @@
         },
         {
             "name": "aws/aws-sdk-php",
+<<<<<<< HEAD
+            "version": "3.90.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/aws/aws-sdk-php.git",
+                "reference": "12ba8071bcc3d79cbfbf8cca77f59f146816b17a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/12ba8071bcc3d79cbfbf8cca77f59f146816b17a",
+                "reference": "12ba8071bcc3d79cbfbf8cca77f59f146816b17a",
+=======
             "version": "3.91.3",
             "source": {
                 "type": "git",
@@ -216,6 +232,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/89b07f24f4fab3ea00b1579037ff417ba61b17c9",
                 "reference": "89b07f24f4fab3ea00b1579037ff417ba61b17c9",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -284,7 +301,11 @@
                 "s3",
                 "sdk"
             ],
+<<<<<<< HEAD
+            "time": "2019-03-14T18:32:41+00:00"
+=======
             "time": "2019-04-04 18:38:33"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -407,7 +428,11 @@
                 "laravel",
                 "pdf"
             ],
+<<<<<<< HEAD
+            "time": "2019-02-26T18:07:43+00:00"
+=======
             "time": "2019-02-26 18:07:43"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "doctrine/inflector",
@@ -1212,7 +1237,11 @@
                 "laravel",
                 "oauth"
             ],
+<<<<<<< HEAD
+            "time": "2018-12-21T14:06:32+00:00"
+=======
             "time": "2018-12-21 14:06:32"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "laravelcollective/html",
@@ -2590,6 +2619,22 @@
                 "mail",
                 "mailer"
             ],
+<<<<<<< HEAD
+            "time": "2019-03-10T07:52:41+00:00"
+        },
+        {
+            "name": "symfony/console",
+            "version": "v3.4.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/console.git",
+                "reference": "71ce77f37af0c5ffb9590e43cc4f70e426945c5e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/console/zipball/71ce77f37af0c5ffb9590e43cc4f70e426945c5e",
+                "reference": "71ce77f37af0c5ffb9590e43cc4f70e426945c5e",
+=======
             "time": "2019-03-10 07:52:41"
         },
         {
@@ -2604,6 +2649,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/console/zipball/98ae3cdc4bec48fe7ee24afc81dbb4a242186c9e",
                 "reference": "98ae3cdc4bec48fe7ee24afc81dbb4a242186c9e",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -2662,7 +2708,11 @@
             ],
             "description": "Symfony Console Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-23T15:06:07+00:00"
+=======
             "time": "2019-03-31 11:33:18"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "symfony/contracts",
@@ -2734,7 +2784,11 @@
         },
         {
             "name": "symfony/css-selector",
+<<<<<<< HEAD
+            "version": "v4.2.4",
+=======
             "version": "v4.2.5",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/css-selector.git",
@@ -2787,6 +2841,18 @@
         },
         {
             "name": "symfony/debug",
+<<<<<<< HEAD
+            "version": "v3.4.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/debug.git",
+                "reference": "8d8a9e877b3fcdc50ddecf8dcea146059753f782"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/debug/zipball/8d8a9e877b3fcdc50ddecf8dcea146059753f782",
+                "reference": "8d8a9e877b3fcdc50ddecf8dcea146059753f782",
+=======
             "version": "v3.4.24",
             "source": {
                 "type": "git",
@@ -2797,6 +2863,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/debug/zipball/adbdd5d66342fb0a0bce7422ba68181842b6610d",
                 "reference": "adbdd5d66342fb0a0bce7422ba68181842b6610d",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -2839,6 +2906,22 @@
             ],
             "description": "Symfony Debug Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-24T15:45:11+00:00"
+        },
+        {
+            "name": "symfony/event-dispatcher",
+            "version": "v4.2.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/event-dispatcher.git",
+                "reference": "3354d2e6af986dd71f68b4e5cf4a933ab58697fb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/event-dispatcher/zipball/3354d2e6af986dd71f68b4e5cf4a933ab58697fb",
+                "reference": "3354d2e6af986dd71f68b4e5cf4a933ab58697fb",
+=======
             "time": "2019-03-10 17:07:42"
         },
         {
@@ -2853,6 +2936,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/event-dispatcher/zipball/ca5af306fbc37f3cf597e91bc9cfa0c7d3f33544",
                 "reference": "ca5af306fbc37f3cf597e91bc9cfa0c7d3f33544",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -2903,11 +2987,19 @@
             ],
             "description": "Symfony EventDispatcher Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-23T15:17:42+00:00"
+        },
+        {
+            "name": "symfony/finder",
+            "version": "v3.4.23",
+=======
             "time": "2019-03-30 15:58:42"
         },
         {
             "name": "symfony/finder",
             "version": "v3.4.24",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
@@ -2952,6 +3044,22 @@
             ],
             "description": "Symfony Finder Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-22T14:44:53+00:00"
+        },
+        {
+            "name": "symfony/http-foundation",
+            "version": "v3.4.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/http-foundation.git",
+                "reference": "9a96d77ceb1fd913c9d4a89e8a7e1be87604be8a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/9a96d77ceb1fd913c9d4a89e8a7e1be87604be8a",
+                "reference": "9a96d77ceb1fd913c9d4a89e8a7e1be87604be8a",
+=======
             "time": "2019-02-22 14:44:53"
         },
         {
@@ -2966,6 +3074,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/http-foundation/zipball/61094ca72e8934c6502af5259ef6296eb09aa424",
                 "reference": "61094ca72e8934c6502af5259ef6296eb09aa424",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -3006,6 +3115,22 @@
             ],
             "description": "Symfony HttpFoundation Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-23T15:06:07+00:00"
+        },
+        {
+            "name": "symfony/http-kernel",
+            "version": "v3.4.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/http-kernel.git",
+                "reference": "0362368c761cb8d9c79e56ab0db61d2c692db594"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/0362368c761cb8d9c79e56ab0db61d2c692db594",
+                "reference": "0362368c761cb8d9c79e56ab0db61d2c692db594",
+=======
             "time": "2019-03-25 07:48:46"
         },
         {
@@ -3020,6 +3145,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/http-kernel/zipball/30a9e48839413e6a6a8dc8989da0e7dd76c8fcf8",
                 "reference": "30a9e48839413e6a6a8dc8989da0e7dd76c8fcf8",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -3095,7 +3221,11 @@
             ],
             "description": "Symfony HttpKernel Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-03-03T18:52:34+00:00"
+=======
             "time": "2019-04-02 13:47:51"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -3277,6 +3407,127 @@
             "time": "2019-03-04 13:44:35"
         },
         {
+            "name": "symfony/polyfill-iconv",
+            "version": "v1.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-iconv.git",
+                "reference": "97001cfc283484c9691769f51cdf25259037eba2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-iconv/zipball/97001cfc283484c9691769f51cdf25259037eba2",
+                "reference": "97001cfc283484c9691769f51cdf25259037eba2",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.3.3"
+            },
+            "suggest": {
+                "ext-iconv": "For best performance"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.9-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Polyfill\\Iconv\\": ""
+                },
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill for the Iconv extension",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "iconv",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "time": "2018-09-21T06:26:08+00:00"
+        },
+        {
+            "name": "symfony/polyfill-intl-idn",
+            "version": "v1.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-idn.git",
+                "reference": "89de1d44f2c059b266f22c9cc9124ddc4cd0987a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-intl-idn/zipball/89de1d44f2c059b266f22c9cc9124ddc4cd0987a",
+                "reference": "89de1d44f2c059b266f22c9cc9124ddc4cd0987a",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.3.3",
+                "symfony/polyfill-mbstring": "^1.3",
+                "symfony/polyfill-php72": "^1.9"
+            },
+            "suggest": {
+                "ext-intl": "For best performance"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.9-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Polyfill\\Intl\\Idn\\": ""
+                },
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                },
+                {
+                    "name": "Laurent Bassin",
+                    "email": "laurent@bassin.info"
+                }
+            ],
+            "description": "Symfony polyfill for intl's idn_to_ascii and idn_to_utf8 functions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "idn",
+                "intl",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "time": "2018-09-30T16:36:12+00:00"
+        },
+        {
             "name": "symfony/polyfill-mbstring",
             "version": "v1.11.0",
             "source": {
@@ -3450,8 +3701,67 @@
             "time": "2019-02-06 07:57:58"
         },
         {
+            "name": "symfony/polyfill-php72",
+            "version": "v1.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php72.git",
+                "reference": "9050816e2ca34a8e916c3a0ae8b9c2fccf68b631"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php72/zipball/9050816e2ca34a8e916c3a0ae8b9c2fccf68b631",
+                "reference": "9050816e2ca34a8e916c3a0ae8b9c2fccf68b631",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.3.3"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.9-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php72\\": ""
+                },
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 7.2+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "time": "2018-09-21T13:07:52+00:00"
+        },
+        {
             "name": "symfony/process",
+<<<<<<< HEAD
+            "version": "v3.4.23",
+=======
             "version": "v3.4.24",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/process.git",
@@ -3500,6 +3810,18 @@
         },
         {
             "name": "symfony/routing",
+<<<<<<< HEAD
+            "version": "v3.4.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/routing.git",
+                "reference": "6b25a86df5860461ff1990946168c0ef944f83db"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/routing/zipball/6b25a86df5860461ff1990946168c0ef944f83db",
+                "reference": "6b25a86df5860461ff1990946168c0ef944f83db",
+=======
             "version": "v3.4.24",
             "source": {
                 "type": "git",
@@ -3510,6 +3832,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/routing/zipball/ff11aac46d6cb8a65f2855687bb9a1ac9d860eec",
                 "reference": "ff11aac46d6cb8a65f2855687bb9a1ac9d860eec",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -3572,6 +3895,22 @@
                 "uri",
                 "url"
             ],
+<<<<<<< HEAD
+            "time": "2019-02-23T15:06:07+00:00"
+        },
+        {
+            "name": "symfony/translation",
+            "version": "v4.2.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/translation.git",
+                "reference": "748464177a77011f8f4cdd076773862ce4915f8f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/748464177a77011f8f4cdd076773862ce4915f8f",
+                "reference": "748464177a77011f8f4cdd076773862ce4915f8f",
+=======
             "time": "2019-03-29 21:58:42"
         },
         {
@@ -3586,6 +3925,7 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/symfony/translation/zipball/e46933cc31b68f51f7fc5470fb55550407520f56",
                 "reference": "e46933cc31b68f51f7fc5470fb55550407520f56",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
                 "shasum": ""
             },
             "require": {
@@ -3645,11 +3985,19 @@
             ],
             "description": "Symfony Translation Component",
             "homepage": "https://symfony.com",
+<<<<<<< HEAD
+            "time": "2019-02-27T03:31:50+00:00"
+        },
+        {
+            "name": "symfony/var-dumper",
+            "version": "v3.4.23",
+=======
             "time": "2019-04-01 14:13:08"
         },
         {
             "name": "symfony/var-dumper",
             "version": "v3.4.24",
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-dumper.git",
@@ -3714,7 +4062,11 @@
                 "debug",
                 "dump"
             ],
+<<<<<<< HEAD
+            "time": "2019-02-23T15:06:07+00:00"
+=======
             "time": "2019-02-23 15:06:07"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -4162,7 +4514,11 @@
                 "test double",
                 "testing"
             ],
+<<<<<<< HEAD
+            "time": "2019-02-13T09:37:52+00:00"
+=======
             "time": "2019-02-13 09:37:52"
+>>>>>>> 65836a7f02d78f331aa70c79dc198bf9cf1170ef
         },
         {
             "name": "myclabs/deep-copy",
