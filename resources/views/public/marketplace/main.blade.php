@@ -1492,6 +1492,7 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
+
                                                                                 <% if(descuento > 0){ %> 
                                                                                     <span class="gray-light-text heavy-text text-line-through">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
@@ -1504,17 +1505,19 @@
                                                                                         <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
-                                                                                <% }else if( (typeof precioOferta !== 'undefined') && precioOferta > 0){ %>
+                                                                                <% }else if( (typeof oferta !== 'undefined' && oferta > 0) ){  %>
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precioOferta > 0 ? window.copCurrencyF.to(parseFloat(precioOferta)) : ''%>
+                                                                                        <%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>   
-                                                                                <% }else{ %>    
+                                                                                <% }else{  %>
+
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
                                                                                 <% } %>
+
 																			</li>
 																		</ul>
 																	</div>

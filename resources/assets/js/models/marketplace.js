@@ -37,7 +37,7 @@ app || (app = {});
             'rol_usuario_institucion': 0,
             'profesion_usuario': '',
             'state_product': 0,
-            'resumen_productof': '',
+            'resumen_producto': '',
             'nombre_clase_producto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
