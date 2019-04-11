@@ -260,13 +260,6 @@ app || (app = {});
         onNextVideo: function (e) {
             e.preventDefault();
 
-            if(this.currentLecture.state_review !== true)
-            {
-                $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
-                    'url_adjunto':this.currentLecture.url_adjunto,
-                    'srcparams': this.currentLecture.srcparams
-                }, {type : 'PATCH'});
-            }
             this.swapVideo('next');
         },
 
