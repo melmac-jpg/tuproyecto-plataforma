@@ -5316,7 +5316,7 @@ app || (app = {});
             'rol_usuario_institucion': 0,
             'profesion_usuario': '',
             'state_product': 0,
-            'resumen_productof': '',
+            'resumen_producto': '',
             'nombre_clase_producto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
@@ -34660,13 +34660,6 @@ app || (app = {});
         onNextVideo: function (e) {
             e.preventDefault();
 
-            if(this.currentLecture.state_review !== true)
-            {
-                $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
-                    'url_adjunto':this.currentLecture.url_adjunto,
-                    'srcparams': this.currentLecture.srcparams
-                }, {type : 'PATCH'});
-            }
             this.swapVideo('next');
         },
 
@@ -40162,7 +40155,7 @@ app || (app = {});
 */
 
 //Global App Backbone
-app || (app = {});
+app || (app = {} );
 
 (function ($, window, document, undefined) {
 
@@ -40188,12 +40181,19 @@ app || (app = {});
             //Init Attribute
             this.purchaseModel = new app.PurchaseModel();
 
-            if(!_.isEmpty(this.parameters.dataFilter['purchase'])){
-                purchase = this.parameters.dataFilter['purchase'];
-                this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
-                this.purchaseModel.fetch();
+            if(!_.isEmpty(this.parameters.dataFilter.purchase)){
+                _this = this;
+                this.purchaseModel.idAttribute = 'codigo_compra';
+                this.purchaseModel.set( {'codigo_compra': this.parameters.dataFilter.purchase}, {'silent':false} );
+                this.purchaseModel.fetch({ success: function () {
+                        _this.render();
+                } });
+
+
 
             }
+
+
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -40217,7 +40217,7 @@ app || (app = {});
         render: function() {
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
-            attributes.precioOferta = this.purchaseModel.get('valor_total_compra') || 0;
+            attributes.oferta = this.purchaseModel.get('valor_total_compra') || 0;
 
             this.$el.html( this.template(attributes) );
 
@@ -55949,6 +55949,7 @@ app || (app = {});
             'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/:purchase/create(?*queryString)': 'getPurchaseOffer',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
@@ -56855,12 +56856,14 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
+
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
                 return;
             }
-            var purchase_id =  queries.purchase || '' 
+            var purchase_id =  queries.purchase || '';
+
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -56870,6 +56873,45 @@ app || (app = {});
                 this.marketPlacePurchaseView.stopListening();
                 this.marketPlacePurchaseView.undelegateEvents();
             }
+
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
+        },
+
+        /**
+         * render marketplace base
+         * show create form product marketplace for offer
+         */
+        getPurchaseOffer: function (purchase, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            queries.purchase = purchase || '';
+            if(!window.Misc.checkSession(false)) {
+                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.offer.create', queries)) );
+                return;
+            }
+
+
+
+            console.log('queries', queries);
+            console.log('purchase id' , queries.purchase);
+
+            this.purchaseModel = new app.PurchaseModel();
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product, 'purchase': queries.purchase}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
+            }
+
 
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,

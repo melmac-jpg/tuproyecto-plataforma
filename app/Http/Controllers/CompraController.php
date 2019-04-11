@@ -48,15 +48,15 @@ class CompraController extends Controller
 	public function create(Request $request)
 	{
 		if(!$request->has('product')) {
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\CompraController', 'El request es incorrecto'));
 			abort(404);
 		}
 
 		$product = Producto::getProductUrl($request->get('product'));
 		if(!$product instanceof Producto) {
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\CompraController', 'El código del producto no es válido'));
 			abort(404);
         }
-        
-        $product = Producto::buildProduct( $product );
 
 		return view('public/marketplace/main');
 	}
@@ -236,11 +236,14 @@ class CompraController extends Controller
 				abort(403);
 			}
 
+			Log::debug(['codigo compra'=>$codigo_compra]);
+
 			$purchase = Compra::getPurchase($codigo_compra);
 			if(!$purchase instanceof Compra) {
 				abort(404);
 			}
 
+			Log::debug(['purchase'=>$purchase]);
 			$response = Compra::buildProductUser($purchase);
 			if($request->has('type')) {
 
