@@ -32,7 +32,7 @@
 	{{-- Section Courses --}}
 	<script type="text/template" id="course-main-tpl">
 
-		{{-- course content main --}}
+    {{-- course content main --}}
 		<div id="learn-content-main">
 
             <!-- module navigation -->
@@ -46,8 +46,8 @@
                             </li>
 
                             <li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
-							</li>
+                                <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+                            </li>
 
 							<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>

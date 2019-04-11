@@ -58940,26 +58940,27 @@ ul.format-countdown > li {
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper .header-section {
-  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-header-bg-grid-pattern.png");
+  margin: 0;
+  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/generic/courses/aprende-banner-bg.jpg");
   background-repeat: repeat;
   background-position: center; }
-/* line 11, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 12, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper .title-course-main {
   margin-bottom: 1.25rem;
   padding-top: 0.625rem;
   padding-bottom: 0.9375rem; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 22, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  /* line 23, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
   #main-wrap #course-wrapper ul.browse-list-learn {
     margin-bottom: 0.875rem; } }
-/* line 29, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 30, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .description-list-item {
   height: 5rem;
   overflow: hidden; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 35, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .category-list-item {
   height: 1rem; }
-/* line 38, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 39, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .bottom-item-list {
   border-top: none; }
 
@@ -74558,35 +74559,28 @@ body {
   * Styles for help
   * ================
   */ }
-  /* line 68, ../../resources/assets/sass/material/layout/_main.scss */
-  #main-wrap #course-wrapper {
-    margin-top: 3.4375rem; }
-    @media only screen and (min-width: 64.0625em) {
-      /* line 68, ../../resources/assets/sass/material/layout/_main.scss */
-      #main-wrap #course-wrapper {
-        margin-top: 4.0625rem; } }
-  /* line 108, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 106, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #blog-wrapper #blog-content {
     width: 100%; }
-  /* line 121, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 119, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #marketplace-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 121, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 119, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #marketplace-wrapper {
         margin-top: 4.0625rem; } }
-  /* line 205, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 203, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #project-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 205, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 203, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #project-wrapper {
         margin-top: 4.0625rem; } }
-  /* line 247, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 245, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #evaluation-project-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 247, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 245, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #evaluation-project-wrapper {
         margin-top: 4.0625rem; } }
 

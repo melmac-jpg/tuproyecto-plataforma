@@ -66,8 +66,6 @@ body {
 	* =========================
 	*/
 	#course-wrapper {
-    @include margin-top-module-menu;
-
 		@extend %learn-main !optional;
 
 		#course-content {

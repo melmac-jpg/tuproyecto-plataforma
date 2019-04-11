@@ -239,7 +239,8 @@ class Institucion extends Model {
 
 		foreach($params as $param) {
 			$sass_params .= '$'.trim($param->parametro->nombre_parametro).': ';
-			if(TipoParametro::getType('image_logo_header') == $param->parametro->codigo_tipo_parametro){
+            $type = array(TipoParametro::getType('image_logo_header'), TipoParametro::getType('image'));
+			if(in_array($param->parametro->codigo_tipo_parametro, $type)){
 				$sass_params .= "'".trim($param->valor_parametro)."'";
 			}else{
 				$sass_params .= trim($param->valor_parametro);

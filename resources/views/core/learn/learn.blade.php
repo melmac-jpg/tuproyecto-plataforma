@@ -30,6 +30,11 @@
 @section('content')
 
 	<section id="course-wrapper">
+    
+        <figure class="header-section">
+            <h2>Aprende</h2>
+            <p>Desarrolla tus conocimientos y aumenta tu valor como emprendedor</p>
+        </figure>
 
 		<section id="course-content" class="course-content">
 			{{-- Course dinamic content  --}}

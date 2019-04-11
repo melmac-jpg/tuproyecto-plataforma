@@ -424,7 +424,7 @@ ul.list-circles-entrepreneurship {
 	#course-wrapper {
 
 		.header-section {
-			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-header-bg-grid-pattern.png');
+			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
 	}
 

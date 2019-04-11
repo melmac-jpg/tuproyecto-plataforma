@@ -2313,7 +2313,6 @@
        	
     }
 })(jQuery, this, this.document);
-
 /**
 * Class CallStageUserModel extend of Backbone Model
 * @author TuProyecto || Desarrollador : @krobing
