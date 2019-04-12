@@ -138934,7 +138934,19 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'vimeo': 4,
                 'html': 5,
                 'imagen': 6,
-                'gallery': 7
+                'gallery': 7,
+                'link': 8
+            },
+
+            getIconTypeAttachment: {
+                1: 'mdi mdi-file',
+                2: 'mdi mdi-play-circle-outline',
+                3: 'mdi mdi mdi-flash',
+                4: 'mdi mdi-play-circle-outline',
+                5: 'mdi mdi-language-html5',
+                6: 'mdi mdi-file-image',
+                7: 'mdi mdi-file-image',
+                8: 'mdi mdi-link-variant'
             },
 
             docAttached: {

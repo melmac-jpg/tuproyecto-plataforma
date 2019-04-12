@@ -13,7 +13,8 @@ app || (app = {});
         tagName: 'li',
         className: '',
         events: {
-            'click .change-viewed': 'onChangeStateAttached'
+            'click .change-viewed': 'onChangeStateAttached',
+            'click .link-to-theme-article': 'onActivateStateAttached'
         },
 
         initialize: function () {
@@ -22,6 +23,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'sync', this.responseServer );
+
         },
 
         /**
@@ -29,6 +31,17 @@ app || (app = {});
         */
         onChangeStateAttached: function (e) {
             this.model.changeStateReview();
+        },
+
+        /**
+         *
+         */
+        onActivateStateAttached: function (e) {
+
+            if(this.model.get('state_review') !== true) {
+                this.model.changeStateReview();
+            }
+            console.log('changeStateReview!',this.model);
         },
 
         responseServer: function (target, resp, opts) {
