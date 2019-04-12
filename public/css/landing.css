@@ -65147,37 +65147,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements.section-land .title-section-land {
       color: #3E4792;
       font-weight: normal; }
-    /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/sanandres.svg");
-      background-position: 133px 0;
-      background-repeat: no-repeat;
-      background-size: 100px; }
-      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map {
-          background-position: 80px 66px;
-          background-size: 70px; } }
-      @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map {
-          background-position: 114px 50px;
-          background-size: 80px; } }
-      @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map {
-          background-position: 125px 26px;
-          background-size: 87px auto; } }
-      @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-        /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map {
-          background-position: 143px top;
-          background-size: 92px auto; } }
-      @media only screen and (min-width: 61.3125em) {
-        /* line 115, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
-        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map > svg {
-          height: 750px; } }
-    /* line 122, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    @media only screen and (min-width: 61.3125em) {
+      /* line 90, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #innpulsa-colombia-map > svg {
+        height: 750px; } }
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box {
       padding: 1.5625rem;
       border: 1px solid #E5E5E5;
@@ -65186,54 +65160,54 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       width: 90%;
       border-radius: 30px; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 122, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+        /* line 97, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
         #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box {
           width: 85%;
           padding: 20px 10px;
           border-radius: 20px; } }
-      /* line 136, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .region-list, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .region-list {
         margin-bottom: 0.9375rem; }
-      /* line 140, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 115, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .achievements-region-name, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .achievements-region-name {
         color: #f2385c;
         font-weight: 900;
         font-size: 2.1875rem;
         line-height: 30px; }
         @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 140, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+          /* line 115, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
           #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .achievements-region-name, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .achievements-region-name {
             font-size: 1.5rem;
             line-height: 26px; } }
-      /* line 153, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .region-map-marker, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .region-map-marker {
         color: #AAAAAA;
         font-size: 1.9375rem; }
-      /* line 158, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 133, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list {
         border-bottom: 1px solid #E5E5E5;
         margin-bottom: 20px; }
-      /* line 164, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .region-icon {
         color: #dbc24f;
         font-size: 1.6875rem;
         line-height: 38px; }
         @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 164, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+          /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
           #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .region-icon {
             line-height: 25px; } }
-      /* line 174, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 149, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-number {
         margin-bottom: 0;
         color: #f2385c;
         font-size: 1.75rem;
         font-weight: 900; }
         @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 174, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+          /* line 149, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
           #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-number {
             font-size: 22px;
             line-height: 25px; } }
-      /* line 186, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 161, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-text {
         color: #3E4792;
         font-size: 1.75rem;
@@ -65241,16 +65215,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         margin-left: 2px;
         padding-top: 0.25rem; }
         @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 186, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+          /* line 161, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
           #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-text {
             padding-top: 0;
             font-size: 22px;
             line-height: 25px; } }
-      /* line 202, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+      /* line 177, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
       #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-box-stats-list, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-box-stats-list {
         list-style: none;
         margin-left: 0; }
-        /* line 207, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+        /* line 182, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
         #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements #map-content-box .map-content-box-stats-list .achievements-item-list .achievements-item-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats #innpulsa-achievements .map-content-box .map-content-box-stats-list .achievements-item-list .achievements-item-icon {
           color: #dbc24f; }
 
