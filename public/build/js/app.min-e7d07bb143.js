@@ -50681,7 +50681,7 @@ app || (app = {});
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
-            // this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions, 'add', this.addOne);
             this.listenTo(this.surveyQuestions, 'reset', this.addAll);
             this.listenTo(this.surveyQuestions, 'pageable:state:change', this.renderProgress);
 
@@ -50760,11 +50760,13 @@ app || (app = {});
         },
 
         renderProgress: function () {
+
+            console.log('renderProgress this.surveyQuestions', this.surveyQuestions);
             this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
-                pageSize: 1,
+                pageSize: 2,
                 currentPage: this.surveyQuestions.state.currentPage,
                 totalPages: this.parameters.pageSize,
-                totalRecords: this.parameters.pageSize
+                totalRecords: this.model.get('total_preguntas_padre')
             }));
 
             var pageState = _.extend({}, this.surveyQuestions.state);
@@ -50839,7 +50841,6 @@ app || (app = {});
         * @param Object question Model instance
         */
         addOne: function (questionModel, collection, opts) {
-
             if( opts.onRemove )
                 return
 
@@ -51098,10 +51099,13 @@ app || (app = {});
                 return question['clase_pregunta_encuesta'];
             });
 
+
+
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
                 this.surveyQuestions.fullCollection = null;
                 this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
+
                 this.surveyQuestions.switchMode('client', {
                     fetch : false,
                     resetState : false,
@@ -51114,7 +51118,7 @@ app || (app = {});
                 this.stopListening(this.surveyQuestions.fullCollection, 'remove');
                 this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
                 this.listenTo(this.surveyQuestions.fullCollection, 'remove', this.removeSubQuestion);
-
+                this.model.get('fullcollection', this.surveyQuestions.fullCollection );
                 // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
                     this.$('.page-prev-survey').addClass('hidesoft');
@@ -51137,12 +51141,14 @@ app || (app = {});
 
             }else {
 
+
                 // if used slick plugin
                 if( this.$contentQuestions.hasClass('slick-initialized') ) {
                     this.$contentQuestions.find('.slick-track').html('');
                 }
 
                 // partition in custome parts
+
                 partitionQuestions = _.chain(this.model.get('preguntas')).groupBy(function(question, index){
                     return Math.floor(index/_this.parameters.pageSize);
                 }).toArray().value();
@@ -51384,7 +51390,7 @@ app || (app = {});
             // add questions
             this.surveyQuestions.fullCollection.add(toAddQuestions, {addTo: addTo, afterOf: afterOf});
 
-            // console.log(this.surveyQuestions, this.surveyQuestions.state );
+
         },
 
         /**
