@@ -8889,7 +8889,7 @@ module.exports={
         "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
       },
       "fa": {
-        "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
+        "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, ���"
       },
       "fi": {
         "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
