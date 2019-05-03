@@ -411,7 +411,8 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 Route::group(['prefix' => 'encuesta', 'as' => 'encuesta.'], function()
 {
 	Route::get('register', ['as' => 'register', 'uses' => 'EncuestaController@register']);
-	Route::get('aplicar/{encuesta}/{usuario}', ['as' => 'aplicar', 'uses' => 'EncuestaController@aplicar']);
+	Route::get('aplicar/{encuesta}/{usuario?}', ['as' => 'aplicar', 'uses' => 'EncuestaController@aplicar']);
+	Route::get('responder/{encuesta}', ['as' => 'responder', 'uses' => 'EncuestaController@responder']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'cancelar', 'uses' => 'EncuestaController@cancelar']);
 	Route::get('informe', ['as' => 'informe', 'uses' => 'EncuestaController@informe']);
