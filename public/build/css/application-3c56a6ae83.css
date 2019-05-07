@@ -58939,32 +58939,138 @@ ul.format-countdown > li {
     width: 100%; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper .banner-section {
+  padding-top: 45px;
+  display: table;
+  top: 0;
+  left: 0;
+  height: 285px;
+  width: 100%; }
+/* line 14, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper .header-section {
   margin: 0;
   background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/generic/courses/aprende-banner-bg.jpg");
   background-repeat: repeat;
-  background-position: center; }
-/* line 12, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  background-position: center;
+  height: 240px;
+  display: table-cell;
+  vertical-align: middle; }
+  /* line 24, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  #main-wrap #course-wrapper .header-section > i {
+    color: #FFFFFF;
+    border-color: #FFFFFF; }
+  /* line 29, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  #main-wrap #course-wrapper .header-section > h2 {
+    font-size: 2.25rem;
+    color: #FFFFFF; }
+  /* line 34, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  #main-wrap #course-wrapper .header-section > p {
+    font-size: 1.125rem;
+    color: #FFFFFF; }
+/* line 40, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper .title-course-main {
   margin-bottom: 1.25rem;
   padding-top: 0.625rem;
   padding-bottom: 0.9375rem; }
+/* line 52, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper ul.browse-list-learn > li {
+  margin-bottom: 1.25rem; }
+/* line 56, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper ul.browse-list-learn .mask-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  height: 70px; }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 56, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+    #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb {
+      height: 136px; } }
+  /* line 68, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb > img {
+    position: absolute;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    top: 0px;
+    left: -100%;
+    right: -100%;
+    margin: 0 auto !important;
+    -moz-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0); }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 23, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  /* line 51, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
   #main-wrap #course-wrapper ul.browse-list-learn {
     margin-bottom: 0.875rem; } }
-/* line 30, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 87, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .description-list-item {
   height: 5rem;
   overflow: hidden; }
-/* line 35, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 92, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .category-list-item {
   height: 1rem; }
-/* line 39, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 96, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .bottom-item-list {
   border-top: none; }
 
-/* line 10, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 9, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel {
+  padding-top: 1.25rem;
+  margin-top: 0;
+  display: table; }
+  /* line 14, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel span, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel i {
+    display: table-cell;
+    vertical-align: middle; }
+  /* line 19, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel .title-panel-list {
+    padding-left: 0.625rem; }
+/* line 26, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn h5 > a, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .discussion-post-box .post-content-box .text-description-post h5 > a, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment h5 > a {
+  color: #000000; }
+/* line 31, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .registered {
+  font-size: 0.875rem;
+  color: #14ce00; }
+/* line 39, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li > .mask-thumb {
+  position: relative;
+  display: block;
+  width: 100px;
+  overflow: hidden;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  height: 76px; }
+  /* line 47, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li > .mask-thumb > img {
+    position: absolute;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    top: 0px;
+    left: -100%;
+    right: -100%;
+    margin: 0 auto !important;
+    -moz-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0); }
+/* line 61, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li .featured-courses-title:hover {
+  text-decoration-color: #000000; }
+/* line 66, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li h6 {
+  font-size: 0.8125rem; }
+/* line 70, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li p {
+  font-size: 0.75rem; }
+/* line 76, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .content-browse-list {
   padding: 1.25rem 0 0.9375rem; }
 

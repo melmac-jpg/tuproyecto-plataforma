@@ -5,7 +5,7 @@
 		padding: {
 			bottom: rem-calc(30);
 		}
-		
+
 		// interactive navegation for dashboard
 		ul.nav-interactive {
 			@include base-list-grid($width-tb:100%);
@@ -15,13 +15,13 @@
 				@extend .vtop;
 			}
 		}
-		
+
 		.tabs-content {
 			.content {
 				background-color: $white;
 			}
 		}
-	
+
 		// progress course panel
 		.panel-progress-course {
 			padding: {
@@ -30,7 +30,7 @@
 			@include box-shadow(none);
 			border: none;
 		}
-		
+
 		// unsubscribe panel
 		.panel-unsubscribe {
 			margin: {
@@ -43,7 +43,7 @@
 				color: $sky-blue;
 			}
 		}
-		
+
 		// students list course
 		#students-course-wrap {
 			.item-student-course {
@@ -78,7 +78,7 @@
 		ul.list-sponsors-course {
 			margin: 0px;
 			list-style: outside none none;
-			
+
 			> li {
 				padding: rem-calc(20 25);
 				img {

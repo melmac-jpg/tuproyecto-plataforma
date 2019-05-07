@@ -3,7 +3,7 @@
 	<?php $__env->startSection('meta_url'); ?><?php echo e(URL::route($course->inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', ['type' => $course->url_tipo_curso, 'category' => $course->url_categoria_curso, 'course' => $course->url_curso])); ?><?php $__env->stopSection(); ?>
 	<?php $__env->startSection('meta_description'); ?><?php echo e(!empty($course->descripcion_curso) ? trim($course->descripcion_curso) : trim($course->nombre_curso)); ?><?php $__env->stopSection(); ?>
     <?php $__env->startSection('meta_keywords'); ?><?php echo e(trim($course->tags_content)); ?><?php $__env->stopSection(); ?>
-    
+
     <?php if(!empty($course->url_canonica) && !is_null($course->url_canonica)): ?>
         <?php $__env->startSection('canonical_url'); ?><?php echo e(trim($course->url_canonica)); ?><?php $__env->stopSection(); ?>
     <?php endif; ?>
@@ -28,11 +28,39 @@
 <?php $__env->startSection('content'); ?>
 
 	<section id="course-wrapper">
-    
-        <figure class="header-section">
-            <h2>Aprende</h2>
-            <p>Desarrolla tus conocimientos y aumenta tu valor como emprendedor</p>
-        </figure>
+
+        
+
+        <div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+
+                        <li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+                            <a href="<%- Route.route('aprende.index')%>" title="Principal" aria-controls="principal-curso">Aprende</a>
+                        </li>
+
+                        <li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
+                            <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+                        </li>
+
+						<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
+							<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
+						</li>
+
+						<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
+							<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+						</li>
+
+                        <?php if(Auth::check()): ?>
+							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+								<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
+							</li>
+						<?php endif; ?>
+                    </ul>
+                </div>
+            </div>
+        </div>
 
 		<section id="course-content" class="course-content">
 			

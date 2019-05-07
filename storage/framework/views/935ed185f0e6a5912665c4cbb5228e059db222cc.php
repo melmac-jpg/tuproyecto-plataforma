@@ -32,38 +32,13 @@
 
     
 		<div id="learn-content-main">
-
-            <!-- module navigation -->
-            <div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
-                <div class="row">
-                    <div class="small-12 columns">
-                        <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-
-                            <li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-                                <a href="<%- Route.route('aprende.index')%>" title="Principal" aria-controls="principal-curso">Aprende</a>
-                            </li>
-
-                            <li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
-                                <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
-                            </li>
-
-							<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
-							</li>
-
-							<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
-							</li>
-
-                            <?php if(Auth::check()): ?>
-								<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
-								</li>
-							<?php endif; ?>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+			<div class="banner-section">
+	            <figure class="header-section text-center">
+	                <i class="mdi mdi-school circle-outline mdi-18 icon-btn"></i>
+	                <h2>Aprende</h2>
+	                <p>Incrementa tus conocimientos aquí.</p>
+	            </figure>
+	        </div>
 
             <!-- module responsive navigation -->
             <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
@@ -104,49 +79,45 @@
 					<div class="small-12 columns">
 
 						<div class="fx-main-content">
-							<!-- div class="fx-col-left">
-								<div id="wrapper-filter-bar" class="sticky-filter-top">
-									<div id="side-menu-filter" class="filter-side-nav-left">
-									</div>
-								</div>
-							</div -->
-
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
-									<section class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>" id="principal-curso">
+									<section id="principal-curso" class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>">
 										<div class="row">
-											<div class="small-12 columns">
-												<div id="contentnav-course-list" class="content-browse-list content-data-list">
-													<h4 class="lighter-header gray-dark-text">Cursos</h4>
+                                            <div class="medium-12 large-9 columns">
+												<div id="contentnav-course-list" class="content-data-list">
 													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='course-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
+
+                                                    <ul id='course-content-list' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
 													</ul>
-													<div class="text-right">
-														<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
-													</div>
-												</div>
-												<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
-													<h4 class="lighter-header gray-dark-text">Webinars</h4>
-													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='webinar-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
-														<!-- Render webinars list -->
-													</ul>
-													<div class="text-right">
-														<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
-													</div>
-												</div>
-												<div id="contentnav-lecture-list" class="content-browse-list content-data-list h-hollow-top">
-													<h4 class="lighter-header gray-dark-text">Conferencias</h4>
-													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='lecture-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
-														<!-- Render lecture list -->
-													</ul>
-													<div class="text-right">
-														<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
-													</div>
 												</div>
 											</div>
+
+                                            <div class="mobile-3 columns show-for-large-up">
+
+                                                <div id="contentnav-course-list" class="content-data-list">
+
+						                            <h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+						                            	<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+						                            	<span class="bold-text black-text text-md vtop title-panel-list">Destacados</span>
+						                            </h6>
+
+
+                                                    <ul id='course-featured-right-list' class="inline-list-grid align-top featured-courses-list browse-list-mask">
+                                                        <li class="has-image">
+                                                            <a href="" title="" target="_blank" class="mask-thumb">
+                                                                <img class="featured-courses-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/10/2012986968.jpg" />
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="featured-courses-title">
+                                                            	<h6 class="black-text">Buscas factores diferenciadores</h6>
+                                                            </a>
+                                                            <p>Desarrollo empresarial</p>
+                                                        </li>
+                                                    </ul>
+                                                <div>
+                                            </div>
 										</div>
 									</section>
 
@@ -214,65 +185,73 @@
 
 	</script>
 
+
 	
 	<script type="text/template" id="browse-course-item-tpl">
-		<div class="item-wrap-list radius">
-			<div class="top-item-list no-border">
-				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-					<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
-						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.no_project_image')); ?>')" />
-					</a>
-				<% }else{ %>
-					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
-						<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
-					</a>
 
-				<% } %>
-			</div>
-			<div class="content-item-list text-left">
-				<h5 class="title-item-list black-text is-hovered ellipsis">
-					<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
+        <div class="row col-equal-height">
+            <div class="mobile-3 columns">
+                <% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
+                    <a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
+                        <img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.no_project_image')); ?>')" />
+                    </a>
+                <% }else{ %>
+                    <a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
+                        <img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
+                    </a>
+                <% } %>
+            </div>
 
-					<% }else{ %>
-						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_curso %></a>
-					<% } %>
-				</h5>
-				<p class="text-xsm category-list-item upper-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
-				<p class="text-xsm description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
+            <div class="mobile-9 columns">
+                <div class="content-item-list text-left">
+                    <h5 class="title-item-list black-text ellipsis">
+                        <% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
+                            <a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
 
-				<div class="bottom-item-list no-border">
-					<div class="foot-info-mask">
-						<% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
-						<ul class="list-icons-mask list-icons-browse">
-							<?php if(Auth::check()): ?>
-								<% if(inscripcion){ %>
-									<li>
-										<span class="icon-circle tiny success" title="Ya estás inscrito en este curso">
-											<i class="mdi mdi-check"></i>
-										</span>
-									</li>
-								<% } %>
-							<?php endif; ?>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
+                        <% }else{ %>
+                            <a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
+                        <% } %>
+                    </h5>
+                    <p class="text-xsm description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
+                    <p class="text-xsm category-list-item bold-text light-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
+
+                    <div class="bottom-item-list no-border">
+                        <div class="foot-info-mask">
+                            <% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
+                            <ul class="list-icons-mask list-icons-browse vcenter">
+                                <?php if(Auth::check()): ?>
+                                    <% if(inscripcion){ %>
+                                        <li class="registered succes text-lg bold-text">Ya estás inscrito
+                                            <i class="mdi gutter-left mdi-check mdi-18 success"></i>
+                                        </li>
+                                    <% } %>
+                                <?php endif; ?>
+                                <li>
+                                    <i class="mdi mdi-teach mdi-21 gray-light"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
 	</script>
 
 	
 	<script type="text/template" id="course-detail-tpl">
 		<div class="top-detail-course">
 			<div class="row">
-				<div class="medium-12 columns">
-					<h2 class="title-course-main bold-header h-hollow-bottom"><%- nombre_curso %></h2>
-				</div>
-			</div>
-
-			<div class="row">
 				<div class="small-12 columns">
-					<div class="course-details panel-content">
+					<div class="">
 						<div class="row">
 							<div class="medium-7 columns">
 								<div class="det-course-img-wrapper">
@@ -280,6 +259,7 @@
 								</div>
 							</div>
 							<div class="medium-5 columns">
+								<h3 class="title-course-main bold-header h-hollow-bottom"><%- nombre_curso %></h3>
 								<h6 class="span-large dark-text about-course">Sobre este curso:</h6>
 								<p class="block-text-medium container-more wrap-about-course"><%- descripcion_curso %></p>
 								<hr>
