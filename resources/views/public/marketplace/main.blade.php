@@ -1628,7 +1628,7 @@
 										</br>
 										<div class="row">
 											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
+												<% if(tab ==='compras') { %>
 													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
 												<% } else { %>
 													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
@@ -1637,11 +1637,17 @@
 
 												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 													<tbody>
+
 														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 															<tr>
+
 																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% if(tab === 'compras') { %>
+																		<% if(deliverable.direccion_adjunto) { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																		<% } else { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required disabled>
+																		<% } %>
 																	<% } %>
 																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
 																</td>

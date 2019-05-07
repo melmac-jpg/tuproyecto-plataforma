@@ -39499,7 +39499,7 @@ app || (app = {});
 				$(document).foundation('tooltip', 'reflow');
 			}
 
-			if( typeof window.initComponent.initConfigForm == 'function' )
+			if( typeof window.initComponent.initConfigForm === 'function' )
 				window.initComponent.initConfigForm();
 		},
 
@@ -39532,15 +39532,36 @@ app || (app = {});
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
 
-			this.model.save( data, {patch: true, wait:true,
-				success: function (model, resp, opts) {
-                    if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
-                        _this.onEvaluation(e);
-                    }else{
-                        Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+            if(this.parameters.tab ==='compras'){
+
+               var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
+
+               if(hasAttachments){
+
+                   this.model.save( data, {patch: true, wait:true,
+                       success: function (model, resp, opts) {
+                           if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                               _this.onEvaluation(e);
+                           }else{
+                               Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                           }
+                       }
+                   } );
+               }else{
+                   alertify.alert('Faltan los adjuntos del entregable');
+               }
+            } else {
+
+			    this.model.save( data, {patch: true, wait:true,
+                    success: function (model, resp, opts) {
+                        if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                            _this.onEvaluation(e);
+                        }else{
+                            Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                        }
                     }
-				}
-			} );
+                } );
+            }
 		},
 
         onEvaluation: function (e) {

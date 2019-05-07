@@ -8889,7 +8889,7 @@ module.exports={
         "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
       },
       "fa": {
-        "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, ���"
+        "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
       },
       "fi": {
         "pluralRule-count-other": " @integer 0~15, 100, 1000, 10000, 100000, 1000000, …"
@@ -35399,7 +35399,7 @@ module.exports = validateDOMNesting;
 }).call(this,require('_process'))
 },{"_process":46,"fbjs/lib/emptyFunction":24,"fbjs/lib/warning":39,"object-assign":45}],180:[function(require,module,exports){
 (function (process){
-/** @license React v16.8.5
+/** @license React v16.8.6
  * react-is.development.js
  *
  * Copyright (c) Facebook, Inc. and its affiliates.
@@ -35629,7 +35629,7 @@ exports.isSuspense = isSuspense;
 
 }).call(this,require('_process'))
 },{"_process":46}],181:[function(require,module,exports){
-/** @license React v16.8.5
+/** @license React v16.8.6
  * react-is.production.min.js
  *
  * Copyright (c) Facebook, Inc. and its affiliates.
@@ -63935,66 +63935,66 @@ $$1.summernote = $$1.extend($$1.summernote, {
 
 },{}],213:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
-    "TEST": false,
-    "port": 8443,
-    "host": "https://coposoftware.com",
-    "db": {
-        "name": "tuproyecto",
-        "host": "172.31.44.90",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
-    },
-    "redis": {
-        "port": 6379,
-        "host": "172.31.44.90"
-    },
-    "session": {
-        "secret": "TuProyecto",
-        "key": "tp"
-    },
-    "cookie": {
-        "secret": "TuProyecto"
-    },
-    "secure": false,
-    "loginsecure": false,
-    "sentry": "dsn",
-    "assetsPath": "/resources/assets",
-    "publicPath": "/public",
-    "relativePath": "../",
-    "BASE_PATHNAME": "/plataforma/public",
-    "certs": [
-        {
-            "domain": "redcoomeva.com",
-            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-        },
-        {
-            "domain": "aldeainnpulsa.com",
-            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-        },
-        {
-            "domain": "disenaelcambio.fundacionterpel.org",
-            "key": "/usr/local/apache/ssl/terpel/terpel.key",
-            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-        },
-        {
-            "domain": "coposoftware.com",
-            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-        },
-        {
-            "domain": "dinamiza.cali.gov.co",
-            "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
-            "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
-            "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
-        }
-    ]
+	"NODE_ENV": "development",
+	"TEST": true,
+	"port": 8443,
+	"host": "https://coposoftware.com",
+	"db": {
+		"name": "tuproyecto",
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
+	},
+	"redis": {
+		"port": 6379,
+		"host": "172.31.44.90"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../",
+	"BASE_PATHNAME": "/plataforma/public",
+	"certs": [
+		{
+			"domain": "redcoomeva.com",
+			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+		},
+		{
+			"domain": "aldeainnpulsa.com",
+			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+		},
+		{
+			"domain": "disenaelcambio.fundacionterpel.org",
+			"key": "/usr/local/apache/ssl/terpel/terpel.key",
+			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+		},
+		{
+			"domain": "coposoftware.com",
+			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+		},
+		{
+			"domain": "dinamiza.cali.gov.co",
+			"key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
+			"cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
+			"ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
+		}
+	]
 }
 
 },{}],214:[function(require,module,exports){
