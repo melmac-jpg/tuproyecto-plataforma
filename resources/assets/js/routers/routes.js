@@ -39,6 +39,7 @@ app || (app = {});
             'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/:purchase/create(?*queryString)': 'getPurchaseOffer',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
@@ -60,6 +61,7 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
+            'encuesta/responder/:survey(?*queryString)': 'getSurveyResponse',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -945,12 +947,14 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
+
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
                 return;
             }
-            var purchase_id =  queries.purchase || '' 
+            var purchase_id =  queries.purchase || '';
+
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -960,6 +964,45 @@ app || (app = {});
                 this.marketPlacePurchaseView.stopListening();
                 this.marketPlacePurchaseView.undelegateEvents();
             }
+
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
+        },
+
+        /**
+         * render marketplace base
+         * show create form product marketplace for offer
+         */
+        getPurchaseOffer: function (purchase, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            queries.purchase = purchase || '';
+            if(!window.Misc.checkSession(false)) {
+                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.offer.create', queries)) );
+                return;
+            }
+
+
+
+            console.log('queries', queries);
+            console.log('purchase id' , queries.purchase);
+
+            this.purchaseModel = new app.PurchaseModel();
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product, 'purchase': queries.purchase}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
+            }
+
 
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,
@@ -1197,6 +1240,28 @@ app || (app = {});
                     params: queries
                 }
             });
+            this.surveyModel.fetch({ data: queries });
+        },
+        
+        getSurveyResponse: function (survey, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });             
             this.surveyModel.fetch({ data: queries });
         },
 

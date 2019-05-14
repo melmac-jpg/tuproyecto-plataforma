@@ -5316,7 +5316,7 @@ app || (app = {});
             'rol_usuario_institucion': 0,
             'profesion_usuario': '',
             'state_product': 0,
-            'resumen_productof': '',
+            'resumen_producto': '',
             'nombre_clase_producto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
@@ -9624,6 +9624,7 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
+
 			// module exceptions
 			if( /^aprende\//.test(this.parameters['section']) ){
 				section = 'aprende';
@@ -9637,7 +9638,7 @@ app || (app = {});
 				section = this.parameters['section'];
 			}
 
-			console.log('Render', this.switchSection( section ));
+			this.switchSection( section );
 
 			// reload plugins
 			if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
@@ -9690,7 +9691,7 @@ app || (app = {});
 					_this.switchAction('search');
 				},
 				'convocatoria': function () {
-					console.log('Switch Section', _this.switchAction('convocatoria'));
+					_this.switchAction('convocatoria');
 				},
 				'proyecto': function () {
 					_this.switchAction('proyecto');
@@ -9774,19 +9775,12 @@ app || (app = {});
 				'convocatoria': function () {
 					var attributes = {
 						type: '',
-						category: '',
-                        prueba: [
-                            { name: 'Prueba' },
-                            { name: 'Prueba' },
-                            { name: 'Prueba' },
-                            { name: 'Prueba' },
-                            { name: 'Prueba' }
-                        ]
+						category: ''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
+
 					_this.$el.html( _this.templatePrograms(attributes) );
-                    console.log('Switch action', _this.parameters);
 				},
 				'proyecto' : function() {
 					var attributes = {
@@ -23327,6 +23321,7 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
+
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
@@ -23428,6 +23423,7 @@ app || (app = {});
 		*/
 		onUploadFiles: function (e) {
 			e.preventDefault();
+
 			this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
 
@@ -23486,6 +23482,7 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
+
             var _this = this,
                 count = 0;
 
@@ -23509,7 +23506,7 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-            console.log(fileObj);
+
             if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
@@ -23553,7 +23550,7 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
-		templateCountdown: _.template( ($('#-').html() || '') ),
+		templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
@@ -23602,7 +23599,7 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-            $('#list-content-tabs').html('Brahian');
+
 			var attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 
@@ -34663,13 +34660,6 @@ app || (app = {});
         onNextVideo: function (e) {
             e.preventDefault();
 
-            if(this.currentLecture.state_review !== true)
-            {
-                $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
-                    'url_adjunto':this.currentLecture.url_adjunto,
-                    'srcparams': this.currentLecture.srcparams
-                }, {type : 'PATCH'});
-            }
             this.swapVideo('next');
         },
 
@@ -39509,7 +39499,7 @@ app || (app = {});
 				$(document).foundation('tooltip', 'reflow');
 			}
 
-			if( typeof window.initComponent.initConfigForm == 'function' )
+			if( typeof window.initComponent.initConfigForm === 'function' )
 				window.initComponent.initConfigForm();
 		},
 
@@ -39542,15 +39532,36 @@ app || (app = {});
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
 
-			this.model.save( data, {patch: true, wait:true,
-				success: function (model, resp, opts) {
-                    if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
-                        _this.onEvaluation(e);
-                    }else{
-                        Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+            if(this.parameters.tab ==='compras'){
+
+               var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
+
+               if(hasAttachments){
+
+                   this.model.save( data, {patch: true, wait:true,
+                       success: function (model, resp, opts) {
+                           if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                               _this.onEvaluation(e);
+                           }else{
+                               Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                           }
+                       }
+                   } );
+               }else{
+                   alertify.alert('Faltan los adjuntos del entregable');
+               }
+            } else {
+
+			    this.model.save( data, {patch: true, wait:true,
+                    success: function (model, resp, opts) {
+                        if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                            _this.onEvaluation(e);
+                        }else{
+                            Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                        }
                     }
-				}
-			} );
+                } );
+            }
 		},
 
         onEvaluation: function (e) {
@@ -40165,7 +40176,7 @@ app || (app = {});
 */
 
 //Global App Backbone
-app || (app = {});
+app || (app = {} );
 
 (function ($, window, document, undefined) {
 
@@ -40191,12 +40202,19 @@ app || (app = {});
             //Init Attribute
             this.purchaseModel = new app.PurchaseModel();
 
-            if(!_.isEmpty(this.parameters.dataFilter['purchase'])){
-                purchase = this.parameters.dataFilter['purchase'];
-                this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
-                this.purchaseModel.fetch();
+            if(!_.isEmpty(this.parameters.dataFilter.purchase)){
+                _this = this;
+                this.purchaseModel.idAttribute = 'codigo_compra';
+                this.purchaseModel.set( {'codigo_compra': this.parameters.dataFilter.purchase}, {'silent':false} );
+                this.purchaseModel.fetch({ success: function () {
+                        _this.render();
+                } });
+
+
 
             }
+
+
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -40220,7 +40238,7 @@ app || (app = {});
         render: function() {
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
-            attributes.precio_oferta = this.purchaseModel.get('valor_total_compra') || 0;
+            attributes.oferta = this.purchaseModel.get('valor_total_compra') || 0;
 
             this.$el.html( this.template(attributes) );
 
@@ -50763,12 +50781,38 @@ app || (app = {});
         },
 
         renderProgress: function () {
-            this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
-                pageSize: 1,
-                currentPage: this.surveyQuestions.state.currentPage,
-                totalPages: this.parameters.pageSize,
-                totalRecords: this.parameters.pageSize
-            }));
+                console.log('model', this.model); // DEBUG
+                console.log('surveyQuestions', this.surveyQuestions); // DEBUG
+                 console.log('params', this.parameters); // DEBUG
+
+            switch (this.model.get('tipo_paginacion_encuesta')) {
+                case 1:
+                    this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                        pageSize: this.parameters.pageSize,
+                        currentPage: this.surveyQuestions.state.currentPage,
+                        totalRecords: this.model.get('total_preguntas_padre')
+                    }));
+
+                    break;
+                case 2:
+                    var lastPageGroup= _.max(this.model.get('agrupaciones'), function(agrupacion){ return agrupacion.pagina_grupo_pregunta; });
+                    console.log('lastPageGroup: ', lastPageGroup.pagina_grupo_pregunta);
+                    this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                        pageSize: 1,   //gulpthis.parameters.pageSize, //DEBUG
+                        currentPage: this.surveyQuestions.state.currentPage,
+                        totalRecords: lastPageGroup.pagina_grupo_pregunta      //this.parameters.pageSize
+                    }));
+                    break;
+
+            }
+
+            // DEBUG
+            console.log('full collection', this.model.get('total_preguntas_padre') );
+
+            console.log('total records', this.surveyQuestions.state.totalRecords);
+
+            console.log('total pages',this.surveyQuestions.state.totalPages);
+            console.log('last page', this.surveyQuestions.state.lastPage );
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -51002,14 +51046,15 @@ app || (app = {});
                     return _.findWhere(groupsCurrent, {codigo_grupo_pregunta_encuesta: question.get('codigo_grupo_pregunta_encuesta')}) !== undefined;
                 });
 
+                var lastPageGroup= _.max(this.model.get('agrupaciones'), function(agrupacion){ return agrupacion.pagina_grupo_pregunta; });
+
                 if( groupCurrentQuestions.length ) {
                     var oldPage = this.surveyQuestions.state.currentPage;
 
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,
                         currentPage: oldPage,
-                        totalPages: this.parameters.pageSize,
-                        totalRecords: this.parameters.pageSize
+                        totalRecords: lastPageGroup.pagina_grupo_pregunta    //this.parameters.pageSize
                     }));
 
                     this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
@@ -55952,6 +55997,7 @@ app || (app = {});
             'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/:purchase/create(?*queryString)': 'getPurchaseOffer',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
@@ -55973,6 +56019,7 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
+            'encuesta/responder/:survey(?*queryString)': 'getSurveyResponse',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -56858,12 +56905,14 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
+
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
                 return;
             }
-            var purchase_id =  queries.purchase || '' 
+            var purchase_id =  queries.purchase || '';
+
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -56873,6 +56922,45 @@ app || (app = {});
                 this.marketPlacePurchaseView.stopListening();
                 this.marketPlacePurchaseView.undelegateEvents();
             }
+
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
+        },
+
+        /**
+         * render marketplace base
+         * show create form product marketplace for offer
+         */
+        getPurchaseOffer: function (purchase, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            queries.purchase = purchase || '';
+            if(!window.Misc.checkSession(false)) {
+                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.offer.create', queries)) );
+                return;
+            }
+
+
+
+            console.log('queries', queries);
+            console.log('purchase id' , queries.purchase);
+
+            this.purchaseModel = new app.PurchaseModel();
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product, 'purchase': queries.purchase}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
+            }
+
 
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,
@@ -57110,6 +57198,28 @@ app || (app = {});
                     params: queries
                 }
             });
+            this.surveyModel.fetch({ data: queries });
+        },
+        
+        getSurveyResponse: function (survey, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });             
             this.surveyModel.fetch({ data: queries });
         },
 

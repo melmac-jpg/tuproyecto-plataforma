@@ -1492,6 +1492,7 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
+
                                                                                 <% if(descuento > 0){ %> 
                                                                                     <span class="gray-light-text heavy-text text-line-through">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
@@ -1504,17 +1505,19 @@
                                                                                         <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
-                                                                                <% }else if(precio_oferta > 0){ %>    
+                                                                                <% }else if( (typeof oferta !== 'undefined' && oferta > 0) ){  %>
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_oferta > 0 ? window.copCurrencyF.to(parseFloat(precio_oferta)) : ''%> 
+                                                                                        <%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>   
-                                                                                <% }else{ %>    
+                                                                                <% }else{  %>
+
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
                                                                                 <% } %>
+
 																			</li>
 																		</ul>
 																	</div>
@@ -1625,7 +1628,7 @@
 										</br>
 										<div class="row">
 											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
+												<% if(tab ==='compras') { %>
 													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
 												<% } else { %>
 													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
@@ -1634,11 +1637,17 @@
 
 												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 													<tbody>
+
 														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 															<tr>
+
 																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% if(tab === 'compras') { %>
+																		<% if(deliverable.direccion_adjunto) { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																		<% } else { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required disabled>
+																		<% } %>
 																	<% } %>
 																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
 																</td>
