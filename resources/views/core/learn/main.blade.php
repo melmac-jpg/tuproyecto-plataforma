@@ -31,7 +31,6 @@
 
 	{{-- Section Courses --}}
 	<script type="text/template" id="course-main-tpl">
-
     {{-- course content main --}}
 		<div id="learn-content-main">
 			<div class="banner-section">
@@ -179,7 +178,6 @@
 								</div>
 							</div>
 						</div>
-
 					</div>
 				</div>
 			</div>
@@ -237,15 +235,6 @@
                 </div>
             </div>
         </div>
-
-
-
-
-
-
-
-
-
 	</script>
 
 	{{-- Section Detail Course --}}
@@ -253,56 +242,57 @@
 		<div class="top-detail-course">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="">
+
 						<div class="row">
-							<div class="medium-7 columns">
+							<div class="medium-6 columns">
 								<div class="det-course-img-wrapper">
 									<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>"  title="<%- nombre_curso %>" />
 								</div>
+                                <% if(contador_inscritos > 0){ %>
+                                <div class="registered-students">
+                                    <span class="text-xmd">
+                                        <a href="#"><%- contador_inscritos %> personas</a> inscritas en este curso
+                                    </span>
+                                </div>
+                                <% } %>
 							</div>
-							<div class="medium-5 columns">
-								<h3 class="title-course-main bold-header h-hollow-bottom"><%- nombre_curso %></h3>
-								<h6 class="span-large dark-text about-course">Sobre este curso:</h6>
+							<div class="medium-6 columns">
+								<h3 class="title-course-main bold-header"><%- nombre_curso %></h3>
 								<p class="block-text-medium container-more wrap-about-course"><%- descripcion_curso %></p>
 								<hr>
 								<% if(curso_gratis) { %><span class="course-price dark-text">Gratis</span><% } %>
+                                
+                                @if(Auth::check())
+                                    <div class="registered-user">
+                                        <% if(inscripcion){ %>
+                                            <i class="mdi mdi-21 mdi-check success"></i>
+                                            <span class="text-xmd">
+                                                Ya estás tomando este curso
+                                                <span class="vertical-separator">&VerticalSeparator;</span>
+                                            </span>
+                                        <% } %>
+                                        <% if(inscripcion){ %>
+                                            <span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí</a></span>
+                                        <% } %>                                            
+                                    </div>
+                                @endif
+								
 								<% if(inscripcion){ %>
-									<a href="<%- Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button sky-blue expand radius xmedium">Ir al curso</a>
+									<a href="<%- Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button sky-blue radius xmedium">Ir al curso</a>
 								<% }else{ %>
 									@if(!in_array(App\Institucion::getInstitution('redcoo'), [App\RegistroSesion::getInstitution()]))
-										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium {{ Auth::check() ? 'register-course' : '' }}">Inscribirme a este curso</a>
+										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium {{ Auth::check() ? 'register-course' : '' }}">Inscribirme a este curso</a>
 									@else
 										<% if(curso_gratis) { %>
-											<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium register-course">Inscribirme a este curso</a>
+											<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course">Inscribirme a este curso</a>
 										<% }else{ %>
 											<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium {{ Auth::check() && Auth::user()->hasRole('asociado') ? 'register-course' : '' }}">Inscribirme a este curso</a>
 										<% } %>
 									@endif
 								<% } %>
-								<div>
-									@if(Auth::check())
-										<div class="">
-											<% if(inscripcion){ %>
-												<span class="icon-circle tiny icon-14 success"><i class="fa fa-check"></i></span>
-												<span class="text-xmd">
-													Ya estás tomando este curso
-													<span class="vertical-separator">&VerticalSeparator;</span>
-												</span>
-											<% } %>
-											<% if(contador_inscritos > 0){ %>
-												<span class="text-xmd">
-													<a href="#"><%- contador_inscritos %> personas</a> inscritas en este curso
-												</span>
-											<% } %>
-										</div>
-										<% if(inscripcion){ %>
-											<span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí</a></span>
-										<% } %>
-									@endif
-								</div>
 							</div>
 						</div>
-					</div>
+
 				</div>
 			</div>
 
@@ -310,21 +300,21 @@
 
 		<div class="content-datail-course">
 			<div class="row">
-				<div class="tablet-8 columns">
-					<div class="panel-content wrapper-themes-course">
-						<h6 class="dark-text title-wrap-themes">Temas del curso</h6>
-						<ul class="themes-course themes-course-detail accordion-theme-alt ordering">
+				<div class="tablet-6 columns">
+					<div class="wrapper-themes-course">
+						<h6 class="dark-text">Temas del curso</h6>
+						<ul class="themes-course themes-course-detail no-bullet ordering">
 							<!-- Render course themes list -->
 						</ul>
 					</div>
 				</div>
 
-				<div class="tablet-4 columns">
+				<div class="tablet-6 columns">
 					<aside class="data-aside data-aside-right">
-						<div id="sponsors-course-detail" class="panel-content sticky-aside scroll-aside">
-								<h6 class="dark-text">Categoría:</h6>
-								<p class="clean-bottom upper-text light-text"><%- nombre_categoria_curso %></p>
-								<hr>
+						<div id="sponsors-course-detail" class="sticky-aside scroll-aside">
+							<h6 class="dark-text">Categoría:</h6>
+							<p class="clean-bottom upper-text light-text"><%- nombre_categoria_curso %></p>
+							<hr>
 							<% if(organizadores.length) { %>
 								<div class="sponsors-course">
 									<h6 class="dark-text"> Desarrolladores:</h6>
@@ -354,22 +344,7 @@
 	<script type="text/template" id="course-themes-list-tpl">
 		<a><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
-			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
-			<ul class="attached-list-theme">
-				<% _.each(adjuntos, function(adjunto) { %>
-					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) == -1 ) { %>
-						<li>
-							<span class="left link-attached-theme link-to-theme-video">
-								<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
-								<span><%= adjunto.nombre_adjunto %></span>
-							</span>
-							<% if(adjunto.state_review){ %>
-								<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'gray-light' %> disabled"><i class="mdi mdi-check"></i></span>
-							<% } %>
-						</li>
-					<% } %>
-				<% }); %>
-			</ul>
+			<p class="block-text-xmedium description-course-theme light-text"><%- objetivo_tema_curso %></p>
 		</div>
 	</script>
 
