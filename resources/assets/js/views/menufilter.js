@@ -42,7 +42,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
-
 			// module exceptions
 			if( /^aprende\//.test(this.parameters['section']) ){
 				section = 'aprende';
@@ -109,7 +108,7 @@ app || (app = {});
 					_this.switchAction('search');
 				},
 				'convocatoria': function () {
-					_this.switchAction('convocatoria');
+					 _this.switchAction('convocatoria');
 				},
 				'proyecto': function () {
 					_this.switchAction('proyecto');
@@ -197,7 +196,6 @@ app || (app = {});
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
-
 					_this.$el.html( _this.templatePrograms(attributes) );
 				},
 				'proyecto' : function() {

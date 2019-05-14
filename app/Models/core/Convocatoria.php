@@ -185,7 +185,7 @@ class Convocatoria extends Model {
 		// Attributes only available whit internal program
 		if($object->tipo_convocatoria == Convocatoria::getCallType('internal')) {
 			// Documents
-			$docs = $call->documentos()->get();
+			$docs = $call->documentos()->where('adjunto_convocatoria.codigo_estado', '=', Estado::getState('active'))->get();
 			$documents = array();
 			if(count($docs) > 0) {
 				foreach ($docs as $doc) {
