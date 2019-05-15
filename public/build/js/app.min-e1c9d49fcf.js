@@ -9624,7 +9624,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
-
 			// module exceptions
 			if( /^aprende\//.test(this.parameters['section']) ){
 				section = 'aprende';
@@ -9691,7 +9690,7 @@ app || (app = {});
 					_this.switchAction('search');
 				},
 				'convocatoria': function () {
-					_this.switchAction('convocatoria');
+					 _this.switchAction('convocatoria');
 				},
 				'proyecto': function () {
 					_this.switchAction('proyecto');
@@ -9779,7 +9778,6 @@ app || (app = {});
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
-
 					_this.$el.html( _this.templatePrograms(attributes) );
 				},
 				'proyecto' : function() {
@@ -23321,7 +23319,6 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
-
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
@@ -23423,7 +23420,6 @@ app || (app = {});
 		*/
 		onUploadFiles: function (e) {
 			e.preventDefault();
-
 			this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
 
@@ -23482,7 +23478,6 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
-
             var _this = this,
                 count = 0;
 
@@ -23506,7 +23501,7 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-
+            console.log(fileObj);
             if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
@@ -23550,7 +23545,7 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
-		templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
+		templateCountdown: _.template( ($('#-').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
@@ -23599,7 +23594,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 

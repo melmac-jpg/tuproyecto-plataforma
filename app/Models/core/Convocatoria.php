@@ -355,8 +355,8 @@ class Convocatoria extends Model {
             if($program_register instanceof RegistroConvocatoria){
                 $program_aplication_number = $program_register->numero_registro_convocatoria;
                 $program_aplication_date = $program_register->fecha_registro_convocatoria;
-            }            
-
+             	$nombre_aplicante = $program_register->nombre_usuario.' '.$program_register->primer_apellido_persona;
+            }
 			// Mail notification
 			$data = [];
 			$data['_subject'] = trans('innpulsa.mail.program');
@@ -367,6 +367,7 @@ class Convocatoria extends Model {
             $data['program_name'] = $parameters['nombre_convocatoria'];
             $data['program_aplication_number'] = $program_aplication_number;
             $data['program_aplication_date'] = $program_aplication_date;
+			$data['nombre_aplicante'] = $nombre_aplicante;
 
 			SendEmail::notification($data);
 

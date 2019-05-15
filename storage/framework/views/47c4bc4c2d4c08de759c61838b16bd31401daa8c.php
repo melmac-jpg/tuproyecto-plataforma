@@ -270,10 +270,7 @@
 									</li>
 								<% } %>
 
-								<%
-								console.log(documentos);
-								if(documentos.length) {
-								%>
+								<% if(documentos.length) { %>
 									<li class="tab-title">
 										<a href="#content-documents-call" title="<?php echo e(transtp('programs.attached')); ?>" class="linkto-inst-color"><?php echo e(transtp('programs.attached')); ?></a>
 									</li>
