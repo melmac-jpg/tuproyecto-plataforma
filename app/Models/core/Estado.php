@@ -1,8 +1,9 @@
-<?phphttps://github.com/tuproyecto/administrator.git
+<?php
 
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
 
 class Estado extends Model {
