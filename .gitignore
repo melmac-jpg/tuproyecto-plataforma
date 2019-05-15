@@ -18,7 +18,6 @@ Homestead.json
 *.log
 .esm-cache
 resources/assets/libs
-resources/assets/config/config.json
 
 # Public
 public/css/institution/*.css
