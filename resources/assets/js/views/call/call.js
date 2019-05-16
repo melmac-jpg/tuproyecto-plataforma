@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
-		templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
+		templateCountdown: _.template( ($('#-').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
@@ -62,7 +62,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 

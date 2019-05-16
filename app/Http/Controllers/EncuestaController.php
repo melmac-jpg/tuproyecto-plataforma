@@ -75,7 +75,7 @@ class EncuestaController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function show(Request $request, $id)
-	{
+	{					
 		$survey = Encuesta::getSurveyUrl($id);
 		if(!$survey instanceof Encuesta) {
 			abort(404);
@@ -103,7 +103,7 @@ class EncuestaController extends Controller
 				}
 
 				// Active form
-				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
+				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;				
 				$resource = $survey->getResource($request);
 
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
@@ -531,7 +531,7 @@ class EncuestaController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function aplicar(Request $request, $survey, $user)
-	{
+	{		
 		$survey = Encuesta::getSurveyUrl($survey);
 		if(!$survey instanceof Encuesta) {
 			abort(404);
@@ -542,6 +542,23 @@ class EncuestaController extends Controller
 		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 			abort(403);
 		}
+		
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
+			abort(404);
+		}
+
+		return view('core.survey.main');
+	}
+
+	public function responder(Request $request, $survey)
+	{		
+		$survey = Encuesta::getSurveyUrl($survey);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+		
+		$codigo_usuario = Auth::user()->codigo_usuario;
 
 		$user = Usuario::find($codigo_usuario);
 		if(!$user instanceof Usuario) {

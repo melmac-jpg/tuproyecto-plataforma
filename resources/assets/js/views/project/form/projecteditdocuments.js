@@ -178,7 +178,6 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
-
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
@@ -280,7 +279,6 @@ app || (app = {});
 		*/
 		onUploadFiles: function (e) {
 			e.preventDefault();
-
 			this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
 
@@ -339,7 +337,6 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
-
             var _this = this,
                 count = 0;
 
@@ -363,7 +360,7 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-
+            console.log(fileObj);
             if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
