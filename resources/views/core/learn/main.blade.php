@@ -504,7 +504,9 @@
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
 			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
-				<% _.each(adjuntos, function(adjunto) { %>
+				<% _.each(adjuntos, function(adjunto)
+				{
+				%>
 				<li>
 
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>

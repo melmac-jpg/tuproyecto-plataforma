@@ -34980,7 +34980,7 @@ app || (app = {});
             if(this.model.get('state_review') !== true) {
                 this.model.changeStateReview();
             }
-            console.log('changeStateReview!',this.model);
+
         },
 
         responseServer: function (target, resp, opts) {

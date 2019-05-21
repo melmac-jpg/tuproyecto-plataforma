@@ -8,6 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use App\RegistroSesion;
+use Log;
 
 class SearchController extends Controller
 {
@@ -32,7 +33,7 @@ class SearchController extends Controller
             'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ],
             'facetFilters' => [ $request->has('type') ? "type:$request->type" : '' ]
         ]);
-        
+        Log::debug(['SearchController::index$answer'=>$answer]);
 		return view('public.search.main', [ 'answer' => $answer ]);
 	}
 
