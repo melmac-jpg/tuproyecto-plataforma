@@ -25,6 +25,14 @@
 			position: relative;
 			width: rem-calc(350);
 
+			.tab-title {
+				> a {
+					i {
+						line-height: 1.6;
+					}
+				}
+			}
+
 			&.is-hide {
 				margin: {
 					right: rem-calc(-350) !important;

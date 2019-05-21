@@ -377,7 +377,7 @@
 					</div>
 				</div>
 				<div class="tablet-6 columns">
-					<div class="course-interactive-nav panel-content radius with-title">
+					<div class="course-interactive-nav radius with-title">
 						<ul class="nav-interactive tabs-sub-nav title-panel" data-tab>
 							<li class="tab-title active">
 								<a href="#wrapper-course-discussion">Discusiones</a>
@@ -393,9 +393,9 @@
 							<div class="content active" id="wrapper-course-discussion">
 								<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ); ?>
 
-									<div class="textarea-post-discussion clearfix">
+									<div class="textarea-post-discussion main-comment clearfix">
 										<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" class="wysiwyg-single materialize-textarea validate"></textarea>
-										<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+										<button class="button tiny sky-blue radius btn-lowerc" type="submit">Comentar</button>
 									</div>
 									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 								<?php echo Form::close(); ?>
