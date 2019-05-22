@@ -38,13 +38,13 @@ class Algolia extends Command
      */
     public function handle()
     {
-        //$this->indexBlog();
-        //$this->indexForum();
-        //$this->indexCourse();
+        $this->indexBlog();
+        $this->indexForum();
+        $this->indexCourse();
 		$this->indexProduct();
-		//$this->indexEvent();
-		//$this->indexMentor();
-		//$this->indexProgram();
+		$this->indexEvent();
+		$this->indexMentor();
+		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
     }
@@ -123,49 +123,40 @@ class Algolia extends Command
             Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
         }
     }
-
 	public function indexProduct()
 	{
-		// Sync content blog
+		// Sync content product
 		$query = Producto::query();
-			$query->select('producto.sync_algolia',
-				DB::raw('producto.codigo_producto as id'),
-				DB::raw('producto.nombre_producto as title'),
-				DB::raw('producto.imagen_producto as image'),
-				DB::raw('producto.resumen_producto as description'),
-				DB::raw('producto.url_producto as url'),
-				DB::raw('categoria_producto.url_categoria_producto as url_category'),
-				DB::raw('producto.contador_like as likes'),
-				DB::raw('producto.contador_comentario as comments'),
-
+		$query->select('producto.sync_algolia',
+			DB::raw('producto.codigo_producto as id'),
+			DB::raw('producto.nombre_producto as title'),
+			DB::raw('producto.imagen_producto as image'),
+			DB::raw('producto.resumen_producto as description'),
+			DB::raw('producto.url_producto as url'),
+			DB::raw('categoria_producto.url_categoria_producto as url_category'),
+			DB::raw('producto.contador_like as likes'),
+			DB::raw('producto.contador_comentario as comments'),
 			DB::raw("(SELECT string_agg(pdi.codigo_institucion::text, ',') FROM core.producto as pdi
-            WHERE pdi.codigo_producto = producto.codigo_producto AND pdi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
-
+				WHERE pdi.codigo_producto = producto.codigo_producto AND pdi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
 			DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.producto_tag as tp join core.tag as t ON tp.codigo_tag = t.codigo_tag
-                WHERE tp.codigo_producto = producto.codigo_producto AND tp.codigo_estado = ". Estado::getState('active'). ") as tags")
-
+				WHERE tp.codigo_producto = producto.codigo_producto AND tp.codigo_estado = ". Estado::getState('active'). ") as tags")
 		);
-
 		$query->join('core.categoria_producto_insti', 'producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti');
 		$query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 		$query->where('producto.codigo_estado', Estado::getState('active'));
-		$query->where('categoria_producto_insti.codigo_institucion',51); //debug
 		$query->whereIn('producto.sync_algolia', [1,3]);
-		$query->orderBy('producto.codigo_producto', 'desc');
-		$query->limit(1);
 		$products = $query->get();
 
 		if($products->count()) {
 			$this->sycn('product', 'product.product', $products);
 			// Update state sync algolia
-			//Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
-
 	public function indexEvent()
 	{
-		// Sync content blog
+		// Sync content event
 		$query = Evento::query();
 		$query->select('evento.sync_algolia', DB::raw('evento.codigo_evento as id'),
 			DB::raw('evento.nombre_evento as title'), DB::raw('evento.imagen_evento as image'),
@@ -174,7 +165,7 @@ class Algolia extends Command
 			DB::raw('evento_institucion.contador_like as likes'),
 			DB::raw('evento_institucion.contador_comentario as comments'),
 			DB::raw("(SELECT string_agg(evi.codigo_institucion::text, ',') FROM core.evento_institucion as evi
-            WHERE evi.codigo_evento = evento.codigo_evento AND evi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
+            	WHERE evi.codigo_evento = evento.codigo_evento AND evi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
 			DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.tag_evento as te join core.tag as t ON te.codigo_tag = t.codigo_tag
                 WHERE te.codigo_evento = evento.codigo_evento)  as tags")
 		);
@@ -183,23 +174,18 @@ class Algolia extends Command
 		$query->join('core.tipo_evento', 'tipo_evento.codigo_tipo_evento', '=', 'tipo_evento_calendario.codigo_tipo_evento');
 		$query->where('evento.codigo_estado', Estado::getState('active'));
 		$query->where('evento_institucion.codigo_estado', Estado::getState('active'));
-		$query->where('evento_institucion.codigo_institucion', 51); //debug
 		$query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
-		$query->orderBy('evento.codigo_evento', 'desc');
-		$query->limit(1);
 		$events = $query->get();
-		//Log::debug([$events]);
 		if($events->count()) {
 			$this->sycn('event', 'event.event', $events);
 			// Update state sync algolia
-			Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 0)->update(['sync_algolia' => 1] );
-			//Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+			Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
-
 	public function indexMentor()
 	{
-		// Sync content blog
+		// Sync content mentor
 		$query = Usuario::query();
 		$query->select('usuario.sync_algolia',
 			DB::raw('usuario.codigo_usuario as id'),
@@ -224,24 +210,19 @@ class Algolia extends Command
 		$query->where('rol.id', Rol::getRole('mentor'));
 		$query->where('usuario.codigo_estado', Estado::getState('active'));
 		$query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
-		$query->where('usuario_institucion.codigo_institucion', 51); //debug
 		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('usuario.sync_algolia', [1,3]);
-		$query->orderBy('usuario.codigo_usuario', 'desc');
-		$query->limit(1);
 		$mentors = $query->get();
-
 		if($mentors->count()) {
 			$this->sycn('mentor', 'mentoring.mentor', $mentors);
 			// Update state sync algolia
-			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 0)->update(['sync_algolia' => 1] );
-			//Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
-
 	public function indexProgram()
 	{
-		// Sync content blog
+		// Sync content program
 		$query = Convocatoria::query();
 		$query->select('convocatoria.sync_algolia',
 			DB::raw('convocatoria.codigo_convocatoria as id'),
@@ -254,7 +235,7 @@ class Algolia extends Command
 			DB::raw('convocatoria_institucion.contador_comentario as comments'),
 			DB::raw('convocatoria.contador_inscritos as participants'),
 			DB::raw("(SELECT string_agg(coi.codigo_institucion::text, ',') FROM core.convocatoria_institucion as coi
-            WHERE coi.codigo_convocatoria = convocatoria.codigo_convocatoria AND coi.codigo_estado = ".Estado::getState('active') . ") as instituciones")
+            	WHERE coi.codigo_convocatoria = convocatoria.codigo_convocatoria AND coi.codigo_estado = ".Estado::getState('active') . ") as instituciones")
 
 		);
 		$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
@@ -265,19 +246,14 @@ class Algolia extends Command
 		$query->leftjoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'categoria_proceso_insti.codigo_categoria_proceso');
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', Estado::getState('active'));
-		$query->where('convocatoria_institucion.codigo_institucion', 51); //debug
-		$query->orderBy('convocatoria.codigo_convocatoria', 'desc');
-		$query->limit(1);
 		$programs = $query->get();
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
 			// Update state sync algolia
-			//Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 0)->update(['sync_algolia' => 1] );
-			//Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
-
-
 
 	public function sycn($type, $lang, $data)
     {
@@ -289,7 +265,6 @@ class Algolia extends Command
                 // Por Sincronizar
                 case '1':
                     $res = $this->index->saveObject([
-					//$res = $this->testSave([
                         'objectID' => $objectID,
                         'type' => $type,
                         'title' => trim($post->title),
@@ -314,13 +289,4 @@ class Algolia extends Command
             }
         }
     }
-
-    private function testSave(array $data)
-	{
-		Log::debug('Algolia save ' . $data['objectID']);
-		foreach ($data as $key => $value){
-			Log::debug(['key'=>$key, 'value'=>$value]);
-		}
-	}
-
 }
