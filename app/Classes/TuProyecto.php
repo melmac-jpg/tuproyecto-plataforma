@@ -274,6 +274,10 @@ class TuProyecto
 			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => self::category($hit['_categories'])], true);
 			case 'forum': return URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
 			case 'course': return URL::route('aprende.categoria.curso', ['course' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'cursos'], true);
+			case 'product': return URL::route('marketplace.show', ['product' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'product'], true);
+			case 'event': return URL::route('calendario.evento.show', ['event' => $hit['url']], true);
+			case 'mentor': return URL::route('mentoria.mentores.show', ['mentor' => $hit['url']], true);
+			case 'program': return URL::route('convocatoria.convocatoria', ['convocatoria' => $hit['url']], true);
 			default: return;
 		}
 	}

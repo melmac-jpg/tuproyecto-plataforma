@@ -21,6 +21,23 @@
 					<input type="radio" name="type" id="type-forums" value="forum" class="check-filter with-gap" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-forums">{{ Lang::choice('forum.forum', 0) }}</label>
 				</li>
+				<li>
+					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-products">{{ Lang::choice('product.product', 0) }}</label>
+				</li>
+				<li>
+					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-events">{{ Lang::choice('event.event', 0) }}</label>
+				</li>
+				<li>
+					<input type="radio" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-mentors">{{ Lang::choice('mentoring.mentor', 0) }}</label>
+				</li>
+				<li>
+					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-programs">{{ Lang::choice('program.program', 0) }}</label>
+				</li>
+
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">
 		{!! Form::close() !!}
