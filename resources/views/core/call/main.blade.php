@@ -109,6 +109,20 @@
 											<% } %>
 										</ul>
 
+                                        <ul class="inline-list-grid no-bullet program-organizer-list">
+                                            <li class="has-image">
+                                                <a class="item-thumb">
+                                                    <img src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/4/82932286.jpg" />
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <span>Organizado por</span>
+                                                <a class="organizer"><h6>Smart Digital</h6></a>
+                                            </li>
+
+                                        </ul>
+
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
 												<div class="mobile-6 medium-5 columns">

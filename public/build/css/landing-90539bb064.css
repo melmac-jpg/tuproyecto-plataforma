@@ -72059,36 +72059,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
 #wrapper-land.wrapper-dinamiza #header-land {
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: #08467a;
   border-top: 0; }
-  /* line 9, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-  #wrapper-land.wrapper-dinamiza #header-land .contain-top-bar.sticky-menu-limit #nav-header {
-    background-color: rgba(0, 0, 0, 0.6); }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-    #wrapper-land.wrapper-dinamiza #header-land .contain-top-bar.sticky-menu-limit #nav-header.expanded {
-      background-color: rgba(0, 0, 0, 0.6) !important; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-    #wrapper-land.wrapper-dinamiza #header-land .contain-top-bar.sticky-menu-limit #nav-header .icon-login-land {
-      color: #FFFFFF !important; }
-  /* line 24, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-  #wrapper-land.wrapper-dinamiza #header-land #nav-header.expanded {
-    background-color: rgba(0, 0, 0, 0.8); }
-  /* line 28, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-  #wrapper-land.wrapper-dinamiza #header-land #nav-header .icon-login-land {
-    color: #FFFFFF !important; }
-  /* line 33, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-  #wrapper-land.wrapper-dinamiza #header-land #nav-header .icon-bars-menu > a {
-    color: #FFFFFF !important; }
-    /* line 36, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-    #wrapper-land.wrapper-dinamiza #header-land #nav-header .icon-bars-menu > a:hover {
-      color: #0085F2; }
-  /* line 45, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-  #wrapper-land.wrapper-dinamiza #header-land ul.off-canvas-list > li label {
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #FFFFFF; }
-    /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
-    #wrapper-land.wrapper-dinamiza #header-land ul.off-canvas-list > li label i {
-      color: #FFFFFF; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-header.scss */
+  #wrapper-land.wrapper-dinamiza #header-land .top-bar-section .singin-buttons-top-menu > li > a {
+    -moz-border-radius: 18px;
+    -webkit-border-radius: 18px;
+    border-radius: 18px;
+    background-color: #FFFFFF;
+    border-width: 2px;
+    border-color: #0085F2;
+    color: #0085F2;
+    text-transform: none;
+    letter-spacing: normal; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-slider.scss */
 #wrapper-land.wrapper-dinamiza #dinamiza-slider {
@@ -72139,13 +72122,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
     background-color: #0085F2;
     *zoom: 1;
-    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF0067CE');
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjdjZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF4980EA');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzQ5ODBlYSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
     background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #0067ce));
-    background-image: -moz-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-    background-image: -webkit-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-    background-image: linear-gradient(to bottom, #0085f2 0%, #0067ce 100%);
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #4980ea));
+    background-image: -moz-linear-gradient(top, #0085f2 0%, #4980ea 100%);
+    background-image: -webkit-linear-gradient(top, #0085f2 0%, #4980ea 100%);
+    background-image: linear-gradient(to bottom, #0085f2 0%, #4980ea 100%);
     -moz-border-radius: 8px;
     -webkit-border-radius: 8px;
     border-radius: 8px;
@@ -72687,8 +72670,8 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     color: #555555; }
   /* line 69, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-programs.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-programs .participantes-icon {
-    color: #0067CE;
-    border-color: #0067CE; }
+    color: #4980ea;
+    border-color: #4980ea; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-mercaton.scss */
 #wrapper-land.wrapper-dinamiza #main-land #dinamiza-mercaton {
@@ -72752,13 +72735,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     text-transform: none;
     background-color: #0085F2;
     *zoom: 1;
-    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF0067CE');
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjdjZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    filter: progid:DXImageTransform.Microsoft.gradient(gradientType=0, startColorstr='#FF0085F2', endColorstr='#FF4980EA');
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODVmMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzQ5ODBlYSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
     background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #0067ce));
-    background-image: -moz-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-    background-image: -webkit-linear-gradient(top, #0085f2 0%, #0067ce 100%);
-    background-image: linear-gradient(to bottom, #0085f2 0%, #0067ce 100%);
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #0085f2), color-stop(100%, #4980ea));
+    background-image: -moz-linear-gradient(top, #0085f2 0%, #4980ea 100%);
+    background-image: -webkit-linear-gradient(top, #0085f2 0%, #4980ea 100%);
+    background-image: linear-gradient(to bottom, #0085f2 0%, #4980ea 100%);
     border: 0;
     z-index: 5;
     -moz-border-radius: 8px;
