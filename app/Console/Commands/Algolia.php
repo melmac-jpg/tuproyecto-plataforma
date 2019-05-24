@@ -73,6 +73,7 @@ class Algolia extends Command
         ]);
         $query->where('contenido.codigo_estado', Estado::getState('active'));
         $query->whereIn('contenido.sync_algolia', [1,3]);
+		$query->distinct();
         $articles = $query->get();
         if($articles->count()) {
             $this->sycn('article', 'blog.article', $articles);
@@ -95,6 +96,7 @@ class Algolia extends Command
         $query->where('foro.codigo_estado', Estado::getState('active'));
         $query->where('foro.foro_grupo', false);
         $query->whereIn('foro.sync_algolia', [1,3]);
+		$query->distinct();
         $forums = $query->get();
         if($forums->count()) {
             $this->sycn('forum', 'forum.forum', $forums);
@@ -115,6 +117,7 @@ class Algolia extends Command
 		$query->join('aprende.curso_institucion as ci', 'ci.codigo_curso', '=', 'curso.codigo_curso');
         $query->where('curso.codigo_estado', Estado::getState('active'));
         $query->whereIn('curso.sync_algolia', [1,3]);
+		$query->distinct();
         $courses = $query->get();
         if($courses->count()) {
             $this->sycn('course', 'learn.course', $courses);
@@ -145,6 +148,7 @@ class Algolia extends Command
 		$query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 		$query->where('producto.codigo_estado', Estado::getState('active'));
 		$query->whereIn('producto.sync_algolia', [1,3]);
+		$query->distinct();
 		$products = $query->get();
 
 		if($products->count()) {
@@ -175,6 +179,8 @@ class Algolia extends Command
 		$query->where('evento.codigo_estado', Estado::getState('active'));
 		$query->where('evento_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
+		$query->whereIn('evento.sync_algolia', [1,3]);
+		$query->distinct();
 		$events = $query->get();
 		if($events->count()) {
 			$this->sycn('event', 'event.event', $events);
@@ -194,6 +200,7 @@ class Algolia extends Command
 			DB::raw('especialidad.url_especialidad as url_category'),
 			DB::raw('usuario.biografia_usuario as description'),
 			DB::raw('usuario.nickname_usuario as url'),
+			DB::raw('etapa_mentoria.codigo_etapa_proyecto as stage'),
 			DB::raw('usuario_institucion.contador_like as likes'),
 			DB::raw('usuario_institucion.contador_comentario as comments'),
 			DB::raw("(SELECT string_agg(usi.codigo_institucion::text, ',') FROM core.usuario_institucion as usi
@@ -206,17 +213,24 @@ class Algolia extends Command
 		$query->join('core.persona', 'persona.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.especialidad', 'especialidad.codigo_especialidad', '=', 'persona.codigo_especialidad');
+		$query->leftjoin('core.etapa_mentoria', function($leftJoin) {
+			$leftJoin->on('etapa_mentoria.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('etapa_mentoria.codigo_estado','=',Estado::getState('active'));
+		});
 		$query->where('usuario.tipo_usuario', Usuario::typeUser('person'));
 		$query->where('rol.id', Rol::getRole('mentor'));
 		$query->where('usuario.codigo_estado', Estado::getState('active'));
 		$query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('usuario.sync_algolia', [1,3]);
+		$query->where('usuario.nickname_usuario', 'mariacle'); // debug
+		$query->distinct();
 		$mentors = $query->get();
+		Log::debug('num: ' . $mentors->count() );
 		if($mentors->count()) {
 			$this->sycn('mentor', 'mentoring.mentor', $mentors);
 			// Update state sync algolia
-			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			// Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
@@ -230,6 +244,7 @@ class Algolia extends Command
 			DB::raw('convocatoria.imagen_convocatoria as image'),
 			DB::raw('convocatoria.resumen_convocatoria as description'),
 			DB::raw('convocatoria.url_convocatoria as url'),
+			DB::raw('convocatoria.codigo_etapa_proyecto as stage'),
 			DB::raw('categoria_proceso.url_categoria_proceso  as url_category'),
 			DB::raw('convocatoria_institucion.contador_like as likes'),
 			DB::raw('convocatoria_institucion.contador_comentario as comments'),
@@ -246,6 +261,8 @@ class Algolia extends Command
 		$query->leftjoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'categoria_proceso_insti.codigo_categoria_proceso');
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', Estado::getState('active'));
+		$query->whereIn('convocatoria.sync_algolia', [1,3]);
+		$query->distinct();
 		$programs = $query->get();
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
@@ -264,7 +281,8 @@ class Algolia extends Command
             switch ($post->sync_algolia) {
                 // Por Sincronizar
                 case '1':
-                    $res = $this->index->saveObject([
+                   // $res = $this->index->saveObject([
+						$res = $this->testSave([
                         'objectID' => $objectID,
                         'type' => $type,
                         'title' => trim($post->title),
@@ -275,6 +293,7 @@ class Algolia extends Command
                         'likes' => $post->likes ?? 0,
                         'comments' => $post->comments ?? 0,
                         'participants' => $post->participants ?? 0,
+                        'stage' => $post->stage ?? '',
                         'lang' => $lang,
                         '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                         '_categories' => $post->categorias ? $post->categorias : '',
@@ -289,4 +308,13 @@ class Algolia extends Command
             }
         }
     }
+
+	private function testSave(array $data)
+	{
+		Log::debug('Algolia save ' . $data['objectID']);
+		foreach ($data as $key => $value){
+			Log::debug(['key'=>$key, 'value'=>$value]);
+		}
+	}
+
 }

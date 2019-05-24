@@ -37,9 +37,26 @@
 					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-programs">{{ Lang::choice('program.program', 0) }}</label>
 				</li>
-
+				<li id="filtro-etapa">
+				</li>
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">
 		{!! Form::close() !!}
+	</script>
+
+
+	{{-- template etapa --}}
+	<script type="text/template" id="filtro-etapa-tpl">
+		<div class="row" id="filtro-etapa-section">
+			<div class="small-12 columns input-field">
+				<select id="stage" name="stage" class="change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}" >
+					<option value="">Todos</option>
+					@foreach( App\EtapaProyecto::getStages() as $value)
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- typeof(stage) !== 'undefined' && stage == '{{ $value->codigo_etapa_proyecto }}' ? 'selected': ''%>  >{{ $value->nombre_etapa_proyecto }}</option>
+					@endforeach
+				</select>
+				<label>{{ transtp('entities.project.stage') }}:</label>
+			</div>
+		</div>
 	</script>
 @stop

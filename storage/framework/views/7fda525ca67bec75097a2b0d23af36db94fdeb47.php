@@ -36,11 +36,28 @@
 					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-programs"><?php echo e(Lang::choice('program.program', 0)); ?></label>
 				</li>
-
+				<li id="filtro-etapa">
+				</li>
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">
 		<?php echo Form::close(); ?>
 
+	</script>
+
+
+	
+	<script type="text/template" id="filtro-etapa-tpl">
+		<div class="row" id="filtro-etapa-section">
+			<div class="small-12 columns input-field">
+				<select id="stage" name="stage" class="change-choice" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" >
+					<option value="">Todos</option>
+					<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- typeof(stage) !== 'undefined' && stage == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected': ''%>  ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label><?php echo e(transtp('entities.project.stage')); ?>:</label>
+			</div>
+		</div>
 	</script>
 <?php $__env->stopSection(); ?>
 
