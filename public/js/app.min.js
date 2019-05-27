@@ -4334,6 +4334,7 @@ app || (app = {});
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
             'telefono_usuario': '',
+            'correo_electronico': '',
             'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
