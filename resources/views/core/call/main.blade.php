@@ -86,7 +86,7 @@
 
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
-										<h4 class="program-title dark-text thin-header"><%- nombre_convocatoria %></h4>
+										<h4 class="program-title dark-text text-bold"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
 
 										<ul class="inline-list-grid align-center state-program-info">
@@ -109,28 +109,26 @@
 											<% } %>
 										</ul>
 
-                                        <ul class="inline-list-grid no-bullet program-organizer-list">
+                                        <ul class="inline-list-grid list-small-thumb-item program-organizer-list">
                                             <li class="has-image">
-                                                <a class="item-thumb">
+                                                <a class="mask-thumb">
                                                     <img src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/4/82932286.jpg" />
                                                 </a>
                                             </li>
-
                                             <li>
-                                                <span>Organizado por</span>
+                                                <span clas="light-text">Organizado por</span>
                                                 <a class="organizer"><h6>Smart Digital</h6></a>
                                             </li>
-
                                         </ul>
 
 										<div class="program-info-detail">
-											<div class="row col-equal-height valign-bottom">
+											<div class="row collapse col-equal-height valign-bottom">
 												<div class="mobile-6 medium-5 columns">
 													<% if(opened) { %>
 														<% if(registered) { %>
 															<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
 														<% }else{ %>
-															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin">{{ transtp('programs.apply') }}</a>
 														<% } %>
 													<% }else{ %>
 														<span class="text-sm lighter-text gray-base-text">No puedes participar en esta convocatoria</span>
@@ -143,7 +141,7 @@
 													</div>
 												</div>
 												<div class="mobile-12 medium-3 columns">
-													<ul class="mobile-text-center medium-text-right program-icons-shared social-box-icons">
+													<ul class="mobile-text-left medium-text-right program-icons-shared social-box-icons">
 														<li>
 															<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 																<li class="text-center">
@@ -172,7 +170,7 @@
 															</a>
 														</li>
 														<li>
-															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius show-for-large-up" data-dropdown-content>
 																<li>
 																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 																</li>
@@ -194,8 +192,8 @@
 				</div>
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
-						<div class="small-12 columns">
-		                    <ul class="list-program-stages tabs slick-tabs" data-tab data-indicators="true" data-slick='{"slidesToShow":<%- fases.length <= 5 ? fases.length : 5 %>}' >
+						<div class="small-11 small-centered columns">
+		                    <ul class="list-program-stages tabs slick-tabs-programs" data-tab data-indicators="true" data-slick='{"slidesToShow":<%- fases.length <= 5 ? fases.length : 5 %>}' >
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title tab-program-stage" style="width: <%- 100 / fases.length %>%">
 		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
@@ -230,9 +228,121 @@
 								diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 								diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 							%>
-							<div class="content panel-detail" id="tab-stage-<%- index %>">
+							<div class="panel-detail" id="tab-stage-<%- index %>">
+
+	                            <div class="row">
+
+		                            <div class="small-12 columns">
+
+
+										<div id="call-submenu-program-schedule" class="clearfix">
+											<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items" data-tab>
+												<li class="tab-title active">
+													<a href="#content-description-call" title="" class="linkto-inst-color">Descripción</a>
+												</li>
+												<li class="tab-title">
+													<a href="#content-discussion-call" title="" class="linkto-inst-color">Recursos</a>
+												</li>
+											</ul>
+										</div>
+
+		                            </div>
+	                            </div>
+
+	                            <div class="row">
+
+		                            <div class="small-3 columns">
+
+                                        <ul id="program-phase-resources-menu-list" class="no-bullet">
+                                            <li>
+			                                    <ul class="section program-phase-resources-menu-list-item" data-tab>
+				                                    <li class="tab-title">
+                                                        <ul class="inline-list-grid align-top">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <a class="resources-list-anchor active">Invitación para empresarios y emprendedores</a>
+                                                            </li>
+                                                        </ul>
+			                                        </li>			                                
+			                                    </ul>
+                                            </li>
+                                            <li>
+                                                <ul class="section program-phase-resources-menu-list-item" data-tab>
+				                                    <li class="tab-title">
+                                                        <ul class="inline-list-grid align-top">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <a class="resources-list-anchor active">La inteligencia artificial y la transformación de las industrias</a>
+                                                            </li>
+                                                        </ul>
+			                                        </li>			                                
+			                                    </ul>
+                                            </li>
+                                            <li>
+                                                <ul class="section program-phase-resources-menu-list-item" data-tab>
+				                                    <li class="tab-title">
+                                                        <ul class="inline-list-grid align-top">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-pen mdi-16 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <a class="resources-list-anchor active">Emprendedores de iNNpulsa Colombia generaron expectativas de negocios por más de 2.000 millones de pesos</a>
+                                                            </li>
+                                                        </ul>
+			                                        </li>			                                
+			                                    </ul>
+                                            </li>
+                                            <li>
+                                                <ul class="section program-phase-resources-menu-list-item" data-tab>
+				                                    <li class="tab-title">
+                                                        <ul class="inline-list-grid align-top">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-school mdi-16 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <a class="resources-list-anchor active">Curso de E-Commerce - Google</a>
+                                                            </li>
+                                                        </ul>
+			                                        </li>			                                
+			                                    </ul>
+                                            </li>
+                                        </ul>
+                                        
+                                    </div>
+                                    
+                                    <div class="small-9 columns">
+                                        <div class="program-phase-resources-content">
+                                            <ul class="inline-list-grid list-small-thumb-item">
+                                                <li class="has-image">
+                                                    <i class="mdi mdi-bullhorn circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+                                                </li>
+                                                <li>
+                                                    <span clas="light-text">Recurso tipo</span>
+                                                    <h6 class="organizer black-text">Convocatoria</h6>
+                                                </li>
+                                            </ul>
+                                            <hr>
+                                            <p>Construimos una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: ¡Conozcámonos!, ¡Conversemos con Expertos!, ¡Conéctate con tus aliados!, ¡Levantemos Capital! Esos retos permitirán a los empresarios que hagan parte de ALDEA conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave.</p>
+                                            
+                                            <a>Invitación para empresarios y emprendedores</a>
+                                            <hr>
+                                            <button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
+                                            <button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
+                                            <small>* Haz finalizado esta fase</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
 								<div class="row">
 									<div class="small-12 columns">
+
 										<div class="row">
 											<div class="tablet-12 columns">
 												<h4 class="thin-header dark-text">

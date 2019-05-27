@@ -340,7 +340,14 @@ ul.list-circles-entrepreneurship {
 
 					ul.list-program-stages {
 
+						.slick-prev, .slick-next {
+							&:before {
+								color: #{$primary-color};
+							}
+						}
+
 						li.tab-program-stage {
+
 							&:hover, &.active {
 								.item-program-stage {
 
@@ -355,12 +362,12 @@ ul.list-circles-entrepreneurship {
 							}
 
 							.item-program-stage {
-
 								.progress-stage {
 									.meter-progress-stage {
 										background-color: #{$secondary-bg-color};
 									}
 								}
+
 								// Stage finalized program
 								&.finalized {
 

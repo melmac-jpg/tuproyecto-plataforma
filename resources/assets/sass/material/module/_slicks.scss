@@ -224,3 +224,51 @@
     margin-bottom: rem-calc(-100);
 	}
 }
+
+// Styles for slick tabs programs
+.slick-tabs-programs {
+
+	.slick-prev, .slick-next {
+		top: 50%;
+		margin-top: -30px;
+		margin-bottom: 0px;
+		font-size: rem-calc(30);
+		width: 25px;
+    height: 25px;
+
+		&:before {
+			color: $black;
+			@extend %font-mdi;
+			font-size: rem-calc(45);
+			position: absolute;
+			left: -10px;
+		}
+	}
+
+	.slick-prev {
+
+		@media #{$xlarge-up} {
+			left: -35px;
+		}
+
+		&:before{
+			content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+
+		@media #{$xlarge-up} {
+		  right: -35px;
+		}
+
+		&:before{
+			content: mdi('chevron-right');
+		}
+	}
+
+	.slick-list {
+		padding-bottom: rem-calc(100) !important;
+    margin-bottom: rem-calc(-100);
+	}
+}
