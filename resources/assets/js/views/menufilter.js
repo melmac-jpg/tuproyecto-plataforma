@@ -149,8 +149,6 @@ app || (app = {});
         // Render section identification type and number
         fieldsShow: function (param) {
 
-            console.log(param);
-
             var attributes = {
                 type: '',
                 category: ''
@@ -163,7 +161,7 @@ app || (app = {});
             $includeStageFilter = ['program','mentor'];
 
             if( _.contains($includeStageFilter, param) ){
-                console.log('fieldshow',attributes);
+
                 stageFilter.html( this.templateStageFilter(attributes) );
 
             }else{
@@ -230,8 +228,6 @@ app || (app = {});
 
 					_.extend(attributes, _this.parameters.dataFilter);
 
-
-                    console.log('switchAction search',attributes);
 
 					_this.$el.html( _this.templateSearch(attributes) );
                    var filterType= 	$('input[name=type]').val();

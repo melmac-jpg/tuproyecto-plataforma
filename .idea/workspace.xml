@@ -2,32 +2,17 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="165f6af1-53a9-4cc9-a268-5f88414a1533" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Classes/TuProyecto.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Classes/TuProyecto.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/Console/Commands/Algolia.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Console/Commands/Algolia.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/SearchController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/SearchController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-90fd0aaa1b.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-558d46b0f4.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-c6a1bbb09e.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-c6a1bbb09e.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/component-1d70a1fb30.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component-1d70a1fb30.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/filterdata.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/filterdata.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/resources/assets/js/views/menufilter.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/menufilter.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/search/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/search/main.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/30c2c469ea6273ff37b5bab96317227704390a4e.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/3ab87baa041d4ea8fa79ae9c1bf46385aa3a9a04.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/49a0161d1a16ea4cbd830b1b39f22e605d81d6b5.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/516c69ac40c783a7b9d7b0ddd48162290d766691.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/57fd6b5fd45c5f49e45c7e02a99c91174cc7eb57.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/88031a190770980268de20a346718a58c4f1bb28.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/93fb9120fecf8b9cc3648ece828738521497406b.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/ce6ccae847aca4a4846d672b15db78e140428bd1.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/d78c76e7ae6028491948acc72970cfe1f73b9ee0.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/017b4045317b127b162a0709bd127ed988dfb1c2.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/5163d8a0e202a01de24a79711adc148c23e472c4.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/955e2f06f744f0503a5344151a7a87580204c10d.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/f5ab5608fb907264e49edadb43abea3d2c45843b.php" beforeDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -47,8 +32,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/public/search/search.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="947">
-              <caret line="49" column="50" selection-start-line="49" selection-start-column="50" selection-end-line="49" selection-end-column="50" />
+            <state relative-caret-position="216">
+              <caret line="56" column="32" selection-start-line="56" selection-start-column="32" selection-end-line="56" selection-end-column="32" />
             </state>
           </provider>
         </entry>
@@ -56,29 +41,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Models/seguridad/Usuario.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="205">
+            <state relative-caret-position="127">
               <caret line="561" column="78" selection-start-line="561" selection-start-column="78" selection-end-line="561" selection-end-column="78" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/assets/js/views/menufilter.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-2101">
-              <caret line="158" column="33" selection-start-line="158" selection-start-column="33" selection-end-line="158" selection-end-column="33" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="451">
-              <caret line="32" column="39" selection-start-line="32" selection-start-column="39" selection-end-line="32" selection-end-column="39" />
-              <folding>
-                <element signature="e#40#68#0#PHP" expanded="true" />
-              </folding>
             </state>
           </provider>
         </entry>
@@ -86,8 +50,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/app/Console/Commands/Algolia.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="188">
-              <caret line="120" column="32" selection-start-line="120" selection-start-column="19" selection-end-line="120" selection-end-column="32" />
+            <state relative-caret-position="1370">
+              <caret line="224" column="55" selection-start-line="224" selection-start-column="55" selection-end-line="224" selection-end-column="55" />
               <folding>
                 <element signature="e#38#69#0#PHP" expanded="true" />
               </folding>
@@ -98,7 +62,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/public/search/main.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-304">
+            <state relative-caret-position="105">
               <caret line="5" column="96" selection-start-line="5" selection-start-column="79" selection-end-line="5" selection-end-column="98" />
             </state>
           </provider>
@@ -107,9 +71,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/storage/logs/laravel.log">
           <provider selected="true" editor-type-id="LogFileEditorProvider">
-            <state relative-caret-position="-1418">
-              <caret line="14" column="42" lean-forward="true" selection-start-line="14" selection-start-column="42" selection-end-line="14" selection-end-column="42" />
-            </state>
+            <state relative-caret-position="-548" />
           </provider>
         </entry>
       </file>
@@ -117,10 +79,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>this.form</find>
-      <find>form</find>
-      <find>onChoi</find>
-      <find>onCh</find>
       <find>check-filter</find>
       <find>onChecked</find>
       <find>resetFields</find>
@@ -147,6 +105,10 @@
       <find>console</find>
       <find>_this</find>
       <find>$query-&gt;get()</find>
+      <find>deb</find>
+      <find>debug</find>
+      <find>cons</find>
+      <find>consol</find>
     </findStrings>
   </component>
   <component name="Git.Settings">
@@ -371,13 +333,28 @@
             <path>
               <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
               <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
-              <item name="storage" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
             </path>
             <path>
               <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
               <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
-              <item name="storage" type="9f88c78c:ScopeViewTreeModel$FileNode" />
-              <item name="logs" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="assets" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="assets" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="js" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="assets" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="js" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="views" type="9f88c78c:ScopeViewTreeModel$FileNode" />
             </path>
           </expand>
           <select />
@@ -455,20 +432,17 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="109776000" />
+    <option name="totallyTimeSpent" value="111221000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1920" height="1080" extended-state="0" />
-    <editor active="true" />
     <layout>
-      <window_info id="DB Browser" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.25292864" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.25559106" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Gulp" order="2" side_tool="true" />
       <window_info id="npm" order="3" side_tool="true" />
       <window_info id="Favorites" order="4" side_tool="true" />
-      <window_info anchor="bottom" id="DB Execution Console" />
-      <window_info anchor="bottom" id="Tail" />
+      <window_info id="DB Browser" order="5" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" weight="0.6056338" />
       <window_info anchor="bottom" id="Run" order="2" weight="0.32894737" />
@@ -480,13 +454,15 @@
       <window_info anchor="bottom" id="Version Control" order="8" weight="0.32894737" />
       <window_info anchor="bottom" id="Database Changes" order="9" />
       <window_info anchor="bottom" id="Event Log" order="10" side_tool="true" weight="0.3234649" />
-      <window_info anchor="bottom" id="Terminal" order="11" visible="true" weight="0.3279678" />
-      <window_info anchor="right" id="Git Scope" side_tool="true" />
-      <window_info anchor="right" id="SQL Formatter" />
+      <window_info active="true" anchor="bottom" id="Terminal" order="11" visible="true" weight="0.3279678" />
+      <window_info anchor="bottom" id="Tail" order="12" />
+      <window_info anchor="bottom" id="DB Execution Console" order="13" />
       <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
       <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
       <window_info anchor="right" id="Database" order="3" />
+      <window_info anchor="right" id="Git Scope" order="4" side_tool="true" />
+      <window_info anchor="right" id="SQL Formatter" order="5" />
     </layout>
     <layout-to-restore>
       <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.14376996" />
@@ -816,13 +792,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Models/seguridad/Usuario.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="205">
-          <caret line="561" column="78" selection-start-line="561" selection-start-column="78" selection-end-line="561" selection-end-column="78" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/assets/js/views/filterdata.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="179">
@@ -832,8 +801,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/public/search/search.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="947">
-          <caret line="49" column="50" selection-start-line="49" selection-start-column="50" selection-end-line="49" selection-end-column="50" />
+        <state relative-caret-position="216">
+          <caret line="56" column="32" selection-start-line="56" selection-start-column="32" selection-end-line="56" selection-end-column="32" />
         </state>
       </provider>
     </entry>
@@ -846,15 +815,15 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/public/search/main.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-304">
+        <state relative-caret-position="105">
           <caret line="5" column="96" selection-start-line="5" selection-start-column="79" selection-end-line="5" selection-end-column="98" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="451">
-          <caret line="32" column="39" selection-start-line="32" selection-start-column="39" selection-end-line="32" selection-end-column="39" />
+        <state relative-caret-position="221">
+          <caret line="36" column="23" selection-start-line="36" selection-start-column="23" selection-end-line="36" selection-end-column="23" />
           <folding>
             <element signature="e#40#68#0#PHP" expanded="true" />
           </folding>
@@ -863,22 +832,27 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/assets/js/views/menufilter.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-2101">
-          <caret line="158" column="33" selection-start-line="158" selection-start-column="33" selection-end-line="158" selection-end-column="33" />
+        <state relative-caret-position="309">
+          <caret line="33" column="14" selection-start-line="33" selection-start-column="14" selection-end-line="33" selection-end-column="14" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Models/seguridad/Usuario.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="127">
+          <caret line="561" column="78" selection-start-line="561" selection-start-column="78" selection-end-line="561" selection-end-column="78" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/storage/logs/laravel.log">
       <provider selected="true" editor-type-id="LogFileEditorProvider">
-        <state relative-caret-position="-1418">
-          <caret line="14" column="42" lean-forward="true" selection-start-line="14" selection-start-column="42" selection-end-line="14" selection-end-column="42" />
-        </state>
+        <state relative-caret-position="-548" />
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Console/Commands/Algolia.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="188">
-          <caret line="120" column="32" selection-start-line="120" selection-start-column="19" selection-end-line="120" selection-end-column="32" />
+        <state relative-caret-position="1370">
+          <caret line="224" column="55" selection-start-line="224" selection-start-column="55" selection-end-line="224" selection-end-column="55" />
           <folding>
             <element signature="e#38#69#0#PHP" expanded="true" />
           </folding>

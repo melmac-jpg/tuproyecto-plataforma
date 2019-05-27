@@ -223,14 +223,12 @@ class Algolia extends Command
 		$query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('usuario.sync_algolia', [1,3]);
-		$query->where('usuario.nickname_usuario', 'mariacle'); // debug
 		$query->distinct();
 		$mentors = $query->get();
-		Log::debug('num: ' . $mentors->count() );
 		if($mentors->count()) {
 			$this->sycn('mentor', 'mentoring.mentor', $mentors);
 			// Update state sync algolia
-			// Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
@@ -281,8 +279,7 @@ class Algolia extends Command
             switch ($post->sync_algolia) {
                 // Por Sincronizar
                 case '1':
-                   // $res = $this->index->saveObject([
-						$res = $this->testSave([
+                    $res = $this->index->saveObject([
                         'objectID' => $objectID,
                         'type' => $type,
                         'title' => trim($post->title),
@@ -308,13 +305,5 @@ class Algolia extends Command
             }
         }
     }
-
-	private function testSave(array $data)
-	{
-		Log::debug('Algolia save ' . $data['objectID']);
-		foreach ($data as $key => $value){
-			Log::debug(['key'=>$key, 'value'=>$value]);
-		}
-	}
 
 }
