@@ -16,12 +16,14 @@ app || (app = {});
 		templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
 		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
 		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
+        templateStageFilter: _.template( ($('#filtro-etapa-tpl').html() || '') ),
 		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
 		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
 		templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
 		templateEvaluationProject: _.template( ($('#evaluation-sidemenu-filter-tpl').html() || '') ),
 		events: {
-		   //
+            'change select.change-choice': 'onChoice',
+           // 'checked input[name=hasSpouse]': 'onFields',
 		},
 		parameters: {
 			section: '',
@@ -36,7 +38,8 @@ app || (app = {});
 			// extends parameters
 			if( opts !== undefined && _.isObject(opts.parameters) )
 				this.parameters = $.extend({},this.parameters, opts.parameters);
-		},
+
+        },
 
 		/*
 		* Render View Element
@@ -81,6 +84,7 @@ app || (app = {});
 
             // set the position of side navigation button collapse
             $(".button-collapse").sideNav( {edge: 'left'} );
+
 
 			return this;
 		},
@@ -131,6 +135,41 @@ app || (app = {});
 			}
 		},
 
+
+        /**
+         * change options on selects
+         */
+        onChoice: function (e) {
+
+            var $formFilter = $(e.currentTarget).closest('form');
+            $formFilter.submit();
+        },
+
+
+        // Render section identification type and number
+        fieldsShow: function (param) {
+
+            var attributes = {
+                type: '',
+                category: ''
+            };
+
+            _.extend(attributes, this.parameters.dataFilter);
+
+            var stageFilter= this.$el.find('#filtro-etapa');
+
+            $includeStageFilter = ['program','mentor'];
+
+            if( _.contains($includeStageFilter, param) ){
+
+                stageFilter.html( this.templateStageFilter(attributes) );
+
+            }else{
+                $('#filtro-etapa-section').remove();
+            }
+
+        },
+
 		/**
 		* Switch action
 		* @param action String
@@ -149,7 +188,8 @@ app || (app = {});
 						class_product: '',
 						name: '',
 						provider: '',
-						modality: ''
+						modality: '',
+                        stage:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
@@ -182,12 +222,17 @@ app || (app = {});
 				'search': function () {
 					var attributes = {
 						search: '',
-						type: ''
+						type: '',
+                        stage:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
 
+
 					_this.$el.html( _this.templateSearch(attributes) );
+                   var filterType= 	$('input[name=type]').val();
+                    _this.fieldsShow(filterType);
+
 				},
 				'convocatoria': function () {
 					var attributes = {
@@ -238,6 +283,8 @@ app || (app = {});
 					//
 				}
 			};
+
+
 
 			if (toRenderView[action]) {
 				toRenderView[action]();

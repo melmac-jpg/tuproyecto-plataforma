@@ -475,10 +475,34 @@
 										</div>
 									</li>
 									<li>
+									<% if( !_.isUndefined(pagina_web_usuario) &&  !_.isNull(pagina_web_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
+											<em class="gutter-left "><%- pagina_web_usuario %></em>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-email  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- correo_electronico_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-phone  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- telefono_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li>
 										<div id="project-tag-container" class="editable-item">
 											{{-- Render info tags --}}
 										</div>
 									</li>
+
 								</ul>
 							</div>
 

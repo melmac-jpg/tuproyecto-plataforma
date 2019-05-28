@@ -104,8 +104,8 @@ app || (app = {});
 
 			var $formFilter = $(e.currentTarget).closest('form'),
 				$check = $(e.target),
-				replaces = {};
-
+				replaces = {$check};
+			console.log();
 			replaces[ $check.attr('name') ] = $check.prop('checked');
 
 			this.filter( $formFilter, replaces);

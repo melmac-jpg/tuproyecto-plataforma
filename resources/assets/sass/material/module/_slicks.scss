@@ -236,6 +236,11 @@
 		width: 25px;
     height: 25px;
 
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			top: 83px;
+			margin-top: 0px;
+		}
+
 		&:before {
 			color: $black;
 			@extend %font-mdi;
@@ -247,6 +252,10 @@
 
 	.slick-prev {
 
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			left: 25px;
+		}
+
 		@media #{$xlarge-up} {
 			left: -35px;
 		}
@@ -257,6 +266,10 @@
 	}
 
 	.slick-next {
+
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			right: 25px;
+		}
 
 		@media #{$xlarge-up} {
 		  right: -35px;

@@ -21,6 +21,8 @@ class Convocatoria extends Model {
 
 	protected $primaryKey = 'codigo_convocatoria';
 
+	public $timestamps = false;
+
 	public static function getCallType($type) {
 		switch ($type):
 			case 'internal': return 1;

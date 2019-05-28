@@ -30,6 +30,7 @@ public/temp
 
 # User-specific stuff
 .idea
+.idea/workspace.xml
 ./idea/**/*.xml
 .idea/**/workspace.xml
 .idea/**/tasks.xml

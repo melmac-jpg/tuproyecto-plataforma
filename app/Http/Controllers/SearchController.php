@@ -8,6 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use App\RegistroSesion;
+use Log;
 
 class SearchController extends Controller
 {
@@ -28,11 +29,16 @@ class SearchController extends Controller
     {
         $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
         $index = $client->initIndex("content");
+        $numericFilters = [ '_institutions='.RegistroSesion::getInstitution() ];
+		if( $request->has('stage') && !empty($request->stage) ){
+			array_push($numericFilters, "stage=$request->stage");
+		}
+		$facetFilters = [ $request->has('type') ? "type:$request->type" : '' ];
         $answer = $index->search(($request->has('search') ? $request->search : ''), [
-            'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ],
-            'facetFilters' => [ $request->has('type') ? "type:$request->type" : '' ]
+            'numericFilters' => $numericFilters,
+            'facetFilters' =>$facetFilters
         ]);
-        
+
 		return view('public.search.main', [ 'answer' => $answer ]);
 	}
 

@@ -180,7 +180,10 @@ class ProyectoController extends Controller {
 			if(!$question instanceof Entidad) {
 	            abort(404);
 			}
-			return Response::json(Entidad::buildEntity($question));
+
+			$response =  Response::json(Entidad::buildEntity($question));
+
+			return $response;
 		}
 		abort(404);
 	}
@@ -403,7 +406,8 @@ class ProyectoController extends Controller {
             abort(404);
 		}
 		if (Request::ajax()) {
-			return Response::json(Entidad::buildEntity($user));
+			$response = Response::json(Entidad::buildEntity($user));
+			return $response;
 		}
 
 		$data = [];

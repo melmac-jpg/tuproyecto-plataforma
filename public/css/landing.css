@@ -49457,27 +49457,40 @@ ul.social-box-icons {
   font-size: 1.875rem;
   width: 25px;
   height: 25px; }
-  /* line 239, ../../resources/assets/sass/material/module/_slicks.scss */
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 231, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-tabs-programs .slick-prev, .slick-tabs-programs .slick-next {
+      top: 83px;
+      margin-top: 0px; } }
+  /* line 244, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-prev:before, .slick-tabs-programs .slick-next:before {
     color: #000000;
     font-size: 2.8125rem;
     position: absolute;
     left: -10px; }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+  /* line 253, ../../resources/assets/sass/material/module/_slicks.scss */
+  .slick-tabs-programs .slick-prev {
+    left: 25px; } }
 @media only screen and (min-width: 75.0625em) {
-  /* line 248, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 253, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-prev {
     left: -35px; } }
-/* line 254, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 263, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-prev:before {
   content: "\F141"; }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+  /* line 268, ../../resources/assets/sass/material/module/_slicks.scss */
+  .slick-tabs-programs .slick-next {
+    right: 25px; } }
 @media only screen and (min-width: 75.0625em) {
-  /* line 259, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 268, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-next {
     right: -35px; } }
-/* line 265, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 278, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-next:before {
   content: "\F142"; }
-/* line 270, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 283, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
