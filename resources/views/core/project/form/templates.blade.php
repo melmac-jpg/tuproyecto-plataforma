@@ -129,7 +129,13 @@
 				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
 			</div>
 		</div>
-
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-instagram prefix"></i>
+				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" placeholder="https://instagram.com" pattern="url" class="validate">
+				<label for="instagram_usuario" data-error="La url no es valida.">Instagram</label>
+			</div>
+		</div>
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-linkedin prefix"></i>
@@ -572,6 +578,9 @@
 		</li>
 		<li>
 			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
+		</li>
+		<li>
+			<a href="<%- instagram_usuario %>" title="Facebook" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
 		</li>
 		<li>
 			<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>

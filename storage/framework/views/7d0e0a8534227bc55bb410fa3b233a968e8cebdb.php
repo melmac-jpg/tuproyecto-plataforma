@@ -497,12 +497,16 @@
 										</div>
 									<% } %>
 									</li>
+									<li class="no-wrap">
+										<div id="project-socials-container" class="text-right" >
+											
+										</div>
+									</li>
 									<li>
 										<div id="project-tag-container" class="editable-item">
 											
 										</div>
 									</li>
-
 								</ul>
 							</div>
 
@@ -522,11 +526,6 @@
 											<span class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
 											</span>
-										</div>
-									</li>
-									<li class="no-wrap">
-										<div id="project-socials-container" class="text-right" >
-											
 										</div>
 									</li>
 								</ul>
