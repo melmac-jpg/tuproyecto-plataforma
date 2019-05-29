@@ -4334,14 +4334,12 @@ app || (app = {});
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
             'telefono_usuario': '',
-            'correo_electronico': '',
             'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
 			'facebook_usuario': null,
-            'twitter_usuario': null,
-            'linkedin_usuario': null,
-            'instagram_usuario': null,
+			'twitter_usuario': null,
+			'linkedin_usuario': null,
 			'pagina_web_usuario': null,
 			'contador_comentario': 0,
 			'contador_like': 0,
@@ -9600,14 +9598,12 @@ app || (app = {});
 		templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
 		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
 		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
-        templateStageFilter: _.template( ($('#filtro-etapa-tpl').html() || '') ),
 		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
 		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
 		templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
 		templateEvaluationProject: _.template( ($('#evaluation-sidemenu-filter-tpl').html() || '') ),
 		events: {
-            'change select.change-choice': 'onChoice',
-           // 'checked input[name=hasSpouse]': 'onFields',
+		   //
 		},
 		parameters: {
 			section: '',
@@ -9622,8 +9618,7 @@ app || (app = {});
 			// extends parameters
 			if( opts !== undefined && _.isObject(opts.parameters) )
 				this.parameters = $.extend({},this.parameters, opts.parameters);
-
-        },
+		},
 
 		/*
 		* Render View Element
@@ -9668,7 +9663,6 @@ app || (app = {});
 
             // set the position of side navigation button collapse
             $(".button-collapse").sideNav( {edge: 'left'} );
-
 
 			return this;
 		},
@@ -9719,41 +9713,6 @@ app || (app = {});
 			}
 		},
 
-
-        /**
-         * change options on selects
-         */
-        onChoice: function (e) {
-
-            var $formFilter = $(e.currentTarget).closest('form');
-            $formFilter.submit();
-        },
-
-
-        // Render section identification type and number
-        fieldsShow: function (param) {
-
-            var attributes = {
-                type: '',
-                category: ''
-            };
-
-            _.extend(attributes, this.parameters.dataFilter);
-
-            var stageFilter= this.$el.find('#filtro-etapa');
-
-            $includeStageFilter = ['program','mentor'];
-
-            if( _.contains($includeStageFilter, param) ){
-
-                stageFilter.html( this.templateStageFilter(attributes) );
-
-            }else{
-                $('#filtro-etapa-section').remove();
-            }
-
-        },
-
 		/**
 		* Switch action
 		* @param action String
@@ -9772,8 +9731,7 @@ app || (app = {});
 						class_product: '',
 						name: '',
 						provider: '',
-						modality: '',
-                        stage:''
+						modality: ''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
@@ -9806,17 +9764,12 @@ app || (app = {});
 				'search': function () {
 					var attributes = {
 						search: '',
-						type: '',
-                        stage:''
+						type: ''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
 
-
 					_this.$el.html( _this.templateSearch(attributes) );
-                   var filterType= 	$('input[name=type]').val();
-                    _this.fieldsShow(filterType);
-
 				},
 				'convocatoria': function () {
 					var attributes = {
@@ -9867,8 +9820,6 @@ app || (app = {});
 					//
 				}
 			};
-
-
 
 			if (toRenderView[action]) {
 				toRenderView[action]();
@@ -35023,7 +34974,7 @@ app || (app = {});
             if(this.model.get('state_review') !== true) {
                 this.model.changeStateReview();
             }
-
+            console.log('changeStateReview!',this.model);
         },
 
         responseServer: function (target, resp, opts) {
@@ -48031,8 +47982,8 @@ app || (app = {});
 
 			var $formFilter = $(e.currentTarget).closest('form'),
 				$check = $(e.target),
-				replaces = {$check};
-			console.log();
+				replaces = {};
+
 			replaces[ $check.attr('name') ] = $check.prop('checked');
 
 			this.filter( $formFilter, replaces);
@@ -58265,6 +58216,68 @@ var app = app || {};
                                 slidesToShow: 1,
                                 centerPadding: '0px',
                                 arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+
+                '.slick-tabs-programs': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: false,
+                    variableWidth: false,
+                    verticalSwiping: true,
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 5
+                        //  }
+                        // },
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 3,
+                                width: '1000px'
+
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '0px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: true
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: true
                             }
                         }
                         // You can unslick at a given breakpoint now by adding:
