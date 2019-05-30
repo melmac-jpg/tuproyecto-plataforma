@@ -1591,6 +1591,26 @@
 				<label><?php echo e(transtp('entities.project.stage')); ?>:</label>
 			</div>
 		</div>
+			<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="facebook">Facebook</label>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Twitter</label>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Instagram</label>
+				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Linkedin</label>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+			</div>
+		</div>
 
 		<div class="row col-equal-height align-bottom">
 			<div class="small-6 columns input-field">
