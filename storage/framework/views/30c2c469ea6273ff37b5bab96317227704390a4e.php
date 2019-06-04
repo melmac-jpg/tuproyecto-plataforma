@@ -128,7 +128,7 @@
 														<% if(registered) { %>
 															<span class="text-sm lighter-text gray-base-text"><?php echo e(transtp('programs.registered')); ?></span>
 														<% }else{ %>
-															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin"><?php echo e(transtp('programs.apply')); ?></a>
+															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" ><?php echo e(transtp('programs.apply')); ?></a>
 														<% } %>
 													<% }else{ %>
 														<span class="text-sm lighter-text gray-base-text">No puedes participar en esta convocatoria</span>
@@ -540,7 +540,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-12 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
+						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
@@ -548,12 +548,12 @@
 				<div class="mobile-12 tablet-8 medium-9 columns">
 					<div class="content-item-list content-roster-list">
 						<h5 class="title-item-list dark-text bold-header is-hovered">
-							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
+
+							<a href="<%- Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
-						<span class="text-xmd light-text thin-text">
-							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
+						<span class="text-xmd light-text thin-text">º
 								<% if( opened ) { %>
 									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
 									<% if(!permanente_convocatoria) { %>
@@ -565,52 +565,49 @@
 								<% }else{ %>
 									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
 								<% } %>
-							<% }else{ %>
-								<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "YYYY-MM-DD").format("D [<?php echo e(Lang::get('app.of')); ?>] MMMM, YYYY") %></span>
-							<% } %>
 						</span>
 
-						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
-							<div class="bottom-item-list content-bottom-item-roster">
-								<ul class="inline-list-grid align-center">
-									<li>
-										<ul class="social-box-icons text-xmd gray-base-text">
-											<li>
-												<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="<?php echo e(csrf_token()); ?>" title="Me gusta">
-													<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
-												</a>
-											</li>
-											<li><span class="vertical-separator">&bull;</span></li>
-											<li>
-												<span>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-											</li>
-											<li><span class="vertical-separator">&bull;</span></li>
-											<li>
-												<a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
-													<i class="mdi mdi-account-multiple mdi-24 vcenter is-hovered"></i>
-													<%- contador_inscritos %> participantes
-												</a>
-											</li>
-										</ul>
-									</li>
-									<li class="text-right">
-										
-										<% if(opened) { %>
-											<% if(registered) { %>
-												<span class="text-sm lighter-text gray-base-text"><?php echo e(transtp('programs.registered')); ?></span>
-											<% }else{ %>
-												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
-													<i class="mdi mdi-login icon-btn"></i>
-													<?php echo e(transtp('programs.apply')); ?>
+						<div class="bottom-item-list content-bottom-item-roster">
+							<ul class="inline-list-grid align-center">
+								<li>
+									<ul class="social-box-icons text-xmd gray-base-text">
+										<li>
+											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="<?php echo e(csrf_token()); ?>" title="Me gusta">
+												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+											</a>
+										</li>
+										<li><span class="vertical-separator">&bull;</span></li>
+										<li>
+											<span>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+										<li><span class="vertical-separator">&bull;</span></li>
+										<li>
+											<a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
+												<i class="mdi mdi-account-multiple mdi-24 vcenter is-hovered"></i>
+												<%- contador_inscritos %> participantes
+											</a>
+										</li>
+									</ul>
+								</li>
+								<li class="text-right">
+									
+									<% if(opened)
 
-												</a>
-											<% } %>
+									 { %>
+										<% if(registered) { %>
+											<span class="text-sm lighter-text gray-base-text"><?php echo e(transtp('programs.registered')); ?></span>
+										<% }else{ %>
+											<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>">
+												<i class="mdi mdi-login icon-btn"></i>
+												<?php echo e(transtp('programs.apply')); ?>
+
+											</a>
 										<% } %>
-									</li>
-								</ul>
-							</div>
-						<% } %>
+									<% } %>
+								</li>
+							</ul>
+						</div>
+
 					</div>
 				</div>
 			</div>
