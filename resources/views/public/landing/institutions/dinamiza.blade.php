@@ -7,18 +7,41 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
+        {{-- Main menu options --}}
+        @include('layout.mainmenu')
+
+
         {{-- Header --}}
 		@include('public.landing.institutions.dinamiza.header')
         
-        {{-- Main menu options --}}
-        @include('layout.mainmenu')
 
         {{-- banner video section --}}
         @include('public.landing.institutions.dinamiza.banner')
 
-		 {{-- main land  --}}
-		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+		
+        {{-- main land  --}}
+		<div id="main-land" class="main-section">
 
+            {{-- testimonial section --}}
+            @include('public.landing.institutions.dinamiza.testimonial')
+
+            {{-- video section --}}
+            @include('public.landing.institutions.dinamiza.video')
+
+            {{-- ecosistema section --}}
+            @include('public.landing.institutions.dinamiza.ecosistema')
+            
+            {{-- register section --}}
+            @include('public.landing.institutions.dinamiza.register')
+            
+            {{-- partners section --}}
+            @include('public.landing.institutions.dinamiza.partners')
+
+            {{-- contact section --}}
+            @include('public.landing.institutions.dinamiza.contact')
         </div>
+
+        {{-- footer section --}}
+        @include('public.landing.institutions.dinamiza.footer')
     </div>
 @stop

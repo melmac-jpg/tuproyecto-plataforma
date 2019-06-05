@@ -4769,12 +4769,12 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
 
-                '.slick-slider-dinamiza': {
-                    dots: true,
+                '.slick-slider-images-dinamiza': {
+                    dots: false,
                     slidesToShow: 1,
                     slidesToScroll: 1,
                     autoplay: true,
-                    autoplaySpeed: 2000,
+                    autoplaySpeed: 1000,
                     pauseOnHover: false,
                     centerMode: false,
                     infinite: true,
@@ -4788,31 +4788,6 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
-                        // {
-                        //     breakpoint: 1440,
-                        //     settings: {
-                        //         slidesToShow: 4
-                        //     }
-                        // },
-                        // {
-                        //     breakpoint: 1200,
-                        //     settings: {
-                        //         slidesToShow: 3
-                        //     }
-                        // },
-                        // {
-                        //     breakpoint: 980,
-                        //     settings: {
-                        //         slidesToShow: 2,
-                        //         centerPadding: '0px'
-                        //     }
-                        // },
-                        {
-                            breakpoint: 640,
-                            settings: {
-                                arrows: false
-                            }
-                        }
                         // You can unslick at a given breakpoint now by adding:
                         // settings: "unslick"
                         // instead of a settings object
@@ -4871,7 +4846,7 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
 
-                '.slick-carousel-activate-dinamiza': {
+                '.slick-testimonial-dinamiza': {
                     dots: true,
                     slidesToShow: 1,
                     slidesToScroll: 1,
@@ -4889,9 +4864,13 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
-                        // You can unslick at a given breakpoint now by adding:
-                        // settings: "unslick"
-                        // instead of a settings object
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                arrows: false,
+                                dots: false
+                            }
+                        }
                     ]
                 },
 
