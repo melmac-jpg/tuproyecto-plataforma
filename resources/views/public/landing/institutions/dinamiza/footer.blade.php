@@ -7,11 +7,9 @@
                         <li>
                             <a>Términos y condiciones</a>
                         </li>
-
                         <li>
                             <a>Soy una entidad</a>
                         </li>
-
                         <li>
                             <a>¿Dudas o inquietudes?</a>
                         </li>
@@ -38,7 +36,6 @@
                 </div>
             </div>
         </div>
-
         <div class="copyright-social-footer">
             <div class="row valign-middle">
                 <div class="mobile-12 tablet-6 columns mobile-text-center tablet-text-left">

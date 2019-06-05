@@ -31,7 +31,6 @@
                         <a href="https://dinamiza.cali.gov.co/calendario" class="btn"><span>Ver Eventos</span></a>
                     </div>
                 </li>
-
             </ul>
         </div>
     </div>
