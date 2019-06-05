@@ -535,7 +535,7 @@ app || (app = {});
             }
 
             this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
-            this.callModel.fetch();
+           this.callModel.fetch();
 
         },
 

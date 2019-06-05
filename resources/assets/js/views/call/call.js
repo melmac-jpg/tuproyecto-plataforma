@@ -27,6 +27,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			if( opts !== undefined && _.isObject(opts.parameters) )
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
@@ -43,8 +44,20 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBase.addClass('not-fixed');
-
 			this.$modalBaseMaterial = $('#modal-base-material');
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
 			this.configAlert = {
 				'wrapper': this.$el,
 				'closeTime': 8000,
@@ -56,6 +69,8 @@ app || (app = {});
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
 		},
 
 		/*
@@ -106,6 +121,31 @@ app || (app = {});
 
 			return this;
 		},
+
+        /**
+         * Fires before of run render function
+         */
+        beforeRender: function() {
+            //
+        },
+
+        /**
+         * Fires after of run render function
+         */
+        afterRender: function() {
+            this.ready();
+        },
+
+        /**
+         * fires libraries js and functions
+         */
+        ready: function () {
+            // trigger libraries
+            if(_.has($.fn, 'foundation')) {
+                console.log('foundation tab reflow');
+                $(document).foundation('tab', 'reflow');
+            }
+        },
 
 		/**
 		* set closing countdown
