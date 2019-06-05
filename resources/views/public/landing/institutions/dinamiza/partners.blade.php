@@ -18,7 +18,6 @@
                         @else
                             <img class="partners-slick-img" src="{{{ ($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')) }}}" alt="{{{ $partner->nombre_aliado }}}">
                         @endif
-
                     </div>
                 @endforeach
             @endif
