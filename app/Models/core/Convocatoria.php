@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
-
+use Carbon\Carbon;
 use Input, Auth, Lang, URL, DB, Request, Cache, Log, SendEmail;
 
 use TuProyecto;
@@ -178,14 +178,16 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+		$object->fecha_cierre_registro = $call->fecha_cierre_convocatoria;
 		$object->permanente_convocatoria = $call->permanente_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
 		$object->url_encuesta = $call->url_encuesta;
 
+		$object->opened =true;
+
 		// Attributes only available whit internal program
-		if($object->tipo_convocatoria == Convocatoria::getCallType('internal')) {
 			// Documents
 			$docs = $call->documentos()->where('adjunto_convocatoria.codigo_estado', '=', Estado::getState('active'))->get();
 			$documents = array();
@@ -200,7 +202,11 @@ class Convocatoria extends Model {
 			$object->documentos = $documents;
 
 			// Open program
-			$object->opened = false;
+			if(	Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
+
+
+				$object->opened = false;
+			}
 
 			// Phases
 			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->orderBy('fecha_fin_fase','asc')->get();
@@ -216,16 +222,28 @@ class Convocatoria extends Model {
 					$phases[] = $item;
 				}
 
+
+				$object->fases = $phases;
+
 				// Open program
 				if(in_array($call->codigo_estado, [Estado::getState('active')])) {
+
+					// Check registration phase close date
 					$phaseRegister = $call->fase_registro();
  					if($phaseRegister instanceof Fase) {
 						$object->fecha_cierre_registro = $phaseRegister->fecha_fin_fase;
 						$object->opened = true;
 					}
+
+					// Check Permanent
+					if( $call->permanente_convocatoria){
+						$object->opened = true;
+					}
 				}
 			}
-			$object->fases = $phases;
+
+
+
 
 			// Check register
 			$object->registered = false;
@@ -271,7 +289,6 @@ class Convocatoria extends Model {
 
 			// Secure srcparams
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
-		}
 		return $object;
 	}
 

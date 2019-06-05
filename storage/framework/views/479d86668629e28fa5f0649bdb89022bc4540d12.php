@@ -10,8 +10,6 @@
 
             <img class="slider-img xxlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xxlarge/dinamiza-banner-slide-1.jpg" alt="">
         </div>
-        
-
     </figure>
 
     <div class="slick-slider-content">
