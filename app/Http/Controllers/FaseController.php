@@ -17,10 +17,7 @@ class FaseController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('ability:admin|super-admin,view,convocatoria');
-		$this->middleware('ability:admin|super-admin,create,convocatoria', ['only' => ['create', 'store']]);
-		$this->middleware('ability:admin|super-admin,edit,convocatoria', ['only' => ['edit', 'update']]);
-		$this->middleware('ability:admin|super-admin,remove,convocatoria', ['only' => ['destroy']]);
+		$this->middleware('auth', ['except' => ['index']]);
 	}
 
 	/**
@@ -53,95 +50,6 @@ class FaseController extends Controller
 	}
 
 	/**
-	 * Show the form for creating a new resource.
-	 *
-	 * @return \Illuminate\Http\Response
-	 */
-	public function create()
-	{
-		//
-	}
-
-	/**
-	 * Store a newly created resource in storage.
-	 *
-	 * @param  \Illuminate\Http\Request  $request
-	 * @return \Illuminate\Http\Response
-	 */
-	public function store(Request $request)
-	{
-		if($request->ajax()){
-			$data = $request->all();
-			$phase_order = 1;
-
-			$phaseOrder = Fase::getMaxPhase();
-			if(isset($phaseOrder)){
-				$phase_order = $phaseOrder + 1;
-			}
-
-			$phase = new Fase;
-			if ($phase->isValid($data)) {
-				DB::beginTransaction();
-				try {
-					if($request->tipo_contenido_phase) {
-						$phase->fill($data);
-						$phase->url_fase = slugtp($request->nombre_fase, $phase->getTable(), 'url_fase');
-						$phase->codigo_estado = Estado::getState('active');
-						$phase->fase_registro = $request->fase_registro ? TRUE : FALSE;
-						$phase->fase_entidad_editable = $request->fase_entidad_editable ? TRUE : FALSE;
-						$phase->asignacion_especialidad = $request->asignacion_especialidad ? TRUE : FALSE;
-						$phase->edicion_formulario_registro = $request->edicion_formulario_registro ? TRUE : FALSE;
-						if ($request->fecha_edicion_formulario_registro) {
-							$phase->fecha_edicion_formulario_registro = $request->fecha_edicion_formulario_registro;
-						}
-						$phase->orden_fase = $phase_order;
-						$phase->save();
-
-						$adjunto = new Adjunto();
-						$adjunto->codigo_tipo_adjunto = $request->tipo_adjunto_phase;
-						$adjunto->direccion_adjunto = $request->url_adjunto_phase;
-						$adjunto->nombre_adjunto = $request->titulo_adjunto_phase;
-						$adjunto->save();
-
-						$codigo_adjunto = $adjunto->codigo_adjunto;
-						$codigo_phase = $phase->codigo_fase;
-
-						$resourcePhase = new AdjuntoFase();
-						$resourcePhase->codigo_estado = Estado::getState('active');
-						$resourcePhase->codigo_adjunto = $codigo_adjunto;
-						$resourcePhase->codigo_fase = $codigo_phase;
-						$resourcePhase->save();
-
-					} else {
-						$phase->fill($data);
-						$phase->url_fase = slugtp($request->nombre_fase, $phase->getTable(), 'url_fase');
-						$phase->codigo_estado = Estado::getState('active');
-						$phase->fase_registro = $request->fase_registro ? TRUE : FALSE;
-						$phase->fase_entidad_editable = $request->fase_entidad_editable ? TRUE : FALSE;
-						$phase->asignacion_especialidad = $request->asignacion_especialidad ? TRUE : FALSE;
-						$phase->edicion_formulario_registro = $request->edicion_formulario_registro ? TRUE : FALSE;
-						if ($request->fecha_edicion_formulario_registro) {
-							$phase->fecha_edicion_formulario_registro = $request->fecha_edicion_formulario_registro;
-						}
-						$phase->orden_fase = $phase_order;
-						$phase->save();
-					}
-
-					// Commit Transaction
-					DB::commit();
-					return response()->json(['success' => true, 'message' => 'La fase ha sido creada correctamente!!', 'codigo_fase' => $phase->codigo_fase]);
-				}catch(\Exception $e){
-					DB::rollback();
-					Log::error(sprintf('%s:%s', 'FaseController:store', $e->getMessage()));
-					return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-				}
-			}
-			return response()->json(['success' => false, 'errors' => $phase->errors]);
-		}
-		abort(404);
-	}
-
-	/**
 	 * Display the specified resource.
 	 *
 	 * @param  int  $id
@@ -162,6 +70,7 @@ class FaseController extends Controller
 	{
 		//
 	}
+
 
 	/**
 	 * Update the specified resource in storage.
@@ -185,39 +94,7 @@ class FaseController extends Controller
 				try {
 					if($request->has('change_state')){
 						$phase->codigo_estado = $request->codigo_estado == Estado::getState('active') ? Estado::getState('inactive') : Estado::getState('active');
-
 						$event = $phase->codigo_estado == Estado::getState('active') ? 'activada' : 'inactivada';
-					}else{
-						$phase->fill($data);
-						$phase->fase_registro = $request->fase_registro ? TRUE : FALSE;
-						$phase->fase_entidad_editable = $request->fase_entidad_editable ? TRUE : FALSE;
-						$phase->asignacion_especialidad = $request->asignacion_especialidad ? TRUE : FALSE;
-						$phase->edicion_formulario_registro = $request->edicion_formulario_registro ? TRUE : FALSE;
-
-						if ($request->id_resource_phase != "") {
-							Adjunto::where('codigo_adjunto', $request->id_resource_phase)
-								->update(['direccion_adjunto' => $request->url_adjunto_phase,
-									'nombre_adjunto' => $request->titulo_adjunto_phase,
-									'codigo_tipo_adjunto' => $request->tipo_adjunto_phase]);
-						} else  {
-							$adjunto = new Adjunto();
-							$adjunto->codigo_tipo_adjunto = $request->tipo_adjunto_phase;
-							$adjunto->nombre_adjunto = $request->titulo_adjunto_phase;
-							$adjunto->direccion_adjunto = $request->url_adjunto_phase;
-							$adjunto->save();
-
-							$codigo_adjunto = $adjunto->codigo_adjunto;
-							$adjuntoFase = new AdjuntoFase();
-							$adjuntoFase->codigo_estado = Estado::getState('active');
-							$adjuntoFase->codigo_adjunto = $codigo_adjunto;
-							$adjuntoFase->codigo_fase = $id;
-							$adjuntoFase->save();
-						}
-
-						if( isset($request->fecha_edicion_formulario_registro) ){
-							$phase->fecha_edicion_formulario_registro = $request->fecha_edicion_formulario_registro;
-						}
-						$event = 'editada';
 					}
 
 					$phase->save();
