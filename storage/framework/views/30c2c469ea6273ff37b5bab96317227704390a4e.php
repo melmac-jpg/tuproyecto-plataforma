@@ -230,132 +230,43 @@
 								diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 								diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 							%>
+
 							<div class="panel-detail content" id="tab-stage-<%- index %>">
+
 	                            <div class="row">
-
 		                            <div class="small-12 columns">
-
 										<div id="call-submenu-program-schedule" class="clearfix">
 											<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items" data-tab>
 												<li class="tab-title active">
 													<a href="#content-description-call" title="" class="linkto-inst-color">Descripción</a>
 												</li>
-												<li class="tab-title">
-													<a href="#content-resources-call" title="" class="linkto-inst-color">Recursos</a>
-												</li>
+												
 											</ul>
 										</div>
-
 		                            </div>
 	                            </div>
+
 								<div class="tabs-content">
-									<div class="row content active" id="content-description-call">
-										<div class="small-12 columns">
-											<div class="row">
-												<div class="tablet-12 columns">
-													<h4 class="thin-header dark-text">
-														<% if(!permanente_convocatoria) { %>
-															<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
-																<span class="gray-light-text text-lg">(etapa actual)</span>
-															<% } %>
-															<span class="dark-text">&minus;</span>
-															<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
-														<% } %>
-													</h4>
-													<div class="scroll-general-v">
-														<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
-													</div>
-												</div>
-											</div>
-										</div>
+                                    <div class="content active" id="content-description-call">
+                                        <div class="row">
+                                            <div class="tablet-12 columns">
+                                                <h4 class="thin-header dark-text">
+                                                    <% if(!permanente_convocatoria) { %>
+                                                        <% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
+                                                            <span class="gray-light-text text-lg">(etapa actual)</span>
+                                                        <% } %>
+                                                        <span class="dark-text">&minus;</span>
+                                                        <span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
+                                                    <% } %>
+                                                </h4>
+                                                <div class="scroll-general-v">
+                                                    <div class="text-md description-stage"><%= fase.descripcion_fase %></div>
+                                                </div>
+                                            </div>
+                                        </div>
 									</div>
-									<div class="row content" id="content-resources-call">
 
-										<div class="small-3 columns">
-
-											<ul id="program-phase-resources-menu-list" class="no-bullet">
-												<li>
-													<ul class="section program-phase-resources-menu-list-item" data-tab>
-														<li class="tab-title">
-															<ul class="inline-list-grid align-top">
-																<li class="has-image">
-																	<i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
-																</li>
-																<li>
-																	<a class="resources-list-anchor active">Invitación para empresarios y emprendedores</a>
-																</li>
-															</ul>
-														</li>
-													</ul>
-												</li>
-												<li>
-													<ul class="section program-phase-resources-menu-list-item" data-tab>
-														<li class="tab-title">
-															<ul class="inline-list-grid align-top">
-																<li class="has-image">
-																	<i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
-																</li>
-																<li>
-																	<a href="#1" class="resources-list-anchor">La inteligencia artificial y la transformación de las industrias</a>
-																</li>
-															</ul>
-														</li>
-													</ul>
-												</li>
-												<li>
-													<ul class="section program-phase-resources-menu-list-item" data-tab>
-														<li class="tab-title">
-															<ul class="inline-list-grid align-top">
-																<li class="has-image">
-																	<i class="mdi mdi-pen mdi-16 vcenter gutter-right resources-icon"></i>
-																</li>
-																<li>
-																	<a class="resources-list-anchor active">Emprendedores de iNNpulsa Colombia generaron expectativas de negocios por más de 2.000 millones de pesos</a>
-																</li>
-															</ul>
-														</li>
-													</ul>
-												</li>
-												<li>
-													<ul class="section program-phase-resources-menu-list-item" data-tab>
-														<li class="tab-title">
-															<ul class="inline-list-grid align-top">
-																<li class="has-image">
-																	<i class="mdi mdi-school mdi-16 vcenter gutter-right resources-icon"></i>
-																</li>
-																<li>
-																	<a class="resources-list-anchor active">Curso de E-Commerce - Google</a>
-																</li>
-															</ul>
-														</li>
-													</ul>
-												</li>
-											</ul>
-
-										</div>
-
-										<div class="small-9 columns">
-											<div class="program-phase-resources-content">
-												<ul class="inline-list-grid list-small-thumb-item">
-													<li class="has-image">
-														<i class="mdi mdi-bullhorn circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-													</li>
-													<li>
-														<span clas="light-text">Recurso tipo</span>
-														<h6 class="organizer black-text">Convocatoria</h6>
-													</li>
-												</ul>
-												<hr>
-												<p>Construimos una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: ¡Conozcámonos!, ¡Conversemos con Expertos!, ¡Conéctate con tus aliados!, ¡Levantemos Capital! Esos retos permitirán a los empresarios que hagan parte de ALDEA conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave.</p>
-
-												<a>Invitación para empresarios y emprendedores</a>
-												<hr>
-												<!--<button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
-												<button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
-												<small>* Haz finalizado esta fase</small>-->
-											</div>
-										</div>
-									</div>
+									                                  
 
 								</div>
 								<a href="#" class="close content-close">&times;</a>

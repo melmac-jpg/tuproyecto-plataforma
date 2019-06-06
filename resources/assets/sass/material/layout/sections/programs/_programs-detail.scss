@@ -366,12 +366,10 @@
 			.program-schedule-contents {
 				margin: 0;
 
-				> div {
-				  padding-top: 0;
-					z-index: 10;
-				}
-
 				.panel-detail {
+					padding-bottom: rem-calc(60);
+					z-index: 10;
+					
 					#call-submenu-program-schedule {
 				    margin-bottom: rem-calc(50);
 				  }
@@ -406,9 +404,6 @@
 				}
 
 				.content {
-					margin: 0;
-					padding: rem-calc(60 0 80);
-					@include box-shadow(0px -2px 15px rgba($black, .2));
 
 					.content-close {
 						font-size: rem-calc(30);
