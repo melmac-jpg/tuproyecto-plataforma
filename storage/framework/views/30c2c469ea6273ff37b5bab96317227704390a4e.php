@@ -296,7 +296,7 @@
 																	<i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
 																</li>
 																<li>
-																	<a class="resources-list-anchor active">La inteligencia artificial y la transformación de las industrias</a>
+																	<a href="#1" class="resources-list-anchor">La inteligencia artificial y la transformación de las industrias</a>
 																</li>
 															</ul>
 														</li>
