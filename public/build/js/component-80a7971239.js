@@ -35399,7 +35399,7 @@ module.exports = validateDOMNesting;
 }).call(this,require('_process'))
 },{"_process":46,"fbjs/lib/emptyFunction":24,"fbjs/lib/warning":39,"object-assign":45}],180:[function(require,module,exports){
 (function (process){
-/** @license React v16.8.6
+/** @license React v16.8.5
  * react-is.development.js
  *
  * Copyright (c) Facebook, Inc. and its affiliates.
@@ -35629,7 +35629,7 @@ exports.isSuspense = isSuspense;
 
 }).call(this,require('_process'))
 },{"_process":46}],181:[function(require,module,exports){
-/** @license React v16.8.6
+/** @license React v16.8.5
  * react-is.production.min.js
  *
  * Copyright (c) Facebook, Inc. and its affiliates.
