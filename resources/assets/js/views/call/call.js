@@ -133,18 +133,7 @@ app || (app = {});
          * Fires after of run render function
          */
         afterRender: function() {
-            this.ready();
-        },
 
-        /**
-         * fires libraries js and functions
-         */
-        ready: function () {
-            // trigger libraries
-            if(_.has($.fn, 'foundation')) {
-                console.log('foundation tab reflow');
-                $(document).foundation('tab', 'reflow');
-            }
         },
 
 		/**
