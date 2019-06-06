@@ -378,28 +378,56 @@
 				#program-phase-resources-menu-list {
 					> li {
 						margin-bottom: rem-calc(25);
-					}
-				}
 
-				.program-phase-resources-menu-list-item, .program-phase-resources-content {
+						.resources-icon {
+						  color: $aluminum;
+						  border-color: $aluminum;
+					  }
 
-					.tab-title {
-						> ul {
-							> li {
-								line-height: 1.2;
+						> a {
+							background-color: transparent;
+							color: $monsoon;
+						  font-size: rem-calc(14);
+							font-weight: 400;
+						  line-height: 1.2;
+							text-align: left;
+
+							&:hover {
+								text-decoration: underline;
+								color: $black;
 							}
 						}
-					}
+					}					
 
-					.resources-icon {
-						color: $aluminum;
-						border-color: $aluminum;
-					}
+					&.tabs {
+						float: none;
+						width: 100%;
+						max-width: 100%;
+						white-space: normal;
 
-					.resources-list-anchor {
-						color: $monsoon;
-						font-size: rem-calc(14);
-						line-height: 1.2;
+						.tab-title {
+							> a {
+								border-bottom: none;
+							}
+
+							&.active {
+								> a {
+									border-bottom: none;
+									color: $black;
+
+									&:hover {
+										text-decoration: none;
+										cursor: default;
+									}
+								}
+							}
+
+							&:hover {
+								> a {
+								  border-bottom: none;
+								}
+							}
+					  }
 					}
 				}
 
@@ -582,6 +610,8 @@
 
 		// sub nav styles
 		#call-submenu-nav {
+			position: relative;
+			z-index: 1;
 			background-color: $color-main-wrap-alt;
 			@include box-shadow( 0px 2px 3px $iron );
 		}

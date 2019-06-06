@@ -108,18 +108,20 @@
 												</li>
 											<% } %>
 										</ul>
+										@if(!empty($call->nombre_organizador) )
 
                                         <ul class="inline-list-grid list-small-thumb-item program-organizer-list">
                                             <li class="has-image">
                                                 <a class="mask-thumb">
-                                                    <img src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/4/82932286.jpg" />
+                                                    <img src="<%- imagen_organizador %>" />
                                                 </a>
                                             </li>
                                             <li>
                                                 <span clas="light-text">Organizado por</span>
-                                                <a class="organizer"><h6>Smart Digital</h6></a>
+                                                <a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
                                             </li>
                                         </ul>
+                                        @endif
 
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
@@ -222,9 +224,7 @@
 						</div>
 					</div>
 					<div class="program-schedule-contents tabs-content">
-						<% _.each(fases, function(fase, index) {
-						 	console.log('fase',index, ':',fase);
-						 %>
+						<% _.each(fases, function(fase, index) { %>
 							<%
 							var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
 								diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
@@ -232,7 +232,6 @@
 							%>
 
 							<div class="panel-detail content" id="tab-stage-<%- index %>">
-
 	                            <div class="row">
 		                            <div class="small-12 columns">
 										<div id="call-submenu-program-schedule" class="clearfix">
@@ -240,9 +239,9 @@
 												<li class="tab-title active">
 													<a href="#content-description-call" title="" class="linkto-inst-color">Descripción</a>
 												</li>
-												{{-- <li class="tab-title">
+												<li class="tab-title">
 													<a href="#content-resources-call" title="" class="linkto-inst-color">Recursos</a>
-												</li> --}}
+												</li>
 											</ul>
 										</div>
 		                            </div>
@@ -268,94 +267,127 @@
                                         </div>
 									</div>
 
-									{{-- <div class="content" id="content-resources-call">
+
+									<div class="content" id="content-resources-call">
                                         <div class="row">
                                             <div class="small-3 columns">
-                                                <ul id="program-phase-resources-menu-list" class="no-bullet">
-                                                    <li>
-                                                        <ul class="section program-phase-resources-menu-list-item" data-tab>
-                                                            <li class="tab-title">
-                                                                <ul class="inline-list-grid align-top">
-                                                                    <li class="has-image">
-                                                                        <i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a class="resources-list-anchor active">Invitación para empresarios y emprendedores</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
+                                                <ul id="program-phase-resources-menu-list" class="tabs vertical" data-tab>
+                                                
+                                                    <li class="tab-title active">
+                                                        <a href="#panel-1">
+                                                            <ul class="inline-list-grid align-top">
+                                                                <li class="has-image">
+                                                                    <i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
+                                                                </li>
+                                                                <li>
+                                                                    Invitación para empresarios y emprendedores
+                                                                </li>
+                                                            </ul> 
+                                                        </a>
                                                     </li>
-                                                    <li>
-                                                        <ul class="section program-phase-resources-menu-list-item" data-tab>
-                                                            <li class="tab-title">
-                                                                <ul class="inline-list-grid align-top">
-                                                                    <li class="has-image">
-                                                                        <i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a class="resources-list-anchor active">La inteligencia artificial y la transformación de las industrias</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
+
+                                                    <li class="tab-title">
+                                                        <a href="#panel-2">  
+                                                            <ul class="inline-list-grid align-top">
+                                                                <li class="has-image">
+                                                                    <i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
+                                                                </li>
+                                                                <li>
+                                                                    La inteligencia artificial y la transformación de las industrias
+                                                                </li>
+                                                            </ul>  
+                                                        </a>
                                                     </li>
-                                                    <li>
-                                                        <ul class="section program-phase-resources-menu-list-item" data-tab>
-                                                            <li class="tab-title">
-                                                                <ul class="inline-list-grid align-top">
-                                                                    <li class="has-image">
-                                                                        <i class="mdi mdi-pen mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a class="resources-list-anchor active">Emprendedores de iNNpulsa Colombia generaron expectativas de negocios por más de 2.000 millones de pesos</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
+                                                   <li class="tab-title">
+                                                        <a href="#panel-3">
+                                                            <ul class="inline-list-grid align-top">
+                                                                <li class="has-image">
+                                                                    <i class="mdi mdi-pen mdi-16 vcenter gutter-right resources-icon"></i>
+                                                                </li>
+                                                                <li>
+                                                                    Emprendedores de iNNpulsa Colombia generaron expectativas de negocios por más de 2.000 millones de pesos
+                                                                </li>
+                                                            </ul>   
+                                                        </a>
                                                     </li>
-                                                    <li>
-                                                        <ul class="section program-phase-resources-menu-list-item" data-tab>
-                                                            <li class="tab-title">
-                                                                <ul class="inline-list-grid align-top">
-                                                                    <li class="has-image">
-                                                                        <i class="mdi mdi-school mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a class="resources-list-anchor active">Curso de E-Commerce - Google</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
+
+                                                    <li class="tab-title">
+                                                        <a href="#panel-4">
+                                                            <ul class="inline-list-grid align-top">
+                                                                <li class="has-image">
+                                                                    <i class="mdi mdi-school mdi-16 vcenter gutter-right resources-icon"></i>
+                                                                </li>
+                                                                <li>
+                                                                    Curso de E-Commerce - Google
+                                                                </li>
+                                                            </ul>  
+                                                        </a>
                                                     </li>
                                                 </ul>
-
                                             </div>
-
                                             <div class="small-9 columns">
-                                                <div class="program-phase-resources-content">
-                                                    <ul class="inline-list-grid list-small-thumb-item">
-                                                        <li class="has-image">
-                                                            <i class="mdi mdi-bullhorn circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-                                                        </li>
-                                                        <li>
-                                                            <span clas="light-text">Recurso tipo</span>
-                                                            <h6 class="organizer black-text">Convocatoria</h6>
-                                                        </li>
-                                                    </ul>
-                                                    <hr>
-                                                    <p>Construimos una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: ¡Conozcámonos!, ¡Conversemos con Expertos!, ¡Conéctate con tus aliados!, ¡Levantemos Capital! Esos retos permitirán a los empresarios que hagan parte de ALDEA conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave.</p>
-
-                                                    <a>Invitación para empresarios y emprendedores</a>
-                                                    <hr>
-                                                    <!--<button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
-                                                    <button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
-                                                    <small>* Haz finalizado esta fase</small>-->
+                                                <div class="program-phase-resources-content tabs-content">
+                                                    <div class="content active" id="panel-1">
+                                                        <ul class="inline-list-grid list-small-thumb-item">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-bullhorn circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <span clas="light-text">Recurso tipo</span>
+                                                                <h6 class="organizer black-text">Convocatoria</h6>
+                                                            </li>
+                                                        </ul>
+                                                        <hr>
+                                                        <p>Construimos una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: ¡Conozcámonos!, ¡Conversemos con Expertos!, ¡Conéctate con tus aliados!, ¡Levantemos Capital! Esos retos permitirán a los empresarios que hagan parte de ALDEA conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave.</p>
+                                                        <a>Invitación para empresarios y emprendedores</a>
+                                                        <hr>
+                                                        <!--<button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
+                                                        <button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
+                                                        <small>* Haz finalizado esta fase</small>-->
+                                                    </div>
+                                                    <div class="content" id="panel-2">
+                                                        <ul class="inline-list-grid list-small-thumb-item">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-calendar circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <span clas="light-text">Recurso tipo</span>
+                                                                <h6 class="organizer black-text">Evento</h6>
+                                                            </li>
+                                                        </ul>
+                                                        <hr>
+                                                        <p>Descripción</p>
+                                                    </div>
+                                                    <div class="content" id="panel-3">
+                                                        <ul class="inline-list-grid list-small-thumb-item">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-pen circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <span clas="light-text">Recurso tipo</span>
+                                                                <h6 class="organizer black-text">Artículo</h6>
+                                                            </li>
+                                                        </ul>
+                                                        <hr>
+                                                        <p>Descripción</p>
+                                                    </div>
+                                                    <div class="content" id="panel-4">
+                                                        <ul class="inline-list-grid list-small-thumb-item">
+                                                            <li class="has-image">
+                                                                <i class="mdi mdi-school circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+                                                            </li>
+                                                            <li>
+                                                                <span clas="light-text">Recurso tipo</span>
+                                                                <h6 class="organizer black-text">Curso</h6>
+                                                            </li>
+                                                        </ul>
+                                                        <hr>
+                                                        <p>Descripción</p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div> --}}                                  
-
+                                    </div>                                  
 								</div>
 								<a href="#" class="close content-close">&times;</a>
 							</div>
@@ -365,7 +397,7 @@
 
 			</div>
 
-			<hr class="no-margin">
+
 
 			{{-- submenu navigation program --}}
 			<div id="call-submenu-nav">
@@ -546,7 +578,7 @@
 						</h5>
 						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
-						<span class="text-xmd light-text thin-text">º
+						<span class="text-xmd light-text thin-text">
 								<% if( opened ) { %>
 									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
 									<% if(!permanente_convocatoria) { %>
