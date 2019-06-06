@@ -229,12 +229,8 @@
 								diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 							%>
 							<div class="panel-detail" id="tab-stage-<%- index %>">
-
 	                            <div class="row">
-
 		                            <div class="small-12 columns">
-
-
 										<div id="call-submenu-program-schedule" class="clearfix">
 											<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items" data-tab>
 												<li class="tab-title active">
@@ -245,14 +241,10 @@
 												</li>
 											</ul>
 										</div>
-
 		                            </div>
 	                            </div>
-
 	                            <div class="row">
-
 		                            <div class="small-3 columns">
-
                                         <ul id="program-phase-resources-menu-list" class="no-bullet">
                                             <li>
 			                                    <ul class="section program-phase-resources-menu-list-item" data-tab>
@@ -310,10 +302,8 @@
 			                                        </li>			                                
 			                                    </ul>
                                             </li>
-                                        </ul>
-                                        
+                                        </ul> 
                                     </div>
-                                    
                                     <div class="small-9 columns">
                                         <div class="program-phase-resources-content">
                                             <ul class="inline-list-grid list-small-thumb-item">
