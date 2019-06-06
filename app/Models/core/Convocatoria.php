@@ -98,10 +98,15 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario');
+		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple',
+			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario',
+			'organizador.nombre_usuario as nombre_organizador', 'organizador.imagen_usuario as imagen_organizador',
+			'organizador.nickname_usuario as url_organizador'
+		);
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -184,6 +189,10 @@ class Convocatoria extends Model {
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
 		$object->url_encuesta = $call->url_encuesta;
+
+		$object->nombre_organizador =  $call->nombre_organizador;
+		$object->imagen_organizador = $call->imagen_organizador;
+		$object->url_organizador = $call->url_organizador;
 
 		$object->opened =true;
 

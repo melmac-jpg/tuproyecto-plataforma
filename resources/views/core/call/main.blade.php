@@ -108,18 +108,20 @@
 												</li>
 											<% } %>
 										</ul>
+										@if(!empty($call->nombre_organizador) )
 
                                         <ul class="inline-list-grid list-small-thumb-item program-organizer-list">
                                             <li class="has-image">
                                                 <a class="mask-thumb">
-                                                    <img src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/4/82932286.jpg" />
+                                                    <img src="<%- imagen_organizador %>" />
                                                 </a>
                                             </li>
                                             <li>
                                                 <span clas="light-text">Organizado por</span>
-                                                <a class="organizer"><h6>Smart Digital</h6></a>
+                                                <a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
                                             </li>
                                         </ul>
+                                        @endif
 
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
@@ -222,9 +224,7 @@
 						</div>
 					</div>
 					<div class="program-schedule-contents tabs-content">
-						<% _.each(fases, function(fase, index) {
-						 	console.log('fase',index, ':',fase);
-						 %>
+						<% _.each(fases, function(fase, index) { %>
 							<%
 							var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
 								diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
@@ -546,7 +546,7 @@
 						</h5>
 						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
-						<span class="text-xmd light-text thin-text">º
+						<span class="text-xmd light-text thin-text">
 								<% if( opened ) { %>
 									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
 									<% if(!permanente_convocatoria) { %>

@@ -4497,7 +4497,10 @@ app || (app = {});
             'srcparams': '',
             'userentitys': [],
             'type_user': 0,
-            'url_encuesta': ''
+            'url_encuesta': '',
+            'url_organizador': '',
+            'nombre_organizador' : '',
+            'imagen_organizador' : ''
         },
 
         /**
