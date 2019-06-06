@@ -19,7 +19,6 @@
 
 				.dinamiza-contact-title {
 					font-weight: 400;
-					font-family: 'AkzidenzGroteskBQ-BdCnd';
 					margin-bottom: rem-calc(25);
 					padding-bottom: rem-calc(25);
 					position: relative;
@@ -31,7 +30,7 @@
 					}
 
 					&:after {
-						background-color: $dinamiza-yellow-color;
+						background-color: $dinamiza-dark-blue-color;
 		        content: "";
 		        display: block;
 		        height: 2px;
