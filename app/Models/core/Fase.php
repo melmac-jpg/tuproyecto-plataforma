@@ -55,6 +55,27 @@ class Fase extends Model {
         });
     }
 
+	public static function getResourceOfPhase($convocatoria, $fase) {
+		$query = Fase::query();
+		$query->join('core.adjunto_fase', 'adjunto_fase.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'adjunto_fase.codigo_adjunto');
+		$query->where('fase.codigo_convocatoria', '=', $convocatoria);
+		$query->where('fase.codigo_fase', '=', $fase);
+		$data = $query->get();
+		$totalRecord = $data->count();
+
+		if ($totalRecord > 0) {
+			$obj =  new \stdClass();
+			$obj->codigo_adjunto = $data[0]->codigo_adjunto;
+			$obj->codigo_tipo_adjunto = $data[0]->codigo_tipo_adjunto;
+			$obj->direccion_adjunto = $data[0]->direccion_adjunto;
+			$obj->nombre_adjunto = $data[0]->nombre_adjunto;
+			return $obj;
+		} else {
+			return null;
+		}
+	}
+
     /**
      * Defining Relations
     */
