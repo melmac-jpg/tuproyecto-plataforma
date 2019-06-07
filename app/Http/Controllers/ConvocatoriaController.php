@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Auth, Input;
+use View, Response, App, Auth, Input;
 
 use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
 
@@ -29,10 +29,10 @@ class ConvocatoriaController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
-			return Response::json(Convocatoria::getCalls());
+		if($request->ajax()){
+			return response()->json(Convocatoria::getCalls( $request->all() ));
 		}
 		return View::make('core/call/main');
 	}
@@ -137,15 +137,15 @@ class ConvocatoriaController extends Controller {
 	 * @param  String  $call
 	 * @return Response
 	 */
-	public function showUrl($program)
+	public function showUrl(Request $request, $program)
 	{
 		$program = Convocatoria::getCall($program);
 		if(!$program instanceof Convocatoria) {
         	abort(404);
 		}
 
-		if (Request::ajax()) {
-			return Response::json(Convocatoria::buildCall($program));
+		if ($request->ajax()) {
+			return response()->json(Convocatoria::buildCall($program));
 		}
 		return View::make('core/call/main', ['call' => $program]);
 	}
@@ -155,9 +155,9 @@ class ConvocatoriaController extends Controller {
      *
      * @return \Illuminate\Http\Response
      */
-    public function validApply()
+    public function validApply(Request $request)
     {
-    	if(Request::ajax()) {
+    	if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams(Input::get('codigo_convocatoria'));
 			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
