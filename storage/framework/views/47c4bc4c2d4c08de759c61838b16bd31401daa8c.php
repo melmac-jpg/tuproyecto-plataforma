@@ -579,6 +579,30 @@
 					<div class="content-data-list content-programs-list">
 						<div class="text-lg gray-dark-text thin-text"><?php echo transtp('programs.wmessage'); ?></div>
 						<?php echo $__env->make('public.noresults', ['message' => 'No hay ningún resultado'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+						<%
+							var routePath = {
+								'browse': 'convocatoria.index',
+								'myProducts': 'marketplace.tab',
+								'myFavorites': 'marketplace.tab'
+							}
+							var parameters = dataFilterDisplay;
+						%>
+						<ul class="settings-section-browse">
+							<li class="has-image no-wrap">
+								<ul class="views-filter-nav inline-list-grid no-spacing show-for-tablet-up">
+									<li class="<%- dataFilterDisplay.v == 'list' ? 'active' : '' %>">
+										<a href="<%- Route.route(routePath[tab], _.extend({}, parameters, {'v': 'list'}) ) %>" title="Ver en lista">
+											<i class="mdi mdi-format-list-bulleted"></i>
+										</a>
+									</li>
+									<li class="<%- dataFilterDisplay.v == 'grid' ? 'active' : '' %>">
+										<a href="<%- Route.route('convocatoria.index', _.extend({}, parameters, {'v': 'grid'}) ) %>" title="Ver en grilla">
+											<i class="mdi mdi-view-grid"></i>
+										</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
 						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs adaptive-images">
 							<!-- Render call list -->
 						</ul>
