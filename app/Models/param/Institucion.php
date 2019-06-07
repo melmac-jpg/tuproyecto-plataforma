@@ -94,6 +94,7 @@ class Institucion extends Model {
 		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
 		    case 'creame': return 64;
+			case 'dinamiza': return 69;
 			default: return 'Not institution identified';
 		endswitch;
     }

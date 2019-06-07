@@ -8614,7 +8614,7 @@ module.exports={
         "_type": "numeric"
       },
       "khmr": {
-        "_digits": "០១២៣៤៥៦៧៨៩",
+        "_digits": "០១២��៤៥៦៧៨៩",
         "_type": "numeric"
       },
       "knda": {
