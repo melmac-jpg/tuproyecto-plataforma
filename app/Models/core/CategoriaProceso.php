@@ -3,7 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Cache;
+use Cache, DB;
 
 class CategoriaProceso extends Model
 {
@@ -15,9 +15,9 @@ class CategoriaProceso extends Model
 	public $timestamps = false;
 
 
-	public static function getCategories()
+	public static function getCategoriesProcess()
 	{
-		$cache = sprintf('_%s_%s', 'category_project', RegistroSesion::getInstitution());
+		$cache = sprintf('_%s_%s', 'category_program', RegistroSesion::getInstitution());
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
 		}
@@ -36,4 +36,17 @@ class CategoriaProceso extends Model
 		});
 	}
 
+	public static function getCategories() {
+		if (Cache::has('_categories_list')) {
+			return Cache::get('_categories_list');
+		}
+		return Cache::rememberForever('_categories_list', function() {
+			$query = CategoriaProceso::query();
+			$query->select( 'categoria_proceso.nombre_categoria_proceso', 'categoria_proceso.codigo_categoria_proceso');
+			$query->join('core.categoria_proceso_insti', 'categoria_proceso_insti.codigo_categoria_proceso', '=', 'categoria_proceso.codigo_categoria_proceso');
+			$query->where('categoria_proceso_insti.codigo_institucion', '=', RegistroSesion::getInstitution());
+			$query->where('categoria_proceso_insti.codigo_estado', '=', Estado::getState('active'));
+			return $query->pluck('categoria_proceso.nombre_categoria_proceso', 'categoria_proceso.codigo_categoria_proceso')->toArray();
+		});
+	}
 }

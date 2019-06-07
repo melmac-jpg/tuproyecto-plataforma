@@ -72372,7 +72372,8 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
   background-color: transparent;
   overflow: hidden;
-  margin-top: -60px; }
+  margin-top: -60px;
+  position: relative; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
@@ -72381,40 +72382,59 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
       margin-top: -3.125rem; }
-      /* line 14, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .section-title {
         font-size: 2rem; } }
   @media only screen and (min-width: 40.0625em) {
-    /* line 24, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
-    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .section-title {
-      border-left: 1px solid #4980ea; } }
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
+      margin-bottom: -20px;
+      padding-bottom: 100px; }
+      /* line 28, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .section-title {
+        border-left: 1px solid #4980ea; }
+      /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial:before {
+        position: absolute;
+        bottom: -37px;
+        right: -14px;
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/testimonial/testimonial-bg.svg");
+        width: 1000px;
+        height: auto; } }
   @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
-      margin-top: -150px; } }
+      margin-top: -150px; }
+      /* line 45, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .block-text {
+        font-size: 1.125rem;
+        color: #777777; } }
   @media only screen and (min-width: 1440px) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial {
       margin-top: 0; }
-      /* line 37, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 54, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .section-title {
-        font-size: 2.75rem; } }
-  /* line 43, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+        font-size: 2.75rem; }
+      /* line 58, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .block-text {
+        font-size: 1.125rem; } }
+  /* line 63, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .testimonial-person {
     width: 100%; }
-  /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+  /* line 67, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .quote-title {
     color: #4980ea;
     font-weight: 400; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 47, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 67, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .quote-title {
         font-size: 1.3125rem; } }
-  /* line 56, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+  /* line 76, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza {
     padding-bottom: 1.5625rem;
     position: relative; }
-    /* line 60, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+    /* line 80, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-prev, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-next {
       border-top: 1px solid #999999;
       bottom: -7px;
@@ -72430,56 +72450,56 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -moz-border-radius: 6px;
       -webkit-border-radius: 6px;
       border-radius: 6px; }
-      /* line 73, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 93, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-prev:hover, #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-next:hover {
         border-top-color: #999999; }
-    /* line 78, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+    /* line 98, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-prev {
       right: 1.125rem;
       left: auto;
       border-left: 1px solid #999999;
       transform: rotate(-45deg); }
-      /* line 84, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 104, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-prev:hover {
         border-left-color: #4980ea;
         border-top-color: #4980ea; }
-      /* line 89, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 109, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-prev:before {
         content: ''; }
-    /* line 94, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+    /* line 114, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-next {
       right: 0;
       border-right: 1px solid #999999;
       transform: rotate(45deg); }
-      /* line 99, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 119, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-next:hover {
         border-right-color: #4980ea;
         border-top-color: #4980ea; }
-      /* line 104, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 124, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-next:before {
         content: ''; }
-    /* line 109, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+    /* line 129, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-dots {
       bottom: 0;
       text-align: right;
       right: 65px;
       width: auto; }
-      /* line 115, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+      /* line 135, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-dots li {
         width: 8px;
         height: 8px;
         margin: 0 0.4375rem; }
-        /* line 120, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+        /* line 140, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-dots li button {
           border-radius: 3px;
           background-color: rgba(153, 153, 153, 0.3);
           width: 12px;
           height: 12px;
           transform: rotate(-45deg); }
-          /* line 127, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+          /* line 147, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
           #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-dots li button:before {
             content: none; }
-        /* line 133, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
+        /* line 153, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-testimonial.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-testimonial .slick-testimonial-dinamiza .slick-dots li.slick-active button {
           background-color: #4980ea;
           border: 0; }
@@ -72514,11 +72534,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
     padding: 3.75rem 0;
     height: 950px; }
-    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    @media only screen and (min-width: 0em) and (max-width: 30em) {
       /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
         padding: 1.875rem 0;
         height: 350px; } }
+    @media only screen and (max-width: 40em) {
+      /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
+        height: 500px; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
       /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
@@ -72527,12 +72551,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
       /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
-        height: 750px; } }
+        height: 800px; } }
     @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
       /* line 30, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container {
-        height: 850px; } }
-    /* line 53, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
+        height: 950px; } }
+    /* line 56, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-video.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-video .video-container .flex-video {
       margin: 1.25rem; }
 
@@ -72586,8 +72610,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 63, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-ecosistema .ecosistema-list .ecosistema-list-item > p {
     font-size: 1rem;
-    line-height: 1.7; }
-  /* line 68, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
+    line-height: 1.7;
+    color: #777777; }
+  /* line 69, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-ecosistema .ecosistema-list .ecosistema-list-item .btn {
     background-image: linear-gradient(to top, #e2204a 0%, #f9c900 100%);
     -moz-border-radius: 30px;
@@ -72602,10 +72627,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     position: relative;
     width: 200px;
     z-index: 2; }
-    /* line 81, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
+    /* line 82, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-ecosistema .ecosistema-list .ecosistema-list-item .btn:hover {
       color: #fff; }
-    /* line 85, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
+    /* line 86, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-ecosistema .ecosistema-list .ecosistema-list-item .btn > span {
       align-items: center;
       background: #FFFFFF;
@@ -72618,7 +72643,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       transition: background .5s ease;
       width: 100%;
       font-weight: 400; }
-  /* line 99, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
+  /* line 100, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-ecosistema.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-ecosistema .ecosistema-list .ecosistema-list-item .btn:hover span {
     background: transparent; }
 
@@ -72669,9 +72694,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             display: inline-block;
             width: 240px; } }
     @media only screen and (min-width: 40.0625em) {
-      /* line 51, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-register.scss */
-      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-register .content ul > li:last-child {
-        float: right; } }
+      /* line 49, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-register.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-register .content h4 {
+        margin-bottom: 0;
+        text-align: right;
+        padding-right: 1.25rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-partners.scss */
 #wrapper-land.wrapper-dinamiza #main-land #dinamiza-partners {
@@ -72713,18 +72740,25 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   background-color: #444444; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
   #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
-    padding: 3.75rem 0;
+    padding: 3.75rem 2.5rem;
     display: inline-block; }
     @media only screen and (min-width: 75.0625em) {
       /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
-        padding: 9.375rem 0; } }
+        padding: 5rem 3.75rem; } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
       /* line 7, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content {
         padding-left: 0.9375rem;
         padding-right: 0.9375rem; } }
     /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+    #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .contact-item {
+      margin-bottom: 0.625rem; }
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .contact-item .has-image > i {
+        line-height: 1.3;
+        color: #777777; }
+    /* line 31, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title {
       font-weight: 400;
       margin-bottom: 1.5625rem;
@@ -72732,11 +72766,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       position: relative;
       text-align: left; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 20, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+        /* line 31, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title {
           text-align: center;
           font-size: 1.3125rem; } }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      /* line 43, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
       #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title:after {
         background-color: #4980ea;
         content: "";
@@ -72746,20 +72780,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         width: 50px;
         bottom: 0; }
         @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-          /* line 32, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+          /* line 43, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
           #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-title:after {
             left: 50%;
             margin-left: -25px; } }
-    /* line 48, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+    /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
     #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
       margin-bottom: 0.25rem;
-      text-align: left; }
-      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 48, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+      text-align: left;
+      font-size: 0.875rem; }
+      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+        /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
           font-size: 0.8125rem; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 48, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
+        /* line 59, ../../resources/assets/sass/landing/layout/sections/dinamiza/_dinamiza-contact.scss */
         #wrapper-land.wrapper-dinamiza #main-land #dinamiza-contact .contact-box .contact-box-content .dinamiza-contact-subtext {
           text-align: center; } }
 

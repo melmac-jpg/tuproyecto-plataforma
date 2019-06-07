@@ -283,5 +283,11 @@ return [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
         ]
-    ]
+    ],
+
+	'calls' => [
+		'category' => 'Categoría',
+		'stage' => 'Etapa',
+		'Entity' => 'Entidad'
+	]
 ];

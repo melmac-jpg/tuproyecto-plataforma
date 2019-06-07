@@ -31,10 +31,13 @@
 			padding: rem-calc(60 0);
 			height: 950px;
 
-			@media #{$mobile-only}, #{$small-only} {
+			@media #{$mobile-only} {
 				padding: rem-calc(30 0);
-
 				height: 350px;
+			}
+
+			@media #{$small-only} {
+				height: 500px;
 			}
 
 			@media #{$tablet-only} {
@@ -43,11 +46,11 @@
 			}
 
 			@media #{$medium-only}, #{$large-only} {
-				height: 750px;
+				height: 800px;
 			}
 
 			@media #{$large-only}, #{$xlarge-only} {
-				height: 850px;
+				height: 950px;
 			}
 
 			.flex-video {

@@ -3,6 +3,7 @@
 		background-color: transparent;
 		overflow: hidden;
 		margin-top: -60px;
+		position: relative;
 
 		@media #{$mobile-only} {
 			margin-top: rem-calc(-80);
@@ -21,14 +22,30 @@
 		}
 
 		@media #{$tablet-up} {
+			margin-bottom: -20px;
+			padding-bottom: 100px;
+
 			.section-title {
 				border-left: 1px solid $dinamiza-dark-blue-color;
 			}
+
+			&:before {
+        position: absolute;
+        bottom: -37px;
+        right: -14px;
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/testimonial/testimonial-bg.svg");
+        width: 1000px;
+        height: auto;
+		  }
 		}
 
 		@media #{$large-only}, #{$xlarge-only} {
 			margin-top: -150px;
 
+			.block-text {
+				font-size: rem-calc(18);
+				color: $monsoon;
+			}
 		}
 
 		@media only screen and (min-width: 1440px) {
@@ -37,8 +54,11 @@
 			.section-title {
 				font-size: rem-calc(44);
 			}
-		}
 
+			.block-text {
+				font-size: rem-calc(18);
+			}
+		}
 
 		.testimonial-person {
 			width: 100%;

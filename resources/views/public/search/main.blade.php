@@ -69,7 +69,7 @@
 				<select id="category_program" name="category_program" class="change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.category') }}" placeholder="{{ transtp('entities.project.placeholder.category') }}" >
 					<option value="">Todos</option>
 
-					@foreach( App\CategoriaProceso::getCategories() as $category)
+					@foreach( App\CategoriaProceso::getCategoriesProcess() as $category)
 
 						<option value="{{ $category->key }}" <%- typeof(category_program) !== 'undefined' && category_program == '{{ $category->key }}' ? 'selected': ''%>  >{{ $category->value}}</option>
 					@endforeach
