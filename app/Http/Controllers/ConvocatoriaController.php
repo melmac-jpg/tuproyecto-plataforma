@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Auth, Input;
+use View, Response, App, Auth, Input;
 
 use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
 
@@ -29,10 +29,10 @@ class ConvocatoriaController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
-			return Response::json(Convocatoria::getCalls());
+		if($request->ajax()){
+			return response()->json(Convocatoria::getCalls( $request->all() ));
 		}
 		return View::make('core/call/main');
 	}

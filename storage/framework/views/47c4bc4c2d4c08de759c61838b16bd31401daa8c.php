@@ -397,7 +397,33 @@
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
 			<div class="row">
-				<div class="small-12 columns">
+				<div class="small-12 tablet-12 medium-3 columns">
+					<?php echo Form::open(array('route' => null, 'id' => 'form-calls-filter')); ?>
+
+						<div class="panel-content with-title radius-tablet-up call-filters show-for-tablet-up">
+							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+								<span class="left">Filtros</span>
+									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+							</h6>
+							<div class="section-call-filter">
+								<div class="">
+									<?php echo Form::select("categories",['' => ''] + App\CategoriaProceso::getCategories(),null, ['class'=>'browser-default choice-select-deselect choice-filter-call', 'id'=>'filter-calls-categoy', 'data-placeholder' => 'Categorías'] ); ?>
+
+								</div>
+								<div class="">
+									<?php echo Form::select("stages",['' => ''] + App\EtapaProyecto::getStagesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-calls', 'id'=>'filter-calls-stage', 'data-placeholder' => 'Etapa'] ); ?>
+
+								</div>
+								<div class="">
+									<?php echo Form::select("entity",['' => ''] + App\Entidad::getNameOfEntities(),null, ['class'=>'browser-default choice-select-deselect choice-filter-calls', 'id'=>'filter-calls-entity', 'data-placeholder' => 'Entidad'] ); ?>
+
+								</div>
+							</div>
+						</div>
+					<?php echo Form::close(); ?>
+
+				</div>
+				<div class="small-9 columns">
 					<div class="content-data-list content-programs-list">
 						<div class="text-lg gray-dark-text thin-text"><?php echo transtp('programs.wmessage'); ?></div>
 						<?php echo $__env->make('public.noresults', ['message' => 'No hay ningún resultado'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

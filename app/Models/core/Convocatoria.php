@@ -109,7 +109,7 @@ class Convocatoria extends Model {
 		return $query->first();
 	}
 
-	public static function getCalls()
+	public static function getCalls(array $filters = [])
 	{
 		$calls = array();
 		$query = Convocatoria::query();
@@ -137,6 +137,38 @@ class Convocatoria extends Model {
 			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', Input::get('category'));
 		}
 
+		if (isset($filters['categories']) && !empty($filters['categories']) && empty($filters['stages']) && empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+		}
+
+		if (isset($filters['stages']) && !empty($filters['stages']) && empty($filters['categories']) && empty($filters['entity'])) {
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+		}
+
+		if (isset($filters['entity']) && !empty($filters['entity']) && empty($filters['stages']) && empty($filters['categories'])) {
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['stages']) && !empty($filters['stages'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['stages']) && !empty($filters['stages']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['stages']) && !empty($filters['stages']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
 		// Get total posts
 		$total_entries = $query->get()->count();
 
