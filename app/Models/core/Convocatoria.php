@@ -98,10 +98,15 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario');
+		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple',
+			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario',
+			'organizador.nombre_usuario as nombre_organizador', 'organizador.imagen_usuario as imagen_organizador',
+			'organizador.nickname_usuario as url_organizador'
+		);
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -111,7 +116,7 @@ class Convocatoria extends Model {
 		return $query->first();
 	}
 
-	public static function getCalls()
+	public static function getCalls(array $filters = [])
 	{
 		$calls = array();
 		$query = Convocatoria::query();
@@ -139,6 +144,38 @@ class Convocatoria extends Model {
 			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', Input::get('category'));
 		}
 
+		if (isset($filters['categories']) && !empty($filters['categories']) && empty($filters['stages']) && empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+		}
+
+		if (isset($filters['stages']) && !empty($filters['stages']) && empty($filters['categories']) && empty($filters['entity'])) {
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+		}
+
+		if (isset($filters['entity']) && !empty($filters['entity']) && empty($filters['stages']) && empty($filters['categories'])) {
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['stages']) && !empty($filters['stages'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['stages']) && !empty($filters['stages']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
+
+		if (isset($filters['categories']) && !empty($filters['categories']) && isset($filters['stages']) && !empty($filters['stages']) && isset($filters['entity']) && !empty($filters['entity'])) {
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+			$query->where('convocatoria.seg_codigo_usuario', '=', $filters['entity']);
+		}
 		// Get total posts
 		$total_entries = $query->get()->count();
 
@@ -184,6 +221,10 @@ class Convocatoria extends Model {
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
 		$object->url_encuesta = $call->url_encuesta;
+
+		$object->nombre_organizador =  $call->nombre_organizador;
+		$object->imagen_organizador = $call->imagen_organizador;
+		$object->url_organizador = $call->url_organizador;
 
 		$object->opened =true;
 

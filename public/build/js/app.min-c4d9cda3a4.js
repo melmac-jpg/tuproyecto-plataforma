@@ -4497,7 +4497,10 @@ app || (app = {});
             'srcparams': '',
             'userentitys': [],
             'type_user': 0,
-            'url_encuesta': ''
+            'url_encuesta': '',
+            'url_organizador': '',
+            'nombre_organizador' : '',
+            'imagen_organizador' : ''
         },
 
         /**
@@ -23928,7 +23931,7 @@ app || (app = {});
         el: '#calls-content',
         template: _.template( ($('#list-call-tpl').html() || '') ),
         events: {
-            //
+            'change #form-calls-filter': 'onChangeFilterCall'
         },
         parameters: {
             dataFilter: {}
@@ -23973,6 +23976,7 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#browse-list-call');
             this.$noResults = this.$('.no-results-filter');
+            this.$formFilterCall = this.$('#form-calls-filter');
 
             this.$blockFiltersMenu = $('.wrapper-side-nav');
 
@@ -24015,6 +24019,15 @@ app || (app = {});
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
+
+        onChangeFilterCall: function(e) {
+            e.preventDefault();
+
+            var dataFilter =  window.Misc.formToJson( this.$formFilterCall );
+            this.getFirstData(dataFilter, null);
+        },
+
+
 
         /**
         * Render view comment by model
