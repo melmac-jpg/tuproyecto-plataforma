@@ -38,12 +38,12 @@ class Algolia extends Command
      */
     public function handle()
     {
-        $this->indexBlog();
-        $this->indexForum();
-        $this->indexCourse();
-		$this->indexProduct();
-		$this->indexEvent();
-		$this->indexMentor();
+//        $this->indexBlog();
+//        $this->indexForum();
+//        $this->indexCourse();
+//		$this->indexProduct();
+//		$this->indexEvent();
+//		$this->indexMentor();
 		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
@@ -244,6 +244,7 @@ class Algolia extends Command
 			DB::raw('convocatoria.url_convocatoria as url'),
 			DB::raw('convocatoria.codigo_etapa_proyecto as stage'),
 			DB::raw('categoria_proceso.url_categoria_proceso  as url_category'),
+			DB::raw('categoria_proceso.codigo_categoria_proceso  as category_program'),
 			DB::raw('convocatoria_institucion.contador_like as likes'),
 			DB::raw('convocatoria_institucion.contador_comentario as comments'),
 			DB::raw('convocatoria.contador_inscritos as participants'),
@@ -291,6 +292,7 @@ class Algolia extends Command
                         'comments' => $post->comments ?? 0,
                         'participants' => $post->participants ?? 0,
                         'stage' => $post->stage ?? '',
+						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
                         '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                         '_categories' => $post->categorias ? $post->categorias : '',

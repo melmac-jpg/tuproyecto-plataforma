@@ -1,6 +1,6 @@
 {{-- dinamiza partners --}}
 @if(isset($partners) && count($partners) > 0)
-<section id="dinamiza-partners" class="block-vpadding-both section-land" data-stellar-background-ratio="0.5">
+<section id="dinamiza-partners" class="block-vpadding-top section-land" data-stellar-background-ratio="0.5">
     <div class="partners-container">
         <div class="row">
             <div class="small-12 columns">

@@ -5,16 +5,27 @@
 			background-color: $tuatara;
 
 			.contact-box-content {
-				padding: rem-calc(60 0);
+				padding: rem-calc(60 40);
 				display: inline-block;
 
 				@media #{$xlarge-up} {
-					padding: rem-calc(150 0);
+					padding: rem-calc(80 60);
 				}
 
 				@media #{$tablet-only} {
 					padding-left: rem-calc(15);
 					padding-right: rem-calc(15);
+				}
+
+				.contact-item {
+					.has-image {
+						> i {
+							line-height: 1.3;
+							color: $monsoon;
+						}
+					}
+
+					margin-bottom: rem-calc(10);
 				}
 
 				.dinamiza-contact-title {
@@ -48,8 +59,9 @@
 				.dinamiza-contact-subtext {
 					margin-bottom: rem-calc(4);
 					text-align: left;
+					font-size: rem-calc(14);
 
-					@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+					@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 						font-size: rem-calc(13);
 					}
 

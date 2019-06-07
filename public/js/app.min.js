@@ -9604,6 +9604,7 @@ app || (app = {});
 		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
 		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         templateStageFilter: _.template( ($('#filtro-etapa-tpl').html() || '') ),
+        templateCategoryFilter: _.template( ($('#filtro-categoria-tpl').html() || '') ),
 		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
 		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
 		templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
@@ -9744,8 +9745,13 @@ app || (app = {});
             _.extend(attributes, this.parameters.dataFilter);
 
             var stageFilter= this.$el.find('#filtro-etapa');
+            var categoryFilter= this.$el.find('#filtro-categoria');
 
+            // render stage sub filter on this selected options
             $includeStageFilter = ['program','mentor'];
+
+            // render category sub filter on this selected options
+            $includeCategoryFilter = ['program'];
 
             if( _.contains($includeStageFilter, param) ){
 
@@ -9753,6 +9759,14 @@ app || (app = {});
 
             }else{
                 $('#filtro-etapa-section').remove();
+            }
+
+            if( _.contains($includeCategoryFilter, param) ){
+
+               categoryFilter.html( this.templateCategoryFilter(attributes) );
+
+            }else{
+                $('#filtro-category-section').remove();
             }
 
         },
@@ -23931,7 +23945,7 @@ app || (app = {});
         el: '#calls-content',
         template: _.template( ($('#list-call-tpl').html() || '') ),
         events: {
-            //
+            'change #form-calls-filter': 'onChangeFilterCall'
         },
         parameters: {
             dataFilter: {}
@@ -23976,6 +23990,7 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#browse-list-call');
             this.$noResults = this.$('.no-results-filter');
+            this.$formFilterCall = this.$('#form-calls-filter');
 
             this.$blockFiltersMenu = $('.wrapper-side-nav');
 
@@ -24018,6 +24033,15 @@ app || (app = {});
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
+
+        onChangeFilterCall: function(e) {
+            e.preventDefault();
+
+            var dataFilter =  window.Misc.formToJson( this.$formFilterCall );
+            this.getFirstData(dataFilter, null);
+        },
+
+
 
         /**
         * Render view comment by model
