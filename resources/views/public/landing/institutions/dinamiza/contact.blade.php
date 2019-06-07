@@ -5,15 +5,44 @@
             <div class="contact-box">
                 <div class="contact-box-content">
                     <h3 class="dinamiza-contact-title white-text">Contáctanos</h3>
-                    <p class="dinamiza-contact-subtext white-text">Centro Administrativo Municipal (CAM)</p>
-                    <p class="dinamiza-contact-subtext white-text">Colombia, Cali Avenida 2 Norte #10 - 70.</p>
-                    <p class="dinamiza-contact-subtext white-text">Tel: 57 (2) 887 9020</p>
-                    <p class="dinamiza-contact-subtext white-text">dinamiza@cali.gov.co</p>
+                    <p class="dinamiza-contact-subtext white-text"></p>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-flag-variant mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">Colombia, Cali</li>
+                    </ul>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-map-marker mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">Centro Administrativo Municipal (CAM), Avenida 2 Norte #10 - 70.</li>
+                    </ul>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-phone mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">57 (2) 887 9020</li>
+                    </ul>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-map-marker mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">Secretaría de Desarrollo Económico, Calle 12 # 1-12, tercer piso</li>
+                    </ul>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-phone mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">57 (2) 8800212</li>
+                    </ul>
+
+                    <ul class="inline-list-grid align-top contact-item">
+                        <li class="has-image"><i class="mdi mdi-email mdi-16 gutter-right show-for-tablet-up"></i></li>
+                        <li class="dinamiza-contact-subtext white-text">dinamiza@cali.gov.co</li>
+                    </ul>
+
                 </div>
             </div>
         </div>
         <div class="small-12 tablet-8 columns">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5635.459349127814!2d-76.53588349373437!3d3.454178699663198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x9a2d9d56832df282!2sCentro+Administrativo+Municipal+-+CAM!5e0!3m2!1ses!2sco!4v1542214040973" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+            <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1K4zCtpKr4OjrV-VGJMtHpjwmSMq-3uW5" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
         </div>
+        
     </div>
 </section>
