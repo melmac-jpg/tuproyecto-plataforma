@@ -124,6 +124,7 @@ class Convocatoria extends Model {
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+		$query->leftJoin('core.categoria_proceso_insti', 'categoria_proceso_insti.codigo_cat_proceso_insti', '=', 'convocatoria_institucion.codigo_cat_proceso_insti');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
@@ -145,7 +146,7 @@ class Convocatoria extends Model {
 		}
 
 		if (isset($filters['categories']) && !empty($filters['categories']) && empty($filters['stages']) && empty($filters['entity'])) {
-			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', '=', $filters['categories']);
+			$query->where('categoria_proceso_insti.codigo_categoria_proceso', '=', $filters['categories']);
 		}
 
 		if (isset($filters['stages']) && !empty($filters['stages']) && empty($filters['categories']) && empty($filters['entity'])) {

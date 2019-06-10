@@ -236,14 +236,11 @@ class CompraController extends Controller
 				abort(403);
 			}
 
-			Log::debug(['codigo compra'=>$codigo_compra]);
-
 			$purchase = Compra::getPurchase($codigo_compra);
 			if(!$purchase instanceof Compra) {
 				abort(404);
 			}
 
-			Log::debug(['purchase'=>$purchase]);
 			$response = Compra::buildProductUser($purchase);
 			if($request->has('type')) {
 
