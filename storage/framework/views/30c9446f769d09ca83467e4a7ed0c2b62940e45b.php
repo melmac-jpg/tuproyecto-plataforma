@@ -22,7 +22,7 @@
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products"><?php echo e(Lang::choice('product.product', 0)); ?></label>
+					<label for="type-products"><?php echo e(transtp('search.typeProducts')); ?></label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
@@ -37,6 +37,8 @@
 					<label for="type-programs"><?php echo e(Lang::choice('program.program', 0)); ?></label>
 				</li>
 				<li id="filtro-etapa">
+				</li>
+				<li id="filtro-categoria">
 				</li>
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">
@@ -59,6 +61,24 @@
 			</div>
 		</div>
 	</script>
-<?php $__env->stopSection(); ?>
+
+	
+	<script type="text/template" id="filtro-categoria-tpl">
+		<div class="row" id="filtro-categoria-section">
+			<div class="small-12 columns input-field">
+				<select id="category_program" name="category_program" class="change-choice" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.category')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.category')); ?>" >
+					<option value="">Todos</option>
+
+					<?php $__currentLoopData = App\CategoriaProceso::getCategoriesProcess(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+
+						<option value="<?php echo e($category->key); ?>" <%- typeof(category_program) !== 'undefined' && category_program == '<?php echo e($category->key); ?>' ? 'selected': ''%>  ><?php echo e($category->value); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label for="category_program"><?php echo e(transtp('entities.project.category')); ?>:</label>
+			</div>
+		</div>
+	</script>
+	<?php $__env->stopSection(); ?>
+
 
 <?php echo $__env->make('public.search.search', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
