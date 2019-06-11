@@ -289,5 +289,9 @@ return [
 		'category' => 'Categoría',
 		'stage' => 'Etapa',
 		'Entity' => 'Entidad'
+	],
+
+	'search' => [
+		'typeProducts' => 'Productos'
 	]
 ];

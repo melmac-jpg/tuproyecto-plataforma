@@ -109,7 +109,6 @@
 											<% } %>
 										</ul>
 
-
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
 												<li class="has-image">
