@@ -23677,6 +23677,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
+			console.log(attributes);
 
 			// Initialize attributes
 			this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
