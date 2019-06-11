@@ -17,7 +17,7 @@ app || (app = {});
             'change #form-calls-filter': 'onChangeFilterCall'
         },
         parameters: {
-            dataFilter: {}
+            dataFilter: {},
         },
 
         /**
@@ -53,7 +53,9 @@ app || (app = {});
 
             var attributes = {},
                 _this = this;
-
+            attributes.tab = "browse";
+            attributes['dataFilterDisplay'] = {v: 'list'};
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             // initialize reference
