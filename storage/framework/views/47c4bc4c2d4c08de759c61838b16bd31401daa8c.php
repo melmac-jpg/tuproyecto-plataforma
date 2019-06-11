@@ -108,20 +108,21 @@
 												</li>
 											<% } %>
 										</ul>
-										<?php if(!empty($call->nombre_organizador) ): ?>
 
-                                        <ul class="inline-list-grid list-small-thumb-item program-organizer-list">
-                                            <li class="has-image">
-                                                <a class="mask-thumb">
-                                                    <img src="<%- imagen_organizador %>" />
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <span clas="light-text">Organizado por</span>
-                                                <a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
-                                            </li>
-                                        </ul>
-                                        <?php endif; ?>
+
+										<% if( nombre_organizador ) { %>
+											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
+												<li class="has-image">
+													<a class="mask-thumb">
+														<img src="<%- imagen_organizador %>" />
+													</a>
+												</li>
+												<li>
+													<span clas="light-text">Organizado por</span>
+													<a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
+												</li>
+											</ul>
+                                        <% } %>
 
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
