@@ -10,9 +10,10 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CallPhasesListView = Backbone.View.extend({
+        el:'content-resources-call',
         template: _.template( ($('#item-phases-tpl').html() || '') ),
         events: {
-            //'change .dd': 'onGetNestable'
+            //
         },
         parameters: {
             dataFilter: {}
@@ -22,7 +23,7 @@ app || (app = {});
          * Constructor Method
          */
         initialize : function(opts) {
-
+            console.log('Intitialize callphaselist!');
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
@@ -80,6 +81,26 @@ app || (app = {});
          * @param Object phase Model instance
          */
         addPhase: function (phase) {
+
+            var view = new app.CallPhasesItemView({
+                model: phase,
+                parameters: _.extend(this.parameters, {
+                    template: 'templatePhases',
+                    data: {
+                        action: false
+                    }
+                })
+            });
+
+            this.$wrapperPhases.find('ol').append( view.render().el );
+
+        },
+
+        /**
+         * Render view comment by model
+         * @param Object phase Model instance
+         */
+        addPhaseResource: function (phaseResource) {
 
             var view = new app.CallPhasesItemView({
                 model: phase,

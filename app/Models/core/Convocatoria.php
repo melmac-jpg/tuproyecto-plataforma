@@ -260,6 +260,19 @@ class Convocatoria extends Model {
 					$item->resumen_fase = $phase->resumen_fase;
 					$item->fecha_inicio_fase = $phase->fecha_inicio_fase;
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
+
+					$resources =[];
+					$resourcesList =  $phase::getResourceOfPhase($call->codigo_convocatoria, $phase->codigo_fase);
+
+					Log::debug(['fase resource'=>$resourcesList]);
+
+					if( !is_null($resourcesList) && count((array) $resourcesList) > 0) {
+						foreach ($resourcesList as $resource) {
+
+							$resources[] = $resource;
+						}
+					}
+					$item->resources = $resources;
 					$phases[] = $item;
 				}
 

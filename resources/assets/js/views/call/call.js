@@ -13,6 +13,7 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
+        templatePhaseResource:_.template( ($('#resources-call-list-tpl').html() || '') ),
 		templateCountdown: _.template( ($('#-').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
@@ -86,6 +87,11 @@ app || (app = {});
 			this.$modalLogin = $('#modal-login');
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
+
+			//this.wrapperPhaseResource = this.$('#content-resources-call');
+
+
+            //this.wrapperPhaseResource.html(this.templatePhaseResource());
 
 			 // Redefine id attribute model
 			if( this.model.changed.codigo_convocatoria !== undefined ) {
