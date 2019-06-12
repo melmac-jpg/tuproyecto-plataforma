@@ -347,7 +347,7 @@
                 7:'mdi mdi-file-image',
                 8: 'mdi mdi-link-variant'
             },
-            
+
             docAttached: {
                 'image': 5,
                 'curriculum': 10

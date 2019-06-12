@@ -388,7 +388,7 @@
                 7:'mdi mdi-file-image',
                 8: 'mdi mdi-link-variant'
             },
-            
+
             docAttached: {
                 'image': 5,
                 'curriculum': 10
@@ -23611,7 +23611,6 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templatePhaseResource:_.template( ($('#resources-call-list-tpl').html() || '') ),
 		templateCountdown: _.template( ($('#-').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
@@ -23685,11 +23684,6 @@ app || (app = {});
 			this.$modalLogin = $('#modal-login');
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
-
-			//this.wrapperPhaseResource = this.$('#content-resources-call');
-
-
-            //this.wrapperPhaseResource.html(this.templatePhaseResource());
 
 			 // Redefine id attribute model
 			if( this.model.changed.codigo_convocatoria !== undefined ) {
@@ -23954,7 +23948,7 @@ app || (app = {});
             'change #form-calls-filter': 'onChangeFilterCall'
         },
         parameters: {
-            dataFilter: {}
+            dataFilter: {},
         },
 
         /**
@@ -23990,7 +23984,9 @@ app || (app = {});
 
             var attributes = {},
                 _this = this;
-
+            attributes.tab = "browse";
+            attributes['dataFilterDisplay'] = {v: 'list'};
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             // initialize reference
