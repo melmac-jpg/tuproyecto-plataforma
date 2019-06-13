@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="165f6af1-53a9-4cc9-a268-5f88414a1533" name="Default Changelist" comment="" />
+    <list default="true" id="feb283cd-5fd2-43e0-8c2d-2b05291221f5" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-5cd225a99e.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component-d5774d90d9.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/assets/config/config.json" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/config/config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/public/calendar/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/calendar/main.blade.php" afterDir="false" />
+    </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -16,12 +32,51 @@
     </execution>
   </component>
   <component name="FileEditorManager">
-    <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/app/Models/param/Institucion.php">
+    <leaf>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/UsuarioEventoController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-105">
-              <caret line="24" column="47" lean-forward="true" selection-start-line="24" selection-start-column="47" selection-end-line="24" selection-end-column="47" />
+            <state relative-caret-position="399">
+              <caret line="41" column="70" selection-start-line="41" selection-start-column="42" selection-end-line="41" selection-end-column="70" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/routes/web.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="398">
+              <caret line="318" column="47" selection-start-line="318" selection-start-column="31" selection-end-line="318" selection-end-column="47" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EventoController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="620">
+              <caret line="191" column="38" selection-start-line="191" selection-start-column="38" selection-end-line="191" selection-end-column="38" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/views/public/calendar/main.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="264">
+              <caret line="396" column="44" selection-start-line="396" selection-start-column="44" selection-end-line="396" selection-end-column="44" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AcuerdoController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="441">
+              <caret line="44" column="47" selection-start-line="44" selection-start-column="8" selection-end-line="44" selection-end-column="47" />
             </state>
           </provider>
         </entry>
@@ -30,10 +85,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>socialize</find>
-      <find>Request</find>
-      <find>filtros</find>
-      <find>call list</find>
       <find>google</find>
       <find>marketplace</find>
       <find>side menu filter</find>
@@ -60,6 +111,10 @@
       <find>programs</find>
       <find>terms</find>
       <find>Términos</find>
+      <find>login</find>
+      <find>calendario</find>
+      <find>Asistir</find>
+      <find>button-participate-event</find>
     </findStrings>
     <dirStrings>
       <dir>$PROJECT_DIR$/resources/lang/es</dir>
@@ -89,13 +144,10 @@
         <option value="$PROJECT_DIR$/app/Models/core/RegistroConvocatoria.php" />
         <option value="$PROJECT_DIR$/resources/views/emails/program/notification.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/CalendarioController.php" />
-        <option value="$PROJECT_DIR$/resources/views/public/calendar/main.blade.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/routers/routes.js" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/calendar/eventlist.js" />
         <option value="$PROJECT_DIR$/app/Models/core/CategoriaProceso.php" />
         <option value="$PROJECT_DIR$/app/Models/core/Entidad.php" />
-        <option value="$PROJECT_DIR$/app/Http/Controllers/EventoController.php" />
-        <option value="$PROJECT_DIR$/resources/assets/config/config.json" />
         <option value="$PROJECT_DIR$/config/app.php" />
         <option value="$PROJECT_DIR$/composer.json" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/ConvocatoriaController.php" />
@@ -111,6 +163,10 @@
         <option value="$PROJECT_DIR$/resources/lang/es/tuproyecto.php" />
         <option value="$PROJECT_DIR$/resources/views/core/call/main.blade.php" />
         <option value="$PROJECT_DIR$/resources/lang/es/dinamiza.php" />
+        <option value="$PROJECT_DIR$/resources/assets/config/config.json" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/EventoController.php" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/UsuarioEventoController.php" />
+        <option value="$PROJECT_DIR$/resources/views/public/calendar/main.blade.php" />
       </list>
     </option>
   </component>
@@ -238,6 +294,48 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
+      <pane id="ProjectPane">
+        <subPane>
+          <expand>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="app" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
+              <item name="public" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
+              <item name="public" type="462c0819:PsiDirectoryNode" />
+              <item name="calendar" type="462c0819:PsiDirectoryNode" />
+            </path>
+          </expand>
+          <select />
+        </subPane>
+      </pane>
       <pane id="Scope">
         <subPane subId="Scope 'Project Files'; set:Project Files; class com.intellij.psi.search.scope.ProjectFilesScope">
           <expand>
@@ -255,35 +353,6 @@
               <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
               <item name="storage" type="9f88c78c:ScopeViewTreeModel$FileNode" />
               <item name="logs" type="9f88c78c:ScopeViewTreeModel$FileNode" />
-            </path>
-          </expand>
-          <select />
-        </subPane>
-      </pane>
-      <pane id="ProjectPane">
-        <subPane>
-          <expand>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Models" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Models" type="462c0819:PsiDirectoryNode" />
-              <item name="param" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
@@ -368,12 +437,13 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="99054000" />
+    <option name="totallyTimeSpent" value="102364000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="67" y="25" width="1853" height="1055" extended-state="6" />
+    <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.19811843" />
+      <window_info content_ui="combo" id="Project" order="0" weight="0.24958494" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Gulp" order="2" side_tool="true" />
       <window_info id="npm" order="3" side_tool="true" />
@@ -442,27 +512,6 @@
     </option>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/app/Models/core/RegistroConvocatoria.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="567">
-          <caret line="27" column="97" selection-start-line="27" selection-start-column="97" selection-end-line="27" selection-end-column="97" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/menufilter.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="302">
-          <caret line="31" column="14" selection-start-line="31" selection-start-column="10" selection-end-line="31" selection-end-column="14" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/emails/program/notification.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="231">
-          <caret line="11" selection-start-line="11" selection-end-line="11" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/assets/js/views/filterdata.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="231">
@@ -481,13 +530,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="652">
           <caret line="45" column="36" selection-start-line="45" selection-start-column="36" selection-end-line="45" selection-end-column="36" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/public/calendar/main.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1029">
-          <caret line="52" selection-start-line="52" selection-end-line="52" />
         </state>
       </provider>
     </entry>
@@ -584,23 +626,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="3843">
           <caret line="183" column="8" selection-start-line="183" selection-start-column="8" selection-end-line="183" selection-end-column="8" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/config/config.json">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1302">
-          <caret line="62" selection-start-line="62" selection-end-line="62" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EventoController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="3465">
-          <caret line="165" column="46" selection-start-line="165" selection-start-column="43" selection-end-line="165" selection-end-column="46" />
-          <folding>
-            <element signature="e#40#68#0#PHP" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -715,13 +740,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/routes/web.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="314">
-          <caret line="449" column="43" selection-start-line="449" selection-start-column="27" selection-end-line="449" selection-end-column="43" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="693">
@@ -794,6 +812,58 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-105">
           <caret line="24" column="47" lean-forward="true" selection-start-line="24" selection-start-column="47" selection-end-line="24" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/config/config.json">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1281">
+          <caret line="61" column="1" selection-start-line="61" selection-start-column="1" selection-end-line="61" selection-end-column="1" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoTemaController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1883">
+          <caret line="12" column="6" selection-start-line="12" selection-start-column="6" selection-end-line="12" selection-end-column="6" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AcuerdoController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="441">
+          <caret line="44" column="47" selection-start-line="44" selection-start-column="8" selection-end-line="44" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/routes/web.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="398">
+          <caret line="318" column="47" selection-start-line="318" selection-start-column="31" selection-end-line="318" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EventoController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="620">
+          <caret line="191" column="38" selection-start-line="191" selection-start-column="38" selection-end-line="191" selection-end-column="38" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/UsuarioEventoController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="399">
+          <caret line="41" column="70" selection-start-line="41" selection-start-column="42" selection-end-line="41" selection-end-column="70" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/public/calendar/main.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="264">
+          <caret line="396" column="44" selection-start-line="396" selection-start-column="44" selection-end-line="396" selection-end-column="44" />
         </state>
       </provider>
     </entry>
