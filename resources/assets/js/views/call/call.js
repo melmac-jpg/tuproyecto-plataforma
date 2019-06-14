@@ -18,7 +18,8 @@ app || (app = {});
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
-			'click .show-participants-program': 'onShowParticipantsProgram'
+			'click .show-participants-program': 'onShowParticipantsProgram',
+            'submit #phase-resource-finalize-form':'onFinalizePhaseResource'
 		},
 		parameters: {
 			oldView: null
@@ -292,6 +293,17 @@ app || (app = {});
 			}
 
 		},
+
+        /**
+         * show user likes
+         */
+        onFinalizePhaseResource: function (e) {
+
+             e.preventDefault();
+
+            console.log('End phase Resource!');
+            console.log(this.model.toJSON() );
+        },
 
 		/**
 		* reference to views

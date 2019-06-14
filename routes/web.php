@@ -253,6 +253,10 @@ Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 {
 	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
+	Route::group(['prefix' => 'fase', 'as' => 'fase.'], function()
+	{
+		Route::resource('adjunto', 'AdjuntoFaseUsuarioController', ['only' => ['index', 'store', 'update']]);
+	});
 	Route::resource('fase', 'FaseController', ['only' => ['index', 'update']]);
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
 	Route::get('{convocatoria}', ['as' => 'convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);

@@ -14,8 +14,8 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#item-call-list-tpl').html() || '') ),
         events: {
-           'click .show-user-likes': 'onShowUserLikes',
-           'click .show-participants-program-list': 'onShowParticipantsProgram'
+            'click .show-user-likes': 'onShowUserLikes',
+            'click .show-participants-program-list': 'onShowParticipantsProgram'
         },
 
         /**
@@ -121,7 +121,8 @@ app || (app = {});
             this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
             this.$modalBase.foundation('reveal','open');
-        }
+        },
+
     });
 
 })(jQuery, this, this.document);
