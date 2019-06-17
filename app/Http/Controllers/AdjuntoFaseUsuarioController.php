@@ -43,11 +43,11 @@ class AdjuntoFaseUsuarioController extends Controller
 	public function store(Request $request)
 	{
 
-
+		if (Request::ajax()) {
 		$data = Input::all();
 
-		dd($data);
-		$codigo_adjunto_fase = $data['codigo_adjunto_fase'];
+		$codigo_adjunto_fase =  isset($data['codigo_adjunto_fase']) ?  (int) $data['codigo_adjunto_fase'] : '';
+
 
 		if (!$codigo_adjunto_fase || !is_numeric($codigo_adjunto_fase)) {
 
@@ -56,6 +56,8 @@ class AdjuntoFaseUsuarioController extends Controller
 		}
 
 		$codigo_usuario_institucion = Auth::user()->institucion->codigo_usuario_institucion;
+
+
 		if (!$codigo_usuario_institucion || !is_numeric($codigo_usuario_institucion)) {
 			Log::error("el codigo usuario institucion no es válido");
 			abort(403);
@@ -66,7 +68,6 @@ class AdjuntoFaseUsuarioController extends Controller
 			Log::error("No se encuentra al usuario institucion");
 			abort(404);
 		}
-
 
 		DB::beginTransaction();
 		try {
@@ -79,14 +80,15 @@ class AdjuntoFaseUsuarioController extends Controller
 			$attachedPhaseUser->fecha_adjunto_fase_usuario = date('Y-m-d H:i:s');
 			$attachedPhaseUser->save();
 
-			// Prepare response
-			$response = ['success' => true];
 
 
 			// Commit Transaction
 			DB::commit();
-			dd($response);
 
+			// Prepare response
+			$response = ['success' => true, 'attached_phase_user'=> $attachedPhaseUser];
+
+			return Response::json($response);
 		} catch (\Exception $e) {
 			DB::rollback();
 			Log::error(sprintf('%s:%s', 'AdjuntoFaseUsuarioController:store', $e->getMessage()));
@@ -94,6 +96,9 @@ class AdjuntoFaseUsuarioController extends Controller
 		}
 
 		return Response::json(['success' => false, 'errors' => $attachedUser->errors]);
+
+		}
+		abort(400,'bad request');
 
 	}
 }
