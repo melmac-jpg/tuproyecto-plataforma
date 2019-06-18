@@ -37,7 +37,7 @@ class SearchController extends Controller
 		if( $request->has('category_program') && !empty($request->category_program) ){
 			array_push($numericFilters, "category_program=$request->category_program");
 		}
-		Log::debug(['facetfilters'=>$facetFilters, 'numericFilters'=> $numericFilters]);
+
         $answer = $index->search(($request->has('search') ? $request->search : ''), [
             'numericFilters' => $numericFilters,
             'facetFilters' =>$facetFilters

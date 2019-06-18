@@ -22,7 +22,7 @@
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products"><?php echo e(Lang::choice('product.product', 0)); ?></label>
+					<label for="type-products"><?php echo e(transtp('search.typeProducts')); ?></label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
