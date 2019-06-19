@@ -108,20 +108,20 @@
 												</li>
 											<% } %>
 										</ul>
-										<?php if(!empty($call->nombre_organizador) ): ?>
 
-                                        <ul class="inline-list-grid list-small-thumb-item program-organizer-list">
-                                            <li class="has-image">
-                                                <a class="mask-thumb">
-                                                    <img src="<%- imagen_organizador %>" />
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <span clas="light-text">Organizado por</span>
-                                                <a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
-                                            </li>
-                                        </ul>
-                                        <?php endif; ?>
+										<% if( nombre_organizador ) { %>
+											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
+												<li class="has-image">
+													<a class="mask-thumb">
+														<img src="<%- imagen_organizador %>" />
+													</a>
+												</li>
+												<li>
+													<span clas="light-text">Organizado por</span>
+													<a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':url_organizador}) )  %>" class="organizer"><h6><%- nombre_organizador %></h6></a>
+												</li>
+											</ul>
+                                        <% } %>
 
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
@@ -239,9 +239,12 @@
 												<li class="tab-title active">
 													<a href="#content-description-call" title="" class="linkto-inst-color">Descripción</a>
 												</li>
-												<li class="tab-title">
-													<a href="#content-resources-call" title="" class="linkto-inst-color">Recursos</a>
-												</li>
+												<% if( fase.resources.length ) { %>
+                                                 	<li class="tab-title">
+														<a href="#content-resources-call-<%-index+1%>" title="" class="linkto-inst-color">Recursos</a>
+													</li>
+                                                <% } %>
+
 											</ul>
 										</div>
 		                            </div>
@@ -266,128 +269,70 @@
                                             </div>
                                         </div>
 									</div>
+									<div class="content" id="content-resources-call-<%-index+1%>">
+										<div class="row">
+											<div class="small-3 columns">
+												<ul id="program-phase-resources-menu-list" class="tabs vertical" data-tab>
+													<% _.each(fase.resources, function(resource, indexResource) { %>
+														<li class="tab-title <%- indexResource === 0 ? 'active' : '' %>">
+														<a href="#panel-<%-indexResource +1%>">
+															<ul class="inline-list-grid align-top">
+																<li class="has-image">
+																	<i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
+																</li>
+																<li>
+																	<%- resource.nombre_adjunto%>
+																</li>
+															</ul>
+														</a>
+													</li>
+													<% }); %>
+												</ul>
+											</div>
+											<div class="small-9 columns">
+												<div class="program-phase-resources-content tabs-content">
+
+													<% _.each(fase.resources, function(resource, indexResource) { %>
+														<% //console.log('resource',index, '-',indexResource,'->', resource) %>
+
+														<div class="content <%- indexResource === 0 ? 'active' : ''%>" id="panel-<%-indexResource +1%>">
+															<ul class="inline-list-grid list-small-thumb-item">
+																<li class="has-image">
+																	<i class="<%- resource.icono_tipo_recurso_fase ? resource.icono_tipo_recurso_fase : 'mdi mdi-link-variant' %> circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
+																</li>
+																<li>
+																	<span clas="light-text">Recurso tipo</span>
+																	<h6 class="organizer black-text"><%- resource.nombre_tipo_recurso_fase ? resource.nombre_tipo_recurso_fase : 'Link'%></h6>
+																</li>
+															</ul>
+															<hr>
+															<p><%- resource.descripcion_adjunto_fase  %></p>
+																<a href="<%- resource.direccion_adjunto %>" target="_blank"><%- resource.nombre_adjunto%></a>
+															<hr>
+
+															<?php echo Form::open(['url'=>route('convocatoria.fase.adjunto.store'), 'method'=>'POST', 'class'=>'phase-resource-finalize-form'
+															]); ?>
+
+															<% if(resource.recurso_fase_completada ) { %>
+															<button class="button small radius btn-lowerc" type="button" disabled><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
+															<small>* Has finalizado esta fase</small>
+															<% }else { %>
+																<input type="hidden" name='codigo_adjunto_fase' value="<%- resource.codigo_adjunto_fase %>">
+																<button class="button small inst-secondary-outline is-hovered radius btn-lowerc phase-resource-finalize-btn" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
+															<% } %>
+															<?php echo Form::close(); ?>
 
 
-									<div class="content" id="content-resources-call">
-                                        <div class="row">
-                                            <div class="small-3 columns">
-                                                <ul id="program-phase-resources-menu-list" class="tabs vertical" data-tab>
-                                                
-                                                    <li class="tab-title active">
-                                                        <a href="#panel-1">
-                                                            <ul class="inline-list-grid align-top">
-                                                                <li class="has-image">
-                                                                    <i class="mdi mdi-bullhorn mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                </li>
-                                                                <li>
-                                                                    Invitación para empresarios y emprendedores
-                                                                </li>
-                                                            </ul> 
-                                                        </a>
-                                                    </li>
 
-                                                    <li class="tab-title">
-                                                        <a href="#panel-2">  
-                                                            <ul class="inline-list-grid align-top">
-                                                                <li class="has-image">
-                                                                    <i class="mdi mdi-calendar mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                </li>
-                                                                <li>
-                                                                    La inteligencia artificial y la transformación de las industrias
-                                                                </li>
-                                                            </ul>  
-                                                        </a>
-                                                    </li>
-                                                   <li class="tab-title">
-                                                        <a href="#panel-3">
-                                                            <ul class="inline-list-grid align-top">
-                                                                <li class="has-image">
-                                                                    <i class="mdi mdi-pen mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                </li>
-                                                                <li>
-                                                                    Emprendedores de iNNpulsa Colombia generaron expectativas de negocios por más de 2.000 millones de pesos
-                                                                </li>
-                                                            </ul>   
-                                                        </a>
-                                                    </li>
+														</div>
+													<% }); %>
 
-                                                    <li class="tab-title">
-                                                        <a href="#panel-4">
-                                                            <ul class="inline-list-grid align-top">
-                                                                <li class="has-image">
-                                                                    <i class="mdi mdi-school mdi-16 vcenter gutter-right resources-icon"></i>
-                                                                </li>
-                                                                <li>
-                                                                    Curso de E-Commerce - Google
-                                                                </li>
-                                                            </ul>  
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="small-9 columns">
-                                                <div class="program-phase-resources-content tabs-content">
-                                                    <div class="content active" id="panel-1">
-                                                        <ul class="inline-list-grid list-small-thumb-item">
-                                                            <li class="has-image">
-                                                                <i class="mdi mdi-bullhorn circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-                                                            </li>
-                                                            <li>
-                                                                <span clas="light-text">Recurso tipo</span>
-                                                                <h6 class="organizer black-text">Convocatoria</h6>
-                                                            </li>
-                                                        </ul>
-                                                        <hr>
-                                                        <p>Construimos una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: ¡Conozcámonos!, ¡Conversemos con Expertos!, ¡Conéctate con tus aliados!, ¡Levantemos Capital! Esos retos permitirán a los empresarios que hagan parte de ALDEA conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave.</p>
-                                                        <a>Invitación para empresarios y emprendedores</a>
-                                                        <hr>
-                                                        <!--<button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
-                                                        <button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
-                                                        <small>* Haz finalizado esta fase</small>-->
-                                                    </div>
-                                                    <div class="content" id="panel-2">
-                                                        <ul class="inline-list-grid list-small-thumb-item">
-                                                            <li class="has-image">
-                                                                <i class="mdi mdi-calendar circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-                                                            </li>
-                                                            <li>
-                                                                <span clas="light-text">Recurso tipo</span>
-                                                                <h6 class="organizer black-text">Evento</h6>
-                                                            </li>
-                                                        </ul>
-                                                        <hr>
-                                                        <p>Descripción</p>
-                                                    </div>
-                                                    <div class="content" id="panel-3">
-                                                        <ul class="inline-list-grid list-small-thumb-item">
-                                                            <li class="has-image">
-                                                                <i class="mdi mdi-pen circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-                                                            </li>
-                                                            <li>
-                                                                <span clas="light-text">Recurso tipo</span>
-                                                                <h6 class="organizer black-text">Artículo</h6>
-                                                            </li>
-                                                        </ul>
-                                                        <hr>
-                                                        <p>Descripción</p>
-                                                    </div>
-                                                    <div class="content" id="panel-4">
-                                                        <ul class="inline-list-grid list-small-thumb-item">
-                                                            <li class="has-image">
-                                                                <i class="mdi mdi-school circle-outline mdi-21 vcenter gutter-right resources-icon"></i>
-                                                            </li>
-                                                            <li>
-                                                                <span clas="light-text">Recurso tipo</span>
-                                                                <h6 class="organizer black-text">Curso</h6>
-                                                            </li>
-                                                        </ul>
-                                                        <hr>
-                                                        <p>Descripción</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>                                  
+												</div> <!--end tabs-content-->
+											</div> <!--end columns-->
+										</div> <!--end row-->
+
+                                	</div> <!--end content resources call-->
+
 								</div>
 								<a href="#" class="close content-close">&times;</a>
 							</div>
@@ -549,7 +494,33 @@
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
 			<div class="row">
-				<div class="small-12 columns">
+				<div class="small-12 tablet-12 medium-3 columns">
+					<?php echo Form::open(array('route' => null, 'id' => 'form-calls-filter')); ?>
+
+						<div class="panel-content with-title radius-tablet-up call-filters show-for-tablet-up">
+							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
+								<span class="left">Filtros</span>
+									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+							</h6>
+							<div class="section-call-filter">
+								<div class="">
+									<?php echo Form::select("categories",['' => ''] + App\CategoriaProceso::getCategories(),null, ['class'=>'browser-default choice-select-deselect choice-filter-call', 'id'=>'filter-calls-categoy', 'data-placeholder' => 'Categorías'] ); ?>
+
+								</div>
+								<div class="">
+									<?php echo Form::select("stages",['' => ''] + App\EtapaProyecto::getStagesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-calls', 'id'=>'filter-calls-stage', 'data-placeholder' => 'Etapa'] ); ?>
+
+								</div>
+								<div class="">
+									<?php echo Form::select("entity",['' => ''] + App\Entidad::getNameOfEntities(),null, ['class'=>'browser-default choice-select-deselect choice-filter-calls', 'id'=>'filter-calls-entity', 'data-placeholder' => 'Entidad'] ); ?>
+
+								</div>
+							</div>
+						</div>
+					<?php echo Form::close(); ?>
+
+				</div>
+				<div class="small-9 columns">
 					<div class="content-data-list content-programs-list">
 						<div class="text-lg gray-dark-text thin-text"><?php echo transtp('programs.wmessage'); ?></div>
 						<?php echo $__env->make('public.noresults', ['message' => 'No hay ningún resultado'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
@@ -655,6 +626,10 @@
 		</br></br>
 	</script>
 
+	
+	<script type="text/template" id="phase-resource-completed-tpl">
+
+	</script>
 
 	
 	<script type="text/template" id="participant-program-item-tpl">

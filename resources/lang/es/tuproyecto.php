@@ -70,11 +70,13 @@ return [
         
 		'project' => [
 			'stage' => 'Etapa',
+			'category'=>'Categoría',
 			'industry' => 'Industria',
 			'appointment' => 'Cargo',
 			'placeholder' => [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',
+				'category' => 'Selecciona categoría',
 				'industry' => 'Selecciona industria',
 				'city' => 'Selecciona ciudad'
 			],
@@ -287,5 +289,9 @@ return [
 		'category' => 'Categoría',
 		'stage' => 'Etapa',
 		'Entity' => 'Entidad'
+	],
+
+	'search' => [
+		'typeProducts' => 'Productos'
 	]
 ];

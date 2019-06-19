@@ -38,9 +38,9 @@ class Algolia extends Command
      */
     public function handle()
     {
-        $this->indexBlog();
-        $this->indexForum();
-        $this->indexCourse();
+       	$this->indexBlog();
+       	$this->indexForum();
+       	$this->indexCourse();
 		$this->indexProduct();
 		$this->indexEvent();
 		$this->indexMentor();
@@ -73,7 +73,6 @@ class Algolia extends Command
         ]);
         $query->where('contenido.codigo_estado', Estado::getState('active'));
         $query->whereIn('contenido.sync_algolia', [1,3]);
-		$query->distinct();
         $articles = $query->get();
         if($articles->count()) {
             $this->sycn('article', 'blog.article', $articles);
@@ -96,7 +95,6 @@ class Algolia extends Command
         $query->where('foro.codigo_estado', Estado::getState('active'));
         $query->where('foro.foro_grupo', false);
         $query->whereIn('foro.sync_algolia', [1,3]);
-		$query->distinct();
         $forums = $query->get();
         if($forums->count()) {
             $this->sycn('forum', 'forum.forum', $forums);
@@ -117,7 +115,6 @@ class Algolia extends Command
 		$query->join('aprende.curso_institucion as ci', 'ci.codigo_curso', '=', 'curso.codigo_curso');
         $query->where('curso.codigo_estado', Estado::getState('active'));
         $query->whereIn('curso.sync_algolia', [1,3]);
-		$query->distinct();
         $courses = $query->get();
         if($courses->count()) {
             $this->sycn('course', 'learn.course', $courses);
@@ -148,7 +145,6 @@ class Algolia extends Command
 		$query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 		$query->where('producto.codigo_estado', Estado::getState('active'));
 		$query->whereIn('producto.sync_algolia', [1,3]);
-		$query->distinct();
 		$products = $query->get();
 
 		if($products->count()) {
@@ -180,7 +176,6 @@ class Algolia extends Command
 		$query->where('evento_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('evento.sync_algolia', [1,3]);
-		$query->distinct();
 		$events = $query->get();
 		if($events->count()) {
 			$this->sycn('event', 'event.event', $events);
@@ -223,7 +218,6 @@ class Algolia extends Command
 		$query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
 		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('usuario.sync_algolia', [1,3]);
-		$query->distinct();
 		$mentors = $query->get();
 		if($mentors->count()) {
 			$this->sycn('mentor', 'mentoring.mentor', $mentors);
@@ -242,8 +236,9 @@ class Algolia extends Command
 			DB::raw('convocatoria.imagen_convocatoria as image'),
 			DB::raw('convocatoria.resumen_convocatoria as description'),
 			DB::raw('convocatoria.url_convocatoria as url'),
-			DB::raw('convocatoria.codigo_etapa_proyecto as stage'),
+			DB::raw('convocatoria_etapa.codigo_etapa_proyecto as stage'),
 			DB::raw('categoria_proceso.url_categoria_proceso  as url_category'),
+			DB::raw('categoria_proceso.codigo_categoria_proceso  as category_program'),
 			DB::raw('convocatoria_institucion.contador_like as likes'),
 			DB::raw('convocatoria_institucion.contador_comentario as comments'),
 			DB::raw('convocatoria.contador_inscritos as participants'),
@@ -252,15 +247,19 @@ class Algolia extends Command
 
 		);
 		$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-		$query->leftjoin('core.categoria_proceso_insti', function($leftJoin) {
-							$leftJoin->on('core.categoria_proceso_insti.codigo_cat_proceso_insti', '=', 'convocatoria_institucion.codigo_cat_proceso_insti')
-								     ->where('categoria_proceso_insti.codigo_estado','=',Estado::getState('active'));
+
+		$query->leftjoin('core.convocatoria_etapa', function($leftJoin) {
+			$leftJoin->on('convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
+				->where('convocatoria_etapa.codigo_estado','=',Estado::getState('active'));
 		});
-		$query->leftjoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'categoria_proceso_insti.codigo_categoria_proceso');
+		$query->leftjoin('core.convocatoria_categoria', function($leftJoin) {
+			$leftJoin->on('convocatoria_categoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
+				->where('convocatoria_categoria.codigo_estado','=',Estado::getState('active'));
+		});
+		$query->leftjoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'convocatoria_categoria.codigo_categoria_proceso');
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', Estado::getState('active'));
 		$query->whereIn('convocatoria.sync_algolia', [1,3]);
-		$query->distinct();
 		$programs = $query->get();
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
@@ -291,6 +290,7 @@ class Algolia extends Command
                         'comments' => $post->comments ?? 0,
                         'participants' => $post->participants ?? 0,
                         'stage' => $post->stage ?? '',
+						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
                         '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                         '_categories' => $post->categorias ? $post->categorias : '',

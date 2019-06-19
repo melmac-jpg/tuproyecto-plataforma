@@ -23,7 +23,7 @@
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products">{{ Lang::choice('product.product', 0) }}</label>
+					<label for="type-products">{{ transtp('search.typeProducts') }}</label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
@@ -38,6 +38,8 @@
 					<label for="type-programs">{{ Lang::choice('program.program', 0) }}</label>
 				</li>
 				<li id="filtro-etapa">
+				</li>
+				<li id="filtro-categoria">
 				</li>
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">
@@ -59,4 +61,22 @@
 			</div>
 		</div>
 	</script>
-@stop
+
+	{{-- template categoria --}}
+	<script type="text/template" id="filtro-categoria-tpl">
+		<div class="row" id="filtro-categoria-section">
+			<div class="small-12 columns input-field">
+				<select id="category_program" name="category_program" class="change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.category') }}" placeholder="{{ transtp('entities.project.placeholder.category') }}" >
+					<option value="">Todos</option>
+
+					@foreach( App\CategoriaProceso::getCategoriesProcess() as $category)
+
+						<option value="{{ $category->key }}" <%- typeof(category_program) !== 'undefined' && category_program == '{{ $category->key }}' ? 'selected': ''%>  >{{ $category->value}}</option>
+					@endforeach
+				</select>
+				<label for="category_program">{{ transtp('entities.project.category') }}:</label>
+			</div>
+		</div>
+	</script>
+	@stop
+
