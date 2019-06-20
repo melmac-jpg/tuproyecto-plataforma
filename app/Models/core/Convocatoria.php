@@ -205,6 +205,7 @@ class Convocatoria extends Model {
 		$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
 		$object->nombre_convocatoria = $call->nombre_convocatoria;
 		$object->imagen_convocatoria = $call->imagen_convocatoria;
+		$object->codigo_institucion = $call->codigo_institucion;
 		$object->descripcion_convocatoria = $call->descripcion_convocatoria;
 		$object->politicas_convocatoria = $call->politicas_convocatoria;
 		$object->terminos_convocatoria = $call->terminos_convocatoria;
