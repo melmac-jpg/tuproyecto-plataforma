@@ -309,9 +309,19 @@
 															<p><%- resource.descripcion_adjunto_fase  %></p>
 																<a href="<%- resource.direccion_adjunto %>" target="_blank"><%- resource.nombre_adjunto%></a>
 															<hr>
-															<!--<button class="button small inst-secondary-outline is-hovered radius btn-lowerc" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
-															<button class="button small radius btn-lowerc" type="submit"><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
-															<small>* Haz finalizado esta fase</small>-->
+
+															{!! Form::open(['url'=>route('convocatoria.fase.adjunto.store'), 'method'=>'POST', 'class'=>'phase-resource-finalize-form'
+															]) !!}
+															<% if(resource.recurso_fase_completada ) { %>
+															<button class="button small radius btn-lowerc" type="button" disabled><i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase</button><br>
+															<small>* Has finalizado esta fase</small>
+															<% }else { %>
+																<input type="hidden" name='codigo_adjunto_fase' value="<%- resource.codigo_adjunto_fase %>">
+																<button class="button small inst-secondary-outline is-hovered radius btn-lowerc phase-resource-finalize-btn" type="submit"><i class="mdi mdi-crop-square gutter-right mdi-16"></i>Marcar esta fase como finalizada</button><br>
+															<% } %>
+															{!! Form::close() !!}
+
+
 														</div>
 													<% }); %>
 
@@ -603,6 +613,11 @@
 			<%= respuesta_preguntas_frecuentes %>
 		</span>
 		</br></br>
+	</script>
+
+	{{-- phase resource completed action --}}
+	<script type="text/template" id="phase-resource-completed-tpl">
+
 	</script>
 
 	{{-- Template for Participants --}}

@@ -13,12 +13,12 @@ app || (app = {});
 
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templatePhaseResource:_.template( ($('#resources-call-list-tpl').html() || '') ),
 		templateCountdown: _.template( ($('#-').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
-			'click .show-participants-program': 'onShowParticipantsProgram'
+			'click .show-participants-program': 'onShowParticipantsProgram',
+            'submit .phase-resource-finalize-form':'onFinalizePhaseResource'
 		},
 		parameters: {
 			oldView: null
@@ -46,6 +46,9 @@ app || (app = {});
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBase.addClass('not-fixed');
 			this.$modalBaseMaterial = $('#modal-base-material');
+
+
+
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -88,10 +91,6 @@ app || (app = {});
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
 
-			//this.wrapperPhaseResource = this.$('#content-resources-call');
-
-
-            //this.wrapperPhaseResource.html(this.templatePhaseResource());
 
 			 // Redefine id attribute model
 			if( this.model.changed.codigo_convocatoria !== undefined ) {
@@ -284,7 +283,7 @@ app || (app = {});
 				this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
 				this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-				applyToUser.ready()
+				applyToUser.ready();
 
 				this.$modalBase.foundation('reveal', 'open');
 			}else{
@@ -292,6 +291,47 @@ app || (app = {});
 			}
 
 		},
+
+        /**
+         * show user likes
+         */
+        onFinalizePhaseResource: function (e) {
+             e.preventDefault();
+
+             var form = $(e.currentTarget);
+             this.loadSpinner();
+            _this = this;
+
+            //Make Ajax Call
+            Backbone.ajax({
+                dataType: "json",
+                method: "POST",
+                url:   window.Misc.urlFull(Route.route( 'convocatoria.fase.adjunto.store') ),
+                data: form.serializeArray(),
+                success: function(data){
+                    //code after success
+                    if(data.success !== undefined && data.success)
+                    {
+                        btn = $('.phase-resource-finalize-btn');
+                        btn.attr('disabled', 'disabled');
+                        btn.removeClass('phase-resource-finalize-btn inst-secondary-outline is-hovered');
+                        btn.empty();
+                        btn.append('<i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase');
+                        btn.parent().append('<small>* Has finalizado esta fase</small>');
+                    }
+
+
+                },
+                complete:function(data){
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': true
+                    });
+                }
+
+            });
+        },
 
 		/**
 		* reference to views

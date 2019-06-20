@@ -265,7 +265,7 @@ class Convocatoria extends Model {
 					$resources =[];
 					$resourcesList =  $phase::getResourceOfPhase($call->codigo_convocatoria, $phase->codigo_fase);
 
-					Log::debug(['fase resource'=>$resourcesList]);
+
 
 					if( !is_null($resourcesList) && count((array) $resourcesList) > 0) {
 						foreach ($resourcesList as $resource) {
