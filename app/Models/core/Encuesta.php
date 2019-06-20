@@ -395,6 +395,10 @@ class Encuesta extends Model {
         if(in_array($this->codigo_encuesta, [Dinamiza::$challenge])) {
 			Dinamiza::challenge($user, $userSurvey);
 		}
+
+        if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
+			Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
+		}
    	}
 
    	/**
