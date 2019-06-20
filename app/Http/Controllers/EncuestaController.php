@@ -440,11 +440,10 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
-
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-                        $survey->callback($user, $request, $userSurvey);                        
-                    }                    
+                        $survey->callback($user, $request, $userSurvey);
+                    }
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {

@@ -33513,7 +33513,7 @@ app || (app = {});
         onNetworkUser: function (e) {
 
             e.preventDefault();
-
+            console.log('Agregando');
             var data = {
                 'srcparams-user': this.model.get('seg_codigo_usuario'),
                 'state_friendship': this.model.get('state_friendship'),
