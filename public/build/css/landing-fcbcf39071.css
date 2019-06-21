@@ -74052,6 +74052,108 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-text-box .about-text {
         text-align: justify; } }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-header.scss */
+#wrapper-land.wrapper-compensar #header-land {
+  background-color: rgba(0, 0, 0, 0.7); }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+#wrapper-land.wrapper-compensar #compensar-slider {
+  background-color: #EFEFEF; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+  #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-title-1 {
+    font-size: 2.25rem; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+  #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-title-2 {
+    font-size: 1rem; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+  #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-prev, #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-next {
+    background: transparent;
+    width: 80px;
+    height: 80px; }
+    /* line 20, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+    #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-prev:before, #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-next:before {
+      font-size: 5rem;
+      line-height: 1;
+      opacity: 1; }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+    #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-prev:hover, #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-next:hover {
+      background: transparent; }
+  /* line 31, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+  #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-prev {
+    border: none;
+    left: 2.5rem;
+    -moz-border-radius: none;
+    -webkit-border-radius: none;
+    border-radius: none; }
+    /* line 36, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+    #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-prev:before {
+      content: "\F141"; }
+  /* line 41, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+  #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-next {
+    border: none;
+    right: 2.5rem;
+    -moz-border-radius: none;
+    -webkit-border-radius: none;
+    border-radius: none; }
+    /* line 46, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
+    #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-next:before {
+      content: "\F142"; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-about.scss */
+#wrapper-land.wrapper-compensar #main-land #compensar-about {
+  background-color: #EFEFEF; }
+
+/* line 5, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+#wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li {
+  position: relative; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:first-child:before {
+    content: none; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:last-child:after {
+    content: none; }
+  /* line 20, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:before, #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:after {
+    content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/doted-line.png");
+    position: absolute;
+    height: 6px;
+    line-height: 0;
+    width: 150px;
+    top: 61px;
+    z-index: -1; }
+  /* line 30, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:before {
+    left: 0; }
+  /* line 34, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .target-items-list > li:after {
+    right: 0; }
+/* line 40, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+#wrapper-land.wrapper-compensar #main-land #compensar-target-route .route-step {
+  padding: 1.875rem 0;
+  position: relative; }
+  /* line 47, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .route-step.step-1:after {
+    content: '1';
+    position: absolute;
+    height: 70px;
+    width: 70px;
+    top: 50%;
+    margin-top: -35px;
+    color: #FFFFFF;
+    background-color: #000000;
+    right: -2px;
+    font-size: 2.25rem; }
+  /* line 61, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-target-route.scss */
+  #wrapper-land.wrapper-compensar #main-land #compensar-target-route .route-step.step-1:before {
+    content: '';
+    position: absolute;
+    height: 260px;
+    width: 4px;
+    top: 0;
+    background-color: #000000;
+    right: -2px;
+    z-index: 1; }
+
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -83645,5 +83747,29 @@ ul.drop-opt-create, ul.drop-opt-md {
     * Sections styles
     * =========================
     */ }
+
+/* line 1, ../../resources/assets/sass/landing/themes/compensar/_compensar-main.scss */
+#wrapper-land.wrapper-compensar {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Sections styles
+  * =========================
+  */ }
+  /* line 31, ../../resources/assets/sass/landing/themes/compensar/_compensar-main.scss */
+  #wrapper-land.wrapper-compensar div, #wrapper-land.wrapper-compensar p, #wrapper-land.wrapper-compensar h1, #wrapper-land.wrapper-compensar h2, #wrapper-land.wrapper-compensar h3, #wrapper-land.wrapper-compensar h4, #wrapper-land.wrapper-compensar h5, #wrapper-land.wrapper-compensar h6, #wrapper-land.wrapper-compensar span, #wrapper-land.wrapper-compensar ul, #wrapper-land.wrapper-compensar li {
+    font-family: 'Roboto', sans-serif; }
+  /* line 35, ../../resources/assets/sass/landing/themes/compensar/_compensar-main.scss */
+  #wrapper-land.wrapper-compensar h1, #wrapper-land.wrapper-compensar h2, #wrapper-land.wrapper-compensar h3, #wrapper-land.wrapper-compensar h4, #wrapper-land.wrapper-compensar h5, #wrapper-land.wrapper-compensar h6 {
+    font-weight: 900; }
 
 /*# sourceMappingURL=landing.css.map */

@@ -264,9 +264,10 @@ class Convocatoria extends Model {
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
 
 					$resources =[];
-					$resourcesList =  $phase::getResourceOfPhase($call->codigo_convocatoria, $phase->codigo_fase);
-
-
+					$resourcesList = [];
+					if ( Auth::check()){
+						$resourcesList =  $phase::getResourceOfPhase($call->codigo_convocatoria, $phase->codigo_fase);
+					}
 
 					if( !is_null($resourcesList) && count((array) $resourcesList) > 0) {
 						foreach ($resourcesList as $resource) {

@@ -441,11 +441,10 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
-
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-                        $survey->callback($user, $request, $userSurvey);                        
-                    }                    
+                        $survey->callback($user, $request, $userSurvey);
+                    }
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
@@ -636,9 +635,9 @@ class EncuestaController extends Controller
 						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 					break;
-					case Dinamiza::$diagnostic_survey:
+					case Dinamiza::$diagnostic:
 						$response->identificacion_usuario = $user->identificacion_usuario;
-						$response->report = Dinamiza::diagnosticReport($userSurvey);
+						$response->report = Dinamiza::diagnosticSurveyReport($userSurvey);
 						$response->texto_carta = "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat ";
 						break;
 				}

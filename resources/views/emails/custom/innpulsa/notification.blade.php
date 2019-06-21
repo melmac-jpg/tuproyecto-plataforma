@@ -2,6 +2,7 @@
 
 @section('content')
 	<p align="justify">
-		<span>{!! Lang::get('innpulsa.mail.body') !!}</span>
+		Prueba
+{{--		<span>{!! Lang::get('innpulsa.mail.body') !!}</span>--}}
 	</p>
 @stop

@@ -3525,7 +3525,7 @@ var app = app || {};
                 },
                 '.slick-feature-projects': {
                     dots: false,
-                    slidesToShow: 3,
+                    slidesToShow: 4,
                     slidesToScroll: 1,
                     centerMode: false,
                     infinite: true,
@@ -3548,14 +3548,18 @@ var app = app || {};
                             breakpoint: 980,
                             settings: {
                                 centerPadding: '40px',
-                                slidesToShow: 2
+                                slidesToShow: 2,
+                                arrows: false,
+                                dots: true
                             }
                         },
                         {
                             breakpoint: 641,
                             settings: {
                                 centerPadding: '40px',
-                                slidesToShow: 1
+                                slidesToShow: 1,
+                                arrows: false,
+                                dots: true
                             }
                         },
                         {
@@ -3563,7 +3567,8 @@ var app = app || {};
                             settings: {
                                 centerPadding: '40px',
                                 arrows: false,
-                                slidesToShow: 1
+                                slidesToShow: 1,
+                                dots: true
                             }
                         }
                         // You can unslick at a given breakpoint now by adding:
