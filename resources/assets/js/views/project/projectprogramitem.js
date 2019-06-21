@@ -167,15 +167,21 @@ app || (app = {});
         * @param cdata { Object }
 		*/
 		buildCharts: function (cdata) {
-		    report = _.drop(cdata.report,1);
-            var data = _.map(report , function(item){ return item.total_grupo });
-            var labels = _.map(report , function(item){ return item.nombre_grupo_pregunta_encuesta });
 
             switch(this.model.get('codigo_institucion'))
             {
                 case window._tp.getInstitution['dinamiza']:
                     if( $('#chart-area-result-program').length ) {
                         var $elAreaResult = $('#chart-area-result-program');
+
+                        report = cdata.report;
+                        console.log('report',report);
+
+                        reportData = report['data_general'];
+
+                        var data = _.map(reportData['total_grupos'] , function(item){ return item.result });
+
+                        var labels = reportData['titulos_grupo'];
 
                         var chartAreaResult = new Chart($elAreaResult, {
                             type: "radar",

@@ -623,6 +623,7 @@ class EncuestaController extends Controller
 	            // Get data
         		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
 
+
         		// Prepare response
         		$response = new \stdClass();
 
@@ -637,8 +638,7 @@ class EncuestaController extends Controller
 					break;
 					case Dinamiza::$diagnostic:
 						$response->identificacion_usuario = $user->identificacion_usuario;
-						$response->report = Dinamiza::diagnosticSurveyReport($userSurvey);
-						$response->texto_carta = "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat ";
+						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
 						break;
 				}
             	return response()->json($response);
