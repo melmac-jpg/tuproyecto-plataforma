@@ -47,7 +47,7 @@ class Dinamiza
         // codigo_grupo_poblacional 2690
         // codigo_grupo_comunitario 2691
         // codigo_grupo_social 2692
-        // codigo_sector_trabajo 2688		
+        // codigo_sector_trabajo 2688
 
 		// Info
         
@@ -392,5 +392,43 @@ class Dinamiza
 		}
 
 		return ConvocatoriaEtapa::getStagePrograms($codigo_etapa);
+	}
+
+
+
+	/**
+ * Custom data report.
+ *
+ */
+	public static function diagnosticSurveyReport(UsuarioEncuesta $userSurvey)
+	{
+		$report = new \stdClass();
+
+		switch ($userSurvey->codigo_encuesta) {
+			case self::$diagnostic:
+				// Empresa
+				$report = self::getResultDiagnostic($userSurvey);
+				return $report;
+				break;
+		}
+
+	}
+
+	/**
+	 * Results
+	 *
+	 */
+	public static function getResultDiagnostic(UsuarioEncuesta $userSurvey)
+	{
+		$query = RespuestaEncuesta::query();
+		$query->select(DB::raw("SUM(opcion_encuesta.puntaje_opcion_encuesta) as total_grupo"), DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo_pregunta_encuesta")  );
+		$query->join('core.opcion_encuesta','opcion_encuesta.codigo_opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta');
+		$query->join('core.pregunta_encuesta','pregunta_encuesta.codigo_pregunta_encuesta','respuesta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.grupo_pregunta_encuesta','grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta','pregunta_encuesta.codigo_grupo_pregunta_encuesta');
+		$query->where('opcion_encuesta.codigo_estado',Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta );
+		$query->groupBy('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta');
+		$result =$query->get();
+		return $result;
 	}
 }
