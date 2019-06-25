@@ -256,7 +256,9 @@
 
             getInstitution: {
                 'terpel': 37,
-                'ecopetrol': 53
+                'ecopetrol': 53,
+                'innpulsa':51,
+                'dinamiza':69
             },
 
             typeNotify: {
