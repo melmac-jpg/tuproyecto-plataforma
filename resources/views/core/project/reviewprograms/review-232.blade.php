@@ -42,27 +42,27 @@
 
 			<div class="content-data-program-review-list content-data-list">
 			<ul class="browse-list-program-review browse-list-piece">
-				{{--<% _.each( report, function(item) { %>--}}
-				{{--<li>
-					<a href="<%- %>" title="<%- item.nombre_grupo_pregunta_encuesta %>" target="_blank" class="wrapper-pointer-item">
+				<% _.each( report['oportunidades'], function(item) { %>
+				<li>
+					<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
 						<div class="item-wrap-list">
 							<div class="row collapse col-equal-height">
 								<div class="mobile-3 columns">
 									<div class="top-item-list">
-										<img src="<%- item.imagen %>" alt="<%- item.nombre_grupo_pregunta_encuesta %>">
+										<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
 									</div>
 								</div>
 								<div class="mobile-9 columns">
 									<div class="content-item-list">
-										<h6 class="bold-header dark-text is-hovered">test</h6>
-
+										<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
+										<%= item.descripcion_convocatoria %>
 									</div>
 								</div>
 							</div>
 						</div>
 					</a>
-				</li>--}}
-				{{--<% }); %>--}}
+				</li>
+				<% }); %>
 			</ul>
 			</div>
 

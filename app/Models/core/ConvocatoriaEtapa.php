@@ -17,7 +17,7 @@ class ConvocatoriaEtapa extends Model
 
 	public static function getStagePrograms($etapa, $codigo_eje) {
 		$query = ConvocatoriaInstitucion::query();
-		$query->select('convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria');
+		$query->select('convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria','convocatoria.url_convocatoria');
 		$query->join('core.convocatoria', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->join('core.convocatoria_etapa', 'convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->where('convocatoria_etapa.codigo_etapa_proyecto', '=', $etapa);
