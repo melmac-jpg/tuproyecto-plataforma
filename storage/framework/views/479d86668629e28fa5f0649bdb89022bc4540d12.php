@@ -32,11 +32,14 @@
             <div class="row align-middle">
                 <div class="mobile-12 tablet-8 tablet-centered medium-6 medium-centered large-pull-3 columns">
                     <div class="mobile-text-center small-text-center tablet-text-center large-text-left">
-                        <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/dinamiza-logo.svg" />
-                        <H2 class="title-1 white-text bold-text">¡En Cali crecemos juntos!</H2>
-                        <p class="subtitle white-text">¿Eres empresario o emprendedor?<br>
-                        Haz parte de los programas, servicios, convocatorias y eventos que el ecosistema empresarial de Cali tiene para ti.</p>
-                        <a href="https://dinamiza.cali.gov.co/register" class="signin-button medium">REGÍSTRATE</a>
+
+                        <div class="slider-content-box">
+                            <img class="dinamiza-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/dinamiza-logo.svg" />
+                            <H2 class="title-1 white-text bold-text">¡En Cali crecemos juntos!</H2>
+                            <p class="subtitle white-text">¿Eres empresario o emprendedor?<br>
+                            Haz parte de los programas, servicios, convocatorias y eventos que el ecosistema empresarial de Cali tiene para ti.</p>
+                            <a href="<?php echo e(URL::route('register')); ?>" class="signin-button medium">REGÍSTRATE</a>
+                        </div>
                     </div>
                 </div>
             </div>
