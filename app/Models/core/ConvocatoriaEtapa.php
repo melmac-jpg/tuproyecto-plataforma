@@ -21,7 +21,7 @@ class ConvocatoriaEtapa extends Model
 		$query->join('core.convocatoria', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->join('core.convocatoria_etapa', 'convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->where('convocatoria_etapa.codigo_etapa_proyecto', '=', $etapa);
-		$query->where('convocatoria.convocatoria_eje', '=', $codigo_eje);
+		$query->where('convocatoria.codigo_eje', '=', $codigo_eje);
 		$query->where('convocatoria_institucion.codigo_institucion', '=', 69);
 		return $query->get();
 	}
