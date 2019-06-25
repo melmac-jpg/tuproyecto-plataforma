@@ -151,7 +151,7 @@
                 7:'mdi mdi-file-image',
                 8: 'mdi mdi-link-variant'
             },
-
+            
             docAttached: {
                 'image': 5,
                 'curriculum': 10
@@ -256,7 +256,9 @@
 
             getInstitution: {
                 'terpel': 37,
-                'ecopetrol': 53
+                'ecopetrol': 53,
+                'innpulsa':51,
+                'dinamiza':69
             },
 
             typeNotify: {

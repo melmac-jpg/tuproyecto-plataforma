@@ -205,6 +205,7 @@ class Convocatoria extends Model {
 		$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
 		$object->nombre_convocatoria = $call->nombre_convocatoria;
 		$object->imagen_convocatoria = $call->imagen_convocatoria;
+		$object->codigo_institucion = $call->codigo_institucion;
 		$object->descripcion_convocatoria = $call->descripcion_convocatoria;
 		$object->politicas_convocatoria = $call->politicas_convocatoria;
 		$object->terminos_convocatoria = $call->terminos_convocatoria;
@@ -261,6 +262,20 @@ class Convocatoria extends Model {
 					$item->resumen_fase = $phase->resumen_fase;
 					$item->fecha_inicio_fase = $phase->fecha_inicio_fase;
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
+
+					$resources =[];
+					$resourcesList = [];
+					if ( Auth::check()){
+						$resourcesList =  $phase::getResourceOfPhase($call->codigo_convocatoria, $phase->codigo_fase);
+					}
+
+					if( !is_null($resourcesList) && count((array) $resourcesList) > 0) {
+						foreach ($resourcesList as $resource) {
+
+							$resources[] = $resource;
+						}
+					}
+					$item->resources = $resources;
 					$phases[] = $item;
 				}
 

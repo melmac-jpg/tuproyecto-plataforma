@@ -3,7 +3,7 @@
         <div class="row">
             <div class="small-6 tablet-8 tablet-push-4 columns">
                 <h1 class="section-title paragraph-hpadding-both paragraph-vpadding-bottom">Conéctate y lleva tu idea, emprendimiento o empresa a otro nivel</h1>
-                <p class="paragraph-hpadding-both">Dinamiza es el canal más fácil, útil y confiable para conectarte con toda la oferta que el ecosistema de desarrollo empresarial de Cali tiene para ti. Independiente de la etapa o el sector en la que esté tu idea de negocio, emprendimiento o empresa, siempre podrás encontrar un programa que se adapte a tu perfil y tus necesidades.</p><p class="paragraph-hpadding-both">¡Llegó la hora de crecer, actívate hoy!</p>
+                <p class="paragraph-hpadding-both block-text">Dinamiza es el canal más fácil, útil y confiable para conectarte con toda la oferta que el ecosistema de desarrollo empresarial de Cali tiene para ti. Independiente de la etapa o el sector en la que esté tu idea de negocio, emprendimiento o empresa, siempre podrás encontrar un programa que se adapte a tu perfil y tus necesidades.</p><p class="paragraph-hpadding-both block-text">¡Llegó la hora de crecer, actívate hoy!</p>
             </div>
             <div class="small-6 tablet-4 tablet-pull-8 columns">
                 <div class="mobile-only-text-center tablet-text-right">

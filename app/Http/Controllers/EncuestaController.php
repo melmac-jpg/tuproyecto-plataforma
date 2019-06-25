@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Custom\Dinamiza;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -11,7 +12,7 @@ use Auth, Cache, DB, Log, Lang, URL;
 
 use TuProyecto, Custom\Terpel, Custom\Innpulsa;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, Appcatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -622,8 +623,10 @@ class EncuestaController extends Controller
 	            // Get data
         		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
 
+
         		// Prepare response
         		$response = new \stdClass();
+
 				switch ($userSurvey->codigo_encuesta) {
 					case Innpulsa::$challenge:
 						$response->identificacion_usuario = $user->identificacion_usuario;
@@ -633,8 +636,11 @@ class EncuestaController extends Controller
 						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 					break;
+					case Dinamiza::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
+						break;
 				}
-
             	return response()->json($response);
     		}
     	}

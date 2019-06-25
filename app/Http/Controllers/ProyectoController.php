@@ -253,8 +253,6 @@ ProyectoController extends Controller {
 	        		}
 	        		$user->fill($data);
 
-	        		Log::debug(['user'=>$user]);
-
 	        		if(Input::has('email')){
 		        		$exitEmail = Usuario::getUserMail(Input::get('email'));
 						if(!$exitEmail instanceof Usuario){

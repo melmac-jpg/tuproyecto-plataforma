@@ -8,6 +8,24 @@
 
             <img class="slider-img xxlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xxlarge/dinamiza-banner-slide-1.jpg" alt="">
         </div>
+
+        <div class="wrap-img-slider">
+            <img class="slider-img mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/mobile/dinamiza-banner-slide-640x812.jpg" alt="">
+            <img class="slider-img tablet" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/tablet/dinamiza-banner-slide-1024x812.jpg" alt="">
+
+            <img class="slider-img xlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xlarge/dinamiza-banner-slide-2-1440x810.jpg" alt="">
+
+            <img class="slider-img xxlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xxlarge/dinamiza-banner-slide-2.jpg" alt="">
+        </div>
+
+        <div class="wrap-img-slider">
+            <img class="slider-img mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/mobile/dinamiza-banner-slide-640x812.jpg" alt="">
+            <img class="slider-img tablet" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/tablet/dinamiza-banner-slide-1024x812.jpg" alt="">
+
+            <img class="slider-img xlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xlarge/dinamiza-banner-slide-3-1440x810.jpg" alt="">
+
+            <img class="slider-img xxlarge" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/banner/xxlarge/dinamiza-banner-slide-3.jpg" alt="">
+        </div>
     </figure>
     <div class="slick-slider-content">
         <div class="slider-content">
