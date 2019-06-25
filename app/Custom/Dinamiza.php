@@ -7,6 +7,7 @@ use App\Estado;
 use App\VerPregEncuesta;
 use GuzzleHttp\Client, JpGraph\JpGraph, RadarGraph, RadarPlot;
 use Illuminate\Support\Collection;
+use stdClass;
 use TuProyecto;
 use Auth, Log, DB, URL, App, AWS;
 use SendEmail;
@@ -319,19 +320,9 @@ class Dinamiza
 
 	public static function diagnosticReport (Collection $answers, UsuarioEncuesta $userSurvey)
 	{
-		$report = new \stdClass();
-		// Diagnostico
-		$report->data_general = self::getResultGeneral($userSurvey);
-		$report->oportunidades = self::getOportunidades($answers);
-		return $report;
-	}
-
-	public static function getResultGeneral(UsuarioEncuesta $userSurvey) {
-		$result = new \stdClass();
-		$texto_respuesta = '';
-		$titulos_grupo = [];
 		$query = RespuestaEncuesta::query();
-		$query->select('grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta as nombre_grupo',
+		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', 'grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta as nombre_grupo',
+/*		$query->select(DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"),*/
 			DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta)/COUNT(pregunta_encuesta.codigo_pregunta_encuesta), 2) as result'));
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
@@ -342,9 +333,21 @@ class Dinamiza
 		$query->groupBy('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta');
 		$totalGroups = $query->get();
 
+		$report = new \stdClass();
+		// Diagnostico
+		$report->data_general = self::getResultGeneral($totalGroups);
+		$report->oportunidades = self::getOportunidades($answers, $totalGroups);
+		return $report;
+	}
+
+	public static function getResultGeneral($totalGroups) {
+		$result = new \stdClass();
+		$texto_respuesta = '';
+		$titulos_grupo = [];
 
 		$texto_a = "Es mayor que 55";
 		$texto_b = "Es menor de 55";
+
 
 		foreach ($totalGroups as $groups) {
 			array_push($titulos_grupo, $groups->nombre_grupo);
@@ -370,11 +373,36 @@ class Dinamiza
 	 	return $result;
 	}
 
-	public static function getOportunidades(Collection $answers) {
+	public static function getOportunidades(Collection $answers, $totalGroups) {
 		$codigo_etapa = null;
+		$codigo_eje = null;
 		$codigo_etapa_respuesta = 3634;
 		$result_etapa = $answers->where('question_id', $codigo_etapa_respuesta)->first();
 		$resultado_opcion_encuesta = $result_etapa->option_code_y;
+
+		$data_score_eje = [];
+		$min_value_eje = null;
+		$object = new stdClass();
+
+		foreach ($totalGroups as $totalScore) {
+			$object->score = $totalScore->result;
+			$object->id_group = $totalScore->codigo_grupo;
+			array_push($data_score_eje, $object);
+			$min_value_eje = min($data_score_eje);
+		}
+
+		if ($min_value_eje->id_group == 261) {
+			$codigo_eje = 1;
+		}
+
+		if ($min_value_eje->id_group == 262) {
+			$codigo_eje = 2;
+		}
+
+		if ($min_value_eje->id_group == 263) {
+			$codigo_eje = 3;
+		}
+
 		if ($resultado_opcion_encuesta == 5464) {
 			$codigo_etapa = 56;
 		}
@@ -391,7 +419,7 @@ class Dinamiza
 			$codigo_etapa = 67;
 		}
 
-		return ConvocatoriaEtapa::getStagePrograms($codigo_etapa);
+		return ConvocatoriaEtapa::getStagePrograms($codigo_etapa, $codigo_eje);
 	}
 
 
