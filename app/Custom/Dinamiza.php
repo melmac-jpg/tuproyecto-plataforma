@@ -321,8 +321,7 @@ class Dinamiza
 	public static function diagnosticReport (Collection $answers, UsuarioEncuesta $userSurvey)
 	{
 		$query = RespuestaEncuesta::query();
-		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', 'grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta as nombre_grupo',
-/*		$query->select(DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"),*/
+		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"),
 			DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta)/COUNT(pregunta_encuesta.codigo_pregunta_encuesta), 2) as result'));
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
