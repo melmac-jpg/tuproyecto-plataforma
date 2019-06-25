@@ -18,11 +18,11 @@
 				font-size: rem-calc(26);
 			}
 
-			@media #{$tablet-only}, #{$medium-only}, #{$large-only} {
+			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 				font-size: rem-calc(36);
 			}
 
-			@media #{$xlarge-up} {
+			@media only screen and (min-width: 1440px) {
 				font-size: rem-calc(48);
 			}
 		}

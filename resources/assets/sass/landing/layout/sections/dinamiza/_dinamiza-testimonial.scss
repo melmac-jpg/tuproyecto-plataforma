@@ -60,9 +60,37 @@
 			}
 		}
 
-		.testimonial-person {
-			width: 100%;
+		@media #{$tablet-only}, #{$large-only}, #{$xlarge-only} {
+			.testimonial-img-container {
+			  > img {
+				  width: 260px;
+			  }	
+			}
 		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			.testimonial-img-container {
+			  > img {
+					margin: 0 auto;
+			  }	
+			}
+		}
+
+		@media #{$tablet-up} {
+
+			.testimonial-img-container {
+				text-align: right;
+
+				> img {
+					display: inline;
+				}	
+			}
+
+			.testimonial-text-container {
+				padding-left: rem-calc(20);
+			}
+		}
+
 
 		.quote-title {
 			color: $dinamiza-dark-blue-color;
@@ -157,7 +185,6 @@
 					}
 				}
 			}
-
 		}
 	}
 }
