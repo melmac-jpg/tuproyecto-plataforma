@@ -344,24 +344,32 @@ class Dinamiza
 		$texto_respuesta = '';
 		$titulos_grupo = [];
 
-		$texto_a = "Es mayor que 55";
-		$texto_b = "Es menor de 55";
+		$texto_a = "Es menor o igual que 3";
+		$texto_b = "Es menor de 4";
+		$texto_c = "Es mayor o igual de 4";
 
 
 		foreach ($totalGroups as $groups) {
 			array_push($titulos_grupo, $groups->nombre_grupo);
-			if ($groups->result > 10) {
+			if ($groups->result <= 3) {
 				$texto_respuesta .= "
 					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
 					<br>
 					<p class='justify'> $texto_a </p>
 					<br>
 				";
-			} else {
+			} else if($groups->result < 4 ) {
 				$texto_respuesta .= "
 					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
 					<br>
 					<p class='justify'> $texto_b </p>
+					<br>
+				";
+			} else {
+				$texto_respuesta .= "
+					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+					<br>
+					<p class='justify'> $texto_c </p>
 					<br>
 				";
 			}
