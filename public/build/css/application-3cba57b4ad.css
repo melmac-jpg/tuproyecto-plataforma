@@ -12422,8 +12422,8 @@ th.hide-for-touch {
 /* MaterialDesignIcons.com */
 @font-face {
   font-family: "Material Design Icons";
-  src: url("fonts/materialdesignicons-webfont.eot?v=2.8.94");
-  src: url("fonts/materialdesignicons-webfont.eot?#iefix&v=2.8.94") format("embedded-opentype"), url("fonts/materialdesignicons-webfont.woff2?v=2.8.94") format("woff2"), url("fonts/materialdesignicons-webfont.woff?v=2.8.94") format("woff"), url("fonts/materialdesignicons-webfont.ttf?v=2.8.94") format("truetype"), url("fonts/materialdesignicons-webfont.svg?v=2.8.94#materialdesigniconsregular") format("svg");
+  src: url("fonts/materialdesignicons-webfont.eot?v=2.4.85");
+  src: url("fonts/materialdesignicons-webfont.eot?#iefix&v=2.4.85") format("embedded-opentype"), url("fonts/materialdesignicons-webfont.woff2?v=2.4.85") format("woff2"), url("fonts/materialdesignicons-webfont.woff?v=2.4.85") format("woff"), url("fonts/materialdesignicons-webfont.ttf?v=2.4.85") format("truetype"), url("fonts/materialdesignicons-webfont.svg?v=2.4.85#materialdesigniconsregular") format("svg");
   font-weight: normal;
   font-style: normal; }
 /* line 1, ../../resources/assets/libs/mdi/scss/_core.scss */
@@ -12517,24 +12517,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F008"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-child:before {
-  content: "\FA88"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-child-circle:before {
-  content: "\FA89"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-circle:before {
   content: "\F009"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-convert:before {
   content: "\F00A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-details:before {
-  content: "\F631"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-edit:before {
@@ -12559,10 +12547,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-minus:before {
   content: "\F00D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-minus-outline:before {
-  content: "\FAEB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-multiple:before {
@@ -12613,10 +12597,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F015"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-remove-outline:before {
-  content: "\FAEC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-search:before {
   content: "\F016"; }
 
@@ -12629,16 +12609,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F630"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-account-settings-variant:before {
+  content: "\F631"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-star:before {
   content: "\F017"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-supervisor:before {
-  content: "\FA8A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-account-supervisor-circle:before {
-  content: "\FA8B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-account-switch:before {
@@ -12769,214 +12745,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F02B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-a:before {
-  content: "\41"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-a-box:before {
-  content: "\FAED"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-b:before {
-  content: "\42"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-b-box:before {
-  content: "\FAEE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-c:before {
-  content: "\43"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-c-box:before {
-  content: "\FAEF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-d:before {
-  content: "\44"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-d-box:before {
-  content: "\FAF0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-e:before {
-  content: "\45"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-e-box:before {
-  content: "\FAF1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-f:before {
-  content: "\46"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-f-box:before {
-  content: "\FAF2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-g:before {
-  content: "\47"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-g-box:before {
-  content: "\FAF3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-h:before {
-  content: "\48"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-h-box:before {
-  content: "\FAF4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-i:before {
-  content: "\49"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-i-box:before {
-  content: "\FAF5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-j:before {
-  content: "\4A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-j-box:before {
-  content: "\FAF6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-k:before {
-  content: "\4B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-k-box:before {
-  content: "\FAF7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-l:before {
-  content: "\4C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-l-box:before {
-  content: "\FAF8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-m:before {
-  content: "\4D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-m-box:before {
-  content: "\FAF9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-n:before {
-  content: "\4E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-n-box:before {
-  content: "\FAFA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-o:before {
-  content: "\4F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-o-box:before {
-  content: "\FAFB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-p:before {
-  content: "\50"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-p-box:before {
-  content: "\FAFC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-q:before {
-  content: "\51"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-q-box:before {
-  content: "\FAFD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-r:before {
-  content: "\52"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-r-box:before {
-  content: "\FAFE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-s:before {
-  content: "\53"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-s-box:before {
-  content: "\FAFF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-t:before {
-  content: "\54"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-t-box:before {
-  content: "\FB00"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-u:before {
-  content: "\55"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-u-box:before {
-  content: "\FB01"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-v:before {
-  content: "\56"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-v-box:before {
-  content: "\FB02"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-w:before {
-  content: "\57"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-w-box:before {
-  content: "\FB03"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-x:before {
-  content: "\58"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-x-box:before {
-  content: "\FB04"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-y:before {
-  content: "\59"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-y-box:before {
-  content: "\FB05"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-z:before {
-  content: "\5A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-alpha-z-box:before {
-  content: "\FB06"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-alphabetical:before {
   content: "\F02C"; }
 
@@ -13001,10 +12769,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F02F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ampersand:before {
-  content: "\FA8C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-amplifier:before {
   content: "\F030"; }
 
@@ -13015,10 +12779,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-android:before {
   content: "\F032"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-android-auto:before {
-  content: "\FA8D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-android-debug-bridge:before {
@@ -13057,16 +12817,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5D8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-animation-outline:before {
-  content: "\FA8E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-animation-play:before {
   content: "\F939"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-animation-play-outline:before {
-  content: "\FA8F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-anvil:before {
@@ -13117,6 +12869,10 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F614"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-approval:before {
+  content: "\F790"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-apps:before {
   content: "\F03B"; }
 
@@ -13153,24 +12909,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F042"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-bottom-left-bold-outline:before {
-  content: "\F9B6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-bottom-left-thick:before {
-  content: "\F9B7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-bottom-right:before {
   content: "\F043"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-bottom-right-bold-outline:before {
-  content: "\F9B8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-bottom-right-thick:before {
-  content: "\F9B9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-collapse:before {
@@ -13205,22 +12945,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F84C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-decision:before {
-  content: "\F9BA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-decision-auto:before {
-  content: "\F9BB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-decision-auto-outline:before {
-  content: "\F9BC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-decision-outline:before {
-  content: "\F9BD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-down:before {
   content: "\F045"; }
 
@@ -13247,10 +12971,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-down-bold-hexagon-outline:before {
   content: "\F049"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-down-bold-outline:before {
-  content: "\F9BE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-down-box:before {
@@ -13329,10 +13049,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F051"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-left-bold-outline:before {
-  content: "\F9BF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-left-box:before {
   content: "\F6C0"; }
 
@@ -13343,10 +13059,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-left-drop-circle-outline:before {
   content: "\F053"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-left-right-bold-outline:before {
-  content: "\F9C0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-left-thick:before {
@@ -13381,10 +13093,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F058"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-right-bold-outline:before {
-  content: "\F9C1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-right-box:before {
   content: "\F6C1"; }
 
@@ -13413,24 +13121,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F05B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-top-left-bold-outline:before {
-  content: "\F9C2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-top-left-thick:before {
-  content: "\F9C3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-top-right:before {
   content: "\F05C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-top-right-bold-outline:before {
-  content: "\F9C4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-top-right-thick:before {
-  content: "\F9C5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-up:before {
@@ -13461,16 +13153,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F061"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-up-bold-outline:before {
-  content: "\F9C6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-up-box:before {
   content: "\F6C2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-arrow-up-down-bold-outline:before {
-  content: "\F9C7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-arrow-up-drop-circle:before {
@@ -13487,10 +13171,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-artist:before {
   content: "\F802"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-aspect-ratio:before {
-  content: "\FA23"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-assistant:before {
@@ -13553,10 +13233,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F804"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-babel:before {
-  content: "\FA24"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-baby:before {
   content: "\F06C"; }
 
@@ -13581,36 +13257,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F850"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-balloon:before {
-  content: "\FA25"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ballot:before {
-  content: "\F9C8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ballot-outline:before {
-  content: "\F9C9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bandcamp:before {
   content: "\F674"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bank:before {
   content: "\F070"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bank-transfer:before {
-  content: "\FA26"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bank-transfer-in:before {
-  content: "\FA27"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bank-transfer-out:before {
-  content: "\FA28"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-barcode:before {
@@ -13905,20 +13557,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F09B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bell-off-outline:before {
-  content: "\FA90"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bell-outline:before {
   content: "\F09C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bell-plus:before {
   content: "\F09D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bell-plus-outline:before {
-  content: "\FA91"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bell-ring:before {
@@ -13933,16 +13577,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0A0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bell-sleep-outline:before {
-  content: "\FA92"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-beta:before {
   content: "\F0A1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-betamax:before {
-  content: "\F9CA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bible:before {
@@ -14057,32 +13693,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0BA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-lock:before {
-  content: "\F799"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-lock-open:before {
-  content: "\F79A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-minus:before {
   content: "\F5D9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-multiple:before {
   content: "\F0BB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-multiple-minus:before {
-  content: "\FA93"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-multiple-plus:before {
-  content: "\FA94"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-multiple-remove:before {
-  content: "\FA95"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-multiple-variant:before {
@@ -14105,8 +13721,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5DB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-book-remove:before {
-  content: "\FA96"; }
+.mdi-book-secure:before {
+  content: "\F799"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-book-unsecure:before {
+  content: "\F79A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-book-variant:before {
@@ -14121,24 +13741,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0C1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bookmark-minus:before {
-  content: "\F9CB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bookmark-minus-outline:before {
-  content: "\F9CC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bookmark-music:before {
   content: "\F0C2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bookmark-off:before {
-  content: "\F9CD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bookmark-off-outline:before {
-  content: "\F9CE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bookmark-outline:before {
@@ -14265,14 +13869,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F637"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-braille:before {
-  content: "\F9CF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-brain:before {
-  content: "\F9D0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bridge:before {
   content: "\F618"; }
 
@@ -14289,28 +13885,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0D8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-briefcase-edit:before {
-  content: "\FA97"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-briefcase-minus:before {
-  content: "\FA29"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-briefcase-outline:before {
   content: "\F813"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-briefcase-plus:before {
-  content: "\FA2A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-briefcase-remove:before {
-  content: "\FA2B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-briefcase-search:before {
-  content: "\FA2C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-briefcase-upload:before {
@@ -14369,32 +13945,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0E4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bug-check:before {
-  content: "\FA2D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bug-check-outline:before {
-  content: "\FA2E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bug-outline:before {
-  content: "\FA2F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bulldozer:before {
-  content: "\FB07"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bulletin-board:before {
   content: "\F0E5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bullhorn:before {
   content: "\F0E6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bullhorn-outline:before {
-  content: "\FB08"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bullseye:before {
@@ -14407,10 +13963,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bus:before {
   content: "\F0E7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-bus-alert:before {
-  content: "\FA98"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-bus-articulated-end:before {
@@ -14457,16 +14009,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F0EC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calculator-variant:before {
-  content: "\FA99"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar:before {
   content: "\F0ED"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-alert:before {
-  content: "\FA30"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-blank:before {
@@ -14485,28 +14029,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8A6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-export:before {
-  content: "\FB09"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-heart:before {
-  content: "\F9D1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-import:before {
-  content: "\FB0A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-multiple:before {
   content: "\F0F1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-multiple-check:before {
   content: "\F0F2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-multiselect:before {
-  content: "\FA31"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-plus:before {
@@ -14529,24 +14057,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F94B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-star:before {
-  content: "\F9D2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-text:before {
   content: "\F0F5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-calendar-today:before {
   content: "\F0F6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-week:before {
-  content: "\FA32"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-calendar-week-begin:before {
-  content: "\FA33"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-call-made:before {
@@ -14677,10 +14193,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7A5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-caps-lock:before {
-  content: "\FA9A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-car:before {
   content: "\F10B"; }
 
@@ -14797,16 +14309,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F116"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cash-refund:before {
-  content: "\FA9B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cash-usd:before {
   content: "\F117"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cassette:before {
-  content: "\F9D3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cast:before {
@@ -14843,10 +14347,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cellphone-android:before {
   content: "\F11D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cellphone-arrow-down:before {
-  content: "\F9D4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cellphone-basic:before {
@@ -14887,10 +14387,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cellphone-off:before {
   content: "\F94F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cellphone-screenshot:before {
-  content: "\FA34"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cellphone-settings:before {
@@ -15001,16 +14497,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5E1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-check-decagram:before {
-  content: "\F790"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-check-outline:before {
   content: "\F854"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-checkbook:before {
-  content: "\FA9C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-checkbox-blank:before {
@@ -15133,80 +14621,16 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F140"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-down-box:before {
-  content: "\F9D5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-down-box-outline:before {
-  content: "\F9D6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-down-circle:before {
-  content: "\FB0B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-down-circle-outline:before {
-  content: "\FB0C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-chevron-left:before {
   content: "\F141"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-left-box:before {
-  content: "\F9D7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-left-box-outline:before {
-  content: "\F9D8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-left-circle:before {
-  content: "\FB0D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-left-circle-outline:before {
-  content: "\FB0E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-chevron-right:before {
   content: "\F142"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-right-box:before {
-  content: "\F9D9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-right-box-outline:before {
-  content: "\F9DA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-right-circle:before {
-  content: "\FB0F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-right-circle-outline:before {
-  content: "\FB10"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-chevron-up:before {
   content: "\F143"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-up-box:before {
-  content: "\F9DB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-up-box-outline:before {
-  content: "\F9DC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-up-circle:before {
-  content: "\FB11"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-chevron-up-circle-outline:before {
-  content: "\FB12"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-chili-hot:before {
@@ -15225,7 +14649,7 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F61A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-christianity:before {
+.mdi-christiantiy:before {
   content: "\F952"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -15241,48 +14665,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8D4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-medium:before {
-  content: "\F9DD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-circle-outline:before {
   content: "\F765"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-1:before {
-  content: "\FA9D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-2:before {
-  content: "\FA9E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-3:before {
-  content: "\FA9F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-4:before {
-  content: "\FAA0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-5:before {
-  content: "\FAA1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-6:before {
-  content: "\FAA2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-7:before {
-  content: "\FAA3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-slice-8:before {
-  content: "\FAA4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-circle-small:before {
-  content: "\F9DE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cisco-webex:before {
@@ -15291,14 +14675,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-city:before {
   content: "\F146"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-city-variant:before {
-  content: "\FA35"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-city-variant-outline:before {
-  content: "\FA36"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-clipboard:before {
@@ -15351,10 +14727,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-clipboard-text:before {
   content: "\F14E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-clipboard-text-outline:before {
-  content: "\FA37"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-clippy:before {
@@ -15441,10 +14813,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F15F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cloud-alert:before {
-  content: "\F9DF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cloud-braces:before {
   content: "\F7B4"; }
 
@@ -15475,10 +14843,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cloud-print-outline:before {
   content: "\F166"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-cloud-question:before {
-  content: "\FA38"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cloud-search:before {
@@ -15593,14 +14957,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F640"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-collapse-all:before {
-  content: "\FAA5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-collapse-all-outline:before {
-  content: "\FAA6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-color-helper:before {
   content: "\F179"; }
 
@@ -15625,36 +14981,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F17E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-arrow-left:before {
-  content: "\F9E0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-arrow-left-outline:before {
-  content: "\F9E1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-arrow-right:before {
-  content: "\F9E2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-arrow-right-outline:before {
-  content: "\F9E3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-check:before {
   content: "\F17F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-check-outline:before {
   content: "\F180"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-eye:before {
-  content: "\FA39"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-eye-outline:before {
-  content: "\FA3A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-multiple:before {
@@ -15667,10 +14999,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-outline:before {
   content: "\F182"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-plus:before {
-  content: "\F9E4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-plus-outline:before {
@@ -15699,14 +15027,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-remove-outline:before {
   content: "\F187"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-search:before {
-  content: "\FA3B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-comment-search-outline:before {
-  content: "\FA3C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-comment-text:before {
@@ -15757,18 +15077,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6CA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-contain:before {
-  content: "\FA3D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-contain-end:before {
-  content: "\FA3E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-contain-start:before {
-  content: "\FA3F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-content-copy:before {
   content: "\F18F"; }
 
@@ -15799,10 +15107,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-content-save-settings:before {
   content: "\F61B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-content-save-settings-outline:before {
-  content: "\FB13"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-contrast:before {
@@ -15865,10 +15169,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F675"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-credit-card-refund:before {
-  content: "\FAA7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-credit-card-scan:before {
   content: "\F19D"; }
 
@@ -15915,10 +15215,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cryengine:before {
   content: "\F958"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-crystal-ball:before {
-  content: "\FB14"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-cube:before {
@@ -16005,10 +15301,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1B0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-currency-php:before {
-  content: "\F9E5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-currency-rub:before {
   content: "\F1B1"; }
 
@@ -16065,20 +15357,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1B8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-database-check:before {
-  content: "\FAA8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-database-export:before {
   content: "\F95D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-database-import:before {
   content: "\F95C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-database-lock:before {
-  content: "\FAA9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-database-minus:before {
@@ -16149,10 +15433,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5E8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-delete-outline:before {
-  content: "\F9E6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-delete-restore:before {
   content: "\F818"; }
 
@@ -16185,16 +15465,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1C4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-desktop-mac-dashboard:before {
-  content: "\F9E7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-desktop-tower:before {
   content: "\F1C5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-desktop-tower-monitor:before {
-  content: "\FAAA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-details:before {
@@ -16285,24 +15557,20 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F641"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-disc:before {
-  content: "\F5EE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-disc-alert:before {
-  content: "\F1D1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-disc-player:before {
-  content: "\F95F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-discord:before {
   content: "\F66F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dishwasher:before {
-  content: "\FAAB"; }
+.mdi-disk:before {
+  content: "\F5EE"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-disk-alert:before {
+  content: "\F1D1"; }
+
+/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
+.mdi-disk-player:before {
+  content: "\F95F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-disqus:before {
@@ -16319,10 +15587,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-division-box:before {
   content: "\F1D5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dlna:before {
-  content: "\FA40"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-dna:before {
@@ -16343,22 +15607,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-docker:before {
   content: "\F867"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-doctor:before {
-  content: "\FA41"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dog:before {
-  content: "\FA42"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dog-service:before {
-  content: "\FAAC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dog-side:before {
-  content: "\FA43"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-dolby:before {
@@ -16389,10 +15637,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F868"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-dot-net:before {
-  content: "\FAAD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-dots-horizontal:before {
   content: "\F1D8"; }
 
@@ -16415,10 +15659,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-download:before {
   content: "\F1DA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-download-multiple:before {
-  content: "\F9E8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-download-network:before {
@@ -16477,10 +15717,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7C4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ear-hearing-off:before {
-  content: "\FA44"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-earth:before {
   content: "\F1E7"; }
 
@@ -16499,18 +15735,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-edge:before {
   content: "\F1E9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-egg:before {
-  content: "\FAAE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-egg-easter:before {
-  content: "\FAAF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-eight-track:before {
-  content: "\F9E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-eject:before {
@@ -16541,18 +15765,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6CE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-check:before {
-  content: "\FAB0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-check-outline:before {
-  content: "\FAB1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-lock:before {
-  content: "\F1F1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-email-open:before {
   content: "\F1EF"; }
 
@@ -16565,14 +15777,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1F0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-plus:before {
-  content: "\F9EA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-plus-outline:before {
-  content: "\F9EB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-email-search:before {
   content: "\F960"; }
 
@@ -16581,12 +15785,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F961"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-email-variant:before {
-  content: "\F5F0"; }
+.mdi-email-secure:before {
+  content: "\F1F1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ember:before {
-  content: "\FB15"; }
+.mdi-email-variant:before {
+  content: "\F5F0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-emby:before {
@@ -16637,14 +15841,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F1FA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-engine-off:before {
-  content: "\FA45"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-engine-off-outline:before {
-  content: "\FA46"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-engine-outline:before {
   content: "\F1FB"; }
 
@@ -16667,10 +15863,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-escalator:before {
   content: "\F1FF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-et:before {
-  content: "\FAB2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ethereum:before {
@@ -16709,20 +15901,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F205"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-exit-run:before {
-  content: "\FA47"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-exit-to-app:before {
   content: "\F206"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-expand-all:before {
-  content: "\FAB3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-expand-all-outline:before {
-  content: "\FAB4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-exponent:before {
@@ -16797,10 +15977,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F20E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-facebook-workplace:before {
-  content: "\FB16"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-factory:before {
   content: "\F20F"; }
 
@@ -16829,14 +16005,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6D2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-feature-search:before {
-  content: "\FA48"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-feature-search-outline:before {
-  content: "\FA49"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-fedora:before {
   content: "\F8DA"; }
 
@@ -16851,18 +16019,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-account:before {
   content: "\F73A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-alert:before {
-  content: "\FA4A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-alert-outline:before {
-  content: "\FA4B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-cabinet:before {
-  content: "\FAB5"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-chart:before {
@@ -16891,22 +16047,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-document-box:before {
   content: "\F21A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-document-box-multiple:before {
-  content: "\FAB6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-document-box-multiple-outline:before {
-  content: "\FAB7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-document-box-outline:before {
-  content: "\F9EC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-document-outline:before {
-  content: "\F9ED"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-download:before {
@@ -16947,10 +16087,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-lock:before {
   content: "\F221"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-move:before {
-  content: "\FAB8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-multiple:before {
@@ -16997,14 +16133,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F86E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-replace:before {
-  content: "\FB17"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-replace-outline:before {
-  content: "\FB18"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-restore:before {
   content: "\F670"; }
 
@@ -17019,14 +16147,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-undo:before {
   content: "\F8DB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-upload:before {
-  content: "\FA4C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-file-upload-outline:before {
-  content: "\FA4D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-file-video:before {
@@ -17205,24 +16325,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F249"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-floppy-variant:before {
-  content: "\F9EE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-flower:before {
   content: "\F24A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-flower-outline:before {
-  content: "\F9EF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-flower-tulip:before {
-  content: "\F9F0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-flower-tulip-outline:before {
-  content: "\F9F1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-folder:before {
@@ -17231,14 +16335,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-folder-account:before {
   content: "\F24C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-folder-clock:before {
-  content: "\FAB9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-folder-clock-outline:before {
-  content: "\FABA"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-folder-download:before {
@@ -17397,10 +16493,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F754"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-annotation-minus:before {
-  content: "\FABB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-format-annotation-plus:before {
   content: "\F646"; }
 
@@ -17443,14 +16535,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-format-font:before {
   content: "\F6D5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-font-size-decrease:before {
-  content: "\F9F2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-font-size-increase:before {
-  content: "\F9F3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-format-header-1:before {
@@ -17515,18 +16599,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-format-italic:before {
   content: "\F277"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-letter-case:before {
-  content: "\FB19"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-letter-case-lower:before {
-  content: "\FB1A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-format-letter-case-upper:before {
-  content: "\FB1B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-format-line-spacing:before {
@@ -17829,20 +16901,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F73B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-gesture-pinch:before {
-  content: "\FABC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-gesture-spread:before {
-  content: "\FABD"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-gesture-swipe-down:before {
   content: "\F73C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-gesture-swipe-horizontal:before {
-  content: "\FABE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-gesture-swipe-left:before {
@@ -17855,10 +16915,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-gesture-swipe-up:before {
   content: "\F73F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-gesture-swipe-vertical:before {
-  content: "\FABF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-gesture-tap:before {
@@ -17875,10 +16931,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ghost:before {
   content: "\F2A0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ghost-off:before {
-  content: "\F9F4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-gift:before {
@@ -18029,10 +17081,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6DB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-google-lens:before {
-  content: "\F9F5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-google-maps:before {
   content: "\F5F5"; }
 
@@ -18063,10 +17111,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-google-plus-box:before {
   content: "\F2BE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-google-spreadsheet:before {
-  content: "\F9F6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-google-translate:before {
@@ -18141,10 +17185,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F624"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hail:before {
-  content: "\FAC0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-hamburger:before {
   content: "\F684"; }
 
@@ -18153,36 +17193,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F8E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand:before {
-  content: "\FA4E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-okay:before {
-  content: "\FA4F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-peace:before {
-  content: "\FA50"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-peace-variant:before {
-  content: "\FA51"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-pointing-down:before {
-  content: "\FA52"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-pointing-left:before {
-  content: "\FA53"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-hand-pointing-right:before {
   content: "\F2C7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hand-pointing-up:before {
-  content: "\FA54"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-hanger:before {
@@ -18265,14 +17277,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F6DF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-heart-multiple:before {
-  content: "\FA55"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-heart-multiple-outline:before {
-  content: "\FA56"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-heart-off:before {
   content: "\F758"; }
 
@@ -18283,10 +17287,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-heart-pulse:before {
   content: "\F5F6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-helicopter:before {
-  content: "\FAC1"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-help:before {
@@ -18319,38 +17319,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-hexagon-outline:before {
   content: "\F2D9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-1:before {
-  content: "\FAC2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-2:before {
-  content: "\FAC3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-3:before {
-  content: "\FAC4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-4:before {
-  content: "\FAC5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-5:before {
-  content: "\FAC6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagon-slice-6:before {
-  content: "\FAC7"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagram:before {
-  content: "\FAC8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-hexagram-outline:before {
-  content: "\FAC9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-high-definition:before {
@@ -18461,10 +17429,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F2DF"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-horseshoe:before {
-  content: "\FA57"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-hospital:before {
   content: "\F2E0"; }
 
@@ -18509,18 +17473,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F649"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-female-boy:before {
-  content: "\FA58"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-female-female:before {
-  content: "\FA59"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-female-girl:before {
-  content: "\FA5A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-human-greeting:before {
   content: "\F64A"; }
 
@@ -18537,20 +17489,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F64D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-male-boy:before {
-  content: "\FA5B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-human-male-female:before {
   content: "\F2E8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-male-girl:before {
-  content: "\FA5C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-human-male-male:before {
-  content: "\FA5D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-human-pregnant:before {
@@ -18627,10 +17567,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-image-filter-vintage:before {
   content: "\F2F8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-image-move:before {
-  content: "\F9F7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-image-multiple:before {
@@ -18711,14 +17647,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-invert-colors:before {
   content: "\F301"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ip:before {
-  content: "\FA5E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-ip-network:before {
-  content: "\FA5F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-islam:before {
@@ -18817,14 +17745,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F311"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-keyboard-settings:before {
-  content: "\F9F8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-keyboard-settings-outline:before {
-  content: "\F9F9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-keyboard-tab:before {
   content: "\F312"; }
 
@@ -18837,14 +17757,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F744"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-knife:before {
-  content: "\F9FA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-knife-military:before {
-  content: "\F9FB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-kodi:before {
   content: "\F314"; }
 
@@ -18853,24 +17765,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F315"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-label-off:before {
-  content: "\FACA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-label-off-outline:before {
-  content: "\FACB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-label-outline:before {
   content: "\F316"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-label-variant:before {
-  content: "\FACC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-label-variant-outline:before {
-  content: "\FACD"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ladybug:before {
@@ -18925,10 +17821,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F31D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-language-java:before {
-  content: "\FB1C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-language-javascript:before {
   content: "\F31E"; }
 
@@ -18951,10 +17843,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-language-r:before {
   content: "\F7D3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-language-ruby-on-rails:before {
-  content: "\FACE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-language-swift:before {
@@ -18985,10 +17873,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F325"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-laravel:before {
-  content: "\FACF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-lastfm:before {
   content: "\F326"; }
 
@@ -19011,14 +17895,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-layers-off:before {
   content: "\F329"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-layers-off-outline:before {
-  content: "\F9FC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-layers-outline:before {
-  content: "\F9FD"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-lead-pencil:before {
@@ -19105,14 +17981,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F336"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-lighthouse:before {
-  content: "\F9FE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-lighthouse-on:before {
-  content: "\F9FF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-link:before {
   content: "\F337"; }
 
@@ -19143,10 +18011,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-linux-mint:before {
   content: "\F8EC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-litecoin:before {
-  content: "\FA60"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-loading:before {
@@ -19237,10 +18101,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F346"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-lyft:before {
-  content: "\FB1D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-magnet:before {
   content: "\F347"; }
 
@@ -19261,20 +18121,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F34A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-magnify-minus-cursor:before {
-  content: "\FA61"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-magnify-minus-outline:before {
   content: "\F6EB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-magnify-plus:before {
   content: "\F34B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-magnify-plus-cursor:before {
-  content: "\FA62"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-magnify-plus-outline:before {
@@ -19291,10 +18143,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-map:before {
   content: "\F34D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-map-legend:before {
-  content: "\FA00"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-map-marker:before {
@@ -19369,14 +18217,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F355"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-mastodon:before {
-  content: "\FAD0"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-mastodon-variant:before {
-  content: "\FAD1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-material-design:before {
   content: "\F985"; }
 
@@ -19409,10 +18249,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F35A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-meetup:before {
-  content: "\FAD2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-memory:before {
   content: "\F35B"; }
 
@@ -19433,24 +18269,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F35E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-menu-left-outline:before {
-  content: "\FA01"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-menu-right:before {
   content: "\F35F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-menu-right-outline:before {
-  content: "\FA02"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-menu-swap:before {
-  content: "\FA63"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-menu-swap-outline:before {
-  content: "\FA64"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-menu-up:before {
@@ -19467,10 +18287,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-message-alert:before {
   content: "\F362"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-message-alert-outline:before {
-  content: "\FA03"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-message-bulleted:before {
@@ -19601,14 +18417,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F373"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-mini-sd:before {
-  content: "\FA04"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-minidisc:before {
-  content: "\FA05"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-minus:before {
   content: "\F374"; }
 
@@ -19655,10 +18463,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-monitor-cellphone-star:before {
   content: "\F989"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-monitor-dashboard:before {
-  content: "\FA06"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-monitor-multiple:before {
@@ -19743,10 +18547,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-music-circle:before {
   content: "\F386"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-music-circle-outline:before {
-  content: "\FAD3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-music-note:before {
@@ -19969,10 +18769,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-0:before {
-  content: "\30"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-0-box:before {
   content: "\F3A1"; }
 
@@ -19983,10 +18779,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-0-box-outline:before {
   content: "\F3A3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-1:before {
-  content: "\31"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-1-box:before {
@@ -20001,10 +18793,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3A6"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-2:before {
-  content: "\32"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-2-box:before {
   content: "\F3A7"; }
 
@@ -20015,10 +18803,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-2-box-outline:before {
   content: "\F3A9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-3:before {
-  content: "\33"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-3-box:before {
@@ -20033,10 +18817,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3AC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-4:before {
-  content: "\34"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-4-box:before {
   content: "\F3AD"; }
 
@@ -20047,10 +18827,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-4-box-outline:before {
   content: "\F3AF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-5:before {
-  content: "\35"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-5-box:before {
@@ -20065,10 +18841,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3B2"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-6:before {
-  content: "\36"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-6-box:before {
   content: "\F3B3"; }
 
@@ -20079,10 +18851,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-6-box-outline:before {
   content: "\F3B5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-7:before {
-  content: "\37"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-7-box:before {
@@ -20097,10 +18865,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3B8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-8:before {
-  content: "\38"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-8-box:before {
   content: "\F3B9"; }
 
@@ -20111,10 +18875,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-8-box-outline:before {
   content: "\F3BB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-numeric-9:before {
-  content: "\39"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-numeric-9-box:before {
@@ -20227,10 +18987,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-orbit:before {
   content: "\F018"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-origin:before {
-  content: "\FB2B"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ornament:before {
@@ -20477,7 +19233,7 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F3F7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-phone-lock:before {
+.mdi-phone-locked:before {
   content: "\F3F8"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -20593,14 +19349,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F408"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-pinwheel:before {
-  content: "\FAD4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-pinwheel-outline:before {
-  content: "\FAD5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-pipe:before {
   content: "\F7E4"; }
 
@@ -20611,10 +19359,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-pipe-leak:before {
   content: "\F888"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-pirate:before {
-  content: "\FA07"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-pistol:before {
@@ -20753,10 +19497,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F41D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-pokemon-go:before {
-  content: "\FA08"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-poker-chip:before {
   content: "\F82F"; }
 
@@ -20857,10 +19597,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F905"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-powershell:before {
-  content: "\FA09"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-prescription:before {
   content: "\F705"; }
 
@@ -20887,10 +19623,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-printer-settings:before {
   content: "\F706"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-printer-wireless:before {
-  content: "\FA0A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-priority-high:before {
@@ -20941,10 +19673,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F431"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-puzzle-outline:before {
-  content: "\FA65"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-qi:before {
   content: "\F998"; }
 
@@ -20973,14 +19701,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F435"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-quality-low:before {
-  content: "\FA0B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-quality-medium:before {
-  content: "\FA0C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-quicktime:before {
   content: "\F436"; }
 
@@ -20995,14 +19715,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-radiator:before {
   content: "\F438"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-radiator-disabled:before {
-  content: "\FAD6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-radiator-off:before {
-  content: "\FAD7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-radio:before {
@@ -21097,24 +19809,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F44F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-reflect-horizontal:before {
-  content: "\FA0D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-reflect-vertical:before {
-  content: "\FA0E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-refresh:before {
   content: "\F450"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-regex:before {
   content: "\F451"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-registered-trademark:before {
-  content: "\FA66"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-relative-scale:before {
@@ -21177,18 +19877,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F45C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-resistor:before {
-  content: "\FB1F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-resistor-nodes:before {
-  content: "\FB20"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-resize:before {
-  content: "\FA67"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-resize-bottom-right:before {
   content: "\F45D"; }
 
@@ -21221,16 +19909,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F70A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-rhombus-medium:before {
-  content: "\FA0F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-rhombus-outline:before {
   content: "\F70B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-rhombus-split:before {
-  content: "\FA10"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ribbon:before {
@@ -21255,10 +19935,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-robot:before {
   content: "\F6A8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-robot-industrial:before {
-  content: "\FB21"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-robot-vacuum:before {
@@ -21305,10 +19981,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F469"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-router-wireless-settings:before {
-  content: "\FA68"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-routes:before {
   content: "\F46A"; }
 
@@ -21335,10 +20007,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-run-fast:before {
   content: "\F46E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-safe:before {
-  content: "\FA69"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-sale:before {
@@ -21395,10 +20063,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-school:before {
   content: "\F474"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-scissors-cutting:before {
-  content: "\FA6A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-screen-rotation:before {
@@ -21469,10 +20133,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F88E"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-security-account-outline:before {
-  content: "\FA11"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-security-close:before {
   content: "\F99B"; }
 
@@ -21501,14 +20161,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F486"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-select-compare:before {
-  content: "\FAD8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-select-drag:before {
-  content: "\FA6B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-select-inverse:before {
   content: "\F487"; }
 
@@ -21521,10 +20173,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F489"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-selection-drag:before {
-  content: "\FA6C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-selection-off:before {
   content: "\F776"; }
 
@@ -21533,7 +20181,7 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F48A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-send-lock:before {
+.mdi-send-secure:before {
   content: "\F7EC"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -21617,10 +20265,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F494"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-settings-helper:before {
-  content: "\FA6D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-settings-outline:before {
   content: "\F8BA"; }
 
@@ -21677,36 +20321,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F499"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shield-plus:before {
-  content: "\FAD9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shield-plus-outline:before {
-  content: "\FADA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shield-remove:before {
-  content: "\FADB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shield-remove-outline:before {
-  content: "\FADC"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ship-wheel:before {
   content: "\F832"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shoe-formal:before {
-  content: "\FB22"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shoe-heel:before {
-  content: "\FB23"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-shopify:before {
-  content: "\FADD"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-shopping:before {
@@ -21785,10 +20401,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F713"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-signal-5g:before {
-  content: "\FA6E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-signal-cellular-1:before {
   content: "\F8BB"; }
 
@@ -21821,20 +20433,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F60A"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-silo:before {
-  content: "\FB24"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-silverware:before {
   content: "\F4A3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-silverware-fork:before {
   content: "\F4A4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-silverware-fork-knife:before {
-  content: "\FA6F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-silverware-spoon:before {
@@ -21855,10 +20459,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-sim-off:before {
   content: "\F4A9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-sina-weibo:before {
-  content: "\FADE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-sitemap:before {
@@ -21925,10 +20525,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4B3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-smog:before {
-  content: "\FA70"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-smoke-detector:before {
   content: "\F392"; }
 
@@ -21963,10 +20559,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-sofa:before {
   content: "\F4B9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-solar-power:before {
-  content: "\FA71"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-solid:before {
@@ -22089,10 +20681,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F665"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-spray-bottle:before {
-  content: "\FADF"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-square:before {
   content: "\F763"; }
 
@@ -22109,14 +20697,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4CB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-square-medium:before {
-  content: "\FA12"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-square-medium-outline:before {
-  content: "\FA13"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-square-outline:before {
   content: "\F762"; }
 
@@ -22127,14 +20707,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-square-root-box:before {
   content: "\F9A2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-square-small:before {
-  content: "\FA14"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-squeegee:before {
-  content: "\FAE0"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-ssh:before {
@@ -22165,14 +20737,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4CE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-box:before {
-  content: "\FA72"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-box-outline:before {
-  content: "\FA73"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-star-circle:before {
   content: "\F4CF"; }
 
@@ -22185,14 +20749,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F9A4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-four-points:before {
-  content: "\FAE1"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-four-points-outline:before {
-  content: "\FAE2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-star-half:before {
   content: "\F4D0"; }
 
@@ -22203,14 +20759,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-star-outline:before {
   content: "\F4D2"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-three-points:before {
-  content: "\FAE3"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-star-three-points-outline:before {
-  content: "\FAE4"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-steam:before {
@@ -22285,24 +20833,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4DE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-strava:before {
-  content: "\FB25"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-subdirectory-arrow-left:before {
   content: "\F60C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-subdirectory-arrow-right:before {
   content: "\F60D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-subtitles:before {
-  content: "\FA15"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-subtitles-outline:before {
-  content: "\FA16"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-subway:before {
@@ -22377,10 +20913,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F786"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-symfony:before {
-  content: "\FAE5"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-sync:before {
   content: "\F4E6"; }
 
@@ -22397,16 +20929,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4E9"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-tab-minus:before {
-  content: "\FB26"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tab-plus:before {
   content: "\F75B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-tab-remove:before {
-  content: "\FB27"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tab-unselected:before {
@@ -22415,10 +20939,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-table:before {
   content: "\F4EB"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-table-border:before {
-  content: "\FA17"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-table-column:before {
@@ -22455,14 +20975,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-table-of-contents:before {
   content: "\F835"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-table-plus:before {
-  content: "\FA74"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-table-remove:before {
-  content: "\FA75"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-table-row:before {
@@ -22549,16 +21061,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F4FD"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-tape-measure:before {
-  content: "\FB28"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-target:before {
   content: "\F4FE"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-target-variant:before {
-  content: "\FA76"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-taxi:before {
@@ -22575,10 +21079,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-telegram:before {
   content: "\F501"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-telescope:before {
-  content: "\FB29"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-television:before {
@@ -22801,14 +21301,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F522"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-toggle-switch-off-outline:before {
-  content: "\FA18"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-toggle-switch-outline:before {
-  content: "\FA19"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-toilet:before {
   content: "\F9AA"; }
 
@@ -22889,10 +21381,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F891"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-trademark:before {
-  content: "\FA77"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-traffic-light:before {
   content: "\F52B"; }
 
@@ -22935,14 +21423,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-translate:before {
   content: "\F5CA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-trash-can:before {
-  content: "\FA78"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-trash-can-outline:before {
-  content: "\FA79"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-treasure-chest:before {
@@ -23014,18 +21494,10 @@ form input[type="checkbox"].md-radio + label:before,
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tshirt-crew:before {
-  content: "\FA7A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-tshirt-crew-outline:before {
   content: "\F53F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-tshirt-v:before {
-  content: "\FA7B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-tshirt-v-outline:before {
   content: "\F540"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
@@ -23177,20 +21649,12 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7FB"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-variable:before {
-  content: "\FAE6"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vector-arrange-above:before {
   content: "\F554"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vector-arrange-below:before {
   content: "\F555"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-vector-bezier:before {
-  content: "\FAE7"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vector-circle:before {
@@ -23277,10 +21741,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F565"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-vhs:before {
-  content: "\FA1A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vibrate:before {
   content: "\F566"; }
 
@@ -23341,10 +21801,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F569"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-video-vintage:before {
-  content: "\FA1B"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-view-agenda:before {
   content: "\F56A"; }
 
@@ -23363,10 +21819,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-view-dashboard:before {
   content: "\F56E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-view-dashboard-outline:before {
-  content: "\FA1C"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-view-dashboard-variant:before {
@@ -23425,12 +21877,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F893"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-visual-studio:before {
+.mdi-visualstudio:before {
   content: "\F610"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-visual-studio-code:before {
-  content: "\FA1D"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vk:before {
@@ -23487,14 +21935,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-volume-plus:before {
   content: "\F75C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-vote:before {
-  content: "\FA1E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-vote-outline:before {
-  content: "\FA1F"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-vpn:before {
@@ -23853,14 +22293,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F5B3"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-windows-classic:before {
-  content: "\FA20"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-wiper:before {
-  content: "\FAE8"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-wordpress:before {
   content: "\F5B4"; }
 
@@ -23903,10 +22335,6 @@ form input[type="checkbox"].md-radio + label:before,
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-xbox-controller-battery-alert:before {
   content: "\F74A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-xbox-controller-battery-charging:before {
-  content: "\FA21"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-xbox-controller-battery-empty:before {
@@ -23957,10 +22385,6 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F7FE"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-yahoo:before {
-  content: "\FB2A"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-yammer:before {
   content: "\F788"; }
 
@@ -23993,68 +22417,8 @@ form input[type="checkbox"].md-radio + label:before,
   content: "\F448"; }
 
 /* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-z-wave:before {
-  content: "\FAE9"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zend:before {
-  content: "\FAEA"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-zip-box:before {
   content: "\F5C4"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zip-disk:before {
-  content: "\FA22"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-aquarius:before {
-  content: "\FA7C"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-aries:before {
-  content: "\FA7D"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-cancer:before {
-  content: "\FA7E"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-capricorn:before {
-  content: "\FA7F"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-gemini:before {
-  content: "\FA80"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-leo:before {
-  content: "\FA81"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-libra:before {
-  content: "\FA82"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-pisces:before {
-  content: "\FA83"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-sagittarius:before {
-  content: "\FA84"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-scorpio:before {
-  content: "\FA85"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-taurus:before {
-  content: "\FA86"; }
-
-/* line 2, ../../resources/assets/libs/mdi/scss/_icons.scss */
-.mdi-zodiac-virgo:before {
-  content: "\FA87"; }
 
 /* line 7, ../../resources/assets/libs/mdi/scss/_icons.scss */
 .mdi-blank:before {
@@ -25178,10 +23542,10 @@ html, html a, html .discussion-post-box .post-content-box .text-description-post
     color: #6d6d6d; }
 
 /* line 385, ../../resources/assets/sass/material/base/_fonts.scss */
-.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > :hover, .wrap-publishied-entries .text-description-entry > h1 > :focus, .wrap-publishied-entries .text-description-entry h2 > :hover, .wrap-publishied-entries .text-description-entry h2 > :focus, .wrap-publishied-entries .text-description-entry h3 > :hover, .wrap-publishied-entries .text-description-entry h3 > :focus, .wrap-publishied-entries .text-description-entry h4 > :hover, .wrap-publishied-entries .text-description-entry h4 > :focus, .wrap-publishied-entries .text-description-entry h5 > :hover, .wrap-publishied-entries .text-description-entry h5 > :focus, .wrap-publishied-entries .text-description-entry h6 > :hover, .wrap-publishied-entries .text-description-entry h6 > :focus {
+.dark-text, .wrap-publishied-entries .text-description-entry > h1, .wrap-publishied-entries .text-description-entry h2, .wrap-publishied-entries .text-description-entry h3, .wrap-publishied-entries .text-description-entry h4, .wrap-publishied-entries .text-description-entry h5, .wrap-publishied-entries .text-description-entry h6, .wrap-publishied-entries .text-description-entry > h1 > *, .wrap-publishied-entries .text-description-entry h2 > *, .wrap-publishied-entries .text-description-entry h3 > *, .wrap-publishied-entries .text-description-entry h4 > *, .wrap-publishied-entries .text-description-entry h5 > *, .wrap-publishied-entries .text-description-entry h6 > *, .wrap-publishied-entries .text-description-entry > h1 > *:hover, .wrap-publishied-entries .text-description-entry > h1 > *:focus, .wrap-publishied-entries .text-description-entry h2 > *:hover, .wrap-publishied-entries .text-description-entry h2 > *:focus, .wrap-publishied-entries .text-description-entry h3 > *:hover, .wrap-publishied-entries .text-description-entry h3 > *:focus, .wrap-publishied-entries .text-description-entry h4 > *:hover, .wrap-publishied-entries .text-description-entry h4 > *:focus, .wrap-publishied-entries .text-description-entry h5 > *:hover, .wrap-publishied-entries .text-description-entry h5 > *:focus, .wrap-publishied-entries .text-description-entry h6 > *:hover, .wrap-publishied-entries .text-description-entry h6 > *:focus {
   color: #1e1e1e !important; }
   /* line 388, ../../resources/assets/sass/material/base/_fonts.scss */
-  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > :focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > :hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > :focus *:not(a) {
+  .dark-text *:not(a), .wrap-publishied-entries .text-description-entry > h1 *:not(a), .wrap-publishied-entries .text-description-entry h2 *:not(a), .wrap-publishied-entries .text-description-entry h3 *:not(a), .wrap-publishied-entries .text-description-entry h4 *:not(a), .wrap-publishied-entries .text-description-entry h5 *:not(a), .wrap-publishied-entries .text-description-entry h6 *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry > h1 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h2 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h3 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h4 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h5 > *:focus *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:hover *:not(a), .wrap-publishied-entries .text-description-entry h6 > *:focus *:not(a) {
     color: #1e1e1e; }
 
 /* line 393, ../../resources/assets/sass/material/base/_fonts.scss */
@@ -53083,7 +51447,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -53093,7 +51457,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -53103,7 +51467,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -53113,7 +51477,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56287,10 +54651,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 233, ../../resources/assets/sass/material/module/_editors.scss */
@@ -69837,7 +68201,6 @@ ul.format-countdown > li {
   /* line 108, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages {
     width: auto;
-    min-width: 102%;
     padding: 0;
     margin: 0 -0.625rem;
     counter-reset: stage-counter;
@@ -69891,11 +68254,12 @@ ul.format-countdown > li {
         box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3); }
         /* line 159, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current > label {
-          color: #2E2E2E; }
-        /* line 163, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          color: #2E2E2E;
+          cursor: pointer; }
+        /* line 164, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current .date-program {
           color: #2E2E2E; }
-        /* line 169, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 170, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current .progress-stage:before {
           content: counter(stage-counter);
           margin-top: -1.0625rem;
@@ -69971,7 +68335,7 @@ ul.format-countdown > li {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 195, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 196, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage {
         position: relative;
         width: 100%;
@@ -69991,7 +68355,7 @@ ul.format-countdown > li {
         text-align: center;
         counter-increment: stage-counter;
         cursor: pointer; }
-        /* line 208, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 209, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage > label {
           padding: 0 3.625rem;
           display: block;
@@ -70001,14 +68365,14 @@ ul.format-countdown > li {
           font-size: 1.0625rem;
           font-weight: 500;
           white-space: normal; }
-        /* line 221, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 222, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .date-program {
           font-size: 0.9375rem;
           font-weight: 300;
           white-space: normal;
           padding: 0 1.25rem;
           color: #CCCCCC; }
-        /* line 231, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 232, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage {
           position: relative;
           padding: 0;
@@ -70018,7 +68382,7 @@ ul.format-countdown > li {
           margin: 0.9375rem 0 1.5625rem;
           border: none;
           overflow: visible; }
-          /* line 241, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 242, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage:before {
             content: counter(stage-counter);
             position: absolute;
@@ -70099,17 +68463,17 @@ ul.format-countdown > li {
                 -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-          /* line 268, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 269, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage .meter-progress-stage {
             width: 0px;
             background-color: #000000; }
-        /* line 277, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 278, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized > label {
           color: #000000; }
-        /* line 281, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 282, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .date-program {
           color: #2E2E2E; }
-        /* line 287, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 288, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .progress-stage:before {
           content: "\F12C";
           margin-top: -0.75rem;
@@ -70183,16 +68547,16 @@ ul.format-countdown > li {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 310, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 311, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current {
           background-color: #FFFFFF; }
-          /* line 313, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 314, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current > label {
             color: #2E2E2E; }
-          /* line 317, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 318, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .date-program {
             color: #2E2E2E; }
-          /* line 323, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 324, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .progress-stage:before {
             content: counter(stage-counter);
             margin-top: -0.6875rem;
@@ -70268,33 +68632,33 @@ ul.format-countdown > li {
                 -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 348, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 349, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .meter-progress-stage {
           width: 100%; }
-        /* line 354, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 355, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .meter-progress-stage {
           width: 50%; }
-      /* line 360, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 361, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .description-stage {
         height: 100%; }
-  /* line 366, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 367, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents {
     margin: 0; }
-    /* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 370, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .panel-detail {
       padding-bottom: 3.75rem;
       z-index: 10; }
-      /* line 373, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 374, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .panel-detail #call-submenu-program-schedule {
         margin-bottom: 3.125rem; }
-    /* line 379, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 380, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list > li {
       margin-bottom: 1.5625rem; }
-      /* line 382, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 383, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list > li .resources-icon {
         color: #999999;
         border-color: #999999; }
-      /* line 387, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 388, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list > li > a {
         background-color: transparent;
         color: #777777;
@@ -70302,38 +68666,38 @@ ul.format-countdown > li {
         font-weight: 400;
         line-height: 1.2;
         text-align: left; }
-        /* line 395, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 396, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list > li > a:hover {
           text-decoration: underline;
           color: #000000; }
-    /* line 402, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 403, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice {
       float: none;
       width: 100%;
       max-width: 100%;
       white-space: normal; }
-      /* line 409, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 410, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a {
         border-bottom: none; }
-      /* line 414, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 415, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a {
         border-bottom: none;
         color: #000000; }
-        /* line 418, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 419, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a:hover {
           text-decoration: none;
           cursor: default; }
-      /* line 426, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 427, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents #program-phase-resources-menu-list.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title:hover > a {
         border-bottom: none; }
-    /* line 436, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 437, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .content-close {
       font-size: 1.875rem; }
-    /* line 444, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 445, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
       width: 30%;
       display: table-cell; }
-    /* line 451, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 452, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor {
       background-color: #FBFBFB;
       color: #777777;
@@ -70341,14 +68705,14 @@ ul.format-countdown > li {
       font-size: 0.9375rem;
       border-left: 4px solid #FBFBFB;
       padding-left: 1.375rem; }
-      /* line 459, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 460, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor:hover {
         background-color: #FFFFFF;
         color: #444444;
         border-bottom: none;
         border-left: 2px solid #000000;
         padding-left: 1.5rem; }
-    /* line 469, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 470, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title.active .program-content-tabtitle-anchor {
       background-color: #FFFFFF;
       font-weight: 700;
@@ -70357,59 +68721,59 @@ ul.format-countdown > li {
       border-left: 4px solid #000000;
       padding-left: 1.375rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 484, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 485, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
         width: 100%;
         display: block; } }
-    /* line 491, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 492, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content {
       width: auto;
       display: table-cell; }
-      /* line 495, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 496, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content {
         box-shadow: none;
         padding: 0; }
-        /* line 499, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 500, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
           padding-left: 5rem; }
-          /* line 502, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 503, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-title {
             font-size: 2rem;
             color: #000000;
             font-weight: 200;
             margin-bottom: 2.1875rem; }
-          /* line 509, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 510, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
             color: #000000;
             font-size: 0.875rem;
             margin: 0 0 3.125rem 1.875rem; }
-            /* line 514, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 515, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list > li {
               margin-bottom: 11px; }
-          /* line 519, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 520, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-subtitle {
             color: #000000;
             margin-top: 40px; }
-          /* line 525, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 526, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-link {
             margin-bottom: 20px;
             display: block; }
-          /* line 530, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 531, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-footer-note {
             font-size: 0.8125rem;
             color: #888888; }
         @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-          /* line 538, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 539, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
             padding-left: 1.875rem; } }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-          /* line 545, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 546, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
             padding: 3.125rem 1.25rem 0; }
-            /* line 548, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 549, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
               margin-left: 1.125rem; } }
-/* line 561, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 562, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing {
   position: absolute;
   z-index: 100;
@@ -70426,17 +68790,17 @@ ul.format-countdown > li {
   overflow: hidden;
   padding: 0 1.25rem;
   background-color: #FFFFFF; }
-  /* line 574, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 575, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown {
     height: 100%; }
-    /* line 577, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 578, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li {
       height: 100%; }
-      /* line 580, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 581, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) {
         text-align: center;
         padding: 0.5rem 0.625rem; }
-        /* line 584, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 585, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) .digit-date {
           display: inline-block;
           width: 100%;
@@ -70447,10 +68811,10 @@ ul.format-countdown > li {
           -moz-box-sizing: content-box;
           -webkit-box-sizing: content-box;
           box-sizing: content-box; }
-  /* line 603, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 604, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing.closed ul.format-countdown > li .digit-date {
     color: #CCCCCC !important; }
-/* line 612, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 613, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail #call-submenu-nav {
   position: relative;
   z-index: 1;
@@ -70458,13 +68822,13 @@ ul.format-countdown > li {
   -moz-box-shadow: 0px 2px 3px #CCCCCC;
   -webkit-box-shadow: 0px 2px 3px #CCCCCC;
   box-shadow: 0px 2px 3px #CCCCCC; }
-/* line 620, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 621, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail {
   padding-top: 1.25rem; }
-  /* line 626, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 627, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail .call-content-inner * {
     font-size: 0.9375rem; }
-/* line 636, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 637, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .drop-shared-social-program > li {
   padding-left: 1.25rem;
   padding-right: 1.25rem; }
