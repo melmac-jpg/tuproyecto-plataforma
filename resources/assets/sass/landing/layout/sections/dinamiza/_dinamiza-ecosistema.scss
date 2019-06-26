@@ -28,6 +28,15 @@
 			}
 		}
 
+		.ecosistema-text-box {
+			height: 160px;
+
+			@media #{$tablet-only} {
+			  height: auto;
+			  min-height: auto;
+			}
+		}
+
 		.ecosistema-list {
 			.ecosistema-list-item {
 				@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
