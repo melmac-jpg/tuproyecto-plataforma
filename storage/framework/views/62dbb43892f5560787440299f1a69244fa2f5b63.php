@@ -18,28 +18,33 @@
 	<br><br>
 	<p class="justify"><?php echo $report->data_general->texto_respuesta; ?></p>
 	<div class="page_break"></div>
-	<h2 class="center">OPORTUNIDADES</h2>
-	<h2>Cursos recomendados</h2>
-	<p class="justify">Te invitamos a desarrollar los siguientes cursos para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico.</p>
-	<br>
-	<table style="width: 100%">
-		<?php $__currentLoopData = $oportunidades; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-			<tr>
-				<td>
-					<img src="<?php echo e($value->imagen_convocatoria); ?>" style="width: 180px; height: 130px"></img>
-				</td>
-				<td>
-					<h3><?php echo e($value->nombre_convocatoria); ?></h3>
-					<?php if($value->descripcion_convocatoria): ?>
-						<p class="justify"> <?php echo $value->descripcion_convocatoria; ?> </p>
-					<?php else: ?>
-						''
-					<?php endif; ?>
-				</td>
-			</tr>
-		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-	</table>
-
+	<?php if(isset($oportunidades) && !empty($oportunidades)): ?>
+		<h2 class="center">OPORTUNIDADES</h2>
+		<h2>Cursos recomendados</h2>
+		<p class="justify">Te invitamos a desarrollar los siguientes cursos para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico.</p>
+		<br>
+		<table style="width: 100%">
+			<?php $__currentLoopData = $oportunidades; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+				<tr>
+					<td>
+						<img src="<?php echo e($value->imagen_convocatoria); ?>" style="width: 180px; height: 130px"></img>
+					</td>
+					<td>
+						<h3><?php echo e($value->nombre_convocatoria); ?></h3>
+						<?php if($value->descripcion_convocatoria): ?>
+							<p class="justify"> <?php echo $value->descripcion_convocatoria; ?> </p>
+						<?php else: ?>
+							''
+						<?php endif; ?>
+					</td>
+				</tr>
+			<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+		</table>
+		<?php else: ?>
+		<h2 class="center">OPORTUNIDADES</h2>
+		<p class="justify">No encontramos ningún programa que coincida con el resultado del diagnostico.</p>
+		<br>
+	<?php endif; ?>
 	<div class="page_break"></div>
 	<h2 class="center"><?php echo e($survey->nombre_encuesta); ?></h2>
 	<?php echo $__env->make('reports.form.form', compact('survey', 'groupings', 'questions', 'subquestions'), array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
