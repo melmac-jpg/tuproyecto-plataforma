@@ -18,6 +18,7 @@ use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
 
 use App\Models;
+use App\Rol;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -761,6 +762,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$query->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution());
 		        $query->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		    });
+		}else{
+
+			$query->join('seguridad.rol_usuario', function($join) {
+				$join->on('rol_usuario.user_id', '=', 'usuario.codigo_usuario')
+					->where('rol_usuario.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('rol_usuario.codigo_estado', '=', Estado::getState('active'))
+					->where('rol_usuario.role_id','=', Rol::getRole('seller'));
+			});
 		}
 
 		if(Input::has('q')){
