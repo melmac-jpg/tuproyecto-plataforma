@@ -239,6 +239,7 @@ class Dinamiza
 			$data['report'] = $report->report;
 			$data['oportunidades'] = $report->report->oportunidades;
 
+
 			$data['userSurvey'] = $userSurvey;
 			$data['answers'] = $answers;
 			$data['questions'] = $questions;
@@ -380,7 +381,8 @@ class Dinamiza
 	 	return $result;
 	}
 
-	public static function getOportunidades(Collection $answers, $totalGroups) {
+	public static function getOportunidades(Collection $answers, $totalGroups)
+	{
 		$codigo_etapa = null;
 		$codigo_eje = null;
 		$codigo_etapa_respuesta = 3634;
@@ -388,25 +390,29 @@ class Dinamiza
 		$resultado_opcion_encuesta = $result_etapa->option_code_y;
 
 		$data_score_eje = [];
-		$min_value_eje = null;
 		$object = new stdClass();
 
 		foreach ($totalGroups as $totalScore) {
-			$object->score = $totalScore->result;
-			$object->id_group = $totalScore->codigo_grupo;
-			array_push($data_score_eje, $object);
-			$min_value_eje = min($data_score_eje);
+			$object->score = $totalScore->result . '_' . $totalScore->codigo_grupo;
+			array_push($data_score_eje, $totalScore->result);
+		}
+		$min_value_eje = min($data_score_eje);
+		$min_value_eje_dates = [];
+		foreach ($totalGroups as $min_dates) {
+			if ($min_dates->result == $min_value_eje) {
+				array_push($min_value_eje_dates, $min_dates->codigo_grupo);
+			}
 		}
 
-		if ($min_value_eje->id_group == 261) {
+		if ($min_value_eje_dates[0] == 261) {
 			$codigo_eje = 1;
 		}
 
-		if ($min_value_eje->id_group == 262) {
+		if ($min_value_eje_dates[0] == 262) {
 			$codigo_eje = 2;
 		}
 
-		if ($min_value_eje->id_group == 263) {
+		if ($min_value_eje_dates[0] == 263) {
 			$codigo_eje = 3;
 		}
 

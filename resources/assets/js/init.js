@@ -706,7 +706,6 @@ var app = app || {};
 
                 '.slick-tabs-programs': {
                     dots: false,
-                    slidesToShow: 3,
                     slidesToScroll: 1,
                     centerMode: false,
                     autoplay: false,
@@ -714,22 +713,16 @@ var app = app || {};
                     infinite: false,
                     speed: 350,
                     cssEase: 'ease',
-                    arrows: true,
                     centerPadding: '0px',
                     adaptiveHeight: false,
                     variableWidth: false,
                     verticalSwiping: true,
+                    arrows: true,
                     responsive: [
-                        // {
-                        //  breakpoint: 1440,
-                        //  settings: {
-                        //      slidesToShow: 5
-                        //  }
-                        // },
                         {
                             breakpoint: 1200,
                             settings: {
-                                slidesToShow: 3,
+                                arrows: true,
                                 width: '1000px'
 
                             }
@@ -737,14 +730,14 @@ var app = app || {};
                         {
                             breakpoint: 980,
                             settings: {
-                                slidesToShow: 3,
+                                slidesToShow: 2,
                                 centerPadding: '0px'
                             }
                         },
                         {
                             breakpoint: 640,
                             settings: {
-                                slidesToShow: 2,
+                                slidesToShow: 1,
                                 centerPadding: '0px',
                                 arrows: true
                             }
@@ -753,6 +746,7 @@ var app = app || {};
                             breakpoint: 480,
                             settings: {
                                 slidesToShow: 1,
+                                centerMode: true,
                                 centerPadding: '0px',
                                 arrows: true
                             }
