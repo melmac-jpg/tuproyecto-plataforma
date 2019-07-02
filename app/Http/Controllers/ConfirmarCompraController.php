@@ -144,6 +144,8 @@ class ConfirmarCompraController extends Controller
 	{
 		if (!$request->ajax()) {
 
+
+			//Log::debug(['ConfirmarCompraController@update$request'=>$request]);
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -194,18 +196,24 @@ class ConfirmarCompraController extends Controller
 					if($totalVoucher < $purchase->valor_total_compra){
 						return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
                     }
-                    
+
                     $purchase->codigo_estado = Estado::getState('confirm');
                     $purchase->save();
                 
 					// Recursive function valid vouchers
 					$purchase->consumeVoucher();
+				}else{
+
+					$purchase->codigo_estado = Estado::getState('confirm');
+					$purchase->save();
 				}
+
 
                 // Send notification email 
 				$purchase->sendEmailPurchase($payment, $shipping);
 
 				DB::commit();
+
 				return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
 			}catch(\Exception $e){
 				DB::rollback();
@@ -235,9 +243,10 @@ class ConfirmarCompraController extends Controller
 	 */
 	public function success(Request $request, $id)
 	{
+
 		if (!$request->ajax()) {
-                     
-            
+
+
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -263,6 +272,10 @@ class ConfirmarCompraController extends Controller
 				'purchase' => $purchase,
 				'seller' => $seller
 			]);
+
+			Log::debug(['ConfirmarCompra purchase'=>$purchase]);
+		}{
+			Log::debug('ajax');
 		}
 		abort(404);
 	}

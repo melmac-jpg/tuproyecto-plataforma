@@ -64,10 +64,10 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="small-3 small-offset-3 columns">
+					<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 columns">
 						<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
 					</div>
-					<div class="small-3 columns end">
+					<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
 						<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
 					</div>
 				</div>

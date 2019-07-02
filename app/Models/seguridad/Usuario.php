@@ -740,11 +740,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
 		});
 
 		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->whereNotNull('usuario.nombre_usuario');
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
@@ -771,7 +773,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->distinct();
 		$query->orderby('text', 'asc');
-		return $query->take(50)->get();
+
+		return $query->take(20)->get();
 	}
 
 	/**
