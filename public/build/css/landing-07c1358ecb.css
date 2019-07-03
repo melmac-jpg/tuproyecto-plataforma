@@ -63252,14 +63252,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss */
     #wrapper-land.wrapper-redcoo #main-land #coomeva-modules {
       padding-top: 3.125rem; } }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-modules h4 {
-    font-size: 2rem; }
-    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 15, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-modules h4 {
-        font-size: 1.3125rem; } }
-  /* line 25, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss */
+  /* line 17, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss */
   #wrapper-land.wrapper-redcoo #main-land #coomeva-modules .modules-list > li img {
     width: 180px;
     margin-left: 45px; }
@@ -63343,9 +63336,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-news.scss */
     #wrapper-land.wrapper-redcoo #main-land #coomeva-news {
       padding-top: 3.125rem; } }
-  /* line 14, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-news.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-news h4 {
-    font-size: 2rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-partners.scss */
 #wrapper-land.wrapper-redcoo #main-land #partners-land {
@@ -83456,14 +83446,18 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 17, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
   #wrapper-land.wrapper-redcoo h4 {
     font-size: 2rem; }
-  /* line 21, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 17, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
+      #wrapper-land.wrapper-redcoo h4 {
+        font-size: 1.3125rem; } }
+  /* line 25, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
   #wrapper-land.wrapper-redcoo .button {
     -moz-border-radius: 25;
     -webkit-border-radius: 25;
     border-radius: 25;
     text-transform: initial;
     font-weight: 400; }
-  /* line 27, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
+  /* line 31, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
   #wrapper-land.wrapper-redcoo #banner-land-top {
     padding-bottom: 0;
     background-color: transparent; }
