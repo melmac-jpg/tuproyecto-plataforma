@@ -61613,7 +61613,7 @@ ul.format-countdown > li {
     #main-wrap #marketplace-wrapper #marketplace-content .panel-marketplace-purchase-evaluation ul#items-purchase-evaluation > li a {
       line-height: 2; }
   /* line 219, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-purchase.scss */
-  #main-wrap #marketplace-wrapper #marketplace-content .panel-marketplace-purchase-evaluation .btn-submit {
+  #main-wrap #marketplace-wrapper #marketplace-content .panel-marketplace-purchase-evaluation .btn, #main-wrap #marketplace-wrapper #marketplace-content .panel-marketplace-purchase-evaluation .btn-submit {
     margin-top: 2.5rem; }
   /* line 225, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-purchase.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .panel-marketplace-purchase-evaluation .desc-product-purchase-evaluation {

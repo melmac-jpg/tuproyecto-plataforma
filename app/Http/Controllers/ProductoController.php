@@ -84,6 +84,8 @@ class ProductoController extends Controller {
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
+
+
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
