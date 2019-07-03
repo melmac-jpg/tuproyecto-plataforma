@@ -1,13 +1,19 @@
 <?php $__env->startSection('content'); ?>
+<<<<<<< HEAD
 	<div id="wrapper-land" class="login-alert-display wrapper-<?php echo e($institution->slug_institucion); ?>">
 
 		
 		<div data-alert class="alert-box-tp">
+=======
+    <div id="wrapper-land" class="login-alert-display wrapper-<?php echo e($institution->slug_institucion); ?>">
+        <div data-alert class="alert-box-tp">
+>>>>>>> 653d016f386d5d670092c110efbfe249aeae6459
 			<i class="icon-alert"></i>
 			<span></span>
 			<a href="#" class="close">&times;</a>
 		</div>
 
+<<<<<<< HEAD
 		
 		<?php echo $__env->make('public.landing.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
@@ -284,6 +290,35 @@
 		</div>
 
 		
+=======
+        
+        <?php echo $__env->make('layout.mainmenu', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+
+        
+		<?php echo $__env->make('public.landing.institutions.redcoo.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+        
+        
+        <?php echo $__env->make('public.landing.institutions.redcoo.banner', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		
+        
+		<div id="main-land" class="main-section">
+
+            
+            <?php echo $__env->make('public.landing.institutions.redcoo.about', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+            
+            <?php echo $__env->make('public.landing.institutions.redcoo.modules', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+            
+            <?php echo $__env->make('public.landing.institutions.redcoo.news', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+            
+            <?php echo $__env->make('public.landing.institutions.redcoo.partners', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+        </div>
+
+        
+>>>>>>> 653d016f386d5d670092c110efbfe249aeae6459
 		<footer class="footer" id="footer-land">
 			
 			<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
@@ -291,6 +326,7 @@
 			
 			<?php echo $__env->make('public.landing.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 		</footer>
+<<<<<<< HEAD
 	</div>
 <?php $__env->stopSection(); ?>
 
@@ -325,5 +361,10 @@
 
 
 
+=======
+
+    </div>
+<?php $__env->stopSection(); ?>
+>>>>>>> 653d016f386d5d670092c110efbfe249aeae6459
 
 <?php echo $__env->make('layout.landing.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
