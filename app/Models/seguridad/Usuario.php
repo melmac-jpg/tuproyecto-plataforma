@@ -18,6 +18,7 @@ use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
 
 use App\Models;
+use App\Rol;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -740,11 +741,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
 		});
 
 		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->whereNotNull('usuario.nombre_usuario');
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
@@ -759,6 +762,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$query->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution());
 		        $query->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		    });
+		}else{
+
+			$query->join('seguridad.rol_usuario', function($join) {
+				$join->on('rol_usuario.user_id', '=', 'usuario.codigo_usuario')
+					->where('rol_usuario.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('rol_usuario.codigo_estado', '=', Estado::getState('active'))
+					->where('rol_usuario.role_id','=', Rol::getRole('seller'));
+			});
 		}
 
 		if(Input::has('q')){
@@ -771,7 +782,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->distinct();
 		$query->orderby('text', 'asc');
-		return $query->take(50)->get();
+
+		return $query->take(20)->get();
 	}
 
 	/**

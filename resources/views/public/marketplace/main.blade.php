@@ -20,7 +20,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
+									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.provider.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
 									</select>
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
@@ -37,13 +37,9 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="category" placeholder="Categorías" class="change-choice">
-										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-										@foreach(App\CategoriaProducto::getCategories(true) as $key => $value)
-											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
-										@endforeach
+									<select name="category" id="categoria_producto" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"  data-param="category" data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"   data-placeholder="Seleccione Categoría" placeholder="Seleccione Categoría }}">
 									</select>
-									<label>Categoría:</label>
+									<label for="categoria_producto">Categoría:</label>
 								</div>
 							</div>
 						</li>
@@ -1833,10 +1829,15 @@
 									<% } %>
 
 									<div class="row">
-										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
-											<div class="small-11 tablet-4 medium-3 small-centered columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
+											<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
+
+											<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 columns">
+												<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn  btn-shadow radius btn-lowerc">Ver mis compras</a>
 											</div>
+											<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
+												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn btn-submit" type="submit">Enviar</button>
+											</div>
+
 										<% } else { %>
 											<div class="small-12 columns save-section">
 												<% if(purchaser){ %>
@@ -1847,6 +1848,9 @@
 													<p class="text-md alert-text text-center">{{ transtp('marketplace.agreement.deliverables.seller') }}
 													</p>
 												<% } %>
+											</div>
+											<div class="small-11 tablet-4 medium-3 small-centered columns">
+												<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
 											</div>
 										<% } %>
 									</div>

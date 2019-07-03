@@ -25,7 +25,7 @@ class UsuarioController extends Controller {
      */
     public function __construct(SoapWrapper $soapWrapper)
     {
-        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
+        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail','listProviders']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
         $this->middleware('subscription', ['only' => ['index', 'socialNetworks']]);
 
@@ -40,14 +40,13 @@ class UsuarioController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()) {
-			if(Input::has('data') || Input::has('dataId')){
-				return response()->json(Usuario::getConsultants());
-			}
-			return response()->json(Usuario::getDataUsers());
-        }
+		if(Input::has('data') || Input::has('dataId')){
+			return response()->json(Usuario::getConsultants());
+		}
+		return response()->json(Usuario::getDataUsers());
+	}
         return view('core.user.main');
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -657,6 +656,23 @@ class UsuarioController extends Controller {
 			}
 
 			return Response::json( Usuario::buildUser($user) );
+		}
+		abort(404);
+	}
+
+	/**
+	 * Display a listing of the sellers for filters.
+	 *
+	 * @return Response
+	 */
+	public function listProviders()
+	{
+		if(Request::ajax()) {
+			if(Input::has('data') || Input::has('dataId')){
+				$response =  Usuario::getConsultants();
+				return response()->json($response);
+			}
+			return response()->json(Usuario::getDataUsers());
 		}
 		abort(404);
 	}
