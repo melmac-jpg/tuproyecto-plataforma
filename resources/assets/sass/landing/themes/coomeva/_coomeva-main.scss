@@ -14,9 +14,18 @@
 		font-weight: 400;
 	}
 
+	h4 {
+		font-size: rem-calc(32);
+
+		@media #{$mobile-only}, #{$small-only} {
+		  font-size: rem-calc(21);
+		}
+	}
+
 	.button {
 		@include border-radius(25);
 		text-transform: initial;
+		font-weight: 400;
 	}
 
 	#banner-land-top {
@@ -38,7 +47,5 @@
 		@extend %coomeva-modules !optional;
 		@extend %coomeva-news !optional;
 		@extend %coomeva-partners !optional;
-		// @extend %coomeva-benefits !optional;
-		// @extend %coomeva-support !optional;
 	}
 }

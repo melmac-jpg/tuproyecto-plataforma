@@ -14,7 +14,7 @@
         <div class="small-12 columns">
             <div class="text-center block-vpadding-both">
                 <p class="paragraph-vpadding-bottom">En Red Coomeva es posible ofrecer tus productos o servicios  entre asociados, hacer networking, desarrollar tu proyecto, idea de negocio o fortalecer tu empresa. También podrás solicitar y recibir asesoría de mentores especializados.</p>
-                <a href="" class="button button-inst-secondary medium">¡Ingresa ahora!</a>
+                <a href="https://redcoomeva.com/register" class="button button-inst-secondary medium">¡Ingresa ahora!</a>
             </div>
         </div>
     </div>

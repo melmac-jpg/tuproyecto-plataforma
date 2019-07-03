@@ -1,5 +1,5 @@
 {{-- News --}}
-<section id="coomeva-news" class="block-vpadding-bottom">
+<section id="coomeva-news">
     <div class="row">
         <div class="small-12 columns">
             <h4 class="text-center block-vpadding-bottom">¡Inspírate con las historias de nuestros empresarios y emprendedores!</h4>

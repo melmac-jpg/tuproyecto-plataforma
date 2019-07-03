@@ -12,14 +12,6 @@
 			padding-top: rem-calc(50);
 		}
 
-		h4 {
-			font-size: rem-calc(32);
-
-			@media #{$mobile-only}, #{$small-only} {
-				font-size: rem-calc(21);
-			}
-		}
-
 		.modules-list {
 			> li {
 				img {

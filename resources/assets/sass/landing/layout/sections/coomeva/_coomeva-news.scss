@@ -1,53 +1,14 @@
 %coomeva-news {
 	#coomeva-news {
 		background-color: $white;
-		
+		padding-top: rem-calc(80);
+
 		@media #{$mobile-only}, #{$small-only} {
 			padding-top: rem-calc(30);
 		}
 
 		@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 			padding-top: rem-calc(50);
-		}
-
-		ul.list-news-land {
-			overflow: hidden;
-			background-color: transparent;
-
-			li.item-news {
-
-				.news-item-land {
-					padding-top: rem-calc(26);
-					@include box-shadow(none);
-
-					
-					.news-item-title {
-					}
-
-					.news-description-land {
-						background-color: transparent;
-						margin: 0;
-						padding-bottom: 0;
-
-						// > p {
-						// 	overflow: hidden;
-						// 	height: rem-calc(90);
-						// 	margin-bottom: 0;
-						// }
-					}
-					.bottom-item-list {
-						border: none;
-						background-color: transparent;
-						margin: rem-calc(0 0 10 0);
-						padding-top: rem-calc(4);
-						.news-bottom-land {
-							border: 0;
-							padding: rem-calc(0 8);
-							font-size: rem-calc(12);
-						}
-					}
-				}
-			}
 		}
 	}
 }

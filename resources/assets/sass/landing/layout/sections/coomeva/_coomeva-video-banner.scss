@@ -67,6 +67,10 @@
 
 						@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 							font-size: rem-calc(24);
+
+							> b {
+								display: block;
+							}
 						}
 
 						@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
