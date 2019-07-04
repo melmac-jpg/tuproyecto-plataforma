@@ -2,118 +2,28 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b5d7d93c-f5ef-42ef-b7eb-fd30133d7b0e" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-363960ff96.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-011bf8d5e6.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/39846f285fc03a01f95176e32e4be2569e339c82.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/60aa31fdc642d15dccbff634bc1ce5e8d6a7456d.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/da5f370e4c2bd7b7a8f9c018f9736762e6775e55.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/eaad66571b6fb90fa62f8a21472763c9c933a55b.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/Jcrop.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/Jcrop.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/edit.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/edit.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/landing-82084c48c4.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application-730c7f3451.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/landing.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor-landing.min-98518efdea.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor-landing.min-98518efdea.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-915a8a4bf7.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-915a8a4bf7.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-67431135d7.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min-07593a287a.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-9743e0cc9c.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-9743e0cc9c.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-22978eba3e.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-22978eba3e.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/landing.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/ajax-loader.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/ajax-loader.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/background.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/background.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/not_available-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/not_available-generic.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/waiting-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/waiting-generic.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/landing/layout/sections/coomeva/_coomeva-modules.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/landing/layout/sections/coomeva/_coomeva-video-banner.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/landing/layout/sections/coomeva/_coomeva-video-banner.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/about.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/about.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/banner.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/banner.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/modules.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/modules.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/news.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/news.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/partners.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/partners.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/0c9f744670049485d766ccd786e974c464b487d1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/0c9f744670049485d766ccd786e974c464b487d1.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/18eb991ea6149bd833f19b01ff1f31acb565b372.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/18eb991ea6149bd833f19b01ff1f31acb565b372.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/1c641582ed2bc74790acac0d643a49ee49e8d0b7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1c641582ed2bc74790acac0d643a49ee49e8d0b7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/21ab0ee22c3e0715eb45e37542bf1254f441b227.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/21ab0ee22c3e0715eb45e37542bf1254f441b227.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/39d79cdd696d2c42efc2e310dd0aee8e2ca995b7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/39d79cdd696d2c42efc2e310dd0aee8e2ca995b7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/3ab87baa041d4ea8fa79ae9c1bf46385aa3a9a04.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3ab87baa041d4ea8fa79ae9c1bf46385aa3a9a04.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/49a0161d1a16ea4cbd830b1b39f22e605d81d6b5.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/49a0161d1a16ea4cbd830b1b39f22e605d81d6b5.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/516c69ac40c783a7b9d7b0ddd48162290d766691.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/516c69ac40c783a7b9d7b0ddd48162290d766691.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/6b1599d02d1ed778daa5b317fd9047dba90b68da.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6b1599d02d1ed778daa5b317fd9047dba90b68da.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/7d0e0a8534227bc55bb410fa3b233a968e8cebdb.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/7d0e0a8534227bc55bb410fa3b233a968e8cebdb.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/84968a40b35a5b5deeaf424b827cc75157d4392f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/84968a40b35a5b5deeaf424b827cc75157d4392f.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/93fb9120fecf8b9cc3648ece828738521497406b.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/93fb9120fecf8b9cc3648ece828738521497406b.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/966c4fd726dc1b32c1cf9da002beae19006c9b89.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/966c4fd726dc1b32c1cf9da002beae19006c9b89.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/9de8f368de0443559cd8c0e50cc02195a12ef40e.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/9de8f368de0443559cd8c0e50cc02195a12ef40e.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/a14b8ecb703b5708858f261cb81360fc5c57da36.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/a14b8ecb703b5708858f261cb81360fc5c57da36.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/b3c23e5e335162767a4e260d8a171fabdfa067e8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b3c23e5e335162767a4e260d8a171fabdfa067e8.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/b595e69ce65baeac637520bee18bfc433e393b23.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b595e69ce65baeac637520bee18bfc433e393b23.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/ce6ccae847aca4a4846d672b15db78e140428bd1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ce6ccae847aca4a4846d672b15db78e140428bd1.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/d78c76e7ae6028491948acc72970cfe1f73b9ee0.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/d78c76e7ae6028491948acc72970cfe1f73b9ee0.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/db86f5fa91d9dc9a9f32b3af8579393118a4fe02.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/db86f5fa91d9dc9a9f32b3af8579393118a4fe02.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/0b854376ce86bb816ac4eff1f287cdd2481ac0af.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/0b854376ce86bb816ac4eff1f287cdd2481ac0af.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/363e9fd5f7c655068d8e56ed8b094ebf024658fe.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/363e9fd5f7c655068d8e56ed8b094ebf024658fe.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3a541619a66f6b2d7a40499c1e084e77754d9c78.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3a541619a66f6b2d7a40499c1e084e77754d9c78.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/af9c8d496b4e9521383477ca2839f73524c93666.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/af9c8d496b4e9521383477ca2839f73524c93666.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b97b24a0e783884acb70d529b260c311999da418.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b97b24a0e783884acb70d529b260c311999da418.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b993a34ee05c59678ea6b5c2e90ec95461a5e0c4.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b993a34ee05c59678ea6b5c2e90ec95461a5e0c4.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/c24dc3800358dd5e34ebf53407d0f65b647802b2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/c24dc3800358dd5e34ebf53407d0f65b647802b2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/cb5fdc34d0ba2b4ba829f4c7ae2cf9aa6ff254f3.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/cb5fdc34d0ba2b4ba829f4c7ae2cf9aa6ff254f3.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/eaf8fd90d64b0afcc66c65576837ae5e40f156ee.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/eaf8fd90d64b0afcc66c65576837ae5e40f156ee.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/eeeb9c060bb46a5e16bd2760b6a760ba8b033cae.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/eeeb9c060bb46a5e16bd2760b6a760ba8b033cae.php" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <ignored path="$PROJECT_DIR$/vendor/jpgraph/jpgraph/" />
@@ -134,95 +44,20 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/assets/js/views/call/apply/applyformprogram.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="693">
-              <caret line="33" column="55" selection-start-line="33" selection-start-column="44" selection-end-line="33" selection-end-column="55" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/core/project/main.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="651">
-              <caret line="31" column="91" selection-start-line="31" selection-start-column="91" selection-end-line="31" selection-end-column="91" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="618">
-              <caret line="253" selection-start-line="253" selection-end-line="253" />
-              <folding>
-                <element signature="e#40#60#0#PHP" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/assets/js/views/survey/survey.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="281">
-              <caret line="709" column="43" selection-start-line="709" selection-start-column="43" selection-end-line="709" selection-end-column="43" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/composer.json">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="462">
-              <caret line="22" column="30" lean-forward="true" selection-start-line="22" selection-start-column="30" selection-end-line="22" selection-end-column="30" />
-            </state>
-          </provider>
-        </entry>
-      </file>
       <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/config/app.php">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="506">
-              <caret line="182" column="54" lean-forward="true" selection-start-line="182" selection-start-column="54" selection-end-line="182" selection-end-column="54" />
+            <state relative-caret-position="525">
+              <caret line="31" column="5" selection-start-line="31" selection-start-column="5" selection-end-line="31" selection-end-column="5" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Models/core/Encuesta.php">
+        <entry file="file://$PROJECT_DIR$/routes/web.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="8190">
-              <caret line="399" column="28" selection-start-line="399" selection-start-column="28" selection-end-line="399" selection-end-column="28" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Custom/Dinamiza.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="5061">
-              <caret line="251" column="33" selection-start-line="251" selection-start-column="21" selection-end-line="251" selection-end-column="33" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/public/surveytemplates.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="3549">
-              <caret line="169" column="27" selection-start-line="169" selection-start-column="20" selection-end-line="169" selection-end-column="27" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/core/call/apply/templates.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="7854">
-              <caret line="374" column="35" selection-start-line="374" selection-start-column="21" selection-end-line="374" selection-end-column="35" />
+            <state relative-caret-position="209">
+              <caret line="210" column="47" selection-start-line="210" selection-start-column="29" selection-end-line="210" selection-end-column="47" />
             </state>
           </provider>
         </entry>
@@ -231,11 +66,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>sizeError</find>
-      <find>this._itemError(&quot;sizeError&quot;, name, file);</find>
-      <find>attach-file-survey</find>
-      <find>$diagnostic_survey</find>
-      <find>diagnostic_survey</find>
       <find>getResourceOfPhase</find>
       <find>Auth::check()</find>
       <find>project-program-review-</find>
@@ -261,6 +91,11 @@
       <find>JpGraph</find>
       <find>Registro</find>
       <find>console.</find>
+      <find>update</find>
+      <find>getDeliverablesAgreement</find>
+      <find>template</find>
+      <find>proyecto</find>
+      <find>show</find>
     </findStrings>
   </component>
   <component name="Git.Settings">
@@ -291,9 +126,10 @@
         <option value="$PROJECT_DIR$/app/Models/core/ConvocatoriaEtapa.php" />
         <option value="$PROJECT_DIR$/resources/views/reports/dinamiza/diagnostico.blade.php" />
         <option value="$PROJECT_DIR$/app/Custom/Dinamiza.php" />
-        <option value="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" />
         <option value="$PROJECT_DIR$/config/app.php" />
+        <option value="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php" />
       </list>
     </option>
   </component>
@@ -429,7 +265,12 @@
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="config" type="462c0819:PsiDirectoryNode" />
+              <item name="app" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
+              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+              <item name="routes" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
@@ -509,7 +350,7 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="110709000" />
+    <option name="totallyTimeSpent" value="112446000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="67" y="25" width="1853" height="1055" extended-state="6" />
@@ -581,65 +422,6 @@
     </option>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/UsuarioController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="21">
-          <caret line="163" column="45" selection-start-line="163" selection-start-column="45" selection-end-line="163" selection-end-column="45" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/RedUsuarioController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="126">
-          <caret line="16" column="6" selection-start-line="16" selection-start-column="6" selection-end-line="16" selection-end-column="6" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/project/projectbase.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="2155">
-          <caret line="175" column="52" selection-start-line="175" selection-start-column="52" selection-end-line="175" selection-end-column="52" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-160">
-          <caret line="25" column="25" selection-start-line="25" selection-start-column="13" selection-end-line="25" selection-end-column="25" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/RegistroFaseUsuarioController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="235">
-          <caret line="56" column="35" selection-start-line="56" selection-start-column="35" selection-end-line="56" selection-end-column="35" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-199">
-          <caret line="401" column="27" selection-start-line="401" selection-start-column="24" selection-end-line="401" selection-end-column="27" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Custom/Innpulsa.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="88">
-          <caret line="313" column="24" selection-start-line="313" selection-start-column="13" selection-end-line="313" selection-end-column="24" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/public/build/rev-manifest.json">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="252">
-          <caret line="12" column="65" selection-start-line="12" selection-start-column="65" selection-end-line="12" selection-end-column="65" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/public/.htaccess">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
     <entry file="file://$PROJECT_DIR$/config/filesystems.php">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
@@ -656,13 +438,6 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/config/aws.php">
       <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/routes/web.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="555">
-          <caret line="257" column="109" lean-forward="true" selection-start-line="257" selection-start-column="109" selection-end-line="257" selection-end-column="109" />
-        </state>
-      </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/assets/js/helpers/states.js">
       <provider selected="true" editor-type-id="text-editor">
@@ -892,13 +667,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/survey/survey.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="281">
-          <caret line="709" column="43" selection-start-line="709" selection-start-column="43" selection-end-line="709" selection-end-column="43" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="618">
@@ -920,6 +688,83 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="506">
           <caret line="182" column="54" lean-forward="true" selection-start-line="182" selection-start-column="54" selection-end-line="182" selection-end-column="54" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/CompraController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="489">
+          <caret line="360" column="58" selection-start-line="360" selection-start-column="58" selection-end-line="360" selection-end-column="58" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Models/core/Estado.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="637">
+          <caret line="44" column="42" selection-start-line="44" selection-start-column="42" selection-end-line="44" selection-end-column="42" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoEntregableAcuerdoController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="701">
+          <caret line="183" column="44" selection-start-line="183" selection-start-column="40" selection-end-line="183" selection-end-column="44" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/public/marketplace/main.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="113">
+          <caret line="1548" column="79" selection-start-line="1548" selection-start-column="41" selection-end-line="1548" selection-end-column="79" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="272">
+          <caret line="1042" column="48" selection-start-line="1042" selection-start-column="48" selection-end-line="1042" selection-end-column="48" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/models/purchase.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="294">
+          <caret line="14" column="72" selection-start-line="14" selection-start-column="65" selection-end-line="14" selection-end-column="72" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/deliverablesagreement.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="272">
+          <caret line="51" column="39" selection-start-line="51" selection-start-column="34" selection-end-line="51" selection-end-column="39" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/GrupoUsuarioController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="407">
+          <caret line="220" column="78" selection-start-line="220" selection-start-column="78" selection-end-line="220" selection-end-column="78" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/survey/survey.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="302">
+          <caret line="710" column="87" selection-start-line="710" selection-start-column="87" selection-end-line="710" selection-end-column="87" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/routes/web.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="209">
+          <caret line="210" column="47" selection-start-line="210" selection-start-column="29" selection-end-line="210" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="525">
+          <caret line="31" column="5" selection-start-line="31" selection-start-column="5" selection-end-line="31" selection-end-column="5" />
         </state>
       </provider>
     </entry>
