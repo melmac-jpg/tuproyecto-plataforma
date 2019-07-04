@@ -36,11 +36,18 @@
 
 			<div id="program-preview-opportunities" class="content">
 			<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
-			<div class="inner-panel-program-review">
-			Te invitamos a desarrollar los siguientes cursos para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico.
-			</div>
 
+			<%	if(!_.isUndefined(report['oportunidades']) && _.size(report['oportunidades']) > 0) {%>
+				<div class="inner-panel-program-review">
+					Te invitamos a participar en los diferentes programas para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico
+				</div>
+			<% } else { %>
+				<div class="inner-panel-program-review">
+					No encontramos ningún programa que coincida con el resultado del Diagnóstico
+				</div>
+			<% }; %>
 			<div class="content-data-program-review-list content-data-list">
+
 			<ul class="browse-list-program-review browse-list-piece">
 				<% _.each( report['oportunidades'], function(item) { %>
 				<li>
@@ -64,6 +71,7 @@
 				</li>
 				<% }); %>
 			</ul>
+
 			</div>
 
 			</div>

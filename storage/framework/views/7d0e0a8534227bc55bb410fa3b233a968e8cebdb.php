@@ -573,7 +573,7 @@
 								</li>
 								<% if(owner || creator || permissions.see_programs_apply) { %>
 									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+										<a href="#project-programs" title="<?php echo e(transtp('programs.title')); ?>" class="get-programs-project" aria-controls="project-programs"><?php echo e(transtp('programs.title')); ?></a>
 									</li>
 								<% } %>
 

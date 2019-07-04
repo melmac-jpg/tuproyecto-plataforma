@@ -235,6 +235,23 @@ class EncuestaController extends Controller
 						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
 					}
 
+					if ($survey->redireccion_usuario) {
+						$response->redirect = $survey->redireccion_usuario;
+
+						switch ($survey->codigo_orientacion_encuesta) {
+							case 1:
+								$response->orientacion = 'Entidades';
+								$response->url_redirect = 'proyecto/'.$user->nickname_usuario;
+								break;
+							case 2:
+								$response->orientacion = 'Personas';
+								$response->url_redirect = 'usuario/'.$user->nickname_usuario;
+								break;
+						}
+					} else {
+						$response->redirect = false;
+					}
+
 					// Validations
 					$result = $survey->validate($userSurvey, $request->all());
 					if(!$result->success){
