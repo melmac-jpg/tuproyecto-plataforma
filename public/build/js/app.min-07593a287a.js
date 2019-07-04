@@ -51538,10 +51538,12 @@ app || (app = {});
                 // redirect to
                 if( !_this.surveyQuestions.hasNextPage() ) {
 
-                    if( resp.message ) {
+                    if( resp.message && resp.redirect === false ) {
                         _this.$el.html( _this.templateAlert({message:resp.message}) );
                     }else if( _this.model.get('redirect_to') ) {
                         window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                    } else if(resp.redirect) {
+                        window.Misc.redirect( window.Misc.urlFull(resp.url_redirect) );
                     }
                 }
 
