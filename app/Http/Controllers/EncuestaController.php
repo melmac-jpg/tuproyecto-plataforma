@@ -241,11 +241,11 @@ class EncuestaController extends Controller
 						switch ($survey->codigo_orientacion_encuesta) {
 							case 1:
 								$response->orientacion = 'Entidades';
-								$response->url_redirect = 'proyecto/'.$user->nickname_usuario;
+								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
 								break;
 							case 2:
 								$response->orientacion = 'Personas';
-								$response->url_redirect = 'usuario/'.$user->nickname_usuario;
+								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
 								break;
 						}
 					} else {
