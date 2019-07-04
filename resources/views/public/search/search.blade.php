@@ -28,28 +28,80 @@
 						<div class="content-data-list content-result-searches">
 							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
 								@foreach ($answer['hits'] as $hit)
-									<li>
-										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-											<div class="item-wrap-list radius">
-												<div class="top-item-list no-border">
-													<div class="item-thumb">
-														<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+									@if($hit['type'] == 'program')
+
+										<li>
+	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+												<div class="item-wrap-list radius">
+													<div class="top-item-list no-border">
+														<div class="item-thumb">
+															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+														</div>
+													</div>
+													<div class="content-item-list text-left">
+														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+														<p class="text-md light-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
+														@php
+															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
+														@endphp
+														@foreach(explode( ',', $categories ) as $category)
+															@if($category)
+																<span>{{$category }} </span>
+															@endif
+														@endforeach
+														@php
+															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
+														@endphp
+														<p class="light-text"> <bold class="dark-text">Fase: </bold>
+															@php
+																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+															@endphp
+															@foreach(explode( ',', $stages ) as $stage)
+																@if($stage)
+																	<span>{{$stage }} </span>
+																@endif
+															@endforeach
+
+														</p>
+														<p class="light-text">
+															<bold class="dark-text">Cierre:</bold> {!! isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'] !!}
+														</p>
+
+														<div class="bottom-item-list">
+															<ul class="inline-list-grid align-center">
+																<li class="text-right item-search-icon">
+																	<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																</li>
+															</ul>
+														</div>
 													</div>
 												</div>
-												<div class="content-item-list text-left">
-													<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-													{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
-													<div class="bottom-item-list">
-														<ul class="inline-list-grid align-center">
-															<li class="text-right item-search-icon">
-																<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-															</li>
-														</ul>
+											</a>
+										</li>
+									@else
+										<li>
+											<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+												<div class="item-wrap-list radius">
+													<div class="top-item-list no-border">
+														<div class="item-thumb">
+															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+														</div>
+													</div>
+													<div class="content-item-list text-left">
+														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+														{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
+														<div class="bottom-item-list">
+															<ul class="inline-list-grid align-center">
+																<li class="text-right item-search-icon">
+																	<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																</li>
+															</ul>
+														</div>
 													</div>
 												</div>
-											</div>
-										</a>
-									</li>
+											</a>
+										</li>
+									@endif
 								@endforeach
 							</ul>
 						</div>

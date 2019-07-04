@@ -235,31 +235,29 @@ class Algolia extends Command
 			DB::raw('convocatoria.nombre_convocatoria as title'),
 			DB::raw('convocatoria.imagen_convocatoria as image'),
 			DB::raw('convocatoria.resumen_convocatoria as description'),
+			DB::raw('convocatoria.fecha_cierre_convocatoria as deadline'),
 			DB::raw('convocatoria.url_convocatoria as url'),
-			DB::raw('convocatoria_etapa.codigo_etapa_proyecto as stage'),
-			DB::raw('categoria_proceso.url_categoria_proceso  as url_category'),
-			DB::raw('categoria_proceso.codigo_categoria_proceso  as category_program'),
-			DB::raw('convocatoria_institucion.contador_like as likes'),
-			DB::raw('convocatoria_institucion.contador_comentario as comments'),
+			DB::raw('upper(trim(ue.nombre_usuario)) as entity'),
 			DB::raw('convocatoria.contador_inscritos as participants'),
+			DB::raw("(SELECT string_agg(ep.nombre_etapa_proyecto, ',') FROM core.etapa_proyecto as ep
+            	JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = ep.codigo_etapa_proyecto 
+            	WHERE  convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_etapa.codigo_estado = 8) as etapas"),
+			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
 			DB::raw("(SELECT string_agg(coi.codigo_institucion::text, ',') FROM core.convocatoria_institucion as coi
-            	WHERE coi.codigo_convocatoria = convocatoria.codigo_convocatoria AND coi.codigo_estado = ".Estado::getState('active') . ") as instituciones")
+            	WHERE coi.codigo_convocatoria = convocatoria.codigo_convocatoria AND coi.codigo_estado = 8) as instituciones")
 
 		);
 		$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-
-		$query->leftjoin('core.convocatoria_etapa', function($leftJoin) {
-			$leftJoin->on('convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
-				->where('convocatoria_etapa.codigo_estado','=',Estado::getState('active'));
-		});
-		$query->leftjoin('core.convocatoria_categoria', function($leftJoin) {
-			$leftJoin->on('convocatoria_categoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
-				->where('convocatoria_categoria.codigo_estado','=',Estado::getState('active'));
-		});
-		$query->leftjoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'convocatoria_categoria.codigo_categoria_proceso');
+		$query->leftjoin('seguridad.usuario as ue', 'ue.codigo_usuario', '=', 'convocatoria.seg_codigo_usuario');
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', Estado::getState('active'));
 		$query->whereIn('convocatoria.sync_algolia', [1,3]);
+		$query->groupBy('convocatoria.codigo_convocatoria');
+		$query->groupBy('ue.nombre_usuario');
 		$programs = $query->get();
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
@@ -290,8 +288,11 @@ class Algolia extends Command
                         'comments' => $post->comments ?? 0,
                         'participants' => $post->participants ?? 0,
                         'stage' => $post->stage ?? '',
+						'deadline' => $post->deadline ?? '',
+						'entity'=>$post->entity ?? '',
 						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
+                        '_stages' => $post->etapas ?? '' ,
                         '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                         '_categories' => $post->categorias ? $post->categorias : '',
                         '_tags' => ($post->tags ? explode(',', $post->tags) : [])
