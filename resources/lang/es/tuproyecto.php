@@ -53,7 +53,8 @@ return [
 		'step1' => 'Selección convocatoria',
 		'step2' => 'Aceptación de términos',
 		'step3' => 'Datos básicos',
-		'step4' => 'Información complementaria'
+		'step4' => 'Información complementaria',
+		'title' => 'Convocatorias'
 	],
 
 	// Entidades
