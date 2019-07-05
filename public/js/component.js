@@ -63332,9 +63332,9 @@ module.exports={
         },
         {
             "domain": "emprendimiento.compensar.com",
-            "key": "/usr/local/apache/ssl/compensar/compensar.key",
-            "cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
-            "ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
+            "key": "/usr/local/apache/ssl/compensar/dinamiza.key",
+            "cert": "/usr/local/apache/ssl/compensar/STAR_cali_gov_co.crt",
+            "ca": "/usr/local/apache/ssl/compensar/STAR_cali_gov_co.ca-bundle"
         }
     ]
 }

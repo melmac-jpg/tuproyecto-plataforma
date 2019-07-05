@@ -120,7 +120,11 @@
                 </li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
+<<<<<<< HEAD
                 <a class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
+=======
+                <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
+>>>>>>> 6c6adc0435f00cc42b4d3f15c9b7c04b23bf579a
             </div>
         </div>    
     </div>

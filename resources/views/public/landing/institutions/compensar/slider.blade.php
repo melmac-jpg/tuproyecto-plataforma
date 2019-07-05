@@ -8,7 +8,7 @@
 						<div class="slider-content">
 							<h1 class="slick-title-1">Agencia de Empleo y Emprendimiento</h1>
 							<p class="slick-title-2">Trabajamos para que las ideas de negocio se conviertan en oportunidades de mercado y empresas sostenibles.</p>
-							<a href="http://compensar.com/register" class="button button-inst-secondary medium btn-shadow radius btn-resetc">Ingresa a la plataforma</a>
+							<a href="login" class="button button-inst-secondary medium btn-shadow radius btn-resetc">Ingresa a la plataforma</a>
 						</div>
 					</div>
 				</div>
@@ -23,7 +23,7 @@
 						<div class="slider-content">
 							<h1 class="slick-title-1">Agencia de Empleo y Emprendimiento</h1>
 							<p class="slick-title-2">Trabajamos para que las ideas de negocio se conviertan en oportunidades de mercado y empresas sostenibles.</p>
-							<a href="http://compensar.com/register" class="button button-inst-secondary medium btn-shadow radius btn-resetc">Ingresa a la plataforma</a>
+							<a href="login" class="button button-inst-secondary medium btn-shadow radius btn-resetc">Ingresa a la plataforma</a>
 						</div>
 					</div>
 				</div>
