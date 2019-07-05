@@ -15,7 +15,7 @@
                         <div class="small-12 tablet-9 tablet-centered columns">
                             <div class="text-center">
                                 <h1 class="banner-title-1">Bienvenidos a <b>Red Coomeva</b></h1>
-                                <p>La comunidad de profesionales, emprendedores y empresarios asociados a Coomeva</p>
+                                <p>La comunidad de emprendedores y empresarios asociados a Coomeva</p>
                             </div>
                         </div>
 

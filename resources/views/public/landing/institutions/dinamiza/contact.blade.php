@@ -24,7 +24,7 @@
 
                     <ul class="inline-list-grid align-top contact-item">
                         <li class="has-image"><i class="mdi mdi-map-marker mdi-16 gutter-right show-for-tablet-up"></i></li>
-                        <li class="dinamiza-contact-subtext white-text">Secretaría de Desarrollo Económico, Calle 12 # 1-12, tercer piso</li>
+                        <li class="dinamiza-contact-subtext white-text">Secretaría de Desarrollo Económico, edif. Coltabaco, Calle 12 # 1-12, tercer piso</li>
                     </ul>
 
                     <ul class="inline-list-grid align-top contact-item">
