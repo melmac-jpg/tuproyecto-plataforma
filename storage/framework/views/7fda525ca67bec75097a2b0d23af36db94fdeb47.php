@@ -8,18 +8,7 @@
 					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-all"><?php echo e(Lang::choice('app.all', 0)); ?></label>
 				</li>
-				<li>
-					<input type="radio" name="type" id="type-courses" value="course" class="check-filter with-gap" <%- type == 'course' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-courses"><?php echo e(Lang::choice('learn.course', 0)); ?></label>
-				</li>
-				<li>
-					<input type="radio" name="type" id="type-articles" value="article" class="check-filter with-gap" <%- type == 'article' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-articles"><?php echo e(Lang::choice('blog.article', 0)); ?></label>
-				</li>
-				<li>
-					<input type="radio" name="type" id="type-forums" value="forum" class="check-filter with-gap" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-forums"><?php echo e(Lang::choice('forum.forum', 0)); ?></label>
-				</li>
+				
 				<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-products"><?php echo e(transtp('search.typeProducts')); ?></label>
@@ -34,7 +23,7 @@
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-programs"><?php echo e(Lang::choice('program.program', 0)); ?></label>
+					<label for="type-programs"><?php echo e(transtp('programs.title')); ?></label>
 				</li>
 				<li id="filtro-etapa">
 				</li>
