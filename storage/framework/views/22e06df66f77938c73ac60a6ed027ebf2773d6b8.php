@@ -11,11 +11,7 @@
 
 
         
-<<<<<<< HEAD
 		<?php echo $__env->make('public.landing.institutions.compensar.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-=======
-		<?php echo $__env->make('public.landing.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
->>>>>>> 6c6adc0435f00cc42b4d3f15c9b7c04b23bf579a
         
         
         <?php echo $__env->make('public.landing.institutions.compensar.slider', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
