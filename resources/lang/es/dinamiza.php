@@ -8,7 +8,8 @@ return [
         'wmessage' => 'Selecciona el programa de tu interés',
 		'terms' => 'Requisitos',
 		'attached' => 'Brochure',
-		'title' =>'Programas'
+		'title' =>'Programas',
+		'program' => 'Programa'
     ],
     
     'event' => [
