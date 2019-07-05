@@ -123910,6 +123910,12 @@ module.exports={
             "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
             "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
             "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
+        },
+        {
+            "domain": "emprendimiento.compensar.com",
+            "key": "/usr/local/apache/ssl/compensar/compensar.key",
+            "cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
+            "ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
         }
     ]
 }

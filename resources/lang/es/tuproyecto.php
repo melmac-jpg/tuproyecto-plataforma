@@ -54,6 +54,7 @@ return [
 		'step2' => 'Aceptación de términos',
 		'step3' => 'Datos básicos',
 		'step4' => 'Información complementaria',
+		'program' => 'Convocatoria',
 		'title' => 'Convocatorias'
 	],
 

@@ -1,6 +1,6 @@
 <?php
 
-use App\RegistroSesion;
+use App\RegistroSesion, Carbon\Carbon, Carbon\Translator ;
 
 class TuProyecto
 {
@@ -37,6 +37,26 @@ class TuProyecto
 				}
 			}
 		}
+	}
+
+	public static function remainingDaysToEnd($date, $lang = 'es')
+	{
+		if($date === null) {
+			return null;
+		}
+		//$date_time = strtotime($date);
+
+
+		Carbon::setlocale(LC_TIME, 'es');
+
+
+		$date2 = new  Carbon($date);
+		$date1 = Carbon::now();
+
+		$message = $date2->diffForHumans($date1);
+
+		return $message;
+
 	}
 
 	public static function postsDateFormat($date = null, $time = null)
