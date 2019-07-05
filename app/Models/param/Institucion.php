@@ -62,7 +62,9 @@ class Institucion extends Model {
             return 'bolivar';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
-		}
+		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
+			return 'compensar';
+		}		
 		return 'tuproyecto';
 	}
 
@@ -95,6 +97,7 @@ class Institucion extends Model {
 		    case 'ecopetrol': return 53;
 		    case 'creame': return 64;
 			case 'dinamiza': return 69;
+			case 'compensar': return 30;			
 			default: return 'Not institution identified';
 		endswitch;
     }
