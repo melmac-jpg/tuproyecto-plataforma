@@ -40,31 +40,44 @@
 													</div>
 													<div class="content-item-list text-left">
 														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														<p class="text-md light-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
+														<p class="text-md   ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
 														@php
 															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 														@endphp
-														@foreach(explode( ',', $categories ) as $category)
-															@if($category)
-																<span>{{$category }} </span>
-															@endif
-														@endforeach
-														@php
-															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
-														@endphp
+														<p class="light-text"><bold class="dark-text">Categoría: </bold>
+															@foreach(explode( ',', $categories ) as $i => $category)
+																@if($category)
+																	@if($i + 1 < count(explode( ',', $categories )) )
+																		<span>{{$category }}, </span>
+																	@else
+																		<span>{{$category }} </span>
+																	@endif
+																@endif
+															@endforeach
+														</p>
 														<p class="light-text"> <bold class="dark-text">Fase: </bold>
 															@php
 																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
 															@endphp
-															@foreach(explode( ',', $stages ) as $stage)
+															@foreach(explode( ',', $stages ) as $i => $stage)
 																@if($stage)
-																	<span>{{$stage }} </span>
+																	@if($i + 1 < count(explode( ',', $stages )) )
+																		<span>{{$stage }}, </span>
+																	@else
+																		<span>{{$stage }} </span>
+																	@endif
 																@endif
 															@endforeach
-
 														</p>
 														<p class="light-text">
-															<bold class="dark-text">Cierre:</bold> {!! isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'] !!}
+															@php
+																$lang = 'es';
+																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
+																$message = TuProyecto::remainingDaysToEnd($date);
+															@endphp
+
+															<bold class="dark-text">Cierre:</bold> {!! $date !!}
+															<span>( {{ $message   }} de la fecha final)</span>
 														</p>
 
 														<div class="bottom-item-list">
