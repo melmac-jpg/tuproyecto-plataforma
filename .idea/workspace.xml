@@ -2,91 +2,39 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b5d7d93c-f5ef-42ef-b7eb-fd30133d7b0e" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/Jcrop.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/Jcrop.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/edit.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/edit.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor-landing.min-82bc5d4fe0.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor-landing.min-82bc5d4fe0.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-88183cbce8.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-88183cbce8.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-ecb8beab87.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-ecb8beab87.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-ca5aa3516d.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-ca5aa3516d.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/ajax-loader.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/ajax-loader.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/background.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/background.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/not_available-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/not_available-generic.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/img/waiting-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/waiting-generic.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/0c9f744670049485d766ccd786e974c464b487d1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/0c9f744670049485d766ccd786e974c464b487d1.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/18eb991ea6149bd833f19b01ff1f31acb565b372.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/18eb991ea6149bd833f19b01ff1f31acb565b372.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/1c641582ed2bc74790acac0d643a49ee49e8d0b7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1c641582ed2bc74790acac0d643a49ee49e8d0b7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/21ab0ee22c3e0715eb45e37542bf1254f441b227.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/21ab0ee22c3e0715eb45e37542bf1254f441b227.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/39d79cdd696d2c42efc2e310dd0aee8e2ca995b7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/39d79cdd696d2c42efc2e310dd0aee8e2ca995b7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/3c016c7dc6f8082ae7f01eb8b14e099779d00acc.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3c016c7dc6f8082ae7f01eb8b14e099779d00acc.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/84968a40b35a5b5deeaf424b827cc75157d4392f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/84968a40b35a5b5deeaf424b827cc75157d4392f.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/9de8f368de0443559cd8c0e50cc02195a12ef40e.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/9de8f368de0443559cd8c0e50cc02195a12ef40e.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/a14b8ecb703b5708858f261cb81360fc5c57da36.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/a14b8ecb703b5708858f261cb81360fc5c57da36.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/b3c23e5e335162767a4e260d8a171fabdfa067e8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b3c23e5e335162767a4e260d8a171fabdfa067e8.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/db86f5fa91d9dc9a9f32b3af8579393118a4fe02.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/db86f5fa91d9dc9a9f32b3af8579393118a4fe02.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/00eaa20504506ef045518b43cdbc464208c16189.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/00eaa20504506ef045518b43cdbc464208c16189.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/00ec19d02e75f28af6a7a077f2a4ad2a2c893099.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/00ec19d02e75f28af6a7a077f2a4ad2a2c893099.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/0b854376ce86bb816ac4eff1f287cdd2481ac0af.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/0b854376ce86bb816ac4eff1f287cdd2481ac0af.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1162605c689a0b488676f37f8ffc290d92528eea.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1162605c689a0b488676f37f8ffc290d92528eea.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1d100508f252c6d5dfee6ab153ef1c0ec8863277.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1d100508f252c6d5dfee6ab153ef1c0ec8863277.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/363e9fd5f7c655068d8e56ed8b094ebf024658fe.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/363e9fd5f7c655068d8e56ed8b094ebf024658fe.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3a541619a66f6b2d7a40499c1e084e77754d9c78.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3a541619a66f6b2d7a40499c1e084e77754d9c78.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/4216e937a7421242593201824c5c49786347eb2a.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/4216e937a7421242593201824c5c49786347eb2a.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/477216c16ea7d1910d960742192b853971520334.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/477216c16ea7d1910d960742192b853971520334.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6f6fb66f485c91238495c8122942d6d57b1c7926.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6f6fb66f485c91238495c8122942d6d57b1c7926.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/7473c3ff649511ea7b75c125f97cbe9c4b0d8923.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/7473c3ff649511ea7b75c125f97cbe9c4b0d8923.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/7ab0c5596650e4291a279c1dd1db2d08c6f042a2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/7ab0c5596650e4291a279c1dd1db2d08c6f042a2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8cf53c43157115983d1d39eb2247073157a5cea8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8cf53c43157115983d1d39eb2247073157a5cea8.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/af9c8d496b4e9521383477ca2839f73524c93666.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/af9c8d496b4e9521383477ca2839f73524c93666.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b97b24a0e783884acb70d529b260c311999da418.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b97b24a0e783884acb70d529b260c311999da418.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b993a34ee05c59678ea6b5c2e90ec95461a5e0c4.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b993a34ee05c59678ea6b5c2e90ec95461a5e0c4.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/c24dc3800358dd5e34ebf53407d0f65b647802b2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/c24dc3800358dd5e34ebf53407d0f65b647802b2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/cb5fdc34d0ba2b4ba829f4c7ae2cf9aa6ff254f3.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/cb5fdc34d0ba2b4ba829f4c7ae2cf9aa6ff254f3.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/df8b01af5250fea941d00693b409d3192c46d4b5.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/df8b01af5250fea941d00693b409d3192c46d4b5.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/eaf8fd90d64b0afcc66c65576837ae5e40f156ee.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/eaf8fd90d64b0afcc66c65576837ae5e40f156ee.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/eeeb9c060bb46a5e16bd2760b6a760ba8b033cae.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/eeeb9c060bb46a5e16bd2760b6a760ba8b033cae.php" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <ignored path="$PROJECT_DIR$/vendor/jpgraph/jpgraph/" />
@@ -107,14 +55,59 @@
   </component>
   <component name="FileEditorManager">
     <leaf>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="572">
+              <caret line="473" column="5" selection-start-line="473" selection-start-column="5" selection-end-line="473" selection-end-column="5" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/assets/js/views/project/projectbase.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="351">
+              <caret line="41" selection-start-line="41" selection-end-line="41" />
+            </state>
+          </provider>
+        </entry>
+      </file>
       <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="133">
+              <caret line="125" column="50" selection-start-line="125" selection-start-column="50" selection-end-line="125" selection-end-column="50" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/routes/web.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="638">
+              <caret line="232" column="3" selection-start-line="232" selection-start-column="3" selection-end-line="232" selection-end-column="3" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="389">
-              <caret line="243" column="126" selection-start-line="243" selection-start-column="118" selection-end-line="243" selection-end-column="126" />
+            <state relative-caret-position="89">
+              <caret line="617" column="44" selection-start-line="617" selection-start-column="44" selection-end-line="617" selection-end-column="44" />
               <folding>
                 <element signature="e#40#60#0#PHP" expanded="true" />
               </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/core/project/main.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="273">
+              <caret line="13" column="13" selection-start-line="13" selection-start-column="13" selection-end-line="13" selection-end-column="13" />
             </state>
           </provider>
         </entry>
@@ -320,24 +313,6 @@
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
             </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Http" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
-              <item name="plataforma" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Http" type="462c0819:PsiDirectoryNode" />
-              <item name="Controllers" type="462c0819:PsiDirectoryNode" />
-            </path>
           </expand>
           <select />
         </subPane>
@@ -417,13 +392,13 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="119810000" />
+    <option name="totallyTimeSpent" value="119813000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="67" y="25" width="1853" height="1055" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.29994467" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.2246818" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Gulp" order="2" side_tool="true" />
       <window_info id="npm" order="3" side_tool="true" />
@@ -793,28 +768,14 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/core/project/main.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="482">
-          <caret line="122" column="25" selection-start-line="122" selection-start-column="25" selection-end-line="122" selection-end-column="39" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="314">
-          <caret line="487" column="29" selection-start-line="487" selection-start-column="23" selection-end-line="487" selection-end-column="29" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/project/projectbase.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1743">
-          <caret line="83" column="65" selection-start-line="83" selection-start-column="55" selection-end-line="83" selection-end-column="65" />
+        <state relative-caret-position="273">
+          <caret line="13" column="13" selection-start-line="13" selection-start-column="13" selection-end-line="13" selection-end-column="13" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="679">
+        <state relative-caret-position="572">
           <caret line="473" column="5" selection-start-line="473" selection-start-column="5" selection-end-line="473" selection-end-column="5" />
         </state>
       </provider>
@@ -835,18 +796,32 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/routes/web.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="21">
-          <caret line="210" column="47" selection-start-line="210" selection-start-column="29" selection-end-line="210" selection-end-column="47" />
+        <state relative-caret-position="638">
+          <caret line="232" column="3" selection-start-line="232" selection-start-column="3" selection-end-line="232" selection-end-column="3" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="389">
-          <caret line="243" column="126" selection-start-line="243" selection-start-column="118" selection-end-line="243" selection-end-column="126" />
+        <state relative-caret-position="89">
+          <caret line="617" column="44" selection-start-line="617" selection-start-column="44" selection-end-line="617" selection-end-column="44" />
           <folding>
             <element signature="e#40#60#0#PHP" expanded="true" />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/project/projectbase.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="351">
+          <caret line="41" selection-start-line="41" selection-end-line="41" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="133">
+          <caret line="125" column="50" selection-start-line="125" selection-start-column="50" selection-end-line="125" selection-end-column="50" />
         </state>
       </provider>
     </entry>
