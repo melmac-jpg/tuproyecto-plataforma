@@ -60,7 +60,7 @@
         },
         {
             "domain": "emprendimiento.compensar.com",
-            "key": "/usr/local/apache/ssl/compensar/dinamiza.key",
+            "key": "/usr/local/apache/ssl/compensar/compensar.key",
             "cert": "/usr/local/apache/ssl/compensar/STAR_cali_gov_co.crt",
             "ca": "/usr/local/apache/ssl/compensar/STAR_cali_gov_co.ca-bundle"
         }
