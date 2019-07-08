@@ -62525,10 +62525,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-text-box .about-text {
         text-align: justify; } }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-header.scss */
-#wrapper-land.wrapper-compensar #header-land {
-  background-color: rgba(0, 0, 0, 0.7); }
-
 /* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
 #wrapper-land.wrapper-compensar #compensar-slider {
   background-color: #EFEFEF; }

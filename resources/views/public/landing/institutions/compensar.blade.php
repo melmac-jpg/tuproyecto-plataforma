@@ -12,7 +12,7 @@
 
 
         {{-- Header --}}
-		@include('public.landing.header')
+		@include('public.landing.institutions.compensar.header')
         
         {{-- testimonial section --}}
         @include('public.landing.institutions.compensar.slider')
