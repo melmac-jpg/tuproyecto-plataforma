@@ -39,6 +39,7 @@ app || (app = {});
             'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/evaluaciongeneral/': 'getPurchaseGeneralEvaluation',
             'marketplace/compras/:purchase/create(?*queryString)': 'getPurchaseOffer',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
@@ -1014,9 +1015,9 @@ app || (app = {});
         },
 
         /**
-        * render marketplace purchase evaluation
-        * show create form evaluation purchase marketplace
-        */
+         * render marketplace purchase evaluation
+         * show create form evaluation purchase marketplace
+         */
         getPurchaseEvaluation: function (tab, purchase) {
             this.purchaseModel = new app.PurchaseModel();
             this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
@@ -1033,6 +1034,48 @@ app || (app = {});
                 }
             });
             this.purchaseModel.fetch({data: {type:'attachment'}});
+        },
+
+        /**
+         * render marketplace purchase evaluation
+         * show create form evaluation purchase marketplace
+         */
+        getPurchaseGeneralEvaluation: function (tab, purchase) {
+
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                url_convocatoria: convocatoria,
+                step: step,
+                dataFilter: queries
+            };
+
+            this.purchaseModel = new app.PurchaseModel();
+            this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
+
+            if ( this.purchaseGeneralEvaluationView instanceof Backbone.View ){
+                this.purchaseGeneralEvaluationView.stopListening();
+                this.purchaseGeneralEvaluationView.undelegateEvents();
+            }
+
+            this.purchaseGeneralEvaluationView = new app.MarketPlacePurchaseGeneralEvaluationView({
+                model: this.purchaseModel,
+                parameters: {
+                    'tab': tab
+                }
+            });
+            this.purchaseModel.fetch({data: {type:'attachment'}});
+
+
+
+            if( this.applyProgramView instanceof Backbone.View ) {
+                this.applyProgramView.stopListening();
+                this.applyProgramView.undelegateEvents();
+            }
+
+       /*     // instance and render apply program view
+            this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
+            this.applyProgramView.trigger('getdata');*/
         },
 
         /**

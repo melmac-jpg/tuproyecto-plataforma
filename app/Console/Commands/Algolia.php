@@ -38,12 +38,12 @@ class Algolia extends Command
      */
     public function handle()
     {
-       	$this->indexBlog();
+      /* 	$this->indexBlog();
        	$this->indexForum();
        	$this->indexCourse();
 		$this->indexProduct();
 		$this->indexEvent();
-		$this->indexMentor();
+		$this->indexMentor();*/
 		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
@@ -262,7 +262,7 @@ class Algolia extends Command
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
 			// Update state sync algolia
-			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			//Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
