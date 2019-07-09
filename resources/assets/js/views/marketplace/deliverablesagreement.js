@@ -24,7 +24,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
+			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles', 'onCompleteDelete');
 
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
@@ -51,8 +51,6 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
-
-			console.log(attributes);
 
 			this.$el.html( this.template(attributes) );
             this.$uploaderFile = this.$('#fnuploader-attach-file');
@@ -104,13 +102,13 @@ app || (app = {});
 		*/
 		onStore: function (e) {
             e.preventDefault();
+
 			var _this = this,
                 data  = {
     				'codigo_compra': this.model.get('codigo_compra'),
     				'state_purchase': this.model.get('state_purchase'),
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
-
             if(this.parameters.tab ==='compras'){
 
                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
@@ -130,16 +128,21 @@ app || (app = {});
                    alertify.alert('Faltan los adjuntos del entregable');
                }
             } else {
+               if (this.model.get('codigo_adjunto') && !_.isNull(this.model.get('codigo_adjunto'))) {
+                   this.model.save( data, {patch: true, wait:true,
+                       success: function (model, resp, opts) {
+                           if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                               _this.onEvaluation(e);
+                           }else{
+                               Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                           }
+                       }
+                   } );
+               } else {
+                   alertify.alert('Falta el adjunto de informe final');
+               }
 
-			    this.model.save( data, {patch: true, wait:true,
-                    success: function (model, resp, opts) {
-                        if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
-                            _this.onEvaluation(e);
-                        }else{
-                            Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-                        }
-                    }
-                } );
+
             }
 		},
 
@@ -315,8 +318,40 @@ app || (app = {});
                 callbacks: {
                     onSubmitted: _this.onReadyFile,
                     onComplete: _this.onCompleteLoadFile,
+                    onDeleteComplete: _this.onCompleteDelete,
                     onSessionRequestComplete: _this.onCompleteFetchFiles
                 },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                text: window._tp.text,
+                messages: window._tp.messages,
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
             });
         },
 
@@ -333,7 +368,12 @@ app || (app = {});
 
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
+            this.model.set({codigo_adjunto: resp.codigo_adjunto});
             this.itemWasLoaded($itemFile, resp);
+        },
+
+        onCompleteDelete: function() {
+           this.model.set({codigo_adjunto: null});
         },
 
         onCompleteFetchFiles: function (resp, success) {

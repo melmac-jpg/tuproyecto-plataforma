@@ -1675,7 +1675,7 @@
 									<div class="row">
 										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Siguiente</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">

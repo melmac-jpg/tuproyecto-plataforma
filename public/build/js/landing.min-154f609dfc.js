@@ -221,7 +221,8 @@
                 'rejected': 25,
                 'returned': 26,
                 'finalized': 29,
-                'to_finalize': 30
+                'to_finalize': 30,
+                'review_deliverables': 32
             },
 
             getModule: function (module) {

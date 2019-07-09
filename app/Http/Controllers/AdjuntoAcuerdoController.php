@@ -84,6 +84,7 @@ class AdjuntoAcuerdoController extends Controller
 							->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
 						$response->uuid= $request->codigo_compra;
 						$response->direccion_adjunto = $result->file_path;
+						$response->codigo_adjunto = $attachment->codigo_adjunto;
 						$response->success = true;
 					}
 				}
