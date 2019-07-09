@@ -41,6 +41,9 @@
             <?php echo $__env->make('public.landing.institutions.compensar.contact', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
         </div>
 
+        
+        <?php echo $__env->make('public.landing.institutions.compensar.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
     </div>
 <?php $__env->stopSection(); ?>
 

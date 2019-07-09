@@ -74194,6 +74194,50 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   line-height: 1;
   color: #ff6600; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+#wrapper-land.wrapper-compensar #compensar-footer {
+  background-color: #2E2E2E; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+  #wrapper-land.wrapper-compensar #compensar-footer a, #wrapper-land.wrapper-compensar #compensar-footer h6, #wrapper-land.wrapper-compensar #compensar-footer ul, #wrapper-land.wrapper-compensar #compensar-footer li, #wrapper-land.wrapper-compensar #compensar-footer p {
+    font-size: 0.8125rem;
+    color: #999999; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+  #wrapper-land.wrapper-compensar #compensar-footer h6 {
+    font-size: 1rem; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+  #wrapper-land.wrapper-compensar #compensar-footer a:hover {
+    color: #ff6600; }
+    /* line 19, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer a:hover > ul:last-child {
+      color: #ff6600; }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+  #wrapper-land.wrapper-compensar #compensar-footer .footer-lists {
+    padding-left: 0.9375rem;
+    border-left: 1px dotted #999999;
+    margin-bottom: 2.5rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+      #wrapper-land.wrapper-compensar #compensar-footer .footer-lists {
+        margin-bottom: 2.5rem; } }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .compensar-icon {
+      width: 12px; }
+    /* line 38, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .agenciaempleo-icon {
+      width: 14px; }
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer .footer-lists.bullet > ul {
+      padding-left: 1.125rem; }
+    /* line 50, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer .footer-lists > ul > li {
+      margin-bottom: 0.5rem; }
+    /* line 56, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+    #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .contact-list > li {
+      margin-bottom: 1.25rem; }
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-footer.scss */
+      #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .contact-list > li h6 {
+        margin-bottom: 0.25rem; }
+
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
