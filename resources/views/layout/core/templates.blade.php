@@ -1323,7 +1323,7 @@
 						<% if(state_purchase != 'finalized' && acuerdo_producto) { %>
 							<li><a class="deriverables-sale">Cargar entregables</a></li>
 						<% } %>
-						<% if(!evaluation_purchase) { %>
+						<% if(!evaluation_purchase && !acuerdo_producto) { %>
 							<li><a class="evaluation-sales">Calificar</a></li>
 						<% } %>
 					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>

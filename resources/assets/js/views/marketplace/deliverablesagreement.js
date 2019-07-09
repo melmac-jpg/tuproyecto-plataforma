@@ -24,7 +24,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'onReadyFile');
+			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
@@ -52,13 +52,18 @@ app || (app = {});
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
 
+			console.log(attributes);
+
 			this.$el.html( this.template(attributes) );
+            this.$uploaderFile = this.$('#fnuploader-attach-file');
 
 			// fires plugins and functions
 			this.ready();
 
 			// render uploadaers
 			this.renderUploaderFile();
+			this.renderUploaderFinalReport();
+
 			return this;
 		},
 
@@ -266,6 +271,55 @@ app || (app = {});
             });
         },
 
+        renderUploaderFinalReport: function() {
+            var _this = this;
+            this.$uploaderFile.fineUploader({
+                debug: false,
+                template: 'qq-attachments-final-report-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    params: {
+                        'codigo_compra': _this.model.get('codigo_compra')
+                    },
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_compra': _this.model.get('codigo_compra')
+                    }
+                },
+                deleteFile: {
+                    enabled: true,
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_compra': _this.model.get('codigo_compra')
+                    },
+                    forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
+                },
+                autoUpload: true,
+                multiple: false,
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFile,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+            });
+        },
+
         /**
         * when the file is put over loader
         * @param Number id
@@ -273,6 +327,31 @@ app || (app = {});
         */
         onReadyFile: function (id, name) {
         	this.ready();
+        },
+
+        onCompleteLoadFile: function (id, name, resp) {
+
+            var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
+            this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
+            this.itemWasLoaded($itemFile, resp);
+        },
+
+        onCompleteFetchFiles: function (resp, success) {
+            var _this = this,
+                count = 0;
+
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( success ) {
+                _.each(resp, function(file) {
+
+                    var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', count);
+                    this.itemWasLoaded($itemFile, file);
+
+                    count++;
+                }, this);
+            }
         },
 
         /**

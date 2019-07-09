@@ -1656,6 +1656,18 @@
 														<% }) %>
 													</tbody>
 												</table>
+												{{--  Uploader Final Report Marketplace  --}}
+												<div class="row">
+													<div class="small-12 medium-9 medium-centered columns">
+														<p class="text-center">Archivos adjuntos</p>
+														<small class="description-field-form text-center">{{ transtp('entities.project.documents.decriptionReportFinal') }}</small>
+													</div>
+												</div>
+												<div class="row">
+													<div class="small-12 columns">
+														<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+													</div>
+												</div>
 											</div>
 										</div>
 									<% } %>
