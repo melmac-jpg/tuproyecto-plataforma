@@ -14,8 +14,8 @@
 			@yield('search.content')
 			<div class="row">
 				<div class="small-3 columns">
-					<div class="panel-content with-title radius-tablet-up menu-filter-panel">
-						<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Filtros</h6>
+					<div class="menu-filter-panel">
+						<h6 class="">Filtros</h6>
 						<div class="">
 							<div id="side-menu-filter" class="">
 								{{-- Render side menu filter --}}
