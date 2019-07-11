@@ -1264,7 +1264,7 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized'] || state_agreement === window._tp.getState['review_deliverables']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 												</li>
@@ -1674,7 +1674,10 @@
 
 									<div class="row">
 										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
-											<div class="small-11 tablet-4 medium-3 small-centered columns">
+											<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 column">
+												<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
+											</div>
+											<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
 												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Siguiente</button>
 											</div>
 										<% } else { %>

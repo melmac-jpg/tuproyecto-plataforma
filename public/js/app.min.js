@@ -39648,7 +39648,8 @@ app || (app = {});
 		el: '#marketplace-content',
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
-			'submit #form-create-deliverables-purchase': 'onStore'
+			'submit #form-create-deliverables-purchase': 'onStore',
+            'click #btn-back': 'onBack'
 		},
 		parameters: {
 		   tab: ''
@@ -39685,6 +39686,8 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
+
+			console.log(attributes);
 
 			this.$el.html( this.template(attributes) );
             this.$uploaderFile = this.$('#fnuploader-attach-file');
@@ -39743,7 +39746,7 @@ app || (app = {});
     				'state_purchase': this.model.get('state_purchase'),
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
-            if(this.parameters.tab ==='compras'){
+            if(this.parameters.tab ==='ventas'){
 
                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
 
@@ -39786,6 +39789,12 @@ app || (app = {});
                     tab: this.parameters.tab, purchase: this.model.get('codigo_compra') } ), { trigger:true })
         },
 
+        onBack: function(e) {
+		  e.preventDefault();
+
+		  Backbone.history.navigate(this.model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+
+        },
 		/**
         * render files uploader
         */
@@ -41666,8 +41675,6 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 			attributes['index'] = this.parameters.index;
-
-			console.log(attributes);
 
 			this.$el.html( this.template(attributes) );
 			return this;
