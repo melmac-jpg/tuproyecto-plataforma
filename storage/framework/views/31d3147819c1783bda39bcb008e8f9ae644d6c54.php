@@ -1243,25 +1243,33 @@
 				</li>
 
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
-				<li>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
-						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
-						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-					<% } %>
-						<% if( state_purchase != 'finalized' && acuerdo_producto) { %>
-							<li>
-								<a class="deriverables-purchase">Revisar entregables</a>
-							</li>
+					<li>
+						<% if(!evaluation_purchase && state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['confirmed'] || state_agreement == window._tp.getState['rejection_of_deliverables']) { %>
+								<li>
+									<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.purchaserMessages.purchaseinDevelopment', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
+								</li>
+							<% } %>
+						<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement == window._tp.getState['review_deliverables']) { %>
+							<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
+							<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<% } %>
-						<% if(!evaluation_purchase) { %>
-							<li>
-								<a class="evaluation-purchase">Calificar</a>
-							</li>
+							<% if( state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
+								<li>
+									<a class="deriverables-purchase">Revisar entregables</a>
+								</li>
+							<% } %>
+							<% if((!evaluation_purchase || !acuerdo_producto) && !acuerdo_compra) { %>
+								<li>
+									<a class="evaluation-purchase">Calificar</a>
+								</li>
+							<% } %>
+							<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
+								<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
+							<% } %>
+						<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+							</ul>
 						<% } %>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
-						</ul>
-					<% } %>
-				</li>
+					</li>
 			<% }else if( state_purchase == 'finalized') { %>
 				<li>
 					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
@@ -1312,12 +1320,11 @@
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized' || !acuerdo_producto) { %>
 			<ul class="inline-list-grid no-bullet align-center">
 				<li>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables']) { %>
+						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
 							<li><a class="deriverables-sale">Cargar entregables</a></li>
 						<% } %>
 						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
@@ -1325,10 +1332,13 @@
 								<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
 							</li>
 						<% } %>
+						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
+							<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
+						<% } %>
 						<% if(!evaluation_purchase && !acuerdo_producto && state_agreement != window._tp.getState['review_deliverables']) { %>
 							<li><a class="evaluation-sales">Calificar</a></li>
 						<% } %>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
 						</ul>
 					<% } %>
 				</li>

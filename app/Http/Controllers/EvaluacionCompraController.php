@@ -100,8 +100,15 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
 
-						$agreement->codigo_estado = Estado::getState('review_deliverables');
-						$agreement->save();
+                        if ($request->has('referee')) {
+							if ($request->referee === 'compras') {
+								$agreement->codigo_estado = Estado::getState('to_finalize');
+								$agreement->save();
+							} else {
+								$agreement->codigo_estado = Estado::getState('review_deliverables');
+								$agreement->save();
+							}
+						}
 
                         if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
                             foreach ($items as $item) {

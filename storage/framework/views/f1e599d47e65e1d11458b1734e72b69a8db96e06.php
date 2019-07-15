@@ -1099,7 +1099,21 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
-											<% } else { %>
+											<% } else if(state_agreement === window._tp.getState['review_deliverables'] || state_agreement === window._tp.getState['rejection_of_deliverables']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } else if (state_agreement === window._tp.getState['to_finalize']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()])); ?> (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											 <% } else { %>
 												<li class="has-image">
 													<i class="mdi mdi-check mdi-24 success vcenter"></i>
 												</li>
@@ -1107,7 +1121,6 @@
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
 											<% } %>
-
 										<% } else { %>
 											<li class="has-image">
 												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
@@ -1273,7 +1286,21 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
-											<% } else { %>
+											<% } else if (state_agreement === window._tp.getState['rejection_of_deliverables']) { %>
+											 	<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Pendiente de entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											 <% } else if (state_agreement === window._tp.getState['to_finalize']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()])); ?> (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											  <% } else { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 												</li>
@@ -1662,30 +1689,48 @@
 														<% }) %>
 													</tbody>
 												</table>
+												<% if (purchaser && acuerdo_producto) { %>
+													<div class="row">
+														<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
+															<textarea name="cometario_evaluacion_compra" id="comentario_rechazo_entregables" cols="500" rows="3" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+															<label for="comentario_rechazo_entregables" data-error="El campo esta vació o tiene muy pocos caracteres">Recomendaciones para el empresario (Cosas por mejorar y/o aspectos a tener en cuenta para su crecimiento)  </label>
+														</div>
+													</div>
+												<% } %>
 												
-												<div class="row">
-													<div class="small-12 medium-9 medium-centered columns">
-														<p class="text-center">Archivos adjuntos</p>
-														<small class="description-field-form text-center"><?php echo e(transtp('entities.project.documents.decriptionReportFinal')); ?></small>
+												<% if (seller) { %>
+													<div class="row">
+														<div class="small-12 medium-9 medium-centered columns">
+															<p class="text-center">Archivos adjuntos</p>
+															<small class="description-field-form text-center"><?php echo e(transtp('entities.project.documents.decriptionReportFinal')); ?></small>
+														</div>
 													</div>
-												</div>
-												<div class="row">
-													<div class="small-12 columns">
-														<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+
+													<div class="row">
+														<div class="small-12 columns">
+															<div id="fnuploader-attach-file" class="uploader-attachments">
+																
+															</div>
+														</div>
 													</div>
-												</div>
+												<% } %>
 											</div>
 										</div>
 									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
-											<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 column">
-												<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
+											<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
+												<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 											</div>
-											<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
-												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Siguiente</button>
+											<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
+												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit"><%- state_agreement == window._tp.getState['rejection_of_deliverables'] ? 'Enviar' : 'Siguiente'  %></button>
 											</div>
+											<% if (purchaser && acuerdo_producto) { %>
+												<div class="mobile-4 small-4 mobile-center tablet-4 medium-3 columns">
+													<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar entregables</button>
+												</div>
+											<% } %>
 										<% } else { %>
 											<div class="small-12 columns save-section">
 												<% if(purchaser){ %>
@@ -1706,6 +1751,35 @@
 
 							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-6 columns">
+					<div id="wrapper-posts-discussion" class="panel-content radius">
+						<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-sale-deliverables') ); ?>
+
+							<div class="textarea-post-discussion clearfix">
+								<textarea placeholder="Comenta sobre el acuerdo" required name="texto_discucion" id="texto_discucion_entregables" cols="50" rows="2" class="materialize-textarea validate"></textarea>
+								<label for="texto_discucion_entregables" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+							</div>
+						<?php echo Form::close(); ?>
+
+						<?php echo $__env->make('public.noresults', ['message' => 'No hay discusiones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+						<section id="discussion-posts-wrap" class="">
+							
+						</section>
+					</div>
+				</div>
+				<div class="small-6 columns">
+					<label class="label single text-md lighter-text gray-dark-text">Participantes en esta discusión</label>
+
+					<div id="participant-discussion-deliverables" class="content-data-list">
+						<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'] , array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+						<ul id="participants-discussion-wrap" class="mobile-block-grid-1 browse-list-users">
+							
+						</ul>
 					</div>
 				</div>
 			</div>

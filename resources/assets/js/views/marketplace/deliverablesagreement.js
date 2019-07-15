@@ -15,7 +15,8 @@ app || (app = {});
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
 			'submit #form-create-deliverables-purchase': 'onStore',
-            'click #btn-back': 'onBack'
+            'click #btn-back': 'onBack',
+            'click #refuseDeliverables': 'onRefuse'
 		},
 		parameters: {
 		   tab: ''
@@ -39,6 +40,10 @@ app || (app = {});
 				'speedClose': 500
 			};
 
+			// Collections
+            this.discussionList = new app.DiscussionList();
+            this.discussionParticipantsList = new app.DiscussionParticipantsList();
+
 			// Events Listener
 			this.listenTo( this.model, 'change:codigo_compra', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -53,10 +58,32 @@ app || (app = {});
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
 
-			console.log(attributes);
-
 			this.$el.html( this.template(attributes) );
             this.$uploaderFile = this.$('#fnuploader-attach-file');
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
+
+            // reference to views
+            this.discussionListView = new app.DiscussionListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionList,
+                parameters: {
+                    formDiscussion: '#form-discussion-sale-deliverables',
+                    dataFilter: {
+                        'codigo_recurso_modulo' : this.model.get('codigo_acuerdo_compra'),
+                        'codigo_modulo': window._tp.getModule('agreements')
+                    }
+                }
+            });
+
+            // instance of user participants discussion view
+            this.discussionParticipantsListView = new app.DiscussionParticipantsListView({
+                el: this.$wrapperParticipants,
+                collection: this.discussionParticipantsList,
+                parameters: {
+                    'sale_agreement': this.model.get('codigo_acuerdo_compra')
+                }
+            });
 
 			// fires plugins and functions
 			this.ready();
@@ -112,7 +139,8 @@ app || (app = {});
     				'state_purchase': this.model.get('state_purchase'),
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
-            if(this.parameters.tab ==='ventas'){
+
+            if(this.parameters.tab ==='compras'){
 
                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
 
@@ -131,7 +159,7 @@ app || (app = {});
                    alertify.alert('Faltan los adjuntos del entregable');
                }
             } else {
-               if (this.model.get('codigo_adjunto') && !_.isNull(this.model.get('codigo_adjunto'))) {
+               if (this.model.get('codigo_adjunto') && !_.isNull(this.model.get('codigo_adjunto')) && this.model.get('state_agreement') !== window._tp.getState['rejection_of_deliverables']) {
                    this.model.save( data, {patch: true, wait:true,
                        success: function (model, resp, opts) {
                            if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
@@ -141,11 +169,15 @@ app || (app = {});
                            }
                        }
                    } );
-               } else {
+               } else if (!this.model.get('codigo_adjunto') && _.isNull(this.model.get('codigo_adjunto') )) {
                    alertify.alert('Falta el adjunto de informe final');
+               } else {
+                    data.rejection_of_deliverables = true;
+                    this.model.save(data, {patch: true, wait: true,  success: function(model){
+                            Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                        }
+                    });
                }
-
-
             }
 		},
 
@@ -161,6 +193,33 @@ app || (app = {});
 		  Backbone.history.navigate(this.model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
 
         },
+
+        onRefuse: function(e) {
+            e.preventDefault();
+
+            this.$textAreaCommentsDeliverables = $('#comentario_rechazo_entregables');
+            var textAreaComments = this.$textAreaCommentsDeliverables.val();
+
+            this.$textAreaCommentsDeliverables.attr("required", true);
+            this.$textAreaCommentsDeliverables.focus();
+
+            if (textAreaComments.trim() !== "") {
+                var data  = {
+                        'codigo_compra': this.model.get('codigo_compra'),
+                        'state_purchase': this.model.get('state_purchase'),
+                        'refuse_deliverables': true,
+                        'comment_refuse': textAreaComments,
+                        'codigo_modulo': window._tp.getModule('agreements')
+                    };
+
+               this.model.save(data, {patch: true, success: function() {
+                       Backbone.history.navigate(Route.route('marketplace.compras.index'), { trigger:true })
+                    }
+                });
+            } else {
+                alertify.alert('Falta el commentario de rechazo de entregables');
+            }
+        },
 		/**
         * render files uploader
         */
@@ -170,116 +229,116 @@ app || (app = {});
 
             this.$('.uploader-attachments-deliverables').each(function(index, element) {
 
-            	var $element = $(element),
-            		dataDeliverable = _this.model.get('acuerdos_adjuntos')[index];
+                var $element = $(element),
+                    dataDeliverable = _this.model.get('acuerdos_adjuntos')[index];
 
-	            $element.fineUploader({
-	                debug: false,
-	                template: 'qq-attachment-uploader-template',
-	                request: {
-	                    inputName: 'file',
-	                    endpoint: window.Misc.urlFull(Route.route('adjunto.entregable.index')),
-	                    customHeaders: {
-	                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-	                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-	                    },
-	                    params: {
-	                        '_token': $('meta[name="csrf-token"]').attr('content'),
-	                        'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
-	                    }
-	                },
-	                thumbnails: {
-	                    placeholders: {
-	                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
-	                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
-	                    }
-	                },
-	                autoUpload: true,
-	                multiple: false,
-	                validation: {
-	                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
-	                    itemLimit: 0,
-						stopOnFirstInvalidFile: false,
-	                    sizeLimit: (12 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
-	                },
-	                // Events handlers
-	                callbacks: {
-	                    onSubmitted: _this.onReadyFile,
-	                    onComplete: function (id, name, resp) {
+                $element.fineUploader({
+                    debug: false,
+                    template: 'qq-attachment-uploader-template',
+                    request: {
+                        inputName: 'file',
+                        endpoint: window.Misc.urlFull(Route.route('adjunto.entregable.index')),
+                        customHeaders: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                            'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                        },
+                        params: {
+                            '_token': $('meta[name="csrf-token"]').attr('content'),
+                            'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
+                        }
+                    },
+                    thumbnails: {
+                        placeholders: {
+                            waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                            notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
+                        }
+                    },
+                    autoUpload: true,
+                    multiple: false,
+                    validation: {
+                        allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
+                        itemLimit: 0,
+                        stopOnFirstInvalidFile: false,
+                        sizeLimit: (12 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                    },
+                    // Events handlers
+                    callbacks: {
+                        onSubmitted: _this.onReadyFile,
+                        onComplete: function (id, name, resp) {
 
-	                    	_.extend(dataDeliverable, resp);
+                            _.extend(dataDeliverable, resp);
 
-	                    	var $itemFile = $element.fineUploader('getItemByFileId', id);
+                            var $itemFile = $element.fineUploader('getItemByFileId', id);
 
-				            $element.fineUploader('setUuid', id, dataDeliverable.codigo_entregable_acuerdo);
-				            $element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
+                            $element.fineUploader('setUuid', id, dataDeliverable.codigo_entregable_acuerdo);
+                            $element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
 
-				            _this.itemWasLoaded($itemFile, resp);
-	                    },
-	                    onStatusChange: function (id, oldStatus, newStatus) {
+                            _this.itemWasLoaded($itemFile, resp);
+                        },
+                        onStatusChange: function (id, oldStatus, newStatus) {
 
-	                    	if(newStatus == qq.status['UPLOAD_SUCCESSFUL']) {
+                            if(newStatus == qq.status['UPLOAD_SUCCESSFUL']) {
 
-	                    		if( _this.parameters.tab == 'compras') {
-		                    		$element.find('.qq-upload-button-selector').addClass('qq-hide');
-			                    	$element.find('.qq-download-button')
-			                    			.removeClass('qq-hide')
-			                    			.attr('href', dataDeliverable.direccion_adjunto);
-	                    		}
+                                if( _this.parameters.tab == 'compras') {
+                                    $element.find('.qq-upload-button-selector').addClass('qq-hide');
+                                    $element.find('.qq-download-button')
+                                        .removeClass('qq-hide')
+                                        .attr('href', dataDeliverable.direccion_adjunto);
+                                }
 
-	                    		$element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
-		                    	window.setTimeout(function () {
-		                    		var $itemFile = $element.fineUploader('getItemByFileId', id);
-		                    		_this.itemWasLoaded( $itemFile, dataDeliverable );
-		                    	}, 500);
-	                    	}
-	                    }
-	                },
-	                dragAndDrop: {
-	                    extraDropzones: []
-	                },
-	                text: window._tp.text,
-					messages: window._tp.messages,
-	                showMessage: function (message) {
-	                    return alertify.alert(message);
-	                },
-	                showConfirm: function (message) {
-	                    var promise = new qq.Promise();
-	                    alertify.confirm(message, function(result) {
-	                        if (result) {
-	                            return promise.success(result);
-	                        } else {
-	                            return promise.failure();
-	                        }
-	                    });
-	                    return promise;
-	                },
-	                showPrompt: function (message, defaultValue) {
-	                    var promise = new qq.Promise();
+                                $element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
+                                window.setTimeout(function () {
+                                    var $itemFile = $element.fineUploader('getItemByFileId', id);
+                                    _this.itemWasLoaded( $itemFile, dataDeliverable );
+                                }, 500);
+                            }
+                        }
+                    },
+                    dragAndDrop: {
+                        extraDropzones: []
+                    },
+                    text: window._tp.text,
+                    messages: window._tp.messages,
+                    showMessage: function (message) {
+                        return alertify.alert(message);
+                    },
+                    showConfirm: function (message) {
+                        var promise = new qq.Promise();
+                        alertify.confirm(message, function(result) {
+                            if (result) {
+                                return promise.success(result);
+                            } else {
+                                return promise.failure();
+                            }
+                        });
+                        return promise;
+                    },
+                    showPrompt: function (message, defaultValue) {
+                        var promise = new qq.Promise();
 
-	                    alertify.prompt(message, function(result, inStr) {
-	                        if (result) {
-	                            return promise.success(inStr);
-	                        } else {
-	                            return promise.failure(inStr);
-	                        }
-	                    }, defaultValue);
-	                    return promise;
-	                }
-	            });
+                        alertify.prompt(message, function(result, inStr) {
+                            if (result) {
+                                return promise.success(inStr);
+                            } else {
+                                return promise.failure(inStr);
+                            }
+                        }, defaultValue);
+                        return promise;
+                    }
+                });
 
-				if( _.isObject(dataDeliverable) && dataDeliverable.nombre_adjunto ) {
+                if( _.isObject(dataDeliverable) && dataDeliverable.nombre_adjunto ) {
 
-					$element.fineUploader('addInitialFiles', [{
-						name: dataDeliverable.nombre_adjunto,
-						uuid: dataDeliverable.codigo_entregable_acuerdo
-					}]);
+                    $element.fineUploader('addInitialFiles', [{
+                        name: dataDeliverable.nombre_adjunto,
+                        uuid: dataDeliverable.codigo_entregable_acuerdo
+                    }]);
 
-				}else if( _this.parameters.tab == 'compras' ) {
-					$element.find('.qq-upload-button-selector').addClass('qq-hide');
-					$element.find('.message-no-attachment').removeClass('qq-hide');
-					$element.find('.qq-attachment-required').removeAttr('required');
-				}
+                }else if( _this.parameters.tab == 'compras' ) {
+                    $element.find('.qq-upload-button-selector').addClass('qq-hide');
+                    $element.find('.message-no-attachment').removeClass('qq-hide');
+                    $element.find('.qq-attachment-required').removeAttr('required');
+                }
             });
         },
 

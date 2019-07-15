@@ -158,7 +158,9 @@ return [
 		'products' => 'Mis Productos',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
-
+		'purchaserMessages' => [
+			'purchaseinDevelopment' => 'En desarrollo'
+		],
 		'product' => [
 			'abstract' => 'Descripción del producto'
 		],
