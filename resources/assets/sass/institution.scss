@@ -689,12 +689,60 @@ ul.list-circles-entrepreneurship {
 	*/
 
 	#search-wrapper {
+		.search-results {
+			color: #{$secondary-color};
+		}
+
+		.slick-dots {
+		  .slick-active {
+				button {
+					&:before {
+						color: #{$secondary-color};
+					}
+				}
+			}
+	  }
+
 		.browse-list-search {
 			.item-wrap-list {
 				.content-item-list {
-					.title-item-list {
+					.list-item-title {
 						.highlight-search {
 							color: #{$secondary-color};
+						}
+					}
+				}
+			}
+		}
+
+		.menu-filter-panel {
+			.side-nav-slide {
+				> li {
+					[type="checkbox"] {
+						+ label {
+							&:hover {
+								color: #{$secondary-color} !important;
+
+								&:after, &:before {
+									color: #{$secondary-color};
+								}
+							}
+						}
+					}
+
+					[type="checkbox"]:checked {
+						+ label {
+							border-color: #{$secondary-color};
+							color: #{$secondary-color};
+
+							&:after {
+								color: #{$secondary-color};
+							}
+
+							&:before {
+								border-right-color: #{$secondary-color};
+								border-bottom-color: #{$secondary-color};
+							}
 						}
 					}
 				}

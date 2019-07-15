@@ -21,6 +21,14 @@
 		}
 	}
 
+	.search-results {
+		@include margin-item-bottom;
+
+		p {
+		  font-size: rem-calc(22);
+		}
+	}
+
 	.no-results-filter  {
 		padding-top: 0;
 
@@ -65,7 +73,7 @@
 				}
 			}
 
-			.title-item-list {
+			.list-item-title {
 				.highlight-search {
 					font-style: normal;
 				}

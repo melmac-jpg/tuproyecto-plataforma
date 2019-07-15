@@ -5,37 +5,38 @@
 	<script type="text/template" id="search-sidemenu-filter-tpl">
 		{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-filters-search'])  !!}
 			<ul class="side-nav-slide">
+
 				<li>
-					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
+					<input type="checkbox" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-all" class="check-left text-sm">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
 				{{--<li>
-					<input type="radio" name="type" id="type-courses" value="course" class="check-filter with-gap" <%- type == 'course' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-courses">{{ Lang::choice('learn.course', 0) }}</label>
+					<input type="checkbox" name="type" id="type-courses" value="course" class="check-filter with-gap" <%- type == 'course' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-courses" class="check-left text-sm">{{ Lang::choice('learn.course', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-articles" value="article" class="check-filter with-gap" <%- type == 'article' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-articles">{{ Lang::choice('blog.article', 0) }}</label>
+					<input type="checkbox" name="type" id="type-articles" value="article" class="check-filter with-gap" <%- type == 'article' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-articles" class="check-left text-sm">{{ Lang::choice('blog.article', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-forums" value="forum" class="check-filter with-gap" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-forums">{{ Lang::choice('forum.forum', 0) }}</label>
+					<input type="checkbox" name="type" id="type-forums" value="forum" class="check-filter with-gap" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-forums" class="check-left text-sm">{{ Lang::choice('forum.forum', 0) }}</label>
 				</li>--}}
 				<li>
-					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products">{{ transtp('search.typeProducts') }}</label>
+					<input type="checkbox" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-products" class="check-left text-sm">{{ transtp('search.typeProducts') }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-events">{{ Lang::choice('event.event', 0) }}</label>
+					<input type="checkbox" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-events" class="check-left text-sm">{{ Lang::choice('event.event', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-mentors">{{ Lang::choice('mentoring.mentor', 0) }}</label>
+					<input type="checkbox" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-mentors" class="check-left text-sm">{{ Lang::choice('mentoring.mentor', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-programs">{{ transtp('programs.title') }}</label>
+					<input type="checkbox" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-programs" class="check-left text-sm">{{ transtp('programs.title') }}</label>
 				</li>
 				<li id="filtro-etapa">
 				</li>

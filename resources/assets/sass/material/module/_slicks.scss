@@ -78,6 +78,19 @@
 	}
 }
 
+.slick-browse-events {
+	margin-left: 0;
+
+	.slick-slide {
+		padding: rem-calc(0 10);
+	}
+
+	.slick-dots {
+		text-align: right;
+		bottom: 0;
+	}
+}
+
 // Style for carousel form's arrows
 .slick-form {
 	.slick-prev, .slick-next{
