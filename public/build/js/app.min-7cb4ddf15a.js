@@ -41656,6 +41656,7 @@ app || (app = {});
 				'confirmed_sale': true,
 				'_token': $('meta[name="csrf-token"]').attr('content')
 			};
+
 			this.model.save( data, {patch: true, wait:true,
 				success: function (model, resp, opts) {
                     if( model.get('acuerdo_producto') ) {

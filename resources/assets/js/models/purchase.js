@@ -42,7 +42,8 @@ app || (app = {});
             'url_profile': '',
             'nombre_entidad': '',
             'imagen_entidad': '',
-            'codigo_usuario_entidad': ''
+            'codigo_usuario_entidad': '',
+            'codigo_adjunto': '',
         }
     });
 

@@ -645,6 +645,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
         $query->where('item_evaluacion_compra.codigo_estado', '=', Estado::getState('active'));
         $query->where('item_evaluacion_compra.tipo_item_evaluacion_compra', '=', $type);
+        $query->where('item_evaluacion_compra.codigo_institucion', '=', RegistroSesion::getInstitution());
    		$query->orderby('nombre_item_evaluacion_compra','asc');
 
    		return $query->get()->toArray();
