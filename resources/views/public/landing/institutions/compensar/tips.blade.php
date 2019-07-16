@@ -9,39 +9,31 @@
     <div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
-				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-feature-projects slick-browse browse-list-mask">
+				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 slick-tips slick-browse browse-list-mask">
                     <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/libros.jpg" /></a>
+                        <div class="flex-video widescreen">
+                            <iframe src="https://www.youtube.com/embed/VtzMKcbPcuo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
                         <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Tip 1</h6></a>
+                            <a><h6>DISCURSO ELEVADOR</h6></a>
                         </div>
                     </li>
 
                     <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/plantas.jpg" /></a>
+                        <div class="flex-video widescreen">
+                            <iframe src="https://www.youtube.com/embed/fi7AVdDUg6k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
                         <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Tip 2</h6></a>
+                            <a><h6>ERRORES COMUNES AL EMPRENDER</h6></a>
                         </div>
                     </li>
 
                     <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/furia.jpg" /></a>
-                        <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Tip 3</h6></a>
+                        <div class="flex-video widescreen">
+                            <iframe src="https://www.youtube.com/embed/Q_-Bobifezk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </div>
-                    </li>
-
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/bike.jpg" /></a>
                         <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Tip 4</h6></a>
-                        </div>
-                    </li>
-
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/bike.jpg" /></a>
-                        <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Tip 5</h6></a>
+                            <a><h6>MANEJO DEL TIEMPO A LA HORA DE EMPRENDER</h6></a>
                         </div>
                     </li>
 
