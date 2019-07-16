@@ -307,6 +307,7 @@ class Compra extends Model
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
+		$object->codigo_usuario = $purchase->codigo_usuario ? TuProyecto::encryptSrcParams([$purchase->codigo_usuario]) : '';
 		$object->codigo_usuario_entidad = $purchase->codigo_usuario_entidad ? TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]) : '';
 		$object->purchaser = $purchase->codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
 		$object->seller = $purchase->seg_codigo_usuario == Auth::user()->codigo_usuario ? true : false ;

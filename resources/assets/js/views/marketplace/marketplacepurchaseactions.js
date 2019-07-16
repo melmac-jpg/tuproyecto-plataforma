@@ -17,7 +17,8 @@ app || (app = {});
 			'click .confirm-purchase': 'onConfirmed',
 			'click .deriverables-purchase': 'onDeliverables',
 			'click .evaluation-purchase': 'onEvaluation',
-			'click .cancellation-reason': 'onEvaluation'
+			'click .cancellation-reason': 'onEvaluation',
+            'click .general-evaluation-purchase': 'onGeneralEvaluation',
 		},
 		parameters: {
 			tab: '',
@@ -196,6 +197,18 @@ app || (app = {});
                 });
 			}
 		},
+
+        onGeneralEvaluation: function(e){
+            e.preventDefault();
+
+            if( !this.model.get('evaluation_purchase') ){
+                app.AppRouter.navigate( Route.route( 'marketplace.general.evaluacion.purchase', {
+                    purchase: this.model.get('codigo_compra')
+                }),{
+                    trigger: true
+                });
+            }
+        },
 
         /**
 		* get deriverables only innpulsa

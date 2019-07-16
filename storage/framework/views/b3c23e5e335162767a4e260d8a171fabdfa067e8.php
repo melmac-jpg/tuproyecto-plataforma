@@ -1252,6 +1252,9 @@
 							<li>
 								<a class="deriverables-purchase">Revisar entregables</a>
 							</li>
+							<li>
+								<a class="general-evaluation-purchase">Evaluacion General</a>
+							</li>
 						<% } %>
 						<% if(!evaluation_purchase) { %>
 							<li>

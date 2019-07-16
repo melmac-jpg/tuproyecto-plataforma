@@ -152,9 +152,9 @@ app || (app = {});
         },
 
         renderProgress: function () {
-                console.log('model', this.model); // DEBUG
-                console.log('surveyQuestions', this.surveyQuestions); // DEBUG
-                 console.log('params', this.parameters); // DEBUG
+               // console.log('model', this.model); // DEBUG
+                //console.log('surveyQuestions', this.surveyQuestions); // DEBUG
+                 //console.log('params', this.parameters); // DEBUG
 
             switch (this.model.get('tipo_paginacion_encuesta')) {
                 case 1:
@@ -167,7 +167,7 @@ app || (app = {});
                     break;
                 case 2:
                     var lastPageGroup= _.max(this.model.get('agrupaciones'), function(agrupacion){ return agrupacion.pagina_grupo_pregunta; });
-                    console.log('lastPageGroup: ', lastPageGroup.pagina_grupo_pregunta);
+                    // console.log('lastPageGroup: ', lastPageGroup.pagina_grupo_pregunta);
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,   //gulpthis.parameters.pageSize, //DEBUG
                         currentPage: this.surveyQuestions.state.currentPage,
@@ -178,12 +178,12 @@ app || (app = {});
             }
 
             // DEBUG
-            console.log('full collection', this.model.get('total_preguntas_padre') );
+            /*console.log('full collection', this.model.get('total_preguntas_padre') );
 
             console.log('total records', this.surveyQuestions.state.totalRecords);
 
             console.log('total pages',this.surveyQuestions.state.totalPages);
-            console.log('last page', this.surveyQuestions.state.lastPage );
+            console.log('last page', this.surveyQuestions.state.lastPage );*/
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -666,7 +666,7 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-
+            console.log('onSurvey submit store');
             var _this = this;
 
             var data = window.Misc.formToJson(this.$formSurvey);
