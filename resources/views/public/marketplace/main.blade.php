@@ -1864,6 +1864,23 @@
 			</div>
 		</script>
 
+		<script type="text/template" id="marketplace-purchase-general-evaluation-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="panel-marketplace-purchase-evaluation panel-content radius">
+
+
+						{{-- Render survey --}}
+						<section id="survey-content" class="survey-content">
+							{{-- Render survey --}}
+						</section>
+
+
+					</div>
+				</div>
+			</div>
+		</script>
+
 		{{-- form sale agreement --}}
 		<script type="text/template" id="marketplace-sale-agreement-tpl">
 			<div id="content-marketplace-sale-agreement">
@@ -1963,3 +1980,5 @@
 		</script>
 	@endif
 @stop
+
+@include('public.surveytemplates')

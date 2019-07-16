@@ -229,6 +229,7 @@ class CompraController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
+
 		if ($request->ajax()) {
 			// Decrypt id
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
@@ -258,8 +259,16 @@ class CompraController extends Controller
 						abort(403);
 					}
 					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
+
 				}
 			}
+
+			$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
+			Log::debug(['purchase'=>$response]);
+
 			return response()->json($response);
 		}
 		abort(404);

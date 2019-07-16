@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Institucion;
+use App\RegistroSesion;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -22,6 +24,7 @@ class EvaluacionGeneralCompraController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+
     }
 
     /**
@@ -178,6 +181,7 @@ class EvaluacionGeneralCompraController extends Controller
      */
     public function evaluate( $id)
     {
+    	
         // Decrypt src-params
         list($codigo_compra) = TuProyecto::decryptSrcParams($id);
         if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -195,7 +199,6 @@ class EvaluacionGeneralCompraController extends Controller
                 abort(404);
             }
 
-		//return redirect()->route( 'convocatoria.aplicar', ['convocatoria' => '',  'step' => 'entidad'] );
         return view('public/marketplace/main');
     }
 }

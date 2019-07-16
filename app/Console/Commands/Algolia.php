@@ -38,7 +38,7 @@ class Algolia extends Command
      */
     public function handle()
     {
-      /* 	$this->indexBlog();
+     /*  	$this->indexBlog();
        	$this->indexForum();
        	$this->indexCourse();
 		$this->indexProduct();

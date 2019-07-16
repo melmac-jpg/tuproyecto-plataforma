@@ -1,6 +1,6 @@
 /**
 * Class MarketPlacePurchaseGeneralEvaluationView extends of Backbone View
-* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing, @refo44
 * @link http://TuProyecto.com
 */
 
@@ -12,9 +12,9 @@ app || (app = {});
 	app.MarketPlacePurchaseGeneralEvaluationView = Backbone.View.extend({
 
 		el: '#marketplace-content',
-		template: _.template( ($('#marketplace-purchase-evaluation-tpl').html() || '') ),
+		template: _.template( ($('#marketplace-purchase-general-evaluation-tpl').html() || '') ),
 		events: {
-			'submit #form-create-eval-purchase': 'onStore'
+
 		},
 		parameters: {
 		   tab: ''
@@ -38,16 +38,23 @@ app || (app = {});
 				'speedClose': 500
 			};
 
-			this.evaluationPurchaseModel = new app.EvaluationPurchaseModel();
-			this.$buttonRegistration = this.$('.register-calification');
+
+
+
+
+
+
 
 			// Events Listener
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 
-			this.listenTo( this.evaluationPurchaseModel, 'request', this.loadSpinner );
-			this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
+			//this.listenTo( this.evaluationPurchaseModel, 'request', this.loadSpinner );
+			//this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
+
+            this.render();
+
 		},
 
 		/*
@@ -55,17 +62,21 @@ app || (app = {});
 		*/
 		render: function() {
 
-			var attributes = this.model.toJSON(),
-                searchNull = _.findWhere(this.model.get('acuerdos_adjuntos'), {direccion_adjunto: null}),
-                validationDeliverables = !_.isUndefined(searchNull) ? !_.isNull(searchNull.direccion_adjunto) : true;
+			var attributes = this.model.toJSON();
 
-            attributes.validationDeliverables = validationDeliverables;
-			attributes.tab = this.parameters.tab;
+
+
+            attributes.tab = this.parameters.tab;
+
 
 			this.$el.html( this.template(attributes) );
 
+
+
 			// fires plugins and functions
 			this.ready();
+
+
 			return this;
 		},
 
@@ -79,6 +90,8 @@ app || (app = {});
 				$(document).foundation('dropdown', 'reflow');
 				$(document).foundation('tooltip', 'reflow');
 			}
+
+
 
 			// reload plugins
 			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
@@ -106,67 +119,41 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': true
 			});
+
+
+            this.render();
+            this.renderForm();
 		},
 
-		/**
-		* Event Items Evaluation Purchase
-		*/
-		onStore: function (e) {
-			e.preventDefault();
+        /**
+         * render form apply
+         */
+        renderForm: function () {
 
-			var data = window.Misc.formToJson( e.target );
-            data.codigo_compra = this.model.get('codigo_compra');
-			data.referee = this.parameters.tab;
+            //Init Attributes
+            this.modelApplySurvey = new app.SurveyModel();
+            this.modelApplySurvey.idAttribute = 'url_encuesta';
 
-			this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
-		},
+            this.modelApplySurvey.set({'url_encuesta': this.model.get('url_encuesta') }, {'silent':true});
 
-		/**
-		* response of the server model evaluation purchase
-		*/
-		responseServerRegistration: function ( model, resp, opts ) {
-			// response success or error
-			var type = resp.success ? 'success' : 'alert',
-				text = resp.success ?
-					(resp.message !== undefined ? resp.message : '...')
-					: resp.errors;
+         var sendParams = {
+                'codigo_usuario': this.model.get('codigo_usuario')
+            };
 
-			if( _.isObject( resp.errors ) ){
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
 
-				var listError = '<ul>';
-
-				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
-				});
-				listError += '</ul>';
-
-				text = listError;
-			}
-
-			var config = {
-				'text': text,
-				'type': type
-			};
-			_.extend( this.configAlert, config );
-
-			//complete proccess
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false,
-				'callback': (function (conf, re, _this) {
-					return function () {
-						_this.$buttonRegistration.removeClass('disabled');
-						if(!_.isUndefined(re.success)) {
-							if( re.success ){
-								// Redirect to Content
-								Backbone.history.navigate(_this.model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-							}
-							window.Misc.showAlertBox( conf );
-						}
-					}
-				})(this.configAlert, resp, this)
-			});
-		},
+            this.surveyView = new app.SurveyView({
+                el: this.$('#survey-content'),
+                model: this.modelApplySurvey,
+                parameters: {
+                    params: sendParams
+                }
+            });
+            this.modelApplySurvey.fetch({data: sendParams});
+        },
 
         /**
         * when the file is put over loader
@@ -179,3 +166,5 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
+
+

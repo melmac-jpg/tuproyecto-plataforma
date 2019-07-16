@@ -1878,6 +1878,23 @@
 			</div>
 		</script>
 
+		<script type="text/template" id="marketplace-purchase-general-evaluation-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="panel-marketplace-purchase-evaluation panel-content radius">
+
+
+						
+						<section id="survey-content" class="survey-content">
+							
+						</section>
+
+
+					</div>
+				</div>
+			</div>
+		</script>
+
 		
 		<script type="text/template" id="marketplace-sale-agreement-tpl">
 			<div id="content-marketplace-sale-agreement">
@@ -1979,5 +1996,7 @@
 		</script>
 	<?php endif; ?>
 <?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('public.surveytemplates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 <?php echo $__env->make('public.marketplace.marketplace', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
