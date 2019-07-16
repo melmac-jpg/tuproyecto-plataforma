@@ -1,7 +1,7 @@
 <section id="compensar-slider">
     <figure class="slick-slider-text-btn">
 		<div class="wrap-img-slider">
-			<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/slider-1.jpg" alt="">
+			<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/compensar-slider-1.jpg" alt="">
 			<div class="slick-slider-content">
 				<div class="row align-middle">
 					<div class="mobile-12 small-8 small-push-1 medium-6 large-7 columns">

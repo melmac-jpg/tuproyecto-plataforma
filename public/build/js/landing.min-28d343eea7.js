@@ -3633,9 +3633,9 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
 
-                '.slick-feattips': {
+                '.slick-tips': {
                     dots: false,
-                    slidesToShow: 2,
+                    slidesToShow: 3,
                     slidesToScroll: 1,
                     centerMode: false,
                     infinite: true,
