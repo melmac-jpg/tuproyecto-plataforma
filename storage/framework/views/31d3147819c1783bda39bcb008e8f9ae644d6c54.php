@@ -1258,7 +1258,7 @@
 									<a class="deriverables-purchase">Revisar entregables</a>
 								</li>
 							<% } %>
-							<% if((!evaluation_purchase || !acuerdo_producto) && !acuerdo_compra) { %>
+							<% if(!evaluation_purchase && !acuerdo_compra) { %>
 								<li>
 									<a class="evaluation-purchase">Calificar</a>
 								</li>
