@@ -1687,7 +1687,7 @@
 													<div class="row">
 														<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
 															<textarea name="cometario_evaluacion_compra" id="comentario_rechazo_entregables" cols="500" rows="3" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-															<label for="comentario_rechazo_entregables" data-error="El campo esta vació o tiene muy pocos caracteres">Recomendaciones para el empresario (Cosas por mejorar y/o aspectos a tener en cuenta para su crecimiento)  </label>
+															<label for="comentario_rechazo_entregables" data-error="El campo esta vació o tiene muy pocos caracteres">Si los entrégales no cumplen con lo pactado en el acuerdo de negociación, diligencia este campo y oprime el botón de rechazar. </label>
 														</div>
 													</div>
 												<% } %>
@@ -1722,7 +1722,7 @@
 											</div>
 											<% if (purchaser && acuerdo_producto) { %>
 												<div class="mobile-4 small-4 mobile-center tablet-4 medium-3 columns">
-													<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar entregables</button>
+													<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar</button>
 												</div>
 											<% } %>
 										<% } else { %>

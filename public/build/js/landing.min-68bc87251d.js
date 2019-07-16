@@ -3580,6 +3580,116 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
 
+                '.slick-feature-projects-compensar': {
+                    dots: false,
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1280,
+                            settings: {
+                                centerPadding: '40px',
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                centerPadding: '40px',
+                                slidesToShow: 2,
+                                arrows: false,
+                                dots: true
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                centerPadding: '40px',
+                                slidesToShow: 1,
+                                arrows: false,
+                                dots: true
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                centerPadding: '40px',
+                                arrows: false,
+                                slidesToShow: 1,
+                                dots: true
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+
+                '.slick-tips': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1280,
+                            settings: {
+                                centerPadding: '40px',
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                centerPadding: '40px',
+                                slidesToShow: 2,
+                                arrows: false,
+                                dots: true
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                centerPadding: '40px',
+                                slidesToShow: 1,
+                                arrows: false,
+                                dots: true
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                centerPadding: '40px',
+                                arrows: false,
+                                slidesToShow: 1,
+                                dots: true
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+
                 '.slick-content': {
                     slidesToShow: 1,
                     slidesToScroll: 1,

@@ -1935,13 +1935,12 @@ class Innpulsa
 		$data['_template'] = 'emails.marketplace.refusedeliverable';
 		$data['_inst'] = RegistroSesion::getInstitution();
 		$data['_subject'] = 'Rechazo Entregables acuerdo';
-		$data['_to'] = 'backend01tuproyecto@gmail.com'; // $seller->correo_electronico
+		$data['_to'] = $seller->correo_electronico;
 		$data['_to_name'] = $seller->nombre_usuario;
 		$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
 		$data['_project'] = ucwords(strtolower($product->nombre_producto));
 		$data['_purchaser'] = ucwords(strtolower($purchaser->nombre_usuario));
 		$data['_comment'] = strtolower($comment);
-//		route('marketplace.ventas.entregables', ['entregables' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
 		$data['_url_action'] = $institution->url_institucion.'/marketplace/ventas/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
 		SendEmail::notification($data);
 	}
