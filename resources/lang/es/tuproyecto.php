@@ -159,7 +159,9 @@ return [
 		'products' => 'Mis Productos',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
-
+		'purchaserMessages' => [
+			'purchaseinDevelopment' => 'En desarrollo'
+		],
 		'product' => [
 			'abstract' => 'Descripción del producto'
 		],
@@ -180,7 +182,8 @@ return [
 			'confirm' => 'Esperando aprobación de :institution.',
             'deliverables' => [
                 'seller' => 'Debes cargar los entregables para seguir el proceso de calificación de la venta.',
-				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.'
+				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.',
+				'review' => 'Esperando confirmacion de entregables.'
             ]
 		],
 
