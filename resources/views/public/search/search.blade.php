@@ -7,8 +7,6 @@
 
 @section('content')
 	<section id="search-wrapper">
-
-
 		<section id="search-content" class="search-content clearfix">
 			{{-- Search dinamic content --}}
 			@yield('search.content')
@@ -19,33 +17,23 @@
                             <i class="mdi mdi-tune mdi-24 gray-light vcenter gutter-right"></i>
                             Filtros
                         </h6>
-
 						<div id="side-menu-filter" class="">
 							{{-- Render side menu filter --}}
 						</div>
 					</div>
 				</div>
-
 				<div class="small-9 columns">
-
                     @if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
-
-                        
-
-
-                        <div class="search-results h-hollow-bottom">
+                        <div class="search-results h-hollow-bottom margin-item-bottom">
                             <p><b>2400 </b>Resultados</p>
                         </div>
-
-                        <div class="section-title h-hollow-bottom">
-                            <p>Eventos (84) <a>Ver más</a></p>
+                        <div class="section-title margin-item-bottom">
+                            <span>Eventos (84) </span><a href="calendario" class="text-md">Ver más</a>
                         </div>
-
 						<div class="content-data-list content-result-searches">
-							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events">
+							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events responsive-browse">
 								@foreach ($answer['hits'] as $hit)
 									@if($hit['type'] == 'program')
-
 										<li class="item-events item-carousel">
 	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
 												<div class="list-item-wrap radius">
@@ -134,24 +122,19 @@
 								@endforeach
 							</ul>
 						</div>
+                        <div class="h-hollow-bottom margin-item-bottom">
+                        </div>
 					@else
 						@include('public.noresults', ['visible' => true, 'panel' => true])
 					@endif
-                    
 					@if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
-
-                        
-
-
-                        <div class="search-results h-hollow-bottom">
-                            <p><b>2400 </b>Resultados</p>
+                        <div class="section-title margin-item-bottom">
+                            <span>Programas (84) </span><a haref="convocatoria" class="text-md">Ver más</a>
                         </div>
-
 						<div class="content-data-list content-result-searches">
 							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
 								@foreach ($answer['hits'] as $hit)
 									@if($hit['type'] == 'program')
-
 										<li>
 	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
 												<div class="list-item-wrap radius">
@@ -246,57 +229,5 @@
 				</div>
 			</div>
 		</section>
-
-
 	</section>
 @stop
-
-
-
-{{-- @if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']))
-	<div class="content-data-list content-result-searches">
-		<ul class="browse-list-mask small-block-grid-1">
-			@foreach ($answer['hits'] as $hit)
-				<li>
-					<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-					    <div class="item-wrap-list">
-
-					    	<div class="row collapse col-equal-height">
-					    		<div class="mobile-3 columns">
-					    			<div class="top-item-list no-border item-thumb">
-					    				<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-					    			</div>
-					    		</div>
-					    		<div class="mobile-9 columns">
-					    			<div class="content-item-list">
-								    	<h6 class="dark-text bold-header is-hovered">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h6>
-								    	<p class="text-md light-text clean-bottom">{!! isset($hit['_highlightResult']['description']) ? TuProyecto::cutFormatString($hit['_highlightResult']['description']['value'], 200) : TuProyecto::cutFormatString($hit['description'], 200) !!}</p>
-						    			<div class="bottom-item-list">
-											<ul class="inline-list-grid align-bottom">
-												<li>
-													<ul class="tags-icon-list without-make">
-														@if(isset($hit['_highlightResult']['_tags']) && is_array($hit['_highlightResult']['_tags']))
-															@foreach($hit['_highlightResult']['_tags'] as $tag)
-																<li><span class="tag-item">{!! $tag['value'] !!}</span></li>
-															@endforeach
-														@endif
-													</ul>
-												</li>
-												<li class="text-right no-warp">
-													<span class="gray-light-text icon-section-search">
-														{{ Lang::choice($hit['lang'], 1) }}
-														<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-30 vcenter"></i>
-													</span>
-												</li>
-											</ul>
-						    			</div>
-					    			</div>
-					    		</div>
-					    	</div>
-					    </div>
-	                </a>
-                </li>
-			@endforeach
-		<ul>
-	</div>
-@endif --}}

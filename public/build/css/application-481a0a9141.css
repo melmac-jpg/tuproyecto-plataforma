@@ -12450,6 +12450,10 @@ form input[type="checkbox"].filter-radio + label:before,
 form input[type="checkbox"].md-check + label:before,
 form input[type="checkbox"].md-radio + label:before,
 .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:before,
+.slick-slider .slick-prev,
+.slick-slider .slick-next,
+.slick-slider .slick-prev:before,
+.slick-slider .slick-next:before,
 .slick-browse .slick-prev:before,
 .slick-browse .slick-next:before,
 .slick-form .slick-prev:before,
@@ -22427,19 +22431,19 @@ form input[type="checkbox"].md-radio + label:before,
   visibility: hidden; }
 
 /* line 4, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-18px.mdi-set, .fx-main-content .mdi-18px.side-nav-arrow, .toggle-reveal-info + label.mdi-18px:before, .alert-box-tp > i.mdi-18px, .alert-box-tp i.mdi-18px.icon-alert, .notice-box-tp .mdi-18px.icon-alert, .notice-outline-tp .mdi-18px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-18px:after, .side-navigation > li .mdi-18px.collapsible-header:after, .side-navigation > li.active .mdi-18px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-18px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-18px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-18px, form input[type="radio"].filter-check + label.mdi-18px:before, form input[type="radio"].filter-radio + label.mdi-18px:before, form input[type="radio"].md-check + label.mdi-18px:before, form input[type="radio"].md-radio + label.mdi-18px:before, form input[type="checkbox"].filter-check + label.mdi-18px:before, form input[type="checkbox"].filter-radio + label.mdi-18px:before, form input[type="checkbox"].md-check + label.mdi-18px:before, form input[type="checkbox"].md-radio + label.mdi-18px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-18px.ui-dialog-titlebar-close:before, .slick-browse .mdi-18px.slick-prev:before, .slick-browse .mdi-18px.slick-next:before, .slick-form .mdi-18px.slick-prev:before, .slick-form .mdi-18px.slick-next:before, .slick-gallery .mdi-18px.slick-prev:before, .slick-gallery .mdi-18px.slick-next:before, .slick-tabs .mdi-18px.slick-prev:before, .slick-tabs .mdi-18px.slick-next:before, .slick-tabs-programs .mdi-18px.slick-prev:before, .slick-tabs-programs .mdi-18px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-18px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-18px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-18px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-18px:before, .mejs-container .mejs-controls .mejs-button button.mdi-18px, #calendar-user .fc-toolbar .fc-button .mdi-18px.fc-icon, .stars-rating:not(old) > label i.mdi-18px[class*=star], .TPfavoritelink i.mdi-18px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-18px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-18px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-18px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-18px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-18px:after, .mdi-18px.mdi:before {
+.mdi-18px.mdi-set, .fx-main-content .mdi-18px.side-nav-arrow, .toggle-reveal-info + label.mdi-18px:before, .alert-box-tp > i.mdi-18px, .alert-box-tp i.mdi-18px.icon-alert, .notice-box-tp .mdi-18px.icon-alert, .notice-outline-tp .mdi-18px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-18px:after, .side-navigation > li .mdi-18px.collapsible-header:after, .side-navigation > li.active .mdi-18px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-18px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-18px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-18px, form input[type="radio"].filter-check + label.mdi-18px:before, form input[type="radio"].filter-radio + label.mdi-18px:before, form input[type="radio"].md-check + label.mdi-18px:before, form input[type="radio"].md-radio + label.mdi-18px:before, form input[type="checkbox"].filter-check + label.mdi-18px:before, form input[type="checkbox"].filter-radio + label.mdi-18px:before, form input[type="checkbox"].md-check + label.mdi-18px:before, form input[type="checkbox"].md-radio + label.mdi-18px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-18px.ui-dialog-titlebar-close:before, .slick-slider .mdi-18px.slick-prev, .slick-slider .mdi-18px.slick-next, .slick-slider .mdi-18px.slick-prev:before, .slick-slider .mdi-18px.slick-next:before, .slick-browse .mdi-18px.slick-prev:before, .slick-browse .mdi-18px.slick-next:before, .slick-form .mdi-18px.slick-prev:before, .slick-form .mdi-18px.slick-next:before, .slick-gallery .mdi-18px.slick-prev:before, .slick-gallery .mdi-18px.slick-next:before, .slick-tabs .mdi-18px.slick-prev:before, .slick-tabs .mdi-18px.slick-next:before, .slick-tabs-programs .mdi-18px.slick-prev:before, .slick-tabs-programs .mdi-18px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-18px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-18px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-18px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-18px:before, .mejs-container .mejs-controls .mejs-button button.mdi-18px, #calendar-user .fc-toolbar .fc-button .mdi-18px.fc-icon, .stars-rating:not(old) > label i.mdi-18px[class*=star], .TPfavoritelink i.mdi-18px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-18px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-18px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-18px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-18px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-18px:after, .mdi-18px.mdi:before {
   font-size: 18px; }
 
 /* line 4, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-24px.mdi-set, .fx-main-content .mdi-24px.side-nav-arrow, .toggle-reveal-info + label.mdi-24px:before, .alert-box-tp > i.mdi-24px, .alert-box-tp i.mdi-24px.icon-alert, .notice-box-tp .mdi-24px.icon-alert, .notice-outline-tp .mdi-24px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-24px:after, .side-navigation > li .mdi-24px.collapsible-header:after, .side-navigation > li.active .mdi-24px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-24px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-24px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-24px, form input[type="radio"].filter-check + label.mdi-24px:before, form input[type="radio"].filter-radio + label.mdi-24px:before, form input[type="radio"].md-check + label.mdi-24px:before, form input[type="radio"].md-radio + label.mdi-24px:before, form input[type="checkbox"].filter-check + label.mdi-24px:before, form input[type="checkbox"].filter-radio + label.mdi-24px:before, form input[type="checkbox"].md-check + label.mdi-24px:before, form input[type="checkbox"].md-radio + label.mdi-24px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-24px.ui-dialog-titlebar-close:before, .slick-browse .mdi-24px.slick-prev:before, .slick-browse .mdi-24px.slick-next:before, .slick-form .mdi-24px.slick-prev:before, .slick-form .mdi-24px.slick-next:before, .slick-gallery .mdi-24px.slick-prev:before, .slick-gallery .mdi-24px.slick-next:before, .slick-tabs .mdi-24px.slick-prev:before, .slick-tabs .mdi-24px.slick-next:before, .slick-tabs-programs .mdi-24px.slick-prev:before, .slick-tabs-programs .mdi-24px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-24px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-24px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-24px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-24px:before, .mejs-container .mejs-controls .mejs-button button.mdi-24px, #calendar-user .fc-toolbar .fc-button .mdi-24px.fc-icon, .stars-rating:not(old) > label i.mdi-24px[class*=star], .TPfavoritelink i.mdi-24px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-24px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-24px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-24px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-24px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-24px:after, .mdi-24px.mdi:before {
+.mdi-24px.mdi-set, .fx-main-content .mdi-24px.side-nav-arrow, .toggle-reveal-info + label.mdi-24px:before, .alert-box-tp > i.mdi-24px, .alert-box-tp i.mdi-24px.icon-alert, .notice-box-tp .mdi-24px.icon-alert, .notice-outline-tp .mdi-24px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-24px:after, .side-navigation > li .mdi-24px.collapsible-header:after, .side-navigation > li.active .mdi-24px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-24px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-24px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-24px, form input[type="radio"].filter-check + label.mdi-24px:before, form input[type="radio"].filter-radio + label.mdi-24px:before, form input[type="radio"].md-check + label.mdi-24px:before, form input[type="radio"].md-radio + label.mdi-24px:before, form input[type="checkbox"].filter-check + label.mdi-24px:before, form input[type="checkbox"].filter-radio + label.mdi-24px:before, form input[type="checkbox"].md-check + label.mdi-24px:before, form input[type="checkbox"].md-radio + label.mdi-24px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-24px.ui-dialog-titlebar-close:before, .slick-slider .mdi-24px.slick-prev, .slick-slider .mdi-24px.slick-next, .slick-slider .mdi-24px.slick-prev:before, .slick-slider .mdi-24px.slick-next:before, .slick-browse .mdi-24px.slick-prev:before, .slick-browse .mdi-24px.slick-next:before, .slick-form .mdi-24px.slick-prev:before, .slick-form .mdi-24px.slick-next:before, .slick-gallery .mdi-24px.slick-prev:before, .slick-gallery .mdi-24px.slick-next:before, .slick-tabs .mdi-24px.slick-prev:before, .slick-tabs .mdi-24px.slick-next:before, .slick-tabs-programs .mdi-24px.slick-prev:before, .slick-tabs-programs .mdi-24px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-24px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-24px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-24px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-24px:before, .mejs-container .mejs-controls .mejs-button button.mdi-24px, #calendar-user .fc-toolbar .fc-button .mdi-24px.fc-icon, .stars-rating:not(old) > label i.mdi-24px[class*=star], .TPfavoritelink i.mdi-24px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-24px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-24px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-24px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-24px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-24px:after, .mdi-24px.mdi:before {
   font-size: 24px; }
 
 /* line 4, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-36px.mdi-set, .fx-main-content .mdi-36px.side-nav-arrow, .toggle-reveal-info + label.mdi-36px:before, .alert-box-tp > i.mdi-36px, .alert-box-tp i.mdi-36px.icon-alert, .notice-box-tp .mdi-36px.icon-alert, .notice-outline-tp .mdi-36px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-36px:after, .side-navigation > li .mdi-36px.collapsible-header:after, .side-navigation > li.active .mdi-36px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-36px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-36px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-36px, form input[type="radio"].filter-check + label.mdi-36px:before, form input[type="radio"].filter-radio + label.mdi-36px:before, form input[type="radio"].md-check + label.mdi-36px:before, form input[type="radio"].md-radio + label.mdi-36px:before, form input[type="checkbox"].filter-check + label.mdi-36px:before, form input[type="checkbox"].filter-radio + label.mdi-36px:before, form input[type="checkbox"].md-check + label.mdi-36px:before, form input[type="checkbox"].md-radio + label.mdi-36px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-36px.ui-dialog-titlebar-close:before, .slick-browse .mdi-36px.slick-prev:before, .slick-browse .mdi-36px.slick-next:before, .slick-form .mdi-36px.slick-prev:before, .slick-form .mdi-36px.slick-next:before, .slick-gallery .mdi-36px.slick-prev:before, .slick-gallery .mdi-36px.slick-next:before, .slick-tabs .mdi-36px.slick-prev:before, .slick-tabs .mdi-36px.slick-next:before, .slick-tabs-programs .mdi-36px.slick-prev:before, .slick-tabs-programs .mdi-36px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-36px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-36px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-36px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-36px:before, .mejs-container .mejs-controls .mejs-button button.mdi-36px, #calendar-user .fc-toolbar .fc-button .mdi-36px.fc-icon, .stars-rating:not(old) > label i.mdi-36px[class*=star], .TPfavoritelink i.mdi-36px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-36px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-36px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-36px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-36px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-36px:after, .mdi-36px.mdi:before {
+.mdi-36px.mdi-set, .fx-main-content .mdi-36px.side-nav-arrow, .toggle-reveal-info + label.mdi-36px:before, .alert-box-tp > i.mdi-36px, .alert-box-tp i.mdi-36px.icon-alert, .notice-box-tp .mdi-36px.icon-alert, .notice-outline-tp .mdi-36px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-36px:after, .side-navigation > li .mdi-36px.collapsible-header:after, .side-navigation > li.active .mdi-36px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-36px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-36px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-36px, form input[type="radio"].filter-check + label.mdi-36px:before, form input[type="radio"].filter-radio + label.mdi-36px:before, form input[type="radio"].md-check + label.mdi-36px:before, form input[type="radio"].md-radio + label.mdi-36px:before, form input[type="checkbox"].filter-check + label.mdi-36px:before, form input[type="checkbox"].filter-radio + label.mdi-36px:before, form input[type="checkbox"].md-check + label.mdi-36px:before, form input[type="checkbox"].md-radio + label.mdi-36px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-36px.ui-dialog-titlebar-close:before, .slick-slider .mdi-36px.slick-prev, .slick-slider .mdi-36px.slick-next, .slick-slider .mdi-36px.slick-prev:before, .slick-slider .mdi-36px.slick-next:before, .slick-browse .mdi-36px.slick-prev:before, .slick-browse .mdi-36px.slick-next:before, .slick-form .mdi-36px.slick-prev:before, .slick-form .mdi-36px.slick-next:before, .slick-gallery .mdi-36px.slick-prev:before, .slick-gallery .mdi-36px.slick-next:before, .slick-tabs .mdi-36px.slick-prev:before, .slick-tabs .mdi-36px.slick-next:before, .slick-tabs-programs .mdi-36px.slick-prev:before, .slick-tabs-programs .mdi-36px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-36px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-36px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-36px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-36px:before, .mejs-container .mejs-controls .mejs-button button.mdi-36px, #calendar-user .fc-toolbar .fc-button .mdi-36px.fc-icon, .stars-rating:not(old) > label i.mdi-36px[class*=star], .TPfavoritelink i.mdi-36px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-36px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-36px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-36px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-36px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-36px:after, .mdi-36px.mdi:before {
   font-size: 36px; }
 
 /* line 4, ../../resources/assets/libs/mdi/scss/_extras.scss */
-.mdi-48px.mdi-set, .fx-main-content .mdi-48px.side-nav-arrow, .toggle-reveal-info + label.mdi-48px:before, .alert-box-tp > i.mdi-48px, .alert-box-tp i.mdi-48px.icon-alert, .notice-box-tp .mdi-48px.icon-alert, .notice-outline-tp .mdi-48px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-48px:after, .side-navigation > li .mdi-48px.collapsible-header:after, .side-navigation > li.active .mdi-48px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-48px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-48px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-48px, form input[type="radio"].filter-check + label.mdi-48px:before, form input[type="radio"].filter-radio + label.mdi-48px:before, form input[type="radio"].md-check + label.mdi-48px:before, form input[type="radio"].md-radio + label.mdi-48px:before, form input[type="checkbox"].filter-check + label.mdi-48px:before, form input[type="checkbox"].filter-radio + label.mdi-48px:before, form input[type="checkbox"].md-check + label.mdi-48px:before, form input[type="checkbox"].md-radio + label.mdi-48px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-48px.ui-dialog-titlebar-close:before, .slick-browse .mdi-48px.slick-prev:before, .slick-browse .mdi-48px.slick-next:before, .slick-form .mdi-48px.slick-prev:before, .slick-form .mdi-48px.slick-next:before, .slick-gallery .mdi-48px.slick-prev:before, .slick-gallery .mdi-48px.slick-next:before, .slick-tabs .mdi-48px.slick-prev:before, .slick-tabs .mdi-48px.slick-next:before, .slick-tabs-programs .mdi-48px.slick-prev:before, .slick-tabs-programs .mdi-48px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-48px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-48px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-48px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-48px:before, .mejs-container .mejs-controls .mejs-button button.mdi-48px, #calendar-user .fc-toolbar .fc-button .mdi-48px.fc-icon, .stars-rating:not(old) > label i.mdi-48px[class*=star], .TPfavoritelink i.mdi-48px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-48px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-48px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-48px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-48px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-48px:after, .mdi-48px.mdi:before {
+.mdi-48px.mdi-set, .fx-main-content .mdi-48px.side-nav-arrow, .toggle-reveal-info + label.mdi-48px:before, .alert-box-tp > i.mdi-48px, .alert-box-tp i.mdi-48px.icon-alert, .notice-box-tp .mdi-48px.icon-alert, .notice-outline-tp .mdi-48px.icon-alert, .side-nav-slide > li [type="checkbox"] + label.mdi-48px:after, .side-navigation > li .mdi-48px.collapsible-header:after, .side-navigation > li.active .mdi-48px.collapsible-header:first-child:not(.button):after, ul.social-box-icons > li .TPlikelink i.mdi-48px, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.mdi-48px, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.mdi-48px, form input[type="radio"].filter-check + label.mdi-48px:before, form input[type="radio"].filter-radio + label.mdi-48px:before, form input[type="radio"].md-check + label.mdi-48px:before, form input[type="radio"].md-radio + label.mdi-48px:before, form input[type="checkbox"].filter-check + label.mdi-48px:before, form input[type="checkbox"].filter-radio + label.mdi-48px:before, form input[type="checkbox"].md-check + label.mdi-48px:before, form input[type="checkbox"].md-radio + label.mdi-48px:before, .modal-basic-jq .ui-dialog-titlebar .mdi-48px.ui-dialog-titlebar-close:before, .slick-slider .mdi-48px.slick-prev, .slick-slider .mdi-48px.slick-next, .slick-slider .mdi-48px.slick-prev:before, .slick-slider .mdi-48px.slick-next:before, .slick-browse .mdi-48px.slick-prev:before, .slick-browse .mdi-48px.slick-next:before, .slick-form .mdi-48px.slick-prev:before, .slick-form .mdi-48px.slick-next:before, .slick-gallery .mdi-48px.slick-prev:before, .slick-gallery .mdi-48px.slick-next:before, .slick-tabs .mdi-48px.slick-prev:before, .slick-tabs .mdi-48px.slick-next:before, .slick-tabs-programs .mdi-48px.slick-prev:before, .slick-tabs-programs .mdi-48px.slick-next:before, .friendship-dropdown.items-checked > li.active > a.mdi-48px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.mdi-48px:before, .opts-action-dropdown.items-checked > li.active > a.mdi-48px:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.mdi-48px:before, .mejs-container .mejs-controls .mejs-button button.mdi-48px, #calendar-user .fc-toolbar .fc-button .mdi-48px.fc-icon, .stars-rating:not(old) > label i.mdi-48px[class*=star], .TPfavoritelink i.mdi-48px, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .mdi-48px.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .mdi-48px.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .mdi-48px.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .mdi-48px.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.mdi-48px:after, .mdi-48px.mdi:before {
   font-size: 48px; }
 
 /* line 12, ../../resources/assets/libs/mdi/scss/_extras.scss */
@@ -23772,6 +23776,26 @@ span.linear-span {
 * @link tuproyecto.com
 * ---------------
 */
+/* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
+.margin-item-top {
+  margin-top: 0.625rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
+    .margin-item-top {
+      margin-top: 0; } }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
+    .margin-item-top {
+      margin-top: 1.25rem; } }
+
+/* line 210, ../../resources/assets/sass/material/base/_mixins.scss */
+.margin-item-bottom {
+  margin-bottom: 0.625rem; }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 210, ../../resources/assets/sass/material/base/_mixins.scss */
+    .margin-item-bottom {
+      margin-bottom: 1.25rem; } }
+
 /**
 * Functions Custom
 * @author TuProyecto | Frontend: @krobing
@@ -24055,7 +24079,14 @@ hr.gray-dark {
 .h-hollow-top, .h-hollow-both {
   position: relative;
   border-top: 1px solid #e0e0e0; }
-  /* line 96, ../../resources/assets/sass/material/base/_utilities.scss */
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 92, ../../resources/assets/sass/material/base/_utilities.scss */
+    .h-hollow-top, .h-hollow-both {
+      margin-left: -10px;
+      margin-right: -10px;
+      padding-left: 10px;
+      padding-right: 10px; } }
+  /* line 103, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-top:before, .h-hollow-both:before {
     content: "";
     position: absolute;
@@ -24065,11 +24096,18 @@ hr.gray-dark {
     width: 100%;
     border-top: 1px solid #FFFFFF; }
 
-/* line 106, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 113, ../../resources/assets/sass/material/base/_utilities.scss */
 .h-hollow-bottom, .h-hollow-both {
   position: relative;
   border-bottom: 1px solid #FFFFFF; }
-  /* line 110, ../../resources/assets/sass/material/base/_utilities.scss */
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 113, ../../resources/assets/sass/material/base/_utilities.scss */
+    .h-hollow-bottom, .h-hollow-both {
+      margin-left: -10px;
+      margin-right: -10px;
+      padding-left: 10px;
+      padding-right: 10px; } }
+  /* line 124, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-bottom:after, .h-hollow-both:after {
     content: "";
     position: absolute;
@@ -24079,7 +24117,7 @@ hr.gray-dark {
     width: 100%;
     border-bottom: 1px solid #e0e0e0; }
 
-/* line 125, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 139, ../../resources/assets/sass/material/base/_utilities.scss */
 .no-change {
   cursor: default; }
 
@@ -54886,9 +54924,24 @@ ul.list-info-editing:not(:last-of-type) {
 
 /* line 8, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-slider .slick-prev, .slick-slider .slick-next {
-  overflow: hidden; }
+  overflow: hidden;
+  font-size: 38px;
+  width: 27px;
+  height: 50px; }
+  /* line 15, ../../resources/assets/sass/material/module/_slicks.scss */
+  .slick-slider .slick-prev:before, .slick-slider .slick-next:before {
+    color: #BBBBBB; }
+  /* line 21, ../../resources/assets/sass/material/module/_slicks.scss */
+  .slick-slider .slick-prev.slick-diasbled:hover, .slick-slider .slick-next.slick-diasbled:hover {
+    cursor: default; }
+/* line 28, ../../resources/assets/sass/material/module/_slicks.scss */
+.slick-slider .slick-prev:before {
+  content: "\F141"; }
+/* line 34, ../../resources/assets/sass/material/module/_slicks.scss */
+.slick-slider .slick-next:before {
+  content: "\F142"; }
 
-/* line 16, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 43, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-browse .slick-prev, .slick-browse .slick-next {
   top: -0.625rem;
   font-size: 1.5625rem;
@@ -54897,84 +54950,115 @@ ul.list-info-editing:not(:last-of-type) {
   bottom: 0;
   top: auto;
   margin: 0 0 0.3125rem; }
-  /* line 26, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 53, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse .slick-prev:before, .slick-browse .slick-next:before {
     color: #555555; }
-/* line 32, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 59, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-browse .slick-prev {
   left: auto;
   right: 12.1875rem; }
-  /* line 36, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 63, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse .slick-prev:before {
     content: "\F141"; }
-/* line 41, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 68, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-browse .slick-next {
   right: 1.25rem; }
-  /* line 44, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 71, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse .slick-next:before {
     content: "\F142"; }
-/* line 49, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 76, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-browse .slick-dots {
   bottom: 0;
   right: 0px;
   width: auto;
   margin: 0 2.5rem 0.3125rem; }
-  /* line 55, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 82, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse .slick-dots > li {
     margin: 0; }
-    /* line 59, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 86, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-browse .slick-dots > li button:before {
       font-size: 7px; }
-    /* line 64, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 91, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-browse .slick-dots > li button:hover:before {
       color: #000000; }
-    /* line 72, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 99, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-browse .slick-dots > li.slick-active button:before {
       color: #000000; }
 
-/* line 81, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 108, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-browse-events {
   margin-left: 0; }
-  /* line 84, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 111, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse-events .slick-slide {
     padding: 0 0.625rem; }
-  /* line 88, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 115, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-browse-events .slick-slide > a:hover, .slick-browse-events .discussion-post-box .post-content-box .text-description-post .slick-slide > a:hover, .slick-browse-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-slide > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-browse-events .slick-slide > a:hover {
+      text-decoration: none; }
+      /* line 118, ../../resources/assets/sass/material/module/_slicks.scss */
+      .slick-browse-events .slick-slide > a:hover p, .slick-browse-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-slide > a:hover p, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-browse-events .slick-slide > a:hover p, .slick-browse-events .slick-slide > a:hover div, .slick-browse-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-slide > a:hover div, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-browse-events .slick-slide > a:hover div, .slick-browse-events .slick-slide > a:hover h5, .slick-browse-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-slide > a:hover h5, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .slick-browse-events .slick-slide > a:hover h5 {
+        text-decoration: none; }
+  @media only screen and (min-width: 40.0625em) {
+    /* line 126, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-browse-events .slick-prev, .slick-browse-events .slick-next {
+      top: -50px; }
+    /* line 130, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-browse-events .slick-next {
+      right: 11px; }
+    /* line 134, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-browse-events .slick-prev {
+      right: 40px;
+      left: auto; } }
+  /* line 140, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-browse-events .slick-dots {
     text-align: right;
-    bottom: 0; }
+    bottom: 0;
+    right: 20px;
+    position: relative; }
+    /* line 146, ../../resources/assets/sass/material/module/_slicks.scss */
+    .slick-browse-events .slick-dots > li {
+      width: auto;
+      height: auto; }
+      /* line 150, ../../resources/assets/sass/material/module/_slicks.scss */
+      .slick-browse-events .slick-dots > li > button {
+        width: auto;
+        height: auto; }
+        /* line 154, ../../resources/assets/sass/material/module/_slicks.scss */
+        .slick-browse-events .slick-dots > li > button:before {
+          width: auto;
+          height: auto; }
 
-/* line 96, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 165, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-form .slick-prev, .slick-form .slick-next {
   top: 25%;
   font-size: 6.25rem;
   width: 1em;
   height: 1em;
   overflow: hidden; }
-  /* line 104, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 173, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-form .slick-prev:before, .slick-form .slick-next:before {
     color: #acacac; }
-  /* line 109, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 178, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-form .slick-prev:disabled, .slick-form .slick-prev.disabled, .slick-form .slick-next:disabled, .slick-form .slick-next.disabled {
     background: transparent;
     color: transparent; }
-/* line 114, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 183, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-form .slick-prev {
   left: -7.8125rem; }
-  /* line 116, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 185, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-form .slick-prev:before {
     content: "\F141"; }
-/* line 121, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 190, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-form .slick-next {
   right: -7.8125rem; }
-  /* line 123, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 192, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-form .slick-next:before {
     content: "\F142"; }
 
-/* line 130, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 199, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-gallery {
   margin: 0;
   padding: 0 1.25rem; }
-  /* line 134, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 203, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-gallery .slick-prev, .slick-gallery .slick-next {
     top: 50%;
     font-size: 1.25rem;
@@ -54982,26 +55066,26 @@ ul.list-info-editing:not(:last-of-type) {
     height: 1em;
     bottom: 0;
     margin: -0.625rem 0 0.3125rem; }
-    /* line 143, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 212, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-gallery .slick-prev:before, .slick-gallery .slick-next:before {
       color: #888888; }
-  /* line 149, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 218, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-gallery .slick-prev {
     left: 0; }
-    /* line 152, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 221, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-gallery .slick-prev:before {
       content: "\F141"; }
-  /* line 157, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 226, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-gallery .slick-next {
     right: 0; }
-    /* line 160, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 229, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-gallery .slick-next:before {
       content: "\F142"; }
-  /* line 165, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 234, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-gallery .item-gallery-image {
     padding: 0 0.3125rem; }
 
-/* line 172, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 241, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-prev, .slick-survey .slick-next {
   top: 100%;
   width: auto;
@@ -55010,23 +55094,23 @@ ul.list-info-editing:not(:last-of-type) {
   overflow: hidden;
   margin: 1.5625rem 0 0.3125rem;
   line-height: 1.5; }
-  /* line 182, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 251, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-survey .slick-prev:before, .slick-survey .slick-next:before {
     content: ''; }
-  /* line 186, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 255, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-survey .slick-prev:disabled, .slick-survey .slick-prev.disabled, .slick-survey .slick-next:disabled, .slick-survey .slick-next.disabled {
     background: transparent;
     color: transparent; }
-/* line 191, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 260, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-prev {
   left: auto;
   right: 12%; }
-/* line 196, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 265, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-next {
   left: auto;
   right: 0; }
 
-/* line 205, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 274, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-prev, .slick-tabs .slick-next {
   top: 50%;
   margin-top: -.5em;
@@ -55034,27 +55118,27 @@ ul.list-info-editing:not(:last-of-type) {
   font-size: 1.875rem;
   width: 1em;
   height: 1em; }
-  /* line 213, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 282, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-prev:before, .slick-tabs .slick-next:before {
     color: #555555; }
-/* line 219, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 288, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-prev {
   left: -35px; }
-  /* line 222, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 291, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-prev:before {
     content: "\F141"; }
-/* line 227, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 296, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-next {
   right: -35px; }
-  /* line 230, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 299, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-next:before {
     content: "\F142"; }
-/* line 235, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 304, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
 
-/* line 244, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 313, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-prev, .slick-tabs-programs .slick-next {
   top: 50%;
   margin-top: -30px;
@@ -55063,39 +55147,39 @@ ul.list-info-editing:not(:last-of-type) {
   width: 25px;
   height: 25px; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 244, ../../resources/assets/sass/material/module/_slicks.scss */
+    /* line 313, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-tabs-programs .slick-prev, .slick-tabs-programs .slick-next {
       top: 83px;
       margin-top: 0px; } }
-  /* line 257, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 326, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-prev:before, .slick-tabs-programs .slick-next:before {
     color: #000000;
     font-size: 2.8125rem;
     position: absolute;
     left: -10px; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-  /* line 266, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 335, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-prev {
     left: 25px; } }
 @media only screen and (min-width: 75.0625em) {
-  /* line 266, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 335, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-prev {
     left: -35px; } }
-/* line 276, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 345, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-prev:before {
   content: "\F141"; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-  /* line 281, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 350, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-next {
     right: 25px; } }
 @media only screen and (min-width: 75.0625em) {
-  /* line 281, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 350, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs-programs .slick-next {
     right: -35px; } }
-/* line 291, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 360, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-next:before {
   content: "\F142"; }
-/* line 296, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 365, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs-programs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
@@ -68006,63 +68090,58 @@ ul.format-countdown > li {
   /* line 11, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
   #main-wrap #search-wrapper .menu-filter-panel .title-panel {
     background-color: transparent !important; }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 10, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
-    #main-wrap #search-wrapper .menu-filter-panel {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem;
-      margin-bottom: 0.3125rem; } }
-  /* line 24, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
-  #main-wrap #search-wrapper .search-results {
-    margin-bottom: 0.625rem; }
-    @media only screen and (min-width: 75.0625em) {
-      /* line 24, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
-      #main-wrap #search-wrapper .search-results {
-        margin-bottom: 1.25rem; } }
-    /* line 27, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
-    #main-wrap #search-wrapper .search-results p {
+  /* line 16, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+  #main-wrap #search-wrapper .search-results, #main-wrap #search-wrapper .section-title {
+    font-size: 1.375rem;
+    color: #666666; }
+    /* line 20, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    #main-wrap #search-wrapper .search-results > p, #main-wrap #search-wrapper .section-title > p {
       font-size: 1.375rem; }
-  /* line 32, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+  /* line 25, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
   #main-wrap #search-wrapper .no-results-filter {
     padding-top: 0; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 32, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+      /* line 25, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
       #main-wrap #search-wrapper .no-results-filter {
         margin-left: -0.625rem;
         margin-right: -0.625rem; } }
-    /* line 44, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    /* line 37, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper .no-results-filter .panel-content > p i {
       color: #000000; }
-  /* line 52, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+  /* line 45, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
   #main-wrap #search-wrapper .content-result-searches .browse-list-search {
     padding-top: 0; }
-    /* line 55, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 48, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+      #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-events {
+        border-bottom: 0; } }
+    /* line 54, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-thumb {
       width: 100%;
       overflow: hidden; }
       @media only screen and (min-width: 1200px) {
-        /* line 55, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+        /* line 54, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
         #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-thumb {
           height: 11.375rem; } }
       @media only screen and (min-width: 1024px) and (max-width: 1199px) {
-        /* line 55, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+        /* line 54, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
         #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-thumb {
           height: 9.5625rem; } }
       @media only screen and (min-width: 980px) and (max-width: 1023px) {
-        /* line 55, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+        /* line 54, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
         #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-thumb {
           height: 9.125rem; } }
       @media only screen and (min-width: 640px) and (max-width: 979px) {
-        /* line 55, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+        /* line 54, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
         #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-thumb {
           height: 9rem; } }
-    /* line 77, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    /* line 76, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper .content-result-searches .browse-list-search .list-item-title .highlight-search {
       font-style: normal; }
-    /* line 96, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    /* line 81, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper .content-result-searches .browse-list-search .item-search-icon {
       color: #CCCCCC; }
-    /* line 102, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
+    /* line 87, ../../resources/assets/sass/material/layout/sections/search/_search-main.scss */
     #main-wrap #search-wrapper .content-result-searches .browse-list-search > li > a:hover {
       text-decoration: none; }
 

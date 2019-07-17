@@ -32,6 +32,7 @@ $color-function-factor: -15% !default;
 // 12. Styles for User profile
 // 13. Styles for search section
 // 14. Styles for modules menu
+// 15. Styles for slick slider
 
 // =====================
 // a. list global styles
@@ -701,6 +702,16 @@ ul.list-circles-entrepreneurship {
 					}
 				}
 			}
+
+			> li {
+				> button {
+					&:hover {
+						&:before {
+						  color: #{$secondary-color};
+						}
+					}
+				}
+			}
 	  }
 
 		.browse-list-search {
@@ -776,4 +787,19 @@ ul.list-circles-entrepreneurship {
       }
     }
   }
+
+  /*
+	* ====================================
+	// 15. Styles for slick slider
+	* ====================================
+	*/
+	.slick-slider {
+		.slick-prev, .slick-next {
+			&:not(.slick-disabled) {
+				&:before {
+					color: #{$secondary-color};
+				}
+			}
+		}
+	}
 }

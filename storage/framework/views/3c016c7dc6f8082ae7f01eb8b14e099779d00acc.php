@@ -5,8 +5,6 @@
 
 <?php $__env->startSection('content'); ?>
 	<section id="search-wrapper">
-
-
 		<section id="search-content" class="search-content clearfix">
 			
 			<?php echo $__env->yieldContent('search.content'); ?>
@@ -17,33 +15,23 @@
                             <i class="mdi mdi-tune mdi-24 gray-light vcenter gutter-right"></i>
                             Filtros
                         </h6>
-
 						<div id="side-menu-filter" class="">
 							
 						</div>
 					</div>
 				</div>
-
 				<div class="small-9 columns">
-
                     <?php if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0): ?>
-
-                        
-
-
-                        <div class="search-results h-hollow-bottom">
+                        <div class="search-results h-hollow-bottom margin-item-bottom">
                             <p><b>2400 </b>Resultados</p>
                         </div>
-
-                        <div class="section-title h-hollow-bottom">
-                            <p>Eventos (84) <a>Ver más</a></p>
+                        <div class="section-title margin-item-bottom">
+                            <span>Eventos (84) </span><a href="calendario" class="text-md">Ver más</a>
                         </div>
-
 						<div class="content-data-list content-result-searches">
-							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events">
+							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events responsive-browse">
 								<?php $__currentLoopData = $answer['hits']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $hit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 									<?php if($hit['type'] == 'program'): ?>
-
 										<li class="item-events item-carousel">
 	 										<a href="<?php echo e(TuProyecto::getRouteSearch($hit)); ?>">
 												<div class="list-item-wrap radius">
@@ -133,24 +121,19 @@
 								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 							</ul>
 						</div>
+                        <div class="h-hollow-bottom margin-item-bottom">
+                        </div>
 					<?php else: ?>
 						<?php echo $__env->make('public.noresults', ['visible' => true, 'panel' => true], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 					<?php endif; ?>
-                    
 					<?php if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0): ?>
-
-                        
-
-
-                        <div class="search-results h-hollow-bottom">
-                            <p><b>2400 </b>Resultados</p>
+                        <div class="section-title margin-item-bottom">
+                            <span>Programas (84) </span><a haref="convocatoria" class="text-md">Ver más</a>
                         </div>
-
 						<div class="content-data-list content-result-searches">
 							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
 								<?php $__currentLoopData = $answer['hits']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $hit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 									<?php if($hit['type'] == 'program'): ?>
-
 										<li>
 	 										<a href="<?php echo e(TuProyecto::getRouteSearch($hit)); ?>">
 												<div class="list-item-wrap radius">
@@ -246,13 +229,7 @@
 				</div>
 			</div>
 		</section>
-
-
 	</section>
 <?php $__env->stopSection(); ?>
-
-
-
-
 
 <?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

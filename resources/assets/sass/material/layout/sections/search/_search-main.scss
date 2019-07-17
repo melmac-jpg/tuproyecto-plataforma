@@ -11,20 +11,13 @@
 		.title-panel {
 			background-color: transparent !important;
 		}
-
-		@media #{$mobile-only}, #{$small-only} {
-			margin: {
-				left: rem-calc(-10);
-				right: rem-calc(-10);
-				bottom: rem-calc(5);
-			}
-		}
 	}
 
-	.search-results {
-		@include margin-item-bottom;
+	.search-results, .section-title {
+		font-size: rem-calc(22);
+		color: $steel;
 
-		p {
+		> p {
 		  font-size: rem-calc(22);
 		}
 	}
@@ -52,6 +45,12 @@
 		.browse-list-search {
 			padding-top: 0;
 
+			.item-events {
+				@media #{$mobile-only}, #{$small-only} {
+					border-bottom: 0;
+				}
+			}
+
 			.item-thumb {
 				width: 100%;
 				overflow: hidden;
@@ -78,20 +77,6 @@
 					font-style: normal;
 				}
 			}
-
-			// .description-list-item {
-			// 	@media only screen and (min-width: 1200px) {
-			// 		height: rem-calc(114);
-			// 	}
-
-			// 	@media only screen and (min-width: 980px) and (max-width: 1199px) {
-			// 		height: rem-calc(136);
-			// 	}
-
-			// 	@media only screen and (min-width: 640px) and (max-width: 979px) {
-			// 		height: rem-calc(144);
-			// 	}
-			// }
 
 			.item-search-icon {
 				color: $iron;

@@ -58315,8 +58315,31 @@ var app = app || {};
                     adaptiveHeight: true,
                     verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
                     // pauseOnDotsHover: true
+										responsive: [
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        }
+                    ]
                 },
                 '.slick-browse-project': {
                     dots: true,
