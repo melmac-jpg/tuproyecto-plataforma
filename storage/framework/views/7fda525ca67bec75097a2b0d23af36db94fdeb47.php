@@ -4,26 +4,27 @@
 		<?php echo Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-filters-search']); ?>
 
 			<ul class="side-nav-slide">
+
 				<li>
-					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-all"><?php echo e(Lang::choice('app.all', 0)); ?></label>
+					<input type="checkbox" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-all" class="check-left text-sm"><?php echo e(Lang::choice('app.all', 0)); ?> <span class="gray-lighter">(0)</span></label>
 				</li>
 				
 				<li>
-					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products"><?php echo e(transtp('search.typeProducts')); ?></label>
+					<input type="checkbox" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-products" class="check-left text-sm"><?php echo e(transtp('search.typeProducts')); ?> <span class="gray-lighter">(0)</span></label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-events"><?php echo e(Lang::choice('event.event', 0)); ?></label>
+					<input type="checkbox" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-events" class="check-left text-sm"><?php echo e(Lang::choice('event.event', 0)); ?> <span class="gray-lighter">(0)</span></label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-mentors"><?php echo e(Lang::choice('mentoring.mentor', 0)); ?></label>
+					<input type="checkbox" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-mentors" class="check-left text-sm"><?php echo e(Lang::choice('mentoring.mentor', 0)); ?> <span class="gray-lighter">(0)</span></label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-programs"><?php echo e(transtp('programs.title')); ?></label>
+					<input type="checkbox" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-programs" class="check-left text-sm"><?php echo e(transtp('programs.title')); ?> <span class="gray-lighter">(0)</span></label>
 				</li>
 				<li id="filtro-etapa">
 				</li>

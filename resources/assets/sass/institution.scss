@@ -32,6 +32,7 @@ $color-function-factor: -15% !default;
 // 12. Styles for User profile
 // 13. Styles for search section
 // 14. Styles for modules menu
+// 15. Styles for slick slider
 
 // =====================
 // a. list global styles
@@ -689,12 +690,70 @@ ul.list-circles-entrepreneurship {
 	*/
 
 	#search-wrapper {
+		.search-results {
+			color: #{$secondary-color};
+		}
+
+		.slick-dots {
+		  .slick-active {
+				button {
+					&:before {
+						color: #{$secondary-color};
+					}
+				}
+			}
+
+			> li {
+				> button {
+					&:hover {
+						&:before {
+						  color: #{$secondary-color};
+						}
+					}
+				}
+			}
+	  }
+
 		.browse-list-search {
 			.item-wrap-list {
 				.content-item-list {
-					.title-item-list {
+					.list-item-title {
 						.highlight-search {
 							color: #{$secondary-color};
+						}
+					}
+				}
+			}
+		}
+
+		.menu-filter-panel {
+			.side-nav-slide {
+				> li {
+					[type="checkbox"] {
+						+ label {
+							&:hover {
+								color: #{$secondary-color} !important;
+
+								&:after, &:before {
+									color: #{$secondary-color};
+								}
+							}
+						}
+					}
+
+					[type="checkbox"]:checked {
+						+ label {
+							border-color: #{$secondary-color};
+							color: #{$secondary-color};
+
+							&:after {
+								color: #{$secondary-color};
+							}
+
+							&:before {
+								border-right-color: #{$secondary-color};
+								border-bottom-color: #{$secondary-color};
+							}
 						}
 					}
 				}
@@ -728,4 +787,19 @@ ul.list-circles-entrepreneurship {
       }
     }
   }
+
+  /*
+	* ====================================
+	// 15. Styles for slick slider
+	* ====================================
+	*/
+	.slick-slider {
+		.slick-prev, .slick-next {
+			&:not(.slick-disabled) {
+				&:before {
+					color: #{$secondary-color};
+				}
+			}
+		}
+	}
 }
