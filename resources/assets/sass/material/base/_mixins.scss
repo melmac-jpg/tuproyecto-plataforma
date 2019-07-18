@@ -195,12 +195,20 @@ $breakpoint-queries:
 	}
 }
 
+.margin-item-top {
+	@include margin-item-top;
+}
+
 @mixin margin-item-bottom {
 	margin-bottom: rem-calc(10);
 
 	@media #{$xlarge-up} {
 		margin-bottom: rem-calc(20);
 	}
+}
+
+.margin-item-bottom {
+	@include margin-item-bottom;
 }
 
 // margins and paddings specific items
