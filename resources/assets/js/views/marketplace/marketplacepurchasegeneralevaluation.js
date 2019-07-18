@@ -40,11 +40,6 @@ app || (app = {});
 
 
 
-
-
-
-
-
 			// Events Listener
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -121,6 +116,7 @@ app || (app = {});
 			});
 
 
+
             this.render();
             this.renderForm();
 		},
@@ -152,8 +148,12 @@ app || (app = {});
                     params: sendParams
                 }
             });
-            this.modelApplySurvey.fetch({data: sendParams});
+            _this = this;
+            this.modelApplySurvey.fetch({data: sendParams
+            });
         },
+
+
 
         /**
         * when the file is put over loader

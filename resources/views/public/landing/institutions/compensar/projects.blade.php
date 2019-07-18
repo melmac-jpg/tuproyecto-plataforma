@@ -9,39 +9,22 @@
     <div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
-				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-feature-projects slick-browse browse-list-mask">
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/libros.jpg" /></a>
+				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 large-block-grid-2 slick-feature-projects-compensar slick-browse browse-list-mask">
+                    <li class="item-projects item-carousel">
+                        <div class="flex-video widescreen">
+                            <iframe src="https://www.youtube.com/embed/u8UEZdjUNTU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
                         <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Proyecto Libros Encantados</h6></a>
+                            <a><h6>BiFit</h6></a>
                         </div>
                     </li>
 
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/plantas.jpg" /></a>
-                        <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Proyecto Verdores</h6></a>
+                    <li class="item-news item-carousel">
+                       <div class="flex-video widescreen">
+                            <iframe src="https://www.youtube.com/embed/VKC7IGT9sM4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </div>
-                    </li>
-
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/furia.jpg" /></a>
                         <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Proyecto Furia</h6></a>
-                        </div>
-                    </li>
-
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/bike.jpg" /></a>
-                        <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Proyecto Good Bike</h6></a>
-                        </div>
-                    </li>
-
-                    <li>
-                       <a><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/projects/bike.jpg" /></a>
-                        <div class="paragraph-hpadding-both paragraph-vpadding-both text-center">
-                            <a><h6>Proyecto Good Bike</h6></a>
+                            <a><h6>MEDUSA GASTROPUB</h6></a>
                         </div>
                     </li>
 

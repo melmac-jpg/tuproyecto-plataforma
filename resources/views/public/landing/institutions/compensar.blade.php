@@ -42,5 +42,8 @@
             @include('public.landing.institutions.compensar.contact')
         </div>
 
+        {{-- testimonial section --}}
+        @include('public.landing.institutions.compensar.footer')
+
     </div>
 @stop

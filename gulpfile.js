@@ -309,6 +309,7 @@ var PATHS = {
 			'models/favorite.js',
 			'models/offer.js',
 			'models/promotion.js',
+			'models/voucher.js',
 
 			// Collection application
 			'collections/likes.js',

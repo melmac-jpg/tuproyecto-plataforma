@@ -666,7 +666,7 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-            console.log('onSurvey submit store');
+
             var _this = this;
 
             var data = window.Misc.formToJson(this.$formSurvey);

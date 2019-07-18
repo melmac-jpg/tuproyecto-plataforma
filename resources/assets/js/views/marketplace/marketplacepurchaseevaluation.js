@@ -55,7 +55,7 @@ app || (app = {});
 		*/
 		render: function() {
 
-		    console.log('Rendering!');
+
 
 			var attributes = this.model.toJSON(),
                 searchNull = _.findWhere(this.model.get('acuerdos_adjuntos'), {direccion_adjunto: null}),
@@ -76,7 +76,6 @@ app || (app = {});
 		*/
 		ready: function () {
 
-		    console.log('Ready!');
 			// fires fuctions plugin
 			if( _.has($.fn, 'foundation') ) {
 				$(document).foundation('abide', 'reflow');
@@ -111,7 +110,7 @@ app || (app = {});
 				'direct': true
 			});
 
-			console.log('response!');
+
 		},
 
 		/**

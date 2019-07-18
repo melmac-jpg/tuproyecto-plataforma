@@ -331,9 +331,11 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
+	//Prefix Eval Purchase
+	Route::resource('voucher', 'VoucherController', ['only' => ['index']]);
 	Route::resource('categoriaproducto', 'CategoriaProductoController', ['only' => ['index']]);
-	Route::get('{tab}/evalua:Qion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
-	Route::get('compras/evaluaciongeneral/{purchase}', ['as' => 'general.evaluacion.purchase', 'uses' => 'EvaluacionGeneralCompraController@evaluate']);
+	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+	Route::get('compras/evaluaciongeneral', ['as' => 'evaluaciongeneral', 'uses' => 'EvaluacionGeneralCompraController@evaluate']);
 	Route::get('providerlist', ['as' => 'provider.index', 'uses' => 'UsuarioController@listProviders']);
 
 	// Marketplace deliberables agreement purchase
@@ -348,6 +350,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 		Route::resource('promocion', 'PromocionController', ['except' => ['destroy']]);
+		Route::resource('informe', 'AdjuntoAcuerdoController', ['only' => ['index','store','update','destroy']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 

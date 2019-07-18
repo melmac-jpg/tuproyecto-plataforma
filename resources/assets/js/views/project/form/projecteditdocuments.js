@@ -360,7 +360,7 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-            console.log(fileObj);
+
             if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }

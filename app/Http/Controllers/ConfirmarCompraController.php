@@ -273,9 +273,6 @@ class ConfirmarCompraController extends Controller
 				'seller' => $seller
 			]);
 
-			Log::debug(['ConfirmarCompra purchase'=>$purchase]);
-		}{
-			Log::debug('ajax');
 		}
 		abort(404);
 	}

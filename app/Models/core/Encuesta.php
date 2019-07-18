@@ -9,7 +9,10 @@ use Illuminate\Http\Request;
 
 use TuProyecto;
 
-use Auth, URL, Input, Queue;
+use App\Estado;
+use App\DetalleVoucher;
+
+use Auth, URL, Input, Queue, Log;
 
 use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
 
@@ -331,6 +334,22 @@ class Encuesta extends Model {
 			->where('codigo_modulo', Modulo::getModule('surveys'))
 			->where('codigo_recurso_modulo', $this->codigo_encuesta)
 			->first();
+
+		$detallevoucher = DetalleVoucher::query()
+			->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario)
+			->where('detalle_voucher.codigo_estado', '=', Estado::getState('finalized'))
+			->orderBy('detalle_voucher.fecha_detalle_voucher','desc')
+			->orderBy('detalle_voucher.codigo_detalle_voucher','desc')
+			->first();
+
+		if( $detallevoucher instanceof DetalleVoucher){
+			$detallevoucher->codigo_estado = Estado::getState('complete');
+			$detallevoucher->save();
+		}
+
+		Log::debug( ['detallevoucher'=>$detallevoucher]);
+
+
 
 		// Check middleware requirements
 		if($step instanceof PasoIngresoInstitucion)

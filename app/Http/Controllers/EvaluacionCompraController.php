@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\AcuerdoCompra;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -91,10 +92,31 @@ class EvaluacionCompraController extends Controller
                                 return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                             break;
                         }
+
+						$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
+
                         $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
                         $evaluationPurchase->codigo_estado = Estado::getState('active');
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
+
+
+
+                        if ($request->has('referee')) {
+							if ($request->referee === 'compras') {
+								if ($agreement != null) {
+									$agreement->codigo_estado = Estado::getState('to_finalize');
+									$agreement->save();
+								}
+							} else {
+								if ($agreement != null) {
+									$agreement->codigo_estado = Estado::getState('review_deliverables');
+									$agreement->save();
+								}
+							}
+						}
+
+
 
                         if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
                             foreach ($items as $item) {
