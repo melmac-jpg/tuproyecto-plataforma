@@ -23,7 +23,7 @@
 					</div>
 				</div>
 				<div class="small-9 columns">
-                    @if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
+                   {{-- @if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
                         <div class="search-results h-hollow-bottom margin-item-bottom">
                             <p><b>2400 </b>Resultados</p>
                         </div>
@@ -44,11 +44,11 @@
 													</div>
 													<div class="text-left content-item-list">
 														<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
+														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
 														@php
 															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 														@endphp
-														<p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>
+														<p class="text-sm light-text"><span class="dark-text">Categorías: </span>
 															@foreach(explode( ',', $categories ) as $i => $category)
 																@if($category)
 																	@if($i + 1 < count(explode( ',', $categories )) )
@@ -59,7 +59,7 @@
 																@endif
 															@endforeach
 														</p>
-														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
+														<p class="text-sm light-text"> <span class="dark-text">Fases: </span>
 															@php
 																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
 															@endphp
@@ -78,10 +78,14 @@
 																$lang = 'es';
 																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
 																$message = TuProyecto::remainingDaysToEnd($date);
+																$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
 															@endphp
-
-															<bold class="dark-text">Cierre:</bold> {!! $date !!}
-															<span>( {{ $message   }} de la fecha final)</span>
+															@if($message)
+																<span class="success-text">Abierta:</span> {!! $formattedDate !!}
+																<span>( {{ $message   }})</span>
+															@else
+																<span class='alert-text'>Convocatoria cerrada</span>
+															@endif
 														</p>
 
 														<div class="bottom-item-list">
@@ -106,7 +110,7 @@
 													</div>
 													<div class="content-item-list text-left">
 														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
+														--}}{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}{{--
 														<div class="bottom-item-list">
 															<ul class="inline-list-grid align-center">
 																<li class="text-right item-search-icon">
@@ -126,10 +130,10 @@
                         </div>
 					@else
 						@include('public.noresults', ['visible' => true, 'panel' => true])
-					@endif
+					@endif--}}
 					@if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
                         <div class="section-title margin-item-bottom">
-                            <span>Programas (84) </span><a haref="convocatoria" class="text-md">Ver más</a>
+                            <span>Programas ({{count($answer['hits'])}}) </span>{{-- <a haref="convocatoria" class="text-md">Ver más</a>--}}
                         </div>
 						<div class="content-data-list content-result-searches">
 							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
@@ -145,11 +149,11 @@
 													</div>
 													<div class="text-left content-item-list">
 														<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
+														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
 														@php
 															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 														@endphp
-														<p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>
+														<p class="text-sm light-text"><span class="dark-text">Categorías: </span>
 															@foreach(explode( ',', $categories ) as $i => $category)
 																@if($category)
 																	@if($i + 1 < count(explode( ',', $categories )) )
@@ -160,7 +164,7 @@
 																@endif
 															@endforeach
 														</p>
-														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
+														<p class="text-sm light-text"> <span class="dark-text">Fases: </span>
 															@php
 																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
 															@endphp
@@ -179,10 +183,15 @@
 																$lang = 'es';
 																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
 																$message = TuProyecto::remainingDaysToEnd($date);
+																$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
 															@endphp
 
-															<bold class="dark-text">Cierre:</bold> {!! $date !!}
-															<span>( {{ $message   }} de la fecha final)</span>
+															@if($message)
+															<span class="success-text">Abierta:</span> {!! $formattedDate !!}
+															<span>( {{ $message   }})</span>
+															@else
+																<span class='alert-text'>Convocatoria cerrada</span>
+															@endif
 														</p>
 
 														<div class="bottom-item-list">

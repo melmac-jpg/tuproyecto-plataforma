@@ -69,6 +69,8 @@ return [
 		'remove' => 'Eliminar emprendimiento',
         'businessmodel' => 'Modelo de negocio',
         'createentity' => 'Crear emprendimiento',
+		'title' => 'Entidades',
+		'placecholder' => 'Selecciona una entidad',
         
 		'project' => [
 			'stage' => 'Etapa',

@@ -33,10 +33,19 @@ class SearchController extends Controller
 		if( $request->has('stage') && !empty($request->stage) ){
 			array_push($numericFilters, "stage=$request->stage");
 		}
+
+
 		$facetFilters = [ $request->has('type') ? "type:$request->type" : '' ];
+
 		if( $request->has('category_program') && !empty($request->category_program) ){
 			array_push($numericFilters, "category_program=$request->category_program");
 		}
+
+		if( $request->has('entity') && !empty($request->entity) ){
+			array_push($numericFilters, "entity=$request->entity");
+		}
+
+
 
         $answer = $index->search(($request->has('search') ? $request->search : ''), [
             'numericFilters' => $numericFilters,

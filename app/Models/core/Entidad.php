@@ -79,8 +79,35 @@ class Entidad extends BaseModel {
         $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
 
         $query->orderby('entidad.codigo_usuario','asc');
-        return $query->get();
+       	$return =  $query->get();
+       	Log::debug(['entitylist'=>$return]);
+       return $return;
     }
+
+	public static function getEntitiesCacheList()
+	{
+		$cache = sprintf('_%s_%s', 'entity_program', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+		}
+
+		return Cache::rememberForever($cache, function() {
+			$query = Entidad::query();
+			$query->select('entidad.codigo_usuario as key', DB::raw("trim(nombre_usuario) as value"));
+			$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+			$query->join('core.usuario_institucion', function($join) {
+				$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+					->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+			});
+
+			$query->orderby('entidad.codigo_usuario','asc');
+			$return =  $query->get();
+
+			return $return;
+		});
+	}
 
     public static function getUserEntitys($call)
    	{
