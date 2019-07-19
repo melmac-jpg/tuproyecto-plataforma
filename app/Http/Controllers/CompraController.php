@@ -261,7 +261,17 @@ class CompraController extends Controller
 					if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
 						abort(403);
 					}
+					$response->codigo_acuerdo_compra_decrypt = $codigo_acuerdo_compra;
+
+					$deliverableFinal = EntregableAcuerdo::getDeliverableFinal($codigo_acuerdo_compra);
+
 					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					if ($deliverableFinal != null) {
+						$response->codigo_adjunto_informe_final = $deliverableFinal->codigo_adjunto;
+						$response->nombre_adjunto_informe_final = $deliverableFinal->nombre_adjunto;
+						$response->direccion_adjunto_informe_final = $deliverableFinal->direccion_adjunto;
+					}
+
 				}
 			}
 			return response()->json($response);
@@ -290,7 +300,6 @@ class CompraController extends Controller
 	public function update(Request $request, $id)
 	{
 		if ($request->ajax()) {
-
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -380,26 +389,26 @@ class CompraController extends Controller
 								$agreement->codigo_estado = Estado::getState('rejection_of_deliverables');
 								$agreement->save();
 
-								$discussion = new Discusion();
-								$discussion->codigo_estado = Estado::getState('active');
-								$discussion->codigo_usuario = Auth::user()->codigo_usuario;
-								$discussion->texto_discucion = $request->comment_refuse;
-								$discussion->codigo_modulo = $module->codigo_modulo;
-								$discussion->fecha_discucion = date('Y-m-d H:i:s');
-								$discussion->save();
-
-								$discussionInst = new DiscusionInstitucion();
-								$discussionInst->codigo_discucion = $discussion->codigo_discucion;
-								$discussionInst->codigo_institucion = RegistroSesion::getInstitution();
-								$discussionInst->codigo_estado = Estado::getState('active');
-								$discussionInst->save();
-
-								$resourceDiscussion = new DiscusionAcuerdoCompra();
-								$resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
-								$resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
-								$resourceDiscussion->codigo_estado = Estado::getState('active');
-								$resourceDiscussion->fecha_discusion = date('Y-m-d H:i:s');
-								$resourceDiscussion->save();
+//								$discussion = new Discusion();
+//								$discussion->codigo_estado = Estado::getState('active');
+//								$discussion->codigo_usuario = Auth::user()->codigo_usuario;
+//								$discussion->texto_discucion = $request->comment_refuse;
+//								$discussion->codigo_modulo = $module->codigo_modulo;
+//								$discussion->fecha_discucion = date('Y-m-d H:i:s');
+//								$discussion->save();
+//
+//								$discussionInst = new DiscusionInstitucion();
+//								$discussionInst->codigo_discucion = $discussion->codigo_discucion;
+//								$discussionInst->codigo_institucion = RegistroSesion::getInstitution();
+//								$discussionInst->codigo_estado = Estado::getState('active');
+//								$discussionInst->save();
+//
+//								$resourceDiscussion = new DiscusionAcuerdoCompra();
+//								$resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
+//								$resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
+//								$resourceDiscussion->codigo_estado = Estado::getState('active');
+//								$resourceDiscussion->fecha_discusion = date('Y-m-d H:i:s');
+//								$resourceDiscussion->save();
 
 								switch (RegistroSesion::getInstitution()) {
 									case Institucion::getInstitution('innpulsa'):
@@ -412,6 +421,7 @@ class CompraController extends Controller
 								$state_purchase = 'confirmed';
 							} else {
 								$agreement->codigo_estado = Estado::getState('to_finalize');
+								$agreement->fecha_aceptacion_entregables = date('Y-m-d');
 								$agreement->save();
 
 								$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);

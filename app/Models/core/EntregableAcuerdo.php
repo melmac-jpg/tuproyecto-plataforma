@@ -28,4 +28,14 @@ class EntregableAcuerdo extends Model
    		$query->orderby('codigo_entregable_acuerdo','asc');
    		return $query->get()->toArray();
    	}
+
+   	public static function getDeliverableFinal($agreement) {
+		$query = AcuerdoCompra::query();
+		$query->select('adjunto.codigo_adjunto', 'adjunto.direccion_adjunto', 'adjunto.nombre_adjunto');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.codigo_adjunto');
+		$query->where('acuerdo_compra.codigo_acuerdo_compra', '=', $agreement);
+		$result = $query->first();
+
+		return $result;
+	}
 }

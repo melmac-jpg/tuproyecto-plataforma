@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\AcuerdoCompra;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -79,6 +80,10 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						// Adjunto Entregable
 						$deliverableAgreement->codigo_adjunto = $attached->codigo_adjunto;
 						$deliverableAgreement->save();
+
+						// Update Acuerdo
+						AcuerdoCompra::where('codigo_acuerdo_compra', $data['codigo_acuerdo_compra'])
+							->update(['fecha_cargue_entregables' => date('Y-m-d')]);
 
 						// Prepare response
 						$response = new \stdClass();
