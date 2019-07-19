@@ -5454,6 +5454,10 @@ app || (app = {});
             'imagen_entidad': '',
             'codigo_usuario_entidad': '',
             'codigo_adjunto': '',
+            'codigo_adjunto_informe_final': '',
+            'nombre_adjunto_informe_final': '',
+            'direccion_adjunto_informe_final': '',
+            'codigo_acuerdo_compra_decrypt': '',
         }
     });
 
@@ -9642,7 +9646,6 @@ app || (app = {});
 		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
 		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         templateStageFilter: _.template( ($('#filtro-etapa-tpl').html() || '') ),
-        templateEntityFilter: _.template( ($('#filtro-entidad-tpl').html() || '') ),
         templateCategoryFilter: _.template( ($('#filtro-categoria-tpl').html() || '') ),
 		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
 		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
@@ -9769,8 +9772,6 @@ app || (app = {});
         onChoice: function (e) {
 
             var $formFilter = $(e.currentTarget).closest('form');
-
-            console.log
             $formFilter.submit();
         },
 
@@ -9787,16 +9788,12 @@ app || (app = {});
 
             var stageFilter= this.$el.find('#filtro-etapa');
             var categoryFilter= this.$el.find('#filtro-categoria');
-            var entityFilter= this.$el.find('#filtro-entidad');
 
             // render stage sub filter on this selected options
             $includeStageFilter = ['program','mentor'];
 
             // render category sub filter on this selected options
             $includeCategoryFilter = ['program'];
-
-            // render entity sub filter on this selected options
-            $includeEntityFilter = ['program'];
 
             if( _.contains($includeStageFilter, param) ){
 
@@ -9812,14 +9809,6 @@ app || (app = {});
 
             }else{
                 $('#filtro-category-section').remove();
-            }
-
-            if( _.contains($includeEntityFilter, param) ){
-
-                entityFilter.html( this.templateEntityFilter(attributes) );
-
-            }else{
-                $('#filtro-entidad-section').remove();
             }
 
         },
@@ -39711,7 +39700,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles', 'onCompleteDelete');
+			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteLoadFileBill', 'onCompleteFetchFiles', 'onCompleteDelete');
 
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
@@ -39744,7 +39733,8 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
-            this.$uploaderFile = this.$('#fnuploader-attach-file');
+            this.$uploaderFile = this.$('.uploader-attachments');
+            this.$uploaderBill = this.$('.uploader-bill');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
 
@@ -39776,6 +39766,7 @@ app || (app = {});
 			// render uploadaers
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
+			this.renderUploaderBill();
 
 			return this;
 		},
@@ -39830,7 +39821,6 @@ app || (app = {});
                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
 
                if(hasAttachments){
-
                    this.model.save( data, {patch: true, wait:true,
                        success: function (model, resp, opts) {
                            if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
@@ -39929,7 +39919,8 @@ app || (app = {});
                         },
                         params: {
                             '_token': $('meta[name="csrf-token"]').attr('content'),
-                            'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
+                            'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo'],
+                            'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra_decrypt'),
                         }
                     },
                     thumbnails: {
@@ -40051,20 +40042,6 @@ app || (app = {});
                         'codigo_compra': _this.model.get('codigo_compra')
                     }
                 },
-                deleteFile: {
-                    enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
-                    customHeaders: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-                    },
-                    params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_compra': _this.model.get('codigo_compra')
-                    },
-                    forceConfirm: true,
-                    confirmMessage: window._tp.confirmMessage
-                },
                 autoUpload: true,
                 multiple: false,
                 // Events handlers
@@ -40072,6 +40049,74 @@ app || (app = {});
                     onSubmitted: _this.onReadyFile,
                     onComplete: _this.onCompleteLoadFile,
                     onDeleteComplete: _this.onCompleteDelete,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                text: window._tp.text,
+                messages: window._tp.messages,
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        },
+
+        renderUploaderBill: function() {
+            var _this = this;
+            this.$uploaderBill.fineUploader({
+                debug: false,
+                template: 'qq-attachments-final-report-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    params: {
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'factura': true
+                    },
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'factura': true
+                    }
+                },
+                autoUpload: true,
+                multiple: false,
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFileBill,
                     onSessionRequestComplete: _this.onCompleteFetchFiles
                 },
                 dragAndDrop: {
@@ -40121,6 +40166,14 @@ app || (app = {});
 
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
+            this.model.set({codigo_adjunto: resp.codigo_adjunto});
+            this.itemWasLoaded($itemFile, resp);
+        },
+
+        onCompleteLoadFileBill: function (id, name, resp) {
+
+            var $itemFile = this.$uploaderBill.fineUploader('getItemByFileId', id);
+            this.$uploaderBill.fineUploader('setUuid', id, resp.uuid);
             this.model.set({codigo_adjunto: resp.codigo_adjunto});
             this.itemWasLoaded($itemFile, resp);
         },
@@ -51966,7 +52019,7 @@ app || (app = {});
 
                 // redirect to
                 if( !_this.surveyQuestions.hasNextPage() ) {
-
+                    console.log(_this.model);
                     if( resp.message && resp.redirect === false ) {
                         _this.$el.html( _this.templateAlert({message:resp.message}) );
                     }else if( _this.model.get('redirect_to') ) {

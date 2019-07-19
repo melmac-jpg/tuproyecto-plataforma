@@ -91,7 +91,7 @@
 
 					@foreach( App\Entidad::getEntitiesCacheList() as $entity)
 
-						<option value="{{ $entity->key }}" <%- typeof(entity_program) !== 'undefined' && entity_program == '{{ $entity->key }}' ? 'selected': ''%>  >{{ $entity->value}}</option>
+						<option value="{{ $entity->key }}" <%- typeof(entity) !== 'undefined' && entity == '{{ $entity->key }}' ? 'selected': ''%>  >{{ $entity->value}}</option>
 					@endforeach
 				</select>
 				<label for="entity">{{ transtp('entities.title') }}:</label>

@@ -702,7 +702,7 @@ app || (app = {});
 
                 // redirect to
                 if( !_this.surveyQuestions.hasNextPage() ) {
-
+                    console.log(_this.model);
                     if( resp.message && resp.redirect === false ) {
                         _this.$el.html( _this.templateAlert({message:resp.message}) );
                     }else if( _this.model.get('redirect_to') ) {

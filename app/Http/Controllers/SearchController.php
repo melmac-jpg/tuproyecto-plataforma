@@ -52,6 +52,7 @@ class SearchController extends Controller
             'facetFilters' =>$facetFilters
         ]);
 
+
 		return view('public.search.main', [ 'answer' => $answer ]);
 	}
 

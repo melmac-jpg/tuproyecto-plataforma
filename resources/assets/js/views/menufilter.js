@@ -218,7 +218,8 @@ app || (app = {});
 						name: '',
 						provider: '',
 						modality: '',
-                        stage:''
+                        stage:'',
+                        entity:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
@@ -252,7 +253,8 @@ app || (app = {});
 					var attributes = {
 						search: '',
 						type: '',
-                        stage:''
+                        stage:'',
+                        entity:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
