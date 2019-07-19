@@ -5454,6 +5454,10 @@ app || (app = {});
             'imagen_entidad': '',
             'codigo_usuario_entidad': '',
             'codigo_adjunto': '',
+            'codigo_adjunto_informe_final': '',
+            'nombre_adjunto_informe_final': '',
+            'direccion_adjunto_informe_final': '',
+            'codigo_acuerdo_compra_decrypt': '',
         }
     });
 
@@ -39696,7 +39700,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles', 'onCompleteDelete');
+			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteLoadFileBill', 'onCompleteFetchFiles', 'onCompleteDelete');
 
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
@@ -39729,7 +39733,8 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
-            this.$uploaderFile = this.$('#fnuploader-attach-file');
+            this.$uploaderFile = this.$('.uploader-attachments');
+            this.$uploaderBill = this.$('.uploader-bill');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
 
@@ -39761,6 +39766,7 @@ app || (app = {});
 			// render uploadaers
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
+			this.renderUploaderBill();
 
 			return this;
 		},
@@ -39815,7 +39821,6 @@ app || (app = {});
                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
 
                if(hasAttachments){
-
                    this.model.save( data, {patch: true, wait:true,
                        success: function (model, resp, opts) {
                            if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
@@ -39914,7 +39919,8 @@ app || (app = {});
                         },
                         params: {
                             '_token': $('meta[name="csrf-token"]').attr('content'),
-                            'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
+                            'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo'],
+                            'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra_decrypt'),
                         }
                     },
                     thumbnails: {
@@ -40036,20 +40042,6 @@ app || (app = {});
                         'codigo_compra': _this.model.get('codigo_compra')
                     }
                 },
-                deleteFile: {
-                    enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
-                    customHeaders: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-                    },
-                    params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_compra': _this.model.get('codigo_compra')
-                    },
-                    forceConfirm: true,
-                    confirmMessage: window._tp.confirmMessage
-                },
                 autoUpload: true,
                 multiple: false,
                 // Events handlers
@@ -40057,6 +40049,74 @@ app || (app = {});
                     onSubmitted: _this.onReadyFile,
                     onComplete: _this.onCompleteLoadFile,
                     onDeleteComplete: _this.onCompleteDelete,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                text: window._tp.text,
+                messages: window._tp.messages,
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        },
+
+        renderUploaderBill: function() {
+            var _this = this;
+            this.$uploaderBill.fineUploader({
+                debug: false,
+                template: 'qq-attachments-final-report-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    params: {
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'factura': true
+                    },
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'factura': true
+                    }
+                },
+                autoUpload: true,
+                multiple: false,
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFileBill,
                     onSessionRequestComplete: _this.onCompleteFetchFiles
                 },
                 dragAndDrop: {
@@ -40106,6 +40166,14 @@ app || (app = {});
 
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
+            this.model.set({codigo_adjunto: resp.codigo_adjunto});
+            this.itemWasLoaded($itemFile, resp);
+        },
+
+        onCompleteLoadFileBill: function (id, name, resp) {
+
+            var $itemFile = this.$uploaderBill.fineUploader('getItemByFileId', id);
+            this.$uploaderBill.fineUploader('setUuid', id, resp.uuid);
             this.model.set({codigo_adjunto: resp.codigo_adjunto});
             this.itemWasLoaded($itemFile, resp);
         },
@@ -51951,7 +52019,7 @@ app || (app = {});
 
                 // redirect to
                 if( !_this.surveyQuestions.hasNextPage() ) {
-
+                    console.log(_this.model);
                     if( resp.message && resp.redirect === false ) {
                         _this.$el.html( _this.templateAlert({message:resp.message}) );
                     }else if( _this.model.get('redirect_to') ) {
@@ -58729,6 +58797,47 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>'
                     // pauseOnDotsHover: true
+                },
+                '.slick-browse-events': {
+                    dots: true,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    // pauseOnDotsHover: true
+										responsive: [
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        }
+                    ]
                 },
                 '.slick-browse-project': {
                     dots: true,
