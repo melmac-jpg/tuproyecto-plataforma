@@ -80,7 +80,7 @@ class Entidad extends BaseModel {
 
         $query->orderby('entidad.codigo_usuario','asc');
        	$return =  $query->get();
-       	Log::debug(['entitylist'=>$return]);
+
        return $return;
     }
 

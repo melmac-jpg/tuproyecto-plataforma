@@ -314,12 +314,4 @@ class Algolia extends Command
 
     }
 
-	private function testSave(array $data)
-	{
-		Log::debug('Algolia save ' . $data['objectID']);
-		foreach ($data as $key => $value){
-			Log::debug(['key'=>$key, 'value'=>$value]);
-		}
-	}
-
 }

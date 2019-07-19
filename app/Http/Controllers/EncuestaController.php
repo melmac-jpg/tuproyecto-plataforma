@@ -161,7 +161,6 @@ class EncuestaController extends Controller
 	{
 		if ($request->ajax()) {
 
-			Log::debug(['encuesta'=> $request->all()]);
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
