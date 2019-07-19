@@ -397,26 +397,26 @@ class CompraController extends Controller
 								$agreement->codigo_estado = Estado::getState('rejection_of_deliverables');
 								$agreement->save();
 
-//								$discussion = new Discusion();
-//								$discussion->codigo_estado = Estado::getState('active');
-//								$discussion->codigo_usuario = Auth::user()->codigo_usuario;
-//								$discussion->texto_discucion = $request->comment_refuse;
-//								$discussion->codigo_modulo = $module->codigo_modulo;
-//								$discussion->fecha_discucion = date('Y-m-d H:i:s');
-//								$discussion->save();
-//
-//								$discussionInst = new DiscusionInstitucion();
-//								$discussionInst->codigo_discucion = $discussion->codigo_discucion;
-//								$discussionInst->codigo_institucion = RegistroSesion::getInstitution();
-//								$discussionInst->codigo_estado = Estado::getState('active');
-//								$discussionInst->save();
-//
-//								$resourceDiscussion = new DiscusionAcuerdoCompra();
-//								$resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
-//								$resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
-//								$resourceDiscussion->codigo_estado = Estado::getState('active');
-//								$resourceDiscussion->fecha_discusion = date('Y-m-d H:i:s');
-//								$resourceDiscussion->save();
+								$discussion = new Discusion();
+								$discussion->codigo_estado = Estado::getState('active');
+								$discussion->codigo_usuario = Auth::user()->codigo_usuario;
+								$discussion->texto_discucion = $request->comment_refuse;
+								$discussion->codigo_modulo = $module->codigo_modulo;
+								$discussion->fecha_discucion = date('Y-m-d H:i:s');
+								$discussion->save();
+
+								$discussionInst = new DiscusionInstitucion();
+								$discussionInst->codigo_discucion = $discussion->codigo_discucion;
+								$discussionInst->codigo_institucion = RegistroSesion::getInstitution();
+								$discussionInst->codigo_estado = Estado::getState('active');
+								$discussionInst->save();
+
+								$resourceDiscussion = new DiscusionAcuerdoCompra();
+								$resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
+								$resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
+								$resourceDiscussion->codigo_estado = Estado::getState('active');
+								$resourceDiscussion->fecha_discusion = date('Y-m-d H:i:s');
+								$resourceDiscussion->save();
 
 								switch (RegistroSesion::getInstitution()) {
 									case Institucion::getInstitution('innpulsa'):

@@ -159,32 +159,14 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="false">
+      <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/CompraController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="632">
-              <caret line="415" column="102" selection-start-line="415" selection-start-column="102" selection-end-line="415" selection-end-column="102" />
+            <state relative-caret-position="296">
+              <caret line="399" selection-start-line="399" selection-end-line="418" selection-end-column="60" />
               <folding>
                 <element signature="e#40#58#0#PHP" expanded="true" />
               </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Models/core/Encuesta.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="482">
-              <caret line="127" column="5" selection-start-line="127" selection-start-column="5" selection-end-line="127" selection-end-column="5" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="125">
-              <caret line="84" column="46" selection-start-line="84" selection-start-column="46" selection-end-line="84" selection-end-column="46" />
             </state>
           </provider>
         </entry>
@@ -343,9 +325,9 @@
         <option value="$PROJECT_DIR$/app/Models/core/AcuerdoCompra.php" />
         <option value="$PROJECT_DIR$/resources/views/core/project/form/templates.blade.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/marketplace/deliverablesagreement.js" />
-        <option value="$PROJECT_DIR$/app/Http/Controllers/CompraController.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/CompraController.php" />
       </list>
     </option>
   </component>
@@ -566,12 +548,12 @@
       <workItem from="1563453855227" duration="10098000" />
       <workItem from="1563466796715" duration="14080000" />
       <workItem from="1563539221982" duration="2578000" />
-      <workItem from="1563554721882" duration="3814000" />
+      <workItem from="1563554721882" duration="4142000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="270035000" />
+    <option name="totallyTimeSpent" value="270363000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -955,16 +937,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/CompraController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="632">
-          <caret line="415" column="102" selection-start-line="415" selection-start-column="102" selection-end-line="415" selection-end-column="102" />
-          <folding>
-            <element signature="e#40#58#0#PHP" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Custom/Dinamiza.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-3427">
@@ -1010,6 +982,13 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="125">
+          <caret line="84" column="46" selection-start-line="84" selection-start-column="46" selection-end-line="84" selection-end-column="46" />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/app/Models/core/Encuesta.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="482">
@@ -1017,10 +996,13 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/CompraController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="125">
-          <caret line="84" column="46" selection-start-line="84" selection-start-column="46" selection-end-line="84" selection-end-column="46" />
+        <state relative-caret-position="296">
+          <caret line="399" selection-start-line="399" selection-end-line="418" selection-end-column="60" />
+          <folding>
+            <element signature="e#40#58#0#PHP" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
