@@ -15,7 +15,7 @@
                         <div class="ecosistema-text-box ellipsis">
                             <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Encuentra la oferta de programas y servicios que tienen las entidades del Sistema de Desarrollo Empresarial de Cali, escoge la que más se ajuste a tus necesidades y prepárate para crecer.</p>
                         </div>
-                        <a href="https://dinamiza.cali.gov.co/search" class="btn"><span>Iniciar Búsqueda </span></a>
+                        <a href="/search" class="btn"><span>Iniciar Búsqueda </span></a>
                     </div>
                 </li>
                 <li>
@@ -26,7 +26,7 @@
                         <div class="ecosistema-text-box ellipsis">
                             <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Haz el test y descubre en qué áreas puedes potenciar y fortalecer tu empresa de acuerdo a tu perfil y un análisis detallado del estado de tu empresa.</p>
                         </div>
-                        <a href="https://dinamiza.cali.gov.co/convocatoria/programa-de-desarrollo-empresarial" class="btn"><span>Iniciar Test </span></a>
+                        <a href="/convocatoria/diagnostico-empresarial/aplicar/entidad" class="btn"><span>Iniciar Test </span></a>
                     </div>
                 </li>
                 <li>
@@ -37,7 +37,7 @@
                         <div class="ecosistema-text-box ellipsis">
                             <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Asiste a los eventos de ciudad y conoce las convocatorias que hemos identificado para ti.</p>
                         </div>
-                        <a href="https://dinamiza.cali.gov.co/calendario" class="btn"><span>Ver Eventos</span></a>
+                        <a href="/calendario" class="btn"><span>Ver Eventos</span></a>
                     </div>
                 </li>
             </ul>
