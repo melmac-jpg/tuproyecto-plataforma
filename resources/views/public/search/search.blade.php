@@ -190,7 +190,7 @@
 															<span class="success-text">Abierta:</span> {!! $formattedDate !!}
 															<span>( {{ $message   }})</span>
 															@else
-																<span class='alert-text'>Convocatoria cerrada</span>
+																<span class='alert-text'>{!!  transtp('programs.closed') !!}</span>
 															@endif
 														</p>
 
