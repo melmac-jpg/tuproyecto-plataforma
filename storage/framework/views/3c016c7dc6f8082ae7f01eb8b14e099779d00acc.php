@@ -136,7 +136,7 @@
 									<?php if($hit['type'] == 'program'): ?>
 										<li>
 	 										<a href="<?php echo e(TuProyecto::getRouteSearch($hit)); ?>">
-												<div class="list-item-wrap radius">
+												<div class="list-item-wrap">
 													<div class="top-item-list no-border">
 														<div class="item-thumb">
 															<img src="<?php echo e($hit['image']); ?>" onerror="if (this.src != '<?php echo e(config('tuproyecto.no_image')); ?>') this.src = '<?php echo e(config('tuproyecto.no_image')); ?>';">

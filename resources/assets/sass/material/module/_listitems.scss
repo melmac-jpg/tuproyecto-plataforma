@@ -357,27 +357,97 @@ ul.list-info-data {
 	}
 }
 
-
-
-
 .content-data-list {
 	// .columns, [class*="column"] {
 	// 	position: static;
 	// }
 
-	// styles for search
-	ul.browse-list-search {
+	// styles for lists
+	ul.browse-list-search, ul.browse-list-programs {
 		p {
 			margin-bottom: rem-calc(2);
 		}
 
+		> li {
+			overflow: hidden;
+		}
+
 		.list-item-wrap {
+			position: relative;
+
+			.top-item-list {
+				@media #{$large-up} {
+					margin-bottom: rem-calc(10);
+			  }
+			}
+
 			.item-thumb {
+				display: block;
+				width: 100%;
+				overflow: hidden;
+
 				> img {
 					@include radius($global-radius);
 				}
 			}
+
+			.dots-action-item {
+				display: none;
+
+				@media #{$large-up} {
+					display: table-cell;
+				}
+			}
+
+			.list-dots-action {
+				opacity: 0;
+
+				> i {
+					color: $aluminum;
+					background-color: transparent;
+
+					&:hover {
+						background-color: $vapor;
+					}
+				}
+			}
+
+			&:hover {
+				.list-dots-action {
+					opacity: 1;
+				}
+			}
+
+			.drop-item-content-box {
+				padding: rem-calc(10);
+        position: absolute;
+        top: 500px !important;
+				left: 0 !important;
+				width: 100%;
+				height: 100%;
+				border: 1px solid $smoke;
+				background-color: $white;
+				@include radius($global-radius);
+			  // @include transition(all ease-in 300ms);
+
+				.description-list-item {
+  			  height: rem-calc(176px);
+	    	}				
+
+				.bottom-item-list {
+					position: absolute;
+					padding-bottom: rem-calc(10);
+					bottom: 0;
+				}
+
+
+				&.open {
+					left: 0 !important;
+					top: 0 !important;
+				}
+			}
 		}
+
 
 		@media #{$mobile-only}, #{$small-only} {
 			&.responsive-browse {
@@ -684,6 +754,10 @@ ul.list-info-data {
 					}
 				}
 
+				.list-dots-action {
+					opacity: 0;
+				}
+
 				.content-bottom-item-roster {
 					position: absolute;
 			    left: 0;
@@ -795,7 +869,7 @@ ul.list-info-data {
 						border-bottom: 1px solid $gainsboro;
 					}
 
-					.item-wrap-list, .item-mask-list {
+					.list-item-wrap, .item-mask-list {
 						display: table;
 						@include box-shadow(none);
 						@include border-radius(0px);

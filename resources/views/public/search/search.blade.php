@@ -137,7 +137,7 @@
 									@if($hit['type'] == 'program')
 										<li>
 	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-												<div class="list-item-wrap radius">
+												<div class="list-item-wrap">
 													<div class="top-item-list no-border">
 														<div class="item-thumb">
 															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
