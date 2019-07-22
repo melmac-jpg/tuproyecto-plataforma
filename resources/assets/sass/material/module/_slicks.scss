@@ -7,6 +7,33 @@
 .slick-slider {
 	.slick-prev, .slick-next {
 		overflow: hidden;
+		@extend %font-mdi;
+		font-size: 38px;
+		width: 27px;
+    height: 50px;
+
+		&:before {
+		  @extend %font-mdi;
+			color: $dark-silver;
+		}
+
+		&.slick-diasbled {
+			&:hover {
+				cursor: default;
+			}
+		}
+	}
+
+  .slick-prev {
+		&:before {
+	    content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+		&:before {
+	    content: mdi('chevron-right');
+		}
 	}
 }
 
@@ -75,6 +102,61 @@
     		}
     	}
     }
+	}
+}
+
+.slick-browse-events {
+	margin-left: 0;
+
+	.slick-slide {
+		padding: rem-calc(0 10);
+
+		> a {
+			&:hover {
+				text-decoration: none;
+
+				p, div, h5 {
+				  text-decoration: none;
+				}
+			}
+		}
+	}
+
+	@media #{$tablet-up} {
+	  .slick-prev, .slick-next {
+      top: -50px;
+	  }
+
+	  .slick-next {
+		  right: 11px;
+	  }
+
+	  .slick-prev {
+		  right: 40px;
+		  left: auto;
+	  }
+	}
+
+	.slick-dots {
+		text-align: right;
+		bottom: 0;
+		right: 20px;
+		position: relative;
+
+		> li {
+			width: auto;
+			height: auto;
+
+			> button {
+			  width: auto;
+			  height: auto;
+
+				&:before {
+					width: auto;
+			    height: auto;
+				}
+			}
+		}
 	}
 }
 

@@ -563,6 +563,47 @@ var app = app || {};
                     nextArrow: '<button type="button" class="slick-next">Next</button>'
                     // pauseOnDotsHover: true
                 },
+                '.slick-browse-events': {
+                    dots: true,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    // pauseOnDotsHover: true
+										responsive: [
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px'
+                            }
+                        }
+                    ]
+                },
                 '.slick-browse-project': {
                     dots: true,
                     slidesToShow: 4,

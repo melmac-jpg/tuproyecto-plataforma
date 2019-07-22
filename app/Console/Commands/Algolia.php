@@ -38,12 +38,12 @@ class Algolia extends Command
      */
     public function handle()
     {
-       	$this->indexBlog();
+     /*  	$this->indexBlog();
        	$this->indexForum();
        	$this->indexCourse();
 		$this->indexProduct();
 		$this->indexEvent();
-		$this->indexMentor();
+		$this->indexMentor();*/
 		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
@@ -237,7 +237,8 @@ class Algolia extends Command
 			DB::raw('convocatoria.resumen_convocatoria as description'),
 			DB::raw('convocatoria.fecha_cierre_convocatoria as deadline'),
 			DB::raw('convocatoria.url_convocatoria as url'),
-			DB::raw('upper(trim(ue.nombre_usuario)) as entity'),
+			DB::raw('upper(trim(ue.nombre_usuario)) as entity_name'),
+			DB::raw('ue.codigo_usuario as entity'),
 			DB::raw('convocatoria.contador_inscritos as participants'),
 			DB::raw("(SELECT string_agg(ep.nombre_etapa_proyecto, ',') FROM core.etapa_proyecto as ep
             	JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = ep.codigo_etapa_proyecto 
@@ -253,16 +254,18 @@ class Algolia extends Command
 		);
 		$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->leftjoin('seguridad.usuario as ue', 'ue.codigo_usuario', '=', 'convocatoria.seg_codigo_usuario');
+		$query->leftjoin('core.entidad as en', 'en.codigo_usuario', '=', 'ue.codigo_usuario');
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', Estado::getState('active'));
 		$query->whereIn('convocatoria.sync_algolia', [1,3]);
 		$query->groupBy('convocatoria.codigo_convocatoria');
 		$query->groupBy('ue.nombre_usuario');
+		$query->groupBy('ue.codigo_usuario');
 		$programs = $query->get();
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
 			// Update state sync algolia
-			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			//Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
@@ -276,7 +279,8 @@ class Algolia extends Command
             switch ($post->sync_algolia) {
                 // Por Sincronizar
                 case '1':
-                    $res = $this->index->saveObject([
+                   $res = $this->index->saveObject([
+					//$res = $this->testSave([
                         'objectID' => $objectID,
                         'type' => $type,
                         'title' => trim($post->title),
@@ -290,6 +294,7 @@ class Algolia extends Command
                         'stage' => $post->stage ?? '',
 						'deadline' => $post->deadline ?? '',
 						'entity'=>$post->entity ?? '',
+						'entity_name'=>$post->entity_name ?? '',
 						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
                         '_stages' => $post->etapas ?? '' ,
@@ -305,6 +310,8 @@ class Algolia extends Command
                 break;
             }
         }
+
+
     }
 
 }

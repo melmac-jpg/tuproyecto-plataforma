@@ -17,6 +17,7 @@ app || (app = {});
 		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
 		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         templateStageFilter: _.template( ($('#filtro-etapa-tpl').html() || '') ),
+        templateEntityFilter: _.template( ($('#filtro-entidad-tpl').html() || '') ),
         templateCategoryFilter: _.template( ($('#filtro-categoria-tpl').html() || '') ),
 		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
 		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
@@ -143,6 +144,8 @@ app || (app = {});
         onChoice: function (e) {
 
             var $formFilter = $(e.currentTarget).closest('form');
+
+            console.log
             $formFilter.submit();
         },
 
@@ -159,12 +162,16 @@ app || (app = {});
 
             var stageFilter= this.$el.find('#filtro-etapa');
             var categoryFilter= this.$el.find('#filtro-categoria');
+            var entityFilter= this.$el.find('#filtro-entidad');
 
             // render stage sub filter on this selected options
             $includeStageFilter = ['program','mentor'];
 
             // render category sub filter on this selected options
             $includeCategoryFilter = ['program'];
+
+            // render entity sub filter on this selected options
+            $includeEntityFilter = ['program'];
 
             if( _.contains($includeStageFilter, param) ){
 
@@ -180,6 +187,14 @@ app || (app = {});
 
             }else{
                 $('#filtro-category-section').remove();
+            }
+
+            if( _.contains($includeEntityFilter, param) ){
+
+                entityFilter.html( this.templateEntityFilter(attributes) );
+
+            }else{
+                $('#filtro-entidad-section').remove();
             }
 
         },
@@ -203,7 +218,8 @@ app || (app = {});
 						name: '',
 						provider: '',
 						modality: '',
-                        stage:''
+                        stage:'',
+                        entity:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
@@ -237,7 +253,8 @@ app || (app = {});
 					var attributes = {
 						search: '',
 						type: '',
-                        stage:''
+                        stage:'',
+                        entity:''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
