@@ -103,8 +103,8 @@
 													<i class="mdi mdi-block-helper mdi-18"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-sm bold-text">Convocatoria cerrada</label>
-													<p class="clean-bottom text-sm gray-base-text">Esta convocatoria se encuentra cerrada.</p>
+													<label class="label single dark-text text-sm bold-text"><?php echo e(transtp('programs.closed')); ?></label>
+													<p class="clean-bottom text-sm gray-base-text"><?php echo e(transtp('programs.closedmessage')); ?></p>
 												</li>
 											<% } %>
 										</ul>
@@ -133,7 +133,7 @@
 															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" ><?php echo e(transtp('programs.apply')); ?></a>
 														<% } %>
 													<% }else{ %>
-														<span class="text-sm lighter-text gray-base-text">No puedes participar en esta convocatoria</span>
+														<span class="text-sm lighter-text gray-base-text"><?php echo e(transtp('programs.notallowedmessage')); ?></span>
 													<% } %>
 												</div>
 												<div class="mobile-6 medium-4 columns">
@@ -562,7 +562,7 @@
 										</span>
 									<% } %>
 								<% }else{ %>
-									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
+									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> <?php echo e(transtp('programs.closed')); ?></span>
 								<% } %>
 						</span>
 

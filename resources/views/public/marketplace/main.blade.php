@@ -2049,8 +2049,6 @@
 		<script type="text/template" id="marketplace-purchase-general-evaluation-tpl">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="panel-marketplace-purchase-evaluation panel-content radius">
-
 
 						{{-- Render survey --}}
 						<section id="survey-content" class="survey-content">
@@ -2058,7 +2056,6 @@
 						</section>
 
 
-					</div>
 				</div>
 			</div>
 		</script>

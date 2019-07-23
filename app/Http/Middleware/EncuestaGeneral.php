@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
-use Auth, TuProyecto;
+use Auth, TuProyecto, Log;
 
 use App\Voucher, App\RegistroSesion, App\Institucion, App\Estado;
 
@@ -49,9 +49,11 @@ class EncuestaGeneral
 	 */
 	public function handle($request, Closure $next)
 	{
+
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]) && !Auth::user()->hasRole('seller'))
 		{
 			if($request->segment(1) == 'marketplace' && Voucher::isVoucherFinalized()) {
+
 				return redirect()->route('marketplace.evaluaciongeneral');
 			}
 		}

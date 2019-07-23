@@ -55,7 +55,10 @@ return [
 		'step3' => 'Datos básicos',
 		'step4' => 'Información complementaria',
 		'program' => 'Convocatoria',
-		'title' => 'Convocatorias'
+		'title' => 'Convocatorias',
+		'closed'=>'Convocatoria cerrada',
+		'closedmessage'=>'Esta convocatoria se encuentra cerrada.',
+		'notallowedmessage'=>'No puedes participar en esta convocatoria'
 	],
 
 	// Entidades
@@ -69,6 +72,8 @@ return [
 		'remove' => 'Eliminar emprendimiento',
         'businessmodel' => 'Modelo de negocio',
         'createentity' => 'Crear emprendimiento',
+		'title' => 'Entidades',
+		'placecholder' => 'Selecciona una entidad',
         
 		'project' => [
 			'stage' => 'Etapa',

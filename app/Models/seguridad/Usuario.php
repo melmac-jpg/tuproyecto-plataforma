@@ -1029,5 +1029,27 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
     public function getEmailForPasswordReset()
     {
         return $this->correo_electronico;
-    }
+	}
+	
+	public static function validateMailtoVote($email)
+   	{		   
+		$response = true;
+		$domines = array(
+			"vcbox",
+			"mygeoweb",
+			"hideweb", 
+			"mailbox", 
+			"yopmail",
+			"emailna",
+			"mohmal",			
+			"1blackmoon"
+		);
+		$fullDomaine = trim(substr($email, strpos($email,'@')+1));
+		$array_domine = explode(".", $fullDomaine);
+		$domine = $array_domine[0];
+		if(in_array($domine, $domines))
+			$response = false;
+		
+		return $response;
+   	}
 }

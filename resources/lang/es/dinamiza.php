@@ -9,7 +9,10 @@ return [
 		'terms' => 'Requisitos',
 		'attached' => 'Brochure',
 		'title' =>'Programas',
-		'program' => 'Programa'
+		'program' => 'Programa',
+		'closed'=>'Programa Cerrado',
+		'closedmessage'=>'Este programa se encuentra cerrado.',
+		'notallowedmessage'=>'No puedes participar en este programa'
     ],
     
     'event' => [

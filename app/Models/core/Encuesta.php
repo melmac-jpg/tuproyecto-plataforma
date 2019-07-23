@@ -347,7 +347,7 @@ class Encuesta extends Model {
 			$detallevoucher->save();
 		}
 
-		Log::debug( ['detallevoucher'=>$detallevoucher]);
+
 
 
 

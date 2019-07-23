@@ -18,7 +18,11 @@
 							<?php echo Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']); ?>
 
 								<div class="field-search text-left">
-									<input type="text" name="search" id="search-txt" value="<?php echo e(request('search')); ?>" placeholder="Buscar en la red.">
+									<input type="text" name="search" id="search-txt" value="<?php echo e(request('search')); ?>"
+								   		<?php if( App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza') ): ?>  placeholder= "Busca programas, eventos y servicios que Cali tiene para ti""
+										<?php else: ?>  placeholder="Buscar en la red."
+										<?php endif; ?>
+									/>
 									<input type="hidden" name="type" value="<?php echo e(request('type')); ?>">
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
 										<i class="mdi mdi-magnify mdi-24 icon-search"></i>

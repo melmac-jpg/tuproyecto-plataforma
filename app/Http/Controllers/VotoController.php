@@ -64,34 +64,38 @@ class VotoController extends Controller
                     $dataUser = Usuario::find($objResource->codigo_usuario);
                 }
 
-                if($request->has('email')) {
-                    $user = Usuario::getUserMail($request->input('email'));
-                    if(!$user instanceof Usuario){
-                        // Add new user
+                if($request->has('email')) {                    
+                    if(Usuario::validateMailtoVote($request->input('email'))){
+                        $user = Usuario::getUserMail($request->input('email'));
+                        if(!$user instanceof Usuario){
+                            // Add new user
+                            $data = [];
+                            $data['nombre_usuario'] = $request->input('nombre_usuario');
+                            $data['primer_apellido_persona'] = $request->input('primer_apellido_persona');
+                            $data['correo_electronico'] = $request->input('email');
+                            $data['codigo_clase_usuario'] = Usuario::classUser('contact');
+
+                            $user = Usuario::store($data);
+                        }
+
+                        // Mail notification
                         $data = [];
-                        $data['nombre_usuario'] = $request->input('nombre_usuario');
-                        $data['primer_apellido_persona'] = $request->input('primer_apellido_persona');
-                        $data['correo_electronico'] = $request->input('email');
-                        $data['codigo_clase_usuario'] = Usuario::classUser('contact');
+                        $data['_subject'] = Lang::get('vote.mail.subject', ['project' => $dataUser->nombre_usuario]);
+                        $data['_template'] = 'emails.vote.confirmvote';
+                        $data['_to'] = $request->input('email');
+                        $data['_name_project'] = $dataUser->nombre_usuario;
+                        $data['_url_confirm'] = URL::route('voto.confirmar',['srcparams' => $request->input('srcparams'), 'user' => TuProyecto::encryptSrcParams([$user->codigo_usuario])], false);
+                        $data['_to_name'] = sprintf('%s %s', $request->input('nombre_usuario'),$request->input('primer_apellido_persona'));
 
-                        $user = Usuario::store($data);
-                    }
-               	}
-
-                // Mail notification
-                $data = [];
-                $data['_subject'] = Lang::get('vote.mail.subject', ['project' => $dataUser->nombre_usuario]);
-                $data['_template'] = 'emails.vote.confirmvote';
-                $data['_to'] = $request->input('email');
-                $data['_name_project'] = $dataUser->nombre_usuario;
-                $data['_url_confirm'] = URL::route('voto.confirmar',['srcparams' => $request->input('srcparams'), 'user' => TuProyecto::encryptSrcParams([$user->codigo_usuario])], false);
-                $data['_to_name'] = sprintf('%s %s', $request->input('nombre_usuario'),$request->input('primer_apellido_persona'));
-
-                SendEmail::notification($data);
-                // Commit Transaction
-                DB::commit();
-                return response()->json(['success' => true, 'requestPost' => true, 'message' => Lang::get('vote.email.success', ['user' => $data['_to_name'], 'mail' => $data['_to']])]);
-
+                        SendEmail::notification($data);
+                        // Commit Transaction
+                        DB::commit();
+                        return response()->json(['success' => true, 'requestPost' => true, 'message' => Lang::get('vote.email.success', ['user' => $data['_to_name'], 'mail' => $data['_to']])]);
+                    }else{                        
+                        DB::rollback();                                                
+                        return response()->json(['success' => false, 'requestPost' => true, 'errors' => 'No se permite las votaciones con cuentas de correo temporal']);
+                    }                                       
+               	}                
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
