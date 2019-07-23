@@ -79,10 +79,36 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fill($data);
                         switch ( $request->get('referee') ) {
                             case 'compras':
+								$countItemsBuyer = 0;
+								$valueItemsBuyer = [];
+								if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
+									foreach ($items as $item) {
+										if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+											$countItemsBuyer++;
+											array_push($valueItemsBuyer, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
+										}
+									}
+								}
+								$averageItemsBuyer = array_sum($valueItemsBuyer) / $countItemsBuyer;
+
+								$evaluationPurchase->promedio_evaluacion = round($averageItemsBuyer, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
                             break;
 
                             case 'ventas':
+                            	$countItemsSeller = 0;
+                            	$valueItemsSeller = [];
+								if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
+									foreach ($items as $item) {
+										if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+											$countItemsSeller++;
+											array_push($valueItemsSeller, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
+										}
+									}
+								}
+								$averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller;
+
+								$evaluationPurchase->promedio_evaluacion = round($averageItemsSeller, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
                             break;
 
