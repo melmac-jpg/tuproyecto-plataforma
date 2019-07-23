@@ -10,7 +10,7 @@ return [
 		'attached' => 'Brochure',
 		'title' =>'Programas',
 		'program' => 'Programa',
-		'closed'=>'Programa Cerrado',
+
 		'closedmessage'=>'Este programa se encuentra cerrado.',
 		'notallowedmessage'=>'No puedes participar en este programa'
     ],
