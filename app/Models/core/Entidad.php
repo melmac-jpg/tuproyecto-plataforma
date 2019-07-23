@@ -92,19 +92,16 @@ class Entidad extends BaseModel {
 		}
 
 		return Cache::rememberForever($cache, function() {
-			$query = Entidad::query();
-			$query->select('entidad.codigo_usuario as key', DB::raw("trim(nombre_usuario) as value"));
-			$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 
-			$query->join('core.usuario_institucion', function($join) {
-				$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-					->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-					->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-			});
-
-			$query->orderby('entidad.codigo_usuario','asc');
+			$query = Convocatoria::query();
+			$query->select('usuario.codigo_usuario as key', DB::raw("trim(usuario.nombre_usuario) as value"));
+			$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+			$query->join('seguridad.usuario', 'convocatoria.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+			$query->where('convocatoria_institucion.codigo_institucion', '=',RegistroSesion::getInstitution());
+			$query->orderby('usuario.nombre_usuario','asc');
+			$query->groupBy('usuario.codigo_usuario');
 			$return =  $query->get();
-
+			Log::debug(['entidades'=>$return]);
 			return $return;
 		});
 	}

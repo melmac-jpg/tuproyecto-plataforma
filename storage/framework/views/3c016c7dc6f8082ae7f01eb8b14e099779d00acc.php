@@ -21,14 +21,18 @@
 					</div>
 				</div>
 				<div class="small-9 columns">
-                   
-					<?php if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0): ?>
+				<?php if(is_array($answer) && isset($answer['total_count'])): ?>
+					<div class="search-results h-hollow-bottom margin-item-bottom">
+							<p><b><?php echo e($answer['total_count']); ?> </b>Resultados</p>
+					</div>
+					<?php if($answer['total_count'] > 0): ?>
+						<?php if(is_array($answer) && isset($answer['program']) && count($answer['program'])> 0): ?>
                         <div class="section-title margin-item-bottom">
-                            <span>Programas (<?php echo e(count($answer['hits'])); ?>) </span>
+                            <span>Programas (<?php echo e(count($answer['program'])); ?>) </span>
                         </div>
 						<div class="content-data-list content-result-searches">
 							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
-								<?php $__currentLoopData = $answer['hits']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $hit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<?php $__currentLoopData = $answer['program']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $hit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 									<?php if($hit['type'] == 'program'): ?>
 										<li>
 	 										<a href="<?php echo e(TuProyecto::getRouteSearch($hit)); ?>">
@@ -73,16 +77,19 @@
 															<?php
 																$lang = 'es';
 																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
+
 																$message = TuProyecto::remainingDaysToEnd($date);
 																$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
 															?>
 
-															<?php if($message): ?>
-															<span class="success-text">Abierta:</span> <?php echo $formattedDate; ?>
+															<?php if($date): ?>
+																<?php if($message): ?>
+																	<span class="success-text">Abierta:</span> <?php echo $formattedDate; ?>
 
-															<span>( <?php echo e($message); ?>)</span>
-															<?php else: ?>
-																<span class='alert-text'><?php echo transtp('programs.closed'); ?></span>
+																	<span>( <?php echo e($message); ?>)</span>
+																<?php else: ?>
+																	<span class='alert-text'><?php echo transtp('programs.closed'); ?></span>
+																<?php endif; ?>
 															<?php endif; ?>
 														</p>
 
@@ -124,9 +131,12 @@
 								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 							</ul>
 						</div>
+						<?php endif; ?>
+						
 					<?php else: ?>
 						<?php echo $__env->make('public.noresults', ['visible' => true, 'panel' => true], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 					<?php endif; ?>
+				<?php endif; ?>
 				</div>
 			</div>
 		</section>

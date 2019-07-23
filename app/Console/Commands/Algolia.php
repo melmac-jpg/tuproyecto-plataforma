@@ -38,12 +38,13 @@ class Algolia extends Command
      */
     public function handle()
     {
+
      /*  	$this->indexBlog();
        	$this->indexForum();
-       	$this->indexCourse();
-		$this->indexProduct();
-		$this->indexEvent();
-		$this->indexMentor();*/
+       	$this->indexCourse();*/
+		//$this->indexProduct();
+//		$this->indexEvent();
+//		$this->indexMentor();
 		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
@@ -244,10 +245,18 @@ class Algolia extends Command
             	JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = ep.codigo_etapa_proyecto 
             	WHERE  convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria
             	AND convocatoria_etapa.codigo_estado = 8) as etapas"),
+			DB::raw("(SELECT string_agg(ep.codigo_etapa_proyecto::TEXT, ',') FROM core.etapa_proyecto as ep
+            	JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = ep.codigo_etapa_proyecto 
+            	WHERE  convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_etapa.codigo_estado = 8) as idetapas"),
 			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
             	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
 				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
             	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
+			DB::raw("(SELECT string_agg(cat.codigo_categoria_proceso::TEXT, ',') FROM core.categoria_proceso as cat
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_categoria.codigo_estado = 8) as idcategorias"),
 			DB::raw("(SELECT string_agg(coi.codigo_institucion::text, ',') FROM core.convocatoria_institucion as coi
             	WHERE coi.codigo_convocatoria = convocatoria.codigo_convocatoria AND coi.codigo_estado = 8) as instituciones")
 
@@ -265,7 +274,7 @@ class Algolia extends Command
 		if($programs->count()) {
 			$this->sycn('program', 'program.program', $programs);
 			// Update state sync algolia
-			//Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
 			Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
 		}
 	}
@@ -280,7 +289,7 @@ class Algolia extends Command
                 // Por Sincronizar
                 case '1':
                    $res = $this->index->saveObject([
-					//$res = $this->testSave([
+//					$res = $this->testSave([
                         'objectID' => $objectID,
                         'type' => $type,
                         'title' => trim($post->title),
@@ -298,8 +307,10 @@ class Algolia extends Command
 						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
                         '_stages' => $post->etapas ?? '' ,
+					   	'_stagesid' => ($post->idetapas ? array_map('intval', explode(',', $post->idetapas)) : []),
                         '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                         '_categories' => $post->categorias ? $post->categorias : '',
+					   '_categoriesid' => ($post->idcategorias ? array_map('intval', explode(',', $post->idcategorias)) : []),
                         '_tags' => ($post->tags ? explode(',', $post->tags) : [])
                     ]);
                 break;
@@ -313,5 +324,14 @@ class Algolia extends Command
 
 
     }
+
+	private function testSave(array $data)
+	{
+		Log::debug('Algolia save ' . $data['objectID']);
+		foreach ($data as $key => $value){
+			Log::debug(['key'=>$key, 'value'=>$value]);
+		}
+	}
+
 
 }
