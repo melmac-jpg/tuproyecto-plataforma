@@ -133,9 +133,9 @@
 							</ul>
 						</div>
 						@endif
-						{{--@if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
+						@if(is_array($answer) && isset($answer['program']) && count($answer['program'])> 0)
 								<div class="section-title margin-item-bottom">
-									<span>Programas ({{count($answer['program'])}}) </span>--}}{{-- <a haref="convocatoria" class="text-md">Ver más</a>--}}{{--
+									<span>Servicios ({{count($answer['program'])}}) </span>--}}{{-- <a haref="convocatoria" class="text-md">Ver más</a>--}}
 								</div>
 								<div class="content-data-list content-result-searches">
 									<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
@@ -218,7 +218,7 @@
 															</div>
 															<div class="content-item-list text-left">
 																<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-																--}}{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}{{--
+																<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
 																<div class="bottom-item-list">
 																	<ul class="inline-list-grid align-center">
 																		<li class="text-right item-search-icon">
@@ -234,7 +234,7 @@
 										@endforeach
 									</ul>
 								</div>
-						@endif--}}
+						@endif
 					@else
 						@include('public.noresults', ['visible' => true, 'panel' => true])
 					@endif

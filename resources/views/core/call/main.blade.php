@@ -95,7 +95,7 @@
 													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-ms bold-text">{{  transtp('programs.program') }} <span class="success-text">abierto</span></label>
+													<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
 													{{-- <p class="clean-bottom text-sm gray-base-text">Esta convocatoria se cierra en:</p> --}}
 												</li>
 											<% }else{ %>
@@ -385,7 +385,7 @@
 								<div class="panel-content radius with-title">
 									<h6 class="title-panel">
 										<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
-										Descripción de la convocatoria
+										{{ transtp('programs.descriptionprogram') }}
 									</h6>
 									<div class="call-content-inner"><%= descripcion_convocatoria %></div>
 								</div>
@@ -436,7 +436,7 @@
 									<div class="panel-content radius with-title">
 										<h6 class="title-panel">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
-											Términos de la convocatoria
+											{{  transtp('programs.termsprogram') }}
 										</h6>
 										<div class="call-content-inner"><%= terminos_convocatoria %></div>
 									</div>
