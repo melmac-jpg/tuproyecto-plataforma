@@ -1203,6 +1203,7 @@
 	
 	<script type="text/template" id="buttons-purchases-tpl">
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+
 			<% if(state_purchase == 'pending'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
