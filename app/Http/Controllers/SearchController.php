@@ -31,29 +31,42 @@ class SearchController extends Controller
         $index = $client->initIndex("content");
         $numericFilters = [ '_institutions='.RegistroSesion::getInstitution() ];
 		if( $request->has('stage') && !empty($request->stage) ){
-			array_push($numericFilters, "stage=$request->stage");
+			array_push($numericFilters, "_stagesid=$request->stage");
 		}
 
 
 		$facetFilters = [ $request->has('type') ? "type:$request->type" : '' ];
 
 		if( $request->has('category_program') && !empty($request->category_program) ){
-			array_push($numericFilters, "category_program=$request->category_program");
+			array_push($numericFilters, "_categoriesid=$request->category_program");
 		}
 
 		if( $request->has('entity') && !empty($request->entity) ){
 			array_push($numericFilters, "entity=$request->entity");
 		}
 
-
-
-        $answer = $index->search(($request->has('search') ? $request->search : ''), [
+        $response = $index->search(($request->has('search') ? $request->search : ''), [
             'numericFilters' => $numericFilters,
             'facetFilters' =>$facetFilters
         ]);
 
+		$answer = [];
+		foreach ($response['hits'] as $hit){
 
-		return view('public.search.main', [ 'answer' => $answer ]);
+			if(!array_key_exists( $hit['type'] , $answer ) )
+			{
+				$answer[ (string) $hit['type']] = [];
+
+			}
+
+			$answer[(string) $hit['type']][] =  $hit;
+
+
+		}
+
+		$answer['total_count'] = count($response['hits']);
+
+		return view('public.search.main', [ 'answer' =>  $answer ]);
 	}
 
 	/**
