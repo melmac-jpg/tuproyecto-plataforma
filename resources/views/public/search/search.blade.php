@@ -48,7 +48,7 @@
 														@php
 															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 														@endphp
-														<p class="text-sm light-text"><span class="dark-text">Categorías: </span>
+														<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
 															@foreach(explode( ',', $categories ) as $i => $category)
 																@if($category)
 																	@if($i + 1 < count(explode( ',', $categories )) )
@@ -59,7 +59,7 @@
 																@endif
 															@endforeach
 														</p>
-														<p class="text-sm light-text"> <span class="dark-text">Fases: </span>
+														<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
 															@php
 																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
 															@endphp
@@ -153,7 +153,7 @@
 														@php
 															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 														@endphp
-														<p class="text-sm light-text"><span class="dark-text">Categorías: </span>
+														<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
 															@foreach(explode( ',', $categories ) as $i => $category)
 																@if($category)
 																	@if($i + 1 < count(explode( ',', $categories )) )
@@ -164,7 +164,7 @@
 																@endif
 															@endforeach
 														</p>
-														<p class="text-sm light-text"> <span class="dark-text">Fases: </span>
+														<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
 															@php
 																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
 															@endphp
@@ -190,7 +190,7 @@
 															<span class="success-text">Abierta:</span> {!! $formattedDate !!}
 															<span>( {{ $message   }})</span>
 															@else
-																<span class='alert-text'>Convocatoria cerrada</span>
+																<span class='alert-text'>{!!  transtp('programs.closed') !!}</span>
 															@endif
 														</p>
 
