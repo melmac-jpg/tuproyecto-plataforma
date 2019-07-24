@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
+<<<<<<< HEAD
     <list default="true" id="7c18301f-4306-474f-add0-ebbfbab31a5d" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/Console/Commands/Algolia.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Console/Commands/Algolia.php" afterDir="false" />
@@ -15,13 +16,29 @@
       <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party-16c61a9201.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-ecb8beab87.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-ca5aa3516d.js" beforeDir="false" />
+<<<<<<< HEAD
+=======
+=======
+    <list default="true" id="b5d7d93c-f5ef-42ef-b7eb-fd30133d7b0e" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-71fc283839.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-6109e993a1.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component-55d19bc82b.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/landing.min-0f7438c16a.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/landing.min.js.map" afterDir="false" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
       <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js" afterDir="false" />
+<<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
@@ -42,6 +59,13 @@
       <change beforePath="$PROJECT_DIR$/storage/framework/views/93fb9120fecf8b9cc3648ece828738521497406b.php" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/storage/framework/views/ce6ccae847aca4a4846d672b15db78e140428bd1.php" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/storage/framework/views/d78c76e7ae6028491948acc72970cfe1f73b9ee0.php" beforeDir="false" />
+<<<<<<< HEAD
+=======
+=======
+      <change beforePath="$PROJECT_DIR$/public/js/landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/assets/js/helpers/laroute.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/helpers/laroute.js" afterDir="false" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <ignored path="$PROJECT_DIR$/vendor/jpgraph/jpgraph/" />
@@ -63,24 +87,49 @@
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
       <file pinned="false" current-in-tab="false">
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
         <entry file="file://$PROJECT_DIR$/resources/views/public/search/main.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="134">
               <caret line="27" column="21" selection-start-line="27" selection-start-column="21" selection-end-line="27" selection-end-column="21" />
+<<<<<<< HEAD
+=======
+=======
+        <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="491">
+              <caret line="1024" column="61" selection-start-line="1024" selection-start-column="61" selection-end-line="1024" selection-end-column="61" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Models/core/Entidad.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="332">
               <caret line="106" column="5" selection-start-line="106" selection-start-column="5" selection-end-line="106" selection-end-column="5" />
+<<<<<<< HEAD
+=======
+=======
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacepurchaseevaluation.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="302">
+              <caret line="125" column="40" selection-start-line="125" selection-start-column="17" selection-end-line="125" selection-end-column="40" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
+<<<<<<< HEAD
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="903">
@@ -88,11 +137,31 @@
               <folding>
                 <element signature="e#40#68#0#PHP" expanded="true" />
               </folding>
+=======
+<<<<<<< HEAD
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="903">
+              <caret line="43" column="66" selection-start-line="43" selection-start-column="66" selection-end-line="43" selection-end-column="66" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
+=======
+        <entry file="file://$PROJECT_DIR$/routes/web.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="281">
+              <caret line="332" column="61" selection-start-line="332" selection-start-column="35" selection-end-line="332" selection-end-column="61" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
         <entry file="file://$PROJECT_DIR$/app/Classes/TuProyecto.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="4494">
@@ -108,20 +177,44 @@
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/public/search/search.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="318">
+=======
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/public/search/search.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="1608">
+>>>>>>> master
               <caret line="89" column="68" selection-start-line="89" selection-start-column="68" selection-end-line="89" selection-end-column="68" />
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Console/Commands/Algolia.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="630">
               <caret line="255" column="74" selection-start-line="255" selection-start-column="74" selection-end-line="255" selection-end-column="74" />
+=======
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/app/Console/Commands/Algolia.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="3171">
+              <caret line="153" column="12" selection-start-line="153" selection-start-column="12" selection-end-line="153" selection-end-column="12" />
+=======
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="746">
+              <caret line="110" column="104" selection-start-line="110" selection-start-column="104" selection-end-line="110" selection-end-column="104" />
+              <folding>
+                <element signature="e#40#62#0#PHP" expanded="true" />
+              </folding>
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
             </state>
           </provider>
         </entry>
@@ -130,6 +223,10 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
       <find>ction:</find>
       <find>fieldsShow</find>
       <find>entity_program</find>
@@ -160,6 +257,41 @@
       <find>seg_codigo</find>
       <find>69</find>
       <find>date</find>
+<<<<<<< HEAD
+=======
+=======
+      <find>date(</find>
+      <find>form-create-deliverables-purchase</find>
+      <find>Finalizado</find>
+      <find>fnuploader-attach-file</find>
+      <find>uploader-attachments-deliverables</find>
+      <find>&lt;%</find>
+      <find>Finalizadoss</find>
+      <find>siguiente</find>
+      <find>qq-attachment-uploader-template</find>
+      <find>marketpl</find>
+      <find>uploader-attachments</find>
+      <find>adjunto</find>
+      <find>mark</find>
+      <find>qq-attachments-final-report-template</find>
+      <find>fecha_aceptacion_entregables</find>
+      <find>fecha_cargue_entregables</find>
+      <find>diagnostic</find>
+      <find>callbac</find>
+      <find>call</find>
+      <find>redirect_</find>
+      <find>SurveyView</find>
+      <find>encuestas</find>
+      <find>encuesta</find>
+      <find>buildSurvey</find>
+      <find>getPurchaseEvaluation</find>
+      <find>onStore</find>
+      <find>marketplace</find>
+      <find>evaluationPurchaseModel</find>
+      <find>uploader-bill</find>
+      <find>F</find>
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
     </findStrings>
     <dirStrings>
       <dir>$PROJECT_DIR$/resources/views/public/marketplace</dir>
@@ -172,6 +304,23 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+        <option value="$PROJECT_DIR$/resources/assets/js/views/project/projectprogramitem.js" />
+        <option value="$PROJECT_DIR$/app/Models/core/Adjunto.php" />
+        <option value="$PROJECT_DIR$/resources/assets/config/config.json" />
+        <option value="$PROJECT_DIR$/composer.json" />
+        <option value="$PROJECT_DIR$/app/Models/core/ConvocatoriaEtapa.php" />
+        <option value="$PROJECT_DIR$/resources/views/reports/dinamiza/diagnostico.blade.php" />
+        <option value="$PROJECT_DIR$/app/Custom/Dinamiza.php" />
+        <option value="$PROJECT_DIR$/config/app.php" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/ProyectoController.php" />
+        <option value="$PROJECT_DIR$/resources/views/core/project/main.blade.php" />
+        <option value="$PROJECT_DIR$/resources/assets/js/views/project/form/projecteditdocuments.js" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
         <option value="$PROJECT_DIR$/routes/web.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/AdjuntoUsuarioController.php" />
         <option value="$PROJECT_DIR$/resources/lang/es/innpulsa.php" />
@@ -186,7 +335,7 @@
         <option value="$PROJECT_DIR$/resources/assets/js/helpers/states.js" />
         <option value="$PROJECT_DIR$/app/Models/core/Estado.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacepurchaseevaluation.js" />
-        <option value="$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php" />
+        <option value="$PROJECT_DIR$/resources/lang/es/tuproyecto.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/marketplace/form/createsaleagreement.js" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacebase.js" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/marketplace/mybuyitem.js" />
@@ -202,6 +351,7 @@
         <option value="$PROJECT_DIR$/.env" />
         <option value="$PROJECT_DIR$/resources/assets/js/models/purchase.js" />
         <option value="$PROJECT_DIR$/resources/views/layout/core/templates.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/public/marketplace/main.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/AdjuntoEntregableAcuerdoController.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/AdjuntoAcuerdoController.php" />
         <option value="$PROJECT_DIR$/app/Models/core/AcuerdoCompra.php" />
@@ -210,6 +360,7 @@
         <option value="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/CompraController.php" />
+<<<<<<< HEAD
         <option value="$PROJECT_DIR$/app/Http/Middleware/EncuestaGeneral.php" />
         <option value="$PROJECT_DIR$/resources/views/public/marketplace/main.blade.php" />
         <option value="$PROJECT_DIR$/resources/assets/js/views/menufilter.js" />
@@ -219,10 +370,17 @@
         <option value="$PROJECT_DIR$/public/build/rev-manifest.json" />
         <option value="$PROJECT_DIR$/config/app.php" />
         <option value="$PROJECT_DIR$/resources/views/public/search/main.blade.php" />
+<<<<<<< HEAD
         <option value="$PROJECT_DIR$/app/Console/Commands/Algolia.php" />
+=======
+>>>>>>> master
         <option value="$PROJECT_DIR$/app/Http/Controllers/SearchController.php" />
         <option value="$PROJECT_DIR$/app/Models/core/Entidad.php" />
         <option value="$PROJECT_DIR$/resources/views/public/search/search.blade.php" />
+        <option value="$PROJECT_DIR$/app/Console/Commands/Algolia.php" />
+=======
+        <option value="$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
       </list>
     </option>
   </component>
@@ -349,12 +507,25 @@
     </include_path>
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
     <option name="x" value="564" />
     <option name="y" value="37" />
     <option name="width" value="1920" />
     <option name="height" value="1057" />
+<<<<<<< HEAD
+=======
+=======
+    <option name="x" value="67" />
+    <option name="y" value="25" />
+    <option name="width" value="927" />
+    <option name="height" value="789" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
   </component>
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+  <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectView">
@@ -362,6 +533,10 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -399,6 +574,15 @@
               <item name="app" type="462c0819:PsiDirectoryNode" />
               <item name="Custom" type="462c0819:PsiDirectoryNode" />
             </path>
+<<<<<<< HEAD
+=======
+=======
+      <pane id="Scope" />
+      <pane id="ProjectPane">
+        <subPane>
+          <expand>
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
@@ -408,6 +592,10 @@
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
               <item name="app" type="462c0819:PsiDirectoryNode" />
               <item name="Models" type="462c0819:PsiDirectoryNode" />
               <item name="core" type="462c0819:PsiDirectoryNode" />
@@ -432,6 +620,8 @@
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
+=======
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
               <item name="resources" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
@@ -453,12 +643,73 @@
               <item name="resources" type="462c0819:PsiDirectoryNode" />
               <item name="views" type="462c0819:PsiDirectoryNode" />
               <item name="public" type="462c0819:PsiDirectoryNode" />
-              <item name="search" type="462c0819:PsiDirectoryNode" />
+              <item name="marketplace" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
               <item name="plataforma" type="462c0819:PsiDirectoryNode" />
               <item name="storage" type="462c0819:PsiDirectoryNode" />
+              <item name="logs" type="462c0819:PsiDirectoryNode" />
+            </path>
+          </expand>
+          <select />
+        </subPane>
+      </pane>
+      <pane id="Scope">
+        <subPane subId="Scope 'Project Files'; set:Project Files; class com.intellij.psi.search.scope.ProjectFilesScope">
+          <expand>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="lang" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="lang" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="es" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="views" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="views" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="public" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="resources" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="views" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="public" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+              <item name="search" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="routes" type="9f88c78c:ScopeViewTreeModel$FileNode" />
+            </path>
+            <path>
+              <item name="plataforma" type="3d21c010:ScopeViewTreeModel$ProjectNode" />
+              <item name="$PROJECT_DIR$" type="442cc68d:ScopeViewTreeModel$RootNode" />
+              <item name="storage" type="9f88c78c:ScopeViewTreeModel$FileNode" />
             </path>
             <path>
               <item name="plataforma" type="b2602c69:ProjectViewProjectNode" />
@@ -536,7 +787,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="editor.config.ad.shown" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../administrator" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -565,7 +816,7 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="7c18301f-4306-474f-add0-ebbfbab31a5d" name="Default Changelist" comment="" />
+      <changelist id="b5d7d93c-f5ef-42ef-b7eb-fd30133d7b0e" name="Default Changelist" comment="" />
       <created>1561497350320</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
@@ -598,13 +849,29 @@
       <workItem from="1563466796715" duration="14080000" />
       <workItem from="1563539221982" duration="2578000" />
       <workItem from="1563554721882" duration="4142000" />
+<<<<<<< HEAD
       <workItem from="1563801203217" duration="6220000" />
+<<<<<<< HEAD
       <workItem from="1563818661561" duration="23551000" />
+=======
+      <workItem from="1563818661561" duration="23982000" />
+=======
+      <workItem from="1563895860402" duration="7984000" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
+<<<<<<< HEAD
     <option name="totallyTimeSpent" value="307723000" />
+=======
+<<<<<<< HEAD
+    <option name="totallyTimeSpent" value="308154000" />
+=======
+    <option name="totallyTimeSpent" value="278347000" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -616,6 +883,7 @@
     </todo-panel>
   </component>
   <component name="ToolWindowManager">
+<<<<<<< HEAD
     <frame x="0" y="23" width="1920" height="1057" extended-state="6" />
     <editor active="true" />
     <layout>
@@ -625,8 +893,27 @@
       <window_info id="npm" order="3" side_tool="true" />
       <window_info id="Favorites" order="4" side_tool="true" />
       <window_info id="DB Browser" order="5" />
+=======
+    <frame x="67" y="25" width="1853" height="1055" extended-state="6" />
+    <editor active="true" />
+    <layout>
+<<<<<<< HEAD
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.73070323" visible="true" weight="0.28487754" />
+      <window_info id="Structure" order="1" sideWeight="0.26929674" side_tool="true" visible="true" weight="0.28487754" />
+      <window_info id="Gulp" order="2" side_tool="true" />
+      <window_info id="npm" order="3" side_tool="true" />
+      <window_info id="Favorites" order="4" side_tool="true" />
+      <window_info id="DB Browser" order="5" />
+=======
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.257886" />
+      <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
+      <window_info id="Gulp" order="2" side_tool="true" />
+      <window_info id="npm" order="3" side_tool="true" />
+      <window_info id="Favorites" order="4" side_tool="true" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
       <window_info anchor="bottom" id="Message" order="0" />
-      <window_info anchor="bottom" id="Find" order="1" weight="0.4394099" />
+      <window_info anchor="bottom" id="Find" order="1" weight="0.43969297" />
       <window_info anchor="bottom" id="Run" order="2" weight="0.32894737" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.4" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
@@ -636,9 +923,16 @@
       <window_info anchor="bottom" id="Version Control" order="8" weight="0.32785088" />
       <window_info anchor="bottom" id="Database Changes" order="9" />
       <window_info anchor="bottom" id="Event Log" order="10" side_tool="true" weight="0.3234649" />
+<<<<<<< HEAD
       <window_info active="true" anchor="bottom" id="Terminal" order="11" visible="true" weight="0.3856691" />
       <window_info anchor="bottom" id="Tail" order="12" />
       <window_info anchor="bottom" id="DB Execution Console" order="13" />
+<<<<<<< HEAD
+=======
+=======
+      <window_info anchor="bottom" id="Terminal" order="11" weight="0.38672286" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
       <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
       <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
@@ -667,6 +961,145 @@
     </option>
   </component>
   <component name="editorHistoryManager">
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacepurchaseactions.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="168">
+          <caret line="49" column="30" lean-forward="true" selection-start-line="49" selection-start-column="30" selection-end-line="49" selection-end-column="30" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/DiscusionController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="336">
+          <caret line="33" column="52" selection-start-line="33" selection-start-column="52" selection-end-line="33" selection-end-column="52" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/discussion/discussionparticipantsitem.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="294">
+          <caret line="14" column="62" selection-start-line="14" selection-start-column="35" selection-end-line="14" selection-end-column="62" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Models/core/Discusion.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="353">
+          <caret line="429" lean-forward="true" selection-start-line="429" selection-end-line="429" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/ParticipanteDiscusionController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="315">
+          <caret line="32" column="57" lean-forward="true" selection-start-line="32" selection-start-column="48" selection-end-line="32" selection-end-column="63" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/collections/discussionparticipants.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="315">
+          <caret line="15" column="75" selection-start-line="15" selection-start-column="62" selection-end-line="15" selection-end-column="75" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/discussion/discussion.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="272">
+          <caret line="41" column="66" selection-start-line="41" selection-start-column="66" selection-end-line="41" selection-end-column="66" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/discussion/discussionlist.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="378">
+          <caret line="98" column="61" selection-start-line="98" selection-start-column="61" selection-end-line="98" selection-end-column="61" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/collections/discussions.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="147">
+          <caret line="10" selection-start-line="10" selection-end-line="10" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/discussion/discussionparticipantslist.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="566">
+          <caret line="128" column="80" selection-start-line="128" selection-start-column="80" selection-end-line="128" selection-end-column="80" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/lang/es/tuproyecto.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="3780">
+          <caret line="180" column="20" selection-start-line="180" selection-start-column="13" selection-end-line="180" selection-end-column="20" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacebase.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="7644">
+          <caret line="364" column="49" selection-start-line="364" selection-start-column="49" selection-end-line="364" selection-end-column="49" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/mybuylist.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1680">
+          <caret line="80" column="39" selection-start-line="80" selection-start-column="39" selection-end-line="80" selection-end-column="39" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/mybuyitem.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="777">
+          <caret line="37" column="55" selection-start-line="37" selection-start-column="55" selection-end-line="37" selection-end-column="55" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/form/createsaleagreement.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2226">
+          <caret line="106" column="52" selection-start-line="106" selection-start-column="52" selection-end-line="106" selection-end-column="52" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/models/marketplace.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="966">
+          <caret line="46" column="28" selection-start-line="46" selection-start-column="13" selection-end-line="46" selection-end-column="28" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/emails/marketplace/confirmdeliverable.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="84">
+          <caret line="4" column="99" selection-start-line="4" selection-start-column="91" selection-end-line="4" selection-end-column="99" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/emails/marketplace/refusedeliverable.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="147">
+          <caret line="7" column="39" lean-forward="true" selection-start-line="7" selection-start-column="39" selection-end-line="7" selection-end-column="39" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Models/core/AsignacionMarketplace.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="408">
+          <caret line="25" column="61" selection-start-line="25" selection-start-column="25" selection-end-line="25" selection-end-column="61" />
+        </state>
+      </provider>
+    </entry>
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
     <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacedetail.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="1995">
@@ -775,30 +1208,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1197">
-          <caret line="66" column="25" selection-start-line="66" selection-start-column="16" selection-end-line="66" selection-end-column="25" />
-          <folding>
-            <element signature="e#40#62#0#PHP" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Models/core/AcuerdoCompra.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="679">
           <caret line="110" column="5" selection-start-line="110" selection-start-column="5" selection-end-line="110" selection-end-column="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoEntregableAcuerdoController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="899">
-          <caret line="84" column="89" selection-start-line="84" selection-start-column="89" selection-end-line="84" selection-end-column="89" />
-          <folding>
-            <element signature="e#40#62#0#PHP" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -809,71 +1222,34 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Custom/Dinamiza.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-3427">
-          <caret line="96" column="27" selection-start-line="96" selection-start-column="27" selection-end-line="96" selection-end-column="27" />
-          <folding>
-            <element signature="e#26#52#0#PHP" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/survey/survey.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="201">
-          <caret line="11" column="18" selection-start-line="11" selection-start-column="8" selection-end-line="11" selection-end-column="18" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="283">
-          <caret line="1254" column="39" selection-start-line="1254" selection-start-column="28" selection-end-line="1254" selection-end-column="39" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/models/survey.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="294">
-          <caret line="14" column="61" selection-start-line="14" selection-start-column="53" selection-end-line="14" selection-end-column="61" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/routes/web.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="272">
-          <caret line="420" column="35" selection-start-line="420" selection-start-column="27" selection-end-line="420" selection-end-column="35" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoAcuerdoController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-884">
-          <caret line="32" column="76" selection-start-line="32" selection-start-column="76" selection-end-line="32" selection-end-column="76" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="336">
-          <caret line="168" column="37" selection-start-line="168" selection-start-column="37" selection-end-line="168" selection-end-column="37" />
-          <folding>
-            <element signature="e#40#60#0#PHP" expanded="true" />
-          </folding>
+        <state relative-caret-position="125">
+          <caret line="84" column="46" selection-start-line="84" selection-start-column="46" selection-end-line="84" selection-end-column="46" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Models/core/Encuesta.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="482">
+          <caret line="127" column="5" selection-start-line="127" selection-start-column="5" selection-end-line="127" selection-end-column="5" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/CompraController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="296">
-          <caret line="399" selection-start-line="399" selection-end-line="418" selection-end-column="60" />
+        <state relative-caret-position="149">
+          <caret line="392" column="64" lean-forward="true" selection-start-line="392" selection-start-column="64" selection-end-line="392" selection-end-column="64" />
           <folding>
             <element signature="e#40#58#0#PHP" expanded="true" />
           </folding>
         </state>
       </provider>
     </entry>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> master
     <entry file="file://$PROJECT_DIR$/public/build/rev-manifest.json">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="273">
@@ -898,54 +1274,86 @@
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/public/marketplace/main.blade.php">
+=======
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/survey/survey.js">
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="228">
-          <caret line="2057" selection-start-line="2057" selection-end-line="2057" />
+        <state relative-caret-position="201">
+          <caret line="11" column="18" selection-start-line="11" selection-start-column="8" selection-end-line="11" selection-end-column="18" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacepurchasegeneralevaluation.js">
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/models/survey.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="294">
-          <caret line="14" column="35" selection-start-line="14" selection-start-column="35" selection-end-line="14" selection-end-column="78" />
+          <caret line="14" column="61" selection-start-line="14" selection-start-column="53" selection-end-line="14" selection-end-column="61" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Middleware/EncuestaGeneral.php">
+    <entry file="file://$PROJECT_DIR$/app/Custom/Dinamiza.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="84">
-          <caret line="51" selection-start-line="51" selection-end-line="51" />
+        <state relative-caret-position="1806">
+          <caret line="96" column="27" selection-start-line="96" selection-start-column="27" selection-end-line="96" selection-end-column="27" />
           <folding>
-            <element signature="e#39#51#0#PHP" expanded="true" />
+            <element signature="e#26#52#0#PHP" expanded="true" />
           </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Models/core/Encuesta.php">
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoAcuerdoController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="210">
-          <caret line="349" selection-start-line="349" selection-end-line="349" />
-          <folding>
-            <element signature="e#23#62#0#PHP" expanded="true" />
-          </folding>
+        <state relative-caret-position="567">
+          <caret line="32" column="76" selection-start-line="32" selection-start-column="76" selection-end-line="32" selection-end-column="76" />
         </state>
       </provider>
     </entry>
+<<<<<<< HEAD
     <entry file="file://$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" />
     <entry file="file://$PROJECT_DIR$/resources/assets/js/views/menufilter.js">
+=======
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AdjuntoEntregableAcuerdoController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="3213">
-          <caret line="153" column="18" selection-start-line="153" selection-start-column="8" selection-end-line="153" selection-end-column="18" />
+        <state relative-caret-position="1554">
+          <caret line="84" column="89" selection-start-line="84" selection-start-column="89" selection-end-line="84" selection-end-column="89" />
+          <folding>
+            <element signature="e#40#62#0#PHP" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/core/call/apply/templates.blade.php">
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/storage/framework/views/7fda525ca67bec75097a2b0d23af36db94fdeb47.php" />
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/menufilter.js">
+=======
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/routers/routes.js">
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="345">
-          <caret line="25" column="29" selection-start-line="25" selection-start-column="29" selection-end-line="25" selection-end-column="29" />
+        <state relative-caret-position="491">
+          <caret line="1024" column="61" selection-start-line="1024" selection-start-column="61" selection-end-line="1024" selection-end-column="61" />
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/routes/web.php">
+>>>>>>> master
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="281">
+          <caret line="332" column="61" selection-start-line="332" selection-start-column="35" selection-end-line="332" selection-end-column="61" />
+        </state>
+      </provider>
+    </entry>
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/storage/framework/views/30c2c469ea6273ff37b5bab96317227704390a4e.php" />
+    <entry file="file://$PROJECT_DIR$/resources/views/core/call/call.blade.php">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/lang/es/tuproyecto.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="277">
+          <caret line="60" column="31" selection-start-line="60" selection-start-column="31" selection-end-line="60" selection-end-column="31" />
+        </state>
+      </provider>
+    </entry>
+<<<<<<< HEAD
     <entry file="file://$PROJECT_DIR$/storage/framework/views/30c2c469ea6273ff37b5bab96317227704390a4e.php" />
     <entry file="file://$PROJECT_DIR$/resources/views/core/call/call.blade.php">
       <provider selected="true" editor-type-id="text-editor" />
@@ -996,6 +1404,39 @@
           <caret line="43" column="66" selection-start-line="43" selection-start-column="66" selection-end-line="43" selection-end-column="66" />
           <folding>
             <element signature="e#40#68#0#PHP" expanded="true" />
+=======
+    <entry file="file://$PROJECT_DIR$/resources/lang/es/dinamiza.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="294">
+          <caret line="14" column="31" selection-start-line="14" selection-start-column="31" selection-end-line="14" selection-end-column="31" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/core/call/main.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="188">
+          <caret line="210" column="92" selection-start-line="210" selection-start-column="88" selection-end-line="210" selection-end-column="92" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/config/app.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1718">
+          <caret line="181" column="10" selection-start-line="181" selection-start-column="10" selection-end-line="181" selection-end-column="10" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/storage/logs/laravel.log">
+      <provider selected="true" editor-type-id="LogFileEditorProvider">
+        <state relative-caret-position="-153" />
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SearchController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="903">
+          <caret line="43" column="66" selection-start-line="43" selection-start-column="66" selection-end-line="43" selection-end-column="66" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
           </folding>
         </state>
       </provider>
@@ -1018,13 +1459,82 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="4494">
           <caret line="253" column="21" selection-start-line="253" selection-start-column="17" selection-end-line="253" selection-end-column="21" />
+=======
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/models/evaluationpurchase.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="231">
+          <caret line="11" column="5" selection-start-line="11" selection-start-column="5" selection-end-line="11" selection-end-column="5" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/public/search/search.blade.php">
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/EvaluacionCompraController.php">
       <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="746">
+          <caret line="110" column="104" selection-start-line="110" selection-start-column="104" selection-end-line="110" selection-end-column="104" />
+          <folding>
+            <element signature="e#40#62#0#PHP" expanded="true" />
+>>>>>>> master
+          </folding>
+        </state>
+      </provider>
+    </entry>
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/app/Models/core/Entidad.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="332">
+          <caret line="106" column="5" selection-start-line="106" selection-start-column="5" selection-end-line="106" selection-end-column="5" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/public/search/main.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="134">
+          <caret line="27" column="21" selection-start-line="27" selection-start-column="21" selection-end-line="27" selection-end-column="21" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Classes/TuProyecto.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="4494">
+          <caret line="253" column="21" selection-start-line="253" selection-start-column="17" selection-end-line="253" selection-end-column="21" />
+=======
+    <entry file="file://$PROJECT_DIR$/resources/views/public/marketplace/main.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="36792">
+          <caret line="1782" column="93" selection-start-line="1782" selection-start-column="93" selection-end-line="1782" selection-end-column="93" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/public/marketplace/marketplace.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="21">
+          <caret line="6" column="33" selection-start-line="6" selection-start-column="33" selection-end-line="6" selection-end-column="33" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/assets/js/views/marketplace/marketplacepurchaseevaluation.js">
+      <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="318">
           <caret line="89" column="68" selection-start-line="89" selection-start-column="68" selection-end-line="89" selection-end-column="68" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="1608">
+          <caret line="89" column="68" selection-start-line="89" selection-start-column="68" selection-end-line="89" selection-end-column="68" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Console/Commands/Algolia.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="3171">
+          <caret line="153" column="12" selection-start-line="153" selection-start-column="12" selection-end-line="153" selection-end-column="12" />
+=======
+        <state relative-caret-position="302">
+          <caret line="125" column="40" selection-start-line="125" selection-start-column="17" selection-end-line="125" selection-end-column="40" />
+>>>>>>> f2ee0de0fd5b241ef4766296aab20a2cfc285890
+>>>>>>> master
         </state>
       </provider>
     </entry>

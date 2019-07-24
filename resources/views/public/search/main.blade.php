@@ -22,21 +22,22 @@
 					<input type="checkbox" name="type" id="type-forums" value="forum" class="check-filter with-gap" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-forums" class="text-sm">{{ Lang::choice('forum.forum', 0) }} <span class="gray-lighter">(0)</span></label>
 				</li>--}}
+
 				<li>
 					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-programs" class="text-sm">{{ transtp('programs.title') }} {{--<span class="gray-lighter">(0)</span>--}}</label>
+					<label for="type-programs" class="text-sm">{{ transtp('programs.title') }} <span class="gray-lighter">({{ $answer['facets']['type']['program'] ?? 0 }})</span></label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-events" class="text-sm">{{ Lang::choice('event.event', 0) }} {{--<span class="gray-lighter">(0)</span>--}}</label>
+					<label for="type-events" class="text-sm">{{ Lang::choice('event.event', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['event'] ?? 0 }})</span></label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-products" class="text-sm">{{ transtp('search.typeProducts') }} {{--<span class="gray-lighter">(0)</span>--}}</label>
+					<label for="type-products" class="text-sm">{{ transtp('search.typeProducts') }} <span class="gray-lighter">({{ $answer['facets']['type']['product'] ?? 0 }})</span></label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-mentors" class="text-sm">{{ Lang::choice('mentoring.mentor', 0) }} {{--<span class="gray-lighter">(0)</span>--}}</label>
+					<label for="type-mentors" class="text-sm">{{ Lang::choice('mentoring.mentor', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['mentor'] ?? 0 }})</span></label>
 				</li>
 				<li id="filtro-etapa">
 				</li>

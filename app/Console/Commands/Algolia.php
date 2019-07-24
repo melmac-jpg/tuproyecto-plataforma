@@ -42,10 +42,10 @@ class Algolia extends Command
      /*  	$this->indexBlog();
        	$this->indexForum();
        	$this->indexCourse();*/
-		//$this->indexProduct();
+		$this->indexProduct();
 //		$this->indexEvent();
 //		$this->indexMentor();
-		$this->indexProgram();
+		//$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
     }
