@@ -95,7 +95,7 @@
 													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-ms bold-text">Convocatoria <span class="success-text">abierta</span></label>
+													<label class="label single dark-text text-ms bold-text"><?php echo e(transtp('programs.program')); ?> <span class="success-text">abierto</span></label>
 													
 												</li>
 											<% }else{ %>
