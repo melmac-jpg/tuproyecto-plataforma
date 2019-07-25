@@ -57827,6 +57827,9 @@ app || (app = {});
                 model: this.eventModel
             });
             this.eventModel.fetch();
+
+
+            console.log(this.eventModel);
         },
 
         /**

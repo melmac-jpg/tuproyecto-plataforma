@@ -116,7 +116,13 @@
 									<span>, <%- window.moment(fecha_fin_evento).format("dddd DD [<?php echo e(Lang::get('app.of')); ?>] MMMM [<?php echo e(Lang::get('app.of')); ?>] YYYY") %></span>
 								<% } %>
 								<span class="vertical-separator">·</span>
-								<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> <?php echo e(Lang::get('app.to')); ?> <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% if(hora_inicio_evento && !hora_fin_evento) { %>
+									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %></span>
+								<% } else if (!hora_inicio_evento && hora_fin_evento) { %>
+									<span><%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% } else { %>
+									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> <?php echo e(Lang::get('app.to')); ?> <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% } %>
 							</li>
 						</ul>
 
@@ -233,9 +239,15 @@
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
 										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
-										<span class="selection-text text-sm gray-base-text">
-											<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
-										</span>
+										<% if(url_evento_organizador) { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-left text-sm" value="<%- url_evento_organizador %>">
+											</span>
+										<% } else { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+											</span>
+										<% } %>
 									</div>
 								</div>
 							</div>
