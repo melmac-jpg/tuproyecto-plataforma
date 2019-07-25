@@ -290,12 +290,15 @@ return [
     'text_security' => [
 		'email' => ''
     ],
-    
+
+	// Eventos
     'event' => [
         'button' => [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
-        ]
+        ],
+		'closed' => 'Evento Cerrado'
+
     ],
 
 	'calls' => [

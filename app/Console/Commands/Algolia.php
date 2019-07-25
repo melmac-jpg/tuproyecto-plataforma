@@ -42,10 +42,10 @@ class Algolia extends Command
      /*  	$this->indexBlog();
        	$this->indexForum();
        	$this->indexCourse();*/
-		$this->indexProduct();
+//		$this->indexProduct();
 //		$this->indexEvent();
 //		$this->indexMentor();
-		//$this->indexProgram();
+		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
     }
@@ -133,18 +133,31 @@ class Algolia extends Command
 			DB::raw('producto.nombre_producto as title'),
 			DB::raw('producto.imagen_producto as image'),
 			DB::raw('producto.resumen_producto as description'),
+			DB::raw('producto.precio_producto as precio'),
+			DB::raw('upper( concat( trim(ue.nombre_usuario), \' \', trim(persona.primer_apellido_persona) ) )  as entity_name'),
+			DB::raw('ue.codigo_usuario as entity'),
 			DB::raw('producto.url_producto as url'),
-			DB::raw('categoria_producto.url_categoria_producto as url_category'),
 			DB::raw('producto.contador_like as likes'),
 			DB::raw('producto.contador_comentario as comments'),
 			DB::raw("(SELECT string_agg(pdi.codigo_institucion::text, ',') FROM core.producto as pdi
 				WHERE pdi.codigo_producto = producto.codigo_producto AND pdi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
+			DB::raw("(SELECT string_agg(cat.nombre_categoria_producto, ',') FROM core.categoria_producto as cat
+            	JOIN core.categoria_producto_insti ON  cat.codigo_categoria_producto = categoria_producto_insti.codigo_categoria_producto 
+				WHERE  categoria_producto_insti.codigo_categoria_prod_insti = producto.codigo_categoria_prod_insti
+            	AND categoria_producto_insti.codigo_estado = 8) as categorias"),
+			DB::raw("(SELECT string_agg(cat.codigo_categoria_producto::TEXT, ',') FROM core.categoria_producto as cat
+            	JOIN core.categoria_producto_insti ON  cat.codigo_categoria_producto = categoria_producto_insti.codigo_categoria_producto 
+				WHERE  categoria_producto_insti.codigo_categoria_prod_insti = producto.codigo_categoria_prod_insti
+            	AND categoria_producto_insti.codigo_estado = 8) as idcategorias"),
 			DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.producto_tag as tp join core.tag as t ON tp.codigo_tag = t.codigo_tag
 				WHERE tp.codigo_producto = producto.codigo_producto AND tp.codigo_estado = ". Estado::getState('active'). ") as tags")
 		);
 		$query->join('core.categoria_producto_insti', 'producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti');
-		$query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
+		$query->leftjoin('seguridad.usuario as ue', 'ue.codigo_usuario', '=', 'producto.seg_codigo_usuario');
+		$query->leftjoin('core.persona', 'persona.codigo_usuario', '=', 'ue.codigo_usuario');
 		$query->where('producto.codigo_estado', Estado::getState('active'));
+		$query->where('categoria_producto_insti.codigo_estado', Estado::getState('active'));
+		$query->where('categoria_producto_insti.codigo_estado', Estado::getState('active'));
 		$query->whereIn('producto.sync_algolia', [1,3]);
 		$products = $query->get();
 
@@ -161,24 +174,54 @@ class Algolia extends Command
 		$query = Evento::query();
 		$query->select('evento.sync_algolia', DB::raw('evento.codigo_evento as id'),
 			DB::raw('evento.nombre_evento as title'), DB::raw('evento.imagen_evento as image'),
+			DB::raw('evento.fecha_fin_evento as deadline'),
+			DB::raw("initcap( concat( trim(ciudad.nombre_ciudad), ', ', trim(ciudad.distrito_ciudad) ) ) as location"),
 			DB::raw('evento.resumen_evento as description'), DB::raw('evento.url_evento as url'),
 			DB::raw('tipo_evento.url_tipo_evento as url_category'),
 			DB::raw('evento_institucion.contador_like as likes'),
 			DB::raw('evento_institucion.contador_comentario as comments'),
+			DB::raw("(SELECT pa.codigo_patrocinador FROM aprende.patrocinador as pa
+					JOIN core.organizador_evento  ON organizador_evento.codigo_patrocinador = pa.codigo_patrocinador
+            		WHERE organizador_evento.codigo_evento = evento.codigo_evento 
+            		AND organizador_evento.codigo_estado = ".Estado::getState('active') . " 
+            		LIMIT 1) as entity"),
+			DB::raw("(SELECT upper(trim(pa.nombre_patrocinador)) FROM aprende.patrocinador as pa
+					JOIN core.organizador_evento  ON organizador_evento.codigo_patrocinador = pa.codigo_patrocinador
+            		WHERE organizador_evento.codigo_evento = evento.codigo_evento 
+            		AND organizador_evento.codigo_estado = ".Estado::getState('active') . " 
+            		LIMIT 1) as entity_name"),
 			DB::raw("(SELECT string_agg(evi.codigo_institucion::text, ',') FROM core.evento_institucion as evi
             	WHERE evi.codigo_evento = evento.codigo_evento AND evi.codigo_estado = ".Estado::getState('active') . ") as instituciones"),
+			DB::raw("(SELECT string_agg(ec.nombre_etapa_contenido, ',') FROM core.etapa_contenido as ec
+            	JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = ec.codigo_etapa_contenido
+            	WHERE  etapa_cont_event.codigo_evento = evento.codigo_evento
+            	AND etapa_cont_event.codigo_estado = 8) as etapas"),
+			DB::raw("(SELECT string_agg(ec.codigo_etapa_contenido::TEXT, ',') FROM core.etapa_contenido as ec
+            	JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = ec.codigo_etapa_contenido
+            	WHERE  etapa_cont_event.codigo_evento = evento.codigo_evento
+            	AND etapa_cont_event.codigo_estado = 8) as idetapas"),
+			DB::raw("(SELECT string_agg(cc.nombre_categoria_contenido, ',') FROM core.categoria_contenido as cc
+            	JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido  = cc.codigo_categoria_contenido
+            	WHERE  cat_conten_evento.codigo_evento = evento.codigo_evento) as categorias"),
+			DB::raw("(SELECT string_agg(cc.codigo_categoria_contenido::TEXT, ',') FROM core.categoria_contenido as cc
+            	JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = cc.codigo_categoria_contenido
+            	WHERE  cat_conten_evento.codigo_evento = evento.codigo_evento) as idcategorias"),
 			DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.tag_evento as te join core.tag as t ON te.codigo_tag = t.codigo_tag
                 WHERE te.codigo_evento = evento.codigo_evento)  as tags")
 		);
 		$query->join('core.evento_institucion', 'evento_institucion.codigo_evento', '=', 'evento.codigo_evento');
 		$query->join('core.tipo_evento_calendario', 'tipo_evento_calendario.codigo_tipo_evento_calendario' , '=','evento_institucion.codigo_tipo_evento_calendario' );
 		$query->join('core.tipo_evento', 'tipo_evento.codigo_tipo_evento', '=', 'tipo_evento_calendario.codigo_tipo_evento');
+		$query->leftJoin('core.ciudad', 'ciudad.codigo_ciudad', '=', 'evento.codigo_ciudad');
 		$query->where('evento.codigo_estado', Estado::getState('active'));
 		$query->where('evento_institucion.codigo_estado', Estado::getState('active'));
+		$query->where('evento_institucion.codigo_institucion',69);
 		$query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('evento.sync_algolia', [1,3]);
 		$events = $query->get();
+
 		if($events->count()) {
+
 			$this->sycn('event', 'event.event', $events);
 			// Update state sync algolia
 			Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
@@ -193,7 +236,8 @@ class Algolia extends Command
 			DB::raw('usuario.codigo_usuario as id'),
 			DB::raw("initcap( concat( trim(usuario.nombre_usuario), ' ', trim(persona.primer_apellido_persona) ) ) as title"),
 			DB::raw('usuario.imagen_usuario as image'),
-			DB::raw('especialidad.url_especialidad as url_category'),
+			DB::raw('especialidad.codigo_especialidad as especialidad'),
+			DB::raw('initcap(especialidad.nombre_especialidad) as nombre_especialidad'),
 			DB::raw('usuario.biografia_usuario as description'),
 			DB::raw('usuario.nickname_usuario as url'),
 			DB::raw('etapa_mentoria.codigo_etapa_proyecto as stage'),
@@ -220,7 +264,11 @@ class Algolia extends Command
 		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 		$query->whereIn('usuario.sync_algolia', [1,3]);
 		$mentors = $query->get();
+
+
 		if($mentors->count()) {
+
+			//Log::debug(['query'=>$mentors]);
 			$this->sycn('mentor', 'mentoring.mentor', $mentors);
 			// Update state sync algolia
 			Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
@@ -302,8 +350,12 @@ class Algolia extends Command
                         'participants' => $post->participants ?? 0,
                         'stage' => $post->stage ?? '',
 						'deadline' => $post->deadline ?? '',
+					   	'location' => $post->location ?? '',
 						'entity'=>$post->entity ?? '',
 						'entity_name'=>$post->entity_name ?? '',
+					   	'speciality'=>$post->especialidad ?? '',
+					   	'speciality_name'=>$post->nombre_especialidad ?? '',
+						'precio'=>$post->precio ?? '',
 						'category_program' =>$post->category_program ?? '',
                         'lang' => $lang,
                         '_stages' => $post->etapas ?? '' ,
@@ -314,7 +366,8 @@ class Algolia extends Command
                         '_tags' => ($post->tags ? explode(',', $post->tags) : [])
                     ]);
                 break;
-                
+
+
                 // 3 - Eliminar indice
                 case '3':
                     $this->index->deleteObject($objectID);

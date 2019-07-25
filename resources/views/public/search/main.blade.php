@@ -8,7 +8,7 @@
 
 				<li>
 					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-all" class="text-sm">{{ Lang::choice('app.all', 0) }}{{-- <span class="gray-lighter">(0)</span>--}}</label>
+					<label for="type-all" class="text-sm">{{ Lang::choice('app.all', 0) }} <span class="gray-lighter">({{$answer['total_count'] ?? 0 }})</span></label>
 				</li>
 				{{--<li>
 					<input type="checkbox" name="type" id="type-courses" value="course" class="check-filter with-gap" <%- type == 'course' ? 'checked' : '' %> onChange="this.form.submit()">
@@ -31,14 +31,14 @@
 					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-events" class="text-sm">{{ Lang::choice('event.event', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['event'] ?? 0 }})</span></label>
 				</li>
-				<li>
+				{{--<li>
 					<input type="radio" name="type" id="type-products" value="product" class="check-filter with-gap" <%- type == 'product' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-products" class="text-sm">{{ transtp('search.typeProducts') }} <span class="gray-lighter">({{ $answer['facets']['type']['product'] ?? 0 }})</span></label>
-				</li>
-				<li>
+				</li>--}}
+				{{--<li>
 					<input type="radio" name="type" id="type-mentors" value="mentor" class="check-filter with-gap" <%- type == 'mentor' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-mentors" class="text-sm">{{ Lang::choice('mentoring.mentor', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['mentor'] ?? 0 }})</span></label>
-				</li>
+				</li>--}}
 				<li id="filtro-etapa">
 				</li>
 				<li id="filtro-categoria">
