@@ -34,13 +34,13 @@
                                         <p class="slick-title-2 sub-title black-text">Votaciones abiertas desde el <br><span>22 de julio</span> hasta el <span>23 de agosto</span></h2>
                                     </div>
                                     
-                                    <a class="button reset-case large button-inst-secondary">Vota aquí</a>
+                                    <a class="button reset-case large button-inst-secondary" href="/proyecto?program=203">Vota aquí</a>
 							    </div>
 						    </div>
                         </div>
 					</div>
 				</div>
-				{{-- <div class="wrap-img-slider">
+				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
@@ -65,7 +65,7 @@
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
-				</div> --}}
+				</div>
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}
