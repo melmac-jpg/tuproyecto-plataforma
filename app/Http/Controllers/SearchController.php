@@ -29,6 +29,7 @@ class SearchController extends Controller
     {
         $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
         $index = $client->initIndex("content");
+
         $numericFilters = [ '_institutions='.RegistroSesion::getInstitution() ];
 		if( $request->has('stage') && !empty($request->stage) ){
 			array_push($numericFilters, "_stagesid=$request->stage");
@@ -45,10 +46,19 @@ class SearchController extends Controller
 			array_push($numericFilters, "entity=$request->entity");
 		}
 
+		if( $request->has('page') && !empty($request->page) ){
+			$page = (int) $request->page;
+		}
+
+
         $response = $index->search(($request->has('search') ? $request->search : ''), [
             'numericFilters' => $numericFilters,
-            'facetFilters' =>$facetFilters
+            'facetFilters' =>$facetFilters,
+			'page' => $page ?? 0,
+			'distinct' => 6,
+			'facets' => ['type']
         ]);
+
 
 		$answer = [];
 		foreach ($response['hits'] as $hit){
@@ -59,12 +69,22 @@ class SearchController extends Controller
 
 			}
 
-			$answer[(string) $hit['type']][] =  $hit;
-
+				$answer[(string) $hit['type']][] =  $hit;
 
 		}
 
-		$answer['total_count'] = count($response['hits']);
+		$answer['total_count'] = $response['nbHits'];
+		$answer['facets'] = $response['facets'];
+
+		// Add the count of facets to obtain the number of total results
+		$total = 0;
+		if(isset($response['facets']['type']) && is_array($response['facets']['type']) && !empty($response['facets']['type']))
+		foreach ( $response['facets']['type'] as $facet => $value){
+			$total += (int) $value;
+		}
+
+		if($total > 0)
+			$answer['total_count'] = $total;
 
 		return view('public.search.main', [ 'answer' =>  $answer ]);
 	}

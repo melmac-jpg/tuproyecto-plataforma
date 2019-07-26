@@ -101,7 +101,6 @@ class Entidad extends BaseModel {
 			$query->orderby('usuario.nombre_usuario','asc');
 			$query->groupBy('usuario.codigo_usuario');
 			$return =  $query->get();
-			Log::debug(['entidades'=>$return]);
 			return $return;
 		});
 	}

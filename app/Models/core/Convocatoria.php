@@ -98,10 +98,19 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple',
+		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria.codigo_convocatoria',
 			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario',
 			'organizador.nombre_usuario as nombre_organizador', 'organizador.imagen_usuario as imagen_organizador',
-			'organizador.nickname_usuario as url_organizador'
+			'organizador.nickname_usuario as url_organizador',
+			DB::raw("( SELECT string_agg(categoria_proceso.nombre_categoria_proceso::text, ',') as categorias
+			 FROM core.categoria_proceso
+			 LEFT JOIN core.categoria_proceso_insti ON categoria_proceso_insti.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
+		     LEFT JOIN core.convocatoria_categoria ON convocatoria_categoria.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
+		     WHERE categoria_proceso_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria)"),
+			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') as etapas
+			 FROM core.etapa_proyecto
+			 LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
+		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria)")
 		);
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
@@ -223,6 +232,8 @@ class Convocatoria extends Model {
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
 		$object->url_encuesta = $call->url_encuesta;
+		$object->categorias = $call->categorias ? $call->categorias : null;
+		$object->etapas = $call->etapas ? $call->etapas : null;
 
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
