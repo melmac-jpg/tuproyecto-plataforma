@@ -108,7 +108,10 @@
 												</li>
 											<% } %>
 										</ul>
-
+										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
+										<br>
+										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
+										<br><br>
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
 												<li class="has-image">

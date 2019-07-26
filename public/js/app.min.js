@@ -4493,6 +4493,8 @@ app || (app = {});
             'fecha_cierre_convocatoria': '',
             'fases' : [],
             'documentos' : [],
+            'categorias' : [],
+            'etapas': [],
             'registered': false,
             'registered_entity': false,
             'opened': false,
@@ -23795,6 +23797,9 @@ app || (app = {});
 		*/
 		render: function() {
 			var attributes = this.model.toJSON();
+
+			console.log(attributes);
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -57200,7 +57205,7 @@ app || (app = {});
             }
 
             this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
-           this.callModel.fetch();
+            this.callModel.fetch();
 
         },
 

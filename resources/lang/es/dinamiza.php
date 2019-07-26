@@ -20,8 +20,8 @@ return [
     
     'event' => [
         'button' => [
-            'participate' => 'Asistir',
-            'stopparticipating' => 'Dejar de asistir'
+            'participate' => 'Me interesa',
+            'stopparticipating' => 'Ya no me interesa'
         ]
     ],
 
