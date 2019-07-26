@@ -133,7 +133,7 @@
 								<% } %>
 							</li>
 						</ul>
-
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
 						<div class="bottom-item-list">
 							<ul class="card-user-entry inline-list-grid align-center no-spacing">
 								<li class="has-image">
