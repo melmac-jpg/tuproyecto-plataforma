@@ -217,7 +217,7 @@
 								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 							</div>
 						</div>
-
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
 						<div class="row">
 							<div class="mobile-12 tablet-9 columns">
 								<div class="event-owner">

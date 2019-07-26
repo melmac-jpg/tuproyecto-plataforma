@@ -324,6 +324,7 @@ class Evento extends Model {
 		$object->hora_fin_evento = $event->hora_fin_evento;
 		$object->imagen_evento = $event->imagen_evento;
 		$object->resumen_evento = $event->resumen_evento;
+		$object->pago_evento = $event->pago_evento;
 		$object->nombre_usuario = isset($event->nombre_usuario) ? $event->nombre_usuario : '';
 		$object->nickname_usuario = isset($event->nickname_usuario) ? $event->nickname_usuario : '';
 		$object->imagen_usuario = isset($event->imagen_usuario) ? $event->imagen_usuario : '';
