@@ -4360,6 +4360,7 @@ app || (app = {});
 			'nombre_privacidad_contenido': '',
 			'icono_privacidad_contenido':'',
 			'nombre_categoria_proyecto': '',
+            'stages': '',
 			'institution': 0,
 			'nickname_founder': '',
 			'codigo_founder': 0,
@@ -18109,6 +18110,7 @@ app || (app = {});
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
+        templateStages: _.template( ($('#info-stages-project-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
 		events: {

@@ -433,6 +433,7 @@ class Entidad extends BaseModel {
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');
+		$object->stages =   $entity->stages ?? 'prueba1, prueba2' ;
 		$object->creator =  Auth::check() && Auth::user()->codigo_usuario == $entity->seg_codigo_usuario ? true : false;
 		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
 

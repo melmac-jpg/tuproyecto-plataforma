@@ -54,6 +54,7 @@ app || (app = {});
 			'nombre_privacidad_contenido': '',
 			'icono_privacidad_contenido':'',
 			'nombre_categoria_proyecto': '',
+            'stages': '',
 			'institution': 0,
 			'nickname_founder': '',
 			'codigo_founder': 0,

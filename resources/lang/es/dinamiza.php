@@ -17,16 +17,35 @@ return [
 		'closedmessage'=>'Este programa se encuentra cerrado.',
 		'notallowedmessage'=>'No puedes participar en este programa'
     ],
-    
-    'event' => [
-        'button' => [
-            'participate' => 'Asistir',
-            'stopparticipating' => 'Dejar de asistir'
-        ]
-    ],
 
-	'search' => [
-		'typeProducts' => 'Servicios'
-	],
+	// Entidades
+	'entities' => [
+		'entity' => 'Entidad',
+		'create' => 'Registro de entidad',
+		'submit' => 'Crear',
+		'see' => 'Ver entidad',
+		'mycontent' => 'Mi contenido',
+		'main' => 'Proyectos',
+		'remove' => 'Eliminar emprendimiento',
+		'businessmodel' => 'Modelo de negocio',
+		'createentity' => 'Crear emprendimiento',
+		'title' => 'Entidades',
+		'placecholder' => 'Selecciona una entidad',
+		'project' => [
+			'stage' => 'Fase',
+			'placeholder' => [
+				'stage' => 'Selecciona fase'
+			]
+		],
+		'event' => [
+			'button' => [
+				'participate' => 'Asistir',
+				'stopparticipating' => 'Dejar de asistir'
+			]
+		],
+		'search' => [
+			'typeProducts' => 'Servicios'
+		],
+	]
 
-];
+	];
