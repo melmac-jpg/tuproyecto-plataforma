@@ -33,6 +33,8 @@ app || (app = {});
             'fecha_cierre_convocatoria': '',
             'fases' : [],
             'documentos' : [],
+            'categorias' : [],
+            'etapas': [],
             'registered': false,
             'registered_entity': false,
             'opened': false,

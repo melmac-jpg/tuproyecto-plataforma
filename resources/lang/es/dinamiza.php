@@ -18,6 +18,13 @@ return [
 		'notallowedmessage'=>'No puedes participar en este programa'
     ],
 
+    'event' => [
+        'button' => [
+            'participate' => 'Me interesa',
+            'stopparticipating' => 'Ya no me interesa'
+        ]
+    ],
+
 	// Entidades
 	'entities' => [
 		'entity' => 'Entidad',
