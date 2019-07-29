@@ -36,7 +36,8 @@ app || (app = {});
             'nombre_ciudad': '',
             'organizadores': [],
             'owner': false,
-            'register': false
+            'register': false,
+            'nombre_organizador_principal': ''
         },
 
         /**
