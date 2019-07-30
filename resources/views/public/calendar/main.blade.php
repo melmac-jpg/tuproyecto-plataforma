@@ -133,10 +133,17 @@
 								<% } %>
 							</li>
 						</ul>
+                        
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
-						{{-- <label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas ? etapas : '' %></span></label> --}}
+
+                        <% if(etapas) { %>
+						<label class="label single dark-text bold-text text-xsm"> Fase(s): <span class="lighter-text gray-dark-text"><%- etapas %></span></label>
 						<br>
-						{{-- <label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias ? categorias : '' %></span></label> --}}
+                        <% } %>
+
+                        <% if(etapas) { %>
+						<label class="label single dark-text bold-text text-xsm"> Categoria(s):  <span class="lighter-text gray-dark-text"><%- categorias %></span></label>
+                        <% } %>
 
                         <div class="event-botom-list">
                             <ul class="inline-list-grid align-center">
