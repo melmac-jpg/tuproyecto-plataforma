@@ -604,6 +604,15 @@
 	</div>
 </script>
 
+{{-- Info Stages Project template--}}
+<script type="text/template" id="info-stage-project-tpl">
+	<div>
+		<% if(typeof stage !== 'undefined' && stage ) { %>
+			<span><%- stage %> </span>
+		<% } %>
+	</div>
+</script>
+
 {{-- Info Tags Project template--}}
 <script type="text/template" id="info-tag-project-tpl">
 	<div class="field-for-edit edit-field" data-edit-template="tags">

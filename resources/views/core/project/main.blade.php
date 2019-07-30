@@ -438,8 +438,16 @@
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
-											{{-- Render info summary --}}
+											{{-- Render project industry --}}
 										</div>
+										<br />
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">{{ transtp('entities.project.stage') }}</h6>
+										<div id="project-stage-container">
+											{{-- Render project stages --}}
+										</div>
+										<br />
 									</li>
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.creator') }}</h6>

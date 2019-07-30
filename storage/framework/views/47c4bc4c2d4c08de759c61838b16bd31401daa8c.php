@@ -553,10 +553,37 @@
 					<div class="content-item-list content-roster-list">
 						<h5 class="title-item-list dark-text bold-header is-hovered">
 
-							<a href="<%- Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
+							<a href="<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) )%>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
 						</h5>
-						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
+						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
+						<p class="text-sm black-text ellipsis">
+						<% if(typeof(nombre_organizador) !== 'undefined' && nombre_organizador){ %>
+								<span> <%- nombre_organizador  %> </span>
+						<% } %>
+						</p>
+						<p class="text-sm light-text"> <span class="dark-text">Categoría(s): </span>
+						<% if(typeof(categorias) !== 'undefined' && categorias){ %>
+								<% _.each(categorias.split(','), function (categoria, index) { %>
+									<% if((index + 1) < categorias.split(',').length ) %>
+										<span><%- categoria %>, </span>
+									<% else{ %>
+										<span><%- categoria %> </span>
+									<% } %>
+								<% }) %>
+							<% } %>
+						</p>
+						<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
+							<% if(typeof(etapas) !== 'undefined' && etapas){ %>
+								<% _.each(etapas.split(','), function (etapa, index) { %>
+									<% if((index + 1) < etapas.split(',').length ) %>
+										<span><%- etapa %>, </span>
+									<% else{ %>
+										<span><%- etapa %> </span>
+									<% } %>
+								<% }) %>
+							<% } %>
+						</p>
 						<span class="text-xmd light-text thin-text">
 								<% if( opened ) { %>
 									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
@@ -564,6 +591,7 @@
 										hasta el
 										<span class="dark-text thin-text">
 											<%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [<?php echo e(Lang::get('app.of')); ?>] MMMM, YYYY") %>
+											<span class="text-sm light-text"> (<%- mensaje_tiempo_restante%>) </span>
 										</span>
 									<% } %>
 								<% }else{ %>

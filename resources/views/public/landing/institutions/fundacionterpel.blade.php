@@ -14,18 +14,30 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-1920x650.png" alt="">
-					<img class="slider-img img-980x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-980x650.png" alt="">
-					<img class="slider-img img-480x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-480x650.png" alt="">
+                    <img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-banner-votaciones-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-banner-votaciones-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-banner-votaciones-480x650.jpg" alt="">
 					<div class="slick-slider-content">
-						<div class="row align-middle">
-							<div class="small-8 tablet-6 columns small-centered">
-								<div class="slider-content">
-									<H1 class="slick-title-1 paragraph-hpadding-both">Hoy todos los niños tienen el derecho de graduarse con la <span>mentalidad</span></H1>
-									<h2 class="slick-title-2">"YO PUEDO"</h2>
-								</div>
-							</div>
-						</div>
+					    <div class="slider-content mobile-text-center small-text-center xlarge-text-left">
+						    <div class="row align-middle">
+							    <div class="small-12 xlarge-8 columns">
+                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-like.png" />
+
+									<h1 class="slick-title-1">ES HORA DE VOTAR POR TU PROYECTO FAVORITO</h1>
+
+                                    <div>
+
+                                        <p class="slick-title-2 black-text">Busca y selecciona tu proyecto favorito, haz click en el botón <span>Me gusta</span>, completa la información y súmale tu voto.</p>
+
+                                        <p class="slick-title-2 sub-title black-text">Votaciones abiertas desde el <br><span>22 de julio</span> hasta el <span>23 de agosto</span></h2>
+                                    </div>
+                                    
+                                    <a class="button reset-case large button-inst-secondary" href="/proyecto?program=203">Vota aquí</a>
+							    </div>
+						    </div>
+                        </div>
 					</div>
 				</div>
 				<div class="wrap-img-slider">
