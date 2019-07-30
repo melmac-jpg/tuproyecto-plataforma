@@ -134,6 +134,10 @@
 							</li>
 						</ul>
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+						<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas ? etapas : '' %></span></label>
+						<br>
+						<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias ? categorias : '' %></span></label>
+						<br><br>
 						<div class="bottom-item-list">
 							<ul class="card-user-entry inline-list-grid align-center no-spacing">
 								<li class="has-image">
@@ -218,6 +222,10 @@
 							</div>
 						</div>
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+						<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
+						<br>
+						<label class="label single dark-text text-ms bold-text"> Categorias(s): <span class="lighter-text gray-dark-text text-md"> <%- categorias ? categorias : '' %> </span></label>
+						<br><br>
 						<div class="row">
 							<div class="mobile-12 tablet-9 columns">
 								<div class="event-owner">

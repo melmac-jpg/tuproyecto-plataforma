@@ -4179,7 +4179,9 @@ app || (app = {});
             'nombre_ciudad': '',
             'organizadores': [],
             'owner': false,
-            'register': false
+            'register': false,
+            'categorias' : [],
+            'etapas': [],
         },
 
         /**
