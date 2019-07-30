@@ -70,23 +70,22 @@
 			<div class="top-program-detail">
 				<div class="row">
 					<div class="small-12 columns">
-						<div id="content-img-call">
+						<div id="">
 							<% if( !this.model.get('permanente_convocatoria') ) { %>
 								<div class="countdown-program-closing show-for-tablet-up">
 									
 								</div>
 							<% }%>
-
 							<div class="row collapse col-equal-height">
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
-									</figure>
+									</figure>                           
 								</div>
 
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
-										<h4 class="program-title dark-text text-bold"><%- nombre_convocatoria %></h4>
+										<h4 class="dark-text bold-header text-h-lg"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
 
 										<ul class="inline-list-grid align-center state-program-info">
@@ -339,10 +338,7 @@
 						<% }); %>
 					</div>
 				</div>
-
 			</div>
-
-
 
 			
 			<div id="call-submenu-nav">
@@ -493,14 +489,20 @@
 	
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
+            <div class="banner-section">
+                <figure class="header-section text-center">
+                    <i class="mdi mdi-bullhorn circle-outline mdi-24 icon-btn"></i>
+                    <h2>Programas</h2>
+                    <p>Encuentra tus programas aquí.</p>
+                </figure>
+            </div>
 			<div class="row">
 				<div class="small-12 tablet-12 medium-3 columns">
 					<?php echo Form::open(array('route' => null, 'id' => 'form-calls-filter')); ?>
 
-						<div class="panel-content with-title radius-tablet-up call-filters show-for-tablet-up">
-							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-								<span class="left">Filtros</span>
-									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+						<div class="menu-filter-panel">
+							<h6 class="title-panel clean-bottom black-text text-md">
+								<i class="mdi mdi-tune mdi-24 gray-light vcenter gutter-right"></i>Filtros
 							</h6>
 							<div class="section-call-filter">
 								<div class="">
@@ -520,9 +522,8 @@
 					<?php echo Form::close(); ?>
 
 				</div>
-				<div class="small-9 columns">
-					<div class="content-data-list content-programs-list">
-						<div class="text-lg gray-dark-text thin-text"><?php echo transtp('programs.wmessage'); ?></div>
+				<div class="tablet-12 medium-9 columns">
+					<div class="content-data-list">
 						<?php echo $__env->make('public.noresults', ['message' => 'No hay ningún resultado'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 						<ul id="browse-list-call" class="mobile-block-grid-1 mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-programs responsive-browse">
 							<!-- Render call list -->
@@ -561,7 +562,7 @@
                                     </h5>
                                 </li>
                                 <li class="text-right">
-                                    <a class="">
+                                    <a>
                                         <i class="mdi mdi-close mdi-18 vcenter light-text"></i>
                                     </a>
                                 </li>
@@ -581,12 +582,11 @@
                 </ul>
                 <p class="text-sm black-text ellipsis">ENTIDAD</p>
                 <p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>Emprendimiento, Rutas</p>
-
                 <p class="text-sm light-text"><bold class="success-text">Abierta:</bold> Hasta el 2019-06-28 (2 semanas antes de la fecha final)</p>
-
                 <p class="text-sm alert-text"></i> Convocatoria cerrada</p>
 
-                
+                <a class="participate-action upper-text">Participar</a>
+                </ul>
             </div>
 		</div>
 	</script>

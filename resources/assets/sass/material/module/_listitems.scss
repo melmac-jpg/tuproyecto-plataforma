@@ -363,20 +363,25 @@ ul.list-info-data {
 	// }
 
 	// styles for lists
-	ul.browse-list-search, ul.browse-list-programs {
+	ul.browse-list-search, ul.browse-list-programs, ul.browse-list-mask {
 		p {
 			margin-bottom: rem-calc(2);
 		}
 
 		> li {
 			overflow: hidden;
+
+			@media #{$tablet-up} {
+				margin-bottom: rem-calc(30);
+			}
+
 		}
 
 		.list-item-wrap {
 			position: relative;
 
 			.top-item-list {
-				@media #{$large-up} {
+				@media #{$tablet-up} {
 					margin-bottom: rem-calc(10);
 			  }
 			}
@@ -416,6 +421,15 @@ ul.list-info-data {
 				.list-dots-action {
 					opacity: 1;
 				}
+
+				.content-item-list {
+
+				  .like-action {
+					  > i {
+					    color: $dark-silver;
+					  }
+				  }
+				}
 			}
 
 			.drop-item-content-box {
@@ -428,7 +442,7 @@ ul.list-info-data {
 				border: 1px solid $smoke;
 				background-color: $white;
 				@include radius($global-radius);
-			  // @include transition(all ease-in 300ms);
+			  @include transition(all ease-in-out 300ms);
 
 				.description-list-item {
   			  height: rem-calc(176px);
@@ -446,6 +460,19 @@ ul.list-info-data {
 					top: 0 !important;
 				}
 			}
+
+			.content-item-list {
+
+			  .participate-action {
+				  color: $white;
+          padding: 13px 0;
+          display: block;
+
+					&:hover {
+						text-decoration: none;
+					}
+			  }
+		  }
 		}
 
 

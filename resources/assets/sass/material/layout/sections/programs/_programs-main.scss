@@ -1,23 +1,6 @@
 // Styles for programs main
 // ------------------------
 %programs-main {
-	@include margin-item-top;
-
-	.content-programs-list {
-		padding: {
-			top: rem-calc(15);
-		}
-
-		.browse-list-programs {
-
-			.content-list {
-
-				.drop-call-info {
-
-				}
-			}
-		}
-	}
 
 	.stage-label-content {
     display: inline-block;
@@ -51,6 +34,10 @@
 	    }
     }
 	}
+}
+
+.program-main-title {
+	font-size: rem-calc(34);
 }
 
 // icon circle program
