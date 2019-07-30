@@ -299,7 +299,8 @@ return [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
         ],
-		'closed' => 'Evento Cerrado'
+		'closed' => 'Evento Cerrado',
+		'modal' => '¿ Realmente deseas participar en este evento ?'
 
     ],
 

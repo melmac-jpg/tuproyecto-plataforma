@@ -279,6 +279,7 @@
 }
 
 .menu-filter-panel {
+	@include margin-item-top;
 	.title-panel {
 		font-weight: bold;
 	}

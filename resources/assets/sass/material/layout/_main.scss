@@ -61,6 +61,63 @@ body {
 	background-color: $bgcolor-main-wrap;
 
 	/**
+	* =============================
+	* Styles for banners in modules
+	* =============================
+	*/
+	.banner-section {
+		display: table;
+		top: 0;
+		left: 0;
+		height: 185px;
+		width: 100%;
+
+		@media #{$large-up} {
+		  height: 285px;
+		}
+	}
+
+	.header-section {
+		margin: 0;
+		background-repeat: repeat;
+		background-position: center;
+		display: table-cell;
+		vertical-align: middle;
+		padding-top: rem-calc(60);
+
+		> i {
+			color: $white;
+			border-color: $white;
+		}
+
+		> h2 {
+			font-size: rem-calc(21);
+			color: $white;
+		}
+
+		> p {
+			font-size: rem-calc(14);
+			color: $white;
+		}
+
+		@media #{$large-up} {
+			> h2 {
+			  font-size: rem-calc(36);
+			}
+
+			> p {
+			  font-size: rem-calc(18);
+			}
+		}
+	}
+
+  #content-browse-programs {
+		.header-section {
+		  background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/banner-convocatorias-bg.jpg');
+		}
+	}
+  
+	/**
 	* =========================
 	* Styles for learns section
 	* =========================

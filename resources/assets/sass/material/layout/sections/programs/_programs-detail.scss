@@ -3,9 +3,11 @@
 %programs-detail {
 
 	#content-program-detail {
+		// @include margin-item-top;
 
 		// top program detail
 		.top-program-detail {
+			padding-top: rem-calc(45);
 
 			#content-img-call {
 				position: relative;

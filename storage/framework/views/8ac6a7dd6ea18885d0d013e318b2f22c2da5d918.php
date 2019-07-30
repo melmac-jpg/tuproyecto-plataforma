@@ -621,14 +621,8 @@
 
 <script type="text/template" id="info-stage-project-tpl">
 	<div>
-		<% if(typeof stages !== 'undefined' && stages ) { %>
-			<% _.each(stages.split(','),function (stage, index) { %>
-					<% if( index + 1 >= stages.split(',').length ){ %>
-						<span><%- stage %> </span>
-					<% }else{ %>
-						<span><%- stage %>, </span>
-					<% } %>
-			<% }) %>
+		<% if(typeof stage !== 'undefined' && stage ) { %>
+			<span><%- stage %> </span>
 		<% } %>
 	</div>
 </script>
