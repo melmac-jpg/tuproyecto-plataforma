@@ -61,7 +61,9 @@ return [
 		'closed'=>'Convocatoria cerrada',
 		'open'=>'Convocatoria <span class="success-text">abierta</span>',
 		'closedmessage'=>'Esta convocatoria se encuentra cerrada.',
-		'notallowedmessage'=>'No puedes participar en esta convocatoria'
+		'notallowedmessage'=>'No puedes participar en esta convocatoria',
+		'selectprogram' => 'Elige un proyecto',
+		'uploadimgprogram' => 'Cambiar imagen.'
 	],
 
 	// Entidades
@@ -77,7 +79,7 @@ return [
         'createentity' => 'Crear emprendimiento',
 		'title' => 'Entidades',
 		'placecholder' => 'Selecciona una entidad',
-        
+
 		'project' => [
 			'stage' => 'Etapa',
 			'category'=>'Categoría',
@@ -286,7 +288,7 @@ return [
 		'user' => 'No existe una cuenta con el correo electrónico asociado.',
 		'password' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
     ],
-    
+
     'text_security' => [
 		'email' => ''
     ],
