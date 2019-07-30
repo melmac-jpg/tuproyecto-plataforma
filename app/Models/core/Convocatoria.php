@@ -141,13 +141,16 @@ class Convocatoria extends Model {
 			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
 			 LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
 		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria) as etapas"),
-			'agrupacion_registro_multiple');
+			'agrupacion_registro_multiple')->distinct();
 
 
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
-		$query->leftJoin('core.categoria_proceso_insti', 'categoria_proceso_insti.codigo_cat_proceso_insti', '=', 'convocatoria_institucion.codigo_cat_proceso_insti');
+		$query->leftJoin('core.convocatoria_categoria', 'convocatoria_categoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->leftJoin('core.categoria_proceso', 'categoria_proceso.codigo_categoria_proceso', '=', 'convocatoria_categoria.codigo_categoria_proceso');
+		$query->leftJoin('core.convocatoria_etapa', 'convocatoria_etapa.codigo_convocatoria', 'convocatoria.codigo_convocatoria');
+		$query->leftJoin('core.etapa_proyecto', 'etapa_proyecto.codigo_etapa_proyecto', '=', 'convocatoria_etapa.codigo_etapa_proyecto');
 		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -170,11 +173,11 @@ class Convocatoria extends Model {
 		}
 
 		if (isset($filters['categories']) && !empty($filters['categories']) && empty($filters['stages']) && empty($filters['entity'])) {
-			$query->where('categoria_proceso_insti.codigo_categoria_proceso', '=', $filters['categories']);
+			$query->where('categoria_proceso.codigo_categoria_proceso', '=', $filters['categories']);
 		}
 
 		if (isset($filters['stages']) && !empty($filters['stages']) && empty($filters['categories']) && empty($filters['entity'])) {
-			$query->where('convocatoria.codigo_etapa_proyecto', '=', $filters['stages']);
+			$query->where('convocatoria_etapa.codigo_etapa_proyecto', '=', $filters['stages']);
 		}
 
 		if (isset($filters['entity']) && !empty($filters['entity']) && empty($filters['stages']) && empty($filters['categories'])) {
@@ -431,28 +434,28 @@ class Convocatoria extends Model {
 	{
 		return $this->hasMany('App\AdjuntoConvocatoria','codigo_convocatoria','codigo_convocatoria');
     }
-    
+
     public function notification($job, $parameters)
 	{
         $program_aplication_number = "";
         $program_aplication_date = "";
-   		try {               
-            // Data User            
+   		try {
+            // Data User
             $query = Usuario::query();
-            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){                
+            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){
                 $query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
 
                 $query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
                 $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
                 $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
                 $query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
-                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);                
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
             }else{
                 $query->select('usuario.nombre_usuario as nombre_usuario', 'usuario.correo_electronico as correo_electronico');
                 $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
-            }   
-            $user = $query->first();  
-            
+            }
+            $user = $query->first();
+
             $program_register = RegistroConvocatoria::getUsersPrograms($parameters['codigo_convocatoria'], $parameters['codigo_usuario']);
 
             if($program_register instanceof RegistroConvocatoria){
