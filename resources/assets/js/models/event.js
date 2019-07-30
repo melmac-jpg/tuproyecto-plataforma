@@ -36,7 +36,11 @@ app || (app = {});
             'nombre_ciudad': '',
             'organizadores': [],
             'owner': false,
-            'register': false
+            'register': false,
+            'categorias' : [],
+            'etapas': [],
+            'register': false,
+            'nombre_organizador_principal': ''
         },
 
         /**

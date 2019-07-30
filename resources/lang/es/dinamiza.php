@@ -22,7 +22,8 @@ return [
         'button' => [
             'participate' => 'Me interesa',
             'stopparticipating' => 'Ya no me interesa'
-        ]
+        ],
+		'modal' => '¿ Recuerda que esta confirmación únicamente manifiesta tu interés en el evento. No garantiza tu ingreso ni este el canal para su inscripción o pago ?'
     ],
 
 	// Entidades
