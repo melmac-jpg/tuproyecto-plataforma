@@ -34,7 +34,7 @@
 	</section>
 
 	<script type="text/template" id="modal-participate-event-tpl">
-		<p>¿Realmente deseas participar en este evento?</p>
+		<p><?php echo e(transtp('event.modal')); ?></p>
 	</script>
 <?php $__env->stopSection(); ?>
 

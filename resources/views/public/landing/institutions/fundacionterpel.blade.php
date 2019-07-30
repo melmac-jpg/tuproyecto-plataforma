@@ -34,6 +34,7 @@
                                         <p class="slick-title-2 sub-title black-text">Votaciones abiertas desde el <br><span>22 de julio</span> hasta el <span>23 de agosto</span></h2>
                                     </div>
                                     
+
                                     <a class="button reset-case large button-inst-secondary" href="/proyecto?program=203">Vota aquí</a>
 							    </div>
 						    </div>

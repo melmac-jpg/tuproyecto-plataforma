@@ -57,6 +57,16 @@ class Evento extends Model {
             DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"),
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores')),
+			DB::raw("( SELECT string_agg(etapa_contenido.nombre_etapa_contenido::text, ',') as etapas
+			 FROM core.etapa_contenido
+			LEFT JOIN param.etapa_conten_insti ON etapa_conten_insti.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
+			LEFT JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
+		    WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),
+			DB::raw("( SELECT string_agg(categoria_contenido.nombre_categoria_contenido::text, ',') as categorias
+			 FROM core.categoria_contenido
+			LEFT JOIN param.cat_conten_insti ON cat_conten_insti.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
+			LEFT JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
+		    WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"),
             // Evaluate session user register in event
             (Auth::check() ?
                 DB::raw('(CASE WHEN usuario_evento.codigo_usuario_evento IS NULL THEN false ELSE true END) AS register') : DB::raw('false AS register')),
@@ -127,9 +137,20 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
-        DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"));
-
+        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
+		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
+        DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
+		DB::raw("( SELECT string_agg(etapa_contenido.nombre_etapa_contenido::text, ',') as etapas
+		 FROM core.etapa_contenido
+		LEFT JOIN param.etapa_conten_insti ON etapa_conten_insti.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
+		LEFT JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
+		WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),
+		DB::raw("( SELECT string_agg(categoria_contenido.nombre_categoria_contenido::text, ',') as categorias
+		 FROM core.categoria_contenido
+		LEFT JOIN param.cat_conten_insti ON cat_conten_insti.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
+		LEFT JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
+		WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"));
         $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
@@ -142,6 +163,8 @@ class Evento extends Model {
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->leftJoin('seguridad.usuario as usprorg', 'usprorg.codigo_usuario', '=', 'evento.seg_codigo_usuario');
 
 		// Left join mentoring
 		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
@@ -277,12 +300,17 @@ class Evento extends Model {
 						$object->nombre_ciudad = $event->nombre_ciudad;
 						$object->nombre_usuario = $event->nombre_usuario;
 						$object->nickname_usuario = $event->nickname_usuario;
+						$object->nickname_organizador = $event->nickname_organizador ? $event->nickname_organizador : '';
 						$object->imagen_usuario = $event->imagen_usuario;
+						$object->imagen_organizador_principal = $event->imagen_organizador_principal;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
 						$object->imagen_evento = $event->imagen_evento;
 						$object->resumen_evento = $event->resumen_evento;
 						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 						$object->pago_evento = $event->pago_evento;
+						$object->nombre_organizador_principal = $event->nombre_organizador_principal;
+						$object->etapas = $event->etapas ? $event->etapas : null;
+						$object->categorias = $event->categorias ? $event->categorias : null;
 					break;
 				}
 				$events[] = $object;
@@ -326,6 +354,8 @@ class Evento extends Model {
 		$object->imagen_evento = $event->imagen_evento;
 		$object->resumen_evento = $event->resumen_evento;
 		$object->pago_evento = $event->pago_evento;
+		$object->etapas = $event->etapas ? $event->etapas : null;
+		$object->categorias = $event->categorias ? $event->categorias : null;
 		$object->nombre_usuario = isset($event->nombre_usuario) ? $event->nombre_usuario : '';
 		$object->nickname_usuario = isset($event->nickname_usuario) ? $event->nickname_usuario : '';
 		$object->imagen_usuario = isset($event->imagen_usuario) ? $event->imagen_usuario : '';

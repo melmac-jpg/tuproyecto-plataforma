@@ -70,23 +70,22 @@
 			<div class="top-program-detail">
 				<div class="row">
 					<div class="small-12 columns">
-						<div id="content-img-call">
+						<div id="">
 							<% if( !this.model.get('permanente_convocatoria') ) { %>
 								<div class="countdown-program-closing show-for-tablet-up">
 									{{-- Render coundown --}}
 								</div>
 							<% }%>
-
 							<div class="row collapse col-equal-height">
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
-									</figure>
+									</figure>                           
 								</div>
 
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
-										<h4 class="program-title dark-text text-bold"><%- nombre_convocatoria %></h4>
+										<h4 class="dark-text text-h-lg"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
 
 										<ul class="inline-list-grid align-center state-program-info">
@@ -340,10 +339,7 @@
 						<% }); %>
 					</div>
 				</div>
-
 			</div>
-
-
 
 			{{-- submenu navigation program --}}
 			<div id="call-submenu-nav">
@@ -491,13 +487,19 @@
 	{{-- template call list --}}
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
+            <div class="banner-section">
+                <figure class="header-section text-center">
+                    <i class="mdi mdi-bullhorn circle-outline mdi-24 icon-btn"></i>
+                    <h2>Programas</h2>
+                    <p>Encuentra tus programas aquí.</p>
+                </figure>
+            </div>
 			<div class="row">
 				<div class="small-12 tablet-12 medium-3 columns">
 					{!! Form::open(array('route' => null, 'id' => 'form-calls-filter')) !!}
-						<div class="panel-content with-title radius-tablet-up call-filters show-for-tablet-up">
-							<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-								<span class="left">Filtros</span>
-									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
+						<div class="menu-filter-panel">
+							<h6 class="title-panel clean-bottom black-text text-md">
+								<i class="mdi mdi-tune mdi-24 gray-light vcenter gutter-right"></i>Filtros
 							</h6>
 							<div class="section-call-filter">
 								<div class="">
@@ -513,11 +515,10 @@
 						</div>
 					{!! Form::close() !!}
 				</div>
-				<div class="small-9 columns">
-					<div class="content-data-list content-programs-list">
-						<div class="text-lg gray-dark-text thin-text">{!! transtp('programs.wmessage') !!}</div>
+				<div class="tablet-12 medium-9 columns">
+					<div class="content-data-list">
 						@include('public.noresults', ['message' => 'No hay ningún resultado'])
-						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs adaptive-images">
+						<ul id="browse-list-call" class="mobile-block-grid-1 mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-programs responsive-browse">
 							<!-- Render call list -->
 						</ul>
 					</div>
@@ -528,80 +529,120 @@
 
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
-		<div class="item-wrap-list radius">
-			<div class="row collapse col-equal-height">
-				<div class="mobile-12 tablet-4 medium-3 columns">
+		<div class="list-item-wrap">
+
+
 					<div class="top-item-list no-border">
 						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
-				</div>
-				<div class="mobile-12 tablet-8 medium-9 columns">
-					<div class="content-item-list content-roster-list">
-						<h5 class="title-item-list dark-text bold-header is-hovered">
 
-							<a href="<%- Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
-						</h5>
-						<p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
 
-						<span class="text-xmd light-text thin-text">
-								<% if( opened ) { %>
-									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
-									<% if(!permanente_convocatoria) { %>
-										hasta el
-										<span class="dark-text thin-text">
-											<%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
-										</span>
-									<% } %>
-								<% }else{ %>
-									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> {{transtp('programs.closed')}}</span>
-								<% } %>
-						</span>
 
-						<div class="bottom-item-list content-bottom-item-roster">
-							<ul class="inline-list-grid align-center">
-								<li>
-									<ul class="social-box-icons text-xmd gray-base-text">
-										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
-											</a>
-										</li>
-										<li><span class="vertical-separator">&bull;</span></li>
-										<li>
-											<span>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-										</li>
-										<li><span class="vertical-separator">&bull;</span></li>
-										<li>
-											<a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
-												<i class="mdi mdi-account-multiple mdi-24 vcenter is-hovered"></i>
-												<%- contador_inscritos %> participantes
-											</a>
-										</li>
-									</ul>
-								</li>
-								<li class="text-right">
-									{{-- botones de participar en convocatoria --}}
-									<% if(opened)
+					<div class="text-left content-item-list">
 
-									 { %>
-										<% if(registered) { %>
-											<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
-										<% }else{ %>
-											<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>">
-												<i class="mdi mdi-login icon-btn"></i>
-												{{ transtp('programs.apply') }}
-											</a>
-										<% } %>
-									<% } %>
-								</li>
-							</ul>
-						</div>
+                        <ul class="inline-list-grid align-center">
+
+                            <li class="text-left">
+							    <h5 class="list-item-title is-hovered ellipsis bold-text black-text text-lg">
+								    <a href="<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) )%>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
+							    </h5>
+                            </li>
+
+                            <li class="text-right dots-action-item">
+
+                                <a class="list-dots-action" data-dropdown="drop-call-info-<%- url_convocatoria %>" aria-controls="drop-call-info-<%- url_convocatoria %>" aria-expanded="false">
+                                    <i class="mdi mdi-dots-vertical mdi-21 vcenter icon-circle"></i>
+                                </a>
+
+
+                                <div id="drop-call-info-<%- url_convocatoria %>" data-dropdown-content class="drop-item-content-box no-arrow text-sm show-for-tablet-up" aria-hidden="true" tabindex="-1">
+
+                                    <ul class="inline-list-grid align-top">
+                                        <li class="text-left">
+                                            <h5 class="is-hovered bold-text black-text">
+                                                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" class="is-hovered text-md" ><%- nombre_convocatoria %></a>
+                                            </h5>
+                                        </li>
+                                        <li class="text-right">
+                                            <a><i class="mdi mdi-close mdi-18 vcenter light-text"></i></a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="text-left">
+                                        <a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
+                                            <%- contador_inscritos %> participantes
+                                        </a>
+                                        <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
+                                    </div>
+
+                                    <div class="bottom-item-list">
+                                        <p>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+                        
+                        <p class="text-sm black-text ellipsis">
+                            <% if(typeof(nombre_organizador) !== 'undefined' && nombre_organizador){ %>
+                                <span><%- nombre_organizador  %></span>
+                            <% } %>
+                        </p>
+
+
+                        <p class="text-sm light-text">
+                            <span class="dark-text">Categoría(s): </span>
+                            <% if(typeof(categorias) !== 'undefined' && categorias){ %>
+                                <% _.each(categorias.split(','), function (categoria, index) { %>
+                                    <% if((index + 1) < categorias.split(',').length ) %>
+                                        <span><%- categoria %>, </span>
+                                    <% else{ %>
+                                        <span><%- categoria %> </span>
+                                    <% } %>
+                                <% }) %>
+                            <% } %>
+                        </p>
+
+
+                        <p class="text-sm light-text">
+                            <span class="dark-text">Fase(s): </span>
+                            <% if(typeof(etapas) !== 'undefined' && etapas){ %>
+                                <% _.each(etapas.split(','), function (etapa, index) { %>
+                                    <% if((index + 1) < etapas.split(',').length ) %>
+                                        <span><%- etapa %>, </span>
+                                    <% else{ %>
+                                        <span><%- etapa %> </span>
+                                    <% } %>
+                                <% }) %>
+                            <% } %>
+                        </p>
+
+
+                        <% if( opened ) { %>
+                            <p class="text-sm light-text">
+                                <b class="success-text bold-text">Abierta</b>
+                                <% if(!permanente_convocatoria) { %>
+                                    hasta el
+                                    <span class="dark-text thin-text">
+                                        <%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+                                        <span class="text-sm light-text"> (<%- mensaje_tiempo_restante%>) </span>
+                                    </span>
+                                <% } %>
+                                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"  class="participate-action upper-text bold-text text-lg">Participar</a>
+                            </p>
+                            <% }else{ %>
+                            <p class="text-sm light-text">
+                                <span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
+                            </p>
+                        <% } %>
+                        
+
 
 					</div>
-				</div>
-			</div>
+
+
 		</div>
 	</script>
 
