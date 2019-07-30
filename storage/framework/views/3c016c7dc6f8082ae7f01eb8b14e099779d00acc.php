@@ -125,9 +125,69 @@
 																<img src="<?php echo e($hit['image']); ?>" onerror="if (this.src != '<?php echo e(config('tuproyecto.no_image')); ?>') this.src = '<?php echo e(config('tuproyecto.no_image')); ?>';">
 															</div>
 														</div>
+													</div>
+													<div class="content-item-list text-left">
+														<h5 class="title-item-list is-hovered ellipsis"><?php echo isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title']; ?></h5>
+														
+														<div class="bottom-item-list">
+															<ul class="inline-list-grid align-center">
+																<li class="text-right item-search-icon">
+																	<i class="mdi <?php echo e(config('tuproyecto.icon.'.$hit['type'])); ?> mdi-21 vcenter"></i>
+																</li>
+															</ul>
+														</div>
+													</div>
+												</div>
+											</a>
+										</li>
+									<?php endif; ?>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							</ul>
+						</div>
+                        <div class="h-hollow-bottom margin-item-bottom">
+                        </div>
+					<?php else: ?>
+						<?php echo $__env->make('public.noresults', ['visible' => true, 'panel' => true], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					<?php endif; ?>
+					<?php if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0): ?>
+                        <div class="section-title margin-item-bottom">
+                            <span>Programas (84) </span><a haref="convocatoria" class="text-md">Ver más</a>
+                        </div>
+						<div class="content-data-list content-result-searches">
+							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
+								<?php $__currentLoopData = $answer['hits']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $hit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+									<?php if($hit['type'] == 'program'): ?>
+										<li>
+	 										<a href="<?php echo e(TuProyecto::getRouteSearch($hit)); ?>">
+												<div class="list-item-wrap">
+													<div class="top-item-list no-border">
+														<div class="item-thumb">
+															<img src="<?php echo e($hit['image']); ?>" onerror="if (this.src != '<?php echo e(config('tuproyecto.no_image')); ?>') this.src = '<?php echo e(config('tuproyecto.no_image')); ?>';">
+														</div>
+													</div>
+													<div class="text-left content-item-list">
+														<h5 class="list-item-title is-hovered ellipsis bold-text black-text"><?php echo isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title']; ?></h5>
+														<p class="text-sm black-text ellipsis"><?php echo isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity']; ?></p>
+														<?php
+															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
+														?>
+														<p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>
+															<?php $__currentLoopData = explode( ',', $categories ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+																<?php if($category): ?>
+																	<?php if($i + 1 < count(explode( ',', $categories )) ): ?>
+																		<span><?php echo e($category); ?>, </span>
+																	<?php else: ?>
+																		<span><?php echo e($category); ?> </span>
+																	<?php endif; ?>
+																<?php endif; ?>
+															<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+														</p>
+														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
+
 														<div class="text-left content-item-list">
 															<h5 class="list-item-title is-hovered ellipsis bold-text black-text"><?php echo isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title']; ?></h5>
 															<p class="text-sm black-text ellipsis"><?php echo isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name']; ?></p>
+
 															<?php
 																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 															?>
