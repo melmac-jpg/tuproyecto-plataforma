@@ -107,10 +107,13 @@ class Convocatoria extends Model {
 			 LEFT JOIN core.categoria_proceso_insti ON categoria_proceso_insti.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
 		     LEFT JOIN core.convocatoria_categoria ON convocatoria_categoria.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
 		     WHERE categoria_proceso_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria)"),
-			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') as etapas
-			 FROM core.etapa_proyecto
+			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
+			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
 			 LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
-		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria)")
+		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria) as etapas")
 		);
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
@@ -129,11 +132,23 @@ class Convocatoria extends Model {
 	{
 		$calls = array();
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
+		$query->select('convocatoria.*', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'organizador.nombre_usuario as nombre_organizador',
+			DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'),
+			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
+            	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
+			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
+			 LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
+		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria) as etapas"),
+			'agrupacion_registro_multiple');
+
+
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 		$query->leftJoin('core.categoria_proceso_insti', 'categoria_proceso_insti.codigo_cat_proceso_insti', '=', 'convocatoria_institucion.codigo_cat_proceso_insti');
+		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
@@ -226,6 +241,7 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEnd($call->fecha_cierre_convocatoria);
 		$object->fecha_cierre_registro = $call->fecha_cierre_convocatoria;
 		$object->permanente_convocatoria = $call->permanente_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
@@ -234,12 +250,12 @@ class Convocatoria extends Model {
 		$object->url_encuesta = $call->url_encuesta;
 		$object->categorias = $call->categorias ? $call->categorias : null;
 		$object->etapas = $call->etapas ? $call->etapas : null;
-
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
 
 		$object->opened =true;
+
 
 		// Attributes only available whit internal program
 			// Documents

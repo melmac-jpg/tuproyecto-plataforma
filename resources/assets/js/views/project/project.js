@@ -98,7 +98,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:nombre_usuario', this.renderInfoBasic );
 			this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
 			this.listenTo( this.model, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
-            this.listenTo( this.model, 'change:stages', this.renderInfoStage );
+            this.listenTo( this.model, 'change:stage', this.renderInfoStage );
 			this.listenTo( this.model, 'change:tags', this.renderInfoTag );
 			this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
