@@ -149,7 +149,7 @@
 									        </a>
 								        </li>
 								        <li class="card-user-name">
-									        <a class="bold-text text-sm"><%- nombre_organizador_principal ? nombre_organizador_principal : '' %></a>
+									        <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_organizador}) )  %>" class="bold-text text-sm"><%- nombre_organizador_principal ? nombre_organizador_principal : '' %></a>
 								        </li>
                                     </ul>
                                     <% } %>
@@ -164,7 +164,7 @@
                                 </li>
                             </ul>
                         </div>
-                        
+
 					</div>
 				</div>
 			</div>

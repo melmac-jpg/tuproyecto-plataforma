@@ -137,7 +137,7 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
 		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
@@ -300,6 +300,7 @@ class Evento extends Model {
 						$object->nombre_ciudad = $event->nombre_ciudad;
 						$object->nombre_usuario = $event->nombre_usuario;
 						$object->nickname_usuario = $event->nickname_usuario;
+						$object->nickname_organizador = $event->nickname_organizador ? $event->nickname_organizador : '';
 						$object->imagen_usuario = $event->imagen_usuario;
 						$object->imagen_organizador_principal = $event->imagen_organizador_principal;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
