@@ -1675,14 +1675,77 @@
 																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
 																</td>
 																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
+																	<% if (state_agreement != window._tp.getState['finalized']) { %>
+																		<div class="uploader-attachments-deliverables">
+																			{{-- Render attachements deliverables --}}
+																		</div>
+																	<% } else { %>
+																		<ul class="no-bullet inline-list-grid align-center">
+																			<li class="text-right">
+																				<ul>
+																					<li>
+																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																						<a class="preview-link dark-text" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																							<span class="qq-upload-file-selector qq-upload-file text-md">
+																								<%- deliverable.nombre_adjunto %>
+																							</span>
+																						</a>
+																					</li>
+																				</ul>
+																			</li>
+																			<li class="text-right has-image no-wrap">
+																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																						<i class="mdi mdi-download"></i>
+																					</a>
+																				</div>
+																			</li>
+																		</ul>
+																	<% } %>
 																</td>
 															</tr>
 														<% }) %>
 													</tbody>
 												</table>
+												<% if((purchaser) || (seller && state_agreement == window._tp.getState['finalized'])) { %>
+													<div id="deliverable_final">
+														<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+															<tbody>
+																<tr>
+																	<td class="text-md dark-text">
+																		<% if(tab === 'compras') { %>
+																			<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto %>" class="filled-in" required>
+																		<% } %>
+																		<label for="check_deliverable-<%- codigo_adjunto %>" class="dark-text"> Informe Final </label>
+																	</td>
+																	<td>
+																		<ul class="no-bullet inline-list-grid align-center">
+																			<li class="text-right">
+																				<ul>
+																					<li>
+																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																						<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_informe_final %>" href="<%- direccion_adjunto_informe_final %>">
+																							<span class="qq-upload-file-selector qq-upload-file text-md">
+																								<%- nombre_adjunto_informe_final %>
+																							</span>
+																						</a>
+																					</li>
+																				</ul>
+																			</li>
+																			<li class="text-right has-image no-wrap">
+																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_informe_final %>">
+																						<i class="mdi mdi-download"></i>
+																					</a>
+																				</div>
+																			</li>
+																		</ul>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+												<% } %>
 												<% if (purchaser && acuerdo_producto) { %>
 													<div class="row">
 														<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
@@ -1692,21 +1755,38 @@
 													</div>
 												<% } %>
 												{{--  Uploader Final Report Marketplace  --}}
-												<% if (seller) { %>
-													<div class="row">
-														<div class="small-12 medium-9 medium-centered columns">
-															<p class="text-center">Archivos adjuntos</p>
-															<small class="description-field-form text-center">{{ transtp('entities.project.documents.decriptionReportFinal') }}</small>
-														</div>
-													</div>
+												<% if (seller && state_agreement != window._tp.getState['finalized']) { %>
+													<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+														<tbody>
+															<tr>
+																<td class="text-md dark-text">
+																	<label for="check_deliverable-" class="dark-text">Informe Final </label>
+																</td>
+																<td>
+																	<div class="uploader-attachments">
+																		{{-- Render report final attach --}}
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												<% } %>
 
-													<div class="row">
-														<div class="small-12 columns">
-															<div id="fnuploader-attach-file" class="uploader-attachments">
-																{{-- Render report final attach --}}
-															</div>
-														</div>
-													</div>
+												<% if(seller && state_agreement == window._tp.getState['finalized']) { %>
+													<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+														<tbody>
+															<tr>
+																<td class="text-md dark-text">
+																	<label for="check_deliverable-" class="dark-text"> Factura </label>
+																</td>
+																<td>
+																	<div class="uploader-bill">
+																		{{-- Render report final attach --}}
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
 												<% } %>
 											</div>
 										</div>
@@ -1717,9 +1797,11 @@
 											<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
 												<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 											</div>
-											<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit"><%- state_agreement == window._tp.getState['rejection_of_deliverables'] ? 'Enviar' : 'Siguiente'  %></button>
-											</div>
+											<% if(state_agreement != window._tp.getState['finalized']) { %>
+												<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
+													<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit"><%- state_agreement == window._tp.getState['rejection_of_deliverables'] ? 'Enviar' : 'Siguiente'  %></button>
+												</div>
+											<% } %>
 											<% if (purchaser && acuerdo_producto) { %>
 												<div class="mobile-4 small-4 mobile-center tablet-4 medium-3 columns">
 													<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar</button>
@@ -1770,6 +1852,19 @@
 							{{-- Render Tasks template --}}
 						</ul>
 					</div>
+				</div>
+			</div>
+		</script>
+
+		<script type="text/template" id="deliverable-final-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+					<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+					<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+						<tbody>
+
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</script>
@@ -1951,6 +2046,20 @@
 			</div>
 		</script>
 
+		<script type="text/template" id="marketplace-purchase-general-evaluation-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+
+						{{-- Render survey --}}
+						<section id="survey-content" class="survey-content">
+							{{-- Render survey --}}
+						</section>
+
+
+				</div>
+			</div>
+		</script>
+
 		{{-- form sale agreement --}}
 		<script type="text/template" id="marketplace-sale-agreement-tpl">
 			<div id="content-marketplace-sale-agreement">
@@ -2049,4 +2158,7 @@
 			<% } %>
 		</script>
 	@endif
+	@include('public.surveytemplates')
 @stop
+
+

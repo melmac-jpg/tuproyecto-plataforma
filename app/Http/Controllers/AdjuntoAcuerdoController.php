@@ -28,8 +28,13 @@ class AdjuntoAcuerdoController extends Controller
 					abort(404);
 				}
 
-				DB::commit();
-        		return response()->json(AcuerdoCompra::getAttachment($codigo_compra));
+				if ($request->has('factura')) {
+					DB::commit();
+					return response()->json(AcuerdoCompra::getAttachmentBill($codigo_compra));
+				} else {
+					DB::commit();
+					return response()->json(AcuerdoCompra::getAttachment($codigo_compra));
+				}
 			} catch(\Exception $e) {
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'AdjuntoAcuerdo:index', $e->getMessage()));
@@ -80,8 +85,14 @@ class AdjuntoAcuerdoController extends Controller
 						$attachment->fecha_adjunto = date('Y-m-d H:i:s');
 						$attachment->save();
 
-						AcuerdoCompra::where('codigo_compra', $codigo_compra)
-							->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
+						if ($request->has('factura')) {
+							AcuerdoCompra::where('codigo_compra', $codigo_compra)
+								->update(['cor_codigo_adjunto' => $attachment->codigo_adjunto]);
+						} else {
+							AcuerdoCompra::where('codigo_compra', $codigo_compra)
+								->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
+						}
+
 						$response->uuid= $request->codigo_compra;
 						$response->direccion_adjunto = $result->file_path;
 						$response->codigo_adjunto = $attachment->codigo_adjunto;

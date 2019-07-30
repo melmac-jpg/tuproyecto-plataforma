@@ -39,7 +39,7 @@ class Adjunto extends Model {
 				    $s3->createBucket(['Bucket' => $bucket]);
 				}
 				$key = sprintf('%s/%s/%s/%s-%s', $type, 'users', Auth::user()->codigo_usuario, date('YmdHis'), $file_name);
-				Log::debug('Adjunto Model file $key OK!');
+
 				// Upload file to S3
 				$result = $s3->putObject([
 			        'Bucket' =>  $bucket,
@@ -47,7 +47,7 @@ class Adjunto extends Model {
 			        'Body'   =>  fopen($file_path, 'rb'),
 			        'ACL'    => 'public-read'
 			    ]);
-				Log::debug(['upload result'=> $result]);
+
    				$response = new \stdClass();
 				$response->success = true;
 				$response->file_path = $result['ObjectURL'];

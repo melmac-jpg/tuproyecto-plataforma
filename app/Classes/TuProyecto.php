@@ -1,6 +1,6 @@
 <?php
 
-use App\RegistroSesion, Carbon\Carbon, Carbon\Translator ;
+use App\RegistroSesion, Carbon\Carbon;
 
 class TuProyecto
 {
@@ -53,10 +53,12 @@ class TuProyecto
 		$date2 = new  Carbon($date);
 		$date1 = Carbon::now();
 
-		$message = $date2->diffForHumans($date1);
+		if($date1->lessThan($date2)){
+			$message = $date2->diffForHumans($date1, ['syntax' =>1]);
+			return $message;
+		}
 
-		return $message;
-
+		return false;
 	}
 
 	public static function postsDateFormat($date = null, $time = null)
@@ -93,7 +95,10 @@ class TuProyecto
 			case 'complete':
 	    		$date_format = "%s, %s %d, %d";
 				return sprintf($date_format, substr(Lang::get("app.$day_week") ,0), substr(Lang::get("app.$month") ,0), date('d',$date), date('Y',$date));
-	    	case 'month':
+			case 'daymonthnameyear':
+				$date_format = "%d de %s, %d";
+				return sprintf($date_format, date('d',$date),  substr(Lang::get("app.$month") ,0), date('Y',$date));
+			case 'month':
 			    $date_format = "%s %s";
 				return sprintf($date_format, date('Y',$date), Lang::get("app.$month"));
 			case 'day':

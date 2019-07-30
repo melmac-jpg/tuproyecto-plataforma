@@ -352,27 +352,119 @@ class Dinamiza
 
 		foreach ($totalGroups as $groups) {
 			array_push($titulos_grupo, $groups->nombre_grupo);
-			if ($groups->result <= 3) {
-				$texto_respuesta .= "
-					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
-					<br>
-					<p class='justify'> $texto_a </p>
-					<br>
-				";
-			} else if($groups->result < 4 ) {
-				$texto_respuesta .= "
-					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
-					<br>
-					<p class='justify'> $texto_b </p>
-					<br>
-				";
-			} else {
-				$texto_respuesta .= "
-					<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
-					<br>
-					<p class='justify'> $texto_c </p>
-					<br>
-				";
+
+			switch (strtoupper((string) $groups->nombre_grupo)) {
+				case "TÁCTICA":
+					$texto_a = "El funcionamiento de tu empresa depende en gran medida de lo que tú como emprendedor puedes hacer, y tu equipo de colaboradores (si lo tienes) no está en capacidad de producir resultados de forma autónoma. Adicionalmente tienes grandes retos de crecimiento en cuanto a retención de clientes actuales y consecución de clientes nuevos.";
+					$texto_b = "Las capacidades de tu equipo de trabajo permiten que tu empresa se mantenga, y tu gestión de clientes está en un nivel aceptable; sin embargo hay leves oportunidades de mejora que pueden impulsar tu labor comercial.";
+					$texto_c = "El talento humano de tu organización trabaja de forma articulada y alineada con la estrategia de la empresa; además, tus clientes son leales y recomiendan tus productos y/o servicios, y los precios que has establecido corresponden con el valor que tus clientes perciben.";
+
+					if ($groups->result <= 3) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
+						<br>
+						<p class='justify'> $texto_a </p>
+						<br>
+					";
+					} else if ($groups->result < 4) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_b </p>
+						<br>
+					";
+					} else {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_c </p>
+						<br>
+					";
+					}
+				break;
+				case "ESTRATEGIA":
+
+					$texto_a = "La estrategia se trata de decisiones y renuncias, y según tus respuestas aún existen elecciones que debes hacer para que tu negocio tenga un mayor potencial de crecimiento. Tienes retos en la definición de los segmentos donde las fortalezas de tu empresa te llevarán a vencer a tus competidores ofreciendo una propuesta de valor altamente interesante para el mercado.";
+					$texto_b = "Los elementos estratégicos de tu modelo de negocio están parcialmente resueltos, sin embargo puedes tener oportunidades de mejora en los siguientes frentes: refinar la segmentación de tu mercado objetivo, encontrar nuevos puntos de encuentro entre las necesidades de los segmentos que actualmente atiendes y las características con las que tu producto soluciona dichas necesidades, ajustar algún componente de tus productos para hacerlos más valiosos para tus segmentos objetivo.";
+					$texto_c = "La definición de propuesta de valor, la identificación de necesidades no resueltas en los segmentos objetivo, la claridad sobre los segmentos a atender son lo suficientemente claras y no tienes retos de crecimiento en el eje estratégico.";
+
+
+					if ($groups->result <= 3) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
+						<br>
+						<p class='justify'> $texto_a </p>
+						<br>
+					";
+					} else if ($groups->result < 4) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_b </p>
+						<br>
+					";
+					} else {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_c </p>
+						<br>
+					";
+					}
+					break;
+				case "OPERATIVA":
+					$texto_a = "Los procesos administrativos y operativos de tu empresa están algo desarticulados y es difícil que puedas crecer debido al traumatismo que se generaría y la baja capacidad de respuesta de tus procesos. Es necesario trabajar para delegar funciones, asignar tareas, estandarizar procedimientos, medir indicadores clave, entre otros.";
+					$texto_b = "En tu empresa los procesos diarios de operaciones y administración funcionan de forma aceptable. Si bien algunos procesos parecen estar estandarizados y articulados con la estrategia de tu negocio, aún existen oportunidades de mejora en la estructuración de la operación diaria, la protección jurídica de tu sociedad, y la medición de resultados, entre otros.";
+					$texto_c = "Tu negocio, en sus actividades cotidianas tiene un nivel superior de articulación y alineación con la estrategia; esto garantiza que tu empresa no sufrirá traumatismos bajo un escenario de crecimiento moderado.";
+
+					if ($groups->result <= 3) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
+						<br>
+						<p class='justify'> $texto_a </p>
+						<br>
+					";
+					} else if ($groups->result < 4) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_b </p>
+						<br>
+					";
+					} else {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_c </p>
+						<br>
+					";
+					}
+					break;
+				default:
+					if ($groups->result <= 3) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2
+						<br>
+						<p class='justify'> $texto_a </p>
+						<br>
+					";
+					} else if ($groups->result < 4) {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_b </p>
+						<br>
+					";
+					} else {
+						$texto_respuesta .= "
+						<h2> <p> <strong> $groups->nombre_grupo </strong> </p> </h2>
+						<br>
+						<p class='justify'> $texto_c </p>
+						<br>
+					";
+					}
+					break;
+
 			}
 		}
 		$result->texto_respuesta = $texto_respuesta;

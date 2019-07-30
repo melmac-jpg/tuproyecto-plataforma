@@ -94,7 +94,7 @@
 													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-ms bold-text">Convocatoria <span class="success-text">abierta</span></label>
+													<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
 													{{-- <p class="clean-bottom text-sm gray-base-text">Esta convocatoria se cierra en:</p> --}}
 												</li>
 											<% }else{ %>
@@ -102,12 +102,15 @@
 													<i class="mdi mdi-block-helper mdi-18"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-sm bold-text">Convocatoria cerrada</label>
-													<p class="clean-bottom text-sm gray-base-text">Esta convocatoria se encuentra cerrada.</p>
+													<label class="label single dark-text text-sm bold-text">{{  transtp('programs.closed') }}</label>
+													<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
 												</li>
 											<% } %>
 										</ul>
-
+										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
+										<br>
+										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
+										<br><br>
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
 												<li class="has-image">
@@ -132,7 +135,7 @@
 															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" >{{ transtp('programs.apply') }}</a>
 														<% } %>
 													<% }else{ %>
-														<span class="text-sm lighter-text gray-base-text">No puedes participar en esta convocatoria</span>
+														<span class="text-sm lighter-text gray-base-text">{{transtp('programs.notallowedmessage')}}</span>
 													<% } %>
 												</div>
 												<div class="mobile-6 medium-4 columns">
@@ -381,7 +384,7 @@
 								<div class="panel-content radius with-title">
 									<h6 class="title-panel">
 										<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
-										Descripción de la convocatoria
+										{{ transtp('programs.descriptionprogram') }}
 									</h6>
 									<div class="call-content-inner"><%= descripcion_convocatoria %></div>
 								</div>
@@ -432,7 +435,7 @@
 									<div class="panel-content radius with-title">
 										<h6 class="title-panel">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
-											Términos de la convocatoria
+											{{  transtp('programs.termsprogram') }}
 										</h6>
 										<div class="call-content-inner"><%= terminos_convocatoria %></div>
 									</div>
@@ -528,56 +531,118 @@
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="list-item-wrap">
 
-            <div class="top-item-list no-border">
-                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
-                    <img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
-                </a>
-            </div>
-            <div class="text-left content-item-list">
-                <ul class="inline-list-grid align-center">
-                    <li class="text-left">
-                        <h5 class="list-item-title is-hovered ellipsis bold-text black-text text-lg">
-                            <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" class="is-hovered" ><%- nombre_convocatoria %></a>
-                        </h5>
-                    </li>
-                    <li class="text-right dots-action-item">
-                        <a class="list-dots-action" data-dropdown="drop-call-info-<%- url_convocatoria %>" aria-controls="drop-call-info-<%- url_convocatoria %>" aria-expanded="false">
-                            <i class="mdi mdi-dots-vertical mdi-21 vcenter icon-circle"></i>
-                        </a>
-                        <div id="drop-call-info-<%- url_convocatoria %>" data-dropdown-content class="drop-item-content-box no-arrow text-sm show-for-tablet-up" aria-hidden="true" tabindex="-1">
-                            <ul class="inline-list-grid align-top">
-                                <li class="text-left">
-                                    <h5 class="is-hovered bold-text black-text">
-                                        <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" class="is-hovered text-md" ><%- nombre_convocatoria %></a>
-                                    </h5>
-                                </li>
-                                <li class="text-right">
-                                    <a>
-                                        <i class="mdi mdi-close mdi-18 vcenter light-text"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="text-left">
-                                <a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
-                                    <%- contador_inscritos %> participantes
+
+					<div class="top-item-list no-border">
+						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
+							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+						</a>
+					</div>
+
+
+
+					<div class="text-left content-item-list">
+
+                        <ul class="inline-list-grid align-center">
+
+                            <li class="text-left">
+							    <h5 class="list-item-title is-hovered ellipsis bold-text black-text text-lg">
+								    <a href="<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) )%>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" ><%- nombre_convocatoria %></a>
+							    </h5>
+                            </li>
+
+                            <li class="text-right dots-action-item">
+
+                                <a class="list-dots-action" data-dropdown="drop-call-info-<%- url_convocatoria %>" aria-controls="drop-call-info-<%- url_convocatoria %>" aria-expanded="false">
+                                    <i class="mdi mdi-dots-vertical mdi-21 vcenter icon-circle"></i>
                                 </a>
-                                <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
-                            </div>
 
-                            <div class="bottom-item-list">
-                               <p>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-                <p class="text-sm black-text ellipsis">ENTIDAD</p>
-                <p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>Emprendimiento, Rutas</p>
-                <p class="text-sm light-text"><bold class="success-text">Abierta:</bold> Hasta el 2019-06-28 (2 semanas antes de la fecha final)</p>
-                <p class="text-sm alert-text"></i> Convocatoria cerrada</p>
 
-                <a class="participate-action upper-text">Participar</a>
-                </ul>
-            </div>
+                                <div id="drop-call-info-<%- url_convocatoria %>" data-dropdown-content class="drop-item-content-box no-arrow text-sm show-for-tablet-up" aria-hidden="true" tabindex="-1">
+
+                                    <ul class="inline-list-grid align-top">
+                                        <li class="text-left">
+                                            <h5 class="is-hovered bold-text black-text">
+                                                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria})) %>" title="<%- nombre_convocatoria %>" class="is-hovered text-md" ><%- nombre_convocatoria %></a>
+                                            </h5>
+                                        </li>
+                                        <li class="text-right">
+                                            <a><i class="mdi mdi-close mdi-18 vcenter light-text"></i></a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="text-left">
+                                        <a href="#" class="show-participants-program-list text-xmd gray-base-text is-hovered" title="Participantes">
+                                            <%- contador_inscritos %> participantes
+                                        </a>
+                                        <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up"><%- resumen_convocatoria %></p>
+                                    </div>
+
+                                    <div class="bottom-item-list">
+                                        <p>A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+                        
+                        <p class="text-sm black-text ellipsis">
+                            <% if(typeof(nombre_organizador) !== 'undefined' && nombre_organizador){ %>
+                                <span><%- nombre_organizador  %></span>
+                            <% } %>
+                        </p>
+
+
+                        <p class="text-sm light-text">
+                            <span class="dark-text">Categoría(s): </span>
+                            <% if(typeof(categorias) !== 'undefined' && categorias){ %>
+                                <% _.each(categorias.split(','), function (categoria, index) { %>
+                                    <% if((index + 1) < categorias.split(',').length ) %>
+                                        <span><%- categoria %>, </span>
+                                    <% else{ %>
+                                        <span><%- categoria %> </span>
+                                    <% } %>
+                                <% }) %>
+                            <% } %>
+                        </p>
+
+
+                        <p class="text-sm light-text">
+                            <span class="dark-text">Fase(s): </span>
+                            <% if(typeof(etapas) !== 'undefined' && etapas){ %>
+                                <% _.each(etapas.split(','), function (etapa, index) { %>
+                                    <% if((index + 1) < etapas.split(',').length ) %>
+                                        <span><%- etapa %>, </span>
+                                    <% else{ %>
+                                        <span><%- etapa %> </span>
+                                    <% } %>
+                                <% }) %>
+                            <% } %>
+                        </p>
+
+
+                        <% if( opened ) { %>
+                            <p class="text-sm light-text">
+                                <b class="success-text bold-text">Abierta</b>
+                                <% if(!permanente_convocatoria) { %>
+                                    hasta el
+                                    <span class="dark-text thin-text">
+                                        <%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+                                        <span class="text-sm light-text"> (<%- mensaje_tiempo_restante%>) </span>
+                                    </span>
+                                <% } %>
+                                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"  class="participate-action upper-text bold-text text-lg">Participar</a>
+                            </p>
+                            <% }else{ %>
+                            <p class="text-sm light-text">
+                                <span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
+                            </p>
+                        <% } %>
+                        
+
+
+					</div>
+
+
 		</div>
 	</script>
 

@@ -33,6 +33,8 @@ app || (app = {});
             'fecha_cierre_convocatoria': '',
             'fases' : [],
             'documentos' : [],
+            'categorias' : [],
+            'etapas': [],
             'registered': false,
             'registered_entity': false,
             'opened': false,
@@ -44,7 +46,8 @@ app || (app = {});
             'url_encuesta': '',
             'url_organizador': '',
             'nombre_organizador' : '',
-            'imagen_organizador' : ''
+            'imagen_organizador' : '',
+            'mensaje_tiempo_restante':''
         },
 
         /**

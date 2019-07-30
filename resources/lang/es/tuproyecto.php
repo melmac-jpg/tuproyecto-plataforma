@@ -47,15 +47,21 @@ return [
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Grupo</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
 		'discussions' => 'Discusiones',
 		'description' => 'Descripción',
+		'descriptionprogram' => 'Descripción de la convocatoria',
 		'mterms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
 		'terms' => 'Términos',
+		'termsprogram' => 'Términos de la convocatoria',
 		'attached' => 'Anexos',
 		'step1' => 'Selección convocatoria',
 		'step2' => 'Aceptación de términos',
 		'step3' => 'Datos básicos',
 		'step4' => 'Información complementaria',
 		'program' => 'Convocatoria',
-		'title' => 'Convocatorias'
+		'title' => 'Convocatorias',
+		'closed'=>'Convocatoria cerrada',
+		'open'=>'Convocatoria <span class="success-text">abierta</span>',
+		'closedmessage'=>'Esta convocatoria se encuentra cerrada.',
+		'notallowedmessage'=>'No puedes participar en esta convocatoria'
 	],
 
 	// Entidades
@@ -69,6 +75,8 @@ return [
 		'remove' => 'Eliminar emprendimiento',
         'businessmodel' => 'Modelo de negocio',
         'createentity' => 'Crear emprendimiento',
+		'title' => 'Entidades',
+		'placecholder' => 'Selecciona una entidad',
         
 		'project' => [
 			'stage' => 'Etapa',
@@ -282,12 +290,16 @@ return [
     'text_security' => [
 		'email' => ''
     ],
-    
+
+	// Eventos
     'event' => [
         'button' => [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
-        ]
+        ],
+		'closed' => 'Evento Cerrado',
+		'modal' => '¿ Realmente deseas participar en este evento ?'
+
     ],
 
 	'calls' => [

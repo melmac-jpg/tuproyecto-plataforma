@@ -233,6 +233,7 @@ class CompraController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
+
 		if ($request->ajax()) {
 			// Decrypt id
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
@@ -261,9 +262,25 @@ class CompraController extends Controller
 					if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
 						abort(403);
 					}
+					$response->codigo_acuerdo_compra_decrypt = $codigo_acuerdo_compra;
+
+					$deliverableFinal = EntregableAcuerdo::getDeliverableFinal($codigo_acuerdo_compra);
+
 					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					if ($deliverableFinal != null) {
+						$response->codigo_adjunto_informe_final = $deliverableFinal->codigo_adjunto;
+						$response->nombre_adjunto_informe_final = $deliverableFinal->nombre_adjunto;
+						$response->direccion_adjunto_informe_final = $deliverableFinal->direccion_adjunto;
+					}
+
+					$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
+
 				}
 			}
+
+			$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
 			return response()->json($response);
 		}
 		abort(404);
@@ -412,6 +429,7 @@ class CompraController extends Controller
 								$state_purchase = 'confirmed';
 							} else {
 								$agreement->codigo_estado = Estado::getState('to_finalize');
+								$agreement->fecha_aceptacion_entregables = date('Y-m-d');
 								$agreement->save();
 
 								$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);

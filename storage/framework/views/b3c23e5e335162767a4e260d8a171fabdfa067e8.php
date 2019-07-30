@@ -371,15 +371,15 @@
 			            </li>
 			        </ul>
         		</li>
-        		<li class="text-right has-image no-wrap">
-        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-			            <i class="mdi mdi-upload"></i>
-			        </div>
-			        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
-			        	<i class="mdi mdi-download"></i>
-			        </a>
-			        <span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
-	            </li>
+				<li class="text-right has-image no-wrap">
+					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+						<i class="mdi mdi-upload"></i>
+					</div>
+					<a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
+						<i class="mdi mdi-download"></i>
+					</a>
+					<span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
+				</li>
         	</ul>
         	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
         </div>
@@ -1203,6 +1203,7 @@
 	
 	<script type="text/template" id="buttons-purchases-tpl">
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+
 			<% if(state_purchase == 'pending'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
@@ -1344,9 +1345,10 @@
 				</li>
 			</ul>
 			<% }else if( state_purchase == 'finalized') { %>
-				<li>
-					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
-				</li>
+				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Finalizado</a>
+				<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+					<li><a class="deriverables-sale">Revisar entregables</a></li>
+				</ul>
 			<% } %>
 		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
 			<li>
@@ -1465,7 +1467,7 @@
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
 					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.industry')); ?></option>
 					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>

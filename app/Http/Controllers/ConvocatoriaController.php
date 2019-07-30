@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 
 use View, Response, App, Auth, Input;
+use Log;
 
 use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
 
@@ -32,7 +33,8 @@ class ConvocatoriaController extends Controller {
 	public function index(Request $request)
 	{
 		if($request->ajax()){
-			return response()->json(Convocatoria::getCalls( $request->all() ));
+			$return = response()->json(Convocatoria::getCalls( $request->all() ));
+			return $return;
 		}
 		return View::make('core/call/main');
 	}

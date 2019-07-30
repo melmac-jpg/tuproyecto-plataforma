@@ -175,7 +175,7 @@ app || (app = {});
                         var $elAreaResult = $('#chart-area-result-program');
 
                         report = cdata.report;
-                        console.log('report',report);
+
 
                         reportData = report['data_general'];
 

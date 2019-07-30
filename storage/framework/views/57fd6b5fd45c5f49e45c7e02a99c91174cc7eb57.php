@@ -20,47 +20,10 @@
 <?php $__env->startSection('content'); ?>
 	<section id="calls-wrapper">
         <!-- module navigation -->
-        <div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
-            <div class="row">
-                <div class="small-12 columns">
-                    <ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-                        <li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-                            <a href="" class="linkto-inst-color">Programas</a>
-                        </li>
-                        <li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-                            <a class="linkto-inst-color" href="" title="">Mi contenido</a>
-                        </li>
-                        <li class="tab-title has-dropdown tab-more" data-options role="navigation">
-                            <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
-                            <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet f-dropdown">
-                                <li>
-                                    <a href="" class="mdi mdi-plus drop-icon-left">Option 1</a>
-                                </li>
-                                <li>
-                                    <a href="" class="mdi mdi-plus drop-icon-left">Option 2</a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+        
 
         <!-- module responsive navigation -->
-        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
-            <div class="row collapse">
-                <div class="small-12 columns">
-                    <dl class="sub-nav">
-                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Principal<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main" aria-hidden="true">
-                            <li class="">
-                                <a href="" title="">Programas</a>
-                            </li>
-                        </ul>
-                    </dl>
-                </div>
-            </div>
-        </div>
+        
 
 		<div class="fx-main-content">
 			

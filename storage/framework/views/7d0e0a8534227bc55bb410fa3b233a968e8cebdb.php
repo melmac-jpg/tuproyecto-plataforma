@@ -440,6 +440,14 @@
 										<div id="project-industry-container" class="editable-item">
 											
 										</div>
+										<br />
+									</li>
+									<li>
+										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.stage')); ?></h6>
+										<div id="project-stage-container">
+											
+										</div>
+										<br />
 									</li>
 									<li>
 										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.creator')); ?></h6>

@@ -413,50 +413,71 @@
 {{-- Template attachments file final report uploader --}}
 <script type="text/template" id="qq-attachments-final-report-template">
 
-	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
-		<div class="row">
-			<div class="mobile-12 small-10 tablet-4 tablet-centered columns">
-				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button xsmall expand sky-blue btn-shadow radius">
-					<div>Selecciona tu archivo</div>
-				</div>
-			</div>
-		</div>
-		<div id="bar-progress" class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
-			<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
-		</div>
-		<div class="qq-upload-drop-area-selector qq-upload-drop-area" qq-hide-dropzone>
-			<span class="qq-upload-drop-area-text-selector"></span>
-		</div>
-		<span class="qq-drop-processing-selector qq-drop-processing">
-			<span>Processing dropped files...</span>
-			<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
-		</span>
-		<div class="content-list-attachments scroll-general-v">
-			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
-				<li>
-					<div class="qq-progress-bar-container-selector">
-						<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
-					</div>
-					<div class="row">
-						<div class="tablet-12 columns">
-							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
-							<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
-							<a class="preview-link" target="_blank">
-								<span class="qq-upload-file-selector qq-upload-file"></span>
+	<div class="qq-uploader-selector qq-uploader-one-attachment">
+		<div class="content-attachment scroll-general-v">
+			<ul class="no-bullet inline-list-grid align-center">
+				<li class="text-right">
+					<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+						<li>
+							<div class="qq-progress-bar-container-selector">
+								<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+							</div>
+							<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+							<a class="preview-link dark-text" target="_blank">
+								<span class="qq-upload-file-selector qq-upload-file text-md"></span>
 							</a>
-							<span class="qq-upload-size-selector qq-upload-size"></span>
-
 							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
-							<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
-							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
-							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+							<span class="qq-upload-size-selector qq-upload-size"></span>
+							<button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-close sky-blue mdi-24"></i>
+							</button>
+							<button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-reload sky-blue mdi-24"></i>
+							</button>
+							<button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-delete sky-blue mdi-24"></i>
+							</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
-						</div>
+						</li>
+						</li>
+					</ul>
+				</li>
+				<li class="text-right has-image no-wrap">
+					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+						<i class="mdi mdi-upload"></i>
 					</div>
+					<a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
+						<i class="mdi mdi-download"></i>
+					</a>
+					<span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
 				</li>
 			</ul>
 		</div>
+
+		{{-- <dialog class="qq-alert-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">Close</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-confirm-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">No</button>
+                <button type="button" class="qq-ok-button-selector">Yes</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-prompt-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <input type="text">
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">Cancel</button>
+                <button type="button" class="qq-ok-button-selector">Ok</button>
+            </div>
+        </dialog> --}}
 	</div>
 </script>
 
@@ -580,6 +601,15 @@
 	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
 		<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+	</div>
+</script>
+
+{{-- Info Stages Project template--}}
+<script type="text/template" id="info-stage-project-tpl">
+	<div>
+		<% if(typeof stage !== 'undefined' && stage ) { %>
+			<span><%- stage %> </span>
+		<% } %>
 	</div>
 </script>
 

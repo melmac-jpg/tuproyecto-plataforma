@@ -22,7 +22,7 @@
 @section('content')
 	<section id="calls-wrapper">
         <!-- module navigation -->
-        <div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
+        {{-- <div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
@@ -46,10 +46,10 @@
                     </ul>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- module responsive navigation -->
-        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
+        {{-- <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
@@ -62,7 +62,7 @@
                     </dl>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 		<div class="fx-main-content">
 			{{-- <div class="fx-col-left is-hide">

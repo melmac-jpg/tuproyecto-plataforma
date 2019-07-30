@@ -41,9 +41,11 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
-			attributes['step'] = this.parameters.step;
+            attributes['step'] = this.parameters.step;
 
-			// Initialize attributes
+
+
+            // Initialize attributes
 
 			this.$el.html( this.template(attributes) );
 			this.renderForm();

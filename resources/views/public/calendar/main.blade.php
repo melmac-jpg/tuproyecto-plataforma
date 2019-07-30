@@ -124,25 +124,47 @@
 									<span>, <%- window.moment(fecha_fin_evento).format("dddd DD [{{ Lang::get('app.of') }}] MMMM [{{ Lang::get('app.of') }}] YYYY") %></span>
 								<% } %>
 								<span class="vertical-separator">·</span>
-								<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% if(hora_inicio_evento && !hora_fin_evento) { %>
+									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %></span>
+								<% } else if (!hora_inicio_evento && hora_fin_evento) { %>
+									<span><%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% } else { %>
+									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% } %>
 							</li>
 						</ul>
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+						{{-- <label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas ? etapas : '' %></span></label> --}}
+						<br>
+						{{-- <label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias ? categorias : '' %></span></label> --}}
 
-						<div class="bottom-item-list">
-							<ul class="card-user-entry inline-list-grid align-center no-spacing">
-								<li class="has-image">
-									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+                        <div class="event-botom-list">
+                            <ul class="inline-list-grid align-center">
+                                <li class="text-left">
+                                    <% if(nombre_organizador_principal){ %>
+                                    <ul class="card-user-entry inline-list-grid align-center no-spacing">
+								        <li class="has-image">
+									        <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+										        <img class="rounded-img" src="<%- imagen_organizador_principal ? imagen_organizador_principal : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+									        </a>
+								        </li>
+								        <li class="card-user-name">
+									        <a class="bold-text text-sm"><%- nombre_organizador_principal ? nombre_organizador_principal : '' %></a>
+								        </li>
+                                    </ul>
+                                    <% } %>
+                                </li>
+
+                                <li class="text-right">
+                                    <div class="card-user-entry">
+                                        <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
 										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
-									</a>
-								</li>
-								<li class="card-user-name">
-									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
-								</li>
-								<li>
-									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light right"></i>
-								</li>
-							</ul>
-						</div>
+									    </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
 					</div>
 				</div>
 			</div>
@@ -211,7 +233,11 @@
 								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 							</div>
 						</div>
-
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+						<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
+						<br>
+						<label class="label single dark-text text-ms bold-text"> Categorias(s): <span class="lighter-text gray-dark-text text-md"> <%- categorias ? categorias : '' %> </span></label>
+						<br><br>
 						<div class="row">
 							<div class="mobile-12 tablet-9 columns">
 								<div class="event-owner">
@@ -241,9 +267,15 @@
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
 										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
-										<span class="selection-text text-sm gray-base-text">
-											<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
-										</span>
+										<% if(url_evento_organizador) { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-left text-sm" value="<%- url_evento_organizador %>">
+											</span>
+										<% } else { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+											</span>
+										<% } %>
 									</div>
 								</div>
 							</div>

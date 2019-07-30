@@ -23,85 +23,108 @@
 					</div>
 				</div>
 				<div class="small-9 columns">
-                    @if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
-                        <div class="search-results h-hollow-bottom margin-item-bottom">
-                            <p><b>2400 </b>Resultados</p>
-                        </div>
-                        <div class="section-title margin-item-bottom">
-                            <span>Eventos (84) </span><a href="calendario" class="text-md">Ver más</a>
-                        </div>
-						<div class="content-data-list content-result-searches">
-							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events responsive-browse">
-								@foreach ($answer['hits'] as $hit)
-									@if($hit['type'] == 'program')
-										<li class="item-events item-carousel">
-	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-												<div class="list-item-wrap radius">
-													<div class="top-item-list no-border">
-														<div class="item-thumb">
-															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+				@if(is_array($answer) && isset($answer['total_count']))
+					<div class="search-results h-hollow-bottom margin-item-bottom">
+							<p><b>{{$answer['total_count']}} </b>Resultados</p>
+					</div>
+					@if($answer['total_count'] > 0)
+						@if(is_array($answer) && isset($answer['program']) && count($answer['program'])> 0)
+							<div class="section-title margin-item-bottom">
+								<span>Programas ({{ $answer['facets']['type']['program'] ?? count($answer['program']) }}) </span><a href={{route('convocatoria.index')}} class="text-md">Ver más</a>
+							</div>
+							<div class="content-data-list content-result-searches">
+								<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
+									@foreach ($answer['program'] as $hit)
+										@if($hit['type'] == 'program')
+											<li>
+												<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+													<div class="list-item-wrap radius">
+														<div class="top-item-list no-border">
+															<div class="item-thumb">
+																<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+															</div>
 														</div>
-													</div>
-													<div class="text-left content-item-list">
-														<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
-														@php
-															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
-														@endphp
-														<p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>
-															@foreach(explode( ',', $categories ) as $i => $category)
-																@if($category)
-																	@if($i + 1 < count(explode( ',', $categories )) )
-																		<span>{{$category }}, </span>
+														<div class="text-left content-item-list">
+															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+															<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
+															@php
+																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
+															@endphp
+															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
+																@foreach(explode( ',', $categories ) as $i => $category)
+																	@if($category)
+																		@if($i + 1 < count(explode( ',', $categories )) )
+																			<span>{{$category }}, </span>
+																		@else
+																			<span>{{$category }} </span>
+																		@endif
+																	@endif
+																@endforeach
+															</p>
+															<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
+																@php
+																	$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+																@endphp
+																@foreach(explode( ',', $stages ) as $i => $stage)
+																	@if($stage)
+																		@if($i + 1 < count(explode( ',', $stages )) )
+																			<span>{{$stage }}, </span>
+																		@else
+																			<span>{{$stage }} </span>
+																		@endif
+																	@endif
+																@endforeach
+															</p>
+															<p class="text-sm light-text">
+																@php
+																	$lang = 'es';
+																	$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
+
+																	$message = TuProyecto::remainingDaysToEnd($date);
+																	$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
+																@endphp
+																@if($date)
+																	@if($message)
+																		<span class="success-text">Abierta:</span> {!! $formattedDate !!}
+																		<span>( {{ $message   }})</span>
 																	@else
-																		<span>{{$category }} </span>
+																		<span class='alert-text'>{!!  transtp('programs.closed') !!}</span>
 																	@endif
 																@endif
-															@endforeach
-														</p>
-														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
-															@php
-																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
-															@endphp
-															@foreach(explode( ',', $stages ) as $i => $stage)
-																@if($stage)
-																	@if($i + 1 < count(explode( ',', $stages )) )
-																		<span>{{$stage }}, </span>
-																	@else
-																		<span>{{$stage }} </span>
-																	@endif
-																@endif
-															@endforeach
-														</p>
-														<p class="text-sm light-text">
-															@php
-																$lang = 'es';
-																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
-																$message = TuProyecto::remainingDaysToEnd($date);
-															@endphp
-
-															<bold class="dark-text">Cierre:</bold> {!! $date !!}
-															<span>( {{ $message   }} de la fecha final)</span>
-														</p>
-
-														<div class="bottom-item-list">
-															<ul class="inline-list-grid align-center">
-																<li class="text-right item-search-icon">
-																	<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-																</li>
-															</ul>
+															</p>
+															<div class="bottom-item-list">
+																<ul class="inline-list-grid align-center">
+																	<li class="text-right item-search-icon">
+																		<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																	</li>
+																</ul>
+															</div>
 														</div>
 													</div>
-												</div>
-											</a>
-										</li>
-									@else
-										<li>
-											<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-												<div class="item-wrap-list radius">
-													<div class="top-item-list no-border">
-														<div class="item-thumb">
-															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+												</a>
+											</li>
+										@endif
+									@endforeach
+								</ul>
+							</div>
+							<div class="h-hollow-bottom margin-item-bottom">
+							</div>
+						@endif
+						@if(is_array($answer) && isset($answer['event']) && count($answer['event'])> 0)
+							<div class="section-title margin-item-bottom">
+								<span>Eventos ({{ $answer['facets']['type']['event'] ?? count($answer['event']) }}) </span><a href={{route('calendario.index')}} class="text-md">Ver más</a>
+							</div>
+							<div class="content-data-list content-result-searches">
+								<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 large-block-grid-3 browse-list-mask browse-list-search slick-browse-events responsive-browse">
+									@foreach ($answer['event'] as $hit)
+										@if($hit['type'] == 'event')
+											<li class="item-events item-carousel">
+												<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+													<div class="list-item-wrap radius">
+														<div class="top-item-list no-border">
+															<div class="item-thumb">
+																<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+															</div>
 														</div>
 													</div>
 													<div class="content-item-list text-left">
@@ -161,70 +184,177 @@
 															@endforeach
 														</p>
 														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
+
+														<div class="text-left content-item-list">
+															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+															<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
+
 															@php
-																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 															@endphp
-															@foreach(explode( ',', $stages ) as $i => $stage)
-																@if($stage)
-																	@if($i + 1 < count(explode( ',', $stages )) )
-																		<span>{{$stage }}, </span>
+															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
+																@foreach(explode( ',', $categories ) as $i => $category)
+																	@if($category)
+																		@if($i + 1 < count(explode( ',', $categories )) )
+																			<span>{{$category }}, </span>
+																		@else
+																			<span>{{$category }} </span>
+																		@endif
+																	@endif
+																@endforeach
+															</p>
+															<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
+																@php
+																	$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+																@endphp
+																@foreach(explode( ',', $stages ) as $i => $stage)
+																	@if($stage)
+																		@if($i + 1 < count(explode( ',', $stages )) )
+																			<span>{{$stage }}, </span>
+																		@else
+																			<span>{{$stage }} </span>
+																		@endif
+																	@endif
+																@endforeach
+															</p>
+															@if(isset($hit['location']))
+																<p class="text-sm light-text">
+																	{!! isset($hit['_highlightResult']['location']) ? $hit['_highlightResult']['location']['value'] : $hit['location'] !!}
+																</p>
+															@endif
+															<p class="text-sm light-text">
+																@php
+																	$lang = 'es';
+																	$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
+																	$message = TuProyecto::remainingDaysToEnd($date);
+
+																	$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
+																@endphp
+
+																@if($date)
+																	@if($message)
+																		<span class="success-text">Abierto:</span> {!! $formattedDate !!}
+																		<span>( {{ $message   }})</span>
 																	@else
-																		<span>{{$stage }} </span>
+																		<span class='alert-text'>{!!  transtp('event.closed') !!}</span>
 																	@endif
 																@endif
-															@endforeach
-														</p>
-														<p class="text-sm light-text">
+															</p>
+															<div class="bottom-item-list">
+																<ul class="inline-list-grid align-center">
+																	<li class="text-right item-search-icon">
+																		<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																	</li>
+																</ul>
+															</div>
+														</div>
+													</div>
+												</a>
+											</li>
+										@endif
+									@endforeach
+								</ul>
+							</div>
+							<div class="h-hollow-bottom margin-item-bottom">
+							</div>
+						@endif
+						@if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
+							<div class="section-title margin-item-bottom">
+								<span>Servicios ({{ $answer['facets']['type']['product'] ?? count($answer['product']) }}) </span> <a href={{route('marketplace.index')}} class="text-md">Ver más</a>
+							</div>
+							<div class="content-data-list content-result-searches">
+								<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
+									@foreach ($answer['product'] as $hit)
+										@if($hit['type'] == 'product')
+											<li>
+												<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+													<div class="list-item-wrap radius">
+														<div class="top-item-list no-border">
+															<div class="item-thumb">
+																<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+															</div>
+														</div>
+														<div class="text-left content-item-list">
+															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+															<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
 															@php
-																$lang = 'es';
-																$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
-																$message = TuProyecto::remainingDaysToEnd($date);
+																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 															@endphp
-
-															<bold class="dark-text">Cierre:</bold> {!! $date !!}
-															<span>( {{ $message   }} de la fecha final)</span>
-														</p>
-
-														<div class="bottom-item-list">
-															<ul class="inline-list-grid align-center">
-																<li class="text-right item-search-icon">
-																	<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-																</li>
-															</ul>
+															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
+																@foreach(explode( ',', $categories ) as $i => $category)
+																	@if($category)
+																		@if($i + 1 < count(explode( ',', $categories )) )
+																			<span>{{$category }}, </span>
+																		@else
+																			<span>{{$category }} </span>
+																		@endif
+																	@endif
+																@endforeach
+															</p>
+															@if(isset($hit['precio']))
+															<p class="text-sm light-text">
+																<span class="dark-text">Valor: </span>
+																<span>{{isset($hit['_highlightResult']['precio']) ? $hit['_highlightResult']['precio']['value'] : $hit['precio']}}</span>
+															</p>
+															@endif
+															<div class="bottom-item-list">
+																<ul class="inline-list-grid align-center">
+																	<li class="text-right item-search-icon">
+																		<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																	</li>
+																</ul>
+															</div>
 														</div>
 													</div>
-												</div>
-											</a>
-										</li>
-									@else
-										<li>
-											<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-												<div class="item-wrap-list radius">
-													<div class="top-item-list no-border">
-														<div class="item-thumb">
-															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+												</a>
+											</li>
+										@endif
+										@endforeach
+								</ul>
+							</div>
+								<div class="h-hollow-bottom margin-item-bottom">
+								</div>
+						@endif
+							@if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
+								<div class="section-title margin-item-bottom">
+									<span>Mentores ({{ $answer['facets']['type']['mentor'] ?? count($answer['mentor']) }}) </span>  <a href={{route('mentoria.index')}} class="text-md">Ver más</a>
+								</div>
+								<div class="content-data-list content-result-searches">
+									<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
+										@foreach ($answer['mentor'] as $hit)
+											@if($hit['type'] == 'mentor')
+												<li>
+													<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+														<div class="list-item-wrap radius">
+															<div class="top-item-list no-border">
+																<div class="item-thumb">
+																	<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+																</div>
+															</div>
+															<div class="text-left content-item-list">
+																<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+																@if(isset($hit['speciality_name']))
+																	<p class="text-sm light-text ellipsis"><span class="dark-text">Especialidad: </span>{!! isset($hit['_highlightResult']['speciality_name']) ? $hit['_highlightResult']['speciality_name']['value'] : $hit['speciality_name'] !!}</p>
+																@endif
+																<div class="bottom-item-list">
+																	<ul class="inline-list-grid align-center">
+																		<li class="text-right item-search-icon">
+																			<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																		</li>
+																	</ul>
+																</div>
+															</div>
 														</div>
-													</div>
-													<div class="content-item-list text-left">
-														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
-														<div class="bottom-item-list">
-															<ul class="inline-list-grid align-center">
-																<li class="text-right item-search-icon">
-																	<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-																</li>
-															</ul>
-														</div>
-													</div>
-												</div>
-											</a>
-										</li>
-									@endif
-								@endforeach
-							</ul>
-						</div>
-					@else
-						@include('public.noresults', ['visible' => true, 'panel' => true])
+													</a>
+												</li>
+											@endif
+										@endforeach
+									</ul>
+								</div>
+							@endif
+						@else
+							@include('public.noresults', ['visible' => true, 'panel' => true])
+						@endif
 					@endif
 				</div>
 			</div>
