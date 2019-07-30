@@ -4182,6 +4182,8 @@ app || (app = {});
             'register': false,
             'categorias' : [],
             'etapas': [],
+            'register': false,
+            'nombre_organizador_principal': ''
         },
 
         /**
@@ -46215,6 +46217,8 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
+
+            console.log(attributes);
 
             this.$el.html( this.template(attributes) );
 

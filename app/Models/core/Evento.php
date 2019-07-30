@@ -137,7 +137,9 @@ class Evento extends Model {
    	{
    		$events = [];
 		$query = Evento::query();
-        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'nickname_usuario', 'imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
+		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
 		DB::raw("( SELECT string_agg(etapa_contenido.nombre_etapa_contenido::text, ',') as etapas
 		 FROM core.etapa_contenido
@@ -161,6 +163,8 @@ class Evento extends Model {
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->leftJoin('seguridad.usuario as usprorg', 'usprorg.codigo_usuario', '=', 'evento.seg_codigo_usuario');
 
 		// Left join mentoring
 		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
@@ -297,11 +301,13 @@ class Evento extends Model {
 						$object->nombre_usuario = $event->nombre_usuario;
 						$object->nickname_usuario = $event->nickname_usuario;
 						$object->imagen_usuario = $event->imagen_usuario;
+						$object->imagen_organizador_principal = $event->imagen_organizador_principal;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
 						$object->imagen_evento = $event->imagen_evento;
 						$object->resumen_evento = $event->resumen_evento;
 						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 						$object->pago_evento = $event->pago_evento;
+						$object->nombre_organizador_principal = $event->nombre_organizador_principal;
 						$object->etapas = $event->etapas ? $event->etapas : null;
 						$object->categorias = $event->categorias ? $event->categorias : null;
 					break;
