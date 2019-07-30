@@ -62887,27 +62887,28 @@ ul.format-countdown > li {
           /* line 169, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
           #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .title-item-list {
             font-size: 1.125rem;
-            height: auto;
-            overflow: hidden; } }
-      /* line 176, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+            height: 1.625rem;
+            overflow: hidden;
+            margin: 0; } }
+      /* line 177, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list > ul {
         line-height: 1.2; }
-      /* line 180, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+      /* line 181, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
       #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .event-botom-list {
         position: relative;
         bottom: 0; }
-        /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .event-botom-list .card-user-entry .rounded-thumb .rounded-img {
           width: 28px;
           height: 28px;
           min-width: 28px; }
           @media only screen and (min-width: 40.0625em) {
-            /* line 187, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+            /* line 188, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
             #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .event-botom-list .card-user-entry .rounded-thumb .rounded-img {
               width: 35px;
               height: 35px;
               min-width: 35px; } }
-        /* line 200, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
+        /* line 201, ../../resources/assets/sass/material/layout/sections/calendar/_event-browse.scss */
         #main-wrap #calendar-wrapper #calendar-content #content-calendar-events #events-wall-browse .events-content .events-list .content-item-list .event-botom-list .card-user-entry .card-user-name {
           line-height: 12px; }
 
