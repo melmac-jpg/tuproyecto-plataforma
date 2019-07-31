@@ -72,7 +72,7 @@
 			<div id="date-events-<%- id %>" class="date-events-content">
 				
 			</div>
-			<div id="content-events-list-<%- id %>" class="events-content panel-content radius-tablet-up">
+			<div id="content-events-list-<%- id %>" class="events-content">
 				<ul id="calendar-events-list-<%- id %>" class="mobile-block-grid-1 browse-list-mask browse-list-events adaptive-images events-list">
 					
 				</ul>
