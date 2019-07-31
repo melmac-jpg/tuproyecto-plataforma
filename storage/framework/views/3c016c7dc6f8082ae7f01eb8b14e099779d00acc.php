@@ -78,14 +78,14 @@
 																	$lang = 'es';
 																	$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
 
-																	$message = TuProyecto::remainingDaysToEnd($date);
+																	$messageDate = TuProyecto::remainingDaysToEnd($date);
 																	$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
 																?>
 																<?php if($date): ?>
-																	<?php if($message): ?>
+																	<?php if($messageDate): ?>
 																		<span class="success-text">Abierta:</span> <?php echo $formattedDate; ?>
 
-																		<span>( <?php echo e($message); ?>)</span>
+																		<span>( <?php echo e($messageDate); ?>)</span>
 																	<?php else: ?>
 																		<span class='alert-text'><?php echo transtp('programs.closed'); ?></span>
 																	<?php endif; ?>
@@ -226,16 +226,16 @@
 																<?php
 																	$lang = 'es';
 																	$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
-																	$message = TuProyecto::remainingDaysToEnd($date);
+																	$messageDate = TuProyecto::remainingDaysToEnd($date);
 
 																	$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
 																?>
 
 																<?php if($date): ?>
-																	<?php if($message): ?>
+																	<?php if($messageDate): ?>
 																		<span class="success-text">Abierto:</span> <?php echo $formattedDate; ?>
 
-																		<span>( <?php echo e($message); ?>)</span>
+																		<span>( <?php echo e($messageDate); ?>)</span>
 																	<?php else: ?>
 																		<span class='alert-text'><?php echo transtp('event.closed'); ?></span>
 																	<?php endif; ?>
