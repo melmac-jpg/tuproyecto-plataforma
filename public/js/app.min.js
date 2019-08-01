@@ -18918,8 +18918,10 @@ app || (app = {});
 		* render info summary
 		*/
 		renderInfoSummary: function (model, value, opts) {
-
-			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary(this.model.toJSON()) );
+		    var attributes = this.model.toJSON();
+		    var biografia = attributes.biografia_usuario.replace(/<\/?[^>]+(>|$)/g, "");
+            attributes.biografia_usuario = biografia;
+			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary( this.model.toJSON() ) );
 			this.ready();
 		},
 
