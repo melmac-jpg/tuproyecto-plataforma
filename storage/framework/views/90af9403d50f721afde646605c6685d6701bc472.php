@@ -13,7 +13,11 @@
                                 <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/testimonial/manuel-gomez.jpg" />
                             </div>
                             <div class="testimonial-text-container">
+<<<<<<< HEAD
                                 <h4 class="quote-title paragraph-vpadding-top">“Haber participado en Plan Crecer Franquicias nos dio la información que necesitábamos para elegir el camino de expansión de nuestra marca”</h4>
+=======
+                                <h4 class="quote-title paragraph-vpadding-top">“Valle Impacta nos ayudó a conocer lo que el mercado quería de nosotros y no lo que nosotros necesitábamos del mercado”</h4>
+>>>>>>> 7014cfe7ee84a53f80177fd73e64fa91ab04e8c4
                                 <h5 class="black-text bold-text">Manuel Gómez Gutiérrez</h5>
                                 <p class="gray-text">Fundador Fiore Gelatería</p>
                             </div>
