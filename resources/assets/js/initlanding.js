@@ -1744,7 +1744,7 @@ var app = app || {};
                     slidesToShow: 1,
                     slidesToScroll: 1,
                     autoplay: true,
-                    autoplaySpeed: 4000,
+                    autoplaySpeed: 14000,
                     centerMode: false,
                     infinite: true,
                     speed: 350,

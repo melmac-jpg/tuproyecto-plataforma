@@ -168,8 +168,9 @@
 
 							.title-item-list {
 								font-size: rem-calc(18);
-								height: auto;
+								height: rem-calc(26);
 								overflow: hidden;
+								margin: 0;
 							}
 						}
 
@@ -177,23 +178,22 @@
 							line-height: 1.2;
 						}
 
-						.bottom-item-list {
-							position: absolute;
+						.event-botom-list {
+							position: relative;
 							bottom: 0;
 
 							.card-user-entry {
-								> li {
-									.rounded-thumb {
-										.rounded-img {
-											width: 28px;
-											height: 28px;
-											min-width: 28px;
 
-											@media #{$tablet-up} {
-												width: 35px;
-												height: 35px;
-												min-width: 35px;
-											}
+								.rounded-thumb {
+									.rounded-img {
+										width: 28px;
+										height: 28px;
+										min-width: 28px;
+
+										@media #{$tablet-up} {
+											width: 35px;
+											height: 35px;
+											min-width: 35px;
 										}
 									}
 								}

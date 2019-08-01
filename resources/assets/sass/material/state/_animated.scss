@@ -256,25 +256,25 @@ $material-transition-delay: 0s !default;
 // 02. list items animated
 // -----------------------
 .content-data-list {
-	ul[class*=browse-list-] {
-		> li {
-			> [class*=item-], .item-wrap-list {
-				@include transition(box-shadow 250ms ease-out, background-color 250ms ease-out);
+	// ul[class*=browse-list-] {
+	// 	> li {
+	// 		> [class*=item-], .item-wrap-list {
+	// 			@include transition(box-shadow 250ms ease-out, background-color 250ms ease-out);
 
-				&:hover {
-					@include box-shadow($box-shadow-item-hover);
-				}
-			}
-		}
+	// 			&:hover {
+	// 				@include box-shadow($box-shadow-item-hover);
+	// 			}
+	// 		}
+	// 	}
 
-		.item-wrap-list {
-			@include transition(box-shadow 250ms ease-out, background-color 250ms ease-out);
+	// 	.item-wrap-list {
+	// 		@include transition(box-shadow 250ms ease-out, background-color 250ms ease-out);
 
-			&:hover {
-				@include box-shadow($box-shadow-item-hover);
-			}
-		}
-	}
+	// 		&:hover {
+	// 			@include box-shadow($box-shadow-item-hover);
+	// 		}
+	// 	}
+	// }
 }
 
 // ----------------------

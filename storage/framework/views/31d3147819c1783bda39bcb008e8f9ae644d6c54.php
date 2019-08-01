@@ -307,7 +307,7 @@
         <small class="description-field-form">
         	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
             <div class="qq-upload-button-selector qq-upload-btn-picture">
-	            <div>Cambiar imagen.</div>
+	            <div><?php echo e(transtp('programs.uploadimgprogram')); ?></div>
 	        </div>
         </small>
         <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
@@ -692,7 +692,7 @@
 				<div class="small-12 columns save-section">
 					<div class="row">
 						<div class="mobile-12 columns">
-                            <div class="text-right">              
+                            <div class="text-right">
                                 <?php echo Form::submit('Solicitar', array('class' => 'button xsmall sky-blue radius')); ?>
 
 			                </div>

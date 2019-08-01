@@ -33,6 +33,7 @@ $color-function-factor: -15% !default;
 // 13. Styles for search section
 // 14. Styles for modules menu
 // 15. Styles for slick slider
+// 16. Styles for lists
 
 // =====================
 // a. list global styles
@@ -766,6 +767,11 @@ ul.list-circles-entrepreneurship {
 	* 14. Styles for modules menu tabs
 	* ====================================
 	*/
+
+	.wrapper-module-menu-section, .wrapper-module-responsive-nav, #drop-desk-nav, #drop-main-menu {
+    background-color: rgba($secondary-color, 0.85);
+	}
+
   .wrapper-submenu-section {
     .tabs-sub-nav-alt {
       background-color: #{$secondary-color};
@@ -790,7 +796,7 @@ ul.list-circles-entrepreneurship {
 
   /*
 	* ====================================
-	// 15. Styles for slick slider
+	* 15. Styles for slick slider
 	* ====================================
 	*/
 	.slick-slider {
@@ -802,4 +808,29 @@ ul.list-circles-entrepreneurship {
 			}
 		}
 	}
+
+	/*
+	* ====================
+	* 16. Styles for lists
+	* ====================
+	*/
+	
+	.content-data-list {
+		.browse-list-mask {
+
+
+			.list-item-wrap {
+
+				&:hover {
+					.content-item-list {
+            .participate-action {
+				      color: #{$secondary-color};
+            }
+				  }
+				}
+			}
+		}
+	}
+
+	
 }

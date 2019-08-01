@@ -4,7 +4,7 @@ return [
 	'mail.subject' => 'Confirmación Inscripción Primer Reto',
     // Convocatorias
 	'programs' => [
-        'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Unidad productiva</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
+        'choose' => 'Selecciona tu <strong class="dark-text">Empresa</strong> o <strong class="dark-text">Emprendimiento</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
         'wmessage' => 'Selecciona el programa de tu interés',
 		'descriptionprogram' => 'Descripción del programa',
 		'terms' => 'Requisitos',
@@ -15,7 +15,9 @@ return [
 		'closed'=>'Programa cerrado',
 		'open'=>'Programa <span class="success-text">abierto</span>',
 		'closedmessage'=>'Este programa se encuentra cerrado.',
-		'notallowedmessage'=>'No puedes participar en este programa'
+		'notallowedmessage'=>'No puedes participar en este programa',
+		'selectprogram' => 'Elige una Empresa o Emprendimiento',
+		'uploadimgprogram' => 'Cargar imagen.'
     ],
 
     'event' => [
@@ -29,7 +31,7 @@ return [
 	// Entidades
 	'entities' => [
 		'entity' => 'Entidad',
-		'create' => 'Registro de entidad',
+		'create' => 'Registro de empresa o emprendimiento',
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
 		'mycontent' => 'Mi contenido',
