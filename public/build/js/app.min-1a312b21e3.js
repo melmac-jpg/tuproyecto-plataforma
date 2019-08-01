@@ -17961,7 +17961,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function () {
-
 			// Initialize Attributes
             var attributes = {};
             attributes = _.extend(attributes, this.parameters);
@@ -20108,6 +20107,8 @@ app || (app = {});
 		* @param Object resp
 		*/
 		responseDataReview: function (resp) {
+
+		    console.log(resp);
 
 			var $elToRender = this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project');
 
@@ -57483,7 +57484,7 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({
                 model: this.marketPlaceModel,
                 parameters: {
                     params: queries
@@ -57949,7 +57950,7 @@ app || (app = {});
             });
             this.surveyModel.fetch({ data: queries });
         },
-        
+
         getSurveyResponse: function (survey, queryString) {
 
             var queries = this.parseQueryString(queryString);
@@ -57968,7 +57969,7 @@ app || (app = {});
                 parameters: {
                     params: queries
                 }
-            });             
+            });
             this.surveyModel.fetch({ data: queries });
         },
 
@@ -58092,7 +58093,7 @@ app || (app = {});
         */
         getPayment: function (payment, queryString) {
             var parameters = { 'purchase': payment };
-            
+
             if(!_.isNull(queryString)){
                 parameters.promotion_code = queryString;
             }

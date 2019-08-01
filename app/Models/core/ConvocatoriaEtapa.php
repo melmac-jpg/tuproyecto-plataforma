@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use DB;
 use App\Models;
 
 class ConvocatoriaEtapa extends Model
@@ -17,7 +18,16 @@ class ConvocatoriaEtapa extends Model
 
 	public static function getStagePrograms($etapa, $codigo_eje) {
 		$query = ConvocatoriaInstitucion::query();
-		$query->select('convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria','convocatoria.url_convocatoria');
+		$query->select('convocatoria.codigo_convocatoria', 'convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria','convocatoria.url_convocatoria',
+			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') as etapas
+			 FROM core.etapa_proyecto
+			LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
+		    WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria)"),
+			DB::raw("( SELECT string_agg(categoria_proceso.nombre_categoria_proceso::text, ',') as categorias
+			 FROM core.categoria_proceso
+			LEFT JOIN core.categoria_proceso_insti ON categoria_proceso_insti.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
+			LEFT JOIN core.convocatoria_categoria ON convocatoria_categoria.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
+		    WHERE categoria_proceso_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria)"));
 		$query->join('core.convocatoria', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->join('core.convocatoria_etapa', 'convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->where('convocatoria_etapa.codigo_etapa_proyecto', '=', $etapa);
