@@ -569,7 +569,7 @@
 	<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> {!! $biografia !!}  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> {!! isset($biografia) ? $biografia : '' !!}  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
