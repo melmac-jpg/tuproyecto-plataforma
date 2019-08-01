@@ -61851,12 +61851,15 @@ ul.format-countdown > li {
     max-height: 4.125rem; }
 
 /* line 12, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+#main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases > li, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales > li {
+  overflow: visible; }
+/* line 16, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list {
   padding-bottom: 3.375rem; }
-  /* line 15, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 19, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list .content-item-list, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list .content-item-list {
     padding-bottom: 1.5625rem; }
-  /* line 19, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 23, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list .bottom-item-list, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list .bottom-item-list {
     position: absolute;
     bottom: 0px;
@@ -61864,38 +61867,40 @@ ul.format-countdown > li {
     margin: 0;
     padding: 0.625rem 1.0625rem;
     height: 3.375rem; }
-    /* line 27, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    /* line 31, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
     #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list .bottom-item-list .reveal-data-info, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list .bottom-item-list .reveal-data-info {
       margin-top: -3.3125rem; }
-  /* line 35, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 39, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list .reveal-data-info .list-info-data > li > label, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list .reveal-data-info .list-info-data > li > label {
     display: block;
-    text-align: left; }
-  /* line 41, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    text-align: left;
+    word-break: normal;
+    white-space: pre-wrap; }
+  /* line 47, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .item-wrap-list .reveal-data-info .card-user-info, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .item-wrap-list .reveal-data-info .card-user-info {
     background-color: #FFFFFF;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem; }
-/* line 54, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 60, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .info-project-purchase .has-image, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .info-project-purchase .has-image {
   padding-right: 0.625rem; }
-/* line 58, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 64, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .info-project-purchase img.img-project-purchase, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .info-project-purchase img.img-project-purchase {
   width: 100%;
   height: auto;
   min-width: 6.25rem; }
-/* line 68, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 74, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .info-seller-purchase .has-image, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .info-seller-purchase .has-image {
   padding-right: 0.625rem; }
-/* line 76, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 82, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .info-product-purchase .has-image, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .info-product-purchase .has-image {
   padding-right: 0.625rem; }
-/* line 80, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 86, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .info-product-purchase img.img-product-purchase, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .info-product-purchase img.img-product-purchase {
   width: 100%;
   height: auto;
   min-width: 6.25rem; }
-/* line 88, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 94, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases #buttons-purchase-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases #buttons-purchase-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases #buttons-sale-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases #buttons-sale-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .buttons-purchase-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .buttons-purchase-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .buttons-sale-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-purchases .buttons-sale-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales #buttons-purchase-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales #buttons-purchase-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales #buttons-sale-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales #buttons-sale-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .buttons-purchase-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .buttons-purchase-action button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .buttons-sale-action .button, #main-wrap #marketplace-wrapper #marketplace-content ul.list-my-sales .buttons-sale-action button {
   background-color: transparent;
   border: none;
@@ -61907,29 +61912,29 @@ ul.format-countdown > li {
   padding-left: 0;
   padding-right: 0;
   color: inherit; }
-/* line 105, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+/* line 111, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
 #main-wrap #marketplace-wrapper #marketplace-content .wallet-section {
   padding-top: 12px; }
-  /* line 108, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 114, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .title-panel {
     border-bottom: 1px solid #CCCCCC; }
-  /* line 113, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 119, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .list-separator > li {
     background-color: #F7F7F7;
     padding-left: 20px;
     padding-right: 20px; }
-  /* line 122, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 128, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .list-separatror > li {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 129, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 135, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label {
     color: #999999;
     background-color: #FFFFFF; }
-    /* line 133, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    /* line 139, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
     #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label.wallet-balance {
       color: #14ce00; }
-  /* line 138, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  /* line 144, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
   #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .ballance-number {
     color: #14ce00; }
 
