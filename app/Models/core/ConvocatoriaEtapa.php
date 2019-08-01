@@ -18,7 +18,7 @@ class ConvocatoriaEtapa extends Model
 
 	public static function getStagePrograms($etapa, $codigo_eje) {
 		$query = ConvocatoriaInstitucion::query();
-		$query->select('convocatoria.codigo_convocatoria', 'convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria','convocatoria.url_convocatoria',
+		$query->select('convocatoria.codigo_convocatoria', 'estado.nombre_estado', 'estado.codigo_estado','convocatoria.nombre_convocatoria', 'convocatoria.imagen_convocatoria', 'convocatoria.descripcion_convocatoria','convocatoria.url_convocatoria', 'usuario.codigo_usuario', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.nickname_usuario',
 			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') as etapas
 			 FROM core.etapa_proyecto
 			LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
@@ -30,6 +30,8 @@ class ConvocatoriaEtapa extends Model
 		    WHERE categoria_proceso_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria)"));
 		$query->join('core.convocatoria', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->join('core.convocatoria_etapa', 'convocatoria_etapa.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->leftJoin('seguridad.usuario', 'usuario.codigo_usuario', '=', 'convocatoria.seg_codigo_usuario');
+		$query->leftJoin('core.estado', 'estado.codigo_estado', '=', 'convocatoria.codigo_estado');
 		$query->where('convocatoria_etapa.codigo_etapa_proyecto', '=', $etapa);
 		$query->where('convocatoria.codigo_eje', '=', $codigo_eje);
 		$query->where('convocatoria_institucion.codigo_institucion', '=', 69);

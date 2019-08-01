@@ -63,6 +63,42 @@
 									<div class="content-item-list">
 										<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
 										<%= item.descripcion_convocatoria %>
+										<br>
+										<label  class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"> <%= item.etapas %> </span></label>
+										<br>
+										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- item.categorias %></span></label>
+										<br>
+										<ul class="inline-list-grid align-center state-program-info">
+										<% if(item.codigo_estado == window._tp.getState['active']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
+												</li>
+												<li class="no-warp">
+													<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
+												</li>
+										<% } else if(item.codigo_estado == window._tp.getState['inactive']) { %>
+											<li class="has-image">
+												<i class="mdi mdi-block-helper mdi-18"></i>
+											</li>
+											<li class="no-warp">
+												<label class="label single dark-text text-sm bold-text">{{  transtp('programs.closed') }}</label>
+												<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
+											</li>
+										<% } %>
+										</ul>
+										<% if( item.nombre_usuario ) { %>
+											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
+												<li class="has-image">
+													<a class="mask-thumb">
+														<img src="<%- item.imagen_usuario %>" />
+													</a>
+												</li>
+												<li>
+													<span clas="light-text">Entidad</span>
+													<a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer"><h6><%- item.nombre_usuario %></h6></a>
+												</li>
+											</ul>
+										<% } %>
 									</div>
 								</div>
 							</div>
