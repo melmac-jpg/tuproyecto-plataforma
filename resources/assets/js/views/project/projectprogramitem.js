@@ -108,6 +108,8 @@ app || (app = {});
 		*/
 		responseDataReview: function (resp) {
 
+		    console.log(resp);
+
 			var $elToRender = this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project');
 
 			var templateReview = _.template( ($('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
