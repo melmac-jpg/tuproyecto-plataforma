@@ -76,6 +76,14 @@
 												<li class="no-warp">
 													<label class="label single dark-text text-ms bold-text"><?php echo transtp('programs.open'); ?>  </label>
 												</li>
+										<% } else if(item.codigo_estado == window._tp.getState['inactive']) { %>
+											<li class="has-image">
+												<i class="mdi mdi-block-helper mdi-18"></i>
+											</li>
+											<li class="no-warp">
+												<label class="label single dark-text text-sm bold-text"><?php echo e(transtp('programs.closed')); ?></label>
+												<p class="clean-bottom text-sm gray-base-text"><?php echo e(transtp('programs.closedmessage')); ?></p>
+											</li>
 										<% } %>
 										</ul>
 										<% if( item.nombre_usuario ) { %>
