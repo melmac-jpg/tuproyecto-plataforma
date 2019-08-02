@@ -15,11 +15,15 @@
 									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
 							<div class="section-events-filter">
-								<div class="">
+								{{--<div class="">
 									{!! Form::select("year",['' => ''] + TuProyecto::getYears(1),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
 								</div>
 								<div class="">
 									{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
+								</div>--}}
+								<div class="tablet-6 columns input-field">
+									<label for="fecha_nacimiento_usuario">Fecha del evento</label>
+									<input type="text" name="fecha_evento" id="fecha_evento" value="<% (typeof(fecha_evento) !=='undefined') ? fecha_evento :''  %>"class="dateafterpk validate" required>
 								</div>
 								<div class="">
 									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}

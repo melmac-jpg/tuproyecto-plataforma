@@ -105,7 +105,9 @@ ProyectoController extends Controller {
 						$user->telefono_usuario = Input::get('telefono_usuario');
 					}
 
-		   			if( Input::has('fecha_nacimiento_usuario') && Input::get('fecha_nacimiento_usuario') != '' ){
+
+		   			if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
+
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
 	        		}
 

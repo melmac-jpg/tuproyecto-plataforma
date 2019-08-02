@@ -274,7 +274,7 @@ app || (app = {});
             this.$('#identification-user').html( this.templateIdentifications( attributes ) );
             this.ready();
         },
-
+        templateIdentifications
         /**
         * render level education
         */
@@ -474,12 +474,13 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
             _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
-
+            console.log('onStore data',data)
             this.model.save( data, {patch: true, wait: true} );
         },
 
         onChangeDate: function (e) {
             var fecha_nacimiento_usuario = [$('#year').val(), $('#month').val(), $('#day').val()].join('-');
+           console.log('onChange data fecha_nacimiento: ', fecha_nacimiento_usuario)
             this.onValidateType(fecha_nacimiento_usuario);
         },
 

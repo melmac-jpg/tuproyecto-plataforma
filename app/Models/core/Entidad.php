@@ -37,7 +37,8 @@ class Entidad extends BaseModel {
     {
         $rules = [
             'nombre_usuario' => 'required',
-            'biografia_usuario' => 'required|string'
+            'biografia_usuario' => 'required|string',
+			'fecha_nacimiento_usuario' => 'required|date',
         ];
 
      	$validator = Validator::make($data, $rules);
