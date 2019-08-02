@@ -58,7 +58,7 @@
                                 <a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
                             </li>
 
-                            @if( Auth::check() )                                    
+                            @if( Auth::check() )
                                 <li>
                                     <a href="{{ route('proyecto.create') }}"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>{{ transtp('entities.createentity') }}</a>
                                 </li>

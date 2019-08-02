@@ -47,7 +47,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				{{-- content create mentor --}}
-				@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
+				@if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false )
 					<div class="top-nav-mentoring">
 						<div id="content-create-mentor">
 							<p class="text-md clean-bottom text-center thin-text">
@@ -76,7 +76,7 @@
 									<section class="content <%- tab == 'preguntas' ? 'active' : '' %>" id="mentoring-questions">
 										{{-- render mentoring questions template id="mentoring-viewquestions-tpl" --}}
                                     </section>
-                                
+
 								</div>
 							</div>
 						</div>

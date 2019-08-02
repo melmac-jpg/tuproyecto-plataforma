@@ -427,12 +427,14 @@ ProyectoController extends Controller {
 		}
 		if (Request::ajax()) {
 			$response = Response::json(Entidad::buildEntity($user));
-
 			return $response;
 		}
 
+		$bio = Entidad::buildEntity($user);
+
 		$data = [];
 		$data['entity'] = $user;
+		$data['biografia'] = $bio->biografia_usuario;
 
 		return View::make('core/project/main', $data);
 	}

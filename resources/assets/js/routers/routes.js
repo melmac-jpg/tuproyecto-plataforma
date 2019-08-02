@@ -793,7 +793,7 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({
                 model: this.marketPlaceModel,
                 parameters: {
                     params: queries
@@ -1259,7 +1259,7 @@ app || (app = {});
             });
             this.surveyModel.fetch({ data: queries });
         },
-        
+
         getSurveyResponse: function (survey, queryString) {
 
             var queries = this.parseQueryString(queryString);
@@ -1278,7 +1278,7 @@ app || (app = {});
                 parameters: {
                     params: queries
                 }
-            });             
+            });
             this.surveyModel.fetch({ data: queries });
         },
 
@@ -1402,7 +1402,7 @@ app || (app = {});
         */
         getPayment: function (payment, queryString) {
             var parameters = { 'purchase': payment };
-            
+
             if(!_.isNull(queryString)){
                 parameters.promotion_code = queryString;
             }
