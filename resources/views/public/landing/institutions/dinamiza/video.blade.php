@@ -6,7 +6,7 @@
             <div class="video-container">
                 <h1 class="section-title text-center white-text paragraph-vpadding-bottom">Cali busca gente como tú</h1>
                 <div class="flex-video widescreen vimeo about-video"> 
-                    <iframe src="https://www.youtube.com/embed/lSnfVQs31Ms" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/gVZnggOZDFM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>           
             </div>
         </div>

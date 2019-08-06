@@ -50,24 +50,58 @@
 
 			<ul class="browse-list-program-review browse-list-piece">
 				<% _.each( report['oportunidades'], function(item) { %>
-				<li>
-					<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+					<hr>
+					<li>
 						<div class="item-wrap-list">
 							<div class="row collapse col-equal-height">
 								<div class="mobile-3 columns">
 									<div class="top-item-list">
-										<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
+										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+											<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
+										</a>	
 									</div>
 								</div>
-								<div class="mobile-9 columns">
+								<div class="mobile-7 columns">
 									<div class="content-item-list">
-										<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
-										<%= item.descripcion_convocatoria %>
+										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+											<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
+										</a>
+										<label  class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"> <%= item.etapas %> </span></label>
+										<br>
+										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- item.categorias %></span></label>
+										<br>
+										<ul class="inline-list-grid align-center state-program-info">
+										<% if(item.codigo_estado == window._tp.getState['active']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
+												</li>
+												<li class="no-warp">
+													<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
+												</li>
+										<% } else if(item.codigo_estado == window._tp.getState['inactive']) { %>
+											<li class="has-image">
+												<i class="mdi mdi-block-helper mdi-18"></i>
+											</li>
+											<li class="no-warp">
+												<label class="label single dark-text text-sm bold-text">{{  transtp('programs.closed') }}</label>
+												<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
+											</li>
+										<% } %>
+										</ul>										
+									</div>
+								</div>
+								<div class="mobile-1 columns">
+									<div class="top-item-list">
+										<% if( item.nombre_usuario ) { %>
+											<a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer">
+												<img src="<%- item.imagen_usuario %>" />
+											</a>
+										<% } %>	
 									</div>
 								</div>
 							</div>
 						</div>
-					</a>
+					
 				</li>
 				<% }); %>
 			</ul>

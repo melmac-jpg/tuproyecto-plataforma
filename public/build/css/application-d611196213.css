@@ -69956,6 +69956,10 @@ ul.format-countdown > li {
 .program-participation .definition-info-participation > dd, .program-participation .definition-info-participation > li {
   margin-top: 3.125rem; }
 
+/* line 72, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+.inline-list-grid .has-image .img-round {
+  border-radius: 50%; }
+
 /* line 9, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .top-program-detail {
   padding-top: 2.8125rem; }
@@ -73756,13 +73760,16 @@ ul.format-countdown > li {
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .footer-piece-content {
         padding: inherit;
         padding-top: 0; }
-/* line 442, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 437, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .inline-list-grid .has-image .img-rouded {
+        border-radius: 50%; }
+/* line 449, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project ul#project-gallery {
   margin: 0 0 0.625rem; }
-/* line 448, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 455, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-videodata {
   width: 43.75rem; }
-/* line 451, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 458, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-name, #main-wrap #project-wrapper #project-content #container-form-location, #main-wrap #project-wrapper #project-content #container-form-industry {
   width: 22.5rem; }
 

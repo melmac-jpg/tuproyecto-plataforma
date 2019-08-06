@@ -432,6 +432,13 @@
 								padding: inherit;
 								padding-top: 0;
 							}
+							.inline-list-grid{
+								.has-image{
+									.img-rouded{
+										border-radius: 50% !important;
+									}
+								}
+							}
 						}
 					}
 				}

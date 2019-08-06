@@ -58,7 +58,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function () {
-
 			// Initialize Attributes
             var attributes = {};
             attributes = _.extend(attributes, this.parameters);

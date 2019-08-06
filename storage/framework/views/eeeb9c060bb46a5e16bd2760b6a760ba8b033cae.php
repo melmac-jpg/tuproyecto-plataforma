@@ -56,7 +56,7 @@
                                 <a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="<?php echo e(transtp('entities.mycontent')); ?>"><?php echo e(transtp('entities.mycontent')); ?></a>
                             </li>
 
-                            <?php if( Auth::check() ): ?>                                    
+                            <?php if( Auth::check() ): ?>
                                 <li>
                                     <a href="<?php echo e(route('proyecto.create')); ?>"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i><?php echo e(transtp('entities.createentity')); ?></a>
                                 </li>

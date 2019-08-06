@@ -14,13 +14,9 @@
 									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
 							<div class="section-events-filter">
-								<div class="">
-									<?php echo Form::select("year",['' => ''] + TuProyecto::getYears(1),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] ); ?>
-
-								</div>
-								<div class="">
-									<?php echo Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] ); ?>
-
+								<div class="tablet-6 columns input-field">
+									<label for="fecha_nacimiento_usuario">Fecha del evento</label>
+									<input type="text" name="fecha_evento" id="fecha_evento" value="<% (typeof(fecha_evento) !=='undefined') ? fecha_evento :''  %>"class="dateafterpk validate" required>
 								</div>
 								<div class="">
 									<?php echo Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] ); ?>
@@ -72,7 +68,7 @@
 			<div id="date-events-<%- id %>" class="date-events-content">
 				
 			</div>
-			<div id="content-events-list-<%- id %>" class="events-content panel-content radius-tablet-up">
+			<div id="content-events-list-<%- id %>" class="events-content">
 				<ul id="calendar-events-list-<%- id %>" class="mobile-block-grid-1 browse-list-mask browse-list-events adaptive-images events-list">
 					
 				</ul>

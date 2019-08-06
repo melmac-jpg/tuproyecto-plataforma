@@ -474,12 +474,12 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
             _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
-
             this.model.save( data, {patch: true, wait: true} );
         },
 
         onChangeDate: function (e) {
             var fecha_nacimiento_usuario = [$('#year').val(), $('#month').val(), $('#day').val()].join('-');
+
             this.onValidateType(fecha_nacimiento_usuario);
         },
 

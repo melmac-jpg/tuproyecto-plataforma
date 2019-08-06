@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, Auth, Validator, Queue, Lang, App, DB;
+use Input, Auth, Validator, Queue, Lang, App, DB, Log;
 
 class Evento extends Model {
 
@@ -193,10 +193,21 @@ class Evento extends Model {
 					$month = $filters['month'];
 			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
 		 		}
-		 		if(!empty($filters['year'])) {
+
+				if(isset($filters['fecha_evento']) && !empty($filters['fecha_evento'])
+					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_evento']) != '' ) {
+					$date = $filters['fecha_evento'];
+					$query->where('fecha_evento','>=',$date);
+				}else {
+					$date = date("Y-m-d");
+					$query->where('fecha_fin_evento','>=',$date);
+				}
+
+				if(!empty($filters['year'])) {
 					$year = $filters['year'];
-			 		$query->whereRaw("EXTRACT(year from fecha_evento) = $year");
-		 		}
+					$query->whereRaw("EXTRACT(year from fecha_evento) = $data");
+				}
+
 
 		 		if(!empty($filters['city'])) {
 			 		$query->where('evento.codigo_ciudad', $filters['city']);
@@ -322,6 +333,7 @@ class Evento extends Model {
 		    case 'calendar':
      			$response = new \stdClass();
 				$response->total_entries = $total_entries;
+				$response->fecha_evento = $filters['fecha_evento'] ?? '';
 				$response->items = $events;
 		   		return $response;
 
