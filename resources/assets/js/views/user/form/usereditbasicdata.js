@@ -75,6 +75,8 @@ app || (app = {});
                 'direct': true
             });
 
+            console.log(resp);
+
             if( this.parameters['dropdown'] !== false )
                 $(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
         }

@@ -32962,6 +32962,8 @@ app || (app = {});
                 'direct': true
             });
 
+            console.log(resp);
+
             if( this.parameters['dropdown'] !== false )
                 $(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
         }
@@ -48129,6 +48131,7 @@ app || (app = {});
                 }else{
                     this.validateInputIdentity();
                 }
+
             }
         },
 
@@ -48252,6 +48255,8 @@ app || (app = {});
             });
         },
 
+
+
         /**
         * change level education
         */
@@ -48270,7 +48275,8 @@ app || (app = {});
         onChangeTypeID: function (e) {
             e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
-            this.validateInputIdentity( typeIdentity );
+            this.validateInputIdentity( typeIdenti<<
+                aty );
         },
 
         validateInputIdentity: function (data) {
@@ -48291,6 +48297,7 @@ app || (app = {});
             this.$('#identification-user').html( this.templateIdentifications( attributes ) );
             this.ready();
         },
+
 
         /**
         * render level education
@@ -60355,7 +60362,7 @@ var app = app || {};
                     // countrycode: '57',
                     placeholder: '(___)___-____',
                     mask: '(999)999-9999',
-                    clearMaskOnLostFocus: false,
+                    clearMaskOnLostFocus: true,
                     removeMaskOnSubmit: true
                 },
                 '.percentage-mask': {

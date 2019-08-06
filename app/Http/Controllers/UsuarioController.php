@@ -144,6 +144,7 @@ class UsuarioController extends Controller {
 				abort(403);
 			}
 
+
 			// User
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
@@ -165,6 +166,8 @@ class UsuarioController extends Controller {
 			}
 
 			$data = Input::all();
+
+
 			if ($user->isValidUpdate($data)) {
 				// Validate user update
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
