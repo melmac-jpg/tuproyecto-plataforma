@@ -69957,8 +69957,12 @@ ul.format-countdown > li {
   margin-top: 3.125rem; }
 
 /* line 72, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
-.inline-list-grid .has-image .img-round {
-  border-radius: 50%; }
+#program-preview-diagnostic .inner-panel-program-review #chart-area-result-program {
+  margin-bottom: -90px; }
+
+/* line 79, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+#program-preview-opportunities .inner-panel-program-review {
+  margin-top: -45px; }
 
 /* line 9, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .top-program-detail {
@@ -72581,6 +72585,11 @@ ul.format-countdown > li {
       -webkit-box-shadow: none !important;
       box-shadow: none !important; }
 
+/* line 64, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+.item-wrap-list .row .mobile-1 .top-item-list .img-rounded {
+  border-radius: 50%;
+  margin-top: 99%; }
+
 /* line 7, ../../resources/assets/sass/material/layout/sections/entities/_entities-browse.scss */
 #main-wrap #project-wrapper #project-content .content-browse-projects ul.browse-list-projects {
   padding-top: 0; }
@@ -73762,7 +73771,7 @@ ul.format-countdown > li {
         padding-top: 0; }
       /* line 437, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .inline-list-grid .has-image .img-rouded {
-        border-radius: 50%; }
+        border-radius: 50% !important; }
 /* line 449, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project ul#project-gallery {
   margin: 0 0 0.625rem; }

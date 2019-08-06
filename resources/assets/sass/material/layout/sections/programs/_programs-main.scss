@@ -67,10 +67,17 @@
 	}
 }
 
-.inline-list-grid{
-	.has-image{
-		.img-round{
-			border-radius: 50%;
+#program-preview-diagnostic{
+	.inner-panel-program-review{
+		#chart-area-result-program{
+			margin-bottom: -90px;
 		}
 	}
 }
+
+#program-preview-opportunities{
+	.inner-panel-program-review{
+		margin-top: -45px;
+	}
+}
+

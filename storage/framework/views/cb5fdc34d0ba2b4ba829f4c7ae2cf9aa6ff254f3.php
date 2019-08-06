@@ -1,6 +1,6 @@
 <script type="text/template" id="project-program-review-232-tpl">
 	<div class="panel-review-program-project panel-content radius">
-		<div class="submenu-tabs-review-program no-shadow no-border clearfix">
+		<!-- div class="submenu-tabs-review-program no-shadow no-border clearfix">
 			<ul id="project-tabs-navs-review" class="project-program-submenu-review tabs-sub-nav" data-tab
 				data-tab-init="is_hover:false">
 				<li class="tab-title active">
@@ -16,33 +16,44 @@
 					   aria-controls="program-preview-opportunities">Oportunidades</a>
 				</li>
 			</ul>
-		</div>
+		</div> -->
+		
+		<!-- <div class="tabs-content"> -->
+			<div id="program-preview-diagnostic" class="">
+				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Resultados del diagnóstico empresarial.</h5>
+					<br>
+					<p>A continuación encontraras los resultados del diagnóstico de tu empresa/emprendimiento. Estos resultados se componen de una gráfica de radar con el puntaje de las tres áreas evaluadas, una recomendación general para cada área y recomendaciones de recursos con los que puedes fortalecer tu empresa/emprendimieno.</p>
+				</div>
+				<div class="inner-panel-program-review">	
+					<canvas id="chart-area-result-program"></canvas>
+				</div>
+			</div>
 
-		<div class="tabs-content">
-			<div id="program-preview-result" class="content active">
+
+
+			<div id="program-preview-result" class="">
 				<!-- Informacion de la empresa -->
 				<div class="inner-panel-program-review">
-					
 					<%= report['data_general']['texto_respuesta'] %>
 				</div>
 			</div>
 
-			<div id="program-preview-diagnostic" class="content">
-				<div class="inner-panel-program-review">
-					<h5 class="inst-color-secondary bold-text">Resultado por área de la empresa</h5>
-					<canvas id="chart-area-result-program" width="940" height="450"></canvas>
-				</div>
-			</div>
+			
 
-			<div id="program-preview-opportunities" class="content">
-			<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
+			<div id="program-preview-opportunities" class="">
+				
 
 			<%	if(!_.isUndefined(report['oportunidades']) && _.size(report['oportunidades']) > 0) {%>
 				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Recomendaciones</h5>
+					<br>
 					Te invitamos a participar en los diferentes programas para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico
 				</div>
 			<% } else { %>
 				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Recomendaciones</h5>
+					<br>
 					No encontramos ningún programa que coincida con el resultado del Diagnóstico
 				</div>
 			<% }; %>
@@ -94,7 +105,7 @@
 									<div class="top-item-list">
 										<% if( item.nombre_usuario ) { %>
 											<a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer">
-												<img src="<%- item.imagen_usuario %>" />
+												<img src="<%- item.imagen_usuario %>" class="img-rounded"/>
 											</a>
 										<% } %>	
 									</div>
@@ -108,7 +119,7 @@
 
 			</div>
 
-			</div>
-			</div>
-			</div>
-			</script>
+		<!-- </div> -->
+	</div>
+</div>
+</script>
