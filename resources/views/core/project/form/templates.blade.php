@@ -9,7 +9,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate" length="200">
-				<label for="nombre_usuario">Nombre</label>
+				<label for="nombre_usuario">Nombre (*)</label>
 			</div>
 		</div>
 		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="">
@@ -54,7 +54,7 @@
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.project.industry') }}:</label>
+				<label>{{ transtp('entities.project.industry') }} (*)</label>
 			</div>
 		</div>
 
