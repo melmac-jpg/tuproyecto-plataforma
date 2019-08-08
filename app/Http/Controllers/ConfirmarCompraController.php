@@ -11,7 +11,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input, Session, App, Validator;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\ClaseProducto, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\ClaseProducto, App\Usuario, App\Estado, App\DetalleVoucher, App\ConsumoVoucher, App\RegistroSesion, App\Institucion;
 
 class ConfirmarCompraController extends Controller
 {
