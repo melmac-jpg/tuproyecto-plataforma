@@ -1597,7 +1597,21 @@ class Innpulsa
                             )
                             THEN -100 ELSE 0
                         END)
-                        ELSE 0 END) +
+						ELSE 0 END) +
+					(CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1853)
+						THEN ( CASE
+							WHEN (
+								(
+									SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
+									FROM core.respuesta_encuesta as resp
+									WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+									AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+									AND resp.codigo_pregunta_encuesta in (1934)
+								) >= 0
+							)
+							THEN -100 ELSE 0
+						END)
+						ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
             		    THEN (
 							CASE WHEN (

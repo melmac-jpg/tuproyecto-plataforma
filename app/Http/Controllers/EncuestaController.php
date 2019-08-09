@@ -485,11 +485,12 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
+
 					// custom actions after insert survey
 					if ($request->has('ended')) {
                         $survey->callback($user, $request, $userSurvey);
-                    }
-
+					}
+					
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
 							$response->total_respuestas_padre = $userSurvey->answers( ($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta );
