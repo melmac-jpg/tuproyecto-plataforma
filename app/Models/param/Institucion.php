@@ -258,6 +258,13 @@ class Institucion extends Model {
 		file_put_contents($file, $string_css);
 	}
 
+	public static function getMentoringDirectRequest($codigo_institucion)
+	{
+		$query = Institucion::query();
+		$query->where('codigo_institucion', $codigo_institucion);
+		return $query->pluck('solicitud_directa_mentoria')->first();
+	}
+
 	public static function getStateValidation($codigo_institucion)
 	{
 		$query = ValidacionEstadoLogin::query();

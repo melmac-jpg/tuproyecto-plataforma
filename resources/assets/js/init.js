@@ -2081,7 +2081,7 @@ var app = app || {};
                     // countrycode: '57',
                     placeholder: '(___)___-____',
                     mask: '(999)999-9999',
-                    clearMaskOnLostFocus: false,
+                    clearMaskOnLostFocus: true,
                     removeMaskOnSubmit: true
                 },
                 '.percentage-mask': {
