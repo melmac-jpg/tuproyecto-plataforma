@@ -15,18 +15,21 @@
 					> li {
 
 						&:first-child {
-							padding-top: rem-calc(40);
+							padding-top: rem-calc(46.4);
 							width: 70px;
 
 							@media #{$tablet-only}, #{$medium-only} {
+                                padding-top: rem-calc(20.8);
 								> img {
-							    width: 100px;
+                            
+							    width: 70px;
 						    }
 							}
 
 							@media #{$large-up} {
+                                padding-top: rem-calc(9.6);
 								> img {
-							    width: 155px;
+							    width: 70px;
 						    }
 							}
 						}
@@ -101,7 +104,7 @@
 						}
 
 						@media #{$tablet-up} {
-						  top: 10px;
+						  top: 0px;
 						  width: 80px;
 						  right: 0px;
 						  margin-right: rem-calc(8);

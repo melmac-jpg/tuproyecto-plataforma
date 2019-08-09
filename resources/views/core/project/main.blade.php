@@ -531,9 +531,9 @@
 									<li>
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
-											<span class="selection-text text-sm gray-base-text">
+											<h5 class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
-											</span>
+											</h5>
 										</div>
 									</li>
 								</ul>

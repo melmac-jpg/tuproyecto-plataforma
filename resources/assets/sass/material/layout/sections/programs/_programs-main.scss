@@ -66,3 +66,23 @@
 		}
 	}
 }
+
+#program-preview-diagnostic{
+	.inner-panel-program-review{
+		#chart-area-result-program{
+            margin-top: -60px;
+            margin-bottom: -105px;
+            @media #{$mobile-only} {
+                margin-bottom: -50px;
+                margin-top:-60px;
+            }
+		}
+	}
+}
+
+#program-preview-opportunities{
+	.inner-panel-program-review{
+		margin-top: -50px;
+	}
+}
+
