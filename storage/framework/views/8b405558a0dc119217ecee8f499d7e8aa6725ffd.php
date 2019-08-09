@@ -94,7 +94,7 @@
 
 
                         <i class="right mdi mdi-chevron-down"></i>
-                    </div>
+                    </div>                              
                     <div class="collapsible-body">
                         <ul class="inline-list-grid align-top">
                             <li class="has-image">
@@ -170,7 +170,7 @@
             </ul>
             <ul class="collapsible no-bullet" data-collapsible="accordion">
                 <li class="collapsible-question-group">
-                    <div class="collapsible-header">9. ¿Si estoy en un proceso de capacitación con otra entidad, ¿puedo acceder a la ruta de emprendimiento de Compensar?
+                    <div class="collapsible-header">9. ¿    Si estoy en un proceso de capacitación con otra entidad, ¿puedo acceder a la ruta de emprendimiento de Compensar?
 
 
                         <i class="right mdi mdi-chevron-down"></i>
