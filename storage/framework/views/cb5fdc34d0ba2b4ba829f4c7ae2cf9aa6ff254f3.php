@@ -1,6 +1,6 @@
 <script type="text/template" id="project-program-review-232-tpl">
 	<div class="panel-review-program-project panel-content radius">
-		<div class="submenu-tabs-review-program no-shadow no-border clearfix">
+		<!-- div class="submenu-tabs-review-program no-shadow no-border clearfix">
 			<ul id="project-tabs-navs-review" class="project-program-submenu-review tabs-sub-nav" data-tab
 				data-tab-init="is_hover:false">
 				<li class="tab-title active">
@@ -16,33 +16,44 @@
 					   aria-controls="program-preview-opportunities">Oportunidades</a>
 				</li>
 			</ul>
-		</div>
+		</div> -->
+		
+		<!-- <div class="tabs-content"> -->
+			<div id="program-preview-diagnostic" class="">
+				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Resultados del diagnóstico empresarial.</h5>
+					<br>
+					<p>A continuación encontraras los resultados del diagnóstico de tu empresa/emprendimiento. Estos resultados se componen de una gráfica de radar con el puntaje de las tres áreas evaluadas, una recomendación general para cada área y recomendaciones de recursos con los que puedes fortalecer tu empresa/emprendimieno.</p>
+				</div>
+				<div class="inner-panel-program-review">	
+					<canvas id="chart-area-result-program"></canvas>
+				</div>
+			</div>
 
-		<div class="tabs-content">
-			<div id="program-preview-result" class="content active">
+
+
+			<div id="program-preview-result" class="">
 				<!-- Informacion de la empresa -->
 				<div class="inner-panel-program-review">
-					
 					<%= report['data_general']['texto_respuesta'] %>
 				</div>
 			</div>
 
-			<div id="program-preview-diagnostic" class="content">
-				<div class="inner-panel-program-review">
-					<h5 class="inst-color-secondary bold-text">Resultado por área de la empresa</h5>
-					<canvas id="chart-area-result-program" width="940" height="450"></canvas>
-				</div>
-			</div>
+			
 
-			<div id="program-preview-opportunities" class="content">
-			<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
+			<div id="program-preview-opportunities" class="">
+				
 
 			<%	if(!_.isUndefined(report['oportunidades']) && _.size(report['oportunidades']) > 0) {%>
 				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Recomendaciones</h5>
+					<br>
 					Te invitamos a participar en los diferentes programas para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico
 				</div>
 			<% } else { %>
 				<div class="inner-panel-program-review">
+					<h5 class="inst-color-secondary bold-text">Recomendaciones</h5>
+					<br>
 					No encontramos ningún programa que coincida con el resultado del Diagnóstico
 				</div>
 			<% }; %>
@@ -50,20 +61,22 @@
 
 			<ul class="browse-list-program-review browse-list-piece">
 				<% _.each( report['oportunidades'], function(item) { %>
-				<li>
-					<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+					<hr>
+					<li>
 						<div class="item-wrap-list">
 							<div class="row collapse col-equal-height">
 								<div class="mobile-3 columns">
 									<div class="top-item-list">
-										<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
+										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+											<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
+										</a>	
 									</div>
 								</div>
-								<div class="mobile-9 columns">
+								<div class="mobile-7 columns">
 									<div class="content-item-list">
-										<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
-										<%= item.descripcion_convocatoria %>
-										<br>
+										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
+											<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
+										</a>
 										<label  class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"> <%= item.etapas %> </span></label>
 										<br>
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- item.categorias %></span></label>
@@ -85,32 +98,28 @@
 												<p class="clean-bottom text-sm gray-base-text"><?php echo e(transtp('programs.closedmessage')); ?></p>
 											</li>
 										<% } %>
-										</ul>
+										</ul>										
+									</div>
+								</div>
+								<div class="mobile-1 columns">
+									<div class="top-item-list">
 										<% if( item.nombre_usuario ) { %>
-											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
-												<li class="has-image">
-													<a class="mask-thumb">
-														<img src="<%- item.imagen_usuario %>" />
-													</a>
-												</li>
-												<li>
-													<span clas="light-text">Entidad</span>
-													<a  href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer"><h6><%- item.nombre_usuario %></h6></a>
-												</li>
-											</ul>
-										<% } %>
+											<a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer">
+												<img src="<%- item.imagen_usuario %>" class="img-rounded"/>
+											</a>
+										<% } %>	
 									</div>
 								</div>
 							</div>
 						</div>
-					</a>
+					
 				</li>
 				<% }); %>
 			</ul>
 
 			</div>
 
-			</div>
-			</div>
-			</div>
-			</script>
+		<!-- </div> -->
+	</div>
+</div>
+</script>
