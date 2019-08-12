@@ -39,7 +39,7 @@
                                                                             
                             </li>
                             <li class="collapsible-list-item">
-                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a<strong>emprendimiento@compensar.com</strong>.</p>
+                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a <strong>emprendimiento@compensar.com</strong>.</p>
                             </li>
                         </ul>
                     </div>
