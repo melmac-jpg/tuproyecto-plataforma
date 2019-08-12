@@ -57350,7 +57350,7 @@ app || (app = {});
         * @param String show
         */
         getCourseClass: function (type, category, course, theme, lecture) {
-
+            console.log('SI ES');
             if(window.Misc.checkSession(true)) {
 
                 if ( this.courseClassView instanceof Backbone.View ){
