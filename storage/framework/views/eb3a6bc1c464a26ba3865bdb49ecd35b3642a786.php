@@ -296,7 +296,11 @@
 
 		<div class="row">
 			<div class="columns tablet-4 input-field">
+<<<<<<< HEAD
+				<label>Nombre</label>
+=======
 				<label>Nombre </label>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 			</div>
 			<div class="columns tablet-4 input-field">

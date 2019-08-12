@@ -34242,10 +34242,6 @@ img.no-image {
 .card, .card-published-entry, .card-form {
   border-radius: 0;
   position: relative; }
-  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 29, ../../resources/assets/sass/material/module/_cards.scss */
-    .card, .card-published-entry, .card-form {
-      margin: 0.1875rem -0.625rem 0.1875rem -0.625rem; } }
   @media only screen and (min-width: 40.0625em) {
     /* line 29, ../../resources/assets/sass/material/module/_cards.scss */
     .card, .card-published-entry, .card-form {
@@ -34261,25 +34257,25 @@ img.no-image {
     .card, .card-published-entry, .card-form {
       margin-bottom: 1.25rem; } }
 
-  /* line 46, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 43, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-image img, .card-published-entry .card-image img, .card-form .card-image img {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
-  /* line 51, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-content, .card-published-entry .card-content, .card-form .card-content, .card-published-entry .card-content-entry {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-  /* line 55, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 52, ../../resources/assets/sass/material/module/_cards.scss */
   .card .card-action, .card-published-entry .card-action, .card-form .card-action, .card-published-entry .card-action-entry {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-    /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 55, ../../resources/assets/sass/material/module/_cards.scss */
     .card .card-action .icon-circle-active, .card-published-entry .card-action .icon-circle-active, .card-form .card-action .icon-circle-active, .card-published-entry .card-action-entry .icon-circle-active {
       min-width: 1em;
       min-height: 1em;
@@ -34400,70 +34396,70 @@ img.no-image {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 69, ../../resources/assets/sass/material/module/_cards.scss */
+      /* line 66, ../../resources/assets/sass/material/module/_cards.scss */
       .card .card-action .icon-circle-active:hover, .card-published-entry .card-action .icon-circle-active:hover, .card-form .card-action .icon-circle-active:hover, .card-published-entry .card-action-entry .icon-circle-active:hover {
         background-color: #EEEEEE; }
 
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 77, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 74, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none;
     border-top: 1px solid #DDDDDD;
     border-bottom: 1px solid #DDDDDD; } }
-/* line 86, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 83, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-user-entry {
   margin-bottom: 0.9375rem; }
-/* line 90, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 87, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-content-entry {
   padding: 0.9375rem; }
-  /* line 94, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 91, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry .card-content-entry p {
     margin-bottom: 5px; }
-/* line 99, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 96, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .discussion-wrapper {
   border-top: 1px solid rgba(160, 160, 160, 0.2);
   padding: 0 0.9375rem 0.9375rem; }
-  /* line 103, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 100, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry .discussion-wrapper .discussion-post-box {
     padding-top: 0.3125rem;
     padding-bottom: 0.3125rem;
     border: none; }
-  /* line 111, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 108, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry .discussion-wrapper .post-footer-box {
     padding-left: 0;
     padding-right: 0; }
-/* line 119, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 116, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-action-entry {
   padding: 0.625rem 0.9375rem 0.625rem; }
-  /* line 123, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 120, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-floating) {
     margin-right: 0; }
-  /* line 127, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 124, ../../resources/assets/sass/material/module/_cards.scss */
   .card-published-entry .card-action-entry .discussion-wrapper {
     padding-bottom: 0;
     margin-top: 0.625rem;
     margin-left: -0.9375rem;
     margin-right: -0.9375rem; }
-/* line 137, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 134, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-tags-entry {
   margin-top: 0.9375rem; }
 
-/* line 146, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 143, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .card-content, .card-form .card-published-entry .card-content-entry, .card-published-entry .card-form .card-content-entry {
   padding-top: 0.9375rem;
   padding-bottom: 0.9375rem; }
-/* line 152, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 149, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .card-action, .card-form .card-published-entry .card-action-entry, .card-published-entry .card-form .card-action-entry {
   padding-top: 0.625rem;
   padding-bottom: 0.625rem; }
-/* line 159, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 156, ../../resources/assets/sass/material/module/_cards.scss */
 .card-form .panel-section-form {
   margin-bottom: 0.625rem;
   padding: 1.25rem 0.625rem; }
 
-/* line 168, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 165, ../../resources/assets/sass/material/module/_cards.scss */
 ul.card-user-detail {
   margin: 0.3125rem 0;
   list-style: outside none none;
@@ -34473,24 +34469,24 @@ ul.card-user-detail {
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3); }
-  /* line 176, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 173, ../../resources/assets/sass/material/module/_cards.scss */
   ul.card-user-detail.expand {
     width: 100%; }
-  /* line 180, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 177, ../../resources/assets/sass/material/module/_cards.scss */
   ul.card-user-detail > li {
     display: inline-block;
     vertical-align: middle; }
-    /* line 184, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 181, ../../resources/assets/sass/material/module/_cards.scss */
     ul.card-user-detail > li img.author-image {
       width: 5rem;
       height: 5rem; }
-    /* line 189, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 186, ../../resources/assets/sass/material/module/_cards.scss */
     ul.card-user-detail > li > ul {
       margin: 0px;
       padding: 0.5rem 1.875rem 0.5rem 0.625rem;
       list-style: outside none none; }
 
-/* line 197, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 194, ../../resources/assets/sass/material/module/_cards.scss */
 .card-user-info, .card-data-info {
   display: block;
   padding: 0.5rem 1.25rem;
@@ -34498,59 +34494,59 @@ ul.card-user-detail {
   -o-transition: all 250ms ease-out;
   -webkit-transition: all 250ms ease-out;
   transition: all 250ms ease-out; }
-  /* line 202, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 199, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover, .card-user-info:focus, .card-data-info:hover, .card-data-info:focus {
     background-color: #F7F7F7;
     text-decoration: none; }
-    /* line 207, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 204, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info:hover > ul > li, .card-user-info:focus > ul > li, .card-data-info:hover > ul > li, .card-data-info:focus > ul > li {
       position: relative; }
-    /* line 215, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 212, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info:hover .card-options-button > li > a > i, .card-user-info:hover .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info:hover .card-options-button > li > a > i, .card-user-info:focus .card-options-button > li > a > i, .card-user-info:focus .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info:focus .card-options-button > li > a > i, .card-data-info:hover .card-options-button > li > a > i, .card-data-info:hover .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info:hover .card-options-button > li > a > i, .card-data-info:focus .card-options-button > li > a > i, .card-data-info:focus .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info:focus .card-options-button > li > a > i {
       color: #777777;
       background-color: #F6F6F6; }
-  /* line 227, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 224, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover .is-hovered:not(.button):not(button), .card-user-info:active .is-hovered:not(.button):not(button), .card-user-info.active .is-hovered:not(.button):not(button), .card-data-info:hover .is-hovered:not(.button):not(button), .card-data-info:active .is-hovered:not(.button):not(button), .card-data-info.active .is-hovered:not(.button):not(button) {
     color: #000000; }
-  /* line 231, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 228, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info:hover .is-hoveredbutton, .card-user-info:hover .is-hovered.button, .card-user-info:active .is-hoveredbutton, .card-user-info:active .is-hovered.button, .card-user-info.active .is-hoveredbutton, .card-user-info.active .is-hovered.button, .card-data-info:hover .is-hoveredbutton, .card-data-info:hover .is-hovered.button, .card-data-info:active .is-hoveredbutton, .card-data-info:active .is-hovered.button, .card-data-info.active .is-hoveredbutton, .card-data-info.active .is-hovered.button {
     color: #FFFFFF;
     background-color: #000000;
     border-color: #000000; }
-  /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 237, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info .card-data-item > li:nth-child(2), .card-data-info .card-data-item > li:nth-child(2) {
     line-height: 16px; }
-    /* line 243, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-data-item > li:nth-child(2) > a, .card-user-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-item > li:nth-child(2) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info .card-data-item > li:nth-child(2) > a, .card-data-info .card-data-item > li:nth-child(2) > a, .card-data-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-item > li:nth-child(2) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info .card-data-item > li:nth-child(2) > a {
       margin-bottom: 0.375rem;
       display: block; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 240, ../../resources/assets/sass/material/module/_cards.scss */
+      /* line 237, ../../resources/assets/sass/material/module/_cards.scss */
       .card-user-info .card-data-item > li:nth-child(2), .card-data-info .card-data-item > li:nth-child(2) {
         padding-right: 1.875rem; } }
   @media only screen and (min-width: 40.0625em) {
-    /* line 254, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 251, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-options-button, .card-data-info .card-options-button {
       margin-right: -0.3125rem; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 254, ../../resources/assets/sass/material/module/_cards.scss */
+    /* line 251, ../../resources/assets/sass/material/module/_cards.scss */
     .card-user-info .card-options-button, .card-data-info .card-options-button {
       position: absolute;
       right: 0.3125rem;
       top: 50%;
       margin-top: -15px; } }
-  /* line 268, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 265, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info .card-options-button > li > a > i, .card-user-info .discussion-post-box .post-content-box .text-description-post .card-options-button > li > a > i, .discussion-post-box .post-content-box .text-description-post .card-user-info .card-options-button > li > a > i, .card-user-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-user-info .card-options-button > li > a > i, .card-data-info .card-options-button > li > a > i, .card-data-info .discussion-post-box .post-content-box .text-description-post .card-options-button > li > a > i, .discussion-post-box .post-content-box .text-description-post .card-data-info .card-options-button > li > a > i, .card-data-info .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-options-button > li > a > i, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .card-data-info .card-options-button > li > a > i {
     background-color: transparent;
     color: #999999; }
-  /* line 276, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 273, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info p, .card-data-info p {
     margin: 0; }
-  /* line 280, ../../resources/assets/sass/material/module/_cards.scss */
+  /* line 277, ../../resources/assets/sass/material/module/_cards.scss */
   .card-user-info.separator:not(:last-of-type), .card-data-info.separator:not(:last-of-type) {
     border-bottom: 1px solid #cfcfcf; }
 
-/* line 285, ../../resources/assets/sass/material/module/_cards.scss */
+/* line 282, ../../resources/assets/sass/material/module/_cards.scss */
 .separator:not(:last-of-type) .card-user-info, .separator:not(:last-of-type) .card-data-info {
   border-bottom: 1px solid #cfcfcf; }
 
@@ -59812,7 +59808,7 @@ ul {
   line-height: 1.25rem;
   padding: 0.125rem 0.375rem 0.375rem;
   padding-left: 2.375rem;
-  width: 100%;
+  width: 60%;
   height: auto;
   -moz-border-radius: 1000px;
   -webkit-border-radius: 1000px;
@@ -69956,6 +69952,20 @@ ul.format-countdown > li {
 .program-participation .definition-info-participation > dd, .program-participation .definition-info-participation > li {
   margin-top: 3.125rem; }
 
+/* line 72, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+#program-preview-diagnostic .inner-panel-program-review #chart-area-result-program {
+  margin-top: -60px;
+  margin-bottom: -105px; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 72, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+    #program-preview-diagnostic .inner-panel-program-review #chart-area-result-program {
+      margin-bottom: -50px;
+      margin-top: -60px; } }
+
+/* line 84, ../../resources/assets/sass/material/layout/sections/programs/_programs-main.scss */
+#program-preview-opportunities .inner-panel-program-review {
+  margin-top: -50px; }
+
 /* line 9, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .top-program-detail {
   padding-top: 2.8125rem; }
@@ -72686,24 +72696,24 @@ ul.format-countdown > li {
       position: absolute;
       width: 100%;
       bottom: 0; }
-    /* line 29, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 30, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content .card-project-detail ul.project-list-info, #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content .card-project-detail-info ul.project-list-info {
       list-style: outside none none;
       margin: 0; }
-  /* line 36, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 37, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content .card-project-detail .project-action-detail {
     z-index: 3; }
-  /* line 41, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 42, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content #project-main-image {
     min-height: auto; }
     @media only screen and (min-width: 75.0625em) {
-      /* line 41, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 42, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content #project-main-image {
         min-height: 21.5625rem; } }
-  /* line 49, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 50, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-header-content .project-top-info-item {
     margin-bottom: 0.9375rem; }
-/* line 56, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 57, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-submenu-tabs {
   background-color: #FFFFFF;
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
@@ -72713,13 +72723,13 @@ ul.format-countdown > li {
   -webkit-border-radius: 4px;
   border-radius: 4px;
   padding: 0 0.9375rem; }
-  /* line 62, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 63, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-submenu-tabs #project-tabs-filter {
     border-bottom: none; }
-/* line 67, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 68, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-detail-content {
   padding-top: 1.25rem; }
-  /* line 72, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 73, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-detail-content .project-bottom-info-item {
     margin-bottom: 1.25rem; }
   @media only screen and (min-width: 0em) {
@@ -73507,78 +73517,78 @@ ul.format-countdown > li {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-detail-content .content-sponsor-list ul.list-sponsor-project.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 84, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 85, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-detail-content .content-sponsor-list ul.list-sponsor-project > li {
     text-align: center; }
-/* line 95, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 96, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-summary-container .text-summary-project {
   word-break: break-word; }
-  /* line 98, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 99, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-summary-container .text-summary-project .wrapper-more {
     display: inline;
     margin-right: 0.625rem; }
-/* line 111, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 112, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-video-container .wrapper-video-edit .edit-video {
   top: 0px;
   bottom: auto; }
-/* line 117, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 118, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-video-container .video-content-preview {
   margin-bottom: 1.25rem; }
-/* line 125, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 126, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-share-container {
   padding: 0; }
-  /* line 128, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 129, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-share-container ul.list-share-project {
     list-style: none none outside; }
-    /* line 131, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 132, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-share-container ul.list-share-project > li {
       padding: 0.9375rem; }
-/* line 140, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 141, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-socials-container ul.socials-project-share {
   list-style: outside none none;
   margin: 0;
   display: inline-block;
   vertical-align: middle; }
-  /* line 146, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 147, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-socials-container ul.socials-project-share > li {
     display: inline-block;
     vertical-align: middle; }
-    /* line 150, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 151, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-socials-container ul.socials-project-share > li:not(:first-of-type) {
       margin-left: 0.625rem; }
-    /* line 156, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 157, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #project-socials-container ul.socials-project-share > li a {
       color: #8D8D8D;
       font-size: 1.5rem;
       line-height: normal; }
-/* line 165, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 166, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #marketplace-submenu-nav {
   background-color: #F7F7F7;
   -moz-box-shadow: 0px 2px 2px #CCCCCC;
   -webkit-box-shadow: 0px 2px 2px #CCCCCC;
   box-shadow: 0px 2px 2px #CCCCCC; }
-/* line 171, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 172, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items {
   margin-top: 1.25rem; }
-  /* line 175, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 176, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li:not(:last-of-type) {
     margin-bottom: 0.9375rem; }
-  /* line 179, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 180, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li a {
     display: inline-block;
     line-height: 1;
     color: #5c5c5c;
     font-size: 0.8125rem !important;
     font-weight: 500 !important; }
-    /* line 188, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 189, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li a > i, #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li .discussion-post-box .post-content-box .text-description-post a > i, #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a > i {
       font-size: 1.3125rem !important;
       vertical-align: middle !important;
       color: #8D8D8D; }
-      /* line 193, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 194, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li a > i:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li .discussion-post-box .post-content-box .text-description-post a > i:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project ul.project-share-items > li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a > i:first-of-type {
         margin-right: 0.3125rem; }
-/* line 202, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 203, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project .submenu-tabs-review-program {
   background-color: #FFFFFF;
   padding: 0 1.5625rem;
@@ -73589,78 +73599,78 @@ ul.format-countdown > li {
   -webkit-top-right-radius: 4px;
   border-top-left-radius: 4px;
   border-top-right-radius: 4px; }
-  /* line 208, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 209, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project .submenu-tabs-review-program .project-program-submenu-review {
     border-bottom: none; }
-/* line 214, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 215, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project {
-  padding: 0 0 1.5625rem; }
-  /* line 217, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  padding: 0 0 0; }
+  /* line 218, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project table {
     margin: 0; }
-    /* line 221, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 222, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project table tr th, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project table tr td {
       padding: 0.9375rem 1.5625rem; }
-  /* line 229, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 230, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project ul.list-detail-program-review label {
     margin-bottom: 0; }
-  /* line 233, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 234, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project ul.list-detail-program-review > li:not(:last-of-type) {
     margin-bottom: 0.625rem; }
-  /* line 238, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 239, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review {
     background-color: #FFFFFF;
     padding: 2.1875rem 1.5625rem; }
-    /* line 243, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 244, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review + table thead {
       background-color: #FFFFFF;
       border-bottom: none; }
-    /* line 249, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 250, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review.has-table {
       padding-top: 0;
       padding-bottom: 0; }
-    /* line 257, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 258, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review table thead {
       border-bottom: none; }
-    /* line 260, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 261, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review table tr th:first-of-type {
       padding-left: 0; }
-    /* line 261, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 262, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .panel-review-program-project .inner-panel-program-review table tr th:last-of-type {
       padding-right: 0; }
-/* line 268, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 269, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review {
   background-color: #F7F7F7;
   padding: 2.1875rem 1.5625rem; }
-  /* line 273, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 274, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review + table thead {
     background-color: #F7F7F7;
     border-bottom: none; }
-  /* line 279, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 280, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review.has-table {
     padding-top: 0;
     padding-bottom: 0; }
-  /* line 287, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 288, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review table thead {
     border-bottom: none; }
-  /* line 290, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 291, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review table tr th:first-of-type {
     padding-left: 0; }
-  /* line 291, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 292, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .inner-section-program-review table tr th:last-of-type {
     padding-right: 0; }
-/* line 297, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 298, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .title-inner-program-review {
   padding: 0 1.5625rem;
   margin-top: 2.1875rem; }
-/* line 302, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 303, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table {
   border: none;
   margin: 0;
   -moz-box-shadow: none;
   -webkit-box-shadow: none;
   box-shadow: none; }
-  /* line 307, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 308, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table i {
     width: auto;
     line-height: normal;
@@ -73668,103 +73678,108 @@ ul.format-countdown > li {
     float: none;
     text-align: center;
     margin-right: 0; }
-  /* line 316, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 317, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header {
     padding: 0; }
-    /* line 320, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 321, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header table tr:last-of-type {
       border-bottom: none; }
-    /* line 325, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 326, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header:hover, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header.active {
       color: #000000; }
-      /* line 328, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 329, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header:hover *, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header.active * {
         color: #000000; }
-    /* line 333, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 334, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header:hover {
       background-color: #FBFBFB; }
-      /* line 336, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 337, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header:hover .inner-panel-program-review, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header:hover .inner-section-program-review {
         background-color: inherit; }
-    /* line 340, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 341, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header.active {
       background-color: #F7F7F7;
       border-bottom: none; }
-      /* line 344, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 345, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header.active .inner-panel-program-review, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header.active .inner-section-program-review {
         background-color: inherit; }
-    /* line 349, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 350, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-panel-program-review, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-section-program-review {
       padding-top: 0;
       padding-bottom: 0; }
-      /* line 358, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 359, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-panel-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-panel-program-review table tr th:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-section-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-section-program-review table tr th:first-of-type {
         padding-left: 0; }
-      /* line 359, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 360, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-panel-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-panel-program-review table tr th:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-section-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-header .inner-section-program-review table tr th:last-of-type {
         padding-right: 0; }
-  /* line 367, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 368, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body p {
     padding: initial;
     margin: initial; }
-  /* line 372, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 373, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body > ul.list-detail-program-review {
     padding: 0.9375rem 3.125rem;
     background-color: #F7F7F7; }
-  /* line 377, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 378, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review {
     padding-top: 0; }
-    /* line 383, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 384, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr th:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr td:first-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr th:first-of-type {
       padding-left: 0; }
-    /* line 384, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 385, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr th:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr th:last-of-type {
       padding-right: 0; }
-/* line 398, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 399, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review {
   margin-left: 0;
   margin-right: 0; }
-  /* line 402, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 403, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item {
     display: block;
     cursor: pointer; }
-    /* line 406, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 407, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:hover, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:focus {
       text-decoration: none; }
-  /* line 411, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  /* line 412, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
   #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
-    /* line 414, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 415, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list:hover {
       background-color: #F7F7F7;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
-    /* line 419, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 420, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .top-item-list {
       padding: 1.25rem 0 1.25rem 1.5625rem; }
-    /* line 423, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 424, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list {
       padding: 1.25rem 1.5625rem 1.25rem 1.25rem; }
-      /* line 426, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 427, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .description-piece-content {
         max-height: 4.125rem;
         overflow: hidden; }
-      /* line 431, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      /* line 432, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
       #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .footer-piece-content {
         padding: inherit;
         padding-top: 0; }
-/* line 442, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 443, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project ul#project-gallery {
   margin: 0 0 0.625rem; }
-/* line 448, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 449, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-videodata {
   width: 43.75rem; }
-/* line 451, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 452, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-name, #main-wrap #project-wrapper #project-content #container-form-location, #main-wrap #project-wrapper #project-content #container-form-industry {
   width: 22.5rem; }
+
+/* line 459, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-post-box .post-content-box .text-description-post a img, .discussion-post-box .post-content-box .text-description-post div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a img, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment div.hide-for-mobile-only div a img {
+  width: 40px !important;
+  height: 40px !important; }
 
 /* line 1, ../../resources/assets/sass/material/layout/sections/notification/_notification-main.scss */
 #main-wrap #notification-wrapper {

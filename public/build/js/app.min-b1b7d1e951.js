@@ -48129,7 +48129,6 @@ app || (app = {});
                 }else{
                     this.validateInputIdentity();
                 }
-
             }
         },
 
@@ -48253,8 +48252,6 @@ app || (app = {});
             });
         },
 
-
-
         /**
         * change level education
         */
@@ -48273,8 +48270,7 @@ app || (app = {});
         onChangeTypeID: function (e) {
             e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
-            this.validateInputIdentity( typeIdenti<<
-                aty );
+            this.validateInputIdentity( typeIdentity );
         },
 
         validateInputIdentity: function (data) {
@@ -48295,7 +48291,6 @@ app || (app = {});
             this.$('#identification-user').html( this.templateIdentifications( attributes ) );
             this.ready();
         },
-
 
         /**
         * render level education
@@ -60360,7 +60355,7 @@ var app = app || {};
                     // countrycode: '57',
                     placeholder: '(___)___-____',
                     mask: '(999)999-9999',
-                    clearMaskOnLostFocus: true,
+                    clearMaskOnLostFocus: false,
                     removeMaskOnSubmit: true
                 },
                 '.percentage-mask': {

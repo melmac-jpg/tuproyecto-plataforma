@@ -519,24 +519,24 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid align-center">
+								
 									<!-- Card settings is only seen by the owner or creator -->
 									<% if(owner || creator) { %>
-										<li>
+										
 											<span class="icon-circle-active card-title activator" title="Ajustes">
 												<i class="mdi mdi-settings"></i>
 											</span>
-										</li>
+										
 									<% } %>
-									<li>
+									
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
-											<span class="selection-text text-sm gray-base-text">
+											<h5 class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
-											</span>
+											</h5>
 										</div>
-									</li>
-								</ul>
+									
+								
 							</div>
 
 							<!-- Card settings is only seen by the owner or creator -->

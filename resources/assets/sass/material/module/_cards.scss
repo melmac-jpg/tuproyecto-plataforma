@@ -30,9 +30,6 @@
 	@include radius(0);
 	position: relative;
 
-	@media #{$mobile-only}, #{$small-only} {
-		margin: rem-calc(3 -10 3 -10);
-	}
 
 	@media #{$tablet-up} {
 		@include box-shadow($panel-shadow);

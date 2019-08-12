@@ -15,18 +15,25 @@
 					> li {
 
 						&:first-child {
-							padding-top: rem-calc(40);
+							padding-top: rem-calc(46.4);
 							width: 70px;
 
 							@media #{$tablet-only}, #{$medium-only} {
+                                padding-top: rem-calc(43.2);
+                                padding-bottom: rem-calc(43.2);
+                                padding-left: rem-calc(16);
 								> img {
-							    width: 100px;
+                            
+							    width: 60px;
 						    }
 							}
 
 							@media #{$large-up} {
+                                padding-top: rem-calc(43.2);
+                                padding-bottom: rem-calc(43.2);
+                                padding-left: rem-calc(16);
 								> img {
-							    width: 155px;
+							    width: 60px;
 						    }
 							}
 						}
@@ -101,7 +108,7 @@
 						}
 
 						@media #{$tablet-up} {
-						  top: 10px;
+						  top: 0px;
 						  width: 80px;
 						  right: 0px;
 						  margin-right: rem-calc(8);
@@ -152,6 +159,7 @@
 				@media #{$mobile-only}, #{$small-only} {
 				  > p {
 						padding: rem-calc(10);
+                        word-break: break-word;
 
 						&:first-child {
 							padding-top: rem-calc(40);
