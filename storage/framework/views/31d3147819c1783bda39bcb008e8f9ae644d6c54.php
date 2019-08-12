@@ -1566,10 +1566,6 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<label for="start-event">Linkedin</label>
-				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
-			</div>
-			<div class="tablet-6 columns input-field">
 				<label for="start-event">Página web</label>
 				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
 			</div>
