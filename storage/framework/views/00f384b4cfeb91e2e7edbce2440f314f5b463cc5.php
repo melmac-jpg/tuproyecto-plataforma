@@ -25,13 +25,24 @@
 					<div class="reg-content-box">
 						<div class="row">
 							<div class="tablet-6 columns input-field">
+<<<<<<< HEAD
 								<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate" required>
 								<label for="nombre_usuario">Nombre</label>
+=======
+								<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate"  required>
+								<label for="nombre_usuario">Nombre (*)</label>
+								<small class="error">¡El nombre es obligatorio!</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
 
 							<div class="tablet-6 columns input-field">
 								<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" class="validate" pattern="[a-zA-Z]+" required>
+<<<<<<< HEAD
 								<label for="primer_apellido_persona">Primer apellido</label>
+=======
+								<label for="primer_apellido_persona">Primer apellido (*)</label>
+								<small class="error">¡El primer apellido es obligatorio!</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
 						</div>
 						<div class="row">
@@ -47,14 +58,23 @@
 										<option value="<?php echo e($key); ?>" <%- genero_persona == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
 									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 								</select>
+<<<<<<< HEAD
 								<label for="genero_persona">Sexo</label>
+=======
+								<label for="genero_persona">Sexo (*)</label>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
 						</div>
 						<div class="row">
 							<div class="tablet-6 columns input-field">
 								<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 								</select>
+<<<<<<< HEAD
 								<label for="codigo_ciudad">Ciudad</label>
+=======
+								<label for="codigo_ciudad">Ciudad (*)</label>
+								<small class="error">Debe seleccionar una ciudad</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
 
 							<div class="tablet-6 columns input-field">
@@ -82,7 +102,11 @@
 										<?php endfor; ?>
 									</select>
 								</div>
+<<<<<<< HEAD
 								<label class="active">Fecha de nacimiento</label>
+=======
+								<label class="active">Fecha de nacimiento (*)</label>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
 						</div>
 						<?php if($institution->identificacion_registro): ?>
@@ -90,7 +114,12 @@
 								<div class="tablet-6 columns input-field">
 									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>" data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 									</select>
+<<<<<<< HEAD
 									<label for="tipo_identificacion_usuario">Tipo de identificación</label>
+=======
+									<label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
+									<small class="error">Debe seleccionar un tipo de identificación</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 								</div>
 
 								<div class="tablet-6 columns input-field">
@@ -104,6 +133,7 @@
 						<div class="row">
 							<div class="tablet-6 columns input-field">
 								<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
+<<<<<<< HEAD
 								<label for="nickname_usuario">Nickname</label>
 								<span class="nickname-field-message success-text hidesoft"></span>
 								<span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
@@ -114,6 +144,18 @@
 									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate" required>
 								</div>
 								<label class="active" for="movil_usuario">Celular</label>
+=======
+								<label for="nickname_usuario">Nickname (*)</label>
+								<span class="nickname-field-message success-text hidesoft"></span>
+								<span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
+							</div>
+							<div class="tablet-6 columns input-field">
+								<div>
+									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate error" required>
+								</div>
+								<label class="active" for="movil_usuario">Celular (*)</label>
+								<small class="error">Debe Ingresar un número telefónico</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 							</div>
                         </div>
 
@@ -275,6 +317,10 @@
                         <?php endif; ?>
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
+<<<<<<< HEAD
+=======
+						<small class="alert-text">(*) campos obligatorios</small>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
 					</div>
 				</div>
 			</div>
@@ -305,7 +351,11 @@
 	
 	<script type="text/template" id="identification-user-tpl">
 		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" pattern=".{4,}" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
+<<<<<<< HEAD
         <label for="identificacion_usuario">Número de identificación</label>
+=======
+        <label for="identificacion_usuario">Número de identificación (*)</label>
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
         <small class="error">¡Mínimo 4 caracteres!</small>
 	</script>
 <?php $__env->stopSection(); ?>

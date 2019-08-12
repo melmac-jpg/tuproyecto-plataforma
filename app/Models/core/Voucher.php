@@ -5,7 +5,7 @@ namespace App;
 use App\Estado;
 use Illuminate\Database\Eloquent\Model;
 
-use App\RegistroSession;
+use App\RegistroSesion;
 use Auth, DB, Log;
 use TuProyecto;
 

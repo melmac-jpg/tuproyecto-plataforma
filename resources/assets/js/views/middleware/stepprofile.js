@@ -112,6 +112,7 @@ app || (app = {});
                 }else{
                     this.validateInputIdentity();
                 }
+
             }
         },
 
@@ -235,6 +236,8 @@ app || (app = {});
             });
         },
 
+
+
         /**
         * change level education
         */
@@ -253,7 +256,8 @@ app || (app = {});
         onChangeTypeID: function (e) {
             e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
-            this.validateInputIdentity( typeIdentity );
+            this.validateInputIdentity( typeIdenti<<
+                aty );
         },
 
         validateInputIdentity: function (data) {
@@ -274,6 +278,7 @@ app || (app = {});
             this.$('#identification-user').html( this.templateIdentifications( attributes ) );
             this.ready();
         },
+
 
         /**
         * render level education

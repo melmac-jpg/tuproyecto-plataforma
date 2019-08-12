@@ -1164,7 +1164,8 @@
 							</div>
 						</div>
 						<div class="mobile-5 tablet-4 medium-3 columns end">
-							@if (Auth::check())
+							@if (Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
+
 								<% if(!owner){ %>
 									<ul class="no-bullet">
 										<li>

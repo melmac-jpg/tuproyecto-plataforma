@@ -49778,7 +49778,11 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
+<<<<<<< HEAD
   /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49788,7 +49792,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49798,7 +49806,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49808,7 +49820,11 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -53334,7 +53350,11 @@ ul {
   line-height: 1.25rem;
   padding: 0.125rem 0.375rem 0.375rem;
   padding-left: 2.375rem;
+<<<<<<< HEAD
   width: 80%;
+=======
+  width: 100%;
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   height: auto;
   -moz-border-radius: 1000px;
   -webkit-border-radius: 1000px;
@@ -54515,7 +54535,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
+<<<<<<< HEAD
     /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -74222,6 +74246,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     padding: 0 1rem; }
     /* line 17, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body ul > li:first-child {
+<<<<<<< HEAD
       padding-top: 2.9rem;
       width: 70px; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
@@ -74243,14 +74268,38 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       color: #777777;
       font-size: 0.875rem; }
     /* line 44, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+      padding-top: 2.5rem;
+      width: 70px; }
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 22, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+        #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body ul > li:first-child > img {
+          width: 100px; } }
+      @media only screen and (min-width: 64.0625em) {
+        /* line 28, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+        #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body ul > li:first-child > img {
+          width: 155px; } }
+    /* line 36, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+    #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body > span {
+      color: #777777;
+      font-size: 0.875rem; }
+    /* line 41, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body > p {
       font-size: 0.875rem;
       margin-bottom: 0.625rem;
       padding: 0; }
+<<<<<<< HEAD
       /* line 49, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body > p:last-child {
         margin-bottom: 0; }
   /* line 56, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-body > p:last-child {
+        margin-bottom: 0; }
+  /* line 53, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group {
     margin-bottom: 2.5rem;
     border: none;
@@ -74259,10 +74308,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: all 300ms ease-in;
     transition: all 300ms ease-in; }
     @media only screen and (min-width: 40.0625em) {
+<<<<<<< HEAD
       /* line 56, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group {
         margin-bottom: 1.25rem; } }
     /* line 65, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+      /* line 53, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group {
+        margin-bottom: 1.25rem; } }
+    /* line 62, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header {
       margin-bottom: 0;
       -moz-border-radius: 12px;
@@ -74282,10 +74338,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transition: all 300ms ease-in;
       transition: all 300ms ease-in; }
       @media only screen and (min-width: 40.0625em) {
+<<<<<<< HEAD
         /* line 65, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
         #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header {
           padding: 0.625rem 5.625rem 0.9375rem 0.9375rem; } }
       /* line 87, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+        /* line 62, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+        #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header {
+          padding: 0.625rem 5.625rem 0.9375rem 0.9375rem; } }
+      /* line 84, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header > i {
         position: absolute;
         color: #FFFFFF;
@@ -74294,7 +74357,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -webkit-transition: all 300ms ease-in;
         transition: all 300ms ease-in; }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
           /* line 87, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+          /* line 84, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
           #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header > i {
             right: 50%;
             margin-right: -25px;
@@ -74307,14 +74374,24 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             background-color: #EFEFEF;
             border-radius: 25px; } }
         @media only screen and (min-width: 40.0625em) {
+<<<<<<< HEAD
           /* line 87, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
           #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header > i {
             top: 0px;
+=======
+          /* line 84, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+          #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-header > i {
+            top: 10px;
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
             width: 80px;
             right: 0px;
             margin-right: 0.5rem;
             font-size: 5rem !important; } }
+<<<<<<< HEAD
     /* line 119, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+    /* line 116, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group.active .collapsible-header {
       -moz-transition: all 300ms ease-in;
       -o-transition: all 300ms ease-in;
@@ -74322,7 +74399,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       transition: all 300ms ease-in;
       background-color: #ff6600;
       color: #FFFFFF; }
+<<<<<<< HEAD
       /* line 124, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+      /* line 121, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group.active .collapsible-header > i {
         color: #FFFFFF;
         -moz-transform: rotate(180deg);
@@ -74330,6 +74411,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -webkit-transform: rotate(180deg);
         transform: rotate(180deg); }
         @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
           /* line 124, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
           #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group.active .collapsible-header > i {
             background-color: #ff6600; } }
@@ -74337,11 +74419,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-body {
       margin-bottom: 0.9375rem; }
   /* line 140, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+          /* line 121, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+          #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group.active .collapsible-header > i {
+            background-color: #ff6600; } }
+    /* line 132, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+    #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible > li.collapsible-question-group .collapsible-body {
+      margin-bottom: 0.9375rem; }
+  /* line 137, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
   #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item {
     -moz-transition: all 300ms ease-in;
     -o-transition: all 300ms ease-in;
     -webkit-transition: all 300ms ease-in;
     transition: all 300ms ease-in; }
+<<<<<<< HEAD
     /* line 143, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p {
       padding: 0.625rem 1.875rem 0.625rem; }
@@ -74359,6 +74451,25 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p:first-child {
           padding-top: 2.5rem; } }
     /* line 165, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+    /* line 140, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+    #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p {
+      padding: 0.625rem 1.875rem 0.625rem; }
+      /* line 143, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p:first-child {
+        padding-top: 2.5rem; }
+      /* line 147, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p:last-child {
+        padding-bottom: 2.5rem; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 153, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p {
+        padding: 0.625rem; }
+        /* line 156, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+        #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item > p:first-child {
+          padding-top: 2.5rem; } }
+    /* line 162, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
     #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header {
       background-color: transparent;
       border: 0;
@@ -74373,10 +74484,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transition: all 300ms ease-in;
       transition: all 300ms ease-in; }
       @media only screen and (min-width: 40.0625em) {
+<<<<<<< HEAD
         /* line 165, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
         #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header {
           font-size: 1rem; } }
       /* line 180, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+        /* line 162, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+        #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header {
+          font-size: 1rem; } }
+      /* line 177, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header > i {
         color: #AAAAAA;
         margin-right: 0.4375rem;
@@ -74388,6 +74506,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -o-transition: all 300ms ease-in;
         -webkit-transition: all 300ms ease-in;
         transition: all 300ms ease-in; }
+<<<<<<< HEAD
       /* line 191, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header:hover > i {
         color: #000000; }
@@ -74396,6 +74515,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       line-height: 1.3; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
       /* line 203, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+=======
+      /* line 188, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+      #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-header:hover > i {
+        color: #000000; }
+    /* line 194, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+    #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-body {
+      line-height: 1.3; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 200, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-faq.scss */
+>>>>>>> b472feb59e6e77d923e2b4920da534f1d574814a
       #wrapper-land.wrapper-compensar #main-land #compensar-faq .collapsible .collapsible-list-item .collapsible-body > span {
         font-size: 0.875rem; } }
 
