@@ -453,3 +453,13 @@
 		width: rem-calc(360);
 	}
 }
+div.hide-for-mobile-only{
+    div{
+        a{
+            img{
+                width: 40px !important;
+                height: 40px !important;
+            }
+        }
+    }
+}
