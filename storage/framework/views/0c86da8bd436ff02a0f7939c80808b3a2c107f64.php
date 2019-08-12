@@ -121,7 +121,7 @@
 								<% } %>
 							</li>
 						</ul>
-                        
+
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
 
                         <% if(etapas) { %>
@@ -207,13 +207,21 @@
 							</div>
 							<div>
 								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
-								<span class="vertical-separator show-for-tablet-up">·</span>
-								<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
 								
-								<span class="time">
-									<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
-									<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
-								</span>
+									<% if (hora_inicio_evento) { %>
+										<span class="vertical-separator show-for-tablet-up">·</span>
+										<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
+										 <% if (hora_inicio_evento && !hora_fin_evento) { %>
+											<span class="time">
+												<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %>
+											</span>
+										<% } else if (hora_inicio_evento && hora_fin_evento) { %>
+											<span class="time">
+												<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
+												<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
+											</span>
+										<% } %>
+									<% } %>
 								<% } %>
 							</div>
 							<div>
@@ -421,10 +429,12 @@
 
 	
 	<script type="text/template" id="participate-event-tpl">
-	<?php if(isset(Auth::user()->codigo_usuario)): ?>
-		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right"><?php echo e(transtp('event.button.participate')); ?></a>
-	<?php else: ?>
-		<a href="" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right" data-reveal-id="modal-login"><?php echo e(transtp('event.button.participate')); ?> </a>
+	<?php if(isset($event) && $event->registro_interes_evento): ?>
+		<?php if(isset(Auth::user()->codigo_usuario)): ?>
+			<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right"><?php echo e(transtp('event.button.participate')); ?></a>
+		<?php else: ?>
+			<a href="" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right" data-reveal-id="modal-login"><?php echo e(transtp('event.button.participate')); ?> </a>
+		<?php endif; ?>
 	<?php endif; ?>
 	</script>
 
