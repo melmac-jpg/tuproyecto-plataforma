@@ -36,10 +36,10 @@
                         <ul class="inline-list-grid align-top">
                             <li class="has-image">
                                 <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/faq/faq-1.jpg" />
-                                
+                                                                            
                             </li>
                             <li class="collapsible-list-item">
-                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a emprendimiento@comepnsar.com.</p>
+                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a<strong>emprendimiento@compensar.com</strong>.</p>
                             </li>
                         </ul>
                     </div>
@@ -94,7 +94,7 @@
 
 
                         <i class="right mdi mdi-chevron-down"></i>
-                    </div>
+                    </div>                              
                     <div class="collapsible-body">
                         <ul class="inline-list-grid align-top">
                             <li class="has-image">
@@ -170,7 +170,7 @@
             </ul>
             <ul class="collapsible no-bullet" data-collapsible="accordion">
                 <li class="collapsible-question-group">
-                    <div class="collapsible-header">9. ¿Si estoy en un proceso de capacitación con otra entidad, ¿puedo acceder a la ruta de emprendimiento de Compensar?
+                    <div class="collapsible-header">9. ¿    Si estoy en un proceso de capacitación con otra entidad, ¿puedo acceder a la ruta de emprendimiento de Compensar?
 
 
                         <i class="right mdi mdi-chevron-down"></i>

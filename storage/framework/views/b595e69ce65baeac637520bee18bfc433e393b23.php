@@ -65,14 +65,14 @@
 					<li>
 						<div class="item-wrap-list">
 							<div class="row collapse col-equal-height">
-								<div class="mobile-4 tablet-3 columns">
+								<div class="mobile-4 medium-3 columns">
 									<div class="top-item-list">
 										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
 											<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
 										</a>	
 									</div>
 								</div>
-								<div class="mobile-8 tablet-7 columns">
+								<div class="mobile-8 medium-7 columns">
 									<div class="content-item-list">
 										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
 											<h6 class="bold-header dark-text is-hovered"> <%- item.nombre_convocatoria%></h6>
@@ -101,7 +101,7 @@
 										</ul>										
 									</div>
 								</div>
-								<div class="tablet-1 columns hide-for-mobile-only">
+								<div class="medium-1 columns hide-for-mobile-only hide-for-tablet-only">
 									<div class="top-item-list">
 										<% if( item.nombre_usuario ) { %>
 											<a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer">

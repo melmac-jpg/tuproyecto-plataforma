@@ -72140,6 +72140,11 @@ ul.format-countdown > li {
 #main-wrap #project-wrapper #project-content #container-form-name, #main-wrap #project-wrapper #project-content #container-form-location, #main-wrap #project-wrapper #project-content #container-form-industry {
   width: 22.5rem; }
 
+/* line 459, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-post-box .post-content-box .text-description-post a img, .discussion-post-box .post-content-box .text-description-post div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a img, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment div.hide-for-mobile-only div a img {
+  width: 40px !important;
+  height: 40px !important; }
+
 /* line 1, ../../resources/assets/sass/material/layout/sections/notification/_notification-main.scss */
 #main-wrap #notification-wrapper {
   margin-top: 0.625rem; }
