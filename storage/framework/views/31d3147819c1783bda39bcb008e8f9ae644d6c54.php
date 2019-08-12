@@ -306,6 +306,9 @@
         </div>
         <small class="description-field-form">
         	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
+			<br>
+			<span>El tamaño optimo de la imagen es de 365px X 240px</span>
+			<br>
             <div class="qq-upload-button-selector qq-upload-btn-picture">
 	            <div><?php echo e(transtp('programs.uploadimgprogram')); ?></div>
 	        </div>
