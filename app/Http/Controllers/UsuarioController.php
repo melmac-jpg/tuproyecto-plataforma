@@ -354,7 +354,13 @@ class UsuarioController extends Controller {
 		$communityGroup = GrupoComunitario::communityGroup();
 		$selfDomination = Autodenominacion::selfDomination();
 		$populationGroup = GrupoPoblacional::populationGroup();
-		return view('core.middleware.profile', compact('institution', 'zone', 'stratum', 'locations', 'housingType', 'workSector', 'selfDomination', 'populationGroup', 'communityGroup', 'socialGroup', 'languageLevel', 'homeboss', 'disability', 'maritalStatus'));
+		$userNicknameProvisional = '';
+		if (!Auth::user()->nickname_usuario) {
+			$userMailExpldoe = explode('@', Auth::user()->correo_electronico);
+			$userNickname = TuProyecto::unwantedCharacters($userMailExpldoe[0]);
+			$userNicknameProvisional = Usuario::validateNinckname(str_slug(str_limit($userNickname, 16), ""));
+		}
+		return view('core.middleware.profile', compact('institution', 'zone', 'stratum', 'locations', 'housingType', 'workSector', 'selfDomination', 'populationGroup', 'communityGroup', 'socialGroup', 'languageLevel', 'homeboss', 'disability', 'maritalStatus', 'userNicknameProvisional'));
 	}
 
 	/**
