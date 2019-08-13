@@ -173,7 +173,7 @@
 			<div class="panel">
 				<%= message %>
 			</div>
-			<a role="button" href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname}) )  %>"> Volver a proyectos </a>
+			<a role="button" href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname}) )  %>"> Volver al proyecto </a>
 		</div>
 	</div>
 </script>
