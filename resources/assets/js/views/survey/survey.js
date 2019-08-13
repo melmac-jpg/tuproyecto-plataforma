@@ -152,6 +152,14 @@ app || (app = {});
         },
 
         renderProgress: function () {
+<<<<<<< HEAD
+            this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                pageSize: 1,
+                currentPage: this.surveyQuestions.state.currentPage,
+                totalPages: this.parameters.pageSize,
+                totalRecords: this.parameters.pageSize
+            }));
+=======
                // console.log('model', this.model); // DEBUG
                 //console.log('surveyQuestions', this.surveyQuestions); // DEBUG
                  //console.log('params', this.parameters); // DEBUG
@@ -184,6 +192,7 @@ app || (app = {});
 
             console.log('total pages',this.surveyQuestions.state.totalPages);
             console.log('last page', this.surveyQuestions.state.lastPage );*/
+>>>>>>> 8f3107d24c1fd5c19acb3b0fd80ce18b08a191f2
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -417,15 +426,14 @@ app || (app = {});
                     return _.findWhere(groupsCurrent, {codigo_grupo_pregunta_encuesta: question.get('codigo_grupo_pregunta_encuesta')}) !== undefined;
                 });
 
-                var lastPageGroup= _.max(this.model.get('agrupaciones'), function(agrupacion){ return agrupacion.pagina_grupo_pregunta; });
-
                 if( groupCurrentQuestions.length ) {
                     var oldPage = this.surveyQuestions.state.currentPage;
 
                     this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                         pageSize: 1,
                         currentPage: oldPage,
-                        totalRecords: lastPageGroup.pagina_grupo_pregunta    //this.parameters.pageSize
+                        totalPages: this.parameters.pageSize,
+                        totalRecords: this.parameters.pageSize
                     }));
 
                     this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
