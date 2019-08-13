@@ -39,12 +39,12 @@ class Algolia extends Command
     public function handle()
     {
 		Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 0)->update(['sync_algolia' => 3] );
-     /*  	$this->indexBlog();
+       	$this->indexBlog();
        	$this->indexForum();
-       	$this->indexCourse();*/
-//		$this->indexProduct();
-//		$this->indexEvent();
-//		$this->indexMentor();
+       	$this->indexCourse();
+		// $this->indexProduct();
+		// $this->indexEvent();
+		// $this->indexMentor();
 		$this->indexProgram();
 
         $this->info('Articles, courses and forums were successfully synchronized!');
