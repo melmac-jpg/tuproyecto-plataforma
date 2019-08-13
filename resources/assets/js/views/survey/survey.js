@@ -179,9 +179,7 @@ app || (app = {});
 
             // DEBUG
             /*console.log('full collection', this.model.get('total_preguntas_padre') );
-
             console.log('total records', this.surveyQuestions.state.totalRecords);
-
             console.log('total pages',this.surveyQuestions.state.totalPages);
             console.log('last page', this.surveyQuestions.state.lastPage );*/
 
