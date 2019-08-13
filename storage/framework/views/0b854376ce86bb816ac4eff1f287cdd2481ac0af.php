@@ -171,7 +171,8 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="panel">
-				<%= message %>
+				Prueba
+				
 			</div>
 		</div>
 	</div>
