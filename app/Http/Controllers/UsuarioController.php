@@ -25,7 +25,7 @@ class UsuarioController extends Controller {
      */
     public function __construct(SoapWrapper $soapWrapper)
     {
-        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
+        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail','listProviders']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
         $this->middleware('subscription', ['only' => ['index', 'socialNetworks']]);
 
@@ -40,14 +40,13 @@ class UsuarioController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()) {
-			if(Input::has('data') || Input::has('dataId')){
-				return response()->json(Usuario::getConsultants());
-			}
-			return response()->json(Usuario::getDataUsers());
-        }
+		if(Input::has('data') || Input::has('dataId')){
+			return response()->json(Usuario::getConsultants());
+		}
+		return response()->json(Usuario::getDataUsers());
+	}
         return view('core.user.main');
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -139,18 +138,21 @@ class UsuarioController extends Controller {
 	public function update($id)
 	{
 		if (Request::ajax()) {
+
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				abort(403);
 			}
 
+			$attributesLog = [];
+
 			// User
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
     			abort(404);
             }
-            
+
             // User institution
             $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)
                 ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -171,14 +173,42 @@ class UsuarioController extends Controller {
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
 					DB::beginTransaction();
 		        	try {
+						if (Request::has('movil_usuario') && $user->movil_usuario !== Request::get('movil_usuario')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " movil usuario," : $attributesLog['modification'] = 'movil usuario,';
+						}
+
+						if (Request::has('direccion_usuario') && $user->direccion_usuario !== Request::get('direccion_usuario')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " direccion usuario," : $attributesLog['modification'] = 'direccion usuario,';
+						}
+
+						if (Request::has('telefono_usuario') && $user->telefono_usuario !== Request::get('telefono_usuario')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " telefono usuario," : $attributesLog['modification'] = 'telefono usuario,';
+						}
+
+						if (Request::has('genero_persona') && $person->genero_persona !== (int)Request::get('genero_persona')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " genero usuario," : $attributesLog['modification'] = 'genero usuario,';
+						}
+
+						if (Request::has('estado_civil_persona') && $person->estado_civil_persona !== (int)Request::get('estado_civil_persona')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " estado civil," : $attributesLog['modification'] = 'estado civil,';
+						}
+
+						if (Request::has('nombre_usuario') && $user->nombre_usuario !== Request::get('nombre_usuario')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " nombre usuario," : $attributesLog['modification'] = 'nombre usuario,';
+						}
+
+						if (Request::has('primer_apellido_persona') && $person->primer_apellido_persona !== Request::get('primer_apellido_persona')) {
+							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " primer apellido," : $attributesLog['modification'] = 'primer apellido,';
+						}
+
 		        		// User
 						$user->fill($data);
                         $user->save();
-                        
+
                         // Person
                         $person->fill($data);
 						$person->save();
-                        
+
                         // User institution
                         if(empty($userInstitution->fecha_registro_info_basica)){
                             $userInstitution->fecha_registro_info_basica = date('Y-m-d H:i:s');
@@ -188,6 +218,13 @@ class UsuarioController extends Controller {
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
+
+
+						activity()
+							->performedOn($user)
+							->withProperties([
+								'attributes' => $attributesLog ])
+							->log('activitylog.user.modifications');
 
 						// Commit Transaction
 						DB::commit();
@@ -657,6 +694,23 @@ class UsuarioController extends Controller {
 			}
 
 			return Response::json( Usuario::buildUser($user) );
+		}
+		abort(404);
+	}
+
+	/**
+	 * Display a listing of the sellers for filters.
+	 *
+	 * @return Response
+	 */
+	public function listProviders()
+	{
+		if(Request::ajax()) {
+			if(Input::has('data') || Input::has('dataId')){
+				$response =  Usuario::getConsultants();
+				return response()->json($response);
+			}
+			return response()->json(Usuario::getDataUsers());
 		}
 		abort(404);
 	}

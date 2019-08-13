@@ -152,12 +152,47 @@ app || (app = {});
         },
 
         renderProgress: function () {
+<<<<<<< HEAD
             this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
                 pageSize: 1,
                 currentPage: this.surveyQuestions.state.currentPage,
                 totalPages: this.parameters.pageSize,
                 totalRecords: this.parameters.pageSize
             }));
+=======
+               // console.log('model', this.model); // DEBUG
+                //console.log('surveyQuestions', this.surveyQuestions); // DEBUG
+                 //console.log('params', this.parameters); // DEBUG
+
+            switch (this.model.get('tipo_paginacion_encuesta')) {
+                case 1:
+                    this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                        pageSize: this.parameters.pageSize,
+                        currentPage: this.surveyQuestions.state.currentPage,
+                        totalRecords: this.model.get('total_preguntas_padre')
+                    }));
+
+                    break;
+                case 2:
+                    var lastPageGroup= _.max(this.model.get('agrupaciones'), function(agrupacion){ return agrupacion.pagina_grupo_pregunta; });
+                    // console.log('lastPageGroup: ', lastPageGroup.pagina_grupo_pregunta);
+                    this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+                        pageSize: 1,   //gulpthis.parameters.pageSize, //DEBUG
+                        currentPage: this.surveyQuestions.state.currentPage,
+                        totalRecords: lastPageGroup.pagina_grupo_pregunta      //this.parameters.pageSize
+                    }));
+                    break;
+
+            }
+
+            // DEBUG
+            /*console.log('full collection', this.model.get('total_preguntas_padre') );
+
+            console.log('total records', this.surveyQuestions.state.totalRecords);
+
+            console.log('total pages',this.surveyQuestions.state.totalPages);
+            console.log('last page', this.surveyQuestions.state.lastPage );*/
+>>>>>>> 8f3107d24c1fd5c19acb3b0fd80ce18b08a191f2
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -675,11 +710,13 @@ app || (app = {});
 
                 // redirect to
                 if( !_this.surveyQuestions.hasNextPage() ) {
-
-                    if( resp.message ) {
+                    console.log(_this.model);
+                    if( resp.message && resp.redirect === false ) {
                         _this.$el.html( _this.templateAlert({message:resp.message}) );
                     }else if( _this.model.get('redirect_to') ) {
                         window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                    } else if(resp.redirect) {
+                        window.Misc.redirect( window.Misc.urlFull(resp.url_redirect) );
                     }
                 }
 

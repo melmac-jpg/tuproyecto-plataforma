@@ -8,6 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use App\RegistroSesion;
+use Log;
 
 class SearchController extends Controller
 {
@@ -28,12 +29,63 @@ class SearchController extends Controller
     {
         $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
         $index = $client->initIndex("content");
-        $answer = $index->search(($request->has('search') ? $request->search : ''), [
-            'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ],
-            'facetFilters' => [ $request->has('type') ? "type:$request->type" : '' ]
+
+        $numericFilters = [ '_institutions='.RegistroSesion::getInstitution() ];
+		if( $request->has('stage') && !empty($request->stage) ){
+			array_push($numericFilters, "_stagesid=$request->stage");
+		}
+
+
+		$facetFilters = [ $request->has('type') ? "type:$request->type" : '' ];
+
+		if( $request->has('category_program') && !empty($request->category_program) ){
+			array_push($numericFilters, "_categoriesid=$request->category_program");
+		}
+
+		if( $request->has('entity') && !empty($request->entity) ){
+			array_push($numericFilters, "entity=$request->entity");
+		}
+
+		if( $request->has('page') && !empty($request->page) ){
+			$page = (int) $request->page;
+		}
+
+
+        $response = $index->search(($request->has('search') ? $request->search : ''), [
+            'numericFilters' => $numericFilters,
+            'facetFilters' =>$facetFilters,
+			'page' => $page ?? 0,
+			'facets' => ['type']
         ]);
-        
-		return view('public.search.main', [ 'answer' => $answer ]);
+
+
+		$answer = [];
+		foreach ($response['hits'] as $hit){
+
+			if(!array_key_exists( $hit['type'] , $answer ) )
+			{
+				$answer[ (string) $hit['type']] = [];
+
+			}
+
+				$answer[(string) $hit['type']][] =  $hit;
+
+		}
+
+		$answer['total_count'] = $response['nbHits'];
+		$answer['facets'] = $response['facets'];
+
+		// Add the count of facets to obtain the number of total results
+		$total = 0;
+		if(isset($response['facets']['type']) && is_array($response['facets']['type']) && !empty($response['facets']['type']))
+		foreach ( $response['facets']['type'] as $facet => $value){
+			$total += (int) $value;
+		}
+
+		if($total > 0)
+			$answer['total_count'] = $total;
+
+		return view('public.search.main', [ 'answer' =>  $answer ]);
 	}
 
 	/**

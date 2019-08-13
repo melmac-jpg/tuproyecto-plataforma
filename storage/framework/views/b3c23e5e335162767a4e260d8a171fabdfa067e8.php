@@ -307,7 +307,7 @@
         <small class="description-field-form">
         	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
             <div class="qq-upload-button-selector qq-upload-btn-picture">
-	            <div>Cambiar imagen.</div>
+	            <div><?php echo e(transtp('programs.uploadimgprogram')); ?></div>
 	        </div>
         </small>
         <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
@@ -371,15 +371,15 @@
 			            </li>
 			        </ul>
         		</li>
-        		<li class="text-right has-image no-wrap">
-        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-			            <i class="mdi mdi-upload"></i>
-			        </div>
-			        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
-			        	<i class="mdi mdi-download"></i>
-			        </a>
-			        <span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
-	            </li>
+				<li class="text-right has-image no-wrap">
+					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+						<i class="mdi mdi-upload"></i>
+					</div>
+					<a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
+						<i class="mdi mdi-download"></i>
+					</a>
+					<span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
+				</li>
         	</ul>
         	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
         </div>
@@ -692,7 +692,7 @@
 				<div class="small-12 columns save-section">
 					<div class="row">
 						<div class="mobile-12 columns">
-                            <div class="text-right">              
+                            <div class="text-right">
                                 <?php echo Form::submit('Solicitar', array('class' => 'button xsmall sky-blue radius')); ?>
 
 			                </div>
@@ -1203,6 +1203,7 @@
 	
 	<script type="text/template" id="buttons-purchases-tpl">
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+
 			<% if(state_purchase == 'pending'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
@@ -1243,25 +1244,33 @@
 				</li>
 
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
-				<li>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
-						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
-						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-					<% } %>
-						<% if( state_purchase != 'finalized' && acuerdo_producto) { %>
-							<li>
-								<a class="deriverables-purchase">Revisar entregables</a>
-							</li>
+					<li>
+						<% if(!evaluation_purchase && state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['confirmed'] || state_agreement == window._tp.getState['rejection_of_deliverables']) { %>
+								<li>
+									<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.purchaserMessages.purchaseinDevelopment', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
+								</li>
+							<% } %>
+						<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement == window._tp.getState['review_deliverables']) { %>
+							<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
+							<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<% } %>
-						<% if(!evaluation_purchase) { %>
-							<li>
-								<a class="evaluation-purchase">Calificar</a>
-							</li>
+							<% if( state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
+								<li>
+									<a class="deriverables-purchase">Revisar entregables</a>
+								</li>
+							<% } %>
+							<% if(!evaluation_purchase && !acuerdo_compra) { %>
+								<li>
+									<a class="evaluation-purchase">Calificar</a>
+								</li>
+							<% } %>
+							<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
+								<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
+							<% } %>
+						<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+							</ul>
 						<% } %>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
-						</ul>
-					<% } %>
-				</li>
+					</li>
 			<% }else if( state_purchase == 'finalized') { %>
 				<li>
 					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
@@ -1310,26 +1319,36 @@
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase || state_purchase != 'finalized' || !acuerdo_producto) { %>
+			<ul class="inline-list-grid no-bullet align-center">
 				<li>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-
-						<% if(state_purchase != 'finalized' && acuerdo_producto) { %>
+						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
 							<li><a class="deriverables-sale">Cargar entregables</a></li>
 						<% } %>
-						<% if(!evaluation_purchase) { %>
+						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
+							<li>
+								<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
+							</li>
+						<% } %>
+						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
+							<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
+						<% } %>
+						<% if(!evaluation_purchase && !acuerdo_producto && state_agreement != window._tp.getState['review_deliverables']) { %>
 							<li><a class="evaluation-sales">Calificar</a></li>
 						<% } %>
-					<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
+					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
 						</ul>
 					<% } %>
 				</li>
+			</ul>
 			<% }else if( state_purchase == 'finalized') { %>
-				<li>
-					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
-				</li>
+				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Finalizado</a>
+				<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+					<li><a class="deriverables-sale">Revisar entregables</a></li>
+				</ul>
 			<% } %>
 		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
 			<li>
@@ -1433,7 +1452,7 @@
 						<option value="<?php echo e($key); ?>" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '<?php echo e($key); ?>' ? 'selected' : '' : ''%> ><?php echo e($value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label for="codigo_tipo_identificacion">Tipo de identificación</label>
+				<label for="codigo_tipo_identificacion">Tipo de identificación (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<div id="identification-type">
@@ -1445,72 +1464,14 @@
 		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
-				<label for="nombre_usuario">Nombre</label>
+				<label for="nombre_usuario">Nombre (*)</label>
 			</div>
-			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
-					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.industry')); ?></option>
-					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+			<div class="small-6 columns input-field">
+				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
-				<label><?php echo e(transtp('entities.company.industry')); ?></label>
+				<label><?php echo e(transtp('entities.project.city')); ?> (*)</label>
 			</div>
 		</div>
-
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
-					<option value="" disabled selected>Selecciona etapa</option>
-					<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label>Etapa</label>
-			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="fecha_nacimiento_usuario">Fecha inicio de operación</label>
-				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" required>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\SectorInteres::getInterests(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $interest): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($interest->codigo_sector_interes); ?>" <%- typeof(codigo_sector_interes) !== 'undefined' ? codigo_sector_interes == <?php echo e($interest->codigo_sector_interes); ?> ? 'selected' : '' : '' %>><?php echo e($interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="codigo_sector_interes">Actividad económica (CIIU)</label>
-			</div>
-			<div class="tablet-6 columns input-field">
-				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="codigo_tipo_sociedad">Tipo sociedad</label>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="cubrimiento_entidad">Cubrimiento</label>
-			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Página web</label>
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
-			</div>
-		</div>
-
 		<div class="row">
 			<div class="small-6 columns input-field">
 				<div>
@@ -1518,19 +1479,99 @@
 				</div>
 				<label class="active" for="telefono_usuario">Teléfono empresa</label>
 			</div>
-			<div class="small-6 columns input-field">
-				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="fecha_nacimiento_usuario">Fecha inicio de operación (*)</label>
+				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"  required>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
+					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.industry')); ?></option>
+					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.project.city')); ?>:</label>
+				<label><?php echo e(transtp('entities.company.industry')); ?> (*)</label>
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
+					<option value="" disabled selected>Selecciona etapa</option>
+					<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label>Etapa (*)</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
+					<option value=""></option>
+					<?php $__currentLoopData = App\SectorInteres::getInterests(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $interest): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+					<option value="<?php echo e($interest->codigo_sector_interes); ?>" <%- typeof(codigo_sector_interes) !== 'undefined' ? codigo_sector_interes == <?php echo e($interest->codigo_sector_interes); ?> ? 'selected' : '' : '' %>><?php echo e($interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label for="codigo_sector_interes">Actividad económica - CIIU (*)</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
-				<label for="biografia_usuario">Describe tu empresa</label>
+			<div class="tablet-6 columns input-field">
+				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
+					<option value=""></option>
+					<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label for="codigo_tipo_sociedad">Tipo sociedad (*)</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
+					<option value=""></option>
+					<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+					<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label for="cubrimiento_entidad">Cubrimiento (*)</label>
 			</div>
 		</div>
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<label for="biografia_usuario">Describe tu empresa (*)</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="facebook">Facebook</label>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Twitter</label>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Instagram</label>
+				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Linkedin</label>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Linkedin</label>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Página web</label>
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
+			</div>
+		</div>
+
 	</script>
 
 	
@@ -1547,7 +1588,7 @@
 		<div class="row">
 			<div class="tablet-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
-				<label for="nombre_usuario">Nombre</label>
+				<label for="nombre_usuario">Nombre (*)</label>
 			</div>
 		</div>
 
@@ -1559,7 +1600,7 @@
 						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.project.industry')); ?>:</label>
+				<label><?php echo e(transtp('entities.project.industry')); ?> (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
@@ -1568,7 +1609,27 @@
 						<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.project.stage')); ?>:</label>
+				<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
+			</div>
+		</div>
+			<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="facebook">Facebook</label>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Twitter</label>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Instagram</label>
+				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Linkedin</label>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
 			</div>
 		</div>
 
@@ -1576,13 +1637,15 @@
 			<div class="small-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
-				<label><?php echo e(transtp('entities.project.city')); ?>:</label>
+				<label><?php echo e(transtp('entities.project.city')); ?> (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
-				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?></label>
+				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?> (*)</label>
 			</div>
+
 		</div>
+			<small class="alert-text">(*) Campo obligatorio</small>
 	</script>
 
 	
@@ -1686,6 +1749,6 @@
 	
 	<script type="text/template" id="identification-type-tpl">
 		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
-		<label for="identificacion_usuario">Número de identificación</label>
+		<label for="identificacion_usuario">Número de identificación (*)</label>
 	</script>
 <?php endif; ?>

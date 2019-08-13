@@ -58,7 +58,7 @@
                                 <a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
                             </li>
 
-                            @if( Auth::check() )                                    
+                            @if( Auth::check() )
                                 <li>
                                     <a href="{{ route('proyecto.create') }}"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>{{ transtp('entities.createentity') }}</a>
                                 </li>
@@ -438,8 +438,16 @@
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
-											{{-- Render info summary --}}
+											{{-- Render project industry --}}
 										</div>
+										<br />
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">{{ transtp('entities.project.stage') }}</h6>
+										<div id="project-stage-container">
+											{{-- Render project stages --}}
+										</div>
+										<br />
 									</li>
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.creator') }}</h6>
@@ -475,6 +483,34 @@
 										</div>
 									</li>
 									<li>
+									<% if( !_.isUndefined(pagina_web_usuario) &&  !_.isNull(pagina_web_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
+											<em class="gutter-left "><%- pagina_web_usuario %></em>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-email  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- correo_electronico_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-phone  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- telefono_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li class="no-wrap">
+										<div id="project-socials-container" class="text-right" >
+											{{-- Render Socials Group --}}
+										</div>
+									</li>
+									<li>
 										<div id="project-tag-container" class="editable-item">
 											{{-- Render info tags --}}
 										</div>
@@ -483,29 +519,24 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid align-center">
+								
 									<!-- Card settings is only seen by the owner or creator -->
 									<% if(owner || creator) { %>
-										<li>
+										
 											<span class="icon-circle-active card-title activator" title="Ajustes">
 												<i class="mdi mdi-settings"></i>
 											</span>
-										</li>
+										
 									<% } %>
-									<li>
+									
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
-											<span class="selection-text text-sm gray-base-text">
+											<h5 class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
-											</span>
+											</h5>
 										</div>
-									</li>
-									<li class="no-wrap">
-										<div id="project-socials-container" class="text-right" >
-											{{-- Render Socials Group --}}
-										</div>
-									</li>
-								</ul>
+									
+								
 							</div>
 
 							<!-- Card settings is only seen by the owner or creator -->
@@ -549,7 +580,7 @@
 								</li>
 								<% if(owner || creator || permissions.see_programs_apply) { %>
 									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+										<a href="#project-programs" title="{{ transtp('programs.title') }}" class="get-programs-project" aria-controls="project-programs">{{ transtp('programs.title') }}</a>
 									</li>
 								<% } %>
 

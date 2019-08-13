@@ -38,8 +38,12 @@
 	<?php echo $__env->make('public.surveytemplates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 	
-	<?php echo $__env->make('core.project.reviewprograms.review-113', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-    <?php echo $__env->make('core.project.reviewprograms.review-198', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+	<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('innpulsa')): ?> {
+		<?php echo $__env->make('core.project.reviewprograms.review-113', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php echo $__env->make('core.project.reviewprograms.review-198', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+	<?php elseif(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza')): ?>
+		<?php echo $__env->make('core.project.reviewprograms.review-232', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+	<?php endif; ?>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

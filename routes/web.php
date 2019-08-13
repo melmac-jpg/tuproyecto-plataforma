@@ -253,7 +253,11 @@ Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 {
 	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
-
+	Route::group(['prefix' => 'fase', 'as' => 'fase.'], function()
+	{
+		Route::resource('adjunto', 'AdjuntoFaseUsuarioController', ['only' => ['index', 'store', 'update']]);
+	});
+	Route::resource('fase', 'FaseController', ['only' => ['index', 'update']]);
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
 	Route::get('{convocatoria}', ['as' => 'convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
@@ -327,7 +331,12 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
+	//Prefix Eval Purchase
+	Route::resource('voucher', 'VoucherController', ['only' => ['index']]);
+	Route::resource('categoriaproducto', 'CategoriaProductoController', ['only' => ['index']]);
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+	Route::get('compras/evaluaciongeneral', ['as' => 'evaluaciongeneral', 'uses' => 'EvaluacionGeneralCompraController@evaluate']);
+	Route::get('providerlist', ['as' => 'provider.index', 'uses' => 'UsuarioController@listProviders']);
 
 	// Marketplace deliberables agreement purchase
 	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
@@ -341,6 +350,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 		Route::resource('promocion', 'PromocionController', ['except' => ['destroy']]);
+		Route::resource('informe', 'AdjuntoAcuerdoController', ['only' => ['index','store','update','destroy']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 

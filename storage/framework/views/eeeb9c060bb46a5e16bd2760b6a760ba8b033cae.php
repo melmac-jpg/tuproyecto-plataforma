@@ -56,7 +56,7 @@
                                 <a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="<?php echo e(transtp('entities.mycontent')); ?>"><?php echo e(transtp('entities.mycontent')); ?></a>
                             </li>
 
-                            <?php if( Auth::check() ): ?>                                    
+                            <?php if( Auth::check() ): ?>
                                 <li>
                                     <a href="<?php echo e(route('proyecto.create')); ?>"><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i><?php echo e(transtp('entities.createentity')); ?></a>
                                 </li>
@@ -440,6 +440,14 @@
 										<div id="project-industry-container" class="editable-item">
 											
 										</div>
+										<br />
+									</li>
+									<li>
+										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.stage')); ?></h6>
+										<div id="project-stage-container">
+											
+										</div>
+										<br />
 									</li>
 									<li>
 										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.creator')); ?></h6>
@@ -475,6 +483,34 @@
 										</div>
 									</li>
 									<li>
+									<% if( !_.isUndefined(pagina_web_usuario) &&  !_.isNull(pagina_web_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
+											<em class="gutter-left "><%- pagina_web_usuario %></em>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-email  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- correo_electronico_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li>
+									<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+										<div class="item-basic-profile text-sm">
+											<span class="icon-data-basic"><i class="mdi mdi-phone  vcenter mdi-21 gutter-right gray-base-text"></i> </span>
+											<em><%- telefono_usuario %></em>
+										</div>
+									<% } %>
+									</li>
+									<li class="no-wrap">
+										<div id="project-socials-container" class="text-right" >
+											
+										</div>
+									</li>
+									<li>
 										<div id="project-tag-container" class="editable-item">
 											
 										</div>
@@ -498,11 +534,6 @@
 											<span class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
 											</span>
-										</div>
-									</li>
-									<li class="no-wrap">
-										<div id="project-socials-container" class="text-right" >
-											
 										</div>
 									</li>
 								</ul>
@@ -550,7 +581,7 @@
 								</li>
 								<% if(owner || creator || permissions.see_programs_apply) { %>
 									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+										<a href="#project-programs" title="<?php echo e(transtp('programs.title')); ?>" class="get-programs-project" aria-controls="project-programs"><?php echo e(transtp('programs.title')); ?></a>
 									</li>
 								<% } %>
 

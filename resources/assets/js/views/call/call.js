@@ -17,7 +17,8 @@ app || (app = {});
 		events: {
 			'click #link-join-call': 'onToJoin',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
-			'click .show-participants-program': 'onShowParticipantsProgram'
+			'click .show-participants-program': 'onShowParticipantsProgram',
+            'submit .phase-resource-finalize-form':'onFinalizePhaseResource'
 		},
 		parameters: {
 			oldView: null
@@ -27,6 +28,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			if( opts !== undefined && _.isObject(opts.parameters) )
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
@@ -43,8 +45,23 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBase.addClass('not-fixed');
-
 			this.$modalBaseMaterial = $('#modal-base-material');
+
+
+
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
 			this.configAlert = {
 				'wrapper': this.$el,
 				'closeTime': 8000,
@@ -56,6 +73,8 @@ app || (app = {});
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
 		},
 
 		/*
@@ -63,6 +82,9 @@ app || (app = {});
 		*/
 		render: function() {
 			var attributes = this.model.toJSON();
+
+			console.log(attributes);
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -71,6 +93,7 @@ app || (app = {});
 			this.$modalLogin = $('#modal-login');
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
+
 
 			 // Redefine id attribute model
 			if( this.model.changed.codigo_convocatoria !== undefined ) {
@@ -106,6 +129,20 @@ app || (app = {});
 
 			return this;
 		},
+
+        /**
+         * Fires before of run render function
+         */
+        beforeRender: function() {
+            //
+        },
+
+        /**
+         * Fires after of run render function
+         */
+        afterRender: function() {
+
+        },
 
 		/**
 		* set closing countdown
@@ -249,7 +286,7 @@ app || (app = {});
 				this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
 				this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-				applyToUser.ready()
+				applyToUser.ready();
 
 				this.$modalBase.foundation('reveal', 'open');
 			}else{
@@ -257,6 +294,47 @@ app || (app = {});
 			}
 
 		},
+
+        /**
+         * show user likes
+         */
+        onFinalizePhaseResource: function (e) {
+             e.preventDefault();
+
+             var form = $(e.currentTarget);
+             this.loadSpinner();
+            _this = this;
+
+            //Make Ajax Call
+            Backbone.ajax({
+                dataType: "json",
+                method: "POST",
+                url:   window.Misc.urlFull(Route.route( 'convocatoria.fase.adjunto.store') ),
+                data: form.serializeArray(),
+                success: function(data){
+                    //code after success
+                    if(data.success !== undefined && data.success)
+                    {
+                        btn = $('.phase-resource-finalize-btn');
+                        btn.attr('disabled', 'disabled');
+                        btn.removeClass('phase-resource-finalize-btn inst-secondary-outline is-hovered');
+                        btn.empty();
+                        btn.append('<i class="mdi mdi-check gutter-right mdi-16"></i>Has finalizado esta fase');
+                        btn.parent().append('<small>* Has finalizado esta fase</small>');
+                    }
+
+
+                },
+                complete:function(data){
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': true
+                    });
+                }
+
+            });
+        },
 
 		/**
 		* reference to views

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log;
+use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log, Cache;
 
 use TuProyecto;
 
@@ -37,7 +37,8 @@ class Entidad extends BaseModel {
     {
         $rules = [
             'nombre_usuario' => 'required',
-            'biografia_usuario' => 'required|string'
+            'biografia_usuario' => 'required|string',
+			'fecha_nacimiento_usuario' => 'required|date',
         ];
 
      	$validator = Validator::make($data, $rules);
@@ -79,8 +80,31 @@ class Entidad extends BaseModel {
         $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
 
         $query->orderby('entidad.codigo_usuario','asc');
-        return $query->get();
+       	$return =  $query->get();
+
+       return $return;
     }
+
+	public static function getEntitiesCacheList()
+	{
+		$cache = sprintf('_%s_%s', 'entity_program', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+		}
+
+		return Cache::rememberForever($cache, function() {
+
+			$query = Convocatoria::query();
+			$query->select('usuario.codigo_usuario as key', DB::raw("trim(usuario.nombre_usuario) as value"));
+			$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+			$query->join('seguridad.usuario', 'convocatoria.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+			$query->where('convocatoria_institucion.codigo_institucion', '=',RegistroSesion::getInstitution());
+			$query->orderby('usuario.nombre_usuario','asc');
+			$query->groupBy('usuario.codigo_usuario');
+			$return =  $query->get();
+			return $return;
+		});
+	}
 
     public static function getUserEntitys($call)
    	{
@@ -102,6 +126,8 @@ class Entidad extends BaseModel {
             });
 
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
+        $query->leftjoin('core.etapa_proyecto', 'dato_entidad.codigo_etapa_proyecto', '=', 'etapa_proyecto.codigo_etapa_proyecto');
 
       	$query->whereNotIn('entidad.codigo_usuario', function($query) use($call){
 		    $query->select('registro_fase_usuario.codigo_usuario')
@@ -152,12 +178,27 @@ class Entidad extends BaseModel {
 		return $query->take(10)->get();
    	}
 
+   	public static function getNameOfEntities() {
+		if (Cache::has('_entity_name_list')) {
+			return Cache::get('_entity_name_list');
+		}
+		return Cache::rememberForever('_entity_name_list', function() {
+			$query = Convocatoria::query();
+			$query->select('usuario.codigo_usuario','usuario.nombre_usuario');
+			$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+			$query->join('seguridad.usuario', 'convocatoria.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+			$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+			return $query->distinct()->pluck('usuario.nombre_usuario','usuario.codigo_usuario')->toArray();
+		});
+	}
+
     public static function getEntitys()
    	{
 		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'entidad.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
+			DB::raw("trim(initcap(etapa_proyecto.nombre_etapa_proyecto)) as stage"),
 			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad")
 		);
 
@@ -175,7 +216,7 @@ class Entidad extends BaseModel {
                 ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
         });
 		$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
+		$query->leftjoin('core.etapa_proyecto', 'dato_entidad.codigo_etapa_proyecto', '=', 'etapa_proyecto.codigo_etapa_proyecto');
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftJoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftJoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
@@ -287,7 +328,12 @@ class Entidad extends BaseModel {
         $query = Entidad::query();
 		$query->select('entidad.*', 'usuario.descripcion_adicional_usuario', 'usuario.fecha_nacimiento_usuario', 'usuario.telefono_usuario',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
-			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad"), 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario', 'dato_entidad.codigo_etapa_proyecto',  'dato_entidad.codigo_privacidad_contenido', 'descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad', 'founder.codigo_usuario as codigo_founder', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder',  DB::raw("trim(initcap(ciudadf.nombre_ciudad)) as ciudad_founder"), DB::raw("COALESCE(initcap(ciudadf.distrito_ciudad), '') as distrito_ciudad_founder"), 'paisf.nombre_pais as pais_founder', DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto', 'modelo_negocio_institucion');
+			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad"), 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.instagram_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario', 'dato_entidad.codigo_etapa_proyecto',  'dato_entidad.codigo_privacidad_contenido', 'descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad',
+			'founder.codigo_usuario as codigo_founder', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'founder.correo_electronico as correo_electronico_usuario',
+			DB::raw("trim(initcap(ciudadf.nombre_ciudad)) as ciudad_founder"),
+			DB::raw("trim(initcap(etapa_proyecto.nombre_etapa_proyecto)) as stage"),
+			DB::raw("COALESCE(initcap(ciudadf.distrito_ciudad), '') as distrito_ciudad_founder"), 'paisf.nombre_pais as pais_founder',
+			DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto', 'modelo_negocio_institucion');
 
 		// User City / Country
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -317,6 +363,7 @@ class Entidad extends BaseModel {
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftjoin('core.categoria_proyecto as scategoria', 'dato_entidad.cor_codigo_categoria_proyecto', '=', 'scategoria.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+		$query->leftjoin('core.etapa_proyecto', 'dato_entidad.codigo_etapa_proyecto', '=', 'etapa_proyecto.codigo_etapa_proyecto');
 
 		$query->where(function ($query) {
 			$query->whereIn('dato_entidad.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
@@ -365,6 +412,7 @@ class Entidad extends BaseModel {
 		$object->cargo_entidad = $entity->cargo_entidad;
 		$object->fecha_nacimiento_usuario = $entity->fecha_nacimiento_usuario;
 		$object->telefono_usuario = $entity->telefono_usuario;
+		$object->correo_electronico_usuario = $entity->correo_electronico_usuario;
 		$object->codigo_tipo_identificacion = $entity->codigo_tipo_identificacion;
 
 		$object->codigo_etapa_proyecto = $entity->codigo_etapa_proyecto;
@@ -388,12 +436,16 @@ class Entidad extends BaseModel {
 		$object->facebook_usuario = $entity->facebook_usuario;
 		$object->twitter_usuario = $entity->twitter_usuario;
 		$object->linkedin_usuario = $entity->linkedin_usuario;
+		$object->instagram_usuario = $entity->instagram_usuario;
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
 		$object->institution = RegistroSesion::getInstitution();
 		$object->url_nickname = $entity->nickname_usuario;
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');
+		$object->stage =   $entity->stage ?? '' ;
+		$object->categories =   $entity->categories ?? '' ;
+
 		$object->creator =  Auth::check() && Auth::user()->codigo_usuario == $entity->seg_codigo_usuario ? true : false;
 		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
 

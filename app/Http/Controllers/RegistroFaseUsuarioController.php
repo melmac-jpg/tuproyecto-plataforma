@@ -54,6 +54,7 @@ class RegistroFaseUsuarioController extends Controller
 			foreach ($programs as $program) {
 				$object = new \stdClass();
 				$object->id_convocatoria = $program->codigo_convocatoria;
+				$object->codigo_institucion = $program->codigo_institucion;
 				$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$program->codigo_convocatoria]);
 				$object->codigo_encuesta = TuProyecto::encryptSrcParams([$program->codigo_encuesta]);
 				$object->codigo_fase = TuProyecto::encryptSrcParams([$program->codigo_fase]);

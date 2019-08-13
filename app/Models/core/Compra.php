@@ -198,7 +198,7 @@ class Compra extends Model
 	{
 		$query = Compra::query();
 		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.codigo_producto', 'acuerdo_producto',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo',
+			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo', 'acuerdo_compra.codigo_adjunto',
 			DB::raw('(CASE WHEN pepurchaser.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_purchaser'),
 			DB::raw('(CASE WHEN peseller.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_seller'));
 
@@ -281,6 +281,7 @@ class Compra extends Model
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_acuerdo_compra]);
 		$object->acuerdo_compra = $purchase->acuerdo_compra;
+		$object->codigo_adjunto = $purchase->codigo_adjunto;
 		$object->id = $purchase->codigo_compra;
 		$object->valor_total_compra = $purchase->valor_total_compra;
 		$object->valor_total_iva = $purchase->valor_total_iva;
@@ -307,6 +308,7 @@ class Compra extends Model
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
+		$object->codigo_usuario = $purchase->codigo_usuario ? TuProyecto::encryptSrcParams([$purchase->codigo_usuario]) : '';
 		$object->codigo_usuario_entidad = $purchase->codigo_usuario_entidad ? TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]) : '';
 		$object->purchaser = $purchase->codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
 		$object->seller = $purchase->seg_codigo_usuario == Auth::user()->codigo_usuario ? true : false ;

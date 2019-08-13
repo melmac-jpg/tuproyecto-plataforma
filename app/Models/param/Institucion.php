@@ -62,6 +62,8 @@ class Institucion extends Model {
             return 'bolivar';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
+		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
+			return 'compensar';
 		}
 		return 'tuproyecto';
 	}
@@ -94,6 +96,8 @@ class Institucion extends Model {
 		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
 		    case 'creame': return 64;
+			case 'dinamiza': return 69;
+			case 'compensar': return 30;
 			default: return 'Not institution identified';
 		endswitch;
     }
@@ -252,6 +256,13 @@ class Institucion extends Model {
 
 		$file = public_path().'/css/institution/'.$institution->slug_institucion.'.css';
 		file_put_contents($file, $string_css);
+	}
+
+	public static function getMentoringDirectRequest($codigo_institucion)
+	{
+		$query = Institucion::query();
+		$query->where('codigo_institucion', $codigo_institucion);
+		return $query->pluck('solicitud_directa_mentoria')->first();
 	}
 
 	public static function getStateValidation($codigo_institucion)

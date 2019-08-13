@@ -231,7 +231,7 @@ app || (app = {});
                 validation: {
                     // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
                     itemLimit: 0,
-                    sizeLimit: (12 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                    sizeLimit: (100 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
                 // Events handlers
                 callbacks: {
@@ -360,7 +360,7 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-            console.log(fileObj);
+
             if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }

@@ -2,8 +2,8 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row col-equal-height valign-center">
 			<div class="tablet-4 columns input-field">
-				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propetario" placeholder="Elige un propetario">
-					<option value="" disabled selected>Elige un propetario</option>
+				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
+					<option value="" disabled selected>Elige un propietario</option>
 					<option value="1">Usuario</option>
 					<option value="2">Entidad</option>
 				</select>
@@ -41,13 +41,9 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
-					<option value="" disabled selected>Seleccione una categoria</option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+				<select name="codigo_categoria_prod_insti" id="codigo_categoria_prod_insti" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"  data-param="category" data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"   data-placeholder="Seleccione Categoría" placeholder="Seleccione Categoría }}" required>
 				</select>
-				<label>Categoría:</label>
+				<label for="categoria_producto">Categoría:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">

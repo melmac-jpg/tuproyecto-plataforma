@@ -21,9 +21,9 @@ class RegistroConvocatoria extends Model
 	{
 		$query = RegistroConvocatoria::query();
 		$query->select('numero_registro_convocatoria','fecha_registro_convocatoria', 'usuario.nombre_usuario', 'persona.primer_apellido_persona');
-		$query->where('codigo_convocatoria', '=', $program_id);
-		$query->where('codigo_estado', '=', Estado::getState('active'));
-		$query->where('codigo_usuario', '=', $user_id);
+		$query->where('registro_convocatoria.codigo_convocatoria', '=', $program_id);
+		$query->where('registro_convocatoria.codigo_estado', '=', Estado::getState('active'));
+		$query->where('registro_convocatoria.codigo_usuario', '=', $user_id);
 		$query->join('seguridad.usuario','registro_convocatoria.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona','usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		return $query->first();

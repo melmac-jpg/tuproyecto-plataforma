@@ -24,6 +24,7 @@
 					position: absolute;
 					width: 100%;
 					bottom: 0;
+
 				}
 
 				ul.project-list-info {
@@ -212,7 +213,7 @@
 		#content-review-program-project {
 
 			.panel-review-program-project {
-				padding: rem-calc(0 0 25);
+				padding: rem-calc(0 0 0);
 
 				table {
 					margin: 0;
@@ -451,4 +452,14 @@
 	#container-form-name, #container-form-location, #container-form-industry {
 		width: rem-calc(360);
 	}
+}
+div.hide-for-mobile-only{
+    div{
+        a{
+            img{
+                width: 40px !important;
+                height: 40px !important;
+            }
+        }
+    }
 }

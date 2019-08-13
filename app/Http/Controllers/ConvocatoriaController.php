@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Auth, Input;
+use View, Response, App, Auth, Input;
+use Log;
 
 use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
 
@@ -29,10 +30,11 @@ class ConvocatoriaController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
-			return Response::json(Convocatoria::getCalls());
+		if($request->ajax()){
+			$return = response()->json(Convocatoria::getCalls( $request->all() ));
+			return $return;
 		}
 		return View::make('core/call/main');
 	}
@@ -137,15 +139,15 @@ class ConvocatoriaController extends Controller {
 	 * @param  String  $call
 	 * @return Response
 	 */
-	public function showUrl($program)
+	public function showUrl(Request $request, $program)
 	{
 		$program = Convocatoria::getCall($program);
 		if(!$program instanceof Convocatoria) {
         	abort(404);
 		}
 
-		if (Request::ajax()) {
-			return Response::json(Convocatoria::buildCall($program));
+		if ($request->ajax()) {
+			return response()->json(Convocatoria::buildCall($program));
 		}
 		return View::make('core/call/main', ['call' => $program]);
 	}
@@ -155,9 +157,9 @@ class ConvocatoriaController extends Controller {
      *
      * @return \Illuminate\Http\Response
      */
-    public function validApply()
+    public function validApply(Request $request)
     {
-    	if(Request::ajax()) {
+    	if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams(Input::get('codigo_convocatoria'));
 			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
@@ -178,7 +180,7 @@ class ConvocatoriaController extends Controller {
 							return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 						}
     					$user = Usuario::find($codigo_usuario);
-			    	}				    	    	
+			    	}
 			    break;
 
 			    case OrientacionConvocatoria::getOrientation('user'):
@@ -189,7 +191,7 @@ class ConvocatoriaController extends Controller {
 			// Valid user
 			if(!$user instanceof Usuario) {
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-			}			
+			}
 
 			// Validate apply
 			$query = RegistroConvocatoria::query();
@@ -218,14 +220,14 @@ class ConvocatoriaController extends Controller {
 		        if( $next > date('Y-m-d') ) {
                     return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregisterapply', ['project' => $user->nombre_usuario, 'next' => $next]), 'applied' => true]);
                 }
-                
+
                 if($register->bloqueo_nueva_aplicacion){
                     return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregister', ['project' => $user->nombre_usuario]), 'applied' => true, 'nombre_usuario' => $user->nombre_usuario, 'no_cancel' => $register->bloqueo_nueva_aplicacion]);
                 }
 			}else {
 
 				// Valid multiple user application in program
-				if($program->reg_unico_usuario_convocatoria) { 					
+				if($program->reg_unico_usuario_convocatoria) {
 					switch ($program->codigo_orientacion_convocatoria) {
 					    case OrientacionConvocatoria::getOrientation('entity'):
 					 		$query = RegistroConvocatoria::query();
@@ -239,19 +241,19 @@ class ConvocatoriaController extends Controller {
 					    break;
 
 					    case OrientacionConvocatoria::getOrientation('user'):
-				            $query = RegistroConvocatoria::query();				    		
+				            $query = RegistroConvocatoria::query();
 				    		$query->where('codigo_usuario', Auth::user()->codigo_usuario);
 				    		$query->where('codigo_convocatoria', $program->codigo_convocatoria);
 							$query->orderBy('codigo_registro_convocatoria', 'desc');
 							$register_test = $query->first();
 				        break;
-					}						  
+					}
 
 					if($register_test instanceof RegistroConvocatoria)
-					{	    	
+					{
 		    			return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.validation_id', ['project' => $user->nombre_usuario, 'id' => $register_test->identificacion_usuario]), 'applied' => true]);
 		    		}
-		    		
+
 		    	}
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);

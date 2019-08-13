@@ -76,6 +76,51 @@ class AcuerdoCompra extends Model
 		return $object;
    	}
 
+   	public static function getAttachment($codigo) {
+		$attachedPurchase = [];
+		$query = AcuerdoCompra::query();
+		$query->select('*');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.codigo_adjunto');
+		$query->where('codigo_compra', '=', $codigo);
+		$data = $query->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $attached) {
+				$attachedPurchase[] = AcuerdoCompra::buildAttached($attached);
+			}
+		}
+
+		return $attachedPurchase;
+	}
+
+	public static function getAttachmentBill($codigo) {
+		$attachedPurchase = [];
+		$query = AcuerdoCompra::query();
+		$query->select('*');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.cor_codigo_adjunto');
+		$query->where('codigo_compra', '=', $codigo);
+		$data = $query->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $attached) {
+				$attachedPurchase[] = AcuerdoCompra::buildAttached($attached);
+			}
+		}
+
+		return $attachedPurchase;
+	}
+
+	public static function buildAttached($attached)
+	{
+		$object = new \stdClass();
+		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_compra]);
+		$object->codigo_compra = TuProyecto::encryptSrcParams([$attached->codigo_compra]);
+		$object->direccion_adjunto = $attached->direccion_adjunto;
+		$object->name = $attached->nombre_adjunto;
+
+		return $object;
+	}
+
 	public function userTeamAgreement()
 	{
 		$query = UsuarioAcuerdo::query();

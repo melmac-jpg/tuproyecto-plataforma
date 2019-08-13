@@ -9,7 +9,10 @@ use Illuminate\Http\Request;
 
 use TuProyecto;
 
-use Auth, URL, Input, Queue;
+use App\Estado;
+use App\DetalleVoucher;
+
+use Auth, URL, Input, Queue, Log;
 
 use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
 
@@ -332,6 +335,22 @@ class Encuesta extends Model {
 			->where('codigo_recurso_modulo', $this->codigo_encuesta)
 			->first();
 
+		$detallevoucher = DetalleVoucher::query()
+			->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario)
+			->where('detalle_voucher.codigo_estado', '=', Estado::getState('finalized'))
+			->orderBy('detalle_voucher.fecha_detalle_voucher','desc')
+			->orderBy('detalle_voucher.codigo_detalle_voucher','desc')
+			->first();
+
+		if( $detallevoucher instanceof DetalleVoucher){
+			$detallevoucher->codigo_estado = Estado::getState('complete');
+			$detallevoucher->save();
+		}
+
+
+
+
+
 		// Check middleware requirements
 		if($step instanceof PasoIngresoInstitucion)
 		{
@@ -352,7 +371,7 @@ class Encuesta extends Model {
 		}
 
 		// Calculate score survey
-		$total_score = $this->calculateScore($userSurvey);
+		$total_score = $this->calculateScore($userSurvey);		
 
 		// Set complete user survey
 		$userSurvey->codigo_version_encuesta = $this->codigo_version_encuesta;
@@ -394,6 +413,10 @@ class Encuesta extends Model {
         
         if(in_array($this->codigo_encuesta, [Dinamiza::$challenge])) {
 			Dinamiza::challenge($user, $userSurvey);
+		}
+
+        if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
+			Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
 		}
    	}
 
@@ -511,9 +534,12 @@ class Encuesta extends Model {
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $fase->codigo_fase)->where('codigo_modulo', Modulo::getModule('phases'))->first();
 
-		}else{					
+		}else if($request->has('module')){
 			// Default register			
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule( $request->module ))->first();			
+		}else{
+			// Default register
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 		}
 
 		// Set module and resource

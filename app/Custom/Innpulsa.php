@@ -1597,7 +1597,21 @@ class Innpulsa
                             )
                             THEN -100 ELSE 0
                         END)
-                        ELSE 0 END) +
+						ELSE 0 END) +
+					(CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1853)
+						THEN ( CASE
+							WHEN (
+								(
+									SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
+									FROM core.respuesta_encuesta as resp
+									WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+									AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+									AND resp.codigo_pregunta_encuesta in (1934)
+								) >= 0
+							)
+							THEN -100 ELSE 0
+						END)
+						ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
             		    THEN (
 							CASE WHEN (
@@ -1927,6 +1941,22 @@ class Innpulsa
 			$data['_url_action'] = $institution->url_admin_institucion.'/marketplace/transacciones/evaluacion/'.$purchase->codigo_compra;
 			SendEmail::notification($data);
 		}
+	}
+
+	public static function sendEmailRefuseDeliverables(Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution, $comment) {
+		// Send notification
+		$data = [];
+		$data['_template'] = 'emails.marketplace.refusedeliverable';
+		$data['_inst'] = RegistroSesion::getInstitution();
+		$data['_subject'] = 'Rechazo Entregables acuerdo';
+		$data['_to'] = $seller->correo_electronico;
+		$data['_to_name'] = $seller->nombre_usuario;
+		$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+		$data['_project'] = ucwords(strtolower($product->nombre_producto));
+		$data['_purchaser'] = ucwords(strtolower($purchaser->nombre_usuario));
+		$data['_comment'] = strtolower($comment);
+		$data['_url_action'] = $institution->url_institucion.'/marketplace/ventas/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
+		SendEmail::notification($data);
 	}
 
 	public static function getProyectEntity(Compra $purchase)

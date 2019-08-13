@@ -152,7 +152,7 @@
 		<div class="row col-equal-height valign-center">
 			<div class="mobile-9 small-11 columns input-field">
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-					<option value="" disabled selected>Elige un proyecto</option>
+					<option value="" disabled selected>{{ transtp('programs.selectprogram') }}</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
 						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
@@ -291,7 +291,7 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-user-program')) !!}
 		<div class="row">
 			<div class="columns tablet-4 input-field">
-				<label>Nombre</label>
+				<label>Nombre </label>
 				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 			</div>
 			<div class="columns tablet-4 input-field">

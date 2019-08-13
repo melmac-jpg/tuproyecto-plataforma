@@ -47,13 +47,23 @@ return [
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Grupo</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
 		'discussions' => 'Discusiones',
 		'description' => 'Descripción',
+		'descriptionprogram' => 'Descripción de la convocatoria',
 		'mterms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
 		'terms' => 'Términos',
+		'termsprogram' => 'Términos de la convocatoria',
 		'attached' => 'Anexos',
 		'step1' => 'Selección convocatoria',
 		'step2' => 'Aceptación de términos',
 		'step3' => 'Datos básicos',
-		'step4' => 'Información complementaria'
+		'step4' => 'Información complementaria',
+		'program' => 'Convocatoria',
+		'title' => 'Convocatorias',
+		'closed'=>'Convocatoria cerrada',
+		'open'=>'Convocatoria <span class="success-text">abierta</span>',
+		'closedmessage'=>'Esta convocatoria se encuentra cerrada.',
+		'notallowedmessage'=>'No puedes participar en esta convocatoria',
+		'selectprogram' => 'Elige un proyecto',
+		'uploadimgprogram' => 'Cambiar imagen.'
 	],
 
 	// Entidades
@@ -67,14 +77,18 @@ return [
 		'remove' => 'Eliminar emprendimiento',
         'businessmodel' => 'Modelo de negocio',
         'createentity' => 'Crear emprendimiento',
-        
+		'title' => 'Entidades',
+		'placecholder' => 'Selecciona una entidad',
+
 		'project' => [
 			'stage' => 'Etapa',
+			'category'=>'Categoría',
 			'industry' => 'Industria',
 			'appointment' => 'Cargo',
 			'placeholder' => [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',
+				'category' => 'Selecciona categoría',
 				'industry' => 'Selecciona industria',
 				'city' => 'Selecciona ciudad'
 			],
@@ -155,7 +169,9 @@ return [
 		'products' => 'Mis Productos',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
-
+		'purchaserMessages' => [
+			'purchaseinDevelopment' => 'En desarrollo'
+		],
 		'product' => [
 			'abstract' => 'Descripción del producto'
 		],
@@ -176,7 +192,8 @@ return [
 			'confirm' => 'Esperando aprobación de :institution.',
             'deliverables' => [
                 'seller' => 'Debes cargar los entregables para seguir el proceso de calificación de la venta.',
-				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.'
+				'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.',
+				'review' => 'Esperando confirmacion de entregables.'
             ]
 		],
 
@@ -271,15 +288,29 @@ return [
 		'user' => 'No existe una cuenta con el correo electrónico asociado.',
 		'password' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
     ],
-    
+
     'text_security' => [
 		'email' => ''
     ],
-    
+
+	// Eventos
     'event' => [
         'button' => [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
-        ]
-    ]
+        ],
+		'closed' => 'Evento Cerrado',
+		'modal' => '¿ Realmente deseas participar en este evento ?'
+
+    ],
+
+	'calls' => [
+		'category' => 'Categoría',
+		'stage' => 'Etapa',
+		'Entity' => 'Entidad'
+	],
+
+	'search' => [
+		'typeProducts' => 'Productos'
+	]
 ];

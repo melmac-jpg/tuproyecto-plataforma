@@ -62,11 +62,14 @@
 				</ul>
 			</div>
 			<div class="row">
-				<div class="mobile-12 small-11 tablet-4 medium-3 tablet-centered columns">
+				<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 columns">
+					<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
+				</div>
+				<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
 					<input name="step" type="hidden" value="{{ $action }}">
-                    @if(isset($promotion_code) && !empty($promotion_code))
-					    <input name="promotion_code" type="hidden" value="{{ $promotion_code }}">
-                    @endif
+					@if(isset($promotion_code) && !empty($promotion_code))
+						<input name="promotion_code" type="hidden" value="{{ $promotion_code }}">
+					@endif
 					{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 				</div>
 			</div>

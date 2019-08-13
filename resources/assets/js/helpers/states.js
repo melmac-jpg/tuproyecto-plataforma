@@ -25,7 +25,9 @@
                 'rejected': 25,
                 'returned': 26,
                 'finalized': 29,
-                'to_finalize': 30
+                'to_finalize': 30,
+                'review_deliverables': 32,
+                'rejection_of_deliverables': 33
             },
 
             getModule: function (module) {
@@ -151,7 +153,7 @@
                 7:'mdi mdi-file-image',
                 8: 'mdi mdi-link-variant'
             },
-
+            
             docAttached: {
                 'image': 5,
                 'curriculum': 10
@@ -256,7 +258,9 @@
 
             getInstitution: {
                 'terpel': 37,
-                'ecopetrol': 53
+                'ecopetrol': 53,
+                'innpulsa':51,
+                'dinamiza':69
             },
 
             typeNotify: {

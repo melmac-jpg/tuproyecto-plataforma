@@ -20,6 +20,7 @@ app || (app = {});
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
+        templateStage: _.template( ($('#info-stage-project-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
 		events: {
@@ -97,6 +98,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:nombre_usuario', this.renderInfoBasic );
 			this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
 			this.listenTo( this.model, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
+            this.listenTo( this.model, 'change:stage', this.renderInfoStage );
 			this.listenTo( this.model, 'change:tags', this.renderInfoTag );
 			this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
@@ -144,6 +146,7 @@ app || (app = {});
 				this.renderInfoSocials();
 				this.renderInfoLocation();
 				this.renderInfoIndustry();
+				this.renderInfoStage();
 				this.renderInfoTag();
 				this.renderInfoDescription();
 				this.renderInfoSummary();
@@ -779,6 +782,14 @@ app || (app = {});
 			this.ready();
 		},
 
+        /**
+		* render info Stage
+		*/
+		renderInfoStage: function (model, value, opts) {
+			this.$('#project-stage-container').html( this.templateStage(this.model.toJSON()) );
+			this.ready();
+		},
+
 		/**
 		* render info tag
 		*/
@@ -810,8 +821,10 @@ app || (app = {});
 		* render info summary
 		*/
 		renderInfoSummary: function (model, value, opts) {
-
-			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary(this.model.toJSON()) );
+		    var attributes = this.model.toJSON();
+		    var biografia = attributes.biografia_usuario.replace(/<\/?[^>]+(>|$)/g, "");
+            attributes.biografia_usuario = biografia;
+			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary( this.model.toJSON() ) );
 			this.ready();
 		},
 

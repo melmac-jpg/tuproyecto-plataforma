@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\AcuerdoCompra;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -78,10 +79,36 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fill($data);
                         switch ( $request->get('referee') ) {
                             case 'compras':
+								$countItemsBuyer = 0;
+								$valueItemsBuyer = [];
+								if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
+									foreach ($items as $item) {
+										if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+											$countItemsBuyer++;
+											array_push($valueItemsBuyer, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
+										}
+									}
+								}
+								$averageItemsBuyer = array_sum($valueItemsBuyer) / $countItemsBuyer;
+
+								$evaluationPurchase->promedio_evaluacion = round($averageItemsBuyer, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
                             break;
 
                             case 'ventas':
+                            	$countItemsSeller = 0;
+                            	$valueItemsSeller = [];
+								if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
+									foreach ($items as $item) {
+										if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+											$countItemsSeller++;
+											array_push($valueItemsSeller, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
+										}
+									}
+								}
+								$averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller;
+
+								$evaluationPurchase->promedio_evaluacion = round($averageItemsSeller, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
                             break;
 
@@ -91,10 +118,31 @@ class EvaluacionCompraController extends Controller
                                 return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                             break;
                         }
+
+						$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
+
                         $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
                         $evaluationPurchase->codigo_estado = Estado::getState('active');
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
+
+
+
+                        if ($request->has('referee')) {
+							if ($request->referee === 'compras') {
+								if ($agreement != null) {
+									$agreement->codigo_estado = Estado::getState('to_finalize');
+									$agreement->save();
+								}
+							} else {
+								if ($agreement != null) {
+									$agreement->codigo_estado = Estado::getState('review_deliverables');
+									$agreement->save();
+								}
+							}
+						}
+
+
 
                         if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
                             foreach ($items as $item) {
