@@ -700,9 +700,8 @@ app || (app = {});
 
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
-                        console.log(_this.model);
                         if( resp.message && resp.redirect === false ) {
-                            _this.$el.html( _this.templateAlert({message:resp.message}) );
+                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                         } else if(resp.redirect) {
