@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\RegistroSesion;
 use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
@@ -11,7 +12,7 @@ use TuProyecto;
 use View, Response, App, Auth, Input;
 use Log;
 
-use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
+use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria,App\Estado;
 
 class ConvocatoriaController extends Controller {
 

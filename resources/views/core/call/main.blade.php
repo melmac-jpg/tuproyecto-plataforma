@@ -3,6 +3,42 @@
 @section('call.content')
 	{{-- ------------------ Programs Templates JS -------------------- --}}
 	{{-- template menu aside filter --}}
+
+	<script type="text/template" id="programs-menu">
+
+			<div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
+				<div class="row">
+					<div class="small-12 columns">
+						<ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title">
+
+								<a class="linkto-inst-color" id="onBack"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</a>
+
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<br>
+			<!-- module responsive navigation -->
+			<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
+				<div class="row collapse">
+					<div class="small-12 columns">
+						<dl class="sub-nav">
+							<button id="onBack" class="button right"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</button>
+
+						</dl>
+
+
+					</div>
+				</div>
+			</div>
+
+	</script>
+
+
+
+
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar convocatorias</span>
@@ -80,7 +116,7 @@
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
-									</figure>                           
+									</figure>
 								</div>
 
 								<div class="small-12 tablet-6 columns">
@@ -110,6 +146,12 @@
 										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
 										<br>
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
+										<br>
+										<%if(mensaje_tiempo_restante){ %>
+										<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
+										<%}else{%>
+											<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
+										<% } %>
 										<br><br>
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
@@ -584,7 +626,7 @@
                             </li>
 
                         </ul>
-                        
+
                         <p class="text-sm black-text ellipsis">
                             <% if(typeof(nombre_organizador) !== 'undefined' && nombre_organizador){ %>
                                 <span><%- nombre_organizador  %></span>
@@ -637,7 +679,7 @@
                                 <span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
                             </p>
                         <% } %>
-                        
+
 
 
 					</div>

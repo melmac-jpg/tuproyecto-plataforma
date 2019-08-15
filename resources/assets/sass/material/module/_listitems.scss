@@ -199,6 +199,9 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	&.no-spacing {
 		> li, .base-item-grid {
 			padding: 0 !important;
+      @media #{$mobile-only}, #{$small-only} {
+        padding-bottom: rem-calc(16) !important;
+      }
 		}
 	}
 }
@@ -446,7 +449,7 @@ ul.list-info-data {
 
 				.description-list-item {
   			  height: rem-calc(176px);
-	    	}				
+	    	}
 
 				.bottom-item-list {
 					position: absolute;
@@ -479,7 +482,7 @@ ul.list-info-data {
 		@media #{$mobile-only}, #{$small-only} {
 			&.responsive-browse {
 				> li, li.slick-slide {
-					
+
 
 					&:first-child {
 						border-top: 1px solid $gainsboro;

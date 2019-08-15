@@ -256,6 +256,7 @@ class Convocatoria extends Model {
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
+		$object->formatoDias =  TuProyecto::dateFormat($call->fecha_cierre_convocatoria, 'daymonthnameyear');
 
 		$object->opened =true;
 

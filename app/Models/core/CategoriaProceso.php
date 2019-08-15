@@ -7,7 +7,7 @@ use Cache, DB;
 
 class CategoriaProceso extends Model
 {
-    
+
     protected $table = 'core.categoria_proceso';
 
     protected $primaryKey = 'codigo_categoria_proceso';
