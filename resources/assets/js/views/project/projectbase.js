@@ -14,6 +14,7 @@ app || (app = {});
 		el: '#project-content',
 		template: _.template( ($('#project-content-tpl').html() || '') ),
 		events: {
+            'click #onBack': 'onBack'
 		},
 		parameters: {
             tab: '',
@@ -186,7 +187,12 @@ app || (app = {});
 
             this.projectView = new app.ProjectView({ model: this.parameters.project, parameters: this.parameters });
             this.parameters.project.fetch();
-		}
+		},
+
+        onBack: function(e) {
+		    e.preventDefault();
+            history.go(-1);
+        }
 	});
 
 })(jQuery, this, this.document);

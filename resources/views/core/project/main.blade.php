@@ -19,24 +19,29 @@
         <div id="project-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
             <div class="row">
                 <div class="small-12 columns">
-                    <ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-                        <li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-                            <a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
-                        </li>
-                        <li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-                            <a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
-                        </li>
+                    <ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route" data-tab data-tab-init="is_hover:false">
+						<li class="tab-title">
+							<a id="onBack" class="linkto-inst-color"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver</a>
+						</li>
+						<div class="right">
+							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
+							</li>
+							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+								<a class="linkto-inst-color" href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}">{{ transtp('entities.mycontent') }}</a>
+							</li>
 
-                        @if( Auth::check() )
-                            <li class="tab-title has-dropdown tab-more" data-options role="navigation">
-                                <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
-                                <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
-                                    <li>
-                                        <a href="{{ route('proyecto.create') }}" class="mdi mdi-plus drop-icon-left">{{ transtp('entities.createentity') }}</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        @endif
+							@if( Auth::check())
+								<li class="tab-title has-dropdown tab-more" data-options role="navigation">
+									<a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true"  class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
+									<ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
+										<li>
+											<a href="{{ route('proyecto.create') }}" class="mdi mdi-plus drop-icon-left">{{ transtp('entities.createentity') }}</a>
+										</li>
+									</ul>
+								</li>
+							@endif
+						</div>
                     </ul>
                 </div>
             </div>
@@ -519,24 +524,24 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								
+
 									<!-- Card settings is only seen by the owner or creator -->
 									<% if(owner || creator) { %>
-										
+
 											<span class="icon-circle-active card-title activator" title="Ajustes">
 												<i class="mdi mdi-settings"></i>
 											</span>
-										
+
 									<% } %>
-									
+
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
 											<h5 class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
 											</h5>
 										</div>
-									
-								
+
+
 							</div>
 
 							<!-- Card settings is only seen by the owner or creator -->

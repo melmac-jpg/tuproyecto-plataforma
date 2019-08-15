@@ -109,7 +109,7 @@
 									
 									<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 										<li class="no-warp">
-											<a href="<?php echo e(URL::route('login')); ?>" class="button radius xtiny inst-secondary-outline color-as-link">Iniciar Sesión</a>
+											<a href="<?php echo e(URL::route('login')); ?>" class="color-as-link">Iniciar Sesión</a>
 										</li>
 										<li class="no-warp">
 											<a href="<?php echo e(URL::route('register')); ?>" class="button radius xtiny button-inst-secondary"><?php echo e(transtp('register.principalbutton')); ?></a>
