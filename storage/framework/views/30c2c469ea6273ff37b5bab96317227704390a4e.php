@@ -7,10 +7,10 @@
 			<div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+						<ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-left" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title">
 
-								<a class="linkto-inst-color" id="onBack"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</a>
+								<a class="linkto-inst-color" id="onBack"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver</a>
 
 							</li>
 						</ul>
@@ -23,7 +23,7 @@
 				<div class="row collapse">
 					<div class="small-12 columns">
 						<dl class="sub-nav">
-							<button id="onBack" class="button right"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</button>
+							<button id="onBack" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver</button>
 
 						</dl>
 
