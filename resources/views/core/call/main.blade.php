@@ -80,7 +80,7 @@
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
-									</figure>                           
+									</figure>
 								</div>
 
 								<div class="small-12 tablet-6 columns">
@@ -110,6 +110,12 @@
 										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
 										<br>
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
+										<br>
+										<%if(mensaje_tiempo_restante){ %>
+										<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
+										<%}else{%>
+											<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
+										<% } %>
 										<br><br>
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
@@ -584,7 +590,7 @@
                             </li>
 
                         </ul>
-                        
+
                         <p class="text-sm black-text ellipsis">
                             <% if(typeof(nombre_organizador) !== 'undefined' && nombre_organizador){ %>
                                 <span><%- nombre_organizador  %></span>
@@ -637,7 +643,7 @@
                                 <span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
                             </p>
                         <% } %>
-                        
+
 
 
 					</div>

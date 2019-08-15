@@ -17917,6 +17917,7 @@ app || (app = {});
 		el: '#project-content',
 		template: _.template( ($('#project-content-tpl').html() || '') ),
 		events: {
+            'click #onBack': 'onBack'
 		},
 		parameters: {
             tab: '',
@@ -18089,7 +18090,12 @@ app || (app = {});
 
             this.projectView = new app.ProjectView({ model: this.parameters.project, parameters: this.parameters });
             this.parameters.project.fetch();
-		}
+		},
+
+        onBack: function(e) {
+		    e.preventDefault();
+            history.go(-1);
+        }
 	});
 
 })(jQuery, this, this.document);
@@ -18131,7 +18137,8 @@ app || (app = {});
 			'click .get-business-model-project': 'onGetBusinessModel',
 			'click #change-image-project': 'onChangeImage',
 			'click .on-remove-project': 'onRemove',
-			'change .editable .edit-gallery-images': 'onEditGallery'
+			'change .editable .edit-gallery-images': 'onEditGallery',
+            'click .onBack':'onBack'
 		},
 		parameters: {
 			tab: 'basico'
@@ -18970,7 +18977,11 @@ app || (app = {});
 				}
 			});
 			this.confirmRemove.render();
-		}
+		},
+		onBack: function(e){
+		    e.preventDefault();
+		    console.log("holaa");
+        }
    });
 
 })(jQuery, this, this.document);

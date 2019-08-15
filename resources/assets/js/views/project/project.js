@@ -35,7 +35,8 @@ app || (app = {});
 			'click .get-business-model-project': 'onGetBusinessModel',
 			'click #change-image-project': 'onChangeImage',
 			'click .on-remove-project': 'onRemove',
-			'change .editable .edit-gallery-images': 'onEditGallery'
+			'change .editable .edit-gallery-images': 'onEditGallery',
+            'click .onBack':'onBack'
 		},
 		parameters: {
 			tab: 'basico'
@@ -874,7 +875,11 @@ app || (app = {});
 				}
 			});
 			this.confirmRemove.render();
-		}
+		},
+		onBack: function(e){
+		    e.preventDefault();
+		    console.log("holaa");
+        }
    });
 
 })(jQuery, this, this.document);
