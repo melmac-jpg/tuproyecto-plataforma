@@ -20,9 +20,11 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route" data-tab data-tab-init="is_hover:false">
+						<% if( type == 'detail'){ %>
 						<li class="tab-title">
 							<a id="onBack" class="linkto-inst-color"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver</a>
 						</li>
+						<% } %>
 						<div class="right">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>

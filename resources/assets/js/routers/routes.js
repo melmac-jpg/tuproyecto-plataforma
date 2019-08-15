@@ -659,7 +659,7 @@ app || (app = {});
         * @param String show
         */
         getCourseClass: function (type, category, course, theme, lecture) {
-            
+
             if(window.Misc.checkSession(true)) {
 
                 if ( this.courseClassView instanceof Backbone.View ){
