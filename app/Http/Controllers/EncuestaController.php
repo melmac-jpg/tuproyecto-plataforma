@@ -133,7 +133,7 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
-			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers, $user->nickname_usuario));
+			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
 		abort(404);
 	}
@@ -483,7 +483,7 @@ class EncuestaController extends Controller
 								}
 							break;
 						}
-					}					
+					}
 
 					// custom actions after insert survey
 
