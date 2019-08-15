@@ -3,6 +3,42 @@
 @section('call.content')
 	{{-- ------------------ Programs Templates JS -------------------- --}}
 	{{-- template menu aside filter --}}
+
+	<script type="text/template" id="programs-menu">
+
+			<div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
+				<div class="row">
+					<div class="small-12 columns">
+						<ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title">
+
+								<a class="linkto-inst-color" id="onBack"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</a>
+
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<br>
+			<!-- module responsive navigation -->
+			<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
+				<div class="row collapse">
+					<div class="small-12 columns">
+						<dl class="sub-nav">
+							<button id="onBack" class="button right"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</button>
+
+						</dl>
+
+
+					</div>
+				</div>
+			</div>
+
+	</script>
+
+
+
+
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar convocatorias</span>

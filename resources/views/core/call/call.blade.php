@@ -22,34 +22,7 @@
 @section('content')
 	<section id="calls-wrapper">
         <!-- module navigation -->
-	@if(isset($call))
-         <div id="program-menu-nav" class="wrapper-module-menu-section show-for-large-up">
-            <div class="row">
-                <div class="small-12 columns">
-                    <ul id="programs-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right" data-tab data-tab-init="is_hover:false">
-                        <li class="tab-title">
 
-                            <a class="linkto-inst-color" id="onBack"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</a>
-
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <!-- module responsive navigation -->
-         <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up">
-            <div class="row collapse">
-                <div class="small-12 columns">
-					<dl class="sub-nav">
-						<button onclick="history.go(-1)" class="button right"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> Convocatorias</button>
-
-					</dl>
-
-
-                </div>
-            </div>
-        </div>
-	@endif
 		<div class="fx-main-content">
 			{{-- <div class="fx-col-left is-hide">
 				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
