@@ -301,6 +301,9 @@
         </div>
         <small class="description-field-form">
         	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
+			<br>
+			<span>El tamaño optimo de la imagen es de 365px X 240px</span>
+			<br>
             <div class="qq-upload-button-selector qq-upload-btn-picture">
 	            <div>{{ transtp('programs.uploadimgprogram') }}</div>
 	        </div>
@@ -1490,13 +1493,13 @@
 				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"  required>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}">
 					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.company.industry') }} (*)</label>
+				<label>{{ transtp('entities.company.industry') }}</label>
 			</div>
 		</div>
 		<div class="row">

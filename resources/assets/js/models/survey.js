@@ -29,7 +29,8 @@ app || (app = {});
             'imagen_encuesta': '',
             'codigo_usuario': 0,
             'cancelar_encuesta': false,
-            'preguardado_encuesta': false
+            'preguardado_encuesta': false,
+            'nickname_usuario': '',
         },
 
         /**
