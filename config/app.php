@@ -181,7 +181,8 @@ return [
 		Barryvdh\DomPDF\ServiceProvider::class,
 		Jenssegers\Mongodb\MongodbServiceProvider::class,
  		Laravel\Cashier\CashierServiceProvider::class,
-		Artisaninweb\SoapWrapper\ServiceProvider::class
+		Artisaninweb\SoapWrapper\ServiceProvider::class,
+		Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
 	],
 
 	/*
@@ -237,6 +238,8 @@ return [
 		'AWS'       => Aws\Laravel\AwsFacade::class,
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class,
 		'PDF'       => Barryvdh\DomPDF\Facade::class,
-		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class
+		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class,
+		'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class, 
+    	'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,
 	],
 ];

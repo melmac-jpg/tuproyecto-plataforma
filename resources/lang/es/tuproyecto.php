@@ -27,6 +27,9 @@ return [
 		],
 		'channels' => [
 			'description' => 'Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.'
+		],
+		'terms' => [
+			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>'
 		]
 	],
 
