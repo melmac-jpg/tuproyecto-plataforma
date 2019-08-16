@@ -171,7 +171,7 @@ return [
 		App\Providers\PasswordResetServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
         App\Providers\PdfServiceProvider::class,
-
+		Jenssegers\Mongodb\MongodbServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
@@ -180,7 +180,8 @@ return [
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
  		Laravel\Cashier\CashierServiceProvider::class,
-		Artisaninweb\SoapWrapper\ServiceProvider::class
+		Artisaninweb\SoapWrapper\ServiceProvider::class,
+		Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
 	],
 
 	/*
@@ -236,6 +237,8 @@ return [
 		'AWS'       => Aws\Laravel\AwsFacade::class,
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class,
 		'PDF'       => Barryvdh\DomPDF\Facade::class,
-		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class
+		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class,
+		'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class, 
+    	'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,
 	],
 ];

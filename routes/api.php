@@ -33,3 +33,11 @@ Route::resource('curso', 'CursoController', ['only' => ['index']]);
 Route::resource('blog', 'BlogController', ['only' => ['index']]);
 Route::resource('evento', 'EventoController', ['only' => ['index']]);
 Route::resource('foro', 'ForoController', ['only' => ['index','show']]);
+
+Route::post('register', 'User\validateController@register');
+Route::post('login', 'User\validateController@authenticate');
+
+Route::group(['middleware' => ['jwt.verify']], function() {
+	Route::get('user', 'User\validateController@getAuthenticatedUser');
+	Route::get('closed', 'DataController@closed');
+});
