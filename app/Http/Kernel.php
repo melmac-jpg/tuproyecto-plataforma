@@ -58,5 +58,6 @@ class Kernel extends HttpKernel
         'ability' => \App\Http\Middleware\EntrustAbility::class,
         'react' => \App\Http\Middleware\React::class,
         'pasos_compra' => \App\Http\Middleware\PasosCompra::class,
+        'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
     ];
 }
