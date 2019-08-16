@@ -8,9 +8,9 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Input;
+use TuProyecto, Input, URL, SendEmail;
 
-use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth;
+use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
 
 class validateController extends Controller  implements JWTSubject
 {
@@ -87,14 +87,15 @@ class validateController extends Controller  implements JWTSubject
 		$ip = trim(Input::get ('ip'));
 
 		$usuario = Usuario::getUserMail($correo);
+		$correo_electronico_usuario = "";
 		if(!$usuario instanceof Usuario){
 
-			$newnickname = substr($this->unwantedCharacters($nombre), 0, 16);
-			$nickname_usuario = $this->validateUserNickname(str_replace(" ", "", $newnickname));
+			// $newnickname = substr($this->unwantedCharacters($nombre), 0, 16);
+			// $nickname_usuario = $this->validateUserNickname(str_replace(" ", "", $newnickname));
 
 			$nusuario = new Usuario;
 			$nusuario->nombre_usuario = $nombre;
-			$nusuario->nickname_usuario = $nickname_usuario;
+			// $nusuario->nickname_usuario = $nickname_usuario;
 			$nusuario->correo_electronico = $correo;
 			if($celular!="")
 				$nusuario->movil_usuario = $celular;                    
@@ -103,6 +104,7 @@ class validateController extends Controller  implements JWTSubject
 			$nusuario->save();
 
 			$codigo_usuario = $nusuario->codigo_usuario;
+			$correo_electronico_usuario = $nusuario->correo_electronico;
 
 			$nusuario_institucion = new UsuarioInstitucion;
 			$nusuario_institucion->codigo_usuario = $codigo_usuario;
@@ -122,11 +124,43 @@ class validateController extends Controller  implements JWTSubject
 				$npersona->segundo_apellido_persona = $segundo_apellido;
 			$npersona->save();
 
+			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
+			if($terms instanceof TerminosCondiciones) {
+				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+				if(!$acceptanceTerms instanceof AceptacionTerminos) {
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();
+				}
+			}
+
+			// Privacy
+			$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
+			if($privacy instanceof TerminosCondiciones) {
+				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
+				if(!$acceptanceTerms instanceof AceptacionTerminos) {
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();
+				}
+			}
+
 			$response->success = true;
 			$response->message = "create";            
 		}
 		else{
 			$codigo_usuario = $usuario->codigo_usuario;
+			$nuevo_usuario = Usuario::find($codigo_usuario);
+			if($nuevo_usuario instanceof Usuario){
+				$correo_electronico_usuario = $nuevo_usuario->correo_electronico;
+			}			
+			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
 				$nusuario_institucion = new UsuarioInstitucion;
@@ -138,6 +172,33 @@ class validateController extends Controller  implements JWTSubject
 				$nusuario_institucion->hora_registro_usuario = date('H:m:i');
 				$nusuario_institucion->save();
 				$codigo_usuario_institucion = $nusuario_institucion->codigo_usuario_institucion;
+
+				// $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
+				// if($terms instanceof TerminosCondiciones) {
+				// 	$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+				// 	if(!$acceptanceTerms instanceof AceptacionTerminos) {
+				// 		$acceptanceTerms = new AceptacionTerminos();
+				// 		$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+				// 		$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+				// 		$acceptanceTerms->codigo_estado = Estado::getState('active');
+				// 		$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				// 		$acceptanceTerms->save();
+				// 	}
+				// }
+
+				// // Privacy
+				// $privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
+				// if($privacy instanceof TerminosCondiciones) {
+				// 	$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
+				// 	if(!$acceptanceTerms instanceof AceptacionTerminos) {
+				// 		$acceptanceTerms = new AceptacionTerminos();
+				// 		$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+				// 		$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+				// 		$acceptanceTerms->codigo_estado = Estado::getState('active');
+				// 		$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				// 		$acceptanceTerms->save();
+				// 	}
+				// }
 				
 				$response->success = true;
 				$response->message = "create";            
@@ -149,6 +210,29 @@ class validateController extends Controller  implements JWTSubject
 				$response->message = "exist";
 			}            
 		}
+
+		if($response->success == true){
+			if($correo_electronico_usuario){
+				$data = [];
+				switch (RegistroSesion::getInstitution()) {
+					case Institucion::getInstitution('redcoo'):
+						$data['_template'] = 'emails.custom.redcoo.confirmmail';
+						break;
+
+					default:
+						$data['_template'] = 'emails.user.confirmmail';
+						$data['body'] = trans('app.confirm.mail.body');
+						break;
+				}
+
+				$data['_subject'] = trans('app.confirm.mail.subject');
+				$data['_to'] = $correo_electronico_usuario;
+				$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$correo_electronico_usuario])], false);
+
+				// SendEmail::notification($data);
+			}			
+		}
+
 		return response()->json($response);
 	}
 
