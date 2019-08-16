@@ -38,7 +38,6 @@ class Entidad extends BaseModel {
         $rules = [
             'nombre_usuario' => 'required',
             'biografia_usuario' => 'required|string',
-			'fecha_nacimiento_usuario' => 'required|date',
         ];
 
      	$validator = Validator::make($data, $rules);
@@ -324,7 +323,7 @@ class Entidad extends BaseModel {
 	* Entity data detail from url.
 	*/
 	public static function getEntityUrl($nickname)
-	{        
+	{
         $query = Entidad::query();
 		$query->select('entidad.*', 'usuario.descripcion_adicional_usuario', 'usuario.fecha_nacimiento_usuario', 'usuario.telefono_usuario',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
