@@ -14,8 +14,10 @@ app || (app = {});
 		el: '#calls-content',
 		template: _.template( ($('#call-detail-tpl').html() || '') ),
 		templateCountdown: _.template( ($('#-').html() || '') ),
+        templateTop: _.template( ($('#programs-menu').html() || '') ),
 		events: {
 			'click #link-join-call': 'onToJoin',
+            'click #onBack': 'onBack',
 			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
 			'click .show-participants-program': 'onShowParticipantsProgram',
             'submit .phase-resource-finalize-form':'onFinalizePhaseResource'
@@ -85,11 +87,11 @@ app || (app = {});
 
 			console.log(attributes);
 
-			this.$el.html( this.template(attributes) );
-
+            this.$el.html( this.templateTop() );
+            this.$el.append( this.template(attributes) );
 			// Initialize attributes
 			this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
-			this.$wrapperFaq = this.$('#faq-programs');
+            this.$wrapperFaq = this.$('#faq-programs');
 			this.$modalLogin = $('#modal-login');
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
@@ -375,7 +377,11 @@ app || (app = {});
 
 				this.likeLinkView.$countLikes = this.$countLikes;
 			}
-		}
+		},
+		onBack: function(e){
+		    e.preventDefault();
+		    history.back(1);
+        }
    });
 
 })(jQuery, this, this.document);

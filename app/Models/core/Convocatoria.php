@@ -256,6 +256,7 @@ class Convocatoria extends Model {
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
+		$object->formatoDias =  TuProyecto::dateFormat($call->fecha_cierre_convocatoria, 'daymonthnameyear');
 
 		$object->opened =true;
 
@@ -390,12 +391,12 @@ class Convocatoria extends Model {
 		$register->fecha_registro_convocatoria = date('Y-m-d');
         $register->hora_registro_convocatoria = date('H:i:s');
 		$register->save();
-
+		
 		// Phase register
-		$fase = $this->fase_registro();
+		$fase = $this->fase_registro();		
 		if(!$fase instanceof Fase) {
 			throw new \Exception(sprintf('%s:%s', 'Convocatoria apply', "find fase $this->codigo_convocatoria"));
-		}
+		}		
 
 		$registro_fase = new RegistroFaseUsuario;
         $registro_fase->codigo_fase = $fase->codigo_fase;

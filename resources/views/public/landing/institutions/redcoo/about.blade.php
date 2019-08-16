@@ -7,9 +7,9 @@
 
         <div class="mobile-12 tablet-12 medium-5 medium-pull-7 columns">
             <div class="flex-video widescreen vimeo about-video">
-                <iframe src="https://www.youtube.com/embed/uwEWLorJ2gc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div> 
-        </div>       
+                <iframe src="https://www.youtube.com/embed/iCJmhIEPkQs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
 
         <div class="small-12 columns">
             <div class="text-center block-vpadding-both">

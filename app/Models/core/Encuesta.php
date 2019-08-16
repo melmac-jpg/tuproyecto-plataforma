@@ -393,6 +393,7 @@ class Encuesta extends Model {
 			if(!$call instanceof Convocatoria) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
+			
 			$call->apply($user, $userSurvey);
 
 			// Send apply message
