@@ -8,7 +8,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Input, URL, SendEmail;
+use TuProyecto, Input, URL, SendEmail, Hash;
 
 use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
 
@@ -101,6 +101,7 @@ class validateController extends Controller  implements JWTSubject
 				$nusuario->movil_usuario = $celular;                    
 			$nusuario->codigo_estado = 8;
 			$nusuario->codigo_ciudad = $codigo_ciudad;
+			$nusuario->password = Hash::make($contrase);
 			$nusuario->save();
 
 			$codigo_usuario = $nusuario->codigo_usuario;
