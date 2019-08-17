@@ -2,20 +2,19 @@
 	#coomeva-video-banner {
 		height: 100%;
 
-		.fullscreen-bg__video {
-			height: 100%;
-	    width: auto;
-	    left: 50%;
-	    top: 50%;
-	    position: absolute;
-			@include translate(-50%, -50%);
-			opacity: .25;
-
-			@media only screen and (min-width: 1440px) {
-				min-height: 1080px;
-	      min-width: 1920px;
-			}			
-		}
+    .fullscreen-bg__video {
+      height: 100%;
+      width: auto;
+      min-height: 1080px;
+      min-width: 1920px;
+      left: 50%;
+      top: 50%;
+      position: absolute;
+      // margin-left: -960px;
+      // margin-top: -540px;
+      @include translate(-50%, -50%);
+      opacity: .15;
+    }
 
 		.banner-video {
 			height: 100%;
@@ -80,7 +79,7 @@
 							font-size: rem-calc(42);
 							line-height: 1.2;
 						}
-					}		
+					}
 
 					p {
 						font-size: rem-calc(38);
@@ -93,7 +92,7 @@
 						@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 							font-size: rem-calc(24);
 						}
-					}			
+					}
 				}
 			}
 		}
