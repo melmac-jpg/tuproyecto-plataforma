@@ -1463,15 +1463,16 @@
 			</div>
 			<div class="tablet-6 columns input-field">
 				<div id="identification-type">
-					{{-- Render template id=identification-type-tpl --}}
+					{{-- Render template id=identification-type-tpl--}}
 				</div>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
+				<input required type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" class="validate" length="80" maxlength="80" />
 				<label for="nombre_usuario">Nombre (*)</label>
+				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
 			<div class="small-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
@@ -1491,6 +1492,7 @@
 			<div class="tablet-6 columns input-field">
 				<label for="fecha_nacimiento_usuario">Fecha inicio de operación (*)</label>
 				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"  required>
+				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}">
@@ -1753,5 +1755,6 @@
 	<script type="text/template" id="identification-type-tpl">
 		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
 		<label for="identificacion_usuario">Número de identificación (*)</label>
+		<small class="error">¡El numero de identificación es obligatorio!</small>
 	</script>
 @endif
