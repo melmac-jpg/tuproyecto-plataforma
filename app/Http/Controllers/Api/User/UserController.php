@@ -12,7 +12,7 @@ use TuProyecto, Input, URL, SendEmail, Hash;
 
 use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
 
-class validateController extends Controller  implements JWTSubject
+class UserController extends Controller
 {
 	/**
 	 * Display a listing of the resource.
@@ -236,27 +236,7 @@ class validateController extends Controller  implements JWTSubject
 
 		return response()->json($response);
 	}
-
-	/**
-     * Get the identifier that will be stored in the subject claim of the JWT.
-     *
-     * @return mixed
-     */
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
-
-    /**
-     * Return a key value array, containing any custom claims to be added to the JWT.
-     *
-     * @return array
-     */
-    public function getJWTCustomClaims()
-    {
-        return [];
-    }
-
+	
 	public static function unwantedCharacters($string)
 	{
 		$string = trim($string);
@@ -300,69 +280,5 @@ class validateController extends Controller  implements JWTSubject
 		return UsuarioInstitucion::where('codigo_usuario', '=', $codigo_usuario)
 		->where('codigo_institucion', '=', $codigo_institucion)
 		->first();
-	}
-
-	public function getAuthenticatedUser()
-	{
-		try {
-			if (!$user = JWTAuth::parseToken()->authenticate()) {
-				return response()->json(['user_not_found'], 404);
-			}
-		} catch (Tymon\JWTAuth\Exceptions\TokenExpiredException $e) {
-			return response()->json(['token_expired'], $e->getStatusCode());
-		} catch (Tymon\JWTAuth\Exceptions\TokenInvalidException $e) {
-			return response()->json(['token_invalid'], $e->getStatusCode());
-		} catch (Tymon\JWTAuth\Exceptions\JWTException $e) {
-			return response()->json(['token_absent'], $e->getStatusCode());
-		}
-
-		return response()->json(compact('user'));
-	}
-
-	public function register(Request $request)
-	{		
-		$validator = Validator::make($request->all(), [
-			'name' => 'required|string|max:255',
-			'email' => 'required|string|email|max:255|unique:user_oauth',
-			'password' => 'required|string|min:6|confirmed',
-		]);
-		
-		if($validator->fails()){			
-			return response()->json($validator->errors()->toJson(), 400);
-		}
-		
-		$user = UserOauth::create([
-			'name' => $request->get('name'),
-			'email' => $request->get('email'),
-			'password' => Hash::make($request->get('password')),
-		]);
-		// $oauth = new UserOauth;
-		// $oauth->name = $request->get('name');
-		// $oauth->email = $request->get('email');
-		// $oauth->password = Hash::make($request->get('password'));		
-		// $oauth->save();
-
-		$user = $oauth;
-
-		// dd("Hola333");
-
-		$token = JWTAuth::fromUser($user);
-
-		return response()->json(compact('user','token'),201);
-	}
-
-	public function authenticate(Request $request)
-	{
-		$credentials = $request->only('email', 'password');
-
-		try {
-			if (! $token = JWTAuth::attempt($credentials)) {
-				return response()->json(['error' => 'invalid_credentials'], 400);
-			}
-		} catch (JWTException $e) {
-			return response()->json(['error' => 'could_not_create_token'], 500);
-		}
-
-		return response()->json(compact('token'));
 	}
 }

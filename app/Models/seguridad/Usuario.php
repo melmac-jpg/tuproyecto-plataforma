@@ -12,6 +12,7 @@ use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 
 use Zizaco\Entrust\Traits\EntrustUserTrait;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 use TuProyecto, SendEmail;
 
@@ -20,7 +21,7 @@ use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log
 use App\Models;
 use App\Rol;
 
-class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
+class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
 
 	/**
@@ -1051,5 +1052,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$response = false;
 		
 		return $response;
-   	}
+	}
+	
+	public function getJWTIdentifier()
+	{
+		return $this->getKey();
+	}
+	public function getJWTCustomClaims()
+	{
+		return [];
+	}
 }
