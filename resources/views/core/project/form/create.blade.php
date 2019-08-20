@@ -24,8 +24,6 @@
 				<input type="submit" class="right button small sky-blue radius" value="{{ strtoupper(transtp('entities.submit')) }}">
 			</div>
 		</div>
-	{!! Form::close() !!}
-
 @else
 	@include('public.unauth', array('message' => Lang::get('forum.unauth.theme')))
 @endif
