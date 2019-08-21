@@ -50,31 +50,35 @@
 															@php
 																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 															@endphp
-															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
-																@foreach(explode( ',', $categories ) as $i => $category)
-																	@if($category)
-																		@if($i + 1 < count(explode( ',', $categories )) )
-																			<span>{{$category }}, </span>
-																		@else
-																			<span>{{$category }} </span>
+															@if($categories)
+																<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
+																	@foreach(explode( ',', $categories ) as $i => $category)
+																		@if($category)
+																			@if($i + 1 < count(explode( ',', $categories )) )
+																				<span>{{$category }}, </span>
+																			@else
+																				<span>{{$category }} </span>
+																			@endif
 																		@endif
-																	@endif
-																@endforeach
-															</p>
-															<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
-																@php
-																	$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
-																@endphp
-																@foreach(explode( ',', $stages ) as $i => $stage)
-																	@if($stage)
-																		@if($i + 1 < count(explode( ',', $stages )) )
-																			<span>{{$stage }}, </span>
-																		@else
-																			<span>{{$stage }} </span>
+																	@endforeach
+																</p>
+															@endif
+															@php
+																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+															@endphp
+															@if($stages)
+																<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
+																	@foreach(explode( ',', $stages ) as $i => $stage)
+																		@if($stage)
+																			@if($i + 1 < count(explode( ',', $stages )) )
+																				<span>{{$stage }}, </span>
+																			@else
+																				<span>{{$stage }} </span>
+																			@endif
 																		@endif
-																	@endif
-																@endforeach
-															</p>
+																	@endforeach
+																</p>
+															@endif
 															<p class="text-sm light-text">
 																@php
 																	$lang = 'es';

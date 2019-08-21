@@ -9697,8 +9697,14 @@ app || (app = {});
 			}else {
 				section = this.parameters['section'];
 			}
-
 			this.switchSection( section );
+            if($("#type-programs").prop("checked")){
+                console.log("hola");
+                var filterType= $("#type-programs").val();
+                this.fieldsShow(filterType);
+            }
+
+
 
 			// reload plugins
 			if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
@@ -9783,14 +9789,14 @@ app || (app = {});
 
             var $formFilter = $(e.currentTarget).closest('form');
 
-            console.log
+            console.log(e);
             $formFilter.submit();
         },
 
 
         // Render section identification type and number
         fieldsShow: function (param) {
-
+            console.log(param);
             var attributes = {
                 type: '',
                 category: ''

@@ -143,15 +143,21 @@
 												</li>
 											<% } %>
 										</ul>
+										<% if( etapas ){ %>
 										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
 										<br>
+										<% } %>
+										<% if( categorias ){ %>
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
 										<br>
-										<%if(mensaje_tiempo_restante){ %>
-										<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
-										<%}else{%>
-											<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
 										<% } %>
+										<%if(permanente_convocatoria != true){%>
+											<%if(mensaje_tiempo_restante){ %>
+											<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
+											<%}else{%>
+												<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
+											<% } %>
+										<%}%>
 										<br><br>
 										<% if( nombre_organizador ) { %>
 											<ul class="inline-list-grid list-small-thumb-item program-organizer-list">
@@ -634,9 +640,9 @@
                         </p>
 
 
-                        <p class="text-sm light-text">
-                            <span class="dark-text">Categoría(s): </span>
-                            <% if(typeof(categorias) !== 'undefined' && categorias){ %>
+						<% if(typeof(categorias) !== 'undefined' && categorias){ %>
+							<p class="text-sm light-text">
+								<span class="dark-text">Categoría(s): </span>
                                 <% _.each(categorias.split(','), function (categoria, index) { %>
                                     <% if((index + 1) < categorias.split(',').length ) %>
                                         <span><%- categoria %>, </span>
@@ -644,22 +650,22 @@
                                         <span><%- categoria %> </span>
                                     <% } %>
                                 <% }) %>
-                            <% } %>
-                        </p>
+                       		 </p>
+						<% } %>
 
 
+					<% if(typeof(etapas) !== 'undefined' && etapas){ %>
                         <p class="text-sm light-text">
                             <span class="dark-text">Fase(s): </span>
-                            <% if(typeof(etapas) !== 'undefined' && etapas){ %>
-                                <% _.each(etapas.split(','), function (etapa, index) { %>
-                                    <% if((index + 1) < etapas.split(',').length ) %>
-                                        <span><%- etapa %>, </span>
-                                    <% else{ %>
-                                        <span><%- etapa %> </span>
-                                    <% } %>
-                                <% }) %>
-                            <% } %>
-                        </p>
+							<% _.each(etapas.split(','), function (etapa, index) { %>
+								<% if((index + 1) < etapas.split(',').length ) %>
+									<span><%- etapa %>, </span>
+								<% else{ %>
+									<span><%- etapa %> </span>
+								<% } %>
+							<% }) %>
+						</p>
+					<% } %>
 
 
                         <% if( opened ) { %>
