@@ -48,35 +48,31 @@
 															<?php
 																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
 															?>
-															<?php if($categories): ?>
-																<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
-																	<?php $__currentLoopData = explode( ',', $categories ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-																		<?php if($category): ?>
-																			<?php if($i + 1 < count(explode( ',', $categories )) ): ?>
-																				<span><?php echo e($category); ?>, </span>
-																			<?php else: ?>
-																				<span><?php echo e($category); ?> </span>
-																			<?php endif; ?>
+															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
+																<?php $__currentLoopData = explode( ',', $categories ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+																	<?php if($category): ?>
+																		<?php if($i + 1 < count(explode( ',', $categories )) ): ?>
+																			<span><?php echo e($category); ?>, </span>
+																		<?php else: ?>
+																			<span><?php echo e($category); ?> </span>
 																		<?php endif; ?>
-																	<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-																</p>
-															<?php endif; ?>
-															<?php
-																$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
-															?>
-															<?php if($stages): ?>
-																<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
-																	<?php $__currentLoopData = explode( ',', $stages ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $stage): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-																		<?php if($stage): ?>
-																			<?php if($i + 1 < count(explode( ',', $stages )) ): ?>
-																				<span><?php echo e($stage); ?>, </span>
-																			<?php else: ?>
-																				<span><?php echo e($stage); ?> </span>
-																			<?php endif; ?>
+																	<?php endif; ?>
+																<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+															</p>
+															<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
+																<?php
+																	$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
+																?>
+																<?php $__currentLoopData = explode( ',', $stages ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $stage): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+																	<?php if($stage): ?>
+																		<?php if($i + 1 < count(explode( ',', $stages )) ): ?>
+																			<span><?php echo e($stage); ?>, </span>
+																		<?php else: ?>
+																			<span><?php echo e($stage); ?> </span>
 																		<?php endif; ?>
-																	<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-																</p>
-															<?php endif; ?>
+																	<?php endif; ?>
+																<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+															</p>
 															<p class="text-sm light-text">
 																<?php
 																	$lang = 'es';

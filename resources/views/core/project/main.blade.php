@@ -54,6 +54,11 @@
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
+						<% if( type == 'detail'){ %>
+
+							<button type="button" id="onBack"  class="left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver</button>
+
+						<% } %>
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">{{ transtp('entities.main') }}<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
                         <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
 
