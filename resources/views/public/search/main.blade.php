@@ -24,7 +24,7 @@
 				</li>--}}
 
 				<li>
-					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
+					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == '' ? 'checked' : 'checked' %> onChange="this.form.submit()">
 					<label for="type-programs" class="text-sm">{{ transtp('programs.title') }} <span class="gray-lighter">({{ $answer['facets']['type']['program'] ?? 0 }})</span></label>
 				</li>
 				{{--<li>
