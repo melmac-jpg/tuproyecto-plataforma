@@ -112,6 +112,13 @@ class UserController extends Controller
 			$nusuario->codigo_estado = 8;
 			$nusuario->codigo_ciudad = $codigo_ciudad;
 			$nusuario->password = Hash::make($contrase);
+			if($empresa)
+				$nusuario->empresa = $empresa;
+			if($nit)	
+				$nusuario->nit = $nit;
+			if($cargo)	
+				$nusuario->cargo = $cargo;
+			
 			$nusuario->save();
 
 			$codigo_usuario = $nusuario->codigo_usuario;
@@ -120,7 +127,7 @@ class UserController extends Controller
 			$nusuario_institucion = new UsuarioInstitucion;
 			$nusuario_institucion->codigo_usuario = $codigo_usuario;
 			$nusuario_institucion->codigo_institucion = 38;	    			
-			$nusuario_institucion->codigo_estado = 14;	    			                    
+			$nusuario_institucion->codigo_estado = 8;	    			                    
 			$nusuario_institucion->fecha_registro_usuario = date('Y-m-d');
 			$nusuario_institucion->hora_registro_usuario = date('H:m:i');
 			$nusuario_institucion->save();
@@ -142,6 +149,7 @@ class UserController extends Controller
 				$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
 				$acceptanceTerms->codigo_estado = Estado::getState('active');
 				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				$acceptanceTerms->direccion_ip = $ip;				
 				$acceptanceTerms->save();				
 			}
 
@@ -153,6 +161,7 @@ class UserController extends Controller
 				$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
 				$acceptanceTerms->codigo_estado = Estado::getState('active');
 				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				$acceptanceTerms->direccion_ip = $ip;
 				$acceptanceTerms->save();				
 			}
 
@@ -164,14 +173,14 @@ class UserController extends Controller
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
 				$correo_electronico_usuario = $nuevo_usuario->correo_electronico;
-			}			
+			}
 			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
 				$nusuario_institucion = new UsuarioInstitucion;
 				$nusuario_institucion->codigo_usuario = $codigo_usuario;
 				$nusuario_institucion->codigo_institucion = 38;
-				$nusuario_institucion->codigo_estado = 14;
+				$nusuario_institucion->codigo_estado = 8;
 				$nusuario_institucion->codigo_rol = 3;
 				$nusuario_institucion->fecha_registro_usuario = date('Y-m-d');
 				$nusuario_institucion->hora_registro_usuario = date('H:m:i');
@@ -185,6 +194,7 @@ class UserController extends Controller
 					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
 					$acceptanceTerms->codigo_estado = Estado::getState('active');
 					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->direccion_ip = $ip;
 					$acceptanceTerms->save();					
 				}
 
@@ -196,6 +206,7 @@ class UserController extends Controller
 					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
 					$acceptanceTerms->codigo_estado = Estado::getState('active');
 					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->direccion_ip = $ip;
 					$acceptanceTerms->save();					
 				}
 				
