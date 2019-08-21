@@ -45,15 +45,25 @@ class UserController extends Controller
 		$response = new \stdClass();
 
 		$ciudad = trim(Input::get ('city'));
-		$datos_ciudad = $this->getCityByName($ciudad);
-		if($datos_ciudad instanceof Ciudad){
-			$codigo_ciudad = $datos_ciudad->codigo_ciudad;                    
+
+		if($ciudad == 'Bogotá'){
+			$codigo_ciudad = 2257;
+		}else if($ciudad == 'Bucaramanga'){
+			$codigo_ciudad = 2263;
+		}else if($ciudad == 'Santa Marta'){
+			$codigo_ciudad = 2266;
+		}else {
+			$codigo_ciudad = 2257;
 		}
-		else{
-			$response->success = false;
-			$response->message = "error";
-			return response()->json($response);
-		}
+		// $datos_ciudad = $this->getCityByName($ciudad);
+		// if($datos_ciudad instanceof Ciudad){
+		// 	$codigo_ciudad = $datos_ciudad->codigo_ciudad;                    
+		// }
+		// else{
+		// 	$response->success = false;
+		// 	$response->message = "error";
+		// 	return response()->json($response);
+		// }
 		$nombre = trim(Input::get ('name'));
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
@@ -126,30 +136,24 @@ class UserController extends Controller
 			$npersona->save();
 
 			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-			if($terms instanceof TerminosCondiciones) {
-				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
-				if(!$acceptanceTerms instanceof AceptacionTerminos) {
-					$acceptanceTerms = new AceptacionTerminos();
-					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
-					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-					$acceptanceTerms->codigo_estado = Estado::getState('active');
-					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-					$acceptanceTerms->save();
-				}
+			if($terms instanceof TerminosCondiciones) {				
+				$acceptanceTerms = new AceptacionTerminos();
+				$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+				$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+				$acceptanceTerms->codigo_estado = Estado::getState('active');
+				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				$acceptanceTerms->save();				
 			}
 
 			// Privacy
 			$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
-			if($privacy instanceof TerminosCondiciones) {
-				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
-				if(!$acceptanceTerms instanceof AceptacionTerminos) {
-					$acceptanceTerms = new AceptacionTerminos();
-					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
-					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
-					$acceptanceTerms->codigo_estado = Estado::getState('active');
-					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-					$acceptanceTerms->save();
-				}
+			if($privacy instanceof TerminosCondiciones) {				
+				$acceptanceTerms = new AceptacionTerminos();
+				$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+				$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+				$acceptanceTerms->codigo_estado = Estado::getState('active');
+				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+				$acceptanceTerms->save();				
 			}
 
 			$response->success = true;
@@ -174,32 +178,26 @@ class UserController extends Controller
 				$nusuario_institucion->save();
 				$codigo_usuario_institucion = $nusuario_institucion->codigo_usuario_institucion;
 
-				// $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-				// if($terms instanceof TerminosCondiciones) {
-				// 	$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
-				// 	if(!$acceptanceTerms instanceof AceptacionTerminos) {
-				// 		$acceptanceTerms = new AceptacionTerminos();
-				// 		$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
-				// 		$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-				// 		$acceptanceTerms->codigo_estado = Estado::getState('active');
-				// 		$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-				// 		$acceptanceTerms->save();
-				// 	}
-				// }
+				$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
+				if($terms instanceof TerminosCondiciones) {					
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();					
+				}
 
-				// // Privacy
-				// $privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
-				// if($privacy instanceof TerminosCondiciones) {
-				// 	$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
-				// 	if(!$acceptanceTerms instanceof AceptacionTerminos) {
-				// 		$acceptanceTerms = new AceptacionTerminos();
-				// 		$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
-				// 		$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
-				// 		$acceptanceTerms->codigo_estado = Estado::getState('active');
-				// 		$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-				// 		$acceptanceTerms->save();
-				// 	}
-				// }
+				// Privacy
+				$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
+				if($privacy instanceof TerminosCondiciones) {					
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();					
+				}
 				
 				$response->success = true;
 				$response->message = "create";            
