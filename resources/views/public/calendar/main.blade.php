@@ -121,13 +121,15 @@
 								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
 									<span>, <%- window.moment(fecha_fin_evento).format("dddd DD [{{ Lang::get('app.of') }}] MMMM [{{ Lang::get('app.of') }}] YYYY") %></span>
 								<% } %>
-								<span class="vertical-separator">·</span>
-								<% if(hora_inicio_evento && !hora_fin_evento) { %>
-									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %></span>
-								<% } else if (!hora_inicio_evento && hora_fin_evento) { %>
-									<span><%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
-								<% } else { %>
-									<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% if (hora_inicio_evento || hora_fin_evento) {%>
+									<span class="vertical-separator">·</span>
+									<% if(hora_inicio_evento && !hora_fin_evento) { %>
+										<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %></span>
+									<% } else if (!hora_inicio_evento && hora_fin_evento) { %>
+										<span><%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+									<% } else { %>
+										<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+									<% } %>
 								<% } %>
 							</li>
 						</ul>
