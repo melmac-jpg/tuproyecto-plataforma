@@ -1043,7 +1043,19 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			"yopmail",
 			"emailna",
 			"mohmal",			
-			"1blackmoon"
+			"1blackmoon",
+			"mailsac",
+			"yopmail",
+			"oqiwq",
+			"aklqo",
+			"iemclyl",
+			"vcbox",
+			"desoz",
+			"hacku",
+			"mailinbox",
+			"mywrld",
+			"qwhealth",
+			"mail777"
 		);
 		$fullDomaine = trim(substr($email, strpos($email,'@')+1));
 		$array_domine = explode(".", $fullDomaine);
