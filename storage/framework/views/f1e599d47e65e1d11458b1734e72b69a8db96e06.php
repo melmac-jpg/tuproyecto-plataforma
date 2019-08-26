@@ -554,7 +554,7 @@
 									<ul class="inline-list-items">
 										<% if(precio_producto) {%>
 										<li>
-                                            <% if(descuento > 0){ %> 
+                                            <% if(descuento > 0){ %>
                                                 <span class="gray-light-text heavy-text text-line-through">
                                                     <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                                 </span>
@@ -566,9 +566,9 @@
                                                     <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                 </span>
-                                            <% }else{ %>    
+                                            <% }else{ %>
                                                 <span class="gray-dark-text heavy-text text-xbg">
-                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                 </span>
                                             <% } %>
@@ -642,7 +642,7 @@
 			</div>
 		</div>
     </script>
-    
+
 	
 	<script type="text/template" id="product-roster-list-tpl">
 		<div class="item-wrap-list radius">
@@ -669,7 +669,7 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-                                    <% if(descuento > 0){ %> 
+                                    <% if(descuento > 0){ %>
                                         <span class="gray-light-text heavy-text text-line-through">
                                             <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                         </span>
@@ -680,9 +680,9 @@
                                         <span class="gray-dark-text heavy-text text-xbg">
                                             <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                         </span>
-                                    <% }else{ %>    
+                                    <% }else{ %>
                                         <span class="gray-dark-text heavy-text text-xbg">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                         </span>
                                     <% } %>
 								</li>
@@ -875,7 +875,7 @@
                                                         <% if(!_.isNull(telefono_usuario)){ %><span><%- telefono_usuario %> &middot;</span><% } %>
                                                         <span><%- correo_electronico %></span>
                                                     </span>
-                                                </li>  
+                                                </li>
                                             <% } %>
 											<li>
 												<div class="stars-rating stars-18 readonly disabled">
@@ -960,7 +960,7 @@
                             </div>
                         </div>
                     <% } %>
-                    
+
 					<div class="tablet-6 columns">
 						<div id="section-product-discussion" class="panel-content radius">
 							<div class="" id="wrapper-posts-discussion">
@@ -977,7 +977,7 @@
                                         <?php echo Form::close(); ?>
 
                                     <% } %>
-                                        
+
                                     <?php echo $__env->make('public.noresults', ['message' => 'No hay discusiones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
                                     <section id="discussion-posts-wrap" class="">
                                         
@@ -1519,7 +1519,7 @@
 																			</li>
 																			<li>
 
-                                                                                <% if(descuento > 0){ %> 
+                                                                                <% if(descuento > 0){ %>
                                                                                     <span class="gray-light-text heavy-text text-line-through">
                                                                                         <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                                                                     </span>
@@ -1535,11 +1535,11 @@
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
                                                                                         <%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
-                                                                                    </span>   
+                                                                                    </span>
                                                                                 <% }else{  %>
 
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
                                                                                 <% } %>
@@ -1561,7 +1561,7 @@
 											<div class="mobile-12 small-4 tablet-4 medium-4 columns">
 												<?php echo Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']); ?>
 
-                                            </div>                                            
+                                            </div>
                                             <div class="mobile-12 small-3 medium-3 columns end">
                                                 <a href="<?php echo e(route('marketplace.compras.index')); ?>" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
                                             </div>
@@ -1770,23 +1770,6 @@
 																</td>
 																<td>
 																	<div class="uploader-attachments">
-																		
-																	</div>
-																</td>
-															</tr>
-														</tbody>
-													</table>
-												<% } %>
-
-												<% if(seller && state_agreement == window._tp.getState['finalized']) { %>
-													<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-														<tbody>
-															<tr>
-																<td class="text-md dark-text">
-																	<label for="check_deliverable-" class="dark-text"> Factura </label>
-																</td>
-																<td>
-																	<div class="uploader-bill">
 																		
 																	</div>
 																</td>
@@ -2122,7 +2105,7 @@
 				</div>
 			</div>
         </script>
-        
+
         
 		<script type="text/template" id="item-agreement-sale-activity-tpl">
 			<td><%- desc_actividad_acuerdo %></td>
