@@ -26,7 +26,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteLoadFileBill', 'onCompleteFetchFiles', 'onCompleteDelete');
+			_.bindAll(this, 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles', 'onCompleteDelete');
 
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
@@ -91,7 +91,6 @@ app || (app = {});
 			// render uploadaers
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
-			this.renderUploaderBill();
 
 			return this;
 		},
