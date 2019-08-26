@@ -85,13 +85,8 @@ class AdjuntoAcuerdoController extends Controller
 						$attachment->fecha_adjunto = date('Y-m-d H:i:s');
 						$attachment->save();
 
-						if ($request->has('factura')) {
-							AcuerdoCompra::where('codigo_compra', $codigo_compra)
-								->update(['cor_codigo_adjunto' => $attachment->codigo_adjunto]);
-						} else {
-							AcuerdoCompra::where('codigo_compra', $codigo_compra)
-								->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
-						}
+						AcuerdoCompra::where('codigo_compra', $codigo_compra)
+							->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
 
 						$response->uuid= $request->codigo_compra;
 						$response->direccion_adjunto = $result->file_path;
