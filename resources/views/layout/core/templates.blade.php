@@ -1594,6 +1594,7 @@
 			<div class="tablet-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre (*)</label>
+				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
 		</div>
 
