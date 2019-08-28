@@ -81,8 +81,8 @@ class UserController extends Controller
 			$segundo_apellido = $porciones[3]." ".$porciones[4];
 		}
 		
-		$correo = trim(Input::get ('email'));
-		// $correo = $this->decryptedString(trim(Input::get ('email')));
+		// $correo = trim(Input::get ('email'));
+		$correo = $this->decryptedString(trim(Input::get ('email')));
 		// $cargo = trim(Input::get ('position'));
 		$cargo = $this->decryptedString(trim(Input::get ('position')));
 		// $celular = trim(Input::get ('phone'));
@@ -91,8 +91,8 @@ class UserController extends Controller
 		$empresa = $this->decryptedString(trim(Input::get ('company')));
 		// $nit = trim(Input::get ('identification'));
 		$nit = $this->decryptedString(trim(Input::get ('identification')));
-		$contrase = trim(Input::get ('password'));
-		// $contrase = $this->decryptedString(trim(Input::get ('password')));
+		// $contrase = trim(Input::get ('password'));
+		$contrase = $this->decryptedString(trim(Input::get ('password')));
 		// $ip = trim(Input::get ('ip'));
 		$ip = $this->decryptedString(trim(Input::get ('ip')));
 		
