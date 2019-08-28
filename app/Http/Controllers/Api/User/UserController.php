@@ -8,7 +8,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Input, URL, SendEmail, Hash;
+use TuProyecto, Input, URL, SendEmail, Hash, Crypt;
 
 use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
 
@@ -55,16 +55,9 @@ class UserController extends Controller
 		}else {
 			$codigo_ciudad = 2257;
 		}
-		// $datos_ciudad = $this->getCityByName($ciudad);
-		// if($datos_ciudad instanceof Ciudad){
-		// 	$codigo_ciudad = $datos_ciudad->codigo_ciudad;                    
-		// }
-		// else{
-		// 	$response->success = false;
-		// 	$response->message = "error";
-		// 	return response()->json($response);
-		// }
-		$nombre = trim(Input::get ('name'));
+
+		// $nombre = trim(Input::get ('name'));
+		$nombre = $this->decryptedString(trim(Input::get ('name')));
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
 		$primer_apellido = "";
@@ -89,12 +82,38 @@ class UserController extends Controller
 		}
 		
 		$correo = trim(Input::get ('email'));
-		$cargo = trim(Input::get ('position'));        
-		$celular = trim(Input::get ('phone'));
-		$empresa = trim(Input::get ('company'));
-		$nit = trim(Input::get ('identification'));
+		// $correo = $this->decryptedString(trim(Input::get ('email')));
+		// $cargo = trim(Input::get ('position'));
+		$cargo = $this->decryptedString(trim(Input::get ('position')));
+		// $celular = trim(Input::get ('phone'));
+		$celular = $this->decryptedString(trim(Input::get ('phone')));
+		// $empresa = trim(Input::get ('company'));
+		$empresa = $this->decryptedString(trim(Input::get ('company')));
+		// $nit = trim(Input::get ('identification'));
+		$nit = $this->decryptedString(trim(Input::get ('identification')));
 		$contrase = trim(Input::get ('password'));
-		$ip = trim(Input::get ('ip'));
+		// $contrase = $this->decryptedString(trim(Input::get ('password')));
+		// $ip = trim(Input::get ('ip'));
+		$ip = $this->decryptedString(trim(Input::get ('ip')));
+		
+		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
+		if(!$filter_mail){
+			$response->success = false;
+			$response->message = "mail_format";
+			return response()->json($response);
+		}
+		
+		if(strlen($contrase) < 6 || strlen($contrase) > 12){
+			$response->success = false;
+			$response->message = "lenpassword_format";
+			return response()->json($response);
+		}		
+
+		if(!preg_match ("/^[a-zA-Z0-9.]+$/", $contrase)) {
+			$response->success = false;
+			$response->message = "password_format";
+			return response()->json($response);
+		}
 
 		$usuario = Usuario::getUserMail($correo);
 		$correo_electronico_usuario = "";
@@ -244,6 +263,38 @@ class UserController extends Controller
 		}
 
 		return response()->json($response);
+	}
+
+	public function decryptedString($encrypted){
+		$response = new \stdClass();		
+		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
+
+		// CBC has an IV and thus needs randomness every time a message is encrypted
+		$method = 'aes-256-cbc';
+
+		// Must be exact 32 chars (256 bit)
+		// You must store this secret random key in a safe place of your system.
+		$key = substr(hash('sha256', $password, true), 0, 32);
+		// echo "Password:" . $password . "\n";
+
+		$response->password = $password;
+
+
+		// Most secure key
+		//$key = openssl_random_pseudo_bytes(openssl_cipher_iv_length($method));
+
+		// IV must be exact 16 chars (128 bit)
+		$iv = chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0);
+
+		// Most secure iv
+		// Never ever use iv=0 in real life. Better use this iv:
+		// $ivlen = openssl_cipher_iv_length($method);
+		// $iv = openssl_random_pseudo_bytes($ivlen);
+
+		// My secret message 1234
+		$decrypted = openssl_decrypt(base64_decode($encrypted), $method, $key, OPENSSL_RAW_DATA, $iv);		
+				
+		return $decrypted;
 	}
 	
 	public static function unwantedCharacters($string)
