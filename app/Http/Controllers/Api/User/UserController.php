@@ -57,9 +57,6 @@ class UserController extends Controller
 		}
 
 		$correo = $this->decryptedString(trim(Input::get ('email')));		
-		$response->success = false;
-		$response->message = $correo;
-		return response()->json($response);
 
 		// $nombre = trim(Input::get ('name'));
 		$nombre = $this->decryptedString(trim(Input::get ('name')));
