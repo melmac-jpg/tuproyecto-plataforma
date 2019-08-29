@@ -138,7 +138,6 @@ class UsuarioController extends Controller {
 	public function update($id)
 	{
 		if (Request::ajax()) {
-
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
