@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Ciudad;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -121,6 +122,7 @@ class EvaluacionEmprendimientoController extends Controller
 				abort(404);
 			}
 
+
 			// Validate evaluator
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
 				abort(403);
@@ -136,6 +138,7 @@ class EvaluacionEmprendimientoController extends Controller
 				$evalEntrepreneurship->codigo_evaluacion_emprendimiento = $assignment->codigo_evaluacion_emprendimiento;
         	}
 
+            $code_evaluation = $assignment->codigo_evaluacion_emprendimiento;
         	$data = $request->all();
             if ($evalEntrepreneurship->isValid($data))
             {
@@ -181,7 +184,7 @@ class EvaluacionEmprendimientoController extends Controller
                  	$assignment->save();
 
                     // callback
-					$evalEntrepreneurship->callback($register);
+					$evalEntrepreneurship->callback($register, $code_evaluation);
 
                     // Prepare response
                     $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
