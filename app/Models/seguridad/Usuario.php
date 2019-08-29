@@ -16,7 +16,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
+use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 
 use App\Models;
 use App\Rol;
@@ -118,7 +118,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		{
 			// Valid unique identification
 			$institution = RegistroSesion::institution();
-			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario']))
+			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario']) && RegistroSesion::getValidateIdentification())
 			{
 				$query = self::query();
 				$query->join('core.usuario_institucion', function($join) use ($institution) {
@@ -566,7 +566,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// attachment
 			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
         }
-         
+
         if(RegistroSesion::institution()->datos_socio_economicos){
             $object->jefe_hogar = $user->jefe_hogar;
             $object->discapacidad = $user->discapacidad;
@@ -1031,18 +1031,18 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
     {
         return $this->correo_electronico;
 	}
-	
+
 	public static function validateMailtoVote($email)
-   	{		   
+   	{
 		$response = true;
 		$domines = array(
 			"vcbox",
 			"mygeoweb",
-			"hideweb", 
-			"mailbox", 
+			"hideweb",
+			"mailbox",
 			"yopmail",
 			"emailna",
-			"mohmal",			
+			"mohmal",
 			"1blackmoon",
 			"mailsac",
 			"yopmail",
@@ -1062,10 +1062,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$domine = $array_domine[0];
 		if(in_array($domine, $domines))
 			$response = false;
-		
+
 		return $response;
 	}
-	
+
 	public function getJWTIdentifier()
 	{
 		return $this->getKey();
