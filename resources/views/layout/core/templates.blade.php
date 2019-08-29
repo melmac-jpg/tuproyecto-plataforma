@@ -1600,13 +1600,13 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
 					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.project.industry') }} (*)</label>
+				<label>{{ transtp('entities.project.industry') }}</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
