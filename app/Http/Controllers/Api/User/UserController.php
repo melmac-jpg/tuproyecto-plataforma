@@ -44,22 +44,10 @@ class UserController extends Controller
 	{
 		$response = new \stdClass();
 
-		$ciudad = trim(Input::get ('city'));
-
-		if($ciudad == 'Bogotá'){
-			$codigo_ciudad = 2257;
-		}else if($ciudad == 'Bucaramanga'){
-			$codigo_ciudad = 2263;
-		}else if($ciudad == 'Santa Marta'){
-			$codigo_ciudad = 2266;
-		}else {
-			$codigo_ciudad = 2257;
-		}
-
-		$correo = $this->decryptedString(trim(Input::get ('email')));		
+		$correo = $this->decryptString(Input::get ('email'));		
 
 		// $nombre = trim(Input::get ('name'));
-		$nombre = $this->decryptedString(trim(Input::get ('name')));
+		$nombre = $this->decryptString(trim(Input::get ('name')));
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
 		$primer_apellido = "";
@@ -83,20 +71,30 @@ class UserController extends Controller
 			$segundo_apellido = $porciones[3]." ".$porciones[4];
 		}
 		
-		// $correo = trim(Input::get ('email'));
+		$ciudad = trim(Input::get ('city'));
+
+		if($ciudad == 'Bogotá'){
+			$codigo_ciudad = 2257;
+		}else if($ciudad == 'Bucaramanga'){
+			$codigo_ciudad = 2263;
+		}else if($ciudad == 'Santa Marta'){
+			$codigo_ciudad = 2266;
+		}else {
+			$codigo_ciudad = 2257;
+		}
 		
 		// $cargo = trim(Input::get ('position'));
-		$cargo = $this->decryptedString(trim(Input::get ('position')));
+		$cargo = $this->decryptString(trim(Input::get ('position')));
 		// $celular = trim(Input::get ('phone'));
-		$celular = $this->decryptedString(trim(Input::get ('phone')));
+		$celular = $this->decryptString(trim(Input::get ('phone')));
 		// $empresa = trim(Input::get ('company'));
-		$empresa = $this->decryptedString(trim(Input::get ('company')));
+		$empresa = $this->decryptString(trim(Input::get ('company')));
 		// $nit = trim(Input::get ('identification'));
-		$nit = $this->decryptedString(trim(Input::get ('identification')));
+		$nit = $this->decryptString(trim(Input::get ('identification')));
 		// $contrase = trim(Input::get ('password'));
-		$contrase = $this->decryptedString(trim(Input::get ('password')));
+		$contrase = $this->decryptString(trim(Input::get ('password')));
 		// $ip = trim(Input::get ('ip'));
-		$ip = $this->decryptedString(trim(Input::get ('ip')));
+		$ip = $this->decryptString(trim(Input::get ('ip')));
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
@@ -267,10 +265,9 @@ class UserController extends Controller
 		return response()->json($response);
 	}
 
-	public function decryptedString($plaintext){
-		$response = new \stdClass();		
-		
-		// $plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
+	public function decryptString($plaintext){
+		$response = new \stdClass();				
+		$plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
 		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 
 		// CBC has an IV and thus needs randomness every time a message is encrypted
@@ -296,11 +293,10 @@ class UserController extends Controller
 
 		// My secret message 1234
 		$decrypted = openssl_decrypt(base64_decode($plaintext), $method, $key, OPENSSL_RAW_DATA, $iv);
-				
-		// $response->password = $password;
-		// $response->decrypted = $decrypted;
-		
-		return $decrypted;		
+		$response->password = $password;
+		$response->decrypt = $decrypted;
+		$response->plaintext = $plaintext;		
+		return $response;		
 	}
 	
 	public static function unwantedCharacters($string)
