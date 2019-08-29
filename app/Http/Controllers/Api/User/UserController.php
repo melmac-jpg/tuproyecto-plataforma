@@ -56,6 +56,8 @@ class UserController extends Controller
 			$codigo_ciudad = 2257;
 		}
 
+		$correo = $this->decryptedString(trim(Input::get ('email')));		
+
 		// $nombre = trim(Input::get ('name'));
 		$nombre = $this->decryptedString(trim(Input::get ('name')));
 		$porciones = explode(" ", $nombre);
@@ -82,7 +84,7 @@ class UserController extends Controller
 		}
 		
 		// $correo = trim(Input::get ('email'));
-		$correo = $this->decryptedString(trim(Input::get ('email')));
+		
 		// $cargo = trim(Input::get ('position'));
 		$cargo = $this->decryptedString(trim(Input::get ('position')));
 		// $celular = trim(Input::get ('phone'));
@@ -265,8 +267,10 @@ class UserController extends Controller
 		return response()->json($response);
 	}
 
-	public function decryptedString($encrypted){
+	public function decryptedString($plaintext){
 		$response = new \stdClass();		
+		
+		// $plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
 		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 
 		// CBC has an IV and thus needs randomness every time a message is encrypted
@@ -275,10 +279,6 @@ class UserController extends Controller
 		// Must be exact 32 chars (256 bit)
 		// You must store this secret random key in a safe place of your system.
 		$key = substr(hash('sha256', $password, true), 0, 32);
-		// echo "Password:" . $password . "\n";
-
-		$response->password = $password;
-
 
 		// Most secure key
 		//$key = openssl_random_pseudo_bytes(openssl_cipher_iv_length($method));
@@ -291,10 +291,16 @@ class UserController extends Controller
 		// $ivlen = openssl_cipher_iv_length($method);
 		// $iv = openssl_random_pseudo_bytes($ivlen);
 
+		// av3DYGLkwBsErphcyYp+imUW4QKs19hUnFyyYcXwURU=
+		//$encrypted = base64_encode(openssl_encrypt($plaintext, $method, $key, OPENSSL_RAW_DATA, $iv));
+
 		// My secret message 1234
-		$decrypted = openssl_decrypt(base64_decode($encrypted), $method, $key, OPENSSL_RAW_DATA, $iv);		
+		$decrypted = openssl_decrypt(base64_decode($plaintext), $method, $key, OPENSSL_RAW_DATA, $iv);
 				
-		return $decrypted;
+		// $response->password = $password;
+		// $response->decrypted = $decrypted;
+		
+		return $decrypted;		
 	}
 	
 	public static function unwantedCharacters($string)
