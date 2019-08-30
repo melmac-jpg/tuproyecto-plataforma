@@ -103,6 +103,10 @@ class UserController extends Controller
 			return response()->json($response);
 		}
 		
+		$response->success = false;
+		$response->message = $contrase;
+		return response()->json($response);
+
 		if(strlen($contrase) < 6 || strlen($contrase) > 12){
 			$response->success = false;
 			$response->message = "lenpassword_format";
