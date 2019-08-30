@@ -10,7 +10,7 @@ use Validator;
 
 use Custom\Innpulsa;
 
-use App\ResultadoEvaluacionEmprendimiento;
+//use App\ResultadoEvaluacionEmprendimiento;
 
 class ResultadoEvaluacionEmprendimiento extends Model
 {
