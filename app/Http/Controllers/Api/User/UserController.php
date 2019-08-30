@@ -65,8 +65,20 @@ class UserController extends Controller
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 		$response = new \stdClass();
 		
-		$correo = $this->my_decrypt(Input::get ('email'), $key);
-		$nombre = $this->my_decrypt(Input::get ('name'), $key);		
+		$correo = "";
+		$nombre = "";
+		$ciudad = "";
+		$cargo = "";
+		$celular = "";
+		$empresa = "";
+		$nit = "";
+		$contrase = "";
+		$ip = "";
+		
+		if(Input::has('email'))
+			$correo = $this->my_decrypt(Input::get ('email'), $key);
+		if(Input::has('name'))
+			$nombre = $this->my_decrypt(Input::get ('name'), $key);		
 			
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
@@ -102,18 +114,18 @@ class UserController extends Controller
 		}else {
 			$codigo_ciudad = 2257;
 		}
-				
-		$cargo = $this->my_decrypt(Input::get ('position'), $key);		
-		// $celular = Input::get ('phone');
-		$celular = $this->my_decrypt(Input::get ('phone'), $key);
-		// $empresa = Input::get ('company');
-		$empresa = $this->my_decrypt(Input::get ('company'), $key);
-		// $nit = Input::get ('identification');
-		$nit = $this->my_decrypt(Input::get ('identification'), $key);
-		// $contrase = Input::get ('password');
-		$contrase = $this->my_decrypt(Input::get ('password'), $key);		
-		// $ip = Input::get ('ip');
-		$ip = $this->my_decrypt(Input::get ('ip'), $key);
+		if(Input::has('position'))	
+			$cargo = $this->my_decrypt(Input::get ('position'), $key);		
+		if(Input::has('phone'))	
+			$celular = $this->my_decrypt(Input::get ('phone'), $key);
+		if(Input::has('company'))	
+			$empresa = $this->my_decrypt(Input::get ('company'), $key);
+		if(Input::has('identification'))	
+			$nit = $this->my_decrypt(Input::get ('identification'), $key);
+		if(Input::has('password'))	
+			$contrase = $this->my_decrypt(Input::get ('password'), $key);		
+		if(Input::has('password'))	
+			$ip = $this->my_decrypt(Input::get ('ip'), $key);
 
 		// $response->nombre = $nombre;
 		// $response->correo = $correo;
