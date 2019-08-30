@@ -65,8 +65,6 @@ class UserController extends Controller
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 		$response = new \stdClass();
 		
-		$response->mail = Input::get ('email');
-		return response()->json($response);	
 		$correo = $this->my_decrypt(Input::get ('email'), $key);
 		$nombre = $this->my_decrypt(Input::get ('name'), $key);		
 			
@@ -117,15 +115,15 @@ class UserController extends Controller
 		// $ip = Input::get ('ip');
 		$ip = $this->my_decrypt(Input::get ('ip'), $key);
 
-		$response->nombre = $nombre;
-		$response->correo = $correo;
-		$response->cargo = $cargo;
-		$response->phone = $phone;
-		$response->company = $company;
-		$response->identification = $identification;
-		$response->password = $password;
-		$response->ip = $ip;
-		return response()->json($response);		
+		// $response->nombre = $nombre;
+		// $response->correo = $correo;
+		// $response->cargo = $cargo;
+		// $response->phone = $phone;
+		// $response->company = $company;
+		// $response->identification = $identification;
+		// $response->password = $password;
+		// $response->ip = $ip;
+		// return response()->json($response);		
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
