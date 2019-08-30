@@ -76,8 +76,10 @@ class UserController extends Controller
 		$ip = "";
 		
 		if(Input::has('email'))
+			// $correo = $this->my_encrypt(Input::get ('email'), $key);
 			$correo = $this->my_decrypt(Input::get ('email'), $key);
 		if(Input::has('name'))
+			// $nombre = $this->my_encrypt(Input::get ('name'), $key);
 			$nombre = $this->my_decrypt(Input::get ('name'), $key);		
 			
 		$porciones = explode(" ", $nombre);
@@ -114,28 +116,33 @@ class UserController extends Controller
 		}else {
 			$codigo_ciudad = 2257;
 		}
-		if(Input::has('position'))	
+		if(Input::has('position'))		
+			// $cargo = $this->my_encrypt(Input::get ('position'), $key);		
 			$cargo = $this->my_decrypt(Input::get ('position'), $key);		
 		if(Input::has('phone'))	
+			// $celular = $this->my_encrypt(Input::get ('phone'), $key);
 			$celular = $this->my_decrypt(Input::get ('phone'), $key);
 		if(Input::has('company'))	
+			// $empresa = $this->my_encrypt(Input::get ('company'), $key);
 			$empresa = $this->my_decrypt(Input::get ('company'), $key);
 		if(Input::has('identification'))	
+			// $nit = $this->my_encrypt(Input::get ('identification'), $key);
 			$nit = $this->my_decrypt(Input::get ('identification'), $key);
 		if(Input::has('password'))	
+			// $contrase = $this->my_encrypt(Input::get ('password'), $key);
 			$contrase = $this->my_decrypt(Input::get ('password'), $key);		
-		if(Input::has('password'))	
+		if(Input::has('ip'))	
+			// $ip = $this->my_encrypt(Input::get ('ip'), $key);
 			$ip = $this->my_decrypt(Input::get ('ip'), $key);
 
 		$response->nombre = $nombre;
 		$response->correo = $correo;
 		$response->cargo = $cargo;
-		$response->phone = $phone;
-		$response->company = $company;
-		$response->identification = $identification;
-		$response->password = $password;
+		$response->phone = $celular;
+		$response->company = $empresa;
+		$response->identification = $nit;
+		$response->password = $contrase;
 		$response->ip = $ip;
-		\Log::info(response()->json($response));
 		return response()->json($response);				
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
