@@ -271,7 +271,7 @@ class UserController extends Controller
 
 	public function decryptString($plaintext){
 		$response = new \stdClass();				
-		$plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
+		
 		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 
 		// CBC has an IV and thus needs randomness every time a message is encrypted
