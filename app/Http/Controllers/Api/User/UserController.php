@@ -127,15 +127,15 @@ class UserController extends Controller
 		if(Input::has('password'))	
 			$ip = $this->my_decrypt(Input::get ('ip'), $key);
 
-		// $response->nombre = $nombre;
-		// $response->correo = $correo;
-		// $response->cargo = $cargo;
-		// $response->phone = $phone;
-		// $response->company = $company;
-		// $response->identification = $identification;
-		// $response->password = $password;
-		// $response->ip = $ip;
-		// return response()->json($response);		
+		$response->nombre = $nombre;
+		$response->correo = $correo;
+		$response->cargo = $cargo;
+		$response->phone = $phone;
+		$response->company = $company;
+		$response->identification = $identification;
+		$response->password = $password;
+		$response->ip = $ip;
+		return response()->json($response);		
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
