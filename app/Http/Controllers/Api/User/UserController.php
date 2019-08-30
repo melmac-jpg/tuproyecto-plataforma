@@ -39,12 +39,16 @@ class UserController extends Controller
 	 *
 	 * @param  \Illuminate\Http\Request  $request
 	 * @return \Illuminate\Http\Response
-	 */	
+	 */
 
-	public function my_encrypt($data, $key) {		
-		$encryption_key = base64_decode($key);		
+	public function my_encrypt($data, $key) {
+		// Remove the base64 encoding from our key
+		$encryption_key = base64_decode($key);
+		// Generate an initialization vector
 		$iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
-		$encrypted = openssl_encrypt($data, 'aes-256-cbc', $encryption_key, 0, $iv);		
+		// Encrypt the data using AES 256 encryption in CBC mode using our encryption key and initialization vector.
+		$encrypted = openssl_encrypt($data, 'aes-256-cbc', $encryption_key, 0, $iv);
+		// The $iv is just as important as the key for decrypting, so save it with our encrypted data using a unique separator (::)
 		return base64_encode($encrypted . '::' . $iv);
 	}
 	
@@ -59,16 +63,11 @@ class UserController extends Controller
 	public function store(Request $request)
 	{
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
-
 		$response = new \stdClass();
-
-		$correo = $this->my_decrypt(Input::get ('email'), $key);
-		$response->correo = $correo;
-		return response()->json($response);
-		$nombre = $this->my_decrypt(Input::get ('name'), $key);
-		$response->nombre = $nombre;
 		
-		// $nombre = $this->decryptString($nombre);
+		$correo = $this->my_decrypt(Input::get ('email'), $key);
+		$nombre = $this->my_decrypt(Input::get ('name'), $key);		
+			
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
 		$primer_apellido = "";
@@ -102,21 +101,29 @@ class UserController extends Controller
 			$codigo_ciudad = 2266;
 		}else {
 			$codigo_ciudad = 2257;
-		}		
-		
-		$cargo = $this->my_decrypt(Input::get ('position'), $key);
+		}
+				
+		$cargo = $this->my_decrypt(Input::get ('position'), $key);		
+		// $celular = Input::get ('phone');
+		$celular = $this->my_decrypt(Input::get ('phone'), $key);
+		// $empresa = Input::get ('company');
+		$empresa = $this->my_decrypt(Input::get ('company'), $key);
+		// $nit = Input::get ('identification');
+		$nit = $this->my_decrypt(Input::get ('identification'), $key);
+		// $contrase = Input::get ('password');
+		$contrase = $this->my_decrypt(Input::get ('password'), $key);		
+		// $ip = Input::get ('ip');
+		$ip = $this->my_decrypt(Input::get ('ip'), $key);
+
+		$response->nombre = $nombre;
+		$response->correo = $correo;
 		$response->cargo = $cargo;
-		return response()->json($response);
-		$celular = Input::get ('phone');
-		// $celular = $this->decryptString(trim(Input::get ('phone')));
-		$empresa = Input::get ('company');
-		// $empresa = $this->decryptString(trim(Input::get ('company')));
-		$nit = Input::get ('identification');
-		// $nit = $this->decryptString(trim(Input::get ('identification')));
-		$contrase = Input::get ('password');
-		// $contrase = $this->decryptPassword(Input::get ('password'));		
-		$ip = Input::get ('ip');
-		// $ip = $this->decryptString(trim(Input::get ('ip')));		
+		$response->phone = $phone;
+		$response->company = $company;
+		$response->identification = $identification;
+		$response->password = $password;
+		$response->ip = $ip;
+		return response()->json($response);		
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
@@ -285,7 +292,82 @@ class UserController extends Controller
 		}
 
 		return response()->json($response);
-	}	
+	}
+
+	public function decryptData($data){
+		$response = new \stdClass();				
+		// return $plaintext1;
+		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
+
+		// CBC has an IV and thus needs randomness every time a message is encrypted
+		$method = 'aes-256-cbc';
+
+		// Must be exact 32 chars (256 bit)
+		// You must store this secret random key in a safe place of your system.
+		$key = substr(hash('sha256', $password, true), 0, 32);
+
+		// Most secure key
+		//$key = openssl_random_pseudo_bytes(openssl_cipher_iv_length($method));
+
+		// IV must be exact 16 chars (128 bit)
+		$iv = chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0);
+
+		// Most secure iv
+		// Never ever use iv=0 in real life. Better use this iv:
+		// $ivlen = openssl_cipher_iv_length($method);
+		// $iv = openssl_random_pseudo_bytes($ivlen);
+
+		// av3DYGLkwBsErphcyYp+imUW4QKs19hUnFyyYcXwURU=
+		//$encrypted = base64_encode(openssl_encrypt($plaintext, $method, $key, OPENSSL_RAW_DATA, $iv));
+
+		// My secret message 1234
+		// $decrypted = openssl_decrypt(base64_decode($data->nombre), $method, $key, OPENSSL_RAW_DATA, $iv);
+		
+		$response->nombre = openssl_decrypt(base64_decode($data->nombre), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->correo = openssl_decrypt(base64_decode($data->correo), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->contrase = openssl_decrypt(base64_decode($data->contrase), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->cargo = openssl_decrypt(base64_decode($data->cargo), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->celular = openssl_decrypt(base64_decode($data->celular), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->empresa = openssl_decrypt(base64_decode($data->empresa), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->nit = openssl_decrypt(base64_decode($data->nit), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->ip = openssl_decrypt(base64_decode($data->ip), $method, $key, OPENSSL_RAW_DATA, $iv);
+		return $response;		
+	}
+
+	public function decryptString($plaintext1){
+		$response = new \stdClass();				
+		$plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
+		// return $plaintext1;
+		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
+
+		// CBC has an IV and thus needs randomness every time a message is encrypted
+		$method = 'aes-256-cbc';
+
+		// Must be exact 32 chars (256 bit)
+		// You must store this secret random key in a safe place of your system.
+		$key = substr(hash('sha256', $password, true), 0, 32);
+
+		// Most secure key
+		//$key = openssl_random_pseudo_bytes(openssl_cipher_iv_length($method));
+
+		// IV must be exact 16 chars (128 bit)
+		$iv = chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0) . chr(0x0);
+
+		// Most secure iv
+		// Never ever use iv=0 in real life. Better use this iv:
+		// $ivlen = openssl_cipher_iv_length($method);
+		// $iv = openssl_random_pseudo_bytes($ivlen);
+
+		// av3DYGLkwBsErphcyYp+imUW4QKs19hUnFyyYcXwURU=
+		//$encrypted = base64_encode(openssl_encrypt($plaintext, $method, $key, OPENSSL_RAW_DATA, $iv));
+
+		// My secret message 1234
+		$decrypted = openssl_decrypt(base64_decode($plaintext1), $method, $key, OPENSSL_RAW_DATA, $iv);
+		$response->password = $password;
+		$response->decrypt = $decrypted;
+		$response->plaintext = $plaintext;		
+		return $decrypted;		
+	}
 	
 	public static function unwantedCharacters($string)
 	{
