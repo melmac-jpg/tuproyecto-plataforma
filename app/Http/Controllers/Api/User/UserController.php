@@ -59,10 +59,12 @@ class UserController extends Controller
 	public function store(Request $request)
 	{
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
-		
-		$response = new \stdClass();		
-		$correo = Input::get ('email');
-		// $correo = $this->decryptString(Input::get ('email'));		
+
+		$response = new \stdClass();
+
+		$correo = $this->my_decrypt(Input::get ('email'), $key);
+		$response->correo = $correo;
+		return response()->json($response);
 		$nombre = $this->my_decrypt(Input::get ('name'), $key);
 		$response->nombre = $nombre;
 		
