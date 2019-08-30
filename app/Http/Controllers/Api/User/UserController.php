@@ -8,7 +8,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Input, URL, SendEmail, Hash, Crypt;
+use TuProyecto, Input, URL, SendEmail, Hash, Crypt, Log;
 
 use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
 
@@ -135,7 +135,8 @@ class UserController extends Controller
 		$response->identification = $identification;
 		$response->password = $password;
 		$response->ip = $ip;
-		return response()->json($response);		
+		\Log::info(response()->json($response));
+		return response()->json($response);				
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
