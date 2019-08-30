@@ -296,7 +296,7 @@ class UserController extends Controller
 		$response->password = $password;
 		$response->decrypt = $decrypted;
 		$response->plaintext = $plaintext;		
-		return $response;		
+		return $decrypted;		
 	}
 	
 	public static function unwantedCharacters($string)
