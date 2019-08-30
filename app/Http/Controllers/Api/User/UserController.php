@@ -65,6 +65,8 @@ class UserController extends Controller
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 		$response = new \stdClass();
 		
+		$response->mail = Input::get ('email');
+		return response()->json($response);	
 		$correo = $this->my_decrypt(Input::get ('email'), $key);
 		$nombre = $this->my_decrypt(Input::get ('name'), $key);		
 			
