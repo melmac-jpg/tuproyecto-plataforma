@@ -9699,7 +9699,6 @@ app || (app = {});
 			}
 			this.switchSection( section );
             if($("#type-programs").prop("checked")){
-                console.log("hola");
                 var filterType= $("#type-programs").val();
                 this.fieldsShow(filterType);
             }
@@ -9796,7 +9795,7 @@ app || (app = {});
 
         // Render section identification type and number
         fieldsShow: function (param) {
-            console.log(param);
+            // console.log(param);
             var attributes = {
                 type: '',
                 category: ''
