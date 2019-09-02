@@ -154,7 +154,7 @@ class UserController extends Controller
 		$correo_electronico_usuario = "";
 		if(!$usuario instanceof Usuario){			
 			$nusuario = new Usuario;
-			$nusuario->nombre_usuario = $nombre;			
+			$nusuario->nombre_usuario = $nombre;
 			$nusuario->correo_electronico = $correo;
 			if($celular!="")
 				$nusuario->movil_usuario = $celular;                    
@@ -229,6 +229,7 @@ class UserController extends Controller
 				if($cargo)	
 					$nuevo_usuario->cargo = $cargo;
 				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
+				$nuevo_usuario->nombre_usuario = $nombre;
 				$nuevo_usuario->save();
 			}
 			
