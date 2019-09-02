@@ -142,125 +142,14 @@
 															</ul>
 														</div>
 													</div>
-												</div>
-											</a>
-										</li>
-									@endif
-								@endforeach
-							</ul>
-						</div>
-                        <div class="h-hollow-bottom margin-item-bottom">
-                        </div>
-					@else
-						@include('public.noresults', ['visible' => true, 'panel' => true])
-					@endif
-					@if(is_array($answer) && isset($answer['hits']) && is_array($answer['hits']) && count($answer['hits']) > 0)
-                        <div class="section-title margin-item-bottom">
-                            <span>Programas (84) </span><a haref="convocatoria" class="text-md">Ver más</a>
-                        </div>
-						<div class="content-data-list content-result-searches">
-							<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
-								@foreach ($answer['hits'] as $hit)
-									@if($hit['type'] == 'program')
-										<li>
-	 										<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-												<div class="list-item-wrap">
-													<div class="top-item-list no-border">
-														<div class="item-thumb">
-															<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-														</div>
-													</div>
-													<div class="text-left content-item-list">
-														<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity']) ? $hit['_highlightResult']['entity']['value'] : $hit['entity'] !!}</p>
-														@php
-															$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
-														@endphp
-														<p class="text-sm light-text"><bold class="dark-text">Categoría: </bold>
-															@foreach(explode( ',', $categories ) as $i => $category)
-																@if($category)
-																	@if($i + 1 < count(explode( ',', $categories )) )
-																		<span>{{$category }}, </span>
-																	@else
-																		<span>{{$category }} </span>
-																	@endif
-																@endif
-															@endforeach
-														</p>
-														<p class="text-sm light-text"> <bold class="dark-text">Fase: </bold>
-
-														<div class="text-left content-item-list">
-															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-															<p class="text-sm black-text ellipsis">{!! isset($hit['_highlightResult']['entity_name']) ? $hit['_highlightResult']['entity_name']['value'] : $hit['entity_name'] !!}</p>
-
-															@php
-																$categories = isset($hit['_highlightResult']['_categories']) ? $hit['_highlightResult']['_categories']['value'] : $hit['_categories'];
-															@endphp
-															<p class="text-sm light-text"><span class="dark-text">Categoría(s): </span>
-																@foreach(explode( ',', $categories ) as $i => $category)
-																	@if($category)
-																		@if($i + 1 < count(explode( ',', $categories )) )
-																			<span>{{$category }}, </span>
-																		@else
-																			<span>{{$category }} </span>
-																		@endif
-																	@endif
-																@endforeach
-															</p>
-															<p class="text-sm light-text"> <span class="dark-text">Fase(s): </span>
-																@php
-																	$stages = isset($hit['_highlightResult']['_stages']) ? $hit['_highlightResult']['_stages']['value'] : $hit['_stages'];
-																@endphp
-																@foreach(explode( ',', $stages ) as $i => $stage)
-																	@if($stage)
-																		@if($i + 1 < count(explode( ',', $stages )) )
-																			<span>{{$stage }}, </span>
-																		@else
-																			<span>{{$stage }} </span>
-																		@endif
-																	@endif
-																@endforeach
-															</p>
-															@if(isset($hit['location']))
-																<p class="text-sm light-text">
-																	{!! isset($hit['_highlightResult']['location']) ? $hit['_highlightResult']['location']['value'] : $hit['location'] !!}
-																</p>
-															@endif
-															<p class="text-sm light-text">
-																@php
-																	$lang = 'es';
-																	$date = isset($hit['_highlightResult']['deadline']) ? $hit['_highlightResult']['deadline']['value'] : $hit['deadline'];
-																	$messageDate = TuProyecto::remainingDaysToEnd($date);
-
-																	$formattedDate =  TuProyecto::dateFormat($date, 'daymonthnameyear');
-																@endphp
-
-																@if($date)
-																	@if($messageDate)
-																		<span class="success-text">Abierto:</span> {!! $formattedDate !!}
-																		<span>( {{ $messageDate   }})</span>
-																	@else
-																		<span class='alert-text'>{!!  transtp('event.closed') !!}</span>
-																	@endif
-																@endif
-															</p>
-															<div class="bottom-item-list">
-																<ul class="inline-list-grid align-center">
-																	<li class="text-right item-search-icon">
-																		<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-																	</li>
-																</ul>
-															</div>
-														</div>
-													</div>
 												</a>
 											</li>
 										@endif
 									@endforeach
 								</ul>
 							</div>
-							<div class="h-hollow-bottom margin-item-bottom">
-							</div>
+                        	<div class="h-hollow-bottom margin-item-bottom">
+                        	</div>
 						@endif
 						@if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
 							<div class="section-title margin-item-bottom">
@@ -319,47 +208,49 @@
 								<div class="h-hollow-bottom margin-item-bottom">
 								</div>
 						@endif
-							@if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
-								<div class="section-title margin-item-bottom">
-									<span>Mentores ({{ $answer['facets']['type']['mentor'] ?? count($answer['mentor']) }}) </span>  <a href={{route('mentoria.index')}} class="text-md">Ver más</a>
-								</div>
-								<div class="content-data-list content-result-searches">
-									<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
-										@foreach ($answer['mentor'] as $hit)
-											@if($hit['type'] == 'mentor')
-												<li>
-													<a href="{{ TuProyecto::getRouteSearch($hit) }}">
-														<div class="list-item-wrap radius">
-															<div class="top-item-list no-border">
-																<div class="item-thumb">
-																	<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-																</div>
-															</div>
-															<div class="text-left content-item-list">
-																<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-																@if(isset($hit['speciality_name']))
-																	<p class="text-sm light-text ellipsis"><span class="dark-text">Especialidad: </span>{!! isset($hit['_highlightResult']['speciality_name']) ? $hit['_highlightResult']['speciality_name']['value'] : $hit['speciality_name'] !!}</p>
-																@endif
-																<div class="bottom-item-list">
-																	<ul class="inline-list-grid align-center">
-																		<li class="text-right item-search-icon">
-																			<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
-																		</li>
-																	</ul>
-																</div>
+						@if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
+							<div class="section-title margin-item-bottom">
+								<span>Mentores ({{ $answer['facets']['type']['mentor'] ?? count($answer['mentor']) }}) </span>  <a href={{route('mentoria.index')}} class="text-md">Ver más</a>
+							</div>
+							<div class="content-data-list content-result-searches">
+								<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 medium-block-grid-3 xxlarge-block-grid-3 browse-list-mask browse-list-search responsive-browse">
+									@foreach ($answer['mentor'] as $hit)
+										@if($hit['type'] == 'mentor')
+											<li>
+												<a href="{{ TuProyecto::getRouteSearch($hit) }}">
+													<div class="list-item-wrap radius">
+														<div class="top-item-list no-border">
+															<div class="item-thumb">
+																<img src="{{ $hit['image'] }}" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 															</div>
 														</div>
-													</a>
-												</li>
-											@endif
-										@endforeach
-									</ul>
-								</div>
-							@endif
-						@else
-							@include('public.noresults', ['visible' => true, 'panel' => true])
-						@endif
-					@endif
+														<div class="text-left content-item-list">
+															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
+															@if(isset($hit['speciality_name']))
+																<p class="text-sm light-text ellipsis"><span class="dark-text">Especialidad: </span>{!! isset($hit['_highlightResult']['speciality_name']) ? $hit['_highlightResult']['speciality_name']['value'] : $hit['speciality_name'] !!}</p>
+															@endif
+															<div class="bottom-item-list">
+																<ul class="inline-list-grid align-center">
+																	<li class="text-right item-search-icon">
+																		<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-21 vcenter"></i>
+																	</li>
+																</ul>
+															</div>
+														</div>
+													</div>
+												</a>
+											</li>
+										@endif
+									@endforeach
+								</ul>
+							</div>
+						@endif {{-- end if type mentor--}}
+					@else
+						@include('public.noresults', ['visible' => true, 'panel' => true])
+					@endif {{-- end if total count > 0--}}
+				@else
+					@include('public.noresults', ['visible' => true, 'panel' => true])
+				@endif
 				</div>
 			</div>
 		</section>

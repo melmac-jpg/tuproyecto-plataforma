@@ -73,17 +73,21 @@ class SearchController extends Controller
 		}
 
 		$answer['total_count'] = $response['nbHits'];
+
 		$answer['facets'] = $response['facets'];
 
 		// Add the count of facets to obtain the number of total results
 		$total = 0;
-		if(isset($response['facets']['type']) && is_array($response['facets']['type']) && !empty($response['facets']['type']))
-		foreach ( $response['facets']['type'] as $facet => $value){
-			$total += (int) $value;
+		if(isset($response['facets']['type']) && is_array($response['facets']['type']) && !empty($response['facets']['type'])) {
+			foreach ($response['facets']['type'] as $facet => $value) {
+				$total += (int)$value;
+			}
 		}
 
-		if($total > 0)
+		if($total > 0) {
 			$answer['total_count'] = $total;
+		}
+
 
 		return view('public.search.main', [ 'answer' =>  $answer ]);
 	}
