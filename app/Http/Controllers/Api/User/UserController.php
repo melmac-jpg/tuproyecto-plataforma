@@ -77,7 +77,7 @@ class UserController extends Controller
 		$contrase = "";
 		$ip = "";
 		
-		$response->dato_prueba = Input::has('email');
+		$response->dato_prueba = Input::get ('email');
 		return response()->json($response);
 
 		if(Input::has('email'))
