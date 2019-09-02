@@ -232,6 +232,16 @@ class UserController extends Controller
 				$nuevo_usuario->nombre_usuario = $nombre;
 				$nuevo_usuario->save();
 			}
+
+
+			$nueva_persona = Persona::find($codigo_usuario);
+			if($nueva_persona instanceof Persona){						
+				if($primer_apellido!="")
+					$nueva_persona->primer_apellido_persona = $primer_apellido;
+				if($segundo_apellido!="")
+					$nueva_persona->segundo_apellido_persona = $segundo_apellido;
+				$nueva_persona->save();
+			}
 			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
