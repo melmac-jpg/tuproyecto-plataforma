@@ -211,7 +211,7 @@ class UserController extends Controller
 				$acceptanceTerms->codigo_estado = Estado::getState('active');
 				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
 				$acceptanceTerms->direccion_ip = $ip;
-				$acceptanceTerms->save();				
+				$acceptanceTerms->save();
 			}
 
 			$response->success = true;
@@ -222,6 +222,14 @@ class UserController extends Controller
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
 				$correo_electronico_usuario = $nuevo_usuario->correo_electronico;
+				if($empresa)
+					$nuevo_usuario->empresa = $empresa;
+				if($nit)	
+					$nuevo_usuario->nit = $nit;
+				if($cargo)	
+					$nuevo_usuario->cargo = $cargo;
+				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
+				$nuevo_usuario->save();
 			}
 			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
