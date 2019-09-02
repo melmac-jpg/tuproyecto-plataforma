@@ -75,10 +75,7 @@ class UserController extends Controller
 		$empresa = "";
 		$nit = "";
 		$contrase = "";
-		$ip = "";
-		
-		$response->dato_prueba = Input::get ('email');
-		return response()->json($response);
+		$ip = "";		
 
 		if(Input::has('email'))
 			// $correo = $this->my_encrypt(Input::get ('email'), $key);
