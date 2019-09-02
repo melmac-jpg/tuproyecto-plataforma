@@ -56,6 +56,7 @@ class UserController extends Controller
 	public function my_decrypt($data, $key) {
 		// Remove the base64 encoding from our key
 		$encryption_key = base64_decode($key);
+
 		// To decrypt, split the encrypted data from our IV - our unique separator used was "::"
 		list($encrypted_data, $iv) = explode('::', base64_decode($data), 2);
 		return openssl_decrypt($encrypted_data, 'aes-256-cbc', $encryption_key, 0, $iv);
@@ -76,13 +77,18 @@ class UserController extends Controller
 		$contrase = "";
 		$ip = "";
 		
+		$response->correo = Input::has('email');
+		return response()->json($response);
+
 		if(Input::has('email'))
-			$correo = $this->my_encrypt(Input::get ('email'), $key);
-			// $correo = $this->my_decrypt(Input::get ('email'), $key);
+			// $correo = $this->my_encrypt(Input::get ('email'), $key);
+			$correo = $this->my_decrypt(Input::get ('email'), $key);
+		$response->correo = $correo;
+		return response()->json($response);
 		if(Input::has('name'))
 			$nombre = $this->my_encrypt(Input::get ('name'), $key);
-			// $nombre = $this->my_decrypt(Input::get ('name'), $key);		
-			
+			// $nombre = $this->my_decrypt(Input::get ('name'), $key);				
+
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
 		$primer_apellido = "";
@@ -144,7 +150,7 @@ class UserController extends Controller
 		$response->identification = $nit;
 		$response->password = $contrase;
 		$response->ip = $ip;
-		return response()->json($response);				
+		return response()->json($response);
 		
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
