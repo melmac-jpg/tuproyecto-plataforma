@@ -78,11 +78,9 @@ class UserController extends Controller
 		$ip = "";		
 
 		if(Input::has('email'))
-			// $correo = $this->my_encrypt(Input::get ('email'), $key);
 			$correo = $this->my_decrypt(Input::get ('email'), $key);
 		
 		if(Input::has('name'))
-			// $nombre = $this->my_encrypt(Input::get ('name'), $key);
 			$nombre = $this->my_decrypt(Input::get ('name'), $key);				
 
 		$porciones = explode(" ", $nombre);
@@ -107,8 +105,8 @@ class UserController extends Controller
 			$primer_apellido = $porciones[2];
 			$segundo_apellido = $porciones[3]." ".$porciones[4];
 		}
-		
-		$ciudad = trim(Input::get ('city'));
+				
+		$ciudad = $this->my_decrypt(Input::get ('city'), $key);		
 
 		if($ciudad == 'Bogotá'){
 			$codigo_ciudad = 2257;
@@ -119,41 +117,26 @@ class UserController extends Controller
 		}else {
 			$codigo_ciudad = 2257;
 		}
+
 		if(Input::has('position'))		
-			// $cargo = $this->my_encrypt(Input::get ('position'), $key);		
 			$cargo = $this->my_decrypt(Input::get ('position'), $key);		
 		if(Input::has('phone'))	
-			// $celular = $this->my_encrypt(Input::get ('phone'), $key);
 			$celular = $this->my_decrypt(Input::get ('phone'), $key);
 		if(Input::has('company'))	
-			// $empresa = $this->my_encrypt(Input::get ('company'), $key);
 			$empresa = $this->my_decrypt(Input::get ('company'), $key);
 		if(Input::has('identification'))	
-			// $nit = $this->my_encrypt(Input::get ('identification'), $key);
 			$nit = $this->my_decrypt(Input::get ('identification'), $key);
 		if(Input::has('password'))	
-			// $contrase = $this->my_encrypt(Input::get ('password'), $key);
 			$contrase = $this->my_decrypt(Input::get ('password'), $key);		
 		if(Input::has('ip'))	
-			// $ip = $this->my_encrypt(Input::get ('ip'), $key);
 			$ip = $this->my_decrypt(Input::get ('ip'), $key);
-
-		// $response->nombre = $nombre;
-		// $response->correo = $correo;
-		// $response->cargo = $cargo;
-		// $response->phone = $celular;
-		// $response->company = $empresa;
-		// $response->identification = $nit;
-		// $response->password = $contrase;
-		// $response->ip = $ip;
-		// return response()->json($response);
-		
+				
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
 			$response->success = false;
 			$response->message = "mail_format";
 			return response()->json($response);
-		}		
+		}
 
 		if(strlen($contrase) < 6 || strlen($contrase) > 12){
 			$response->success = false;
@@ -169,14 +152,9 @@ class UserController extends Controller
 
 		$usuario = Usuario::getUserMail($correo);
 		$correo_electronico_usuario = "";
-		if(!$usuario instanceof Usuario){
-
-			// $newnickname = substr($this->unwantedCharacters($nombre), 0, 16);
-			// $nickname_usuario = $this->validateUserNickname(str_replace(" ", "", $newnickname));
-
+		if(!$usuario instanceof Usuario){			
 			$nusuario = new Usuario;
-			$nusuario->nombre_usuario = $nombre;
-			// $nusuario->nickname_usuario = $nickname_usuario;
+			$nusuario->nombre_usuario = $nombre;			
 			$nusuario->correo_electronico = $correo;
 			if($celular!="")
 				$nusuario->movil_usuario = $celular;                    
@@ -285,8 +263,7 @@ class UserController extends Controller
 				$response->message = "create";            
 			}
 			else{
-				$codigo_usuario_institucion = $usuario_institucion->codigo_usuario_institucion;
-				
+				$codigo_usuario_institucion = $usuario_institucion->codigo_usuario_institucion;				
 				$response->success = false;
 				$response->message = "exist";
 			}            
