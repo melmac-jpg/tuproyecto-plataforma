@@ -206,10 +206,10 @@ class Convocatoria extends Model {
 		}
 		// Get total posts
 		$total_entries = $query->get()->count();
-		/*$query->groupBy('convocatoria.codigo_convocatoria','convocatoria_institucion.contador_like',
+		$query->groupBy('convocatoria.codigo_convocatoria','convocatoria_institucion.contador_like',
 			'convocatoria_institucion.contador_comentario','organizador.nombre_usuario',
 			'convocatoria_institucion.codigo_institucion','agrupacion_convocatoria.agrupacion_registro_multiple');
-		$query->orderBy(DB::raw('RANDOM()'));*/
+		$query->orderBy(DB::raw('RANDOM()'));
 		// Get posts
 		$query->skip(Input::get('offset'))->take(Input::get('limit'));
 		$data =$query->get();
@@ -279,9 +279,8 @@ class Convocatoria extends Model {
 			$object->documentos = $documents;
 
 			// Open program
-			if(	Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
-
-
+			if(	!$call->permanente_convocatoria && isset($call->fecha_cierre_convocatoria)  && !empty($call->fecha_cierre_convocatoria)
+				&& Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
 				$object->opened = false;
 			}
 
