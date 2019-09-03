@@ -221,9 +221,9 @@ class UserController extends Controller
 		}
 		else{
 			$response->success = false;
-			$response->message = $fullname;
+			$response->message = $primer_apellido;
 			return response()->json($response);
-			
+
 			$codigo_usuario = $usuario->codigo_usuario;
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
