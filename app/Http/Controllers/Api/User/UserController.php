@@ -105,6 +105,8 @@ class UserController extends Controller
 			$primer_apellido = $porciones[2];
 			$segundo_apellido = $porciones[3]." ".$porciones[4];
 		}
+
+		$fullname = $nombre." ".$primer_apellido." ".$segundo_apellido;
 				
 		$ciudad = $this->my_decrypt(Input::get ('city'), $key);		
 
@@ -233,16 +235,19 @@ class UserController extends Controller
 				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
 				$nuevo_usuario->nombre_usuario = $nombre;
 				$nuevo_usuario->save();
-			}
 
-			$nueva_persona = Persona::find($codigo_usuario);
-			if($nueva_persona instanceof Persona){				
-				if($primer_apellido!="")
-					$nueva_persona->primer_apellido_persona = $primer_apellido;
-				if($segundo_apellido!="")
-					$nueva_persona->segundo_apellido_persona = $segundo_apellido;
-				$nueva_persona->save();
-			}
+				$nueva_persona = Persona::find($codigo_usuario);
+				if($nueva_persona instanceof Persona){				
+					if($primer_apellido!="")
+						$nueva_persona->primer_apellido_persona = $primer_apellido;
+					if($segundo_apellido!="")
+						$nueva_persona->segundo_apellido_persona = $segundo_apellido;
+					$nueva_persona->save();
+				}
+			}	
+			
+			$response->success = false;
+			$response->message = $fullname;
 			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
@@ -280,35 +285,10 @@ class UserController extends Controller
 				}
 				
 				$response->success = true;
-				$response->message = "create";            
+				$response->message = "create";
 			}
 			else{
 				$codigo_usuario_institucion = $usuario_institucion->codigo_usuario_institucion;
-
-				$nuevo_usuario = Usuario::find($codigo_usuario);
-				if($nuevo_usuario instanceof Usuario){
-					$correo_electronico_usuario = $nuevo_usuario->correo_electronico;
-					if($empresa)
-						$nuevo_usuario->empresa = $empresa;
-					if($nit)	
-						$nuevo_usuario->nit = $nit;
-					if($cargo)	
-						$nuevo_usuario->cargo = $cargo;
-					if($celular!="")
-						$nuevo_usuario->movil_usuario = $celular;
-					$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
-					$nuevo_usuario->nombre_usuario = $nombre;
-					$nuevo_usuario->save();
-				}
-
-				$nueva_persona = Persona::find($codigo_usuario);
-				if($nueva_persona instanceof Persona){				
-					if($primer_apellido!="")
-						$nueva_persona->primer_apellido_persona = $primer_apellido;
-					if($segundo_apellido!="")
-						$nueva_persona->segundo_apellido_persona = $segundo_apellido;
-					$nueva_persona->save();
-				}
 
 				$response->success = false;
 				$response->message = "exist";
