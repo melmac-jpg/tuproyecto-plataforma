@@ -21,7 +21,7 @@ class UserController extends Controller
 	 */
 	public function index()
 	{
-		// 
+		//
 	}
 
 	/**
@@ -52,7 +52,7 @@ class UserController extends Controller
 		// The $iv is just as important as the key for decrypting, so save it with our encrypted data using a unique separator (::)
 		return base64_encode($encrypted . '::' . $iv);
 	}
-	
+
 	public function my_decrypt($data, $key) {
 		// Remove the base64 encoding from our key
 		$encryption_key = base64_decode($key);
@@ -66,7 +66,7 @@ class UserController extends Controller
 	{
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 		$response = new \stdClass();
-		
+
 		$correo = "";
 		$nombre = "";
 		$ciudad = "";
@@ -75,23 +75,23 @@ class UserController extends Controller
 		$empresa = "";
 		$nit = "";
 		$contrase = "";
-		$ip = "";		
+		$ip = "";
 
 		if(Input::has('email'))
 			$correo = $this->my_decrypt(Input::get ('email'), $key);
-		
+
 		if(Input::has('name'))
-			$nombre = $this->my_decrypt(Input::get ('name'), $key);				
+			$nombre = $this->my_decrypt(Input::get ('name'), $key);
 
 		$porciones = explode(" ", $nombre);
 		$nombre = "";
 		$primer_apellido = "";
 		$segundo_apellido = "";
-		
+
 		if(count($porciones)==1){
 			$nombre = $porciones[0];
 		}else if(count($porciones)==2){
-			$nombre = $porciones[0];	
+			$nombre = $porciones[0];
 			$primer_apellido = $porciones[1];
 		}else if(count($porciones)==3){
 			$nombre = $porciones[0]." ".$porciones[1];
@@ -107,8 +107,8 @@ class UserController extends Controller
 		}
 
 		$fullname = $nombre." ".$primer_apellido." ".$segundo_apellido;
-				
-		$ciudad = $this->my_decrypt(Input::get ('city'), $key);		
+
+		$ciudad = $this->my_decrypt(Input::get ('city'), $key);
 
 		if($ciudad == 'Bogotá'){
 			$codigo_ciudad = 2257;
@@ -120,19 +120,19 @@ class UserController extends Controller
 			$codigo_ciudad = 2257;
 		}
 
-		if(Input::has('position'))		
-			$cargo = $this->my_decrypt(Input::get ('position'), $key);		
-		if(Input::has('phone'))	
+		if(Input::has('position'))
+			$cargo = $this->my_decrypt(Input::get ('position'), $key);
+		if(Input::has('phone'))
 			$celular = $this->my_decrypt(Input::get ('phone'), $key);
-		if(Input::has('company'))	
+		if(Input::has('company'))
 			$empresa = $this->my_decrypt(Input::get ('company'), $key);
-		if(Input::has('identification'))	
+		if(Input::has('identification'))
 			$nit = $this->my_decrypt(Input::get ('identification'), $key);
-		if(Input::has('password'))	
-			$contrase = $this->my_decrypt(Input::get ('password'), $key);		
-		if(Input::has('ip'))	
+		if(Input::has('password'))
+			$contrase = $this->my_decrypt(Input::get ('password'), $key);
+		if(Input::has('ip'))
 			$ip = $this->my_decrypt(Input::get ('ip'), $key);
-				
+
 		$filter_mail = filter_var($correo, FILTER_VALIDATE_EMAIL);
 		if(!$filter_mail){
 			$response->success = false;
@@ -144,7 +144,7 @@ class UserController extends Controller
 			$response->success = false;
 			$response->message = "lenpassword_format";
 			return response()->json($response);
-		}		
+		}
 
 		if(!preg_match ("/^[a-zA-Z0-9.]+$/", $contrase)) {
 			$response->success = false;
@@ -154,7 +154,7 @@ class UserController extends Controller
 
 		$usuario = Usuario::getUserMail($correo);
 		$correo_electronico_usuario = "";
-		if(!$usuario instanceof Usuario){			
+		if(!$usuario instanceof Usuario){
 			$nusuario = new Usuario;
 			$nusuario->nombre_usuario = $nombre;
 			$nusuario->correo_electronico = $correo;
@@ -165,11 +165,11 @@ class UserController extends Controller
 			$nusuario->password = Hash::make($contrase);
 			if($empresa)
 				$nusuario->empresa = $empresa;
-			if($nit)	
+			if($nit)
 				$nusuario->nit = $nit;
-			if($cargo)	
+			if($cargo)
 				$nusuario->cargo = $cargo;
-			
+
 			$nusuario->save();
 
 			$codigo_usuario = $nusuario->codigo_usuario;
@@ -177,16 +177,16 @@ class UserController extends Controller
 
 			$nusuario_institucion = new UsuarioInstitucion;
 			$nusuario_institucion->codigo_usuario = $codigo_usuario;
-			$nusuario_institucion->codigo_institucion = 38;	    			
-			$nusuario_institucion->codigo_estado = 8;	    			                    
+			$nusuario_institucion->codigo_institucion = 38;
+			$nusuario_institucion->codigo_estado = 8;
 			$nusuario_institucion->fecha_registro_usuario = date('Y-m-d');
 			$nusuario_institucion->hora_registro_usuario = date('H:m:i');
 			$nusuario_institucion->save();
-			
+
 			$codigo_usuario_institucion = $nusuario_institucion->codigo_usuario_institucion;
 
 			$npersona = new Persona;
-			$npersona->codigo_usuario = $codigo_usuario;                    
+			$npersona->codigo_usuario = $codigo_usuario;
 			if($primer_apellido!="")
 				$npersona->primer_apellido_persona = $primer_apellido;
 			if($segundo_apellido!="")
@@ -194,19 +194,19 @@ class UserController extends Controller
 			$npersona->save();
 
 			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-			if($terms instanceof TerminosCondiciones) {				
+			if($terms instanceof TerminosCondiciones) {
 				$acceptanceTerms = new AceptacionTerminos();
 				$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
 				$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
 				$acceptanceTerms->codigo_estado = Estado::getState('active');
 				$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-				$acceptanceTerms->direccion_ip = $ip;				
-				$acceptanceTerms->save();				
+				$acceptanceTerms->direccion_ip = $ip;
+				$acceptanceTerms->save();
 			}
 
 			// Privacy
 			$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
-			if($privacy instanceof TerminosCondiciones) {				
+			if($privacy instanceof TerminosCondiciones) {
 				$acceptanceTerms = new AceptacionTerminos();
 				$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
 				$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
@@ -216,36 +216,43 @@ class UserController extends Controller
 				$acceptanceTerms->save();
 			}
 
+			// Send notification
+			$data = [];
+			$data['_template'] = 'emails.user.usercreate';
+			$data['_subject'] = 'Haz dado el primer paso hacia Emprende País.';
+			$data['_to'] = Input::get ('email');
+			SendEmail::notification($data);
+
 			$response->success = true;
 			$response->message = "create";
 		}
-		else{			
+		else{
 			$codigo_usuario = $usuario->codigo_usuario;
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
 				$correo_electronico_usuario = $nuevo_usuario->correo_electronico;
 				if($empresa)
 					$nuevo_usuario->empresa = $empresa;
-				if($nit)	
+				if($nit)
 					$nuevo_usuario->nit = $nit;
-				if($cargo)	
+				if($cargo)
 					$nuevo_usuario->cargo = $cargo;
 				if($celular!="")
 					$nuevo_usuario->movil_usuario = $celular;
-				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
+				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;
 				$nuevo_usuario->nombre_usuario = $nombre;
-				$nuevo_usuario->save();				
+				$nuevo_usuario->save();
 
 				$nueva_persona = Persona::where('codigo_usuario',$codigo_usuario)->first();
-				if($nueva_persona instanceof Persona){				
+				if($nueva_persona instanceof Persona){
 					if($primer_apellido!="")
 						$nueva_persona->primer_apellido_persona = $primer_apellido;
 					if($segundo_apellido!="")
 						$nueva_persona->segundo_apellido_persona = $segundo_apellido;
 					$nueva_persona->save();
 				}
-			}	
-			
+			}
+
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
 				$nusuario_institucion = new UsuarioInstitucion;
@@ -259,28 +266,28 @@ class UserController extends Controller
 				$codigo_usuario_institucion = $nusuario_institucion->codigo_usuario_institucion;
 
 				$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-				if($terms instanceof TerminosCondiciones) {					
+				if($terms instanceof TerminosCondiciones) {
 					$acceptanceTerms = new AceptacionTerminos();
 					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
 					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
 					$acceptanceTerms->codigo_estado = Estado::getState('active');
 					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
 					$acceptanceTerms->direccion_ip = $ip;
-					$acceptanceTerms->save();					
+					$acceptanceTerms->save();
 				}
 
 				// Privacy
 				$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
-				if($privacy instanceof TerminosCondiciones) {					
+				if($privacy instanceof TerminosCondiciones) {
 					$acceptanceTerms = new AceptacionTerminos();
 					$acceptanceTerms->codigo_usuario_institucion = $codigo_usuario_institucion;
 					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
 					$acceptanceTerms->codigo_estado = Estado::getState('active');
 					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
 					$acceptanceTerms->direccion_ip = $ip;
-					$acceptanceTerms->save();					
+					$acceptanceTerms->save();
 				}
-				
+
 				$response->success = true;
 				$response->message = "create";
 			}
@@ -289,7 +296,7 @@ class UserController extends Controller
 
 				$response->success = false;
 				$response->message = "exist";
-			}            
+			}
 		}
 
 		// if($response->success == true){
@@ -311,14 +318,14 @@ class UserController extends Controller
 		// 		$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$correo_electronico_usuario])], false);
 
 		// 		// SendEmail::notification($data);
-		// 	}			
+		// 	}
 		// }
 
 		return response()->json($response);
 	}
 
 	public function decryptData($data){
-		$response = new \stdClass();				
+		$response = new \stdClass();
 		// return $plaintext1;
 		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 
@@ -345,7 +352,7 @@ class UserController extends Controller
 
 		// My secret message 1234
 		// $decrypted = openssl_decrypt(base64_decode($data->nombre), $method, $key, OPENSSL_RAW_DATA, $iv);
-		
+
 		$response->nombre = openssl_decrypt(base64_decode($data->nombre), $method, $key, OPENSSL_RAW_DATA, $iv);
 		$response->correo = openssl_decrypt(base64_decode($data->correo), $method, $key, OPENSSL_RAW_DATA, $iv);
 		$response->contrase = openssl_decrypt(base64_decode($data->contrase), $method, $key, OPENSSL_RAW_DATA, $iv);
@@ -354,11 +361,11 @@ class UserController extends Controller
 		$response->empresa = openssl_decrypt(base64_decode($data->empresa), $method, $key, OPENSSL_RAW_DATA, $iv);
 		$response->nit = openssl_decrypt(base64_decode($data->nit), $method, $key, OPENSSL_RAW_DATA, $iv);
 		$response->ip = openssl_decrypt(base64_decode($data->ip), $method, $key, OPENSSL_RAW_DATA, $iv);
-		return $response;		
+		return $response;
 	}
 
 	public function decryptString($plaintext1){
-		$response = new \stdClass();				
+		$response = new \stdClass();
 		$plaintext = 'hqYqR4lIpzdY/z61dscOct39P4DJcMlryMHC214YnLY=';
 		// return $plaintext1;
 		$password = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
@@ -388,10 +395,10 @@ class UserController extends Controller
 		$decrypted = openssl_decrypt(base64_decode($plaintext1), $method, $key, OPENSSL_RAW_DATA, $iv);
 		$response->password = $password;
 		$response->decrypt = $decrypted;
-		$response->plaintext = $plaintext;		
-		return $decrypted;		
+		$response->plaintext = $plaintext;
+		return $decrypted;
 	}
-	
+
 	public static function unwantedCharacters($string)
 	{
 		$string = trim($string);
@@ -425,12 +432,12 @@ class UserController extends Controller
 	}
 
 	public static function getCityByName($city_name)
-	{		
+	{
 		$query = Ciudad::query();
-		$query->whereRaw("nombre_ciudad like '%$city_name%'");		
-		return $query->first();	
-	}	
-	
+		$query->whereRaw("nombre_ciudad like '%$city_name%'");
+		return $query->first();
+	}
+
 	public static function getusuarioInstitucion($codigo_usuario,$codigo_institucion){
 		return UsuarioInstitucion::where('codigo_usuario', '=', $codigo_usuario)
 		->where('codigo_institucion', '=', $codigo_institucion)
