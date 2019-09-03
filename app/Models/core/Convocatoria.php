@@ -141,7 +141,7 @@ class Convocatoria extends Model {
 			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
 			 LEFT JOIN core.convocatoria_etapa ON convocatoria_etapa.codigo_etapa_proyecto = etapa_proyecto.codigo_etapa_proyecto
 		     WHERE etapa_proyecto.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_etapa.codigo_convocatoria = convocatoria.codigo_convocatoria) as etapas"),
-			'agrupacion_registro_multiple')->distinct();
+			'agrupacion_registro_multiple');
 
 
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
@@ -206,10 +206,13 @@ class Convocatoria extends Model {
 		}
 		// Get total posts
 		$total_entries = $query->get()->count();
-
+		$query->groupBy('convocatoria.codigo_convocatoria','convocatoria_institucion.contador_like',
+			'convocatoria_institucion.contador_comentario','organizador.nombre_usuario',
+			'convocatoria_institucion.codigo_institucion','agrupacion_convocatoria.agrupacion_registro_multiple');
+		$query->orderBy(DB::raw('RANDOM()'));
 		// Get posts
-		$query->orderBy('codigo_convocatoria');
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+		$data =$query->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $call) {
@@ -276,9 +279,8 @@ class Convocatoria extends Model {
 			$object->documentos = $documents;
 
 			// Open program
-			if(	Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
-
-
+			if(	!$call->permanente_convocatoria && isset($call->fecha_cierre_convocatoria)  && !empty($call->fecha_cierre_convocatoria)
+				&& Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
 				$object->opened = false;
 			}
 

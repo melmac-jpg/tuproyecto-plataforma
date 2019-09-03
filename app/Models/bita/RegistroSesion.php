@@ -55,6 +55,7 @@ class RegistroSesion extends Model {
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 		Session::put('_inst_voucher_encuesta_general', self::voucherGeneralEvaluation($institution->codigo_institucion) ?: NULL );
+		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
 
         Session::put('_google_analytics', $institution->google_analytics);
         Session::put('_login_social', $institution->login_social);
@@ -98,6 +99,10 @@ class RegistroSesion extends Model {
 
 	public static function getInstitution() {
 		return Session::get( '_inst_key', Cookie::get('_inst_key') );
+	}
+
+	public static function getValidateIdentification() {
+		return Session::get( '_inst_validate_identification', true );
 	}
 
 	public static function getInstitutionName() {

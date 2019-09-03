@@ -2,13 +2,15 @@
 
 namespace App;
 
+use App\Custom\Compensar;
+use App\Usuario;
 use Illuminate\Database\Eloquent\Model;
 
 use Validator;
 
 use Custom\Innpulsa;
 
-use App\Usuario, App\ResultadoEvaluacionEmprendimiento;
+//use App\ResultadoEvaluacionEmprendimiento;
 
 class ResultadoEvaluacionEmprendimiento extends Model
 {
@@ -40,8 +42,25 @@ class ResultadoEvaluacionEmprendimiento extends Model
 	/**
 	 * Callback response resource.
 	 */
-	public function callback(RegistroFaseUsuario $register)
+	public function callback(RegistroFaseUsuario $register, $code_evaluation = null)
 	{
+		// Validate code evaluation
+		if ($code_evaluation == Compensar::$evaluation) {
+			$user = Usuario::find($register->codigo_usuario);
+			if (!$user instanceof Usuario) {
+				abort(404);
+			}
+
+			$city = Ciudad::find($user->codigo_ciudad);
+			if (!$city instanceof Ciudad) {
+				abort(404);
+			}
+
+			if ($city->codigo_ciudad != Compensar::$city) {
+				$register->codigo_estado = Estado::getState('rejected');
+			}
+		}
+
 		// Calculate score survey
 		$this->puntaje_total_eval_emprendi = $this->calculateScore($register);
 		$this->save();
@@ -58,8 +77,8 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_challenge_1_2:
 				$score = Innpulsa::scoreChallenge_1_2($register);
                 break;
-            case Innpulsa::$evaluation_challenge_empodera_1_2:                
-                $score = Innpulsa::scoreChallengeEmpodera_1_2($register);                
+            case Innpulsa::$evaluation_challenge_empodera_1_2:
+                $score = Innpulsa::scoreChallengeEmpodera_1_2($register);
 				break;
 			case Innpulsa::$evaluation_challenge_2:
 				$score = Innpulsa::scoreChallenge_2($register);

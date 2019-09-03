@@ -1594,18 +1594,19 @@
 			<div class="tablet-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre (*)</label>
+				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
 					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.project.industry') }} (*)</label>
+				<label>{{ transtp('entities.project.industry') }}</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
@@ -1642,11 +1643,12 @@
 			<div class="small-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
-				<label>{{ transtp('entities.project.city') }} (*)</label>
+				<label>{{ transtp('entities.project.city_entrepreneurship') }} (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }} (*)</label>
+				<small class="error">¡La descripción es obligatoria!</small>
 			</div>
 
 		</div>
