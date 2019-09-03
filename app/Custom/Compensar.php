@@ -35,7 +35,7 @@ class Compensar
 		 		->first();
 		 	if($answer instanceof RespuestaEncuesta) {
 		 		$response->success = false;
-		 		$response->data = "Ya se encuentra registrado una proyecto con este numero de identificación";
+		 		$response->data = "Ya se encuentra registrado un proyecto con este numero de identificación";
 		 		return $response;
 		 	}
 		 }
