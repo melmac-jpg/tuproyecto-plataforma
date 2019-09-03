@@ -219,11 +219,7 @@ class UserController extends Controller
 			$response->success = true;
 			$response->message = "create";
 		}
-		else{
-			$response->success = false;
-			$response->message = $primer_apellido;
-			return response()->json($response);
-
+		else{			
 			$codigo_usuario = $usuario->codigo_usuario;
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
@@ -239,9 +235,13 @@ class UserController extends Controller
 				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;				
 				$nuevo_usuario->nombre_usuario = $nombre;
 				$nuevo_usuario->save();
-
+				
 				$nueva_persona = Persona::find($codigo_usuario);
-				if($nueva_persona instanceof Persona){				
+				if($nueva_persona instanceof Persona){
+					$response->success = false;
+					$response->message = $primer_apellido;
+					return response()->json($response);
+					
 					if($primer_apellido!="")
 						$nueva_persona->primer_apellido_persona = $primer_apellido;
 					if($segundo_apellido!="")
