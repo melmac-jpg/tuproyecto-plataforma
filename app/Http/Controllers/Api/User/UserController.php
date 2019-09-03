@@ -220,6 +220,10 @@ class UserController extends Controller
 			$response->message = "create";
 		}
 		else{
+			$response->success = false;
+			$response->message = $fullname;
+			return response()->json($response);
+			
 			$codigo_usuario = $usuario->codigo_usuario;
 			$nuevo_usuario = Usuario::find($codigo_usuario);
 			if($nuevo_usuario instanceof Usuario){
@@ -245,9 +249,6 @@ class UserController extends Controller
 					$nueva_persona->save();
 				}
 			}	
-			
-			$response->success = false;
-			$response->message = $fullname;
 			
 			$usuario_institucion = $this->getusuarioInstitucion($codigo_usuario, 38);
 			if(!$usuario_institucion instanceof UsuarioInstitucion){
@@ -295,27 +296,27 @@ class UserController extends Controller
 			}            
 		}
 
-		if($response->success == true){
-			if($correo_electronico_usuario){
-				$data = [];
-				switch (RegistroSesion::getInstitution()) {
-					case Institucion::getInstitution('redcoo'):
-						$data['_template'] = 'emails.custom.redcoo.confirmmail';
-						break;
+		// if($response->success == true){
+		// 	if($correo_electronico_usuario){
+		// 		$data = [];
+		// 		switch (RegistroSesion::getInstitution()) {
+		// 			case Institucion::getInstitution('redcoo'):
+		// 				$data['_template'] = 'emails.custom.redcoo.confirmmail';
+		// 				break;
 
-					default:
-						$data['_template'] = 'emails.user.confirmmail';
-						$data['body'] = trans('app.confirm.mail.body');
-						break;
-				}
+		// 			default:
+		// 				$data['_template'] = 'emails.user.confirmmail';
+		// 				$data['body'] = trans('app.confirm.mail.body');
+		// 				break;
+		// 		}
 
-				$data['_subject'] = trans('app.confirm.mail.subject');
-				$data['_to'] = $correo_electronico_usuario;
-				$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$correo_electronico_usuario])], false);
+		// 		$data['_subject'] = trans('app.confirm.mail.subject');
+		// 		$data['_to'] = $correo_electronico_usuario;
+		// 		$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$correo_electronico_usuario])], false);
 
-				// SendEmail::notification($data);
-			}			
-		}
+		// 		// SendEmail::notification($data);
+		// 	}			
+		// }
 
 		return response()->json($response);
 	}
