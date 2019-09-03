@@ -236,12 +236,14 @@ class UserController extends Controller
 				$nuevo_usuario->nombre_usuario = $nombre;
 				$nuevo_usuario->save();
 				
-				$nueva_persona = Persona::find($codigo_usuario);
+				$codigo_usuario_nuevo = $nuevo_usuario->codigo_usuario;
+
+				$nueva_persona = Persona::find($codigo_usuario_nuevo);
 				if($nueva_persona instanceof Persona){
 					$response->success = false;
 					$response->message = $primer_apellido;
 					return response()->json($response);
-					
+
 					if($primer_apellido!="")
 						$nueva_persona->primer_apellido_persona = $primer_apellido;
 					if($segundo_apellido!="")
