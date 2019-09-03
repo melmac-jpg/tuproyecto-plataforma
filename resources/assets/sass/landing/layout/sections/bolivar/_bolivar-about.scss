@@ -174,18 +174,21 @@
           text-align: center;
           img{
             margin-bottom: rem-calc(48);
-            @media #{$mobile-only}, #{$small-only},#{$tablet-only} {
-              margin-bottom: rem-calc(32);
-              display: block;
-              margin: auto;
+            margin-bottom: rem-calc(32);
+            display: block;
+            margin: auto;
             }
-
-          }
           h5{
             font-family: sansation light;
             font-weight: 600;
             font-size: rem-calc(14.4);
             color: #52BFBA;
+          }
+          p{
+            font-family: sansation light;
+            font-weight: 600;
+            font-size: rem-calc(14.6);
+            opacity: 0.8;
           }
         }
         .contenedor1{

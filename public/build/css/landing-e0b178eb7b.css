@@ -74068,74 +74068,77 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       text-align: center; }
       /* line 175, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel img {
-        margin-bottom: 3rem; }
-        @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-          /* line 175, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
-          #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel img {
-            margin-bottom: 2rem;
-            display: block;
-            margin: auto; } }
-      /* line 184, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+        margin-bottom: 3rem;
+        margin-bottom: 2rem;
+        display: block;
+        margin: auto; }
+      /* line 181, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel h5 {
         font-family: sansation light;
         font-weight: 600;
         font-size: 0.9rem;
         color: #52BFBA; }
-    /* line 191, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 187, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel p {
+        font-family: sansation light;
+        font-weight: 600;
+        font-size: 0.9125rem;
+        opacity: 0.8; }
+    /* line 194, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row .contenedor1 {
       padding-left: 4rem !important;
       padding-right: 4rem !important;
       padding-bottom: 4rem !important; }
-  /* line 197, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+  /* line 200, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .content {
     margin-top: 8.5rem;
     margin-bottom: 10.5rem; }
-  /* line 202, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+  /* line 205, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content {
     padding-top: 5rem !important;
     padding-bottom: 5rem !important; }
-    /* line 208, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 211, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-description {
       font-family: 'Sansation light';
       font-style: italic;
       font-size: 1.25rem;
       line-height: 1.7; }
-    /* line 214, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 217, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-name {
       font-family: 'Sansation Bold';
       font-style: italic;
       font-size: 1.25rem;
       opacity: 0.6; }
-    /* line 220, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 223, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text–rol {
       font-family: 'Sansation Bold' !important;
       font-style: italic;
       font-size: 1rem;
       opacity: 0.6;
       line-height: 0; }
-    /* line 228, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 231, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-factory {
       font-family: 'Sansation light';
       font-style: italic;
       font-weight: 600;
       font-size: 1rem;
       opacity: 0.5; }
-  /* line 239, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+  /* line 242, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs {
     box-shadow: 0px 13px 19px -15px rgba(0, 0, 0, 0.3); }
-    /* line 241, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs {
       height: 200px;
       background: white; }
-      /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 247, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs:focus {
         border-bottom: 3px solid #E3531F; }
-      /* line 247, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 250, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs > img {
         display: block;
         margin: auto; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 241, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+        /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
         #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs {
           height: 168px; } }
 

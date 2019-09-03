@@ -254,8 +254,6 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="list-partners">
-				<?php echo e(var_dump($partners)); ?>
-
 				<?php if(isset($partners)): ?>
 					<?php $__currentLoopData = $partners; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $partner): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<li>
