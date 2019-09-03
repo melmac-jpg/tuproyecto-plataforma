@@ -667,7 +667,6 @@
 						</p>
 					<% } %>
 
-
                         <% if( opened ) { %>
                             <p class="text-sm light-text">
                                 <b class="success-text bold-text">Abierta</b>
