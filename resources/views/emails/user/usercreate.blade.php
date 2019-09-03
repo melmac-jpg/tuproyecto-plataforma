@@ -93,7 +93,7 @@
 		<td style="text-align:left; font-family: Helvetica, Arial, sans-serif; color:#828282; font-weight:normal; font-size:16px; line-height:22px; text-transform:none; padding:35px 60px 0px 60px;">Para ingresar a la plataforma y continuar, haga clic en el siguiente botón:</td>
 	</tr>
 	<tr>
-		<td style="text-align: center; padding: 30px 0px 40px 0px;"><a href="http://comunidademprendepais.com/login" target="_blank"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/mailing/EP_mailing_CTA.png" width="162" height="35" alt="Continuar"/></a></td>
+		<td style="text-align: center; padding: 30px 0px 40px 0px;"><a href="https://comunidademprendepais.com/convocatoria/emprende-pais-2019" target="_blank"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/mailing/EP_mailing_CTA.png" width="162" height="35" alt="Continuar"/></a></td>
 	</tr>
 	<tr>
 		<td style="background:#f6f6f6; text-align: center; font-family: Helvetica, Arial, sans-serif; color:#828282; font-weight:normal; font-size:16px; line-height:20px; text-transform:none; padding:30px 20px 20px 20px;">Si tiene dudas sobre el proceso de inscripción,<br>
