@@ -1643,7 +1643,7 @@
 			<div class="small-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
-				<label>{{ transtp('entities.project.city') }} (*)</label>
+				<label>{{ transtp('entities.project.city_entrepreneurship') }} (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
