@@ -20134,6 +20134,7 @@ m.isFunction(t)&&t(null,!0)}),f.queue(a,m.isString(v)?v:"",[])),"stop"===y?(i(a)
     $('.collapsible').collapsible();
   });
 }( jQuery ));
+
 (function ($) {
 
   var methods = {
