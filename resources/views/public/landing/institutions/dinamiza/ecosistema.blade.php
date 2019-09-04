@@ -13,7 +13,7 @@
                         <h4>¡CONÉCTATE!</h4>
 
                         <div class="ecosistema-text-box ellipsis">
-                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Encuentra la oferta de programas y servicios que tienen las entidades del Sistema de Desarrollo Empresarial de Cali, escoge la que más se ajuste a tus necesidades y prepárate para crecer.</p>
+                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Conoce la oferta de programas y servicios que las entidades del Sistema de Desarrollo Empresarial de Cali tienen para ti, selecciona el que más se ajuste a tus necesidades y prepárate para crecer y fortalecer tu empresa o emprendimiento.</p>
                         </div>
                         <a href="/search" class="btn"><span>Iniciar Búsqueda </span></a>
                     </div>
@@ -24,7 +24,7 @@
                         <h4>¡POTENCIALÍZATE!</h4>
 
                         <div class="ecosistema-text-box ellipsis">
-                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Haz el test y descubre en qué áreas puedes potenciar y fortalecer tu empresa de acuerdo a tu perfil y un análisis detallado del estado de tu empresa.</p>
+                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Realiza el diagnóstico empresarial y descubre en qué áreas estratégicas, tácticas u operativas puedes potencializar y fortalecer tu empresa o emprendimiento de acuerdo a tu perfil y un análisis detallado del estado de tu organización.</p>
                         </div>
                         <a href="/convocatoria/diagnostico-empresarial/aplicar/entidad" class="btn"><span>Iniciar Test </span></a>
                     </div>
@@ -35,7 +35,7 @@
                         <h4>¡AGÉNDATE!</h4>
 
                         <div class="ecosistema-text-box ellipsis">
-                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Asiste a los eventos de ciudad y conoce las convocatorias que hemos identificado para ti.</p>
+                            <p class="paragraph-vpadding-bottom paragraph-hpadding-both">Asiste a los eventos de ciudad relacionados con emprendimiento y conoce las convocatorias que las entidades del Sistema de Desarrollo Empresarial de Cali tienen para ti.</p>
                         </div>
                         <a href="/calendario" class="btn"><span>Ver Eventos</span></a>
                     </div>

@@ -73,7 +73,7 @@ class HomeController extends Controller {
         abort(404);
     }
 
-    public function landing($category, $slug)  
+    public function landing($category, $slug)
     {
         $page = LandingPage::getPage($category, $slug);
         if(!$page instanceof LandingPage){

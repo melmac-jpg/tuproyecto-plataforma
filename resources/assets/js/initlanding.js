@@ -1738,6 +1738,49 @@ var app = app || {};
                         }
                     ]
                 },
+                    '.slick-slider-bolivar': {
+                        dots: true,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 3500,
+                        arrows: false,
+
+
+                        // pauseOnDotsHover: true
+                    },
+                    '.slick-slider-bolivar2': {
+                        dots: false,
+                        slidesToShow: 5,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        autoplay: true,
+                        autoplaySpeed: 13500,
+                        responsive: [
+                             {
+                               breakpoint: 980,
+                                settings: {
+                                   slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                   dots:false
+                                }
+
+                             },
+                            {
+                                breakpoint: 640,
+                                settings: {
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                    dots:false
+                                }
+                            }
+                            // You can unslick at a given breakpoint now by adding:
+                            // settings: "unslick"
+                            // instead of a settings object
+                        ]
+                        // pauseOnDotsHover: true
+                    },
 
                 '.slick-slider-terpel': {
                     dots: true,
