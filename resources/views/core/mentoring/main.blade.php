@@ -1246,6 +1246,11 @@
 											{{-- Render Documents --}}
 										</section>
 									</div>
+									<% if(!terminos_aceptados){ %>
+									<div id="mentor-terms-container">
+										{{-- Render Terms --}}
+									</div>
+									<% } %>
 								<% } %>
 							</div>
 						</div>
@@ -1287,9 +1292,9 @@
 									</div>
 								</div>
 							</div>
-
 						</div>
 					</div>
+
 				</div>
 			{!! Form::close() !!}
 		</section>

@@ -30,6 +30,7 @@ app || (app = {});
             'nombre_pais': '',
             'institucion': '',
             'owner': false,
+            'aceptacion_terminos':false,
             'specialties': []
         },
 
@@ -47,7 +48,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 

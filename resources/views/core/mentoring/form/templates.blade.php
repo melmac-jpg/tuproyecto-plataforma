@@ -74,6 +74,23 @@
 
 	</script>
 
+	<script type="text/template" id="edit-mentor-terms-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-terms') ) !!}
+			<div class="row">
+				<div class="small-12 columns save-section">
+					<div id="terms-content" class="terms-content text-center">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="true" class="filled-in" required>
+						<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
+							{!! transtp('mentoring.create.terms1') !!}
+							{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} {!! transtp('mentoring.create.terms2') !!}
+						</label>
+					</div>
+				</div>
+			</div>
+
+		{!! Form::close() !!}
+	</script>
+
 	<script type="text/template" id="edit-mentor-level-development-form-tpl">
 
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-level-development') ) !!}
