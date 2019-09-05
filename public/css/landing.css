@@ -64144,7 +64144,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       height: 100%;
       overflow: hidden;
       position: relative; }
-    /* line 29, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+        /* line 23, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .wrap-img-banner {
+          background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/fondo_banner.svg);
+          background-position: bottom;
+          background-repeat: no-repeat; } }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
     #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content {
       display: table;
       position: absolute;
@@ -64152,28 +64158,29 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       left: 0;
       height: 100%;
       width: 100%; }
-      /* line 37, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+      /* line 42, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content > .row {
         height: 100%; }
-      /* line 41, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content {
+        background: rgba(12, 36, 56, 0.3);
         display: table-cell;
         vertical-align: middle; }
-        /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
           width: 360px;
           margin-bottom: 100px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
               width: 140px;
               margin-bottom: 20px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
               width: 240px;
               margin-bottom: 2.5rem; } }
-        /* line 60, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 66, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
           color: #EE3A43;
           font-size: 2.375rem;
@@ -64182,85 +64189,85 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-family: 'FuturaStd-Bold';
           margin-bottom: 70px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 60, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 66, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
               font-size: 0.9375rem;
               margin-bottom: 10px; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 60, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 66, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
               font-size: 1.875rem;
               line-height: 1.2;
               margin-bottom: 40px; } }
-        /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 86, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
           margin-bottom: 80px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 86, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
               margin-bottom: 10px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 86, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
               margin-bottom: 30px; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 86, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
               margin-bottom: 40px; } }
-        /* line 96, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 102, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
           width: 165px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 96, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 102, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 80px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 96, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 102, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 120px; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 96, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 102, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 130px; } }
-        /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
           color: #EE3A43;
           font-size: 1.5rem;
           line-height: 1.3;
           font-family: 'FuturaStd-Heavy';
           margin-bottom: 80px; }
-          /* line 119, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          /* line 125, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text > a {
             color: #EE3A43; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.0625rem; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.125rem; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.3125rem; } }
-          /* line 135, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          /* line 141, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text.step-link {
             text-decoration: underline; }
-        /* line 140, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 146, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
           background-color: #EE3A43;
           font-size: 1.875rem;
           font-family: 'FuturaStd-Bold'; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 140, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 146, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
               font-size: 1.3125rem; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 140, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 146, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
               font-size: 1.625rem; } }
-          /* line 153, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          /* line 159, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button:hover {
             color: #FFFFFF; }
 
@@ -73813,9 +73820,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 7, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
   #wrapper-land.wrapper-bolivar #bolivar-banner .slider-img {
     height: 100%;
-    width: auto;
-    min-height: 1080px;
-    min-width: 1920px;
+    width: 100%;
     left: 50%;
     top: 50%;
     position: absolute;
@@ -73826,34 +73831,42 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
       /* line 7, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
       #wrapper-land.wrapper-bolivar #bolivar-banner .slider-img {
-        opacity: 0.3; } }
-  /* line 23, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/fundacion-bolivar-banner_tablet.png);
+        background-size: 100%;
+        background-repeat: no-repeat; } }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em), only screen and (min-width: 90.0625em) and (max-width: 99999999em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+      #wrapper-land.wrapper-bolivar #bolivar-banner .slider-img {
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/fundacion-bolivar-banner.png);
+        background-size: 100%;
+        background-repeat: no-repeat; } }
+  /* line 28, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
   #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default {
     height: 100%;
     margin: 0; }
-    /* line 27, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
     #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-list {
       height: 100%; }
-      /* line 30, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
       #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-list .slick-track {
         height: 100%; }
-    /* line 35, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+    /* line 40, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
     #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .wrap-img-slider {
       height: 100%; }
-    /* line 39, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
     #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content {
       position: absolute;
       top: 60px;
       width: 100%;
       height: 100%; }
-      /* line 45, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+      /* line 50, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
       #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content > .rows {
         height: 100%;
         width: 100%; }
-      /* line 50, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+      /* line 55, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
       #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content {
         margin-top: 5rem; }
-        /* line 52, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+        /* line 57, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
         #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 {
           line-height: 1.8;
           font-family: 'Sansation Light';
@@ -73862,14 +73875,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           color: #69696B;
           letter-spacing: 1.1px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 52, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+            /* line 57, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
             #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 {
-              font-size: 1.4rem; } }
-          /* line 62, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+              font-size: 1rem; } }
+          /* line 67, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
           #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 > strong {
             font-family: 'Sansation bold';
             color: #515151; }
-        /* line 68, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+        /* line 73, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
         #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-title-1 {
           color: #E3531F;
           position: relative;
@@ -73878,12 +73891,12 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-size: 3.95rem;
           line-height: 1.2; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 68, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+            /* line 73, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
             #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-title-1 {
               font-size: 3rem;
               line-height: 1.1;
               margin-bottom: 0.875rem; } }
-        /* line 83, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+        /* line 88, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
         #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .signin-button {
           margin-top: 2rem;
           border: 0;
@@ -73896,13 +73909,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding: 1.125rem 5.3125rem;
           font-size: 1.2rem; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 83, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+            /* line 88, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
             #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .signin-button {
               font-size: 1.5rem; } }
-          /* line 97, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+          /* line 102, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
           #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .signin-button:hover {
             color: #FFFFFF; }
-        /* line 101, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+        /* line 106, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
         #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content span {
           font-family: 'Sansation Light';
           font-size: 0.8rem;
@@ -74068,77 +74081,71 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       text-align: center; }
       /* line 175, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel img {
-        margin-bottom: 3rem;
-        margin-bottom: 2rem;
         display: block;
         margin: auto; }
-      /* line 181, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 179, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel h5 {
+        margin-top: 1rem;
         font-family: sansation light;
         font-weight: 600;
         font-size: 0.9rem;
         color: #52BFBA; }
-      /* line 187, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 186, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row div.panel p {
         font-family: sansation light;
         font-weight: 600;
         font-size: 0.9125rem;
         opacity: 0.8; }
-    /* line 194, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
-    #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .row .contenedor1 {
-      padding-left: 4rem !important;
-      padding-right: 4rem !important;
-      padding-bottom: 4rem !important; }
-  /* line 200, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+  /* line 194, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-rows .content {
-    margin-top: 8.5rem;
-    margin-bottom: 10.5rem; }
-  /* line 205, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    margin-top: 4.5rem;
+    margin-bottom: 5.5rem; }
+  /* line 199, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content {
     padding-top: 5rem !important;
     padding-bottom: 5rem !important; }
-    /* line 211, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 205, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-description {
       font-family: 'Sansation light';
       font-style: italic;
       font-size: 1.25rem;
       line-height: 1.7; }
-    /* line 217, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 211, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-name {
       font-family: 'Sansation Bold';
       font-style: italic;
       font-size: 1.25rem;
       opacity: 0.6; }
-    /* line 223, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 217, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text–rol {
       font-family: 'Sansation Bold' !important;
       font-style: italic;
       font-size: 1rem;
       opacity: 0.6;
       line-height: 0; }
-    /* line 231, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 225, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about .about-tabs-content .row .tabs-content section .text-factory {
       font-family: 'Sansation light';
       font-style: italic;
       font-weight: 600;
       font-size: 1rem;
       opacity: 0.5; }
-  /* line 242, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+  /* line 236, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
   #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs {
     box-shadow: 0px 13px 19px -15px rgba(0, 0, 0, 0.3); }
-    /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+    /* line 238, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
     #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs {
       height: 200px;
       background: white; }
-      /* line 247, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 241, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs:focus {
         border-bottom: 3px solid #E3531F; }
-      /* line 250, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+      /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
       #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs > img {
         display: block;
         margin: auto; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 244, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
+        /* line 238, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
         #wrapper-land.wrapper-bolivar #main-land #bolivar-about ul.tabs .about-tabs {
           height: 168px; } }
 

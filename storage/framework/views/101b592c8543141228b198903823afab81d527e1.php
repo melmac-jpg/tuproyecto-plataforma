@@ -3,7 +3,7 @@
 		<!-- Contenido principal de la pagina, texto centrado -->
 		<div class="about-rows block-vpadding-bottom">
 			<div class="row">
-				<div class="mobile-12 tablet-10 large-6 columns large-offset-3 tablet-offset-1">
+				<div class="mobile-12 tablet-10 xlarge-8 columns xlarge-offset-2 tablet-offset-1">
 					<div class="about-text-box text-center">
 						<p>Brindamos herramientas prácticas aplicadas a la realidad de la empresa, <strong class="color-text">con el apoyo de consultores expertos</strong>  a través de talleres enfocados en:</p>
 					</div>
@@ -15,27 +15,27 @@
 			<!-- diseño para tamaños grandes -->
 			<div class="show-for-large-up">
 				<div class="row">
-					<div class="mobile-12 tablet-6 large-3 columns text-center contenedor1">
+					<div class="mobile-12 tablet-6 large-3 columns text-center">
 						<div class="about-text-box text-center">
 							<h3 class="title-small about-title">Estrategia</h3>
 							<p class="text-paragraph-normal about-text">Se realiza una revisión de la organización a nivel interno y externo con el fin de determinar las oportunidades para el crecimiento sostenible del negocio.</p>
 
 						</div>
 					</div>
-					<div class="mobile-12 tablet-6 large-3 columns text-center contenedor1">
+					<div class="mobile-12 tablet-6 large-3 columns text-center">
 						<div class="about-text-box text-center">
 							<h3 class="title-small about-title">Sostenibilidad</h3>
 							<p class="text-paragraph-normal about-text">Concientiza a los emprendedores del impacto ambiental y social que tienen sus negocios para llevar a cabo acciones que eliminen o mitiguen este impacto.</p>
 
 						</div>
 					</div>
-					<div class="mobile-12 tablet-6 large-3 columns text-center contenedor1">
+					<div class="mobile-12 tablet-6 large-3 columns text-center">
 						<div class="about-text-box text-center">
 							<h3 class="title-small about-title">Finanzas</h3>
 							<p class="text-paragraph-normal about-text">Desarrolla capacidades en los empresarios para tomar decisiones financieras más asertivas a un nivel gerencial. </p>
 						</div>
 					</div>
-					<div class="mobile-12 tablet-6 large-3 columns text-center contenedor1">
+					<div class="mobile-12 tablet-6 large-3 columns text-center">
 						<div class="about-text-box text-center">
 							<h3 class="title-small about-title">Alta Gerencia</h3>
 							<p class="text-paragraph-normal about-text">Se enfoca en las habilidades blandas que les permiten a los emprendedores administrar efectivamente las personas y los equipos de su organización. </p>

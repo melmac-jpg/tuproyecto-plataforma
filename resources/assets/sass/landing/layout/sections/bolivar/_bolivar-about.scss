@@ -173,12 +173,11 @@
           border-radius: 8px;
           text-align: center;
           img{
-            margin-bottom: rem-calc(48);
-            margin-bottom: rem-calc(32);
             display: block;
             margin: auto;
             }
           h5{
+            margin-top: rem-calc(16);
             font-family: sansation light;
             font-weight: 600;
             font-size: rem-calc(14.4);
@@ -191,15 +190,10 @@
             opacity: 0.8;
           }
         }
-        .contenedor1{
-          padding-left:rem-calc(64) !important;
-          padding-right:rem-calc(64) !important;
-          padding-bottom:rem-calc(64) !important;
-        }
       }
        .content{
-         margin-top: rem-calc(136);
-         margin-bottom: rem-calc(168);
+         margin-top: rem-calc(72);
+         margin-bottom: rem-calc(88);
        }
     }
     .about-tabs-content{
