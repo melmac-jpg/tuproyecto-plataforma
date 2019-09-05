@@ -220,7 +220,7 @@ class UserController extends Controller
 			$data = [];
 			$data['_template'] = 'emails.user.usercreate';
 			$data['_subject'] = 'Haz dado el primer paso hacia Emprende País.';
-			$data['_to'] = Input::get ('email');
+			$data['_to'] = $correo;
 			SendEmail::notification($data);
 
 			$response->success = true;

@@ -10,7 +10,7 @@ return [
 	],
 	'steps' => [		
 		'terms' => [
-			'text' => 'Acepto los <a href="https://www.fundacionbolivardavivienda.org/wp-content/themes/fundacionbolivar/pdf/politicas/Manual-de-Politicas-y-Procedimientos.pdf" target="_blank" class="sky-blue-text bold-text">Términos de Uso y Políticas de Privacidad</a>'
+			'text' => 'Aceptas nuestras <a href="https://www.fundacionbolivardavivienda.org/wp-content/themes/fundacionbolivar/pdf/politicas/Manual-de-Politicas-y-Procedimientos.pdf" target="_blank" class="sky-blue-text bold-text">políticas de tratamientos de datos personales.</a>'
 		]
 	]
 ];
