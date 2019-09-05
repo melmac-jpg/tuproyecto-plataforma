@@ -6,9 +6,7 @@
 
     .slider-img {
       height: 100%;
-      width: auto;
-      min-height: 1080px;
-      min-width: 1920px;
+      width: 100%;
       left: 50%;
       top: 50%;
       position: absolute;
@@ -16,7 +14,14 @@
       // margin-top: -540px;
       @include translate(-50%, -50%);
       @media #{$mobile-only}, #{$small-only},#{$tablet-only}, #{$medium-only} {
-        opacity:0.3;
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/fundacion-bolivar-banner_tablet.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
+      }
+      @media #{$large-only}, #{$xlarge-only},#{$xxlarge-only} {
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/fundacion-bolivar/fundacion-bolivar-banner.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
       }
     }
 
@@ -57,7 +62,7 @@
             color:#69696B;
             letter-spacing: 1.1px;
             @media #{$mobile-only}, #{$small-only} {
-              font-size: rem-calc(22.4);
+              font-size: rem-calc(16);
             }
             >strong{
               font-family: 'Sansation bold';
