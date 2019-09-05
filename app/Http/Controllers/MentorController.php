@@ -241,6 +241,23 @@ class MentorController extends Controller
                     $person->save();
                     $user->save();
 
+					// Get user institution
+					$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
+					// Terms and sales policies
+					$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+					if($terms instanceof TerminosCondiciones) {
+						$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+						if(!$acceptanceTerms instanceof AceptacionTerminos) {
+							$acceptanceTerms = new AceptacionTerminos();
+							$acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+							$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+							$acceptanceTerms->codigo_estado = Estado::getState('active');
+							$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+							$acceptanceTerms->save();
+						}
+					}
+
                     // Prepare response
                     $response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
                     $response->success = true;
