@@ -24,11 +24,6 @@
 				height: 100%;
 				overflow: hidden;
 				position: relative;
-        @media #{$large-only}, #{$xlarge-only} {
-          background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/fondo_banner.svg);
-          background-position: bottom;
-          background-repeat: no-repeat;
-        }
 			}
 
 			.banner-video-content {
@@ -42,9 +37,7 @@
 		    > .row {
 		    	height: 100%
 		    }
-
 				.banner-content {
-          background: rgba(12,36,56,0.3);
 					display: table-cell;
     			vertical-align: middle;
 
