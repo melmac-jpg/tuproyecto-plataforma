@@ -15,8 +15,7 @@ app || (app = {});
         template: _.template( ($('#profile-mentor-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
         events: {
-        	'submit #form-mentor-profile': 'onStore',
-            'click #change-image-mentor-profile': 'onChangeImage'
+        	'submit #form-mentor-profile': 'onStore'
         },
         parameters: {
            //

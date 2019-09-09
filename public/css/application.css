@@ -57131,7 +57131,7 @@ div.tagsinput {
     margin-right: 5px; }
   /* line 168, ../../resources/assets/sass/material/module/_tags.scss */
   .react-tagsinput .react-tagsinput-tag a::before, .react-tagsinput .react-tagsinput-tag .discussion-post-box .post-content-box .text-description-post a::before, .discussion-post-box .post-content-box .text-description-post .react-tagsinput .react-tagsinput-tag a::before, .react-tagsinput .react-tagsinput-tag .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a::before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .react-tagsinput .react-tagsinput-tag a::before {
-    content: " ×"; }
+    content: "×"; }
   /* line 173, ../../resources/assets/sass/material/module/_tags.scss */
   .react-tagsinput .autocomplete-content {
     display: block;
