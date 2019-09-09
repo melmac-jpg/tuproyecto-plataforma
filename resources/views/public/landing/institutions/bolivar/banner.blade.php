@@ -14,7 +14,7 @@
 							<H5 class="slick-title-1">Emprende País</H5>
 							<p class="slick-text-1">un programa de la <strong>Fundación Bolívar Davivienda</strong> que fortalece empresas con alto nivel de crecimiento, a través de la capacitación y el acompañamiento de expertos y altos ejecutivos del Grupo Bolívar.</p>
 							<a class="button xlarge signin-button" href="{{ URL::route('login') }}">Iniciar Sesion</a><br><br>
-							<span class=""><a href="{{ URL::route('register') }}">¿ No se ha registrado ?</a></span>
+							<span class=""><a href="{{ URL::route('register') }}">No se ha registrado ?</a></span>
                         </div>
 					</div>
 				</div>
