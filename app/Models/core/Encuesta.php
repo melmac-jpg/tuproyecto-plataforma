@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Custom\Compensar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -393,7 +394,7 @@ class Encuesta extends Model {
 			if(!$call instanceof Convocatoria) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
-			
+
 			$call->apply($user, $userSurvey);
 
 			// Send apply message
@@ -450,6 +451,12 @@ class Encuesta extends Model {
 		}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
 			// Terpel valid apply challenge
 			$valid = Terpel::validApplyChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+		} else if (in_array($this->codigo_encuesta, [Compensar::$challenge])) {
+			$valid = Compensar::validApplyChallenge($userSurvey, $request);
 			if(!$valid->success) {
 				$response->error = $valid->data;
 				return $response;

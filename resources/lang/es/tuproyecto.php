@@ -101,7 +101,8 @@ return [
                 'description' => 'En esta sección podrás subir imágenes y documentos que complementen la información de tu proyecto.'
             ],
 			'creator' => 'Creador',
-			'city' => 'Ciudad'
+			'city' => 'Ciudad',
+			'city_entrepreneurship' => 'Ciudad'
 		],
 
 		'company' => [
