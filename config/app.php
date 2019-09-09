@@ -171,7 +171,7 @@ return [
 		App\Providers\PasswordResetServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
         App\Providers\PdfServiceProvider::class,
-		Jenssegers\Mongodb\MongodbServiceProvider::class,
+		//Jenssegers\Mongodb\MongodbServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
@@ -238,7 +238,7 @@ return [
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class,
 		'PDF'       => Barryvdh\DomPDF\Facade::class,
 		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class,
-		'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class, 
+		'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class,
     	'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,
 	],
 ];
