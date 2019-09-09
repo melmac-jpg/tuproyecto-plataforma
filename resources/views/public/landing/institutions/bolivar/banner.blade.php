@@ -1,12 +1,8 @@
 <section id="bolivar-banner">
-
 	<figure class="slick-slider-default">
 		<div class="wrap-img-slider">
-
 			<div class="slider-img">
-
 			</div>
-
 			<div class="slick-slider-content xlarge-offset-1">
 				<div class="rows">
 					<div class="small-12 tablet-10 xlarge-5 columns">
@@ -19,8 +15,6 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
 	</figure>
-
 </section>

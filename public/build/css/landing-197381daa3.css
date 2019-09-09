@@ -73913,6 +73913,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-family: 'Sansation Light';
           font-size: 0.8rem;
           margin-left: 5rem; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+            /* line 105, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-banner.scss */
+            #wrapper-land.wrapper-bolivar #bolivar-banner .slick-slider-default .slick-slider-content .slider-content span {
+              margin-left: 6rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/bolivar/_bolivar-about.scss */
 #wrapper-land.wrapper-bolivar #main-land #bolivar-about {
