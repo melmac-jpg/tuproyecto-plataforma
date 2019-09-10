@@ -63,9 +63,13 @@ class UserController extends Controller
 	}
 
 	public function store(Request $request)
-	{
+	{		
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
-		$response = new \stdClass();
+		$response = new \stdClass();				
+
+		// $contrase = $this->my_decrypt(Input::get('password'), $key);
+		// $response->password = bcrypt($contrase);
+		// return response()->json($response);
 
 		$correo = "";
 		$nombre = "";
@@ -129,7 +133,7 @@ class UserController extends Controller
 		if(Input::has('identification'))
 			$nit = $this->my_decrypt(Input::get ('identification'), $key);
 		if(Input::has('password'))
-			$contrase = $this->my_decrypt(Input::get ('password'), $key);
+			$contrase = $this->my_decrypt(Input::get('password'), $key);
 		if(Input::has('ip'))
 			$ip = $this->my_decrypt(Input::get ('ip'), $key);
 
@@ -162,7 +166,8 @@ class UserController extends Controller
 				$nusuario->movil_usuario = $celular;
 			$nusuario->codigo_estado = 8;
 			$nusuario->codigo_ciudad = $codigo_ciudad;
-			$nusuario->password = Hash::make($contrase);
+			$nusuario->password = bcrypt($contrase);
+
 			if($empresa)
 				$nusuario->empresa = $empresa;
 			if($nit)
@@ -241,6 +246,7 @@ class UserController extends Controller
 					$nuevo_usuario->movil_usuario = $celular;
 				$nuevo_usuario->codigo_ciudad = $codigo_ciudad;
 				$nuevo_usuario->nombre_usuario = $nombre;
+				$nuevo_usuario->password = bcrypt($contrase);
 				$nuevo_usuario->save();
 
 				$nueva_persona = Persona::where('codigo_usuario',$codigo_usuario)->first();
