@@ -1756,7 +1756,7 @@ var app = app || {};
                         slidesToScroll: 1,
                         arrows: false,
                         autoplay: true,
-                        autoplaySpeed: 13500,
+                        autoplaySpeed: 4500,
                         responsive: [
                              {
                                breakpoint: 980,

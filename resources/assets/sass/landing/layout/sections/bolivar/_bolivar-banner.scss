@@ -62,7 +62,7 @@
             color:#69696B;
             letter-spacing: 1.1px;
             @media #{$mobile-only}, #{$small-only} {
-              font-size: rem-calc(16);
+              display:none;
             }
             >strong{
               font-family: 'Sansation bold';
@@ -79,9 +79,7 @@
             line-height: 1.2;
 
             @media #{$mobile-only}, #{$small-only} {
-              font-size: rem-calc(48);
-              line-height: 1.1;
-              margin-bottom: rem-calc(14);
+             display: none;
             }
           }
 
@@ -95,8 +93,9 @@
 
             padding: rem-calc(18 85);
             font-size: rem-calc(19.2);
-
             @media #{$mobile-only}, #{$small-only} {
+              margin-top: rem-calc(176);
+              margin-left: rem-calc(16);
               font-size: rem-calc(24);
             }
             &:hover {
@@ -106,7 +105,10 @@
           span{
             font-family: 'Sansation Light';
             font-size: rem-calc(12.8);
-            margin-left: rem-calc(48);
+            margin-left: rem-calc(80);
+            @media #{$mobile-only}, #{$small-only} {
+              margin-left: rem-calc(96);
+            }
           }
         }
       }
