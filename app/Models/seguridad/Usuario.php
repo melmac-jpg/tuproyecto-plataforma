@@ -473,9 +473,12 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$user->codigo_estado = Estado::getState('confirm');
 			$user->tipo_usuario = Usuario::typeUser('person');
 			// Validate unique nickname
-			if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
-				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
-				$user->nickname_usuario = $nickname_usuario;
+			// if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
+			// 	$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
+			// 	$user->nickname_usuario = $nickname_usuario;
+			// }
+			if(isset($data['cargo']) && !empty($data['cargo'])) {				
+				$user->cargo = $data['cargo'];
 			}
 			$user->save();
 

@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Input, URL, SendEmail, Hash, Crypt, Log;
 
-use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado;
+use App\Usuario, App\Ciudad, App\UsuarioInstitucion, App\Persona, App\UserOauth, App\TerminosCondiciones, App\AceptacionTerminos, App\RegistroSesion, App\Institucion, App\Estado, App\DatoEntidad, App\Entidad;
 
 class UserController extends Controller
 {
@@ -66,9 +66,17 @@ class UserController extends Controller
 	{		
 		$key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
 		$response = new \stdClass();				
+		
+		// $response->email = $this->my_decrypt(Input::get('email'), $key);
+		// $response->city = $this->my_decrypt(Input::get('city'), $key);
+		// $response->phone = $this->my_decrypt(Input::get('phone'), $key);
+		// $response->password = $this->my_decrypt(Input::get('password'), $key);
+		// $response->name = $this->my_decrypt(Input::get('name'), $key);
+		// $response->position = $this->my_decrypt(Input::get('position'), $key);
+		// $response->company = $this->my_decrypt(Input::get('company'), $key);
+		// $response->identification = $this->my_decrypt(Input::get('identification'), $key);
+		// $response->ip = $this->my_decrypt(Input::get('ip'), $key);
 
-		// $contrase = $this->my_decrypt(Input::get('password'), $key);
-		// $response->password = bcrypt($contrase);
 		// return response()->json($response);
 
 		$correo = "";
@@ -98,16 +106,17 @@ class UserController extends Controller
 			$nombre = $porciones[0];
 			$primer_apellido = $porciones[1];
 		}else if(count($porciones)==3){
-			$nombre = $porciones[0]." ".$porciones[1];
-			$primer_apellido = $porciones[2];
+			$nombre = $porciones[0];
+			$primer_apellido = $porciones[1];
+			$segundo_apellido = $porciones[2];
 		}else if(count($porciones)==4){
 			$nombre = $porciones[0]." ".$porciones[1];
 			$primer_apellido = $porciones[2];
 			$segundo_apellido = $porciones[3];
 		}else{
-			$nombre = $porciones[0]." ".$porciones[1];
-			$primer_apellido = $porciones[2];
-			$segundo_apellido = $porciones[3]." ".$porciones[4];
+			$nombre = $porciones[0]." ".$porciones[1]." ".$porciones[2];
+			$primer_apellido = $porciones[3];
+			$segundo_apellido = $porciones[4];
 		}
 
 		$fullname = $nombre." ".$primer_apellido." ".$segundo_apellido;
@@ -159,26 +168,52 @@ class UserController extends Controller
 		$usuario = Usuario::getUserMail($correo);
 		$correo_electronico_usuario = "";
 		if(!$usuario instanceof Usuario){
-			$nusuario = new Usuario;
-			$nusuario->nombre_usuario = $nombre;
-			$nusuario->correo_electronico = $correo;
+
+
+			$data_user = [];
+			$data_user['nombre_usuario'] = $nombre;
+			$data_user['correo_electronico'] = $correo;
 			if($celular!="")
-				$nusuario->movil_usuario = $celular;
-			$nusuario->codigo_estado = 8;
-			$nusuario->codigo_ciudad = $codigo_ciudad;
-			$nusuario->password = bcrypt($contrase);
-
-			if($empresa)
-				$nusuario->empresa = $empresa;
-			if($nit)
-				$nusuario->nit = $nit;
+				$data_user['movil_usuario'] = $celular;
+			$data_user['codigo_estado'] = 8;
+			$data_user['codigo_ciudad'] = $codigo_ciudad;
+			$data_user['password'] = $contrase;			
 			if($cargo)
-				$nusuario->cargo = $cargo;
+				$data_user['cargo'] = $cargo;
 
-			$nusuario->save();
+			if($primer_apellido!="")
+				$data_user['primer_apellido_persona'] = $primer_apellido;
+			if($segundo_apellido!="")
+				$data_user['segundo_apellido_persona'] = $segundo_apellido;
+			$nusuario = Usuario::store($data_user);
+			// $nusuario = new Usuario;
+			// $nusuario->nombre_usuario = $nombre;
+			// $nusuario->correo_electronico = $correo;
+			// if($celular!="")
+			// 	$nusuario->movil_usuario = $celular;
+			// $nusuario->codigo_estado = 8;
+			// $nusuario->codigo_ciudad = $codigo_ciudad;
+			// $nusuario->password = bcrypt($contrase);
+
+			// if($empresa)
+			// 	$nusuario->empresa = $empresa;
+			// if($nit)
+			// 	$nusuario->nit = $nit;
+			// if($cargo)
+			// 	$nusuario->cargo = $cargo;
+
+			// $nusuario->save();
 
 			$codigo_usuario = $nusuario->codigo_usuario;
 			$correo_electronico_usuario = $nusuario->correo_electronico;
+
+			$npersona = new Persona;
+			$npersona->codigo_usuario = $codigo_usuario;
+			if($primer_apellido!="")
+				$npersona->primer_apellido_persona = $primer_apellido;
+			if($segundo_apellido!="")
+				$npersona->segundo_apellido_persona = $segundo_apellido;
+			$npersona->save();
 
 			$nusuario_institucion = new UsuarioInstitucion;
 			$nusuario_institucion->codigo_usuario = $codigo_usuario;
@@ -189,14 +224,6 @@ class UserController extends Controller
 			$nusuario_institucion->save();
 
 			$codigo_usuario_institucion = $nusuario_institucion->codigo_usuario_institucion;
-
-			$npersona = new Persona;
-			$npersona->codigo_usuario = $codigo_usuario;
-			if($primer_apellido!="")
-				$npersona->primer_apellido_persona = $primer_apellido;
-			if($segundo_apellido!="")
-				$npersona->segundo_apellido_persona = $segundo_apellido;
-			$npersona->save();
 
 			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
 			if($terms instanceof TerminosCondiciones) {
@@ -305,27 +332,43 @@ class UserController extends Controller
 			}
 		}
 
-		// if($response->success == true){
-		// 	if($correo_electronico_usuario){
-		// 		$data = [];
-		// 		switch (RegistroSesion::getInstitution()) {
-		// 			case Institucion::getInstitution('redcoo'):
-		// 				$data['_template'] = 'emails.custom.redcoo.confirmmail';
-		// 				break;
+		if($empresa){
+			$newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
+			$nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
+			
+			$nusuario_entidad = new Usuario;
+			$nusuario_entidad->nombre_usuario = $empresa;		    		
+			$nusuario_entidad->nickname_usuario = $nickname_entidad;
+			$nusuario_entidad->codigo_ciudad = $codigo_ciudad;		
+			$nusuario_entidad->identificacion_usuario = $nit;
+			$nusuario_entidad->tipo_usuario = 2;
+			$nusuario_entidad->codigo_estado = 8;						
+			$nusuario_entidad->save();
 
-		// 			default:
-		// 				$data['_template'] = 'emails.user.confirmmail';
-		// 				$data['body'] = trans('app.confirm.mail.body');
-		// 				break;
-		// 		}
+			$codigo_usuario_entidad = $nusuario_entidad->codigo_usuario;						
 
-		// 		$data['_subject'] = trans('app.confirm.mail.subject');
-		// 		$data['_to'] = $correo_electronico_usuario;
-		// 		$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$correo_electronico_usuario])], false);
+			$nusuario_institucion_entidad = new UsuarioInstitucion;
+			$nusuario_institucion_entidad->codigo_usuario = $codigo_usuario_entidad;
+			$nusuario_institucion_entidad->codigo_institucion = 38;	    			
+			$nusuario_institucion_entidad->codigo_estado = 8;
+			$nusuario_institucion_entidad->save();
 
-		// 		// SendEmail::notification($data);
-		// 	}
-		// }
+			$codigo_usuario_institucion_entidad = $nusuario_institucion_entidad->codigo_usuario_institucion;
+			
+			$ndato_entidad = new DatoEntidad;
+			$ndato_entidad->codigo_usuario_institucion = $codigo_usuario_institucion_entidad;
+			$ndato_entidad->codigo_privacidad_contenido = 2;
+			$ndato_entidad->codigo_estado = 8;		    			
+			$ndato_entidad->save();
+					
+			$nentidad = new Entidad;
+			$nentidad->codigo_usuario = $codigo_usuario_entidad;
+			$nentidad->seg_codigo_usuario = $codigo_usuario;
+			$nentidad->codigo_clase_empre_insti = 2;			
+			$nentidad->save();
+
+			$codigo_prestador_servicio = $codigo_usuario_entidad;
+		}		
 
 		return response()->json($response);
 	}
