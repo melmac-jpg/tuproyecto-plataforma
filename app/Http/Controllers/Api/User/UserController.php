@@ -309,12 +309,12 @@ class UserController extends Controller
 		}
 
 		if($empresa){
-			// $newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
-			// $nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
+			$newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
+			$nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
 			
 			$nusuario_entidad = new Usuario;
 			$nusuario_entidad->nombre_usuario = $empresa;		    		
-			// $nusuario_entidad->nickname_usuario = $nickname_entidad;
+			$nusuario_entidad->nickname_usuario = $nickname_entidad;
 			$nusuario_entidad->codigo_ciudad = $codigo_ciudad;		
 			$nusuario_entidad->identificacion_usuario = $nit;
 			$nusuario_entidad->tipo_usuario = 2;
