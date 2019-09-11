@@ -358,13 +358,14 @@ class UserController extends Controller
 			$ndato_entidad = new DatoEntidad;
 			$ndato_entidad->codigo_usuario_institucion = $codigo_usuario_institucion_entidad;
 			$ndato_entidad->codigo_privacidad_contenido = 2;
+			$ndato_entidad->codigo_etapa_proyecto = 66;
 			$ndato_entidad->codigo_estado = 8;		    			
 			$ndato_entidad->save();
 					
 			$nentidad = new Entidad;
 			$nentidad->codigo_usuario = $codigo_usuario_entidad;
 			$nentidad->seg_codigo_usuario = $codigo_usuario;
-			$nentidad->codigo_clase_empre_insti = 2;			
+			$nentidad->codigo_clase_empre_insti = 35;			
 			$nentidad->save();
 
 			$codigo_prestador_servicio = $codigo_usuario_entidad;
