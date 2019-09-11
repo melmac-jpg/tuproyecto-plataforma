@@ -333,42 +333,42 @@ class UserController extends Controller
 		}
 
 		if($empresa){
-			// $newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
-			// $nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
+			$newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
+			$nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
 			
-			// $nusuario_entidad = new Usuario;
-			// $nusuario_entidad->nombre_usuario = $empresa;		    		
-			// $nusuario_entidad->nickname_usuario = $nickname_entidad;
-			// $nusuario_entidad->codigo_ciudad = $codigo_ciudad;		
-			// $nusuario_entidad->identificacion_usuario = $nit;
-			// $nusuario_entidad->tipo_usuario = 2;
-			// $nusuario_entidad->codigo_estado = 8;						
-			// $nusuario_entidad->save();
+			$nusuario_entidad = new Usuario;
+			$nusuario_entidad->nombre_usuario = $empresa;		    		
+			$nusuario_entidad->nickname_usuario = $nickname_entidad;
+			$nusuario_entidad->codigo_ciudad = $codigo_ciudad;		
+			$nusuario_entidad->identificacion_usuario = $nit;
+			$nusuario_entidad->tipo_usuario = 2;
+			$nusuario_entidad->codigo_estado = 8;						
+			$nusuario_entidad->save();
 
-			// $codigo_usuario_entidad = $nusuario_entidad->codigo_usuario;						
+			$codigo_usuario_entidad = $nusuario_entidad->codigo_usuario;						
 
-			// $nusuario_institucion_entidad = new UsuarioInstitucion;
-			// $nusuario_institucion_entidad->codigo_usuario = $codigo_usuario_entidad;
-			// $nusuario_institucion_entidad->codigo_institucion = 38;	    			
-			// $nusuario_institucion_entidad->codigo_estado = 8;
-			// $nusuario_institucion_entidad->save();
+			$nusuario_institucion_entidad = new UsuarioInstitucion;
+			$nusuario_institucion_entidad->codigo_usuario = $codigo_usuario_entidad;
+			$nusuario_institucion_entidad->codigo_institucion = 38;	    			
+			$nusuario_institucion_entidad->codigo_estado = 8;
+			$nusuario_institucion_entidad->save();
 
-			// $codigo_usuario_institucion_entidad = $nusuario_institucion_entidad->codigo_usuario_institucion;
+			$codigo_usuario_institucion_entidad = $nusuario_institucion_entidad->codigo_usuario_institucion;
 			
-			// $ndato_entidad = new DatoEntidad;
-			// $ndato_entidad->codigo_usuario_institucion = $codigo_usuario_institucion_entidad;
-			// $ndato_entidad->codigo_privacidad_contenido = 2;
-			// $ndato_entidad->codigo_etapa_proyecto = 66;
-			// $ndato_entidad->codigo_estado = 8;		    			
-			// $ndato_entidad->save();
+			$ndato_entidad = new DatoEntidad;
+			$ndato_entidad->codigo_usuario_institucion = $codigo_usuario_institucion_entidad;
+			$ndato_entidad->codigo_privacidad_contenido = 2;
+			$ndato_entidad->codigo_etapa_proyecto = 66;
+			$ndato_entidad->codigo_estado = 8;		    			
+			$ndato_entidad->save();
 					
-			// $nentidad = new Entidad;
-			// $nentidad->codigo_usuario = $codigo_usuario_entidad;
-			// $nentidad->seg_codigo_usuario = $codigo_usuario;
-			// $nentidad->codigo_clase_empre_insti = 35;			
-			// $nentidad->save();
+			$nentidad = new Entidad;
+			$nentidad->codigo_usuario = $codigo_usuario_entidad;
+			$nentidad->seg_codigo_usuario = $codigo_usuario;
+			$nentidad->codigo_clase_empre_insti = 35;			
+			$nentidad->save();
 
-			// $codigo_prestador_servicio = $codigo_usuario_entidad;
+			$codigo_prestador_servicio = $codigo_usuario_entidad;
 		}		
 
 		return response()->json($response);
