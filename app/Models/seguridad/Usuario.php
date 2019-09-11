@@ -473,48 +473,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$user->codigo_estado = Estado::getState('confirm');
 			$user->tipo_usuario = Usuario::typeUser('person');
 			// Validate unique nickname
-			if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
-				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
-				$user->nickname_usuario = $nickname_usuario;
-			}
-			
-			$user->save();
-
-			// Basic person validate
-			$person = new Persona;
-			if (!$person->isValid($data)) {
-				throw new \Exception($person->errors);
-			}
-			// Person
-			$person->fill($data);
-			$person->codigo_usuario = $user->codigo_usuario;
-			$person->save();
-
-			// User institution
-            UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-
-			// Return
-			return $user;
-		}catch(\Exception $e){
-			throw new \Exception($e->getMessage());
-		}
-	}
-
-	public static function storeApi($data)
-	{
-		try
-		{
-			$user = new Usuario;
-			// Basic data validate
-			if (!$user->isValid($data)) {
-				throw new \Exception($user->errors);
-			}
-
-			// User
-			$user->fill($data);
-			$user->codigo_estado = Estado::getState('confirm');
-			$user->tipo_usuario = Usuario::typeUser('person');
-			
+			// if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
+			// 	$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
+			// 	$user->nickname_usuario = $nickname_usuario;
+			// }
 			if(isset($data['cargo']) && !empty($data['cargo'])) {				
 				$user->cargo = $data['cargo'];
 			}
@@ -529,7 +491,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$person->fill($data);
 			$person->codigo_usuario = $user->codigo_usuario;
 			$person->save();
-			
+
+			// User institution
+            // UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
 			// Return
 			return $user;
 		}catch(\Exception $e){
