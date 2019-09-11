@@ -185,35 +185,11 @@ class UserController extends Controller
 				$data_user['primer_apellido_persona'] = $primer_apellido;
 			if($segundo_apellido!="")
 				$data_user['segundo_apellido_persona'] = $segundo_apellido;
-			$nusuario = Usuario::store($data_user);
-			// $nusuario = new Usuario;
-			// $nusuario->nombre_usuario = $nombre;
-			// $nusuario->correo_electronico = $correo;
-			// if($celular!="")
-			// 	$nusuario->movil_usuario = $celular;
-			// $nusuario->codigo_estado = 8;
-			// $nusuario->codigo_ciudad = $codigo_ciudad;
-			// $nusuario->password = bcrypt($contrase);
-
-			// if($empresa)
-			// 	$nusuario->empresa = $empresa;
-			// if($nit)
-			// 	$nusuario->nit = $nit;
-			// if($cargo)
-			// 	$nusuario->cargo = $cargo;
-
-			// $nusuario->save();
+			
+			$nusuario = Usuario::storeApi($data_user);			
 
 			$codigo_usuario = $nusuario->codigo_usuario;
-			$correo_electronico_usuario = $nusuario->correo_electronico;
-
-			// $npersona = new Persona;
-			// $npersona->codigo_usuario = $codigo_usuario;
-			// if($primer_apellido!="")
-			// 	$npersona->primer_apellido_persona = $primer_apellido;
-			// if($segundo_apellido!="")
-			// 	$npersona->segundo_apellido_persona = $segundo_apellido;
-			// $npersona->save();
+			$correo_electronico_usuario = $nusuario->correo_electronico;			
 
 			$nusuario_institucion = new UsuarioInstitucion;
 			$nusuario_institucion->codigo_usuario = $codigo_usuario;
