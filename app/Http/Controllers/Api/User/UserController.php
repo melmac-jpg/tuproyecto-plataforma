@@ -186,7 +186,7 @@ class UserController extends Controller
 			if($segundo_apellido!="")
 				$data_user['segundo_apellido_persona'] = $segundo_apellido;
 			
-			$nusuario = Usuario::store($data_user);			
+			$nusuario = Usuario::storeApi($data_user);			
 
 			$codigo_usuario = $nusuario->codigo_usuario;
 			$correo_electronico_usuario = $nusuario->correo_electronico;			
@@ -309,12 +309,12 @@ class UserController extends Controller
 		}
 
 		if($empresa){
-			$newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
-			$nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
+			// $newnickname_entidad = substr($this->unwantedCharacters($empresa), 0, 16);
+			// $nickname_entidad = $this->validateUserNickname(str_replace(" ", "", $newnickname_entidad));
 			
 			$nusuario_entidad = new Usuario;
 			$nusuario_entidad->nombre_usuario = $empresa;		    		
-			$nusuario_entidad->nickname_usuario = $nickname_entidad;
+			// $nusuario_entidad->nickname_usuario = $nickname_entidad;
 			$nusuario_entidad->codigo_ciudad = $codigo_ciudad;		
 			$nusuario_entidad->identificacion_usuario = $nit;
 			$nusuario_entidad->tipo_usuario = 2;
