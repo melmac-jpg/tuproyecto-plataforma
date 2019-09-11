@@ -186,7 +186,7 @@ class UserController extends Controller
 			if($segundo_apellido!="")
 				$data_user['segundo_apellido_persona'] = $segundo_apellido;
 			
-			$nusuario = Usuario::storeApi($data_user);			
+			$nusuario = Usuario::store($data_user);			
 
 			$codigo_usuario = $nusuario->codigo_usuario;
 			$correo_electronico_usuario = $nusuario->correo_electronico;			
