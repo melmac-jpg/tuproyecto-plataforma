@@ -2110,6 +2110,28 @@
 				</td>
 			<% } %>
 		</script>
+         {{-- Render tempalte item agreement fixed activity --}}
+		<script type="text/template" id="item-agreement-fixed-activity-tpl">
+			<td><%- desc_actividad_acuerdo %></td>
+			<td>
+				<% if(resp_comprador_actividad === true) { %>
+					<i class="mdi mdi-briefcase mdi-24 gray-light vcenter"></i> Empresario
+				<% }else if(resp_proveedor_actividad === true) { %>
+					<i class="mdi mdi-truck mdi-24 gray-light vcenter"></i> Proveedor
+				<% } %>
+			</td>
+            <% if((tab.toLowerCase() == 'ventas') ) { %>
+			<td><input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_acuerdo" value="<%- fecha_inicial_actividad_acuerdo %>" required pattern="date" class="datepk" data-abide-ignore></td>
+			<td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo" value="<%- fecha_final_actividad_acuerdo %>" required pattern="date" class="datepk" data-abide-ignore></td>
+			<% } else {%>
+            <td><%- window.moment(fecha_inicial_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
+			<td><%- window.moment(fecha_final_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
+            <% } %>
+            <td><%- sesiones_presencial %></td>
+			<td><%- sesiones_presencial_horas %></td>
+			<td><%- sesiones_virtual %></td>
+			<td><%- sesiones_virtual_horas %></td>
+		</script>
 		<script type="text/template" id="item-agreement-sale-adviser-tpl">
 			<td><%- nombre_usuario_acuerdo %></td>
 			<td><%- cargo_usuario_acuerdo %></td>

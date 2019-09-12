@@ -23875,8 +23875,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 
-			console.log(attributes);
-
+		
             this.$el.html( this.templateTop() );
             this.$el.append( this.template(attributes) );
 			// Initialize attributes
@@ -44443,9 +44442,21 @@ app || (app = {});
             this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
             this.discussionList = new app.DiscussionList();
             this.discussionParticipantsList = new app.DiscussionParticipantsList();
+
             this.activitiesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_acuerdo' })
             }) );
+
+             this.fixedActivitiesList = new ( Backbone.Collection.extend({
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_producto' })
+            }) );
+
+            this.fixedActivitiesArray = [{codigo_actividad_producto:1,desc_actividad_acuerdo:'lorem1', sesiones_presencial:1, sesiones_virtual:2, resp_actividad_acuerdo:'resp_proveedor_actividad', resp_proveedor_actividad:
+             true,fecha_inicial_actividad_acuerdo:null, 'fecha_final_actividad_acuerdo':null, 'sesiones_presencial_horas':1, 'sesiones_virtual_horas':1}];
+
+       
+         
+                   
             this.advisorsList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_grupo_usuario' })
             }) );
@@ -44482,6 +44493,7 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.modelSale, 'change:codigo_compra', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
+            this.listenTo( this.fixedActivitiesList, 'add', this.addOneFixedActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
@@ -44495,6 +44507,8 @@ app || (app = {});
 			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ){
                 this.modelSale.fetch();
             }
+
+            this.render();
         },
 
         /**
@@ -44516,6 +44530,7 @@ app || (app = {});
         	this.$wrapperWorkteam = this.$('#sale-agreement-workteam');
         	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
         	this.$wrapperParticipants = this.$('#participant-discussion');
+       
 
         	// fill carts of sale agreement
         	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') ){
@@ -44551,6 +44566,27 @@ app || (app = {});
 	            });
         	}
 
+        
+             console.log('sale',attributes['sale']['acuerdo_compra']);   
+            if((this.parameters.tab.toLowerCase() == 'ventas') && !attributes['sale']['acuerdo_compra'])
+            {
+                this.fixedActivitiesList.add(this.fixedActivitiesArray);
+
+                this.fixedActivitiesList.each(function(activity) {
+                console.log('each', activity);
+               var view = new app.SaleAgreementCarView({
+				model: activity,
+				parameters: _.extend({
+					template: 'templateFixedActivity'
+				}, this.parameters)
+			});
+
+			this.$wrapperActivities.append( view.render().el ); 
+                }, this)
+            }
+           
+            
+
         	return this;
         },
 
@@ -44570,7 +44606,6 @@ app || (app = {});
         	this.advisorsList.reset({silent:true});
         	this.deliverablesList.reset({silent:true});
 			this.workteamList.reset({silent:true});
-
         	this.activitiesList.set( this.model.get('actividad_acuerdo') );
         	this.advisorsList.set( this.model.get('asesor_acuerdo') );
         	this.deliverablesList.set( this.model.get('entregable_acuerdo') );
@@ -44703,9 +44738,30 @@ app || (app = {});
 			});
 
 			this.$wrapperActivities.append( view.render().el );
+           
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_activities"]') );
+		},
+
+
+        /**
+		* add one activity
+		* @param Object activity model
+		*/
+		addOneFixedActivity: function (activity) {
+
+            console.log('addOneFixedActivity',activity);
+
+			var view = new app.SaleAgreementCarView({
+				model: activity,
+				parameters: _.extend({
+					template: 'templateFixedActivity'
+				}, this.parameters)
+			});
+
+			this.$wrapperActivities.append( view.render().el );
+           
 		},
 
 		/**
@@ -44748,6 +44804,8 @@ app || (app = {});
 
                 // add responsible
                 newData[data['resp_actividad_acuerdo']] = true;
+
+            
 
                 // validate fieldset inputs
                 if( this.validateFields('[name="fields_agreement_activities"]') )
@@ -45029,7 +45087,8 @@ app || (app = {});
 	app.SaleAgreementCarView = Backbone.View.extend({
 
 		tagName: 'tr',
-		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
+		templateActivity: _.template( ($('#item-agreement-fixed-activity-tpl').html() || '') ),
+        templateFixedActivity: _.template( ($('#item-agreement-fixed-activity-tpl').html() || '') ),
 		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
 		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
 		templateWorkteam: _.template( ($('#item-agreement-sale-workteam-tpl').html() || '') ),

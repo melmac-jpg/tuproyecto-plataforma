@@ -12,7 +12,8 @@ app || (app = {});
 	app.SaleAgreementCarView = Backbone.View.extend({
 
 		tagName: 'tr',
-		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
+		templateActivity: _.template( ($('#item-agreement-fixed-activity-tpl').html() || '') ),
+        templateFixedActivity: _.template( ($('#item-agreement-fixed-activity-tpl').html() || '') ),
 		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
 		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
 		templateWorkteam: _.template( ($('#item-agreement-sale-workteam-tpl').html() || '') ),
