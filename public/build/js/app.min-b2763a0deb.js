@@ -15965,7 +15965,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
 
 			this.$el.html( this.template(attributes) );
@@ -16300,7 +16299,6 @@ app || (app = {});
 		* render info asisstance
 		*/
 		renderInfoAsisstance: function (model, value, opts) {
-
 			this.$('#mentor-asisstance-container .content-assistance-mentoring').removeClass('editing').html( this.templateAsisstance(this.model.toJSON()) );
 			this.ready();
 		},

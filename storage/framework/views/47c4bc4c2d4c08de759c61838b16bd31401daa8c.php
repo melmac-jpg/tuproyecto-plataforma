@@ -545,8 +545,8 @@
             <div class="banner-section">
                 <figure class="header-section text-center">
                     <i class="mdi mdi-bullhorn circle-outline mdi-24 icon-btn"></i>
-                    <h2>Programas</h2>
-                    <p>Encuentra tus programas aquí.</p>
+                    <h2><?php echo e(transtp('programs.title')); ?></h2>
+                    <p><?php echo e(transtp('programs.subheader')); ?></p>
                 </figure>
             </div>
 			<div class="row">

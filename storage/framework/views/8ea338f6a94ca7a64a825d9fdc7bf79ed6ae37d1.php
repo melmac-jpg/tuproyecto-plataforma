@@ -23,7 +23,7 @@
 
 	
 	<script type="text/template" id="info-assistance-mentor-tpl">
-		<div class="text-dmd gray-dark-text text-assistance-mentoring mentoring-top-info-item"><%= forma_ayuda_mentoria %><%= !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
+		<div class="text-dmd gray-dark-text text-assistance-mentoring mentoring-top-info-item"><%= forma_ayuda_mentoria ? typeof forma_ayuda_mentoria === 'string' ? forma_ayuda_mentoria : !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' : ''%></div>
 	</script>
 
 	
@@ -50,7 +50,7 @@
 	</script>
 
 	<script type="text/template" id="info-experience-mentor-tpl">
-		<div class="text-dmd gray-dark-text text-experience-mentor mentor-top-info-item"><%= experiencia_usuario %><%= !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
+		<div class="text-dmd gray-dark-text text-experience-mentor mentor-top-info-item"><%= experiencia_usuario ? typeof experiencia_usuario === 'string' ? experiencia_usuario : !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' : '' %></div>
 	</script>
 
 	<script type="text/template" id="edit-mentor-expertise-form-tpl">
