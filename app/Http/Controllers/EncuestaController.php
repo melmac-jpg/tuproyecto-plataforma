@@ -159,7 +159,6 @@ class EncuestaController extends Controller
 	public function update(Request $request, $id)
 	{
 		if ($request->ajax()) {
-
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {

@@ -4,8 +4,11 @@ namespace Custom;
 
 use App\ConvocatoriaEtapa;
 use App\Estado;
+use App\EtapaMentoria;
+use App\EtapaProyecto;
 use App\VerPregEncuesta;
 use GuzzleHttp\Client, JpGraph\JpGraph, RadarGraph, RadarPlot;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use stdClass;
 use TuProyecto;
@@ -15,8 +18,9 @@ use SendEmail;
 use App\Usuario, App\Encuesta, App\RespuestaEncuesta, App\OpcionPreguntaEncuesta, App\PreguntaEncuesta, App\Persona, App\UsuarioEncuesta;
 
 class Dinamiza
-{	
+{
 	public static $challenge = 87;
+	public static $mentor_provider = 111;
 	public static $diagnostic = 107;
 	public static $diagnostic_call = 232;
 	public static $diagnostic_group_excluded = 260;
@@ -51,7 +55,7 @@ class Dinamiza
         // codigo_sector_trabajo 2688
 
 		// Info
-        
+
         $persona = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
         if($persona instanceof Persona){
             foreach ($answers as $answer)
@@ -59,10 +63,10 @@ class Dinamiza
                 $pregunta = $answer->codigo_pregunta_encuesta;
                 $opcion = $answer->codigo_opcion_encuesta;
                 $equivalencia = $answer->equivalente_tabla;
-                if($pregunta == 2684 && $opcion == 3610){                                        
+                if($pregunta == 2684 && $opcion == 3610){
                     $persona->jefe_hogar = true;
                 }
-                if($pregunta == 2693 && $opcion == 3688){                                        
+                if($pregunta == 2693 && $opcion == 3688){
                     $persona->discapacidad = true;
                 }
                 if($pregunta == 2681 && $equivalencia != ""){
@@ -90,8 +94,8 @@ class Dinamiza
                     $persona->codigo_sector_trabajo = $equivalencia;
                 }
                 $persona->save();
-            }            
-        }		
+            }
+        }
 	}
 
 	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call) {
@@ -563,5 +567,50 @@ class Dinamiza
 		$query->groupBy('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta');
 		$result =$query->get();
 		return $result;
+	}
+
+	public static function addValuesOfMentorProvider($user, Request $request) {
+		$userUp = Usuario::find($user->codigo_usuario);
+		$userUp->experiencia_usuario = $request->pregunta_3686;
+		$userUp->linkedin_usuario = $request->pregunta_3689;
+		$userUp->save();
+
+		$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+		$person->forma_ayuda_mentoria = $request->pregunta_3705;
+		$person->save();
+
+		// Option Survey
+		$option_survey = OpcionPreguntaEncuesta::query();
+		$option_survey->select('codigo_opcion_encuesta', 'codigo_pregunta_encuesta');
+		$option_survey->where('codigo_pregunta_encuesta', '=', 3706);
+		$data_options = $option_survey->get();
+
+		foreach ($data_options as $option) {
+			if ($request->has('pregunta_3706_opcion_'.$option->codigo_opcion_encuesta)) {
+				switch ($option->codigo_opcion_encuesta) {
+					case 5599:
+						$stage = 57;
+					break;
+					case 5600:
+						$stage = 56;
+					break;
+					case 5601:
+						$stage = 58;
+					break;
+					case 5602:
+						$stage = 67;
+					break;
+				}
+
+				$stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $stage)->first();
+				if(!$stageMentorinUser instanceof EtapaMentoria){
+					$stageMentoring = new EtapaMentoria();
+					$stageMentoring->codigo_usuario = $user->codigo_usuario;
+					$stageMentoring->codigo_etapa_proyecto = $stage;
+					$stageMentoring->codigo_estado = Estado::getState('active');
+					$stageMentoring->save();
+				}
+			}
+		}
 	}
 }
