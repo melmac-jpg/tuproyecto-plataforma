@@ -51,7 +51,7 @@ return [
 		'discussions' => 'Discusiones',
 		'description' => 'Descripción',
 		'descriptionprogram' => 'Descripción de la convocatoria',
-		'terms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
+		'mterms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
 		'terms' => 'Términos',
 		'termsprogram' => 'Términos de la convocatoria',
 		'attached' => 'Anexos',
