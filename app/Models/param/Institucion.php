@@ -64,6 +64,8 @@ class Institucion extends Model {
 			return 'copo';
 		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
 			return 'compensar';
+		}elseif (strpos(Request::getHost(), 'cenisoft') !== false) {
+			return 'cenisoft';
 		}
 		return 'tuproyecto';
 	}
