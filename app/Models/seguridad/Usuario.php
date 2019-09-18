@@ -477,7 +477,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
 				$user->nickname_usuario = $nickname_usuario;
 			}
-			
+
 			$user->save();
 
 			// Basic person validate
@@ -514,8 +514,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
 			$user->tipo_usuario = Usuario::typeUser('person');
-			
-			if(isset($data['cargo']) && !empty($data['cargo'])) {				
+
+			if(isset($data['cargo']) && !empty($data['cargo'])) {
 				$user->cargo = $data['cargo'];
 			}
 			$user->save();

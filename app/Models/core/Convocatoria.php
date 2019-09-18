@@ -256,6 +256,7 @@ class Convocatoria extends Model {
 		$object->url_encuesta = $call->url_encuesta;
 		$object->categorias = $call->categorias ? $call->categorias : null;
 		$object->etapas = $call->etapas ? $call->etapas : null;
+		$object->texto_boton = $call->texto_boton;
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
