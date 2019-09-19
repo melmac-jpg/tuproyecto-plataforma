@@ -3,8 +3,25 @@
 %course-detail {
 	.top-detail-course {
     @include margin-top-module-menu;
-
-
+    .row{
+      .row{
+        .medium-6{
+          padding-left: rem-calc(22);
+          padding-right: rem-calc(22);
+          > h2{
+            font-size: rem-calc(32);
+            margin-bottom: 0 !important;
+            line-height: 1;
+            font-weight: bold !important;
+          }
+          .row{
+            .large-3{
+              padding-top: rem-calc(16);
+            }
+          }
+        }
+      }
+    }
 		.det-course-img-wrapper {
       @include border-radius(8px);
       overflow: hidden;
@@ -62,7 +79,17 @@
 
 		.wrapper-themes-course {
 			padding: 0px;
-
+      > button{
+        text-transform:lowercase;
+        background-color: transparent;
+        color: #d80053;
+        border-color: #d80053;
+        &:hover{
+          background-color: #d80053;
+          border-color: #d80053;
+          color: #ffffff;
+        }
+      }
 			> h6 {
 				@include margin-item-bottom;
 			}
@@ -77,12 +104,11 @@
 			height: auto;
 			max-height: rem-calc(475);
 		}
-
 		// course themes list
 		ul.themes-course-detail {
 			margin: 0px;
-
 			> li {
+        padding:1rem;
 				&.active {
 					// border-bottom: 1px solid $hr-border-color;
 
@@ -90,7 +116,19 @@
 						color: $black;
 						font-weight: bold;
 					}
+          > div.content-theme{
+            >p{
+              margin-bottom: 0 !important;
+            }
+          }
 				}
+        &:nth-of-type(odd) {
+         background-color: #F7F7F7 ;
+        }
+        &:last-child{
+          margin-bottom: rem-calc(80);
+        }
+
 
 				ul.attached-list-theme {
 					> li {

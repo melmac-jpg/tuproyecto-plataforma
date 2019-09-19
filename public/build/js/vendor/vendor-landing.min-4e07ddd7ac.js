@@ -18037,6 +18037,7 @@ if ($) {
     $('.collapsible').collapsible();
   });
 }( jQuery ));
+
 /*
  * Foundation Responsive Library
  * http://foundation.zurb.com

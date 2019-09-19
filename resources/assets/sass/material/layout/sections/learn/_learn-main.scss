@@ -46,27 +46,26 @@
 			bottom: rem-calc(15);
 		}
 	}
-
 	ul.browse-list-learn {
 		> li {
-			margin-bottom: rem-calc(20);
+			padding-top: rem-calc(20) !important;
+			padding-bottom: rem-calc(20) !important;
 		}
 
 		.mask-thumb {
+      border-radius: 9px;
 			position: relative;
 			display: block;
 			width: 100%;
 			overflow: hidden;
-			@include border-radius($global-radius);
 			height: 70px;
 
 			@media #{$tablet-up} {
 				height: 136px;
 			}
-
 			> img {
 				position: absolute;
-				width: auto;
+				width: 100%;
 				max-width: none;
 				height: 100%;
 				top: 0px;
@@ -97,4 +96,7 @@
 			}
 		}
 	}
+  #principal-curso{
+      margin-top: rem-calc(48);
+  }
 }
