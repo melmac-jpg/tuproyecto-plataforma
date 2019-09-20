@@ -83,12 +83,12 @@
 					<h4 class="thin-header sky-blue-text">Fechas</h4>
 					<div class="row">
 						<div class="mobile-6 columns input-field">
-							<input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_acuerdo" value="" required pattern="date" class="datepk" data-abide-ignore>
-							<label for="fecha_inicial_actividad_acuerdo">Fecha inicio</label>
+							<input type="text" name="fecha_inicial_actividad_acuerdo_nuevo" id="fecha_inicial_actividad_acuerdo_nuevo" value="" required pattern="date" class="datepk" data-abide-ignore>
+							<label for="fecha_inicial_actividad_acuerdo_nuevo">Fecha inicio</label>
 						</div>
 						<div class="mobile-6 columns input-field">
-							<input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo" value="" required pattern="date" class="datepk" data-abide-ignore>
-							<label for="fecha_final_actividad_acuerdo">Fecha fin</label>
+							<input type="text" name="fecha_final_actividad_acuerdo_nuevo" id="fecha_final_actividad_acuerdo_nuevo" value="" required pattern="date" class="datepk" data-abide-ignore>
+							<label for="fecha_final_actividad_acuerdo_nuevo">Fecha fin</label>
 						</div>
 					</div>
 				</div>
@@ -101,6 +101,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
+              
 					<table id="sale-agreement-activities" class="strip-separate align-top responsive-table">
 						<thead>
 							<tr>
