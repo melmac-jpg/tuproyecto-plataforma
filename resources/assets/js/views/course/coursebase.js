@@ -14,7 +14,8 @@ app || (app = {});
 		el: '#course-content',
 		template: _.template( ($('#course-main-tpl').html() || '') ),
 		events: {
-			//
+            'click #checkbox1': 'clickFilter1',
+            'click #checkbox2': 'clickFilter2'
 		},
 		parameters: {
 			type: 'default',
@@ -96,7 +97,7 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				$(document).foundation('tab', 'reflow');
+				$(document).foundation('tab', 'reflow'); 
 			}
 		},
 
@@ -273,7 +274,27 @@ app || (app = {});
 			this.courseListView = new app.CourseBrowseListView( params );
 			this.courseListView.render();
 			this.courseListView.trigger('getdata');
-		}
+		},
+        clickFilter1: function(){
+            var mensaje = " la funcion se ejecuto y valor del check es: ";
+            var check1 = $("#checkbox1").prop("checked");
+            if(check1){
+                mensaje = mensaje+check1;
+            }else{
+                mensaje = mensaje+check1;
+            }
+            alert(mensaje);
+        },
+        clickFilter2: function(){
+            var mensaje = " la funcion se ejecuto y valor del check es: ";
+            var check1 = $("#checkbox2").prop("checked");
+            if(check1){
+                mensaje = mensaje+check1;
+            }else{
+                mensaje = mensaje+check1;
+            }
+            alert(mensaje);
+        }
 
 	});
 

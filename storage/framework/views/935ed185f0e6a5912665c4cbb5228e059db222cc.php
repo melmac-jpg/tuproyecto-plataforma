@@ -267,15 +267,14 @@
 								<% } %>
 
 								<div class="large-12 columns show-for-medium-up">
-									<strong>Descripcion</strong><br><br>
-									Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias beatae consectetur deleniti doloremque excepturi facere inventore labore libero mollitia non odit optio placeat quaerat quidem tempora veniam voluptas voluptate, voluptates.
+									<strong>Descripción</strong><br><br>
+									<p><%- descripcion_curso %></p>
 								</div>
 							</div>
 						</div>
 						<div class="medium-6 columns">
 							<h2 class="title-course-main bold-header"><%- nombre_curso %></h2>
-							<p class="block-text-medium container-more wrap-about-course"><%- descripcion_curso %></p>
-							<strong>Emprendimiento</strong>
+							<strong><%- nombre_categoria_curso%></strong>
 							<hr>
 							<% if(curso_gratis) { %><span class="course-price dark-text">Gratis</span><% } %>
 
@@ -311,8 +310,7 @@
 							<% } %>
 							<div class="content-datail-course">
 								<div class="wrapper-themes-course">
-									<button class="button sky-blue radius xmedium" href="#"><i class="mdi mdi-school"></i>&nbsp;Tomar evaluación de este curso</button>
-									<br><br>
+									
 									<h6 class="dark-text">Temas del curso</h6><br>
 									<ul class="themes-course themes-course-detail no-bullet ordering">
 										<!-- Render course themes list -->
@@ -340,12 +338,9 @@
 			<div class="row">
 				<div class="medium-12 columns">
 					<h2 class="title-course-main"><%- nombre_curso %></h2>
-					<strong class="subtitle-course-main">Emprendimiento</strong><br><br>
+					<strong class="subtitle-course-main"><%- nombre_categoria_curso %></strong><br><br>
 					<p class="description-course-main">
-						Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi architecto cumque debitis doloribus eius, eos error fugit harum illum laudantium minima odio officia, provident quas rem sapiente totam voluptate, voluptatum?
-						Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi architecto cumque debitis doloribus eius, eos error fugit harum illum laudantium minima odio officia, provident quas rem sapiente totam voluptate, voluptatum?
-						Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br><br>
-						Animi architecto cumque debitis doloribus eius, eos error fugit harum illum laudantium minima odio officia, provident quas rem sapiente totam voluptate, voluptatum?
+					<%- descripcion_curso %>
 					</p>
 
 				</div>

@@ -280,7 +280,6 @@
 					</div>
 				</div>
 			</div>
-
 			<div class="main-program-detail">
 				<div class="row">
 					<div class="small-12 columns">
@@ -295,7 +294,6 @@
 									<div class="call-content-inner"><%= descripcion_convocatoria %></div>
 								</div>
 							</div>
-
 							<div class="content" id="content-discussion-call">
 								<div class="row">
 									<div class="small-12 tablet-6 columns">
@@ -337,7 +335,6 @@
 									</div>
 								</div>
 							</div>
-
 							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 								<div class="content" id="content-terms-call">
 									<div class="panel-content radius with-title">
@@ -349,7 +346,6 @@
 									</div>
 								</div>
 							<% }%>
-
 							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 								<div class="content" id="content-policies-call">
 									<div class="panel-content radius with-title">
@@ -361,7 +357,6 @@
 									</div>
 								</div>
 							<% }%>
-
 							<% if(documentos.length) { %>
 								<div class="content" id="content-documents-call">
 									<div class="panel-content radius with-title">
@@ -388,11 +383,8 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
-
 	</script>
-
 	
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
@@ -409,7 +401,6 @@
 			</div>
 		</div>
 	</script>
-
 	
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list radius">
@@ -446,7 +437,6 @@
 								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "YYYY-MM-DD").format("D [<?php echo e(Lang::get('app.of')); ?>] MMMM, YYYY") %></span>
 							<% } %>
 						</span>
-
 						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
 							<div class="bottom-item-list content-bottom-item-roster">
 								<ul class="inline-list-grid align-center">
