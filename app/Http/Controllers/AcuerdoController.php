@@ -97,7 +97,10 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_comprador_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_comprador_actividad' ? true : false;
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
-						$activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
+                        $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
+                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
+                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        }
 						$activityAgreement->save();
 					}
 
@@ -136,7 +139,10 @@ class AcuerdoController extends Controller
 						$deliverableAgreement = new EntregableAcuerdo();
 						$deliverableAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$deliverableAgreement->codigo_estado = Estado::getState('active');
-						$deliverableAgreement->descripcion_entregable = $deliverable_agreement['descripcion_entregable'];
+                        $deliverableAgreement->descripcion_entregable = $deliverable_agreement['descripcion_entregable'];
+                        if(isset($deliverable_agreement['entregable_acuerdo_fijo']) ){
+                            $deliverableAgreement->entregable_acuerdo_fijo = $deliverable_agreement['entregable_acuerdo_fijo'];
+                        }
 						$deliverableAgreement->save();
 					}
 
@@ -275,11 +281,26 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_comprador_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_comprador_actividad' ? true : false;
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
-						$activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
+                        $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
+                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
+                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        }
 						$activityAgreement->save();
 
 						$arActivities[] = $activityAgreement->codigo_actividad_acuerdo;
-					}
+					}elseif(!empty($act_agreement['codigo_actividad_acuerdo'])){
+                        $activityAgreement = ActividadAcuerdo::find($act_agreement['codigo_actividad_acuerdo']);
+
+                        if($activityAgreement instanceof ActividadAcuerdo){
+                            $activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
+						    $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
+						    $activityAgreement->save();
+                        }else{  
+                            $message = 'No se encuentra la ActividadAcuerdo de codigo: ' . $act_agreement['codigo_actividad_acuerdo'] ;
+                            Log::error(sprintf('%s:%s', 'AcuerdoController:update',$message ));
+                        }
+                        
+                    }
 				}
 				$filteredAct = $arActivities->filter(function ($item) { return $item != NULL; });
 				// Set removed activity
@@ -337,9 +358,12 @@ class AcuerdoController extends Controller
 						$deliverableAgreement = new EntregableAcuerdo();
 						$deliverableAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$deliverableAgreement->codigo_estado = Estado::getState('active');
-						$deliverableAgreement->descripcion_entregable = $deliverable_agreement['descripcion_entregable'];
-						$deliverableAgreement->save();
-
+                        $deliverableAgreement->descripcion_entregable = $deliverable_agreement['descripcion_entregable'];
+                        
+                        if(isset($deliverable_agreement['entregable_acuerdo_fijo']) ){
+                            $deliverableAgreement->entregable_acuerdo_fijo = $deliverable_agreement['entregable_acuerdo_fijo'];    
+                        }
+						$deliverableAgreement->save();  
 						$ardeliverables[] = $deliverableAgreement->codigo_entregable_acuerdo;
 					}
 				}

@@ -244,9 +244,12 @@ class CompraController extends Controller
 			$purchase = Compra::getPurchase($codigo_compra);
 			if(!$purchase instanceof Compra) {
 				abort(404);
-			}
+            }
+            
+            
 
-			$response = Compra::buildProductUser($purchase);
+            $response = Compra::buildProductUser($purchase);
+            
 			if($request->has('type')) {
 
 				if($purchase->codigo_estado == Estado::getState('confirm')){
@@ -255,7 +258,8 @@ class CompraController extends Controller
 					$response->state_purchase = 'confirmed';
 				}
 
-				$response->acuerdos_adjuntos = [];
+                $response->acuerdos_adjuntos = [];
+                
 				if($response->acuerdo_compra){
 					// Decrypt src-params
 					list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($response->codigo_acuerdo_compra);
@@ -276,12 +280,16 @@ class CompraController extends Controller
 					$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
 
 
-				}
+				}else{
+                        
+                }
 			}
 
-			$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
-
-			return response()->json($response);
+            $response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+            
+           
+        
+			return  response()->json($response);
 		}
 		abort(404);
 	}
