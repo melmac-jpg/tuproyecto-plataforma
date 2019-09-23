@@ -1,8 +1,9 @@
 // resources/assets/js/components/chat/messaging.js
 import React, { Component } from 'react';
 import RoomList from './roomlist';
+import ChatSession from './chatsession';
 
-import { connectToChatkit, connectToRoom } from '../../helpers/chat';
+import { handleInput, connectToChatkit, connectToRoom, sendMessage } from '../../helpers/chat';
 
 class Messaging extends Component {
   constructor() {
@@ -20,8 +21,10 @@ class Messaging extends Component {
     };
 
     // Bind functions
+    this.handleInput = handleInput.bind(this);
     this.connectToChatkit = connectToChatkit.bind(this);
     this.connectToRoom = connectToRoom.bind(this);
+    this.sendMessage = sendMessage.bind(this);
 
     // Call connectToChatkit
     this.connectToChatkit();
@@ -65,14 +68,18 @@ class Messaging extends Component {
           <header className="chat-header">
             {currentRoom ? <h3>{roomName}</h3> : null}
           </header>
-          <ul className="chat-messages"></ul>
+          <ul className="chat-messages">
+            <ChatSession messages={messages} />
+          </ul>
           <footer className="chat-footer">
-            <form className="message-form">
+            <form onSubmit={this.sendMessage} className="message-form">
               <input
                 type="text"
+                value={newMessage}
                 name="newMessage"
                 className="message-input"
                 placeholder="Type your message and hit ENTER to send"
+                onChange={this.handleInput}
               />
             </form>
           </footer>
