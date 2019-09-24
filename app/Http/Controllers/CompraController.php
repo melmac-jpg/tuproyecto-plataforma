@@ -6,6 +6,7 @@ use App\Discusion;
 use App\DiscusionAcuerdoCompra;
 use App\DiscusionInstitucion;
 use App\Modulo;
+use DateTime;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -82,12 +83,12 @@ class CompraController extends Controller
                 Log::error(sprintf('%s:%s', 'CompraController:store', 'el codigo del producto no es numerico'));
                 abort(403);
             }
-            
+
             list($codigo_compra) = TuProyecto::decryptSrcParams($request->get('purchase') );
             if(!$codigo_compra || !is_numeric($codigo_compra)) {
                 $codigo_compra = null;
             }
-            
+
             $purchase = Compra::find($codigo_compra);
 			if(!$purchase instanceof Compra) {
                 $purchase = new Compra;
@@ -110,7 +111,7 @@ class CompraController extends Controller
                 Log::error(sprintf('%s:%s', 'CompraController:store', 'No es posible encontrar la institucion'));
 				abort(404);
             }
-            
+
             $data['precio_producto'] = $product->precio_producto;
 			if ($purchase->isValid($data)) {
 
@@ -142,7 +143,7 @@ class CompraController extends Controller
 						return response()->json([ 'success' => false, 'errors' => trans('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
 					}
                 }
-                
+
 				DB::beginTransaction();
 				try {
 					// Purchase
@@ -156,8 +157,8 @@ class CompraController extends Controller
                     }else {
                         $valor_total_compra = $product->precio_producto;
                     }
-                    
-                    
+
+
                     if($request->has('promotion_code') && !empty($request->promotion_code)){
                         $promotion = DetallePromocion::where('codigo_promocion', $request->promotion_code)->first();
                         $valor_total_compra = doubleval($product->precio_producto - (($promotion->porcentaje_descuento_promocion / 100) * $product->precio_producto));
@@ -174,36 +175,36 @@ class CompraController extends Controller
                     $purchase->save();
 
                     $response = new \stdClass();
-                   
+
                     if($institution->pasos_compra) {
-                        
+
                         $response->redirect = 'marketplace.compras.shipping.edit';
-                    }   
+                    }
                     else{
-                    
+
                         $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
                         $payment = TipoPago::find($purchase->codigo_tipo_pago);
-                        
+
                         $totalVoucher = DetalleVoucher::getBalanceVoucher();
-                        
+
                         if($totalVoucher < $purchase->valor_total_compra){
                             DB::rollback();
                             return response()->json(['success' => false, 'errors' => Lang::get('innpulsa.marketplace.purchase.voucherinsufficient')]);
                         }
-                        
-                        // Recursive function valid vouchers                  
+
+                        // Recursive function valid vouchers
                         $purchase->consumeVoucher();
 
                         $purchase->codigo_estado = Estado::getState('confirm');
                         $purchase->save();
-                        
-                        // Send email notification 
+
+                        // Send email notification
                         $purchase->sendEmailPurchase($payment,false);
 
                         $response->redirect = 'marketplace.compras.success';
-                        
+
                     }
-                    
+
                     $response->codigo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
                     $response->success = true;
 
@@ -438,6 +439,17 @@ class CompraController extends Controller
 							} else {
 								$agreement->codigo_estado = Estado::getState('to_finalize');
 								$agreement->fecha_aceptacion_entregables = date('Y-m-d');
+
+								if (date("d") > 5) {
+									$month = date("m") + 1;
+
+									$agreement->fecha_inicio_revision_entregables = date('Y').'-'.$month.'-'."06";
+									$agreement->fecha_fin_revision_entregables = date("Y-m-t", strtotime($agreement->fecha_inicio_revision_entregables));
+								} else {
+									$agreement->fecha_inicio_revision_entregables = date('Y-m').'-'."06";
+									$agreement->fecha_fin_revision_entregables = date("Y-m-t", strtotime($agreement->fecha_inicio_revision_entregables));
+								}
+
 								$agreement->save();
 
 								$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
@@ -446,6 +458,22 @@ class CompraController extends Controller
 									case Institucion::getInstitution('innpulsa'):
 										$message = transtp('marketplace.agreement.deriverable');
 										Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
+
+										$monthCurrent = explode(' ', TuProyecto::dateFormat($agreement->fecha_inicio_revision_entregables, 'month'));
+
+										// Send notification
+										$data['_template'] = 'emails.marketplace.revisiondeliverables';
+										$data['_to'] = $sellerUser->correo_electronico;
+										$data['_to_name'] = ucwords(strtolower($sellerUser->nombre_usuario));
+										$data['_subject'] = 'Revision de entregables';
+										$data['_buyer'] = $purchaser->nombre_usuario;
+										$data['_product'] = $product->nombre_producto;
+										$data['_value_product'] = $product->precio_producto;
+										$data['_name_month'] = $monthCurrent[1];
+										$data['_date_start_revision'] = $agreement->fecha_inicio_revision_entregables;
+										$data['_date_end_revision'] = $agreement->fecha_fin_revision_entregables;
+
+										SendEmail::notification($data);
 
 										break;
 								}
@@ -559,7 +587,7 @@ class CompraController extends Controller
 				if($payment->moneda_virtual && $totalVoucher < $purchase->valor_total_compra){
 					$response->errors = trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]);
                     $response->success = false;
-                    
+
 				}
 				return response()->json($response);
 
@@ -570,5 +598,5 @@ class CompraController extends Controller
 		}
 		abort(404);
     }
-    
+
 }
