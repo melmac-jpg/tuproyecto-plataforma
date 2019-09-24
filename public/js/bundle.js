@@ -175,7 +175,7 @@ ColumnHeader.propTypes = {
 };
 
 exports.default = (0, _decorators.sort)(ColumnHeader);
-},{"./decorators":25,"prop-types":239,"react":464}],8:[function(require,module,exports){
+},{"./decorators":25,"prop-types":399,"react":624}],8:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -272,7 +272,7 @@ DataTable.propTypes = {
 };
 
 exports.default = (0, _decorators.tabulateLean)(DataTable);
-},{"./ColumnHeader":7,"./TableRow":15,"./containers/DataRow":20,"./decorators":25,"./lib/classNames":40,"prop-types":239,"react":464}],9:[function(require,module,exports){
+},{"./ColumnHeader":7,"./TableRow":15,"./containers/DataRow":20,"./decorators":25,"./lib/classNames":40,"prop-types":399,"react":624}],9:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -319,7 +319,7 @@ Flipper.propTypes = {
 };
 
 exports.default = (0, _decorators.flip)(Flipper);
-},{"./Next":10,"./Prev":14,"./decorators":25,"prop-types":239,"react":464}],10:[function(require,module,exports){
+},{"./Next":10,"./Prev":14,"./decorators":25,"prop-types":399,"react":624}],10:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -358,7 +358,7 @@ Next.propTypes = {
 };
 
 exports.default = (0, _decorators.flip)(Next);
-},{"./decorators":25,"prop-types":239,"react":464}],11:[function(require,module,exports){
+},{"./decorators":25,"prop-types":399,"react":624}],11:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -410,7 +410,7 @@ PageNumber.propTypes = {
 };
 
 exports.default = (0, _decorators.paginate)(PageNumber);
-},{"./decorators":25,"prop-types":239,"react":464}],12:[function(require,module,exports){
+},{"./decorators":25,"prop-types":399,"react":624}],12:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -464,7 +464,7 @@ PageSizeDropdown.propTypes = {
 };
 
 exports.default = (0, _decorators.stretch)(PageSizeDropdown);
-},{"./decorators":25,"prop-types":239,"react":464}],13:[function(require,module,exports){
+},{"./decorators":25,"prop-types":399,"react":624}],13:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -574,7 +574,7 @@ Paginator.propTypes = {
 };
 
 exports.default = (0, _paginate2.default)(Paginator);
-},{"./Next":10,"./PageNumber":11,"./Prev":14,"./decorators/paginate":26,"./lib/classNames":40,"./pageData":50,"prop-types":239,"react":464}],14:[function(require,module,exports){
+},{"./Next":10,"./PageNumber":11,"./Prev":14,"./decorators/paginate":26,"./lib/classNames":40,"./pageData":50,"prop-types":399,"react":624}],14:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -613,7 +613,7 @@ Prev.propTypes = {
 };
 
 exports.default = (0, _decorators.flip)(Prev);
-},{"./decorators":25,"prop-types":239,"react":464}],15:[function(require,module,exports){
+},{"./decorators":25,"prop-types":399,"react":624}],15:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -674,7 +674,7 @@ TableRow.propTypes = {
     field: _propTypes2.default.string.isRequired
   })).isRequired
 };
-},{"./lib/classNames":40,"prop-types":239,"react":464}],16:[function(require,module,exports){
+},{"./lib/classNames":40,"prop-types":399,"react":624}],16:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -849,7 +849,7 @@ function fetchingComposables(config) {
     }
   };
 }
-},{"../lib/stateManagement":44,"../pageInfoTranslator":51,"./actionTypes":16,"uuid":495}],18:[function(require,module,exports){
+},{"../lib/stateManagement":44,"../pageInfoTranslator":51,"./actionTypes":16,"uuid":655}],18:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1086,7 +1086,7 @@ function simpleComposables(id) {
     removeAsync: removeAsync
   });
 }
-},{"../lib/stateManagement":44,"../lib/updateSemaphore":45,"../pageInfoTranslator":51,"./actionTypes":16,"immutable":214}],20:[function(require,module,exports){
+},{"../lib/stateManagement":44,"../lib/updateSemaphore":45,"../pageInfoTranslator":51,"./actionTypes":16,"immutable":374}],20:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1127,7 +1127,7 @@ DataRow.propTypes = {
 DataRow.contextTypes = {
   listId: _propTypes2.default.string
 };
-},{"../decorators":25,"prop-types":239,"react":464}],21:[function(require,module,exports){
+},{"../decorators":25,"prop-types":399,"react":624}],21:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1257,7 +1257,7 @@ PaginationWrapper.childContextTypes = {
 PaginationWrapper.defaultProps = {
   paginator: _reducer.defaultPaginator
 };
-},{"../actions":18,"../flux/flux":36,"../lib/stateManagement":44,"../reducer":52,"prop-types":239,"react":464}],22:[function(require,module,exports){
+},{"../actions":18,"../flux/flux":36,"../lib/stateManagement":44,"../reducer":52,"prop-types":399,"react":624}],22:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1335,7 +1335,7 @@ function control(Table) {
     }
   }, _temp;
 }
-},{"immutable":214,"prop-types":239,"react":464}],23:[function(require,module,exports){
+},{"immutable":374,"prop-types":399,"react":624}],23:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1384,7 +1384,7 @@ function wrap(Component, decorator) {
 function decorate(Component, decorator) {
   return (0, _PaginationWrapper.connector)(wrap(Component, decorator));
 }
-},{"../containers/PaginationWrapper":21,"immutable":214,"prop-types":239,"react":464}],24:[function(require,module,exports){
+},{"../containers/PaginationWrapper":21,"immutable":374,"prop-types":399,"react":624}],24:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1716,7 +1716,7 @@ function withListId(Component) {
 
   return Container;
 }
-},{"prop-types":239,"react":464}],34:[function(require,module,exports){
+},{"prop-types":399,"react":624}],34:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -1824,7 +1824,7 @@ function connect() {
     }(_react.Component);
   };
 }
-},{"./flux":36,"./resolveActions":37,"react":464}],36:[function(require,module,exports){
+},{"./flux":36,"./resolveActions":37,"react":624}],36:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -2372,7 +2372,7 @@ function isRemoving(state, listId, itemId) {
 function currentQuery(state, listId) {
   return (0, _pageInfoTranslator.translate)(getPaginator(listId, state));
 }
-},{"../pageInfoTranslator":51,"../reducer":52,"./debounce":41,"immutable":214}],45:[function(require,module,exports){
+},{"../pageInfoTranslator":51,"../reducer":52,"./debounce":41,"immutable":374}],45:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -2900,7 +2900,7 @@ function createPaginator(config) {
 
   return (0, _reduxResolver.resolveEach)(defaultPaginator.merge(initialSettings), _extends({}, augmentWith, (_extends2 = {}, _defineProperty(_extends2, actionTypes.EXPIRE_ALL, expire), _defineProperty(_extends2, resolve(actionTypes.INITIALIZE_PAGINATOR), initialize), _defineProperty(_extends2, resolve(actionTypes.RESET_PAGINATOR), reset(initialSettings)), _defineProperty(_extends2, resolve(actionTypes.EXPIRE_PAGINATOR), expire), _defineProperty(_extends2, resolve(actionTypes.PREVIOUS_PAGE), prev), _defineProperty(_extends2, resolve(actionTypes.NEXT_PAGE), next), _defineProperty(_extends2, resolve(actionTypes.GO_TO_PAGE), goToPage), _defineProperty(_extends2, resolve(actionTypes.SET_PAGE_SIZE), setPageSize), _defineProperty(_extends2, resolve(actionTypes.FETCH_RECORDS), fetching), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED), updateResults), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED_ERROR), error), _defineProperty(_extends2, resolve(actionTypes.TOGGLE_FILTER_ITEM), toggleFilterItem), _defineProperty(_extends2, resolve(actionTypes.SET_FILTER), setFilter), _defineProperty(_extends2, resolve(actionTypes.SET_FILTERS), setFilters), _defineProperty(_extends2, resolve(actionTypes.RESET_FILTERS), resetFilters), _defineProperty(_extends2, resolve(actionTypes.SORT_CHANGED), sortChanged), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEM), updatingItem), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEM), updateItem), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEMS), updatingItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEMS), updateItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_COMPLETE), updateComplete), _defineProperty(_extends2, resolve(actionTypes.UPDATE_FAILED), updateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_COMPLETE), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_FAILED), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.RESET_ITEM), resetItem), _defineProperty(_extends2, resolve(actionTypes.RESET_RESULTS), resetResults), _defineProperty(_extends2, resolve(actionTypes.REMOVING_ITEM), removingItem), _defineProperty(_extends2, resolve(actionTypes.REMOVE_ITEM), removeItem), _extends2)));
 }
-},{"./actions/actionTypes":16,"./lib/reduxResolver":43,"./lib/stateManagement":44,"./pageInfoTranslator":51,"immutable":214}],53:[function(require,module,exports){
+},{"./actions/actionTypes":16,"./lib/reduxResolver":43,"./lib/stateManagement":44,"./pageInfoTranslator":51,"immutable":374}],53:[function(require,module,exports){
 (function (global){
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):e.Chatkit=t()}(this,function(){"use strict";"undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self&&self;var e,t,n=(function(e,t){var n;"undefined"!=typeof self&&self,n=function(){return function(e){var t={};function n(r){if(t[r])return t[r].exports;var o=t[r]={i:r,l:!1,exports:{}};return e[r].call(o.exports,o,o.exports,n),o.l=!0,o.exports}return n.m=e,n.c=t,n.d=function(e,t,r){n.o(e,t)||Object.defineProperty(e,t,{configurable:!1,enumerable:!0,get:r})},n.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return n.d(t,"a",t),t},n.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n.p="",n(n.s=10)}([function(e,t,n){function r(e){var t={};if(!e)return t;for(var n=0,r=e.split("\r\n");n<r.length;n++){var o=r[n],i=o.indexOf(": ");if(i>0){var s=o.substring(0,i),a=o.substring(i+2);t[s]=a}}return t}Object.defineProperty(t,"__esModule",{value:!0}),t.responseToHeadersObject=r;var o=function(){function e(e,t,n){this.statusCode=e,this.headers=t,this.info=n}return e.fromXHR=function(t){var n=t.responseText;try{n=JSON.parse(t.responseText)}catch(e){}return new e(t.status,r(t.getAllResponseHeaders()),n)},e}();t.ErrorResponse=o;var i=function(){return function(e){this.error=e}}();t.NetworkError=i;var s=function(){return function(e){this.error=e}}();t.ProtocolError=s,function(e){e[e.UNSENT=0]="UNSENT",e[e.OPENED=1]="OPENED",e[e.HEADERS_RECEIVED=2]="HEADERS_RECEIVED",e[e.LOADING=3]="LOADING",e[e.DONE=4]="DONE"}(t.XhrReadyState||(t.XhrReadyState={}))},function(e,t,n){var r;Object.defineProperty(t,"__esModule",{value:!0}),function(e){e[e.VERBOSE=1]="VERBOSE",e[e.DEBUG=2]="DEBUG",e[e.INFO=3]="INFO",e[e.WARNING=4]="WARNING",e[e.ERROR=5]="ERROR"}(r=t.LogLevel||(t.LogLevel={}));var o=function(){function e(e){void 0===e&&(e=2),this.threshold=e;var t=Array(),n="--------------------------------------------------------------------------------";window.console.group||(window.console.group=function(e){t.push(e),window.console.log("%c \nBEGIN GROUP: %c",n,e)}),window.console.groupEnd||(window.console.groupEnd=function(){window.console.log("END GROUP: %c\n%c",t.pop(),n)})}return e.prototype.verbose=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];this.log(window.console.log,r.VERBOSE,e)},e.prototype.debug=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];this.log(window.console.log,r.DEBUG,e)},e.prototype.info=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];this.log(window.console.info,r.INFO,e)},e.prototype.warn=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];this.log(window.console.warn,r.WARNING,e)},e.prototype.error=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];this.log(window.console.error,r.ERROR,e)},e.prototype.log=function(e,t,n){var o=this;if(t>=this.threshold){var i="Logger."+r[t];n.length>1?(window.console.group(),n.forEach(function(t){o.errorAwareLog(e,t,i)}),window.console.groupEnd()):this.errorAwareLog(e,n[0],i)}},e.prototype.errorAwareLog=function(e,t,n){if(null!=t&&t.info&&t.info.error_uri){var r=t.info.error_description;e((r||"An error has occurred")+". More information can be found at "+t.info.error_uri+". Error object: ",t)}else e(n+": ",t)},e}();t.ConsoleLogger=o;var i=function(){function e(){}return e.prototype.verbose=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t]},e.prototype.debug=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t]},e.prototype.info=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t]},e.prototype.warn=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t]},e.prototype.error=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t]},e}();t.EmptyLogger=i},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(0);t.createRetryStrategyOptionsOrDefault=function(e){var t=e.initialTimeoutMillis||1e3,n=e.maxTimeoutMillis||5e3,r=-1;return void 0!==e.limit&&null!=e.limit&&(r=e.limit),{increaseTimeout:void 0!==e.increaseTimeout?e.increaseTimeout:function(e){return 2*e>n?n:2*e},initialTimeoutMillis:t,limit:r,maxTimeoutMillis:n}};var o=function(){return function(e){this.waitTimeMillis=e}}();t.Retry=o;var i=function(){return function(e){this.error=e}}();t.DoNotRetry=i;var s=function(){function e(e,t,n){this.options=e,this.logger=t,this.retryUnsafeRequests=n,this.currentRetryCount=0,this.initialTimeoutMillis=e.initialTimeoutMillis,this.maxTimeoutMillis=e.maxTimeoutMillis,this.limit=e.limit,this.increaseTimeoutFunction=e.increaseTimeout,this.currentBackoffMillis=this.initialTimeoutMillis}return e.prototype.attemptRetry=function(e){if(this.logger.verbose(this.constructor.name+": Error received",e),this.currentRetryCount>=this.limit&&this.limit>=0)return this.logger.verbose(this.constructor.name+": Retry count is over the maximum limit: "+this.limit),new i(e);if(null==e)return new o(this.calculateMillisToRetry());if(e instanceof r.ErrorResponse&&e.headers["Retry-After"])return this.logger.verbose(this.constructor.name+": Retry-After header is present, retrying in "+e.headers["Retry-After"]),new o(1e3*parseInt(e.headers["Retry-After"],10));if(this.retryUnsafeRequests)return new o(this.calculateMillisToRetry());switch(e.constructor){case r.ErrorResponse:var t=e.statusCode,n=e.headers["Request-Method"];return t>=500&&t<600&&("GET"===(s=(s=n).toUpperCase())||"HEAD"===s||"OPTIONS"===s||"SUBSCRIBE"===s)?(this.logger.verbose(this.constructor.name+": Encountered an error with status code "+t+" and request method "+n+", will retry"),new o(this.calculateMillisToRetry())):(this.logger.verbose(this.constructor.name+": Encountered an error with status code "+t+" and request method "+n+", will not retry",e),new i(e));case r.NetworkError:return this.logger.verbose(this.constructor.name+": Encountered a network error, will retry",e),new o(this.calculateMillisToRetry());case r.ProtocolError:return this.logger.verbose(this.constructor.name+": Encountered a protocol error, will retry",e),new o(this.calculateMillisToRetry());default:return this.logger.verbose(this.constructor.name+": Encountered an error, will retry",e),new o(this.calculateMillisToRetry())}var s},e.prototype.calculateMillisToRetry=function(){return this.currentBackoffMillis=this.increaseTimeoutFunction(this.currentBackoffMillis),this.logger.verbose(this.constructor.name+": Retrying in "+this.currentBackoffMillis+"ms"),this.currentBackoffMillis},e}();t.RetryResolution=s},function(e,t,n){var r=this&&this.__assign||Object.assign||function(e){for(var t,n=1,r=arguments.length;n<r;n++)for(var o in t=arguments[n])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e};Object.defineProperty(t,"__esModule",{value:!0});var o=n(1),i=n(4),s=n(5),a=n(6),u=n(11),c=n(12),h=n(7),d=n(13),l=n(14),f=n(8),p=function(){function e(e){this.options=e,this.host=e.host.replace(/(\/)+$/,"");var t=e.logger||new o.ConsoleLogger;this.logger=t,this.websocketTransport=new l.default(this.host,t),this.httpTransport=new d.default(this.host,e.encrypted),this.sdkProduct=e.sdkProduct||"unknown",this.sdkVersion=e.sdkVersion||"unknown",this.sdkLanguage=e.sdkLanguage||"javascript",this.sdkPlatform=navigator?"ReactNative"===navigator.product?"react-native":"web":"node"}return e.prototype.request=function(e,t){var n=this;return e.tokenProvider?e.tokenProvider.fetchToken(t).then(function(t){var n;return void 0!==e.headers?e.headers.Authorization="Bearer "+t:e.headers=((n={}).Authorization="Bearer "+t,n),e}).then(function(e){return n.makeRequest(e)}):this.makeRequest(e)},e.prototype.subscribeResuming=function(e,t,n,o,i,a){var d=c.replaceMissingListenersWithNoOps(n),l=u.subscribeStrategyListenersFromSubscriptionListeners(d),p=!1;return s.createResumingStrategy(o,h.createTokenProvidingStrategy(f.createTransportStrategy(e,this.websocketTransport,this.logger),this.logger,a),this.logger,i)({onEnd:l.onEnd,onError:l.onError,onEvent:l.onEvent,onOpen:function(e){p||(p=!0,l.onOpen(e)),d.onSubscribe()},onRetrying:l.onRetrying},r({},t,this.infoHeaders()))},e.prototype.subscribeNonResuming=function(e,t,n,o,i){var s=c.replaceMissingListenersWithNoOps(n),d=u.subscribeStrategyListenersFromSubscriptionListeners(s),l=!1;return a.createRetryingStrategy(o,h.createTokenProvidingStrategy(f.createTransportStrategy(e,this.websocketTransport,this.logger),this.logger,i),this.logger)({onEnd:d.onEnd,onError:d.onError,onEvent:d.onEvent,onOpen:function(e){l||(l=!0,d.onOpen(e)),s.onSubscribe()},onRetrying:d.onRetrying},r({},t,this.infoHeaders()))},e.prototype.infoHeaders=function(){return{"X-SDK-Language":this.sdkLanguage,"X-SDK-Platform":this.sdkPlatform,"X-SDK-Product":this.sdkProduct,"X-SDK-Version":this.sdkVersion}},e.prototype.makeRequest=function(e){var t=this;return i.executeNetworkRequest(function(){return t.httpTransport.request(r({},e,{headers:r({},e.headers,t.infoHeaders())}))},e).catch(function(e){throw t.logger.error(e),e})},e}();t.BaseClient=p},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(0);function o(e,t,n){return e.onreadystatechange=function(){4===e.readyState&&(e.status>=200&&e.status<300?t(e.response):0!==e.status?n(r.ErrorResponse.fromXHR(e)):n(new r.NetworkError("No Connection")))},e}t.executeNetworkRequest=function(e,t){return new Promise(function(n,r){!function(e,t){t.json?e.send(JSON.stringify(t.json)):e.send(t.body)}(o(e(),n,r),t)})},t.sendRawRequest=function(e){return new Promise(function(t,n){var r=o(new window.XMLHttpRequest,t,n);if(r.withCredentials=Boolean(e.withCredentials),r.open(e.method.toUpperCase(),e.url,!0),e.headers)for(var i in e.headers)e.headers.hasOwnProperty(i)&&r.setRequestHeader(i,e.headers[i]);r.send(e.body)})}},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(0),o=n(2);t.createResumingStrategy=function(e,t,n,r){var s=o.createRetryStrategyOptionsOrDefault(e),a=new o.RetryResolution(s,n);return function(e,r){return new i(n,r,t,e,a)}};var i=function(){return function(e,t,n,r,o){var i=this;this.unsubscribe=function(){i.state.unsubscribe()},this.onTransition=function(e){i.state=e},this.state=new s(this.onTransition,e,t,n,r,o)}}(),s=function(){function e(e,t,n,r,o,i,s){var c=this;this.onTransition=e,this.logger=t,this.headers=n,this.nextSubscribeStrategy=r,this.listeners=o,this.retryResolution=i,this.initialEventId=s;var d=s;t.verbose("ResumingSubscription: transitioning to OpeningSubscriptionState"),d&&(n["Last-Event-Id"]=d,t.verbose("ResumingSubscription: initialEventId is "+d)),this.underlyingSubscription=r({onEnd:function(n){e(new h(t,o,n))},onError:function(s){e(new u(s,e,t,n,o,r,i,d))},onEvent:function(e){d=e.eventId,o.onEvent(e)},onOpen:function(n){e(new a(t,n,o,c.underlyingSubscription,e))},onRetrying:o.onRetrying},n)}return e.prototype.unsubscribe=function(){this.onTransition(new c(this.logger)),null!=this.underlyingSubscription&&this.underlyingSubscription.unsubscribe()},e}(),a=function(){function e(e,t,n,r,o){this.logger=e,this.headers=t,this.listeners=n,this.underlyingSubscription=r,this.onTransition=o,e.verbose("ResumingSubscription: transitioning to OpenSubscriptionState"),n.onOpen(t)}return e.prototype.unsubscribe=function(){this.onTransition(new c(this.logger)),this.underlyingSubscription.unsubscribe()},e}(),u=function(){function e(e,t,n,i,s,u,c,l){var f=this;this.onTransition=t,this.logger=n,this.headers=i,this.listeners=s,this.nextSubscribeStrategy=u,this.retryResolution=c,this.timeout=-1,n.verbose("ResumingSubscription: transitioning to ResumingSubscriptionState");var p=function(e,i){s.onRetrying();var a,u=((a=e)instanceof r.ErrorResponse&&(a.headers["Request-Method"]="SUBSCRIBE"),c.attemptRetry(a));u instanceof o.Retry?f.timeout=window.setTimeout(function(){g(i)},u.waitTimeMillis):t(new d(n,s,e))},g=function(e){n.verbose("ResumingSubscription: trying to re-establish the subscription"),e&&(n.verbose("ResumingSubscription: lastEventId: "+e),i["Last-Event-Id"]=e),f.underlyingSubscription=u({onEnd:function(e){t(new h(n,s,e))},onError:function(e){p(e,l)},onEvent:function(e){l=e.eventId,s.onEvent(e)},onOpen:function(e){t(new a(n,e,s,f.underlyingSubscription,t))},onRetrying:s.onRetrying},i)};p(e,l)}return e.prototype.unsubscribe=function(){this.onTransition(new c(this.logger)),window.clearTimeout(this.timeout),null!=this.underlyingSubscription&&this.underlyingSubscription.unsubscribe()},e}(),c=function(){function e(e,t){this.logger=e,e.verbose("ResumingSubscription: transitioning to EndingSubscriptionState")}return e.prototype.unsubscribe=function(){throw new Error("Subscription is already ending")},e}(),h=function(){function e(e,t,n){this.logger=e,this.listeners=t,e.verbose("ResumingSubscription: transitioning to EndedSubscriptionState"),t.onEnd(n)}return e.prototype.unsubscribe=function(){throw new Error("Subscription has already ended")},e}(),d=function(){function e(e,t,n){this.logger=e,this.listeners=t,e.verbose("ResumingSubscription: transitioning to FailedSubscriptionState",n),t.onError(n)}return e.prototype.unsubscribe=function(){throw new Error("Subscription has already ended")},e}()},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(0),o=n(2);t.createRetryingStrategy=function(e,t,n){var r=o.createRetryStrategyOptionsOrDefault(e),s=new o.RetryResolution(r,n);return function(e,r){return new i(n,r,e,t,s)}};var i=function(){return function(e,t,n,r,o){var i=this;this.unsubscribe=function(){i.state.unsubscribe()},this.onTransition=function(e){i.state=e},this.state=new s(this.onTransition,e,t,n,r,o)}}(),s=function(){function e(e,t,n,r,o,i){var s=this;this.logger=t,this.headers=n,this.listeners=r,this.nextSubscribeStrategy=o,this.retryResolution=i,t.verbose("RetryingSubscription: transitioning to OpeningSubscriptionState"),this.underlyingSubscription=o({onEnd:function(n){return e(new c(t,r,n))},onError:function(s){return e(new a(s,e,t,n,r,o,i))},onEvent:r.onEvent,onOpen:function(n){return e(new u(t,r,n,s.underlyingSubscription,e))},onRetrying:r.onRetrying},n)}return e.prototype.unsubscribe=function(){throw this.underlyingSubscription.unsubscribe(),new Error("Method not implemented.")},e}(),a=function(){function e(e,t,n,i,s,a,d){var l=this;this.onTransition=t,this.logger=n,this.headers=i,this.listeners=s,this.nextSubscribeStrategy=a,this.retryResolution=d,this.timeout=-1,n.verbose("RetryingSubscription: transitioning to RetryingSubscriptionState");var f=function(e){s.onRetrying();var i,a=((i=e)instanceof r.ErrorResponse&&(i.headers["Request-Method"]="SUBSCRIBE"),d.attemptRetry(i));a instanceof o.Retry?l.timeout=window.setTimeout(function(){p()},a.waitTimeMillis):t(new h(n,s,e))},p=function(){n.verbose("RetryingSubscription: trying to re-establish the subscription");var e=a({onEnd:function(e){return t(new c(n,s,e))},onError:function(e){return f(e)},onEvent:s.onEvent,onOpen:function(r){t(new u(n,s,r,e,t))},onRetrying:s.onRetrying},i)};f(e)}return e.prototype.unsubscribe=function(){window.clearTimeout(this.timeout),this.onTransition(new c(this.logger,this.listeners))},e}(),u=function(){function e(e,t,n,r,o){this.logger=e,this.listeners=t,this.headers=n,this.underlyingSubscription=r,this.onTransition=o,e.verbose("RetryingSubscription: transitioning to OpenSubscriptionState"),t.onOpen(n)}return e.prototype.unsubscribe=function(){this.underlyingSubscription.unsubscribe(),this.onTransition(new c(this.logger,this.listeners))},e}(),c=function(){function e(e,t,n){this.logger=e,this.listeners=t,e.verbose("RetryingSubscription: transitioning to EndedSubscriptionState"),t.onEnd(n)}return e.prototype.unsubscribe=function(){throw new Error("Subscription has already ended")},e}(),h=function(){function e(e,t,n){this.logger=e,this.listeners=t,e.verbose("RetryingSubscription: transitioning to FailedSubscriptionState",n),t.onError(n)}return e.prototype.unsubscribe=function(){throw new Error("Subscription has already ended")},e}()},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(0);t.createTokenProvidingStrategy=function(e,t,n){return n?function(r,i){return new o(t,r,i,n,e)}:e};var o=function(){function e(e,t,n,r,o){var a=this;this.logger=e,this.listeners=t,this.headers=n,this.tokenProvider=r,this.nextSubscribeStrategy=o,this.unsubscribe=function(){a.state.unsubscribe(),a.state=new s(a.logger)},this.state=new i(e,n,o),this.subscribe()}return e.prototype.subscribe=function(){var e=this;this.tokenProvider.fetchToken().then(function(t){var n=Object.assign({},e.listeners);e.state.subscribe(t,{onEnd:function(t){e.state=new s(e.logger),n.onEnd(t)},onError:function(r){e.isTokenExpiredError(r)?(e.tokenProvider.clearToken(t),e.subscribe()):(e.state=new s(e.logger),n.onError(r))},onEvent:e.listeners.onEvent,onOpen:e.listeners.onOpen})}).catch(function(t){e.logger.debug("TokenProvidingSubscription: error when fetching token:",t),e.state=new s(e.logger),e.listeners.onError(t)})},e.prototype.isTokenExpiredError=function(e){return e instanceof r.ErrorResponse&&401===e.statusCode&&"authentication/expired"===e.info},e}(),i=function(){function e(e,t,n){this.logger=e,this.headers=t,this.nextSubscribeStrategy=n,e.verbose("TokenProvidingSubscription: transitioning to ActiveState")}return e.prototype.subscribe=function(e,t){var n=this;this.putTokenIntoHeader(e),this.underlyingSubscription=this.nextSubscribeStrategy({onEnd:function(e){n.logger.verbose("TokenProvidingSubscription: subscription ended"),t.onEnd(e)},onError:function(e){n.logger.verbose("TokenProvidingSubscription: subscription errored:",e),t.onError(e)},onEvent:t.onEvent,onOpen:function(e){n.logger.verbose("TokenProvidingSubscription: subscription opened"),t.onOpen(e)},onRetrying:t.onRetrying},this.headers)},e.prototype.unsubscribe=function(){null!=this.underlyingSubscription&&this.underlyingSubscription.unsubscribe()},e.prototype.putTokenIntoHeader=function(e){this.headers.Authorization="Bearer "+e,this.logger.verbose("TokenProvidingSubscription: token fetched: "+e)},e}(),s=function(){function e(e){this.logger=e,e.verbose("TokenProvidingSubscription: transitioning to InactiveState")}return e.prototype.subscribe=function(e,t){this.logger.verbose("TokenProvidingSubscription: subscribe called in Inactive state; doing nothing")},e.prototype.unsubscribe=function(){this.logger.verbose("TokenProvidingSubscription: unsubscribe called in Inactive state; doing nothing")},e}()},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0}),t.createTransportStrategy=function(e,t,n){return function(n,r){return t.subscribe(e,n,r)}}},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0}),t.HOST_BASE="pusherplatform.io"},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(3);t.BaseClient=r.BaseClient;var o=n(9);t.HOST_BASE=o.HOST_BASE;var i=n(15);t.Instance=i.default;var s=n(1);t.ConsoleLogger=s.ConsoleLogger,t.EmptyLogger=s.EmptyLogger;var a=n(0);t.ErrorResponse=a.ErrorResponse,t.NetworkError=a.NetworkError,t.responseToHeadersObject=a.responseToHeadersObject,t.XhrReadyState=a.XhrReadyState;var u=n(4);t.executeNetworkRequest=u.executeNetworkRequest,t.sendRawRequest=u.sendRawRequest;var c=n(5);t.createResumingStrategy=c.createResumingStrategy;var h=n(2);t.createRetryStrategyOptionsOrDefault=h.createRetryStrategyOptionsOrDefault,t.DoNotRetry=h.DoNotRetry,t.Retry=h.Retry,t.RetryResolution=h.RetryResolution;var d=n(6);t.createRetryingStrategy=d.createRetryingStrategy;var l=n(7);t.createTokenProvidingStrategy=l.createTokenProvidingStrategy;var f=n(8);t.createTransportStrategy=f.createTransportStrategy,t.default={BaseClient:r.BaseClient,ConsoleLogger:s.ConsoleLogger,EmptyLogger:s.EmptyLogger,Instance:i.default}},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0}),t.subscribeStrategyListenersFromSubscriptionListeners=function(e){return{onEnd:e.onEnd,onError:e.onError,onEvent:e.onEvent,onOpen:e.onOpen,onRetrying:e.onRetrying}}},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0}),t.replaceMissingListenersWithNoOps=function(e){return{onEnd:e.onEnd||function(e){},onError:e.onError||function(e){},onEvent:e.onEvent||function(e){},onOpen:e.onOpen||function(e){},onRetrying:e.onRetrying||function(){},onSubscribe:e.onSubscribe||function(){}}}},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r,o=n(0);!function(e){e[e.UNOPENED=0]="UNOPENED",e[e.OPENING=1]="OPENING",e[e.OPEN=2]="OPEN",e[e.ENDING=3]="ENDING",e[e.ENDED=4]="ENDED"}(r=t.HttpTransportState||(t.HttpTransportState={}));var i=function(){function e(e,t){var n=this;return this.gotEOS=!1,this.lastNewlineIndex=0,this.state=r.UNOPENED,this.xhr=e,this.listeners=t,this.xhr.onreadystatechange=function(){switch(n.xhr.readyState){case o.XhrReadyState.UNSENT:case o.XhrReadyState.OPENED:case o.XhrReadyState.HEADERS_RECEIVED:n.assertStateIsIn(r.OPENING);break;case o.XhrReadyState.LOADING:n.onLoading();break;case o.XhrReadyState.DONE:n.onDone()}},this.state=r.OPENING,this.xhr.send(),this}return e.prototype.unsubscribe=function(){this.state=r.ENDED,this.xhr.abort(),this.listeners.onEnd&&this.listeners.onEnd(null)},e.prototype.onLoading=function(){if(this.assertStateIsIn(r.OPENING,r.OPEN,r.ENDING),200===this.xhr.status){this.state===r.OPENING&&(this.state=r.OPEN,this.listeners.onOpen&&this.listeners.onOpen(o.responseToHeadersObject(this.xhr.getAllResponseHeaders()))),this.assertStateIsIn(r.OPEN);var e=this.onChunk();this.assertStateIsIn(r.OPEN,r.ENDING),e&&(this.state=r.ENDED,e instanceof o.ErrorResponse&&204!==e.statusCode&&this.listeners.onError&&this.listeners.onError(e))}},e.prototype.onDone=function(){if(200===this.xhr.status){this.state===r.OPENING&&(this.state=r.OPEN,this.listeners.onOpen&&this.listeners.onOpen(o.responseToHeadersObject(this.xhr.getAllResponseHeaders()))),this.assertStateIsIn(r.OPEN,r.ENDING);var e=this.onChunk();e?(this.state=r.ENDED,204===e.statusCode?this.listeners.onEnd&&this.listeners.onEnd(null):this.listeners.onError&&this.listeners.onError(e)):this.state<=r.ENDING?this.listeners.onError&&this.listeners.onError(new Error("HTTP response ended without receiving EOS message")):this.listeners.onEnd&&this.listeners.onEnd(null)}else{if(this.assertStateIsIn(r.OPENING,r.OPEN,r.ENDED),this.state===r.ENDED)return;0===this.xhr.status?this.listeners.onError&&this.listeners.onError(new o.NetworkError("Connection lost.")):this.listeners.onError&&this.listeners.onError(o.ErrorResponse.fromXHR(this.xhr))}},e.prototype.onChunk=function(){this.assertStateIsIn(r.OPEN);var e=this.xhr.responseText,t=e.lastIndexOf("\n");if(t>this.lastNewlineIndex){var n=e.slice(this.lastNewlineIndex,t).split("\n");this.lastNewlineIndex=t;for(var o=0,i=n;o<i.length;o++){var s=i[o];if(0!==s.length){var a=JSON.parse(s),u=this.onMessage(a);if(null!=u)return u}}}},e.prototype.assertStateIsIn=function(){for(var e=this,t=[],n=0;n<arguments.length;n++)t[n]=arguments[n];if(!t.some(function(t){return t===e.state})){var o=t.map(function(e){return r[e]}).join(", "),i=r[this.state];window.console.warn("Expected this.state to be one of ["+o+"] but it is "+i)}},e.prototype.onMessage=function(e){switch(this.assertStateIsIn(r.OPEN),this.verifyMessage(e),e[0]){case 0:return null;case 1:return this.onEventMessage(e);case 255:return this.onEOSMessage(e);default:return new Error("Unknown Message: "+JSON.stringify(e))}},e.prototype.onEventMessage=function(e){if(this.assertStateIsIn(r.OPEN),4!==e.length)return new Error("Event message has "+e.length+" elements (expected 4)");e[0];var t=e[1],n=e[2],o=e[3];return"string"!=typeof t?new Error("Invalid event ID in message: "+JSON.stringify(e)):"object"!=typeof n||Array.isArray(n)?new Error("Invalid event headers in message: "+JSON.stringify(e)):(this.listeners.onEvent&&this.listeners.onEvent({body:o,headers:n,eventId:t}),null)},e.prototype.onEOSMessage=function(e){if(this.assertStateIsIn(r.OPEN),4!==e.length)return new Error("EOS message has "+e.length+" elements (expected 4)");e[0];var t=e[1],n=e[2],i=e[3];return"number"!=typeof t?new Error("Invalid EOS Status Code"):"object"!=typeof n||Array.isArray(n)?new Error("Invalid EOS ElementsHeaders"):(this.state=r.ENDING,new o.ErrorResponse(t,n,i))},e.prototype.verifyMessage=function(e){return this.gotEOS?new Error("Got another message after EOS message"):Array.isArray(e)?e.length<1?new Error("Message is empty array"):void 0:new Error("Message is not an array")},e}(),s=function(){function e(e,t){void 0===t&&(t=!0),this.baseURL=(t?"https":"http")+"://"+e}return e.prototype.request=function(e){return this.createXHR(this.baseURL,e)},e.prototype.subscribe=function(e,t,n){var r={headers:n,method:"SUBSCRIBE",path:e};return new i(this.createXHR(this.baseURL,r),t)},e.prototype.createXHR=function(e,t){var n=new window.XMLHttpRequest,r=e+"/"+t.path.replace(/^\/+/,"");if(n.open(t.method.toUpperCase(),r,!0),n=this.setJSONHeaderIfAppropriate(n,t),t.jwt&&n.setRequestHeader("authorization","Bearer "+t.jwt),t.headers)for(var o in t.headers)t.headers.hasOwnProperty(o)&&n.setRequestHeader(o,t.headers[o]);return n},e.prototype.setJSONHeaderIfAppropriate=function(e,t){return t.json&&e.setRequestHeader("content-type","application/json"),e},e}();t.default=s},function(e,t,n){var r=this&&this.__assign||Object.assign||function(e){for(var t,n=1,r=arguments.length;n<r;n++)for(var o in t=arguments[n])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e};Object.defineProperty(t,"__esModule",{value:!0});var o,i=n(0);!function(e){e[e.Connecting=0]="Connecting",e[e.Open=1]="Open",e[e.Closing=2]="Closing",e[e.Closed=3]="Closed"}(o=t.WSReadyState||(t.WSReadyState={}));var s=function(){function e(){this.subscriptions={}}return e.prototype.add=function(e,t,n,r){return this.subscriptions[e]={headers:r,listeners:n,path:t},e},e.prototype.has=function(e){return void 0!==this.subscriptions[e]},e.prototype.isEmpty=function(){return 0===Object.keys(this.subscriptions).length},e.prototype.remove=function(e){return delete this.subscriptions[e]},e.prototype.get=function(e){return this.subscriptions[e]},e.prototype.getAll=function(){return this.subscriptions},e.prototype.getAllAsArray=function(){var e=this;return Object.keys(this.subscriptions).map(function(t){return r({subID:parseInt(t,10)},e.subscriptions[parseInt(t,10)])})},e.prototype.removeAll=function(){this.subscriptions={}},e}(),a=function(){function e(e,t){this.wsTransport=e,this.subID=t}return e.prototype.unsubscribe=function(){this.wsTransport.unsubscribe(this.subID)},e}(),u=function(){function e(e,t){this.webSocketPath="/ws",this.forcedClose=!1,this.closedError=null,this.lastSentPingID=null,this.baseURL="wss://"+e+this.webSocketPath,this.lastSubscriptionID=0,this.logger=t,this.subscriptions=new s,this.pendingSubscriptions=new s,this.connect()}return e.prototype.subscribe=function(e,t,n){this.tryReconnectIfNeeded();var r=this.lastSubscriptionID++;return this.socket.readyState!==o.Open?(this.pendingSubscriptions.add(r,e,t,n),new a(this,r)):(this.subscriptions.add(r,e,t,n),this.sendMessage(this.getMessage(100,r,e,n)),new a(this,r))},e.prototype.unsubscribe=function(e){this.sendMessage(this.getMessage(198,e));var t=this.subscriptions.get(e);t.listeners.onEnd&&t.listeners.onEnd(null),this.subscriptions.remove(e)},e.prototype.connect=function(){var e=this;this.forcedClose=!1,this.closedError=null,this.socket=new window.WebSocket(this.baseURL),this.socket.onopen=function(t){e.pendingSubscriptions.getAllAsArray().forEach(function(t){var n=t.subID,r=t.path,o=t.listeners,i=t.headers;e.subscribePending(r,o,i,n)}),e.pendingSubscriptions.removeAll(),e.pingInterval=window.setInterval(function(){if(!e.pongTimeout){var t=(new Date).getTime();1e4>t-e.lastMessageReceivedTimestamp||(e.sendMessage(e.getMessage(16,t)),e.lastSentPingID=t,e.pongTimeout=window.setTimeout(function(){1e4>(new Date).getTime()-e.lastMessageReceivedTimestamp?e.pongTimeout=null:e.close(new i.NetworkError("Pong response wasn't received within timeout"))},1e4))}},3e4)},this.socket.onmessage=function(t){return e.receiveMessage(t)},this.socket.onerror=function(t){e.logger.verbose("WebSocket encountered an error event",t)},this.socket.onclose=function(t){e.logger.verbose("WebSocket encountered a close event",t);var n=e.subscriptions.getAllAsArray().concat(e.pendingSubscriptions.getAllAsArray());e.subscriptions.removeAll(),e.pendingSubscriptions.removeAll(),n.forEach(function(t){t.listeners.onError&&t.listeners.onError(e.closedError)}),e.tryReconnectIfNeeded()}},e.prototype.close=function(e){if(this.socket instanceof window.WebSocket){var t=function(e){};null!=this.socket.onclose&&(t=this.socket.onclose.bind(this)),this.socket.onclose=function(){},this.socket.onerror=function(){},this.socket.onmessage=function(){},this.socket.onopen=function(){},this.forcedClose=!0,this.closedError=e,this.socket.close(),window.clearTimeout(this.pingInterval),window.clearTimeout(this.pongTimeout),this.pongTimeout=null,this.pingInterval=null,this.lastSentPingID=null,t()}},e.prototype.tryReconnectIfNeeded=function(){(this.forcedClose||this.socket.readyState===o.Closed)&&this.connect()},e.prototype.subscribePending=function(e,t,n,r){void 0!==r?(this.subscriptions.add(r,e,t,n),this.sendMessage(this.getMessage(100,r,e,n))):this.logger.debug("Subscription to path "+e+" has an undefined ID")},e.prototype.getMessage=function(e,t,n,r){return[e,t,n,r]},e.prototype.sendMessage=function(e){this.socket.readyState===o.Open?this.socket.send(JSON.stringify(e)):this.logger.warn("Can't send on socket in \""+o[this.socket.readyState]+'" state')},e.prototype.subscription=function(e){return this.subscriptions.get(e)},e.prototype.receiveMessage=function(e){var t;this.lastMessageReceivedTimestamp=(new Date).getTime();try{t=JSON.parse(e.data)}catch(t){return void this.close(new i.ProtocolError("Message is not valid JSON format. Getting "+e.data))}var n=this.validateMessage(t);if(n)this.close(n);else{var r=t.shift();switch(r){case 17:return void this.onPongMessage(t);case 16:return void this.onPingMessage(t);case 99:return void this.onCloseMessage(t)}var o=t.shift(),s=this.subscription(o);if(s){var a=s.listeners;switch(r){case 101:this.onOpenMessage(t,o,a);break;case 102:this.onEventMessage(t,a);break;case 199:this.onEOSMessage(t,o,a);break;default:this.close(new i.ProtocolError("Received unknown type of message."))}}else this.logger.debug("Received message for unknown subscription ID: "+o)}},e.prototype.validateMessage=function(e){return Array.isArray(e)?e.length<1?new i.ProtocolError("Message is empty array: "+JSON.stringify(e)):null:new i.ProtocolError("Message is expected to be an array. Getting: "+JSON.stringify(e))},e.prototype.onOpenMessage=function(e,t,n){n.onOpen&&n.onOpen(e[1])},e.prototype.onEventMessage=function(e,t){if(3===e.length){var n=e[0],r=e[1],o=e[2];"string"==typeof n?"object"!=typeof r||Array.isArray(r)?t.onError&&t.onError(new i.ProtocolError("Invalid event headers in message: "+JSON.stringify(e))):t.onEvent&&t.onEvent({eventId:n,headers:r,body:o}):t.onError&&t.onError(new i.ProtocolError("Invalid event ID in message: "+JSON.stringify(e)))}else t.onError&&t.onError(new i.ProtocolError("Event message has "+e.length+" elements (expected 4)"))},e.prototype.onEOSMessage=function(e,t,n){if(this.subscriptions.remove(t),3===e.length){var r=e[0],o=e[1],s=e[2];"number"==typeof r?"object"!=typeof o||Array.isArray(o)?n.onError&&n.onError(new i.ProtocolError("Invalid EOS ElementsHeaders")):204!==r?n.onError&&n.onError(new i.ErrorResponse(r,o,s)):n.onEnd&&n.onEnd(null):n.onError&&n.onError(new i.ProtocolError("Invalid EOS Status Code"))}else n.onError&&n.onError(new i.ProtocolError("EOS message has "+e.length+" elements (expected 4)"))},e.prototype.onCloseMessage=function(e){var t=e[0],n=e[1],r=e[2];if("number"==typeof t)if("object"!=typeof n||Array.isArray(n))this.close(new i.ProtocolError("Close message: Invalid EOS ElementsHeaders"));else{var o={error:r.error||"network_error",error_description:r.error_description||"Network error"};this.close(new i.ErrorResponse(t,n,o))}else this.close(new i.ProtocolError("Close message: Invalid EOS Status Code"))},e.prototype.onPongMessage=function(e){var t=e[0];this.lastSentPingID!==t&&this.close(new i.ProtocolError("Received pong with ID "+t+" but last sent ping ID was "+this.lastSentPingID)),window.clearTimeout(this.pongTimeout),delete this.pongTimeout,this.lastSentPingID=null},e.prototype.onPingMessage=function(e){var t=e[0];this.sendMessage(this.getMessage(17,t))},e}();t.default=u},function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0});var r=n(3),o=n(9),i=n(1),s=function(){function e(e){if(!e.locator)throw new Error("Expected `locator` property in Instance options!");var t=e.locator.split(":");if(3!==t.length)throw new Error("The instance locator supplied is invalid. Did you copy it correctly from the Pusher dashboard?");if(!e.serviceName)throw new Error("Expected `serviceName` property in Instance options!");if(!e.serviceVersion)throw new Error("Expected `serviceVersion` property in Instance options!");this.platformVersion=t[0],this.cluster=t[1],this.id=t[2],this.serviceName=e.serviceName,this.serviceVersion=e.serviceVersion,this.host=e.host||this.cluster+"."+o.HOST_BASE,this.logger=e.logger||new i.ConsoleLogger,this.client=e.client||new r.BaseClient({encrypted:e.encrypted,host:this.host,logger:this.logger}),this.tokenProvider=e.tokenProvider}return e.prototype.request=function(e,t){return e.path=this.absPath(e.path),null!=e.headers&&void 0!==e.headers||(e.headers={}),e.tokenProvider=e.tokenProvider||this.tokenProvider,this.client.request(e,t)},e.prototype.subscribeNonResuming=function(e){var t=e.headers||{},n=e.retryStrategyOptions||{},r=e.tokenProvider||this.tokenProvider;return this.client.subscribeNonResuming(this.absPath(e.path),t,e.listeners,n,r)},e.prototype.subscribeResuming=function(e){var t=e.headers||{},n=e.retryStrategyOptions||{},r=e.tokenProvider||this.tokenProvider;return this.client.subscribeResuming(this.absPath(e.path),t,e.listeners,n,e.initialEventId,r)},e.prototype.absPath=function(e){return("/services/"+this.serviceName+"/"+this.serviceVersion+"/"+this.id+"/"+e).replace(/\/+/g,"/").replace(/\/+$/,"")},e}();t.default=s}])},e.exports=n()}(e={exports:{}},e.exports),e.exports);(t=n)&&t.__esModule&&Object.prototype.hasOwnProperty.call(t,"default")&&t.default;var r=n.BaseClient,o=n.HOST_BASE,i=n.Instance,s=n.sendRawRequest;function a(e){return null!=e&&"object"==typeof e&&!0===e["@@functional/placeholder"]}function u(e){return function t(n){return 0===arguments.length||a(n)?t:e.apply(this,arguments)}}function c(e){return function t(n,r){switch(arguments.length){case 0:return t;case 1:return a(n)?t:u(function(t){return e(n,t)});default:return a(n)&&a(r)?t:a(n)?u(function(t){return e(t,r)}):a(r)?u(function(t){return e(n,t)}):e(n,r)}}}function h(e,t){var n;e=e||[],t=t||[];var r=e.length,o=t.length,i=[];for(n=0;n<r;)i[i.length]=e[n],n+=1;for(n=0;n<o;)i[i.length]=t[n],n+=1;return i}function d(e,t){switch(e){case 0:return function(){return t.apply(this,arguments)};case 1:return function(e){return t.apply(this,arguments)};case 2:return function(e,n){return t.apply(this,arguments)};case 3:return function(e,n,r){return t.apply(this,arguments)};case 4:return function(e,n,r,o){return t.apply(this,arguments)};case 5:return function(e,n,r,o,i){return t.apply(this,arguments)};case 6:return function(e,n,r,o,i,s){return t.apply(this,arguments)};case 7:return function(e,n,r,o,i,s,a){return t.apply(this,arguments)};case 8:return function(e,n,r,o,i,s,a,u){return t.apply(this,arguments)};case 9:return function(e,n,r,o,i,s,a,u,c){return t.apply(this,arguments)};case 10:return function(e,n,r,o,i,s,a,u,c,h){return t.apply(this,arguments)};default:throw new Error("First argument to _arity must be a non-negative integer no greater than ten")}}function l(e,t,n){return function(){for(var r=[],o=0,i=e,s=0;s<t.length||o<arguments.length;){var u;s<t.length&&(!a(t[s])||o>=arguments.length)?u=t[s]:(u=arguments[o],o+=1),r[s]=u,a(u)||(i-=1),s+=1}return i<=0?n.apply(this,r):d(i,l(e,r,n))}}var f=c(function(e,t){return 1===e?u(t):d(e,l(e,[],t))});function p(e){return function t(n,r,o){switch(arguments.length){case 0:return t;case 1:return a(n)?t:c(function(t,r){return e(n,t,r)});case 2:return a(n)&&a(r)?t:a(n)?c(function(t,n){return e(t,r,n)}):a(r)?c(function(t,r){return e(n,t,r)}):u(function(t){return e(n,r,t)});default:return a(n)&&a(r)&&a(o)?t:a(n)&&a(r)?c(function(t,n){return e(t,n,o)}):a(n)&&a(o)?c(function(t,n){return e(t,r,n)}):a(r)&&a(o)?c(function(t,r){return e(n,t,r)}):a(n)?u(function(t){return e(t,r,o)}):a(r)?u(function(t){return e(n,t,o)}):a(o)?u(function(t){return e(n,r,t)}):e(n,r,o)}}}var g=Array.isArray||function(e){return null!=e&&e.length>=0&&"[object Array]"===Object.prototype.toString.call(e)};function m(e,t,n){return function(){if(0===arguments.length)return n();var r=Array.prototype.slice.call(arguments,0),o=r.pop();if(!g(o)){for(var i=0;i<e.length;){if("function"==typeof o[e[i]])return o[e[i]].apply(o,r);i+=1}if(function(e){return"function"==typeof e["@@transducer/step"]}(o))return t.apply(null,r)(o)}return n.apply(this,arguments)}}var v={init:function(){return this.xf["@@transducer/init"]()},result:function(e){return this.xf["@@transducer/result"](e)}},b=c(function(e,t){return t>e?t:e});function y(e,t){for(var n=0,r=t.length,o=Array(r);n<r;)o[n]=e(t[n]),n+=1;return o}function S(e){return"[object String]"===Object.prototype.toString.call(e)}var w=u(function(e){return!!g(e)||!!e&&("object"==typeof e&&(!S(e)&&(1===e.nodeType?!!e.length:0===e.length||e.length>0&&(e.hasOwnProperty(0)&&e.hasOwnProperty(e.length-1)))))}),I=function(){function e(e){this.f=e}return e.prototype["@@transducer/init"]=function(){throw new Error("init not implemented on XWrap")},e.prototype["@@transducer/result"]=function(e){return e},e.prototype["@@transducer/step"]=function(e,t){return this.f(e,t)},e}();function k(e){return new I(e)}var E=c(function(e,t){return d(e.length,function(){return e.apply(t,arguments)})});function R(e,t,n){for(var r=n.next();!r.done;){if((t=e["@@transducer/step"](t,r.value))&&t["@@transducer/reduced"]){t=t["@@transducer/value"];break}r=n.next()}return e["@@transducer/result"](t)}function T(e,t,n,r){return e["@@transducer/result"](n[r](E(e["@@transducer/step"],e),t))}var _="undefined"!=typeof Symbol?Symbol.iterator:"@@iterator";function O(e,t,n){if("function"==typeof e&&(e=k(e)),w(n))return function(e,t,n){for(var r=0,o=n.length;r<o;){if((t=e["@@transducer/step"](t,n[r]))&&t["@@transducer/reduced"]){t=t["@@transducer/value"];break}r+=1}return e["@@transducer/result"](t)}(e,t,n);if("function"==typeof n["fantasy-land/reduce"])return T(e,t,n,"fantasy-land/reduce");if(null!=n[_])return R(e,t,n[_]());if("function"==typeof n.next)return R(e,t,n);if("function"==typeof n.reduce)return T(e,t,n,"reduce");throw new TypeError("reduce: list must be array or iterable")}var P=function(){function e(e,t){this.xf=t,this.f=e}return e.prototype["@@transducer/init"]=v.init,e.prototype["@@transducer/result"]=v.result,e.prototype["@@transducer/step"]=function(e,t){return this.xf["@@transducer/step"](e,this.f(t))},e}(),N=c(function(e,t){return new P(e,t)});function U(e,t){return Object.prototype.hasOwnProperty.call(t,e)}var C=Object.prototype.toString,M=!{toString:null}.propertyIsEnumerable("toString"),A=["constructor","valueOf","isPrototypeOf","toString","propertyIsEnumerable","hasOwnProperty","toLocaleString"],D=function(){return arguments.propertyIsEnumerable("length")}(),j=function(e,t){for(var n=0;n<e.length;){if(e[n]===t)return!0;n+=1}return!1},x=u("function"!=typeof Object.keys||D?function(e){if(Object(e)!==e)return[];var t,n,r=[],o=D&&function(){return"[object Arguments]"===C.call(arguments)?function(e){return"[object Arguments]"===C.call(e)}:function(e){return U("callee",e)}}(e);for(t in e)!U(t,e)||o&&"length"===t||(r[r.length]=t);if(M)for(n=A.length-1;n>=0;)U(t=A[n],e)&&!j(r,t)&&(r[r.length]=t),n-=1;return r}:function(e){return Object(e)!==e?[]:Object.keys(e)}),L=c(m(["fantasy-land/map","map"],N,function(e,t){switch(Object.prototype.toString.call(t)){case"[object Function]":return f(t.length,function(){return e.call(this,t.apply(this,arguments))});case"[object Object]":return O(function(n,r){return n[r]=e(t[r]),n},{},x(t));default:return y(e,t)}})),B=c(function(e,t){for(var n=t,r=0;r<e.length;){if(null==n)return;n=n[e[r]],r+=1}return n}),q=c(function(e,t){return B([e],t)}),H=p(O),V=c(function(e,t){return h(t,[e])}),F=u(function(e){for(var t=x(e),n=t.length,r=[],o=0;o<n;)r[o]=e[t[o]],o+=1;return r});var J=u(function(e){return null===e?"Null":void 0===e?"Undefined":Object.prototype.toString.call(e).slice(8,-1)});function G(e,t){return function(){return t.call(this,e.apply(this,arguments))}}function W(e,t){return function(){var n=arguments.length;if(0===n)return t();var r=arguments[n-1];return g(r)||"function"!=typeof r[e]?t.apply(this,arguments):r[e].apply(r,Array.prototype.slice.call(arguments,0,n-1))}}var $=p(W("slice",function(e,t,n){return Array.prototype.slice.call(n,e,t)})),X=u(W("tail",$(1,1/0)));function z(){if(0===arguments.length)throw new Error("pipe requires at least one argument");return d(arguments[0].length,H(G,arguments[0],X(arguments)))}var K=u(function(e){return S(e)?e.split("").reverse().join(""):Array.prototype.slice.call(e,0).reverse()});function Y(){if(0===arguments.length)throw new Error("compose requires at least one argument");return z.apply(this,K(arguments))}function Z(e){for(var t,n=[];!(t=e.next()).done;)n.push(t.value);return n}function Q(e,t,n){for(var r=0,o=n.length;r<o;){if(e(t,n[r]))return!0;r+=1}return!1}var ee=c(function(e,t){return e===t?0!==e||1/e==1/t:e!=e&&t!=t});function te(e,t,n,r){var o=Z(e);function i(e,t){return ne(e,t,n.slice(),r.slice())}return!Q(function(e,t){return!Q(i,t,e)},Z(t),o)}function ne(e,t,n,r){if(ee(e,t))return!0;var o,i,s=J(e);if(s!==J(t))return!1;if(null==e||null==t)return!1;if("function"==typeof e["fantasy-land/equals"]||"function"==typeof t["fantasy-land/equals"])return"function"==typeof e["fantasy-land/equals"]&&e["fantasy-land/equals"](t)&&"function"==typeof t["fantasy-land/equals"]&&t["fantasy-land/equals"](e);if("function"==typeof e.equals||"function"==typeof t.equals)return"function"==typeof e.equals&&e.equals(t)&&"function"==typeof t.equals&&t.equals(e);switch(s){case"Arguments":case"Array":case"Object":if("function"==typeof e.constructor&&"Promise"===(o=e.constructor,null==(i=String(o).match(/^function (\w*)/))?"":i[1]))return e===t;break;case"Boolean":case"Number":case"String":if(typeof e!=typeof t||!ee(e.valueOf(),t.valueOf()))return!1;break;case"Date":if(!ee(e.valueOf(),t.valueOf()))return!1;break;case"Error":return e.name===t.name&&e.message===t.message;case"RegExp":if(e.source!==t.source||e.global!==t.global||e.ignoreCase!==t.ignoreCase||e.multiline!==t.multiline||e.sticky!==t.sticky||e.unicode!==t.unicode)return!1}for(var a=n.length-1;a>=0;){if(n[a]===e)return r[a]===t;a-=1}switch(s){case"Map":return e.size===t.size&&te(e.entries(),t.entries(),n.concat([e]),r.concat([t]));case"Set":return e.size===t.size&&te(e.values(),t.values(),n.concat([e]),r.concat([t]));case"Arguments":case"Array":case"Object":case"Boolean":case"Number":case"String":case"Date":case"Error":case"RegExp":case"Int8Array":case"Uint8Array":case"Uint8ClampedArray":case"Int16Array":case"Uint16Array":case"Int32Array":case"Uint32Array":case"Float32Array":case"Float64Array":case"ArrayBuffer":break;default:return!1}var u=x(e);if(u.length!==x(t).length)return!1;var c=n.concat([e]),h=r.concat([t]);for(a=u.length-1;a>=0;){var d=u[a];if(!U(d,t)||!ne(t[d],e[d],c,h))return!1;a-=1}return!0}var re=c(function(e,t){return ne(e,t,[],[])});function oe(e,t){return function(e,t,n){var r,o;if("function"==typeof e.indexOf)switch(typeof t){case"number":if(0===t){for(r=1/t;n<e.length;){if(0===(o=e[n])&&1/o===r)return n;n+=1}return-1}if(t!=t){for(;n<e.length;){if("number"==typeof(o=e[n])&&o!=o)return n;n+=1}return-1}return e.indexOf(t,n);case"string":case"boolean":case"function":case"undefined":return e.indexOf(t,n);case"object":if(null===t)return e.indexOf(t,n)}for(;n<e.length;){if(re(e[n],t))return n;n+=1}return-1}(t,e,0)>=0}function ie(e){return'"'+e.replace(/\\/g,"\\\\").replace(/[\b]/g,"\\b").replace(/\f/g,"\\f").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/\t/g,"\\t").replace(/\v/g,"\\v").replace(/\0/g,"\\0").replace(/"/g,'\\"')+'"'}var se=function(e){return(e<10?"0":"")+e},ae="function"==typeof Date.prototype.toISOString?function(e){return e.toISOString()}:function(e){return e.getUTCFullYear()+"-"+se(e.getUTCMonth()+1)+"-"+se(e.getUTCDate())+"T"+se(e.getUTCHours())+":"+se(e.getUTCMinutes())+":"+se(e.getUTCSeconds())+"."+(e.getUTCMilliseconds()/1e3).toFixed(3).slice(2,5)+"Z"};var ue=function(){function e(e,t){this.xf=t,this.f=e}return e.prototype["@@transducer/init"]=v.init,e.prototype["@@transducer/result"]=v.result,e.prototype["@@transducer/step"]=function(e,t){return this.f(t)?this.xf["@@transducer/step"](e,t):e},e}(),ce=c(m(["filter"],c(function(e,t){return new ue(e,t)}),function(e,t){return n=t,"[object Object]"===Object.prototype.toString.call(n)?O(function(n,r){return e(t[r])&&(n[r]=t[r]),n},{},x(t)):function(e,t){for(var n=0,r=t.length,o=[];n<r;)e(t[n])&&(o[o.length]=t[n]),n+=1;return o}(e,t);var n})),he=c(function(e,t){return ce((n=e,function(){return!n.apply(this,arguments)}),t);var n});var de=u(function(e){return function e(t,n){var r=function(r){var o=n.concat([t]);return oe(r,o)?"<Circular>":e(r,o)},o=function(e,t){return y(function(t){return ie(t)+": "+r(e[t])},t.slice().sort())};switch(Object.prototype.toString.call(t)){case"[object Arguments]":return"(function() { return arguments; }("+y(r,t).join(", ")+"))";case"[object Array]":return"["+y(r,t).concat(o(t,he(function(e){return/^\d+$/.test(e)},x(t)))).join(", ")+"]";case"[object Boolean]":return"object"==typeof t?"new Boolean("+r(t.valueOf())+")":t.toString();case"[object Date]":return"new Date("+(isNaN(t.valueOf())?r(NaN):ie(ae(t)))+")";case"[object Null]":return"null";case"[object Number]":return"object"==typeof t?"new Number("+r(t.valueOf())+")":1/t==-1/0?"-0":t.toString(10);case"[object String]":return"object"==typeof t?"new String("+r(t.valueOf())+")":ie(t);case"[object Undefined]":return"undefined";default:if("function"==typeof t.toString){var i=t.toString();if("[object Object]"!==i)return i}return"{"+o(t,x(t)).join(", ")+"}"}}(e,[])}),le=c(oe),fe=c(function(e,t){for(var n=[],r=0,o=e.length;r<o;)oe(e[r],t)||oe(e[r],n)||(n[n.length]=e[r]),r+=1;return n}),pe=c(W("forEach",function(e,t){for(var n=t.length,r=0;r<n;)e(t[r]),r+=1;return t})),ge=c(function(e,t){for(var n=x(t),r=0;r<n.length;){var o=n[r];e(t[o],o,t),r+=1}return t}),me=c(U);function ve(e){return e}var be=u(ve),ye=function(){function e(){this._nativeSet="function"==typeof Set?new Set:null,this._items={}}return e.prototype.add=function(e){return!Se(e,!0,this)},e.prototype.has=function(e){return Se(e,!1,this)},e}();function Se(e,t,n){var r,o=typeof e;switch(o){case"string":case"number":return 0===e&&1/e==-1/0?!!n._items["-0"]||(t&&(n._items["-0"]=!0),!1):null!==n._nativeSet?t?(r=n._nativeSet.size,n._nativeSet.add(e),n._nativeSet.size===r):n._nativeSet.has(e):o in n._items?e in n._items[o]||(t&&(n._items[o][e]=!0),!1):(t&&(n._items[o]={},n._items[o][e]=!0),!1);case"boolean":if(o in n._items){var i=e?1:0;return!!n._items[o][i]||(t&&(n._items[o][i]=!0),!1)}return t&&(n._items[o]=e?[!1,!0]:[!0,!1]),!1;case"function":return null!==n._nativeSet?t?(r=n._nativeSet.size,n._nativeSet.add(e),n._nativeSet.size===r):n._nativeSet.has(e):o in n._items?!!oe(e,n._items[o])||(t&&n._items[o].push(e),!1):(t&&(n._items[o]=[e]),!1);case"undefined":return!!n._items[o]||(t&&(n._items[o]=!0),!1);case"object":if(null===e)return!!n._items.null||(t&&(n._items.null=!0),!1);default:return(o=Object.prototype.toString.call(e))in n._items?!!oe(e,n._items[o])||(t&&n._items[o].push(e),!1):(t&&(n._items[o]=[e]),!1)}}var we=c(function(e,t){for(var n,r,o=new ye,i=[],s=0;s<t.length;)n=e(r=t[s]),o.add(n)&&i.push(r),s+=1;return i})(be),Ie=c(function(e,t){return f(e+1,function(){var n,r=arguments[e];if(null!=r&&(n=r[t],"[object Function]"===Object.prototype.toString.call(n)))return r[t].apply(r,Array.prototype.slice.call(arguments,0,e));throw new TypeError(de(r)+' does not have a method named "'+t+'"')})}),ke=Ie(1,"join");var Ee=c(function(e,t){return Array.prototype.slice.call(t,0).sort(e)}),Re=Ie(1,"split"),Te=u(function(e){var t=[];for(var n in e)U(n,e)&&(t[t.length]=[n,e[n]]);return t}),_e="\t\n\v\f\r   ᠎             　\u2028\u2029\ufeff",Oe=(String.prototype.trim,"function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e}),Pe=function(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")},Ne=function(){function e(e,t){for(var n=0;n<t.length;n++){var r=t[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(e,r.key,r)}}return function(t,n,r){return n&&e(t.prototype,n),r&&e(t,r),t}}(),Ue=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(e[r]=n[r])}return e},Ce=function(e,t){var n={};for(var r in e)t.indexOf(r)>=0||Object.prototype.hasOwnProperty.call(e,r)&&(n[r]=e[r]);return n},Me=function(){return function(e,t){if(Array.isArray(e))return e;if(Symbol.iterator in Object(e))return function(e,t){var n=[],r=!0,o=!1,i=void 0;try{for(var s,a=e[Symbol.iterator]();!(r=(s=a.next()).done)&&(n.push(s.value),!t||n.length!==t);r=!0);}catch(e){o=!0,i=e}finally{try{!r&&a.return&&a.return()}finally{if(o)throw i}}return n}(e,t);throw new TypeError("Invalid attempt to destructure non-iterable instance")}}(),Ae=function(e){if(Array.isArray(e)){for(var t=0,n=Array(e.length);t<e.length;t++)n[t]=e[t];return n}return Array.from(e)},De=z(ce(function(e){return void 0!==e}),Te,L(function(e){var t=Me(e,2),n=t[0],r=t[1];return n+"="+encodeURIComponent(r)}),ke("&")),je=function(e,t,n){var r=void 0===n?"undefined":Oe(n);if(r!==t)throw new TypeError("expected "+e+" to be of type "+t+" but was of type "+r)},xe=function(e,t,n){if(!Array.isArray(n))throw new TypeError("expected "+e+" to be an array");n.forEach(function(n,r){return je(e+"["+r+"]",t,n)})},Le=function(e,t,n){je(e,"object",n),ge(function(n,r){return je(e+"."+r,t,n)},n)},Be=function(){return Math.floor(Date.now()/1e3)},qe=function(){function e(){var t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.url,r=t.queryParams,o=t.headers,i=t.withCredentials;Pe(this,e),je("url","string",n),r&&je("queryParams","object",r),o&&je("headers","object",o),this.url=n,this.queryParams=r,this.headers=o,this.withCredentials=i,this.fetchToken=this.fetchToken.bind(this),this.fetchFreshToken=this.fetchFreshToken.bind(this),this.cacheIsStale=this.cacheIsStale.bind(this),this.cache=this.cache.bind(this),this.clearCache=this.clearCache.bind(this),this.setUserId=this.setUserId.bind(this)}return Ne(e,[{key:"fetchToken",value:function(){var e=this;return this.cacheIsStale()?(this.req||this.fetchFreshToken()).then(function(t){var n=t.token,r=t.expiresIn;return e.cache(n,r),n}):Promise.resolve(this.cachedToken)}},{key:"fetchFreshToken",value:function(){var e,t,n=this;return this.req=s({method:"POST",url:(e=Ue({user_id:this.userId},this.queryParams),t=this.url,t+(le("?",t)?"&":"?")+De(e)),body:De({grant_type:"client_credentials"}),headers:Ue({"content-type":"application/x-www-form-urlencoded"},this.headers),withCredentials:this.withCredentials}).then(function(e){var t=JSON.parse(e),r=t.access_token,o=t.expires_in;return delete n.req,{token:r,expiresIn:o}}).catch(function(e){throw delete n.req,e}),this.req}},{key:"cacheIsStale",value:function(){return!this.cachedToken||Be()>this.cacheExpiresAt}},{key:"cache",value:function(e,t){this.cachedToken=e,this.cacheExpiresAt=Be()+t}},{key:"clearCache",value:function(){this.cachedToken=void 0,this.cacheExpiresAt=void 0}},{key:"setUserId",value:function(e){this.clearCache(),this.userId=e}}]),e}(),He=function(e){return{createdAt:e.created_at,createdByUserId:e.created_by_id,id:e.id,isPrivate:e.private,name:e.name,updatedAt:e.updated_at,customData:e.custom_data,deletedAt:e.deleted_at,unreadCount:e.unread_count,lastMessageAt:e.last_message_at}},Ve=function(e){return{avatarURL:e.avatar_url,createdAt:e.created_at,customData:e.custom_data,id:e.id,name:e.name,updatedAt:e.updated_at}},Fe=function(e){var t={roomId:e.room_id,id:e.id,senderId:e.user_id,createdAt:e.created_at,updatedAt:e.updated_at,deletedAt:e.deleted_at};return e.parts?t.parts=e.parts.map(function(e){return We(e)}):(t.text=e.text,e.attachment&&(t.attachment=Ge(e.attachment))),t},Je=function(e){return{position:e.position,updatedAt:e.updated_at,userId:e.user_id,roomId:e.room_id,type:e.cursor_type}},Ge=function(e){return{link:e.resource_link,type:e.type,name:e.name}},We=function(e){if(null!=e.content)return{partType:"inline",payload:{type:e.type,content:e.content}};if(null!=e.url)return{partType:"url",payload:{type:e.type,url:e.url}};if(null!=e.attachment)return{partType:"attachment",payload:{type:e.type,name:e.attachment.name,size:e.attachment.size,customData:e.attachment.custom_data,_id:e.attachment.id,_downloadURL:e.attachment.download_url,_expiration:new Date(e.attachment.expiration)}};throw new TypeError("failed to parse message part")},$e=function(){function e(t,n){Pe(this,e),this.avatarURL=t.avatarURL,this.createdAt=t.createdAt,this.customData=t.customData,this.id=t.id,this.name=t.name,this.updatedAt=t.updatedAt,this.presenceStore=n}return Ne(e,[{key:"presence",get:function(){return{state:this.presenceStore[this.id]||"unknown"}}}]),e}(),Xe=function(){function e(t){var n=t.instance,r=t.presenceStore,o=t.logger;Pe(this,e),this.instance=n,this.presenceStore=r,this.logger=o,this.reqs={},this.onSetHooks=[],this.users={},this.set=this.set.bind(this),this.get=this.get.bind(this),this.fetchMissingUsers=this.fetchMissingUsers.bind(this),this.fetchBasicUsers=this.fetchBasicUsers.bind(this),this.snapshot=this.snapshot.bind(this),this.getSync=this.getSync.bind(this),this.decorate=this.decorate.bind(this)}return Ne(e,[{key:"set",value:function(e){return this.users[e.id]=this.decorate(e),this.onSetHooks.forEach(function(t){return t(e.id)}),Promise.resolve(this.users[e.id])}},{key:"get",value:function(e){var t=this;return this.fetchMissingUsers([e]).then(function(){return t.users[e]})}},{key:"fetchMissingUsers",value:function(e){var t=this,n=fe(e,Object.values(this.users).map(function(e){return e.id})),r=fe(n,Object.keys(this.reqs));return r.length>0&&this.fetchBasicUsers(r),Promise.all(e.map(function(e){return t.reqs[e]}))}},{key:"fetchBasicUsers",value:function(e){var t,n,r,o,i,s=this,a=this.instance.request({method:"GET",path:(t="id",n=e,r="/users_by_ids",o=le("?",r)?"":"?",i=L(function(e){return encodeURIComponent(t)+"="+encodeURIComponent(e)},n),r+o+ke("&",i))}).then(function(t){JSON.parse(t).map(function(e){return Ve(e)}).forEach(function(e){return s.set(e)}),e.forEach(function(e){delete s.reqs[e]})}).catch(function(e){throw s.logger.warn("error fetching missing users:",e),e});e.forEach(function(e){s.reqs[e]=a})}},{key:"snapshot",value:function(){return this.users}},{key:"getSync",value:function(e){return this.users[e]}},{key:"decorate",value:function(e){return e?new $e(e,this.presenceStore):void 0}}]),e}(),ze=function(){function e(t){var n=t.basicRoom,r=t.userStore,o=t.isSubscribedTo,i=t.logger;Pe(this,e),this.createdAt=n.createdAt,this.createdByUserId=n.createdByUserId,this.deletedAt=n.deletedAt,this.id=n.id,this.isPrivate=n.isPrivate,this.name=n.name,this.updatedAt=n.updatedAt,this.customData=n.customData,this.unreadCount=n.unreadCount,this.lastMessageAt=n.lastMessageAt,this.userIds=[],this.userStore=r,this.isSubscribedTo=o,this.logger=i,this.eq=this.eq.bind(this)}return Ne(e,[{key:"eq",value:function(e){return this.createdAt===e.createdAt&&this.createdByUserId===e.createdByUserId&&this.deletedAt===e.deletedAt&&this.id===e.id&&this.isPrivate===e.isPrivate&&this.name===e.name&&this.updatedAt===e.updatedAt&&JSON.stringify(this.customData)===JSON.stringify(e.customData)}},{key:"users",get:function(){var e=this;if(!this.isSubscribedTo(this.id)){var t=new Error("Must be subscribed to room "+this.id+" to access users property");throw this.logger.error(t),t}return ce(function(t){return le(t.id,e.userIds)},F(this.userStore.snapshot()))}}]),e}(),Ke=function(){function e(t){Pe(this,e),this.instance=t.instance,this.userStore=t.userStore,this.isSubscribedTo=t.isSubscribedTo,this.logger=t.logger,this.rooms={},this.setSync=this.setSync.bind(this),this.set=this.set.bind(this),this.get=this.get.bind(this),this.popSync=this.popSync.bind(this),this.pop=this.pop.bind(this),this.addUserToRoom=this.addUserToRoom.bind(this),this.removeUserFromRoom=this.removeUserFromRoom.bind(this),this.updateSync=this.updateSync.bind(this),this.update=this.update.bind(this),this.fetchBasicRoom=this.fetchBasicRoom.bind(this),this.snapshot=this.snapshot.bind(this),this.getSync=this.getSync.bind(this),this.decorate=this.decorate.bind(this)}return Ne(e,[{key:"setSync",value:function(e){return this.rooms[e.id]||(this.rooms[e.id]=this.decorate(e)),this.rooms[e.id]}},{key:"set",value:function(e){return Promise.resolve(this.setSync(e))}},{key:"get",value:function(e){var t=this;return Promise.resolve(this.rooms[e]).then(function(n){return n||t.fetchBasicRoom(e).then(function(n){return t.set(e,n)})})}},{key:"popSync",value:function(e){var t=this.rooms[e];return delete this.rooms[e],t}},{key:"pop",value:function(e){return Promise.resolve(this.popSync(e))}},{key:"addUserToRoom",value:function(e,t){return Promise.all([this.get(e).then(function(e){return e.userIds=we(V(t,e.userIds)),e}),this.userStore.fetchMissingUsers([t])]).then(function(e){return Me(e,1)[0]})}},{key:"removeUserFromRoom",value:function(e,t){return this.get(e).then(function(e){return e.userIds=e.userIds.filter(function(e){return e!==t}),e})}},{key:"updateSync",value:function(e,t){var n=this.getSync(e);for(var r in t)n[r]=t[r];return n}},{key:"update",value:function(e,t){var n=this;return Promise.all([this.get(e).then(function(){return n.updateSync(e,t)}),this.userStore.fetchMissingUsers(t.userIds||[])]).then(function(e){return Me(e,1)[0]})}},{key:"fetchBasicRoom",value:function(e){var t=this;return this.instance.request({method:"GET",path:"/rooms/"+encodeURIComponent(e)}).then(z(JSON.parse,He)).catch(function(n){t.logger.warn("error fetching details for room "+e+":",n)})}},{key:"snapshot",value:function(){return this.rooms}},{key:"getSync",value:function(e){return this.rooms[e]}},{key:"decorate",value:function(e){return e?new ze({basicRoom:e,userStore:this.userStore,isSubscribedTo:this.isSubscribedTo,logger:this.logger}):void 0}}]),e}(),Ye=function(){function e(t,n,r){Pe(this,e),this.position=t.position,this.updatedAt=t.updatedAt,this.userId=t.userId,this.roomId=t.roomId,this.type=t.type,this.userStore=n,this.roomStore=r}return Ne(e,[{key:"user",get:function(){return this.userStore.getSync(this.userId)}},{key:"room",get:function(){return this.roomStore.getSync(this.roomId)}}]),e}(),Ze=function(){function e(t){var n=t.instance,r=t.userStore,o=t.roomStore,i=t.logger;Pe(this,e),this.instance=n,this.userStore=r,this.roomStore=o,this.logger=i,this.cursors={},this.set=this.set.bind(this),this.get=this.get.bind(this),this.getSync=this.getSync.bind(this),this.fetchBasicCursor=this.fetchBasicCursor.bind(this),this.decorate=this.decorate.bind(this)}return Ne(e,[{key:"set",value:function(e){var t=this,n=Qe(e.userId,e.roomId);return this.cursors[n]=this.decorate(e),this.userStore.fetchMissingUsers([e.userId]).then(function(){return t.cursors[n]})}},{key:"get",value:function(e,t){var n=this,r=Qe(e,t);return this.cursors[r]?Promise.resolve(this.cursors[r]):this.fetchBasicCursor(e,t).then(function(e){return n.set(e)})}},{key:"getSync",value:function(e,t){return this.cursors[Qe(e,t)]}},{key:"fetchBasicCursor",value:function(e,t){var n=this;return this.instance.request({method:"GET",path:"/cursors/0/rooms/"+encodeURIComponent(t)+"/users/"+encodeURIComponent(e)}).then(function(e){var t=JSON.parse(e);if(t)return Je(t)}).catch(function(e){throw n.logger.warn("error fetching cursor:",e),e})}},{key:"decorate",value:function(e){return e?new Ye(e,this.userStore,this.roomStore):void 0}}]),e}(),Qe=function(e,t){return encodeURIComponent(e)+"/"+encodeURIComponent(t)},et=2e4,tt=function(){function e(t){var n=t.hooks,r=t.instance,o=t.logger;Pe(this,e),this.hooks=n,this.instance=r,this.logger=o,this.lastSentRequests={},this.timers={},this.sendThrottledRequest=this.sendThrottledRequest.bind(this),this.onIsTyping=this.onIsTyping.bind(this),this.onStarted=this.onStarted.bind(this),this.onStopped=this.onStopped.bind(this)}return Ne(e,[{key:"sendThrottledRequest",value:function(e){var t=this,n=Date.now(),r=this.lastSentRequests[e];return r&&n-r<1e3?Promise.resolve():(this.lastSentRequests[e]=n,this.instance.request({method:"POST",path:"/rooms/"+encodeURIComponent(e)+"/typing_indicators"}).catch(function(n){throw delete t.typingRequestSent[e],t.logger.warn("Error sending typing indicator in room "+e,n),n}))}},{key:"onIsTyping",value:function(e,t){var n=this;this.timers[e.id]||(this.timers[e.id]={}),this.timers[e.id][t.id]?clearTimeout(this.timers[e.id][t.id]):this.onStarted(e,t),this.timers[e.id][t.id]=setTimeout(function(){n.onStopped(e,t),delete n.timers[e.id][t.id]},1500)}},{key:"onStarted",value:function(e,t){this.hooks.global.onUserStartedTyping&&this.hooks.global.onUserStartedTyping(e,t),this.hooks.rooms[e.id]&&this.hooks.rooms[e.id].onUserStartedTyping&&this.hooks.rooms[e.id].onUserStartedTyping(t)}},{key:"onStopped",value:function(e,t){this.hooks.global.onUserStoppedTyping&&this.hooks.global.onUserStoppedTyping(e,t),this.hooks.rooms[e.id]&&this.hooks.rooms[e.id].onUserStoppedTyping&&this.hooks.rooms[e.id].onUserStoppedTyping(t)}}]),e}();function nt(e){var t=e.basicCursors,n=e.cursorStore,r=e.onNewCursorHook;return Promise.all(t.map(function(e){var t=n.getSync(e.userId,e.roomId);if(!t||t.position!==e.position)return n.set(e).then(function(e){r&&r(e)})}))}var rt=function(){function e(t){Pe(this,e),this.userId=t.userId,this.hooks=t.hooks,this.instance=t.instance,this.roomStore=t.roomStore,this.cursorStore=t.cursorStore,this.roomSubscriptions=t.roomSubscriptions,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.currentUser=t.currentUser,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onInitialState=this.onInitialState.bind(this),this.onAddedToRoom=this.onAddedToRoom.bind(this),this.onRemovedFromRoom=this.onRemovedFromRoom.bind(this),this.onRoomUpdated=this.onRoomUpdated.bind(this),this.onRoomDeleted=this.onRoomDeleted.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("user subscription timed out"))},e.connectionTimeout),e.onSubscriptionEstablished=function(n){clearTimeout(e.timeout),t(n)},e.sub=e.instance.subscribeNonResuming({path:"/users",listeners:{onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling user subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"initial_state":this.onInitialState(t.data);break;case"added_to_room":this.onAddedToRoom(t.data);break;case"removed_from_room":this.onRemovedFromRoom(t.data);break;case"room_updated":this.onRoomUpdated(t.data);break;case"room_deleted":this.onRoomDeleted(t.data);break;case"new_cursor":this.onNewCursor(t.data)}}},{key:"onInitialState",value:function(e){var t=e.current_user,n=e.rooms,r=e.cursors,o=Ve(t),i=n.map(function(e){return He(e)}),s=r.map(function(e){return Je(e)});this.established?function(e){var t=e.basicUser,n=e.basicRooms,r=e.basicCursors,o=e.currentUser,i=e.roomStore,s=e.cursorStore,a=e.hooks;o.setPropertiesFromBasicUser(t);var u=!0,c=!1,h=void 0;try{for(var d,l=n[Symbol.iterator]();!(u=(d=l.next()).done);u=!0){var f=d.value,p=i.getSync(f.id);if(!p){var g=i.setSync(f);a.global.onAddedToRoom&&a.global.onAddedToRoom(g)}p&&!p.eq(f)&&(i.updateSync(f.id,f),a.global.onRoomUpdated&&a.global.onRoomUpdated(p))}}catch(e){c=!0,h=e}finally{try{!u&&l.return&&l.return()}finally{if(c)throw h}}var m=function(e){if(!n.some(function(t){return t.id===e})){var t=i.popSync(e);a.global.onRemovedFromRoom&&a.global.onRemovedFromRoom(t)}};for(var v in i.snapshot())m(v);nt({basicCursors:r,cursorStore:s,onNewCursorHook:a.global.onNewReadCursor})}({basicUser:o,basicRooms:i,basicCursors:s,currentUser:this.currentUser,roomStore:this.roomStore,cursorStore:this.cursorStore,hooks:this.hooks}):(this.established=!0,this.onSubscriptionEstablished({basicUser:o,basicRooms:i,basicCursors:s}))}},{key:"onAddedToRoom",value:function(e){var t=this,n=e.room;this.roomStore.set(He(n)).then(function(e){t.hooks.global.onAddedToRoom&&t.hooks.global.onAddedToRoom(e)})}},{key:"onRemovedFromRoom",value:function(e){var t=this,n=e.room_id;this.roomStore.pop(n).then(function(e){e&&t.hooks.global.onRemovedFromRoom&&t.hooks.global.onRemovedFromRoom(e)})}},{key:"onRoomUpdated",value:function(e){var t=this,n=e.room,r=He(n);this.roomStore.update(r.id,r).then(function(e){t.hooks.global.onRoomUpdated&&t.hooks.global.onRoomUpdated(e)})}},{key:"onRoomDeleted",value:function(e){var t=this,n=e.room_id;this.roomStore.pop(n).then(function(e){e&&t.hooks.global.onRoomDeleted&&t.hooks.global.onRoomDeleted(e)})}},{key:"onNewCursor",value:function(e){var t=this;return this.cursorStore.set(Je(e)).then(function(e){t.hooks.global.onNewReadCursor&&0===e.type&&t.hooks.global.onNewReadCursor(e)})}}]),e}(),ot=function(){function e(t){Pe(this,e),this.userId=t.userId,this.instance=t.instance,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("presence subscription timed out"))},e.connectionTimeout),e.sub=e.instance.subscribeNonResuming({path:"/users/"+encodeURIComponent(e.userId)+"/register",listeners:{onOpen:function(){clearTimeout(e.timeout),t()},onError:function(t){clearTimeout(e.timeout),n(t)}}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling presence subscription",e)}}}]),e}(),it=function(){function e(t){Pe(this,e),this.userId=t.userId,this.hooks=t.hooks,this.instance=t.instance,this.userStore=t.userStore,this.roomStore=t.roomStore,this.presenceStore=t.presenceStore,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onPresenceState=this.onPresenceState.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("user presence subscription timed out"))},e.connectionTimeout),e.onSubscriptionEstablished=function(){clearTimeout(e.timeout),t()},e.sub=e.instance.subscribeNonResuming({path:"/users/"+encodeURIComponent(e.userId),listeners:{onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling user presence subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"presence_state":this.onPresenceState(t.data)}}},{key:"onPresenceState",value:function(e){var t=this;this.onSubscriptionEstablished();var n=this.presenceStore[this.userId]||"unknown",r=function(e){return{state:["online","offline"].includes(e.state)?e.state:"unknown"}}(e).state;r!==n&&(this.presenceStore[this.userId]=r,this.userStore.get(this.userId).then(function(e){t.hooks.global.onPresenceChanged&&t.hooks.global.onPresenceChanged({current:r,previous:n},e),Y(pe(function(o){var i=Me(o,2),s=i[0],a=i[1];return t.roomStore.get(s).then(function(t){le(e.id,t.userIds)&&a.onPresenceChanged({current:r,previous:n},e)})}),ce(function(e){return void 0!==e[1].onPresenceChanged}),Te)(t.hooks.rooms)}))}}]),e}(),st=function(){function e(t){Pe(this,e),this.onNewCursorHook=t.onNewCursorHook,this.roomId=t.roomId,this.cursorStore=t.cursorStore,this.instance=t.instance,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onInitialState=this.onInitialState.bind(this),this.onNewCursor=this.onNewCursor.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("cursor subscription timed out"))},e.connectionTimeout),e.onSubscriptionEstablished=function(n){clearTimeout(e.timeout),t(n)},e.sub=e.instance.subscribeNonResuming({path:"/cursors/0/rooms/"+encodeURIComponent(e.roomId),listeners:{onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling cursor subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"initial_state":this.onInitialState(t.data);break;case"new_cursor":this.onNewCursor(t.data)}}},{key:"onInitialState",value:function(e){var t=this,n=e.cursors.map(function(e){return Je(e)});this.established?nt({basicCursors:n,cursorStore:this.cursorStore,onNewCursorHook:this.onNewCursorHook}):(this.established=!0,Promise.all(n.map(function(e){return t.cursorStore.set(e)})).then(this.onSubscriptionEstablished))}},{key:"onNewCursor",value:function(e){var t=this;return this.cursorStore.set(Je(e)).then(function(e){return t.onNewCursorHook(e)})}}]),e}(),at=function(){function e(t,n,r){Pe(this,e),this.type=t.type,this.name=t.name,this.size=t.size,void 0!==t.customData&&(this.customData=t.customData),this._id=t._id,this._downloadURL=t._downloadURL,this._expiration=t._expiration,this._roomId=n,this._instance=r,this.url=this.url.bind(this),this.urlExpiry=this.urlExpiry.bind(this),this._fetchNewDownloadURL=this._fetchNewDownloadURL.bind(this)}return Ne(e,[{key:"url",value:function(){return this.urlExpiry().getTime()-Date.now()<18e5?this._fetchNewDownloadURL():Promise.resolve(this._downloadURL)}},{key:"urlExpiry",value:function(){return this._expiration}},{key:"_fetchNewDownloadURL",value:function(){var e=this;return this._instance.request({method:"GET",path:"rooms/"+encodeURIComponent(this._roomId)+"/attachments/"+this._id}).then(function(t){var n=JSON.parse(t),r=n.download_url,o=n.expiration;return e._downloadURL=r,e._expiration=new Date(o),e._downloadURL})}}]),e}(),ut=function(){function e(t,n,r,o){var i=this;Pe(this,e),this.id=t.id,this.senderId=t.senderId,this.roomId=t.roomId,this.createdAt=t.createdAt,this.updatedAt=t.updatedAt,this.deletedAt=t.deletedAt,t.parts?this.parts=t.parts.map(function(e){var t=e.partType,n=e.payload;return"attachment"===t?{partType:t,payload:new at(n,i.roomId,o)}:{partType:t,payload:n}}):(this.text=t.text,t.attachment&&(this.attachment=t.attachment)),this.userStore=n,this.roomStore=r}return Ne(e,[{key:"sender",get:function(){return this.userStore.getSync(this.senderId)}},{key:"room",get:function(){return this.roomStore.getSync(this.roomId)}}]),e}(),ct=function(){function e(t){Pe(this,e),this.roomId=t.roomId,this.messageLimit=t.messageLimit,this.userId=t.userId,this.instance=t.instance,this.userStore=t.userStore,this.roomStore=t.roomStore,this.typingIndicators=t.typingIndicators,this.messageBuffer=[],this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.onMessageHook=t.onMessageHook,this.onMessageDeletedHook=t.onMessageDeletedHook,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onMessage=this.onMessage.bind(this),this.onMessageDeleted=this.onMessageDeleted.bind(this),this.flushBuffer=this.flushBuffer.bind(this),this.onIsTyping=this.onIsTyping.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("message subscription timed out"))},e.connectionTimeout),e.sub=e.instance.subscribeResuming({path:"/rooms/"+encodeURIComponent(e.roomId)+"?"+De({message_limit:e.messageLimit}),listeners:{onOpen:function(){clearTimeout(e.timeout),t()},onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling message subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"new_message":this.onMessage(t.data);break;case"message_deleted":this.onMessageDeleted(t.data);break;case"is_typing":this.onIsTyping(t.data)}}},{key:"onMessage",value:function(e){var t=this,n={message:new ut(Fe(e),this.userStore,this.roomStore,this.instance),ready:!1};this.messageBuffer.push(n),this.userStore.fetchMissingUsers([n.message.senderId]).catch(function(e){t.logger.error("error fetching missing user information:",e)}).then(function(){n.ready=!0,t.flushBuffer()})}},{key:"onMessageDeleted",value:function(e){this.onMessageDeletedHook(e.message_id)}},{key:"flushBuffer",value:function(){for(;this.messageBuffer.length>0&&this.messageBuffer[0].ready;)this.onMessageHook(this.messageBuffer.shift().message)}},{key:"onIsTyping",value:function(e){var t=this,n=e.user_id;n!==this.userId&&Promise.all([this.roomStore.get(this.roomId),this.userStore.get(n)]).then(function(e){var n=Me(e,2),r=n[0],o=n[1];return t.typingIndicators.onIsTyping(r,o)})}}]),e}(),ht=function(){function e(t){Pe(this,e),this.roomId=t.roomId,this.instance=t.instance,this.userStore=t.userStore,this.roomStore=t.roomStore,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.onUserJoinedRoomHook=t.onUserJoinedRoomHook,this.onUserLeftRoomHook=t.onUserLeftRoomHook,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onInitialState=this.onInitialState.bind(this),this.onUserJoined=this.onUserJoined.bind(this),this.onUserLeft=this.onUserLeft.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("membership subscription timed out"))},e.connectionTimeout),e.onSubscriptionEstablished=function(n){clearTimeout(e.timeout),t(n)},e.sub=e.instance.subscribeNonResuming({path:"/rooms/"+encodeURIComponent(e.roomId)+"/memberships",listeners:{onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling membership subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"initial_state":this.onInitialState(t.data);break;case"user_joined":this.onUserJoined(t.data);break;case"user_left":this.onUserLeft(t.data)}}},{key:"onInitialState",value:function(e){var t=this,n=e.user_ids;this.established?function(e){var t=e.userIds,n=e.roomId,r=e.roomStore,o=e.userStore,i=e.onUserJoinedRoomHook,s=e.onUserLeftRoomHook;o.fetchMissingUsers(t).then(function(){var e=r.getSync(n);return t.filter(function(t){return!e.userIds.includes(t)}).forEach(function(t){return o.get(t).then(function(t){return i(e,t)})}),e.userIds.filter(function(e){return!t.includes(e)}).forEach(function(t){return o.get(t).then(function(t){return s(e,t)})}),r.update(n,{userIds:t})})}({userIds:n,roomId:this.roomId,roomStore:this.roomStore,userStore:this.userStore,onUserJoinedRoomHook:this.onUserJoinedRoomHook,onUserLeftRoomHook:this.onUserLeftRoomHook}):(this.established=!0,this.roomStore.update(this.roomId,{userIds:n}).then(function(){t.onSubscriptionEstablished()}))}},{key:"onUserJoined",value:function(e){var t=this,n=e.user_id;this.roomStore.addUserToRoom(this.roomId,n).then(function(e){return t.userStore.get(n).then(function(n){return t.onUserJoinedRoomHook(e,n)})})}},{key:"onUserLeft",value:function(e){var t=this,n=e.user_id;this.roomStore.removeUserFromRoom(this.roomId,n).then(function(e){return t.userStore.get(n).then(function(n){return t.onUserLeftRoomHook(e,n)})})}}]),e}(),dt=function(){function e(t){Pe(this,e),this.buffer=[],this.messageSub=new ct({roomId:t.roomId,messageLimit:t.messageLimit,userId:t.userId,instance:t.serverInstance,userStore:t.userStore,roomStore:t.roomStore,typingIndicators:t.typingIndicators,logger:t.logger,connectionTimeout:t.connectionTimeout,onMessageHook:this.bufferWhileConnecting(function(e){t.hooks.rooms[t.roomId]&&t.hooks.rooms[t.roomId].onMessage&&t.hooks.rooms[t.roomId].onMessage(e)}),onMessageDeletedHook:this.bufferWhileConnecting(function(e){t.hooks.rooms[t.roomId]&&t.hooks.rooms[t.roomId].onMessageDeleted&&t.hooks.rooms[t.roomId].onMessageDeleted(e)})}),this.cursorSub=new st({roomId:t.roomId,cursorStore:t.cursorStore,instance:t.cursorsInstance,logger:t.logger,connectionTimeout:t.connectionTimeout,onNewCursorHook:this.bufferWhileConnecting(function(e){t.hooks.rooms[t.roomId]&&t.hooks.rooms[t.roomId].onNewReadCursor&&0===e.type&&e.userId!==t.userId&&t.hooks.rooms[t.roomId].onNewReadCursor(e)})}),this.membershipSub=new ht({roomId:t.roomId,instance:t.serverInstance,userStore:t.userStore,roomStore:t.roomStore,logger:t.logger,connectionTimeout:t.connectionTimeout,onUserJoinedRoomHook:this.bufferWhileConnecting(function(e,n){t.hooks.global.onUserJoinedRoom&&t.hooks.global.onUserJoinedRoom(e,n),t.hooks.rooms[e.id]&&t.hooks.rooms[e.id].onUserJoined&&t.hooks.rooms[e.id].onUserJoined(n)}),onUserLeftRoomHook:this.bufferWhileConnecting(function(e,n){t.hooks.global.onUserLeftRoom&&t.hooks.global.onUserLeftRoom(e,n),t.hooks.rooms[e.id]&&t.hooks.rooms[e.id].onUserLeft&&t.hooks.rooms[e.id].onUserLeft(n)})})}return Ne(e,[{key:"connect",value:function(){var e=this;return this.cancelled?Promise.reject(new Error("attempt to connect a cancelled room subscription")):Promise.all([this.messageSub.connect(),this.cursorSub.connect(),this.membershipSub.connect()]).then(function(){return e.flushBuffer()})}},{key:"cancel",value:function(){this.cancelled=!0,this.messageSub.cancel(),this.cursorSub.cancel(),this.membershipSub.cancel()}},{key:"bufferWhileConnecting",value:function(e){var t=this;return function(){for(var n=arguments.length,r=Array(n),o=0;o<n;o++)r[o]=arguments[o];t.connected?e.apply(void 0,r):t.buffer.push(e.bind.apply(e,[t].concat(r)))}}},{key:"flushBuffer",value:function(){this.connected=!0,this.buffer.forEach(function(e){return e()}),delete this.buffer}}]),e}(),lt=function(){function e(t){Pe(this,e),this.onNotificationHook=t.onNotificationHook,this.userId=t.userId,this.instance=t.instance,this.logger=t.logger,this.connectionTimeout=t.connectionTimeout,this.connect=this.connect.bind(this),this.cancel=this.cancel.bind(this),this.onEvent=this.onEvent.bind(this),this.onNotification=this.onNotification.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this;return new Promise(function(t,n){e.timeout=setTimeout(function(){n(new Error("notification subscription timed out"))},e.connectionTimeout),e.sub=e.instance.subscribeNonResuming({path:"/users/"+encodeURIComponent(e.userId),listeners:{onOpen:function(){clearTimeout(e.timeout),t()},onError:function(t){clearTimeout(e.timeout),n(t)},onEvent:e.onEvent}})})}},{key:"cancel",value:function(){clearTimeout(this.timeout);try{this.sub&&this.sub.unsubscribe()}catch(e){this.logger.debug("error when cancelling notification subscription",e)}}},{key:"onEvent",value:function(e){var t=e.body;switch(t.event_name){case"push_notification":this.onNotification(t.data)}}},{key:"onNotification",value:function(e){this.onNotificationHook(e)}}]),e}();var ft=function(){function e(t){var n=this,r=t.serverInstanceV2,o=t.serverInstanceV6,i=t.connectionTimeout,s=t.cursorsInstance,a=t.filesInstance,u=t.hooks,c=t.id,h=t.presenceInstance,d=t.beamsTokenProviderInstance,l=t.pushNotificationsInstance,f=t.beamsInstanceInitFn;Pe(this,e),this.hooks={global:u,rooms:{}},this.id=c,this.encodedId=encodeURIComponent(this.id),this.serverInstanceV2=r,this.serverInstanceV6=o,this.filesInstance=a,this.cursorsInstance=s,this.connectionTimeout=i,this.presenceInstance=h,this.beamsTokenProviderInstance=d,this.pushNotificationsInstance=l,this.beamsInstanceInitFn=f,this.logger=o.logger,this.presenceStore={},this.userStore=new Xe({instance:this.serverInstanceV6,presenceStore:this.presenceStore,logger:this.logger}),this.roomStore=new Ke({instance:this.serverInstanceV6,userStore:this.userStore,isSubscribedTo:function(e){return n.isSubscribedTo(e)},logger:this.logger}),this.cursorStore=new Ze({instance:this.cursorsInstance,userStore:this.userStore,roomStore:this.roomStore,logger:this.logger}),this.typingIndicators=new tt({hooks:this.hooks,instance:this.serverInstanceV6,logger:this.logger}),this.userStore.onSetHooks.push(function(e){return n.subscribeToUserPresence(e)}),this.roomSubscriptions={},this.readCursorBuffer={},this.userPresenceSubscriptions={},this.setReadCursor=this.setReadCursor.bind(this),this.readCursor=this.readCursor.bind(this),this.isTypingIn=this.isTypingIn.bind(this),this.createRoom=this.createRoom.bind(this),this.getJoinableRooms=this.getJoinableRooms.bind(this),this.joinRoom=this.joinRoom.bind(this),this.leaveRoom=this.leaveRoom.bind(this),this.addUserToRoom=this.addUserToRoom.bind(this),this.removeUserFromRoom=this.removeUserFromRoom.bind(this),this.sendMessage=this.sendMessage.bind(this),this.sendSimpleMessage=this.sendSimpleMessage.bind(this),this.sendMultipartMessage=this.sendMultipartMessage.bind(this),this.fetchMessages=this.fetchMessages.bind(this),this.fetchMultipartMessages=this.fetchMultipartMessages.bind(this),this.subscribeToRoom=this.subscribeToRoom.bind(this),this.subscribeToRoomMultipart=this.subscribeToRoomMultipart.bind(this),this.updateRoom=this.updateRoom.bind(this),this.deleteRoom=this.deleteRoom.bind(this),this.setReadCursorRequest=this.setReadCursorRequest.bind(this),this.uploadDataAttachment=this.uploadDataAttachment.bind(this),this.isMemberOf=this.isMemberOf.bind(this),this.isSubscribedTo=this.isSubscribedTo.bind(this),this.decorateMessage=this.decorateMessage.bind(this),this.setPropertiesFromBasicUser=this.setPropertiesFromBasicUser.bind(this),this.establishUserSubscription=this.establishUserSubscription.bind(this),this.establishPresenceSubscription=this.establishPresenceSubscription.bind(this),this.subscribeToUserPresence=this.subscribeToUserPresence.bind(this),this.disconnect=this.disconnect.bind(this),this._uploadAttachment=this._uploadAttachment.bind(this)}return Ne(e,[{key:"setReadCursor",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.roomId,r=t.position;return je("roomId","string",n),je("position","number",r),new Promise(function(t,o){void 0!==e.readCursorBuffer[n]?(e.readCursorBuffer[n].position=b(e.readCursorBuffer[n].position,r),e.readCursorBuffer[n].callbacks.push({resolve:t,reject:o})):(e.readCursorBuffer[n]={position:r,callbacks:[{resolve:t,reject:o}]},setTimeout(function(){e.setReadCursorRequest(Ue({roomId:n},e.readCursorBuffer[n])),delete e.readCursorBuffer[n]},500))})}},{key:"readCursor",value:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},t=e.roomId,n=e.userId,r=void 0===n?this.id:n;if(je("roomId","string",t),je("userId","string",r),r!==this.id&&!this.isSubscribedTo(t)){var o=new Error("Must be subscribed to room "+t+" to access member's read cursors");throw this.logger.error(o),o}return this.cursorStore.getSync(r,t)}},{key:"isTypingIn",value:function(){var e=(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{}).roomId;return je("roomId","string",e),this.typingIndicators.sendThrottledRequest(e)}},{key:"createRoom",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.id,r=t.name,o=t.pushNotificationTitleOverride,i=t.addUserIds,s=t.customData,a=Ce(t,["id","name","pushNotificationTitleOverride","addUserIds","customData"]);return n&&je("id","string",n),r&&je("name","string",r),o&&je("pushNotificationTitleOverride","string",o),i&&xe("addUserIds","string",i),s&&je("customData","object",s),this.serverInstanceV6.request({method:"POST",path:"/rooms",json:{id:n,created_by_id:this.id,name:r,push_notification_title_override:o,private:!!a.private,user_ids:i,custom_data:s}}).then(function(t){return e.roomStore.set(He(JSON.parse(t)))}).catch(function(t){throw e.logger.warn("error creating room:",t),t})}},{key:"getJoinableRooms",value:function(){var e=this;return this.serverInstanceV6.request({method:"GET",path:"/users/"+this.encodedId+"/rooms?joinable=true"}).then(z(JSON.parse,L(He))).catch(function(t){throw e.logger.warn("error getting joinable rooms:",t),t})}},{key:"joinRoom",value:function(){var e=this,t=(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{}).roomId;return je("roomId","string",t),this.isMemberOf(t)?this.roomStore.get(t):this.serverInstanceV6.request({method:"POST",path:"/users/"+this.encodedId+"/rooms/"+encodeURIComponent(t)+"/join"}).then(function(t){return e.roomStore.set(He(JSON.parse(t)))}).catch(function(n){throw e.logger.warn("error joining room "+t+":",n),n})}},{key:"leaveRoom",value:function(){var e=this,t=(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{}).roomId;return je("roomId","string",t),this.roomStore.get(t).then(function(n){return e.serverInstanceV6.request({method:"POST",path:"/users/"+e.encodedId+"/rooms/"+encodeURIComponent(t)+"/leave"}).then(function(){return n})}).catch(function(n){throw e.logger.warn("error leaving room "+t+":",n),n})}},{key:"addUserToRoom",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.userId,r=t.roomId;return je("userId","string",n),je("roomId","string",r),this.serverInstanceV6.request({method:"PUT",path:"/rooms/"+encodeURIComponent(r)+"/users/add",json:{user_ids:[n]}}).then(function(){return e.roomStore.addUserToRoom(r,n)}).catch(function(t){throw e.logger.warn("error adding user "+n+" to room "+r+":",t),t})}},{key:"removeUserFromRoom",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.userId,r=t.roomId;return je("userId","string",n),je("roomId","string",r),this.serverInstanceV6.request({method:"PUT",path:"/rooms/"+encodeURIComponent(r)+"/users/remove",json:{user_ids:[n]}}).then(function(){return e.roomStore.removeUserFromRoom(r,n)}).catch(function(t){throw e.logger.warn("error removing user "+n+" from room "+r+":",t),t})}},{key:"sendMessage",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.text,r=t.roomId,o=t.attachment;return je("text","string",n),je("roomId","string",r),new Promise(function(t,n){void 0!==o&&pt(o)?t(e.uploadDataAttachment(r,o)):void 0!==o&&gt(o)?t({resource_link:o.link,type:o.type}):void 0!==o?n(new TypeError("attachment was malformed")):t()}).then(function(t){return e.serverInstanceV2.request({method:"POST",path:"/rooms/"+encodeURIComponent(r)+"/messages",json:{text:n,attachment:t}})}).then(z(JSON.parse,q("message_id"))).catch(function(t){throw e.logger.warn("error sending message to room "+r+":",t),t})}},{key:"sendSimpleMessage",value:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},t=e.roomId,n=e.text;return this.sendMultipartMessage({roomId:t,parts:[{type:"text/plain",content:n}]})}},{key:"sendMultipartMessage",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.roomId,r=t.parts;return je("roomId","string",n),xe("parts","object",r),0===r.length?Promise.reject(new TypeError("message must contain at least one part")):Promise.all(r.map(function(t){return t.type=t.type||t.file&&t.file.type,je("part.type","string",t.type),t.content&&je("part.content","string",t.content),t.url&&je("part.url","string",t.url),t.name&&je("part.name","string",t.name),t.file&&je("part.file.size","number",t.file.size),t.file?e._uploadAttachment({roomId:n,part:t}):t})).then(function(t){return e.serverInstanceV6.request({method:"POST",path:"/rooms/"+encodeURIComponent(n)+"/messages",json:{parts:t.map(function(e){return{type:e.type,content:e.content,url:e.url,attachment:e.attachment}})}})}).then(function(e){return JSON.parse(e).message_id}).catch(function(t){throw e.logger.warn("error sending message to room "+n+":",t),t})}},{key:"fetchMessages",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.roomId,r=t.initialId,o=t.limit,i=t.direction,s=t.serverInstance;return je("roomId","string",n),r&&je("initialId","number",r),o&&je("limit","number",o),i&&function(e,t,n){if(!le(n,t))throw new TypeError("expected "+e+" to be one of "+t+" but was "+n)}("direction",["older","newer"],i),(s||this.serverInstanceV2).request({method:"GET",path:"/rooms/"+encodeURIComponent(n)+"/messages?"+De({initial_id:r,limit:o,direction:i})}).then(function(t){var n=JSON.parse(t).map(function(t){return e.decorateMessage(Fe(t))});return e.userStore.fetchMissingUsers(we(L(q("senderId"),n))).then(function(){return Ee(function(e,t){return e.id-t.id},n)})}).catch(function(t){throw e.logger.warn("error fetching messages from room "+n+":",t),t})}},{key:"fetchMultipartMessages",value:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};return this.fetchMessages(Ue({},e,{serverInstance:this.serverInstanceV6}))}},{key:"subscribeToRoom",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.roomId,r=t.hooks,o=void 0===r?{}:r,i=t.messageLimit,s=t.serverInstance;je("roomId","string",n),Le("hooks","function",o),i&&je("messageLimit","number",i),this.roomSubscriptions[n]&&this.roomSubscriptions[n].cancel(),this.hooks.rooms[n]=o;var a=new dt({serverInstance:s||this.serverInstanceV2,connectionTimeout:this.connectionTimeout,cursorStore:this.cursorStore,cursorsInstance:this.cursorsInstance,hooks:this.hooks,logger:this.logger,messageLimit:i,roomId:n,roomStore:this.roomStore,typingIndicators:this.typingIndicators,userId:this.id,userStore:this.userStore});return this.roomSubscriptions[n]=a,this.joinRoom({roomId:n}).then(function(e){return a.connect().then(function(){return e})}).catch(function(t){throw e.logger.warn("error subscribing to room "+n+":",t),t})}},{key:"subscribeToRoomMultipart",value:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};return this.subscribeToRoom(Ue({},e,{serverInstance:this.serverInstanceV6}))}},{key:"updateRoom",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.roomId,r=t.name,o=t.pushNotificationTitleOverride,i=t.customData,s=Ce(t,["roomId","name","pushNotificationTitleOverride","customData"]);return je("roomId","string",n),r&&je("name","string",r),o&&je("pushNotificationTitleOverride","string",o),s.private&&je("private","boolean",s.private),i&&je("customData","object",i),this.serverInstanceV6.request({method:"PUT",path:"/rooms/"+encodeURIComponent(n),json:{name:r,push_notification_title_override:o,private:s.private,custom_data:i}}).then(function(){}).catch(function(t){throw e.logger.warn("error updating room:",t),t})}},{key:"deleteRoom",value:function(){var e=this,t=(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{}).roomId;return je("roomId","string",t),this.serverInstanceV2.request({method:"DELETE",path:"/rooms/"+encodeURIComponent(t)}).then(function(){}).catch(function(t){throw e.logger.warn("error deleting room:",t),t})}},{key:"setReadCursorRequest",value:function(e){var t=this,n=e.roomId,r=e.position,o=e.callbacks;return this.cursorsInstance.request({method:"PUT",path:"/cursors/0/rooms/"+encodeURIComponent(n)+"/users/"+this.encodedId,json:{position:r}}).then(function(){return L(function(e){return e.resolve()},o)}).catch(function(e){t.logger.warn("error setting cursor:",e),L(function(t){return t.reject(e)},o)})}},{key:"uploadDataAttachment",value:function(e,t){var n=t.file,r=t.name,o=new FormData;return o.append("file",n,r),this.filesInstance.request({method:"POST",path:"/rooms/"+encodeURIComponent(e)+"/users/"+this.encodedId+"/files/"+encodeURIComponent(r),body:o}).then(JSON.parse)}},{key:"_uploadAttachment",value:function(e){var t=e.roomId,n=e.part,r=n.type,o=n.name,i=n.customData,a=n.file;return this.serverInstanceV6.request({method:"POST",path:"/rooms/"+encodeURIComponent(t)+"/attachments",json:{content_type:r,content_length:a.size,name:o||a.name,custom_data:i}}).then(function(e){var t=JSON.parse(e),n=t.attachment_id,o=t.upload_url;return s({method:"PUT",url:o,body:a,headers:{"content-type":r}}).then(function(){return{type:r,attachment:{id:n}}})})}},{key:"isMemberOf",value:function(e){return le(e,L(q("id"),this.rooms))}},{key:"isSubscribedTo",value:function(e){return me(e,this.roomSubscriptions)}},{key:"decorateMessage",value:function(e){return new ut(e,this.userStore,this.roomStore,this.serverInstanceV6)}},{key:"setPropertiesFromBasicUser",value:function(e){this.avatarURL=e.avatarURL,this.createdAt=e.createdAt,this.customData=e.customData,this.name=e.name,this.updatedAt=e.updatedAt}},{key:"establishUserSubscription",value:function(){var e=this;return this.userSubscription=new rt({hooks:this.hooks,userId:this.id,instance:this.serverInstanceV6,roomStore:this.roomStore,cursorStore:this.cursorStore,typingIndicators:this.typingIndicators,logger:this.logger,connectionTimeout:this.connectionTimeout,currentUser:this}),this.userSubscription.connect().then(function(t){var n=t.basicUser,r=t.basicRooms,o=t.basicCursors;return e.setPropertiesFromBasicUser(n),Promise.all([].concat(Ae(r.map(function(t){return e.roomStore.set(t)})),Ae(o.map(function(t){return e.cursorStore.set(t)}))))}).catch(function(t){throw e.logger.error("error establishing user subscription:",t),t})}},{key:"establishPresenceSubscription",value:function(){var e=this;return this.presenceSubscription=new ot({userId:this.id,instance:this.presenceInstance,logger:this.logger,connectionTimeout:this.connectionTimeout}),Promise.all([this.userStore.fetchBasicUsers([this.id]),this.subscribeToUserPresence(this.id),this.presenceSubscription.connect().catch(function(t){throw e.logger.warn("error establishing presence subscription:",t),t})])}},{key:"subscribeToUserPresence",value:function(e){if(this.userPresenceSubscriptions[e])return Promise.resolve();var t=new it({hooks:this.hooks,userId:e,instance:this.presenceInstance,userStore:this.userStore,roomStore:this.roomStore,presenceStore:this.presenceStore,logger:this.logger,connectionTimeout:this.connectionTimeout});return this.userPresenceSubscriptions[e]=t,t.connect()}},{key:"enablePushNotifications",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.onClick,r=t.serviceWorkerRegistration,o=t.showNotificationsTabOpen,i=void 0===o||o,s=t.showNotificationsTabClosed,a=void 0===s||s,u=t._Notification,c=void 0===u?Notification:u,h=t._visibilityStateOverride;try{if(n&&je("onClick","function",n),je("showNotificationsTabOpen","boolean",i),je("showNotificationsTabClosed","boolean",a),!this._hasPermissionToSendNotifications())return Promise.reject("Failed to get permission to send notifications");var d=[];return i&&d.push(this._enableTabOpenNotifications({onClick:n,Notification:c,visibilityStateOverride:h})),a?d.push(this._enableTabClosedNotifications(r)):d.push(this._disableTabClosedNotifications()),Promise.all(d).catch(function(t){return e.logger.warn("Chatkit error when enabling push notifications:",t),Promise.reject("Chatkit error when enabling push notifications: "+t)})}catch(e){return this.logger.warn("Chatkit error when enabling push notifications:",e),Promise.reject("Chatkit error when enabling push notifications: "+e)}}},{key:"disablePushNotifications",value:function(){var e=this;return this._disableTabClosedNotifications().then(function(){return e._disableTabOpenNotifications()})}},{key:"_hasPermissionToSendNotifications",value:function(){return Notification.requestPermission().then(function(e){return"granted"===e})}},{key:"_enableTabOpenNotifications",value:function(e){var t=e.onClick,n=e.Notification,r=e.visibilityStateOverride,o=new lt({onNotificationHook:function(e){return function(e){var t=e.notification,n=e.data,r=e.onClick,o=e.Notification;"hidden"===(e.visibilityStateOverride||document.visibilityState)&&(new o(t.title||"",{body:t.body||"",icon:t.icon,data:Object.assign(n,{pusher:{deep_link:t.deep_link}})}).onclick=function(e){e.preventDefault(),window.focus(),r&&r(e.target.data.chatkit),e.target.close()})}({notification:e.notification,data:e.data,onClick:t,Notification:n,visibilityStateOverride:r})},userId:this.id,instance:this.pushNotificationsInstance,logger:this.logger,connectionTimeout:this.connectionTimeout});return this.notificationSubscription=o,o.connect()}},{key:"_disableTabOpenNotifications",value:function(){this.notificationSubscription.cancel()}},{key:"_enableTabClosedNotifications",value:function(e){var t=this,n=function(e){return t.beamsTokenProviderInstance.request({method:"GET",path:"/beams-tokens?user_id="+encodeURIComponent(e)}).then(JSON.parse).catch(function(e){return Promise.reject("Internal error: "+e.statusCode+" status code, info: "+e.info.error_description)})};return this.beamsInstanceInitFn({serviceWorkerRegistration:e}).then(function(e){return e.start()}).then(function(e){return e.setUserId(t.id,{fetchToken:n})})}},{key:"_disableTabClosedNotifications",value:function(){return this.beamsInstanceInitFn().then(function(e){return e.stop()})}},{key:"disconnect",value:function(){this.userSubscription.cancel(),this.presenceSubscription.cancel(),this.notificationSubscription&&this.notificationSubscription.cancel(),ge(function(e){return e.cancel()},this.roomSubscriptions),ge(function(e){return e.cancel()},this.userPresenceSubscriptions)}},{key:"rooms",get:function(){return F(this.roomStore.snapshot())}},{key:"users",get:function(){return F(this.userStore.snapshot())}}]),e}(),pt=function(e){var t=e.file,n=e.name;return void 0!==t&&void 0!==n&&(je("attachment.file","object",t),je("attachment.name","string",n),!0)},gt=function(e){var t=e.link,n=e.type;return void 0!==t&&void 0!==n&&(je("attachment.link","string",t),je("attachment.type","string",n),!0)},mt="1.13.0";function vt(e,t,n){return t in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function bt({method:e,path:t,body:n=null,headers:r={}}){const o={method:e,headers:r};return null!==n&&(o.body=JSON.stringify(n),o.headers=function(e){for(var t=1;t<arguments.length;t++){var n=null!=arguments[t]?arguments[t]:{},r=Object.keys(n);"function"==typeof Object.getOwnPropertySymbols&&(r=r.concat(Object.getOwnPropertySymbols(n).filter(function(e){return Object.getOwnPropertyDescriptor(n,e).enumerable}))),r.forEach(function(t){vt(e,t,n[t])})}return e}({"Content-Type":"application/json"},r)),fetch(t,o).then(async e=>{e.ok||await async function(e){let t;try{const{error:n="Unknown error",description:r="No description"}=await e.json();t=`Unexpected status code ${e.status}: ${n}, ${r}`}catch(n){t=`Unexpected status code ${e.status}: Cannot parse error response`}throw new Error(t)}(e);try{return await e.json()}catch(e){return null}})}class yt{constructor(e){this._instanceId=e,this._dbConn=null}get _dbName(){return`beams-${this._instanceId}`}get isConnected(){return null!==this._dbConn}connect(){return new Promise((e,t)=>{const n=indexedDB.open(this._dbName);n.onsuccess=(t=>{const n=t.target.result;this._dbConn=n,this._readState().then(e=>null===e?this.clear():Promise.resolve()).then(e)}),n.onupgradeneeded=(e=>{e.target.result.createObjectStore("beams",{keyPath:"instance_id"})}),n.onerror=(e=>{const n=new Error(`Database error: ${e.target.error}`);t(n)})})}clear(){return this._writeState({instance_id:this._instanceId,device_id:null,token:null,user_id:null})}_readState(){if(!this.isConnected)throw new Error("Cannot read value: DeviceStateStore not connected to IndexedDB");return new Promise((e,t)=>{const n=this._dbConn.transaction("beams").objectStore("beams").get(this._instanceId);n.onsuccess=(t=>{const n=t.target.result;n||e(null),e(n)}),n.onerror=(e=>{t(e.target.error)})})}async _readProperty(e){const t=await this._readState();return null===t?null:t[e]||null}_writeState(e){if(!this.isConnected)throw new Error("Cannot write value: DeviceStateStore not connected to IndexedDB");return new Promise((t,n)=>{const r=this._dbConn.transaction("beams","readwrite").objectStore("beams").put(e);r.onsuccess=(e=>{t()}),r.onerror=(e=>{n(e.target.error)})})}async _writeProperty(e,t){const n=await this._readState();n[e]=t,await this._writeState(n)}getToken(){return this._readProperty("token")}setToken(e){return this._writeProperty("token",e)}getDeviceId(){return this._readProperty("device_id")}setDeviceId(e){return this._writeProperty("device_id",e)}getUserId(){return this._readProperty("user_id")}setUserId(e){return this._writeProperty("user_id",e)}getLastSeenSdkVersion(){return this._readProperty("last_seen_sdk_version")}setLastSeenSdkVersion(e){return this._writeProperty("last_seen_sdk_version",e)}getLastSeenUserAgent(){return this._readProperty("last_seen_user_agent")}setLastSeenUserAgent(e){return this._writeProperty("last_seen_user_agent",e)}}var St="0.9.0";const wt=`/service-worker.js?pusherBeamsWebSDKVersion=${St}`;class It{constructor({instanceId:e,deviceId:t,token:n,userId:r,serviceWorkerRegistration:o,deviceStateStore:i,endpointOverride:s=null}){this.instanceId=e,this.deviceId=t,this.token=n,this.userId=r,this._serviceWorkerRegistration=o,this._deviceStateStore=i,this._endpoint=s}get _baseURL(){return null!==this._endpoint?this._endpoint:`https://${this.instanceId}.pushnotifications.pusher.com`}async start(){if(!kt())return console.warn("Pusher Web Push Notifications only supports Google Chrome (whilst in Beta)"),this;if(null!==this.deviceId)return this;const{vapidPublicKey:e}=await this._getPublicKey(),t=await this._getPushToken(e),n=await this._registerDevice(t);return await this._deviceStateStore.setToken(t),await this._deviceStateStore.setDeviceId(n),await this._deviceStateStore.setLastSeenSdkVersion(St),await this._deviceStateStore.setLastSeenUserAgent(window.navigator.userAgent),this.token=t,this.deviceId=n,this}async setUserId(e,t){if(!kt())return void console.warn("Pusher Web Push Notifications only supports Google Chrome (whilst in Beta)");if(null===this.deviceId){const e=new Error(".start must be called before .setUserId");return Promise.reject(e)}if("string"!=typeof e)throw new Error(`User ID must be a string (was ${e})`);if(""===e)throw new Error("User ID cannot be the empty string");if(null!==this.userId&&this.userId!==e)throw new Error("Changing the `userId` is not allowed.");const n=`${this._baseURL}/device_api/v1/instances/${encodeURIComponent(this.instanceId)}/devices/web/${this.deviceId}/user`,{token:r}=await t.fetchToken(e),o={method:"PUT",path:n,headers:{Authorization:`Bearer ${r}`}};return await bt(o),this.userId=e,this._deviceStateStore.setUserId(e)}async stop(){kt()?null!==this.deviceId&&(await this._deleteDevice(),await this._deviceStateStore.clear(),this.deviceId=null,this.token=null,this.userId=null):console.warn("Pusher Web Push Notifications only supports Google Chrome (whilst in Beta)")}async clearAllState(){kt()?(await this.stop(),await this.start()):console.warn("Pusher Web Push Notifications only supports Google Chrome (whilst in Beta)")}async _getPublicKey(){return bt({method:"GET",path:`${this._baseURL}/device_api/v1/instances/${encodeURIComponent(this.instanceId)}/web-vapid-public-key`})}async _getPushToken(e){try{if(this._serviceWorkerRegistration);else{const{status:e}=await fetch(wt);if(200!==e)throw new Error("Cannot start SDK, service worker missing: No file found at /service-worker.js");window.navigator.serviceWorker.register(wt,{updateViaCache:"none"})}const t=await window.navigator.serviceWorker.ready,n=await t.pushManager.subscribe({userVisibleOnly:!0,applicationServerKey:function(e){const t="=".repeat((4-e.length%4)%4),n=(e+t).replace(/-/g,"+").replace(/_/g,"/"),r=window.atob(n);return Uint8Array.from([...r].map(e=>e.charCodeAt(0)))}(e)});return btoa(JSON.stringify(n))}catch(e){return Promise.reject(e)}}async _registerDevice(e){const t={method:"POST",path:`${this._baseURL}/device_api/v1/instances/${encodeURIComponent(this.instanceId)}/devices/web`,body:{token:e,metadata:{sdkVersion:St}}};return(await bt(t)).id}async _deleteDevice(){const e={method:"DELETE",path:`${this._baseURL}/device_api/v1/instances/${encodeURIComponent(this.instanceId)}/devices/web/${encodeURIComponent(this.deviceId)}`};await bt(e)}async _updateDeviceMetadata(){const e=window.navigator.userAgent,t=await this._deviceStateStore.getLastSeenUserAgent(),n=await this._deviceStateStore.getLastSeenSdkVersion();if(e===t&&St===n)return;const r={method:"PUT",path:`${this._baseURL}/device_api/v1/instances/${encodeURIComponent(this.instanceId)}/devices/web/${this.deviceId}/metadata`,body:{sdkVersion:St}};await bt(r),await this._deviceStateStore.setLastSeenSdkVersion(St),await this._deviceStateStore.setLastSeenUserAgent(e)}}function kt(){const e=window.navigator,t=e.vendor,n=null!==window.chrome&&void 0!==window.chrome,r=e.userAgent.indexOf("OPR")>-1,o=e.userAgent.indexOf("Edge")>-1;return n&&"Google Inc."===t&&!o&&!r||r}return{TokenProvider:qe,ChatManager:function(){function e(){var t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t.instanceLocator,s=t.tokenProvider,a=t.userId,u=Ce(t,["instanceLocator","tokenProvider","userId"]);Pe(this,e),je("instanceLocator","string",n),je("tokenProvider","object",s),je("tokenProvider.fetchToken","function",s.fetchToken),je("userId","string",a);var c=Re(":",n),h=Me(c,3),d=h[0],l=h[1],f=h[2];if(!d||!l||!f)throw new TypeError("expected instanceLocator to be of the format x:y:z, but was "+n);var p=u.baseClient||new r({host:l+"."+o,logger:u.logger,sdkProduct:"chatkit",sdkLanguage:u.sdkLanguage,sdkVersion:mt});"function"==typeof s.setUserId&&s.setUserId(a);var g={client:p,locator:n,logger:u.logger,tokenProvider:s};this.serverInstanceV2=new i(Ue({serviceName:"chatkit",serviceVersion:"v2"},g)),this.serverInstanceV6=new i(Ue({serviceName:"chatkit",serviceVersion:"v6"},g)),this.filesInstance=new i(Ue({serviceName:"chatkit_files",serviceVersion:"v1"},g)),this.cursorsInstance=new i(Ue({serviceName:"chatkit_cursors",serviceVersion:"v2"},g)),this.presenceInstance=new i(Ue({serviceName:"chatkit_presence",serviceVersion:"v2"},g)),this.beamsTokenProviderInstance=new i(Ue({serviceName:"chatkit_beams_token_provider",serviceVersion:"v1"},g)),this.pushNotificationsInstance=new i(Ue({serviceName:"chatkit_push_notifications",serviceVersion:"v1"},g)),this.beamsInstanceInitFn=u.beamsInstanceInitFn||function(e){return async function(e){if(!e)throw new Error("Config object required");const{instanceId:t,endpointOverride:n=null,serviceWorkerRegistration:r=null}=e;if(void 0===t)throw new Error("Instance ID is required");if("string"!=typeof t)throw new Error("Instance ID must be a string");if(0===t.length)throw new Error("Instance ID cannot be empty");if(!window.indexedDB)throw new Error("Pusher Beams does not support this browser version (IndexedDB not supported)");if(!("showNotification"in ServiceWorkerRegistration.prototype))throw new Error("Pusher Beams does not support this browser version (ServiceWorkerRegistration not supported)");if(!("PushManager"in window))throw new Error("Pusher Beams does not support this browser version (PushManager not supported)");const o=new yt(t);await o.connect();const i=await o.getDeviceId(),s=await o.getToken(),a=await o.getUserId(),u=new It({instanceId:t,deviceId:i,token:s,userId:a,serviceWorkerRegistration:r,deviceStateStore:o,endpointOverride:n});if(null!==i)try{await u._updateDeviceMetadata()}catch(e){}return u}(Ue({instanceId:f},e))},this.logger=this.serverInstanceV6.logger,this.userId=a,this.connectionTimeout=u.connectionTimeout||et,this.connect=this.connect.bind(this),this.disconnect=this.disconnect.bind(this)}return Ne(e,[{key:"connect",value:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};Le("hooks","function",t);var n=new ft({hooks:t,id:this.userId,serverInstanceV2:this.serverInstanceV2,serverInstanceV6:this.serverInstanceV6,filesInstance:this.filesInstance,cursorsInstance:this.cursorsInstance,presenceInstance:this.presenceInstance,beamsTokenProviderInstance:this.beamsTokenProviderInstance,pushNotificationsInstance:this.pushNotificationsInstance,beamsInstanceInitFn:this.beamsInstanceInitFn,connectionTimeout:this.connectionTimeout});return Promise.all([n.establishUserSubscription(),n.establishPresenceSubscription()]).then(function(){return e.currentUser=n,n})}},{key:"disconnect",value:function(){this.currentUser&&this.currentUser.disconnect()}},{key:"disablePushNotifications",value:function(){return this.currentUser?this.currentUser.disablePushNotifications().catch(function(e){return Promise.reject("Chatkit error when disabling push notifications: "+e.message)}):Promise.reject("Cannot disable notifications until .connect is called")}}]),e}()}});
 
@@ -3091,7 +3091,7 @@ module.exports = function xhrAdapter(config) {
 };
 
 }).call(this,require('_process'))
-},{"../core/createError":62,"./../core/settle":65,"./../helpers/btoa":69,"./../helpers/buildURL":70,"./../helpers/cookies":72,"./../helpers/isURLSameOrigin":74,"./../helpers/parseHeaders":76,"./../utils":78,"_process":234}],56:[function(require,module,exports){
+},{"../core/createError":62,"./../core/settle":65,"./../helpers/btoa":69,"./../helpers/buildURL":70,"./../helpers/cookies":72,"./../helpers/isURLSameOrigin":74,"./../helpers/parseHeaders":76,"./../utils":78,"_process":394}],56:[function(require,module,exports){
 'use strict';
 
 var utils = require('./utils');
@@ -3644,7 +3644,7 @@ utils.forEach(['post', 'put', 'patch'], function forEachMethodWithData(method) {
 module.exports = defaults;
 
 }).call(this,require('_process'))
-},{"./adapters/http":55,"./adapters/xhr":55,"./helpers/normalizeHeaderName":75,"./utils":78,"_process":234}],68:[function(require,module,exports){
+},{"./adapters/http":55,"./adapters/xhr":55,"./helpers/normalizeHeaderName":75,"./utils":78,"_process":394}],68:[function(require,module,exports){
 'use strict';
 
 module.exports = function bind(fn, thisArg) {
@@ -4325,7 +4325,7 @@ module.exports = {
   trim: trim
 };
 
-},{"./helpers/bind":68,"is-buffer":216}],79:[function(require,module,exports){
+},{"./helpers/bind":68,"is-buffer":376}],79:[function(require,module,exports){
 module.exports = { "default": require("core-js/library/fn/object/create"), __esModule: true };
 },{"core-js/library/fn/object/create":101}],80:[function(require,module,exports){
 module.exports = { "default": require("core-js/library/fn/object/define-property"), __esModule: true };
@@ -12307,7 +12307,6146 @@ function factory(ReactComponent, isValidElement, ReactNoopUpdateQueue) {
 module.exports = factory;
 
 }).call(this,require('_process'))
-},{"_process":234,"fbjs/lib/emptyObject":185,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"object-assign":233}],176:[function(require,module,exports){
+},{"_process":394,"fbjs/lib/emptyObject":345,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"object-assign":393}],176:[function(require,module,exports){
+var MILLISECONDS_IN_MINUTE = 60000
+
+/**
+ * Google Chrome as of 67.0.3396.87 introduced timezones with offset that includes seconds.
+ * They usually appear for dates that denote time before the timezones were introduced
+ * (e.g. for 'Europe/Prague' timezone the offset is GMT+00:57:44 before 1 October 1891
+ * and GMT+01:00:00 after that date)
+ *
+ * Date#getTimezoneOffset returns the offset in minutes and would return 57 for the example above,
+ * which would lead to incorrect calculations.
+ *
+ * This function returns the timezone offset in milliseconds that takes seconds in account.
+ */
+module.exports = function getTimezoneOffsetInMilliseconds (dirtyDate) {
+  var date = new Date(dirtyDate.getTime())
+  var baseTimezoneOffset = date.getTimezoneOffset()
+  date.setSeconds(0, 0)
+  var millisecondsPartOfTimezoneOffset = date.getTime() % MILLISECONDS_IN_MINUTE
+
+  return baseTimezoneOffset * MILLISECONDS_IN_MINUTE + millisecondsPartOfTimezoneOffset
+}
+
+},{}],177:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Add the specified number of days to the given date.
+ *
+ * @description
+ * Add the specified number of days to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of days to be added
+ * @returns {Date} the new date with the days added
+ *
+ * @example
+ * // Add 10 days to 1 September 2014:
+ * var result = addDays(new Date(2014, 8, 1), 10)
+ * //=> Thu Sep 11 2014 00:00:00
+ */
+function addDays (dirtyDate, dirtyAmount) {
+  var date = parse(dirtyDate)
+  var amount = Number(dirtyAmount)
+  date.setDate(date.getDate() + amount)
+  return date
+}
+
+module.exports = addDays
+
+},{"../parse/index.js":299}],178:[function(require,module,exports){
+var addMilliseconds = require('../add_milliseconds/index.js')
+
+var MILLISECONDS_IN_HOUR = 3600000
+
+/**
+ * @category Hour Helpers
+ * @summary Add the specified number of hours to the given date.
+ *
+ * @description
+ * Add the specified number of hours to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of hours to be added
+ * @returns {Date} the new date with the hours added
+ *
+ * @example
+ * // Add 2 hours to 10 July 2014 23:00:00:
+ * var result = addHours(new Date(2014, 6, 10, 23, 0), 2)
+ * //=> Fri Jul 11 2014 01:00:00
+ */
+function addHours (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMilliseconds(dirtyDate, amount * MILLISECONDS_IN_HOUR)
+}
+
+module.exports = addHours
+
+},{"../add_milliseconds/index.js":180}],179:[function(require,module,exports){
+var getISOYear = require('../get_iso_year/index.js')
+var setISOYear = require('../set_iso_year/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Add the specified number of ISO week-numbering years to the given date.
+ *
+ * @description
+ * Add the specified number of ISO week-numbering years to the given date.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of ISO week-numbering years to be added
+ * @returns {Date} the new date with the ISO week-numbering years added
+ *
+ * @example
+ * // Add 5 ISO week-numbering years to 2 July 2010:
+ * var result = addISOYears(new Date(2010, 6, 2), 5)
+ * //=> Fri Jun 26 2015 00:00:00
+ */
+function addISOYears (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return setISOYear(dirtyDate, getISOYear(dirtyDate) + amount)
+}
+
+module.exports = addISOYears
+
+},{"../get_iso_year/index.js":236,"../set_iso_year/index.js":306}],180:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Millisecond Helpers
+ * @summary Add the specified number of milliseconds to the given date.
+ *
+ * @description
+ * Add the specified number of milliseconds to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of milliseconds to be added
+ * @returns {Date} the new date with the milliseconds added
+ *
+ * @example
+ * // Add 750 milliseconds to 10 July 2014 12:45:30.000:
+ * var result = addMilliseconds(new Date(2014, 6, 10, 12, 45, 30, 0), 750)
+ * //=> Thu Jul 10 2014 12:45:30.750
+ */
+function addMilliseconds (dirtyDate, dirtyAmount) {
+  var timestamp = parse(dirtyDate).getTime()
+  var amount = Number(dirtyAmount)
+  return new Date(timestamp + amount)
+}
+
+module.exports = addMilliseconds
+
+},{"../parse/index.js":299}],181:[function(require,module,exports){
+var addMilliseconds = require('../add_milliseconds/index.js')
+
+var MILLISECONDS_IN_MINUTE = 60000
+
+/**
+ * @category Minute Helpers
+ * @summary Add the specified number of minutes to the given date.
+ *
+ * @description
+ * Add the specified number of minutes to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of minutes to be added
+ * @returns {Date} the new date with the minutes added
+ *
+ * @example
+ * // Add 30 minutes to 10 July 2014 12:00:00:
+ * var result = addMinutes(new Date(2014, 6, 10, 12, 0), 30)
+ * //=> Thu Jul 10 2014 12:30:00
+ */
+function addMinutes (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMilliseconds(dirtyDate, amount * MILLISECONDS_IN_MINUTE)
+}
+
+module.exports = addMinutes
+
+},{"../add_milliseconds/index.js":180}],182:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var getDaysInMonth = require('../get_days_in_month/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Add the specified number of months to the given date.
+ *
+ * @description
+ * Add the specified number of months to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of months to be added
+ * @returns {Date} the new date with the months added
+ *
+ * @example
+ * // Add 5 months to 1 September 2014:
+ * var result = addMonths(new Date(2014, 8, 1), 5)
+ * //=> Sun Feb 01 2015 00:00:00
+ */
+function addMonths (dirtyDate, dirtyAmount) {
+  var date = parse(dirtyDate)
+  var amount = Number(dirtyAmount)
+  var desiredMonth = date.getMonth() + amount
+  var dateWithDesiredMonth = new Date(0)
+  dateWithDesiredMonth.setFullYear(date.getFullYear(), desiredMonth, 1)
+  dateWithDesiredMonth.setHours(0, 0, 0, 0)
+  var daysInMonth = getDaysInMonth(dateWithDesiredMonth)
+  // Set the last day of the new month
+  // if the original date was the last day of the longer month
+  date.setMonth(desiredMonth, Math.min(daysInMonth, date.getDate()))
+  return date
+}
+
+module.exports = addMonths
+
+},{"../get_days_in_month/index.js":230,"../parse/index.js":299}],183:[function(require,module,exports){
+var addMonths = require('../add_months/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Add the specified number of year quarters to the given date.
+ *
+ * @description
+ * Add the specified number of year quarters to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of quarters to be added
+ * @returns {Date} the new date with the quarters added
+ *
+ * @example
+ * // Add 1 quarter to 1 September 2014:
+ * var result = addQuarters(new Date(2014, 8, 1), 1)
+ * //=> Mon Dec 01 2014 00:00:00
+ */
+function addQuarters (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  var months = amount * 3
+  return addMonths(dirtyDate, months)
+}
+
+module.exports = addQuarters
+
+},{"../add_months/index.js":182}],184:[function(require,module,exports){
+var addMilliseconds = require('../add_milliseconds/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Add the specified number of seconds to the given date.
+ *
+ * @description
+ * Add the specified number of seconds to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of seconds to be added
+ * @returns {Date} the new date with the seconds added
+ *
+ * @example
+ * // Add 30 seconds to 10 July 2014 12:45:00:
+ * var result = addSeconds(new Date(2014, 6, 10, 12, 45, 0), 30)
+ * //=> Thu Jul 10 2014 12:45:30
+ */
+function addSeconds (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMilliseconds(dirtyDate, amount * 1000)
+}
+
+module.exports = addSeconds
+
+},{"../add_milliseconds/index.js":180}],185:[function(require,module,exports){
+var addDays = require('../add_days/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Add the specified number of weeks to the given date.
+ *
+ * @description
+ * Add the specified number of week to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of weeks to be added
+ * @returns {Date} the new date with the weeks added
+ *
+ * @example
+ * // Add 4 weeks to 1 September 2014:
+ * var result = addWeeks(new Date(2014, 8, 1), 4)
+ * //=> Mon Sep 29 2014 00:00:00
+ */
+function addWeeks (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  var days = amount * 7
+  return addDays(dirtyDate, days)
+}
+
+module.exports = addWeeks
+
+},{"../add_days/index.js":177}],186:[function(require,module,exports){
+var addMonths = require('../add_months/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Add the specified number of years to the given date.
+ *
+ * @description
+ * Add the specified number of years to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of years to be added
+ * @returns {Date} the new date with the years added
+ *
+ * @example
+ * // Add 5 years to 1 September 2014:
+ * var result = addYears(new Date(2014, 8, 1), 5)
+ * //=> Sun Sep 01 2019 00:00:00
+ */
+function addYears (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMonths(dirtyDate, amount * 12)
+}
+
+module.exports = addYears
+
+},{"../add_months/index.js":182}],187:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Range Helpers
+ * @summary Is the given date range overlapping with another date range?
+ *
+ * @description
+ * Is the given date range overlapping with another date range?
+ *
+ * @param {Date|String|Number} initialRangeStartDate - the start of the initial range
+ * @param {Date|String|Number} initialRangeEndDate - the end of the initial range
+ * @param {Date|String|Number} comparedRangeStartDate - the start of the range to compare it with
+ * @param {Date|String|Number} comparedRangeEndDate - the end of the range to compare it with
+ * @returns {Boolean} whether the date ranges are overlapping
+ * @throws {Error} startDate of a date range cannot be after its endDate
+ *
+ * @example
+ * // For overlapping date ranges:
+ * areRangesOverlapping(
+ *   new Date(2014, 0, 10), new Date(2014, 0, 20), new Date(2014, 0, 17), new Date(2014, 0, 21)
+ * )
+ * //=> true
+ *
+ * @example
+ * // For non-overlapping date ranges:
+ * areRangesOverlapping(
+ *   new Date(2014, 0, 10), new Date(2014, 0, 20), new Date(2014, 0, 21), new Date(2014, 0, 22)
+ * )
+ * //=> false
+ */
+function areRangesOverlapping (dirtyInitialRangeStartDate, dirtyInitialRangeEndDate, dirtyComparedRangeStartDate, dirtyComparedRangeEndDate) {
+  var initialStartTime = parse(dirtyInitialRangeStartDate).getTime()
+  var initialEndTime = parse(dirtyInitialRangeEndDate).getTime()
+  var comparedStartTime = parse(dirtyComparedRangeStartDate).getTime()
+  var comparedEndTime = parse(dirtyComparedRangeEndDate).getTime()
+
+  if (initialStartTime > initialEndTime || comparedStartTime > comparedEndTime) {
+    throw new Error('The start of the range cannot be after the end of the range')
+  }
+
+  return initialStartTime < comparedEndTime && comparedStartTime < initialEndTime
+}
+
+module.exports = areRangesOverlapping
+
+},{"../parse/index.js":299}],188:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Return an index of the closest date from the array comparing to the given date.
+ *
+ * @description
+ * Return an index of the closest date from the array comparing to the given date.
+ *
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @param {Date[]|String[]|Number[]} datesArray - the array to search
+ * @returns {Number} an index of the date closest to the given date
+ * @throws {TypeError} the second argument must be an instance of Array
+ *
+ * @example
+ * // Which date is closer to 6 September 2015?
+ * var dateToCompare = new Date(2015, 8, 6)
+ * var datesArray = [
+ *   new Date(2015, 0, 1),
+ *   new Date(2016, 0, 1),
+ *   new Date(2017, 0, 1)
+ * ]
+ * var result = closestIndexTo(dateToCompare, datesArray)
+ * //=> 1
+ */
+function closestIndexTo (dirtyDateToCompare, dirtyDatesArray) {
+  if (!(dirtyDatesArray instanceof Array)) {
+    throw new TypeError(toString.call(dirtyDatesArray) + ' is not an instance of Array')
+  }
+
+  var dateToCompare = parse(dirtyDateToCompare)
+  var timeToCompare = dateToCompare.getTime()
+
+  var result
+  var minDistance
+
+  dirtyDatesArray.forEach(function (dirtyDate, index) {
+    var currentDate = parse(dirtyDate)
+    var distance = Math.abs(timeToCompare - currentDate.getTime())
+    if (result === undefined || distance < minDistance) {
+      result = index
+      minDistance = distance
+    }
+  })
+
+  return result
+}
+
+module.exports = closestIndexTo
+
+},{"../parse/index.js":299}],189:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Return a date from the array closest to the given date.
+ *
+ * @description
+ * Return a date from the array closest to the given date.
+ *
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @param {Date[]|String[]|Number[]} datesArray - the array to search
+ * @returns {Date} the date from the array closest to the given date
+ * @throws {TypeError} the second argument must be an instance of Array
+ *
+ * @example
+ * // Which date is closer to 6 September 2015: 1 January 2000 or 1 January 2030?
+ * var dateToCompare = new Date(2015, 8, 6)
+ * var result = closestTo(dateToCompare, [
+ *   new Date(2000, 0, 1),
+ *   new Date(2030, 0, 1)
+ * ])
+ * //=> Tue Jan 01 2030 00:00:00
+ */
+function closestTo (dirtyDateToCompare, dirtyDatesArray) {
+  if (!(dirtyDatesArray instanceof Array)) {
+    throw new TypeError(toString.call(dirtyDatesArray) + ' is not an instance of Array')
+  }
+
+  var dateToCompare = parse(dirtyDateToCompare)
+  var timeToCompare = dateToCompare.getTime()
+
+  var result
+  var minDistance
+
+  dirtyDatesArray.forEach(function (dirtyDate) {
+    var currentDate = parse(dirtyDate)
+    var distance = Math.abs(timeToCompare - currentDate.getTime())
+    if (result === undefined || distance < minDistance) {
+      result = currentDate
+      minDistance = distance
+    }
+  })
+
+  return result
+}
+
+module.exports = closestTo
+
+},{"../parse/index.js":299}],190:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Compare the two dates and return -1, 0 or 1.
+ *
+ * @description
+ * Compare the two dates and return 1 if the first date is after the second,
+ * -1 if the first date is before the second or 0 if dates are equal.
+ *
+ * @param {Date|String|Number} dateLeft - the first date to compare
+ * @param {Date|String|Number} dateRight - the second date to compare
+ * @returns {Number} the result of the comparison
+ *
+ * @example
+ * // Compare 11 February 1987 and 10 July 1989:
+ * var result = compareAsc(
+ *   new Date(1987, 1, 11),
+ *   new Date(1989, 6, 10)
+ * )
+ * //=> -1
+ *
+ * @example
+ * // Sort the array of dates:
+ * var result = [
+ *   new Date(1995, 6, 2),
+ *   new Date(1987, 1, 11),
+ *   new Date(1989, 6, 10)
+ * ].sort(compareAsc)
+ * //=> [
+ * //   Wed Feb 11 1987 00:00:00,
+ * //   Mon Jul 10 1989 00:00:00,
+ * //   Sun Jul 02 1995 00:00:00
+ * // ]
+ */
+function compareAsc (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var timeLeft = dateLeft.getTime()
+  var dateRight = parse(dirtyDateRight)
+  var timeRight = dateRight.getTime()
+
+  if (timeLeft < timeRight) {
+    return -1
+  } else if (timeLeft > timeRight) {
+    return 1
+  } else {
+    return 0
+  }
+}
+
+module.exports = compareAsc
+
+},{"../parse/index.js":299}],191:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Compare the two dates reverse chronologically and return -1, 0 or 1.
+ *
+ * @description
+ * Compare the two dates and return -1 if the first date is after the second,
+ * 1 if the first date is before the second or 0 if dates are equal.
+ *
+ * @param {Date|String|Number} dateLeft - the first date to compare
+ * @param {Date|String|Number} dateRight - the second date to compare
+ * @returns {Number} the result of the comparison
+ *
+ * @example
+ * // Compare 11 February 1987 and 10 July 1989 reverse chronologically:
+ * var result = compareDesc(
+ *   new Date(1987, 1, 11),
+ *   new Date(1989, 6, 10)
+ * )
+ * //=> 1
+ *
+ * @example
+ * // Sort the array of dates in reverse chronological order:
+ * var result = [
+ *   new Date(1995, 6, 2),
+ *   new Date(1987, 1, 11),
+ *   new Date(1989, 6, 10)
+ * ].sort(compareDesc)
+ * //=> [
+ * //   Sun Jul 02 1995 00:00:00,
+ * //   Mon Jul 10 1989 00:00:00,
+ * //   Wed Feb 11 1987 00:00:00
+ * // ]
+ */
+function compareDesc (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var timeLeft = dateLeft.getTime()
+  var dateRight = parse(dirtyDateRight)
+  var timeRight = dateRight.getTime()
+
+  if (timeLeft > timeRight) {
+    return -1
+  } else if (timeLeft < timeRight) {
+    return 1
+  } else {
+    return 0
+  }
+}
+
+module.exports = compareDesc
+
+},{"../parse/index.js":299}],192:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+var MILLISECONDS_IN_MINUTE = 60000
+var MILLISECONDS_IN_DAY = 86400000
+
+/**
+ * @category Day Helpers
+ * @summary Get the number of calendar days between the given dates.
+ *
+ * @description
+ * Get the number of calendar days between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar days
+ *
+ * @example
+ * // How many calendar days are between
+ * // 2 July 2011 23:00:00 and 2 July 2012 00:00:00?
+ * var result = differenceInCalendarDays(
+ *   new Date(2012, 6, 2, 0, 0),
+ *   new Date(2011, 6, 2, 23, 0)
+ * )
+ * //=> 366
+ */
+function differenceInCalendarDays (dirtyDateLeft, dirtyDateRight) {
+  var startOfDayLeft = startOfDay(dirtyDateLeft)
+  var startOfDayRight = startOfDay(dirtyDateRight)
+
+  var timestampLeft = startOfDayLeft.getTime() -
+    startOfDayLeft.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+  var timestampRight = startOfDayRight.getTime() -
+    startOfDayRight.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+
+  // Round the number of days to the nearest integer
+  // because the number of milliseconds in a day is not constant
+  // (e.g. it's different in the day of the daylight saving time clock shift)
+  return Math.round((timestampLeft - timestampRight) / MILLISECONDS_IN_DAY)
+}
+
+module.exports = differenceInCalendarDays
+
+},{"../start_of_day/index.js":313}],193:[function(require,module,exports){
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+
+var MILLISECONDS_IN_MINUTE = 60000
+var MILLISECONDS_IN_WEEK = 604800000
+
+/**
+ * @category ISO Week Helpers
+ * @summary Get the number of calendar ISO weeks between the given dates.
+ *
+ * @description
+ * Get the number of calendar ISO weeks between the given dates.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar ISO weeks
+ *
+ * @example
+ * // How many calendar ISO weeks are between 6 July 2014 and 21 July 2014?
+ * var result = differenceInCalendarISOWeeks(
+ *   new Date(2014, 6, 21),
+ *   new Date(2014, 6, 6)
+ * )
+ * //=> 3
+ */
+function differenceInCalendarISOWeeks (dirtyDateLeft, dirtyDateRight) {
+  var startOfISOWeekLeft = startOfISOWeek(dirtyDateLeft)
+  var startOfISOWeekRight = startOfISOWeek(dirtyDateRight)
+
+  var timestampLeft = startOfISOWeekLeft.getTime() -
+    startOfISOWeekLeft.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+  var timestampRight = startOfISOWeekRight.getTime() -
+    startOfISOWeekRight.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+
+  // Round the number of days to the nearest integer
+  // because the number of milliseconds in a week is not constant
+  // (e.g. it's different in the week of the daylight saving time clock shift)
+  return Math.round((timestampLeft - timestampRight) / MILLISECONDS_IN_WEEK)
+}
+
+module.exports = differenceInCalendarISOWeeks
+
+},{"../start_of_iso_week/index.js":315}],194:[function(require,module,exports){
+var getISOYear = require('../get_iso_year/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Get the number of calendar ISO week-numbering years between the given dates.
+ *
+ * @description
+ * Get the number of calendar ISO week-numbering years between the given dates.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar ISO week-numbering years
+ *
+ * @example
+ * // How many calendar ISO week-numbering years are 1 January 2010 and 1 January 2012?
+ * var result = differenceInCalendarISOYears(
+ *   new Date(2012, 0, 1),
+ *   new Date(2010, 0, 1)
+ * )
+ * //=> 2
+ */
+function differenceInCalendarISOYears (dirtyDateLeft, dirtyDateRight) {
+  return getISOYear(dirtyDateLeft) - getISOYear(dirtyDateRight)
+}
+
+module.exports = differenceInCalendarISOYears
+
+},{"../get_iso_year/index.js":236}],195:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Get the number of calendar months between the given dates.
+ *
+ * @description
+ * Get the number of calendar months between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar months
+ *
+ * @example
+ * // How many calendar months are between 31 January 2014 and 1 September 2014?
+ * var result = differenceInCalendarMonths(
+ *   new Date(2014, 8, 1),
+ *   new Date(2014, 0, 31)
+ * )
+ * //=> 8
+ */
+function differenceInCalendarMonths (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var yearDiff = dateLeft.getFullYear() - dateRight.getFullYear()
+  var monthDiff = dateLeft.getMonth() - dateRight.getMonth()
+
+  return yearDiff * 12 + monthDiff
+}
+
+module.exports = differenceInCalendarMonths
+
+},{"../parse/index.js":299}],196:[function(require,module,exports){
+var getQuarter = require('../get_quarter/index.js')
+var parse = require('../parse/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Get the number of calendar quarters between the given dates.
+ *
+ * @description
+ * Get the number of calendar quarters between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar quarters
+ *
+ * @example
+ * // How many calendar quarters are between 31 December 2013 and 2 July 2014?
+ * var result = differenceInCalendarQuarters(
+ *   new Date(2014, 6, 2),
+ *   new Date(2013, 11, 31)
+ * )
+ * //=> 3
+ */
+function differenceInCalendarQuarters (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var yearDiff = dateLeft.getFullYear() - dateRight.getFullYear()
+  var quarterDiff = getQuarter(dateLeft) - getQuarter(dateRight)
+
+  return yearDiff * 4 + quarterDiff
+}
+
+module.exports = differenceInCalendarQuarters
+
+},{"../get_quarter/index.js":241,"../parse/index.js":299}],197:[function(require,module,exports){
+var startOfWeek = require('../start_of_week/index.js')
+
+var MILLISECONDS_IN_MINUTE = 60000
+var MILLISECONDS_IN_WEEK = 604800000
+
+/**
+ * @category Week Helpers
+ * @summary Get the number of calendar weeks between the given dates.
+ *
+ * @description
+ * Get the number of calendar weeks between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Number} the number of calendar weeks
+ *
+ * @example
+ * // How many calendar weeks are between 5 July 2014 and 20 July 2014?
+ * var result = differenceInCalendarWeeks(
+ *   new Date(2014, 6, 20),
+ *   new Date(2014, 6, 5)
+ * )
+ * //=> 3
+ *
+ * @example
+ * // If the week starts on Monday,
+ * // how many calendar weeks are between 5 July 2014 and 20 July 2014?
+ * var result = differenceInCalendarWeeks(
+ *   new Date(2014, 6, 20),
+ *   new Date(2014, 6, 5),
+ *   {weekStartsOn: 1}
+ * )
+ * //=> 2
+ */
+function differenceInCalendarWeeks (dirtyDateLeft, dirtyDateRight, dirtyOptions) {
+  var startOfWeekLeft = startOfWeek(dirtyDateLeft, dirtyOptions)
+  var startOfWeekRight = startOfWeek(dirtyDateRight, dirtyOptions)
+
+  var timestampLeft = startOfWeekLeft.getTime() -
+    startOfWeekLeft.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+  var timestampRight = startOfWeekRight.getTime() -
+    startOfWeekRight.getTimezoneOffset() * MILLISECONDS_IN_MINUTE
+
+  // Round the number of days to the nearest integer
+  // because the number of milliseconds in a week is not constant
+  // (e.g. it's different in the week of the daylight saving time clock shift)
+  return Math.round((timestampLeft - timestampRight) / MILLISECONDS_IN_WEEK)
+}
+
+module.exports = differenceInCalendarWeeks
+
+},{"../start_of_week/index.js":323}],198:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Get the number of calendar years between the given dates.
+ *
+ * @description
+ * Get the number of calendar years between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of calendar years
+ *
+ * @example
+ * // How many calendar years are between 31 December 2013 and 11 February 2015?
+ * var result = differenceInCalendarYears(
+ *   new Date(2015, 1, 11),
+ *   new Date(2013, 11, 31)
+ * )
+ * //=> 2
+ */
+function differenceInCalendarYears (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  return dateLeft.getFullYear() - dateRight.getFullYear()
+}
+
+module.exports = differenceInCalendarYears
+
+},{"../parse/index.js":299}],199:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var differenceInCalendarDays = require('../difference_in_calendar_days/index.js')
+var compareAsc = require('../compare_asc/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Get the number of full days between the given dates.
+ *
+ * @description
+ * Get the number of full days between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full days
+ *
+ * @example
+ * // How many full days are between
+ * // 2 July 2011 23:00:00 and 2 July 2012 00:00:00?
+ * var result = differenceInDays(
+ *   new Date(2012, 6, 2, 0, 0),
+ *   new Date(2011, 6, 2, 23, 0)
+ * )
+ * //=> 365
+ */
+function differenceInDays (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var sign = compareAsc(dateLeft, dateRight)
+  var difference = Math.abs(differenceInCalendarDays(dateLeft, dateRight))
+  dateLeft.setDate(dateLeft.getDate() - sign * difference)
+
+  // Math.abs(diff in full days - diff in calendar days) === 1 if last calendar day is not full
+  // If so, result must be decreased by 1 in absolute value
+  var isLastDayNotFull = compareAsc(dateLeft, dateRight) === -sign
+  return sign * (difference - isLastDayNotFull)
+}
+
+module.exports = differenceInDays
+
+},{"../compare_asc/index.js":190,"../difference_in_calendar_days/index.js":192,"../parse/index.js":299}],200:[function(require,module,exports){
+var differenceInMilliseconds = require('../difference_in_milliseconds/index.js')
+
+var MILLISECONDS_IN_HOUR = 3600000
+
+/**
+ * @category Hour Helpers
+ * @summary Get the number of hours between the given dates.
+ *
+ * @description
+ * Get the number of hours between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of hours
+ *
+ * @example
+ * // How many hours are between 2 July 2014 06:50:00 and 2 July 2014 19:00:00?
+ * var result = differenceInHours(
+ *   new Date(2014, 6, 2, 19, 0),
+ *   new Date(2014, 6, 2, 6, 50)
+ * )
+ * //=> 12
+ */
+function differenceInHours (dirtyDateLeft, dirtyDateRight) {
+  var diff = differenceInMilliseconds(dirtyDateLeft, dirtyDateRight) / MILLISECONDS_IN_HOUR
+  return diff > 0 ? Math.floor(diff) : Math.ceil(diff)
+}
+
+module.exports = differenceInHours
+
+},{"../difference_in_milliseconds/index.js":202}],201:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var differenceInCalendarISOYears = require('../difference_in_calendar_iso_years/index.js')
+var compareAsc = require('../compare_asc/index.js')
+var subISOYears = require('../sub_iso_years/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Get the number of full ISO week-numbering years between the given dates.
+ *
+ * @description
+ * Get the number of full ISO week-numbering years between the given dates.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full ISO week-numbering years
+ *
+ * @example
+ * // How many full ISO week-numbering years are between 1 January 2010 and 1 January 2012?
+ * var result = differenceInISOYears(
+ *   new Date(2012, 0, 1),
+ *   new Date(2010, 0, 1)
+ * )
+ * //=> 1
+ */
+function differenceInISOYears (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var sign = compareAsc(dateLeft, dateRight)
+  var difference = Math.abs(differenceInCalendarISOYears(dateLeft, dateRight))
+  dateLeft = subISOYears(dateLeft, sign * difference)
+
+  // Math.abs(diff in full ISO years - diff in calendar ISO years) === 1
+  // if last calendar ISO year is not full
+  // If so, result must be decreased by 1 in absolute value
+  var isLastISOYearNotFull = compareAsc(dateLeft, dateRight) === -sign
+  return sign * (difference - isLastISOYearNotFull)
+}
+
+module.exports = differenceInISOYears
+
+},{"../compare_asc/index.js":190,"../difference_in_calendar_iso_years/index.js":194,"../parse/index.js":299,"../sub_iso_years/index.js":328}],202:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Millisecond Helpers
+ * @summary Get the number of milliseconds between the given dates.
+ *
+ * @description
+ * Get the number of milliseconds between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of milliseconds
+ *
+ * @example
+ * // How many milliseconds are between
+ * // 2 July 2014 12:30:20.600 and 2 July 2014 12:30:21.700?
+ * var result = differenceInMilliseconds(
+ *   new Date(2014, 6, 2, 12, 30, 21, 700),
+ *   new Date(2014, 6, 2, 12, 30, 20, 600)
+ * )
+ * //=> 1100
+ */
+function differenceInMilliseconds (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+  return dateLeft.getTime() - dateRight.getTime()
+}
+
+module.exports = differenceInMilliseconds
+
+},{"../parse/index.js":299}],203:[function(require,module,exports){
+var differenceInMilliseconds = require('../difference_in_milliseconds/index.js')
+
+var MILLISECONDS_IN_MINUTE = 60000
+
+/**
+ * @category Minute Helpers
+ * @summary Get the number of minutes between the given dates.
+ *
+ * @description
+ * Get the number of minutes between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of minutes
+ *
+ * @example
+ * // How many minutes are between 2 July 2014 12:07:59 and 2 July 2014 12:20:00?
+ * var result = differenceInMinutes(
+ *   new Date(2014, 6, 2, 12, 20, 0),
+ *   new Date(2014, 6, 2, 12, 7, 59)
+ * )
+ * //=> 12
+ */
+function differenceInMinutes (dirtyDateLeft, dirtyDateRight) {
+  var diff = differenceInMilliseconds(dirtyDateLeft, dirtyDateRight) / MILLISECONDS_IN_MINUTE
+  return diff > 0 ? Math.floor(diff) : Math.ceil(diff)
+}
+
+module.exports = differenceInMinutes
+
+},{"../difference_in_milliseconds/index.js":202}],204:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var differenceInCalendarMonths = require('../difference_in_calendar_months/index.js')
+var compareAsc = require('../compare_asc/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Get the number of full months between the given dates.
+ *
+ * @description
+ * Get the number of full months between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full months
+ *
+ * @example
+ * // How many full months are between 31 January 2014 and 1 September 2014?
+ * var result = differenceInMonths(
+ *   new Date(2014, 8, 1),
+ *   new Date(2014, 0, 31)
+ * )
+ * //=> 7
+ */
+function differenceInMonths (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var sign = compareAsc(dateLeft, dateRight)
+  var difference = Math.abs(differenceInCalendarMonths(dateLeft, dateRight))
+  dateLeft.setMonth(dateLeft.getMonth() - sign * difference)
+
+  // Math.abs(diff in full months - diff in calendar months) === 1 if last calendar month is not full
+  // If so, result must be decreased by 1 in absolute value
+  var isLastMonthNotFull = compareAsc(dateLeft, dateRight) === -sign
+  return sign * (difference - isLastMonthNotFull)
+}
+
+module.exports = differenceInMonths
+
+},{"../compare_asc/index.js":190,"../difference_in_calendar_months/index.js":195,"../parse/index.js":299}],205:[function(require,module,exports){
+var differenceInMonths = require('../difference_in_months/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Get the number of full quarters between the given dates.
+ *
+ * @description
+ * Get the number of full quarters between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full quarters
+ *
+ * @example
+ * // How many full quarters are between 31 December 2013 and 2 July 2014?
+ * var result = differenceInQuarters(
+ *   new Date(2014, 6, 2),
+ *   new Date(2013, 11, 31)
+ * )
+ * //=> 2
+ */
+function differenceInQuarters (dirtyDateLeft, dirtyDateRight) {
+  var diff = differenceInMonths(dirtyDateLeft, dirtyDateRight) / 3
+  return diff > 0 ? Math.floor(diff) : Math.ceil(diff)
+}
+
+module.exports = differenceInQuarters
+
+},{"../difference_in_months/index.js":204}],206:[function(require,module,exports){
+var differenceInMilliseconds = require('../difference_in_milliseconds/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Get the number of seconds between the given dates.
+ *
+ * @description
+ * Get the number of seconds between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of seconds
+ *
+ * @example
+ * // How many seconds are between
+ * // 2 July 2014 12:30:07.999 and 2 July 2014 12:30:20.000?
+ * var result = differenceInSeconds(
+ *   new Date(2014, 6, 2, 12, 30, 20, 0),
+ *   new Date(2014, 6, 2, 12, 30, 7, 999)
+ * )
+ * //=> 12
+ */
+function differenceInSeconds (dirtyDateLeft, dirtyDateRight) {
+  var diff = differenceInMilliseconds(dirtyDateLeft, dirtyDateRight) / 1000
+  return diff > 0 ? Math.floor(diff) : Math.ceil(diff)
+}
+
+module.exports = differenceInSeconds
+
+},{"../difference_in_milliseconds/index.js":202}],207:[function(require,module,exports){
+var differenceInDays = require('../difference_in_days/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Get the number of full weeks between the given dates.
+ *
+ * @description
+ * Get the number of full weeks between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full weeks
+ *
+ * @example
+ * // How many full weeks are between 5 July 2014 and 20 July 2014?
+ * var result = differenceInWeeks(
+ *   new Date(2014, 6, 20),
+ *   new Date(2014, 6, 5)
+ * )
+ * //=> 2
+ */
+function differenceInWeeks (dirtyDateLeft, dirtyDateRight) {
+  var diff = differenceInDays(dirtyDateLeft, dirtyDateRight) / 7
+  return diff > 0 ? Math.floor(diff) : Math.ceil(diff)
+}
+
+module.exports = differenceInWeeks
+
+},{"../difference_in_days/index.js":199}],208:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var differenceInCalendarYears = require('../difference_in_calendar_years/index.js')
+var compareAsc = require('../compare_asc/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Get the number of full years between the given dates.
+ *
+ * @description
+ * Get the number of full years between the given dates.
+ *
+ * @param {Date|String|Number} dateLeft - the later date
+ * @param {Date|String|Number} dateRight - the earlier date
+ * @returns {Number} the number of full years
+ *
+ * @example
+ * // How many full years are between 31 December 2013 and 11 February 2015?
+ * var result = differenceInYears(
+ *   new Date(2015, 1, 11),
+ *   new Date(2013, 11, 31)
+ * )
+ * //=> 1
+ */
+function differenceInYears (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+
+  var sign = compareAsc(dateLeft, dateRight)
+  var difference = Math.abs(differenceInCalendarYears(dateLeft, dateRight))
+  dateLeft.setFullYear(dateLeft.getFullYear() - sign * difference)
+
+  // Math.abs(diff in full years - diff in calendar years) === 1 if last calendar year is not full
+  // If so, result must be decreased by 1 in absolute value
+  var isLastYearNotFull = compareAsc(dateLeft, dateRight) === -sign
+  return sign * (difference - isLastYearNotFull)
+}
+
+module.exports = differenceInYears
+
+},{"../compare_asc/index.js":190,"../difference_in_calendar_years/index.js":198,"../parse/index.js":299}],209:[function(require,module,exports){
+var compareDesc = require('../compare_desc/index.js')
+var parse = require('../parse/index.js')
+var differenceInSeconds = require('../difference_in_seconds/index.js')
+var differenceInMonths = require('../difference_in_months/index.js')
+var enLocale = require('../locale/en/index.js')
+
+var MINUTES_IN_DAY = 1440
+var MINUTES_IN_ALMOST_TWO_DAYS = 2520
+var MINUTES_IN_MONTH = 43200
+var MINUTES_IN_TWO_MONTHS = 86400
+
+/**
+ * @category Common Helpers
+ * @summary Return the distance between the given dates in words.
+ *
+ * @description
+ * Return the distance between the given dates in words.
+ *
+ * | Distance between dates                                            | Result              |
+ * |-------------------------------------------------------------------|---------------------|
+ * | 0 ... 30 secs                                                     | less than a minute  |
+ * | 30 secs ... 1 min 30 secs                                         | 1 minute            |
+ * | 1 min 30 secs ... 44 mins 30 secs                                 | [2..44] minutes     |
+ * | 44 mins ... 30 secs ... 89 mins 30 secs                           | about 1 hour        |
+ * | 89 mins 30 secs ... 23 hrs 59 mins 30 secs                        | about [2..24] hours |
+ * | 23 hrs 59 mins 30 secs ... 41 hrs 59 mins 30 secs                 | 1 day               |
+ * | 41 hrs 59 mins 30 secs ... 29 days 23 hrs 59 mins 30 secs         | [2..30] days        |
+ * | 29 days 23 hrs 59 mins 30 secs ... 44 days 23 hrs 59 mins 30 secs | about 1 month       |
+ * | 44 days 23 hrs 59 mins 30 secs ... 59 days 23 hrs 59 mins 30 secs | about 2 months      |
+ * | 59 days 23 hrs 59 mins 30 secs ... 1 yr                           | [2..12] months      |
+ * | 1 yr ... 1 yr 3 months                                            | about 1 year        |
+ * | 1 yr 3 months ... 1 yr 9 month s                                  | over 1 year         |
+ * | 1 yr 9 months ... 2 yrs                                           | almost 2 years      |
+ * | N yrs ... N yrs 3 months                                          | about N years       |
+ * | N yrs 3 months ... N yrs 9 months                                 | over N years        |
+ * | N yrs 9 months ... N+1 yrs                                        | almost N+1 years    |
+ *
+ * With `options.includeSeconds == true`:
+ * | Distance between dates | Result               |
+ * |------------------------|----------------------|
+ * | 0 secs ... 5 secs      | less than 5 seconds  |
+ * | 5 secs ... 10 secs     | less than 10 seconds |
+ * | 10 secs ... 20 secs    | less than 20 seconds |
+ * | 20 secs ... 40 secs    | half a minute        |
+ * | 40 secs ... 60 secs    | less than a minute   |
+ * | 60 secs ... 90 secs    | 1 minute             |
+ *
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @param {Date|String|Number} date - the other date
+ * @param {Object} [options] - the object with options
+ * @param {Boolean} [options.includeSeconds=false] - distances less than a minute are more detailed
+ * @param {Boolean} [options.addSuffix=false] - result indicates if the second date is earlier or later than the first
+ * @param {Object} [options.locale=enLocale] - the locale object
+ * @returns {String} the distance in words
+ *
+ * @example
+ * // What is the distance between 2 July 2014 and 1 January 2015?
+ * var result = distanceInWords(
+ *   new Date(2014, 6, 2),
+ *   new Date(2015, 0, 1)
+ * )
+ * //=> '6 months'
+ *
+ * @example
+ * // What is the distance between 1 January 2015 00:00:15
+ * // and 1 January 2015 00:00:00, including seconds?
+ * var result = distanceInWords(
+ *   new Date(2015, 0, 1, 0, 0, 15),
+ *   new Date(2015, 0, 1, 0, 0, 0),
+ *   {includeSeconds: true}
+ * )
+ * //=> 'less than 20 seconds'
+ *
+ * @example
+ * // What is the distance from 1 January 2016
+ * // to 1 January 2015, with a suffix?
+ * var result = distanceInWords(
+ *   new Date(2016, 0, 1),
+ *   new Date(2015, 0, 1),
+ *   {addSuffix: true}
+ * )
+ * //=> 'about 1 year ago'
+ *
+ * @example
+ * // What is the distance between 1 August 2016 and 1 January 2015 in Esperanto?
+ * var eoLocale = require('date-fns/locale/eo')
+ * var result = distanceInWords(
+ *   new Date(2016, 7, 1),
+ *   new Date(2015, 0, 1),
+ *   {locale: eoLocale}
+ * )
+ * //=> 'pli ol 1 jaro'
+ */
+function distanceInWords (dirtyDateToCompare, dirtyDate, dirtyOptions) {
+  var options = dirtyOptions || {}
+
+  var comparison = compareDesc(dirtyDateToCompare, dirtyDate)
+
+  var locale = options.locale
+  var localize = enLocale.distanceInWords.localize
+  if (locale && locale.distanceInWords && locale.distanceInWords.localize) {
+    localize = locale.distanceInWords.localize
+  }
+
+  var localizeOptions = {
+    addSuffix: Boolean(options.addSuffix),
+    comparison: comparison
+  }
+
+  var dateLeft, dateRight
+  if (comparison > 0) {
+    dateLeft = parse(dirtyDateToCompare)
+    dateRight = parse(dirtyDate)
+  } else {
+    dateLeft = parse(dirtyDate)
+    dateRight = parse(dirtyDateToCompare)
+  }
+
+  var seconds = differenceInSeconds(dateRight, dateLeft)
+  var offset = dateRight.getTimezoneOffset() - dateLeft.getTimezoneOffset()
+  var minutes = Math.round(seconds / 60) - offset
+  var months
+
+  // 0 up to 2 mins
+  if (minutes < 2) {
+    if (options.includeSeconds) {
+      if (seconds < 5) {
+        return localize('lessThanXSeconds', 5, localizeOptions)
+      } else if (seconds < 10) {
+        return localize('lessThanXSeconds', 10, localizeOptions)
+      } else if (seconds < 20) {
+        return localize('lessThanXSeconds', 20, localizeOptions)
+      } else if (seconds < 40) {
+        return localize('halfAMinute', null, localizeOptions)
+      } else if (seconds < 60) {
+        return localize('lessThanXMinutes', 1, localizeOptions)
+      } else {
+        return localize('xMinutes', 1, localizeOptions)
+      }
+    } else {
+      if (minutes === 0) {
+        return localize('lessThanXMinutes', 1, localizeOptions)
+      } else {
+        return localize('xMinutes', minutes, localizeOptions)
+      }
+    }
+
+  // 2 mins up to 0.75 hrs
+  } else if (minutes < 45) {
+    return localize('xMinutes', minutes, localizeOptions)
+
+  // 0.75 hrs up to 1.5 hrs
+  } else if (minutes < 90) {
+    return localize('aboutXHours', 1, localizeOptions)
+
+  // 1.5 hrs up to 24 hrs
+  } else if (minutes < MINUTES_IN_DAY) {
+    var hours = Math.round(minutes / 60)
+    return localize('aboutXHours', hours, localizeOptions)
+
+  // 1 day up to 1.75 days
+  } else if (minutes < MINUTES_IN_ALMOST_TWO_DAYS) {
+    return localize('xDays', 1, localizeOptions)
+
+  // 1.75 days up to 30 days
+  } else if (minutes < MINUTES_IN_MONTH) {
+    var days = Math.round(minutes / MINUTES_IN_DAY)
+    return localize('xDays', days, localizeOptions)
+
+  // 1 month up to 2 months
+  } else if (minutes < MINUTES_IN_TWO_MONTHS) {
+    months = Math.round(minutes / MINUTES_IN_MONTH)
+    return localize('aboutXMonths', months, localizeOptions)
+  }
+
+  months = differenceInMonths(dateRight, dateLeft)
+
+  // 2 months up to 12 months
+  if (months < 12) {
+    var nearestMonth = Math.round(minutes / MINUTES_IN_MONTH)
+    return localize('xMonths', nearestMonth, localizeOptions)
+
+  // 1 year up to max Date
+  } else {
+    var monthsSinceStartOfYear = months % 12
+    var years = Math.floor(months / 12)
+
+    // N years up to 1 years 3 months
+    if (monthsSinceStartOfYear < 3) {
+      return localize('aboutXYears', years, localizeOptions)
+
+    // N years 3 months up to N years 9 months
+    } else if (monthsSinceStartOfYear < 9) {
+      return localize('overXYears', years, localizeOptions)
+
+    // N years 9 months up to N year 12 months
+    } else {
+      return localize('almostXYears', years + 1, localizeOptions)
+    }
+  }
+}
+
+module.exports = distanceInWords
+
+},{"../compare_desc/index.js":191,"../difference_in_months/index.js":204,"../difference_in_seconds/index.js":206,"../locale/en/index.js":296,"../parse/index.js":299}],210:[function(require,module,exports){
+var compareDesc = require('../compare_desc/index.js')
+var parse = require('../parse/index.js')
+var differenceInSeconds = require('../difference_in_seconds/index.js')
+var enLocale = require('../locale/en/index.js')
+
+var MINUTES_IN_DAY = 1440
+var MINUTES_IN_MONTH = 43200
+var MINUTES_IN_YEAR = 525600
+
+/**
+ * @category Common Helpers
+ * @summary Return the distance between the given dates in words.
+ *
+ * @description
+ * Return the distance between the given dates in words, using strict units.
+ * This is like `distanceInWords`, but does not use helpers like 'almost', 'over',
+ * 'less than' and the like.
+ *
+ * | Distance between dates | Result              |
+ * |------------------------|---------------------|
+ * | 0 ... 59 secs          | [0..59] seconds     |
+ * | 1 ... 59 mins          | [1..59] minutes     |
+ * | 1 ... 23 hrs           | [1..23] hours       |
+ * | 1 ... 29 days          | [1..29] days        |
+ * | 1 ... 11 months        | [1..11] months      |
+ * | 1 ... N years          | [1..N]  years       |
+ *
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @param {Date|String|Number} date - the other date
+ * @param {Object} [options] - the object with options
+ * @param {Boolean} [options.addSuffix=false] - result indicates if the second date is earlier or later than the first
+ * @param {'s'|'m'|'h'|'d'|'M'|'Y'} [options.unit] - if specified, will force a unit
+ * @param {'floor'|'ceil'|'round'} [options.partialMethod='floor'] - which way to round partial units
+ * @param {Object} [options.locale=enLocale] - the locale object
+ * @returns {String} the distance in words
+ *
+ * @example
+ * // What is the distance between 2 July 2014 and 1 January 2015?
+ * var result = distanceInWordsStrict(
+ *   new Date(2014, 6, 2),
+ *   new Date(2015, 0, 2)
+ * )
+ * //=> '6 months'
+ *
+ * @example
+ * // What is the distance between 1 January 2015 00:00:15
+ * // and 1 January 2015 00:00:00?
+ * var result = distanceInWordsStrict(
+ *   new Date(2015, 0, 1, 0, 0, 15),
+ *   new Date(2015, 0, 1, 0, 0, 0),
+ * )
+ * //=> '15 seconds'
+ *
+ * @example
+ * // What is the distance from 1 January 2016
+ * // to 1 January 2015, with a suffix?
+ * var result = distanceInWordsStrict(
+ *   new Date(2016, 0, 1),
+ *   new Date(2015, 0, 1),
+ *   {addSuffix: true}
+ * )
+ * //=> '1 year ago'
+ *
+ * @example
+ * // What is the distance from 1 January 2016
+ * // to 1 January 2015, in minutes?
+ * var result = distanceInWordsStrict(
+ *   new Date(2016, 0, 1),
+ *   new Date(2015, 0, 1),
+ *   {unit: 'm'}
+ * )
+ * //=> '525600 minutes'
+ *
+ * @example
+ * // What is the distance from 1 January 2016
+ * // to 28 January 2015, in months, rounded up?
+ * var result = distanceInWordsStrict(
+ *   new Date(2015, 0, 28),
+ *   new Date(2015, 0, 1),
+ *   {unit: 'M', partialMethod: 'ceil'}
+ * )
+ * //=> '1 month'
+ *
+ * @example
+ * // What is the distance between 1 August 2016 and 1 January 2015 in Esperanto?
+ * var eoLocale = require('date-fns/locale/eo')
+ * var result = distanceInWordsStrict(
+ *   new Date(2016, 7, 1),
+ *   new Date(2015, 0, 1),
+ *   {locale: eoLocale}
+ * )
+ * //=> '1 jaro'
+ */
+function distanceInWordsStrict (dirtyDateToCompare, dirtyDate, dirtyOptions) {
+  var options = dirtyOptions || {}
+
+  var comparison = compareDesc(dirtyDateToCompare, dirtyDate)
+
+  var locale = options.locale
+  var localize = enLocale.distanceInWords.localize
+  if (locale && locale.distanceInWords && locale.distanceInWords.localize) {
+    localize = locale.distanceInWords.localize
+  }
+
+  var localizeOptions = {
+    addSuffix: Boolean(options.addSuffix),
+    comparison: comparison
+  }
+
+  var dateLeft, dateRight
+  if (comparison > 0) {
+    dateLeft = parse(dirtyDateToCompare)
+    dateRight = parse(dirtyDate)
+  } else {
+    dateLeft = parse(dirtyDate)
+    dateRight = parse(dirtyDateToCompare)
+  }
+
+  var unit
+  var mathPartial = Math[options.partialMethod ? String(options.partialMethod) : 'floor']
+  var seconds = differenceInSeconds(dateRight, dateLeft)
+  var offset = dateRight.getTimezoneOffset() - dateLeft.getTimezoneOffset()
+  var minutes = mathPartial(seconds / 60) - offset
+  var hours, days, months, years
+
+  if (options.unit) {
+    unit = String(options.unit)
+  } else {
+    if (minutes < 1) {
+      unit = 's'
+    } else if (minutes < 60) {
+      unit = 'm'
+    } else if (minutes < MINUTES_IN_DAY) {
+      unit = 'h'
+    } else if (minutes < MINUTES_IN_MONTH) {
+      unit = 'd'
+    } else if (minutes < MINUTES_IN_YEAR) {
+      unit = 'M'
+    } else {
+      unit = 'Y'
+    }
+  }
+
+  // 0 up to 60 seconds
+  if (unit === 's') {
+    return localize('xSeconds', seconds, localizeOptions)
+
+  // 1 up to 60 mins
+  } else if (unit === 'm') {
+    return localize('xMinutes', minutes, localizeOptions)
+
+  // 1 up to 24 hours
+  } else if (unit === 'h') {
+    hours = mathPartial(minutes / 60)
+    return localize('xHours', hours, localizeOptions)
+
+  // 1 up to 30 days
+  } else if (unit === 'd') {
+    days = mathPartial(minutes / MINUTES_IN_DAY)
+    return localize('xDays', days, localizeOptions)
+
+  // 1 up to 12 months
+  } else if (unit === 'M') {
+    months = mathPartial(minutes / MINUTES_IN_MONTH)
+    return localize('xMonths', months, localizeOptions)
+
+  // 1 year up to max Date
+  } else if (unit === 'Y') {
+    years = mathPartial(minutes / MINUTES_IN_YEAR)
+    return localize('xYears', years, localizeOptions)
+  }
+
+  throw new Error('Unknown unit: ' + unit)
+}
+
+module.exports = distanceInWordsStrict
+
+},{"../compare_desc/index.js":191,"../difference_in_seconds/index.js":206,"../locale/en/index.js":296,"../parse/index.js":299}],211:[function(require,module,exports){
+var distanceInWords = require('../distance_in_words/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Return the distance between the given date and now in words.
+ *
+ * @description
+ * Return the distance between the given date and now in words.
+ *
+ * | Distance to now                                                   | Result              |
+ * |-------------------------------------------------------------------|---------------------|
+ * | 0 ... 30 secs                                                     | less than a minute  |
+ * | 30 secs ... 1 min 30 secs                                         | 1 minute            |
+ * | 1 min 30 secs ... 44 mins 30 secs                                 | [2..44] minutes     |
+ * | 44 mins ... 30 secs ... 89 mins 30 secs                           | about 1 hour        |
+ * | 89 mins 30 secs ... 23 hrs 59 mins 30 secs                        | about [2..24] hours |
+ * | 23 hrs 59 mins 30 secs ... 41 hrs 59 mins 30 secs                 | 1 day               |
+ * | 41 hrs 59 mins 30 secs ... 29 days 23 hrs 59 mins 30 secs         | [2..30] days        |
+ * | 29 days 23 hrs 59 mins 30 secs ... 44 days 23 hrs 59 mins 30 secs | about 1 month       |
+ * | 44 days 23 hrs 59 mins 30 secs ... 59 days 23 hrs 59 mins 30 secs | about 2 months      |
+ * | 59 days 23 hrs 59 mins 30 secs ... 1 yr                           | [2..12] months      |
+ * | 1 yr ... 1 yr 3 months                                            | about 1 year        |
+ * | 1 yr 3 months ... 1 yr 9 month s                                  | over 1 year         |
+ * | 1 yr 9 months ... 2 yrs                                           | almost 2 years      |
+ * | N yrs ... N yrs 3 months                                          | about N years       |
+ * | N yrs 3 months ... N yrs 9 months                                 | over N years        |
+ * | N yrs 9 months ... N+1 yrs                                        | almost N+1 years    |
+ *
+ * With `options.includeSeconds == true`:
+ * | Distance to now     | Result               |
+ * |---------------------|----------------------|
+ * | 0 secs ... 5 secs   | less than 5 seconds  |
+ * | 5 secs ... 10 secs  | less than 10 seconds |
+ * | 10 secs ... 20 secs | less than 20 seconds |
+ * | 20 secs ... 40 secs | half a minute        |
+ * | 40 secs ... 60 secs | less than a minute   |
+ * | 60 secs ... 90 secs | 1 minute             |
+ *
+ * @param {Date|String|Number} date - the given date
+ * @param {Object} [options] - the object with options
+ * @param {Boolean} [options.includeSeconds=false] - distances less than a minute are more detailed
+ * @param {Boolean} [options.addSuffix=false] - result specifies if the second date is earlier or later than the first
+ * @param {Object} [options.locale=enLocale] - the locale object
+ * @returns {String} the distance in words
+ *
+ * @example
+ * // If today is 1 January 2015, what is the distance to 2 July 2014?
+ * var result = distanceInWordsToNow(
+ *   new Date(2014, 6, 2)
+ * )
+ * //=> '6 months'
+ *
+ * @example
+ * // If now is 1 January 2015 00:00:00,
+ * // what is the distance to 1 January 2015 00:00:15, including seconds?
+ * var result = distanceInWordsToNow(
+ *   new Date(2015, 0, 1, 0, 0, 15),
+ *   {includeSeconds: true}
+ * )
+ * //=> 'less than 20 seconds'
+ *
+ * @example
+ * // If today is 1 January 2015,
+ * // what is the distance to 1 January 2016, with a suffix?
+ * var result = distanceInWordsToNow(
+ *   new Date(2016, 0, 1),
+ *   {addSuffix: true}
+ * )
+ * //=> 'in about 1 year'
+ *
+ * @example
+ * // If today is 1 January 2015,
+ * // what is the distance to 1 August 2016 in Esperanto?
+ * var eoLocale = require('date-fns/locale/eo')
+ * var result = distanceInWordsToNow(
+ *   new Date(2016, 7, 1),
+ *   {locale: eoLocale}
+ * )
+ * //=> 'pli ol 1 jaro'
+ */
+function distanceInWordsToNow (dirtyDate, dirtyOptions) {
+  return distanceInWords(Date.now(), dirtyDate, dirtyOptions)
+}
+
+module.exports = distanceInWordsToNow
+
+},{"../distance_in_words/index.js":209}],212:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Return the array of dates within the specified range.
+ *
+ * @description
+ * Return the array of dates within the specified range.
+ *
+ * @param {Date|String|Number} startDate - the first date
+ * @param {Date|String|Number} endDate - the last date
+ * @param {Number} [step=1] - the step between each day
+ * @returns {Date[]} the array with starts of days from the day of startDate to the day of endDate
+ * @throws {Error} startDate cannot be after endDate
+ *
+ * @example
+ * // Each day between 6 October 2014 and 10 October 2014:
+ * var result = eachDay(
+ *   new Date(2014, 9, 6),
+ *   new Date(2014, 9, 10)
+ * )
+ * //=> [
+ * //   Mon Oct 06 2014 00:00:00,
+ * //   Tue Oct 07 2014 00:00:00,
+ * //   Wed Oct 08 2014 00:00:00,
+ * //   Thu Oct 09 2014 00:00:00,
+ * //   Fri Oct 10 2014 00:00:00
+ * // ]
+ */
+function eachDay (dirtyStartDate, dirtyEndDate, dirtyStep) {
+  var startDate = parse(dirtyStartDate)
+  var endDate = parse(dirtyEndDate)
+  var step = dirtyStep !== undefined ? dirtyStep : 1
+
+  var endTime = endDate.getTime()
+
+  if (startDate.getTime() > endTime) {
+    throw new Error('The first date cannot be after the second date')
+  }
+
+  var dates = []
+
+  var currentDate = startDate
+  currentDate.setHours(0, 0, 0, 0)
+
+  while (currentDate.getTime() <= endTime) {
+    dates.push(parse(currentDate))
+    currentDate.setDate(currentDate.getDate() + step)
+  }
+
+  return dates
+}
+
+module.exports = eachDay
+
+},{"../parse/index.js":299}],213:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Return the end of a day for the given date.
+ *
+ * @description
+ * Return the end of a day for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a day
+ *
+ * @example
+ * // The end of a day for 2 September 2014 11:55:00:
+ * var result = endOfDay(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 02 2014 23:59:59.999
+ */
+function endOfDay (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfDay
+
+},{"../parse/index.js":299}],214:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Return the end of an hour for the given date.
+ *
+ * @description
+ * Return the end of an hour for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of an hour
+ *
+ * @example
+ * // The end of an hour for 2 September 2014 11:55:00:
+ * var result = endOfHour(new Date(2014, 8, 2, 11, 55))
+ * //=> Tue Sep 02 2014 11:59:59.999
+ */
+function endOfHour (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setMinutes(59, 59, 999)
+  return date
+}
+
+module.exports = endOfHour
+
+},{"../parse/index.js":299}],215:[function(require,module,exports){
+var endOfWeek = require('../end_of_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Return the end of an ISO week for the given date.
+ *
+ * @description
+ * Return the end of an ISO week for the given date.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of an ISO week
+ *
+ * @example
+ * // The end of an ISO week for 2 September 2014 11:55:00:
+ * var result = endOfISOWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sun Sep 07 2014 23:59:59.999
+ */
+function endOfISOWeek (dirtyDate) {
+  return endOfWeek(dirtyDate, {weekStartsOn: 1})
+}
+
+module.exports = endOfISOWeek
+
+},{"../end_of_week/index.js":223}],216:[function(require,module,exports){
+var getISOYear = require('../get_iso_year/index.js')
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Return the end of an ISO week-numbering year for the given date.
+ *
+ * @description
+ * Return the end of an ISO week-numbering year,
+ * which always starts 3 days before the year's first Thursday.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of an ISO week-numbering year
+ *
+ * @example
+ * // The end of an ISO week-numbering year for 2 July 2005:
+ * var result = endOfISOYear(new Date(2005, 6, 2))
+ * //=> Sun Jan 01 2006 23:59:59.999
+ */
+function endOfISOYear (dirtyDate) {
+  var year = getISOYear(dirtyDate)
+  var fourthOfJanuaryOfNextYear = new Date(0)
+  fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4)
+  fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0)
+  var date = startOfISOWeek(fourthOfJanuaryOfNextYear)
+  date.setMilliseconds(date.getMilliseconds() - 1)
+  return date
+}
+
+module.exports = endOfISOYear
+
+},{"../get_iso_year/index.js":236,"../start_of_iso_week/index.js":315}],217:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Return the end of a minute for the given date.
+ *
+ * @description
+ * Return the end of a minute for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a minute
+ *
+ * @example
+ * // The end of a minute for 1 December 2014 22:15:45.400:
+ * var result = endOfMinute(new Date(2014, 11, 1, 22, 15, 45, 400))
+ * //=> Mon Dec 01 2014 22:15:59.999
+ */
+function endOfMinute (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setSeconds(59, 999)
+  return date
+}
+
+module.exports = endOfMinute
+
+},{"../parse/index.js":299}],218:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Return the end of a month for the given date.
+ *
+ * @description
+ * Return the end of a month for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a month
+ *
+ * @example
+ * // The end of a month for 2 September 2014 11:55:00:
+ * var result = endOfMonth(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 30 2014 23:59:59.999
+ */
+function endOfMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  var month = date.getMonth()
+  date.setFullYear(date.getFullYear(), month + 1, 0)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfMonth
+
+},{"../parse/index.js":299}],219:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Return the end of a year quarter for the given date.
+ *
+ * @description
+ * Return the end of a year quarter for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a quarter
+ *
+ * @example
+ * // The end of a quarter for 2 September 2014 11:55:00:
+ * var result = endOfQuarter(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 30 2014 23:59:59.999
+ */
+function endOfQuarter (dirtyDate) {
+  var date = parse(dirtyDate)
+  var currentMonth = date.getMonth()
+  var month = currentMonth - currentMonth % 3 + 3
+  date.setMonth(month, 0)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfQuarter
+
+},{"../parse/index.js":299}],220:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Return the end of a second for the given date.
+ *
+ * @description
+ * Return the end of a second for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a second
+ *
+ * @example
+ * // The end of a second for 1 December 2014 22:15:45.400:
+ * var result = endOfSecond(new Date(2014, 11, 1, 22, 15, 45, 400))
+ * //=> Mon Dec 01 2014 22:15:45.999
+ */
+function endOfSecond (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setMilliseconds(999)
+  return date
+}
+
+module.exports = endOfSecond
+
+},{"../parse/index.js":299}],221:[function(require,module,exports){
+var endOfDay = require('../end_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Return the end of today.
+ *
+ * @description
+ * Return the end of today.
+ *
+ * @returns {Date} the end of today
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = endOfToday()
+ * //=> Mon Oct 6 2014 23:59:59.999
+ */
+function endOfToday () {
+  return endOfDay(new Date())
+}
+
+module.exports = endOfToday
+
+},{"../end_of_day/index.js":213}],222:[function(require,module,exports){
+/**
+ * @category Day Helpers
+ * @summary Return the end of tomorrow.
+ *
+ * @description
+ * Return the end of tomorrow.
+ *
+ * @returns {Date} the end of tomorrow
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = endOfTomorrow()
+ * //=> Tue Oct 7 2014 23:59:59.999
+ */
+function endOfTomorrow () {
+  var now = new Date()
+  var year = now.getFullYear()
+  var month = now.getMonth()
+  var day = now.getDate()
+
+  var date = new Date(0)
+  date.setFullYear(year, month, day + 1)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfTomorrow
+
+},{}],223:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Return the end of a week for the given date.
+ *
+ * @description
+ * Return the end of a week for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Date} the end of a week
+ *
+ * @example
+ * // The end of a week for 2 September 2014 11:55:00:
+ * var result = endOfWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sat Sep 06 2014 23:59:59.999
+ *
+ * @example
+ * // If the week starts on Monday, the end of the week for 2 September 2014 11:55:00:
+ * var result = endOfWeek(new Date(2014, 8, 2, 11, 55, 0), {weekStartsOn: 1})
+ * //=> Sun Sep 07 2014 23:59:59.999
+ */
+function endOfWeek (dirtyDate, dirtyOptions) {
+  var weekStartsOn = dirtyOptions ? (Number(dirtyOptions.weekStartsOn) || 0) : 0
+
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+  var diff = (day < weekStartsOn ? -7 : 0) + 6 - (day - weekStartsOn)
+
+  date.setDate(date.getDate() + diff)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfWeek
+
+},{"../parse/index.js":299}],224:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Return the end of a year for the given date.
+ *
+ * @description
+ * Return the end of a year for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of a year
+ *
+ * @example
+ * // The end of a year for 2 September 2014 11:55:00:
+ * var result = endOfYear(new Date(2014, 8, 2, 11, 55, 00))
+ * //=> Wed Dec 31 2014 23:59:59.999
+ */
+function endOfYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+  date.setFullYear(year + 1, 0, 0)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfYear
+
+},{"../parse/index.js":299}],225:[function(require,module,exports){
+/**
+ * @category Day Helpers
+ * @summary Return the end of yesterday.
+ *
+ * @description
+ * Return the end of yesterday.
+ *
+ * @returns {Date} the end of yesterday
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = endOfYesterday()
+ * //=> Sun Oct 5 2014 23:59:59.999
+ */
+function endOfYesterday () {
+  var now = new Date()
+  var year = now.getFullYear()
+  var month = now.getMonth()
+  var day = now.getDate()
+
+  var date = new Date(0)
+  date.setFullYear(year, month, day - 1)
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+module.exports = endOfYesterday
+
+},{}],226:[function(require,module,exports){
+var getDayOfYear = require('../get_day_of_year/index.js')
+var getISOWeek = require('../get_iso_week/index.js')
+var getISOYear = require('../get_iso_year/index.js')
+var parse = require('../parse/index.js')
+var isValid = require('../is_valid/index.js')
+var enLocale = require('../locale/en/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Format the date.
+ *
+ * @description
+ * Return the formatted date string in the given format.
+ *
+ * Accepted tokens:
+ * | Unit                    | Token | Result examples                  |
+ * |-------------------------|-------|----------------------------------|
+ * | Month                   | M     | 1, 2, ..., 12                    |
+ * |                         | Mo    | 1st, 2nd, ..., 12th              |
+ * |                         | MM    | 01, 02, ..., 12                  |
+ * |                         | MMM   | Jan, Feb, ..., Dec               |
+ * |                         | MMMM  | January, February, ..., December |
+ * | Quarter                 | Q     | 1, 2, 3, 4                       |
+ * |                         | Qo    | 1st, 2nd, 3rd, 4th               |
+ * | Day of month            | D     | 1, 2, ..., 31                    |
+ * |                         | Do    | 1st, 2nd, ..., 31st              |
+ * |                         | DD    | 01, 02, ..., 31                  |
+ * | Day of year             | DDD   | 1, 2, ..., 366                   |
+ * |                         | DDDo  | 1st, 2nd, ..., 366th             |
+ * |                         | DDDD  | 001, 002, ..., 366               |
+ * | Day of week             | d     | 0, 1, ..., 6                     |
+ * |                         | do    | 0th, 1st, ..., 6th               |
+ * |                         | dd    | Su, Mo, ..., Sa                  |
+ * |                         | ddd   | Sun, Mon, ..., Sat               |
+ * |                         | dddd  | Sunday, Monday, ..., Saturday    |
+ * | Day of ISO week         | E     | 1, 2, ..., 7                     |
+ * | ISO week                | W     | 1, 2, ..., 53                    |
+ * |                         | Wo    | 1st, 2nd, ..., 53rd              |
+ * |                         | WW    | 01, 02, ..., 53                  |
+ * | Year                    | YY    | 00, 01, ..., 99                  |
+ * |                         | YYYY  | 1900, 1901, ..., 2099            |
+ * | ISO week-numbering year | GG    | 00, 01, ..., 99                  |
+ * |                         | GGGG  | 1900, 1901, ..., 2099            |
+ * | AM/PM                   | A     | AM, PM                           |
+ * |                         | a     | am, pm                           |
+ * |                         | aa    | a.m., p.m.                       |
+ * | Hour                    | H     | 0, 1, ... 23                     |
+ * |                         | HH    | 00, 01, ... 23                   |
+ * |                         | h     | 1, 2, ..., 12                    |
+ * |                         | hh    | 01, 02, ..., 12                  |
+ * | Minute                  | m     | 0, 1, ..., 59                    |
+ * |                         | mm    | 00, 01, ..., 59                  |
+ * | Second                  | s     | 0, 1, ..., 59                    |
+ * |                         | ss    | 00, 01, ..., 59                  |
+ * | 1/10 of second          | S     | 0, 1, ..., 9                     |
+ * | 1/100 of second         | SS    | 00, 01, ..., 99                  |
+ * | Millisecond             | SSS   | 000, 001, ..., 999               |
+ * | Timezone                | Z     | -01:00, +00:00, ... +12:00       |
+ * |                         | ZZ    | -0100, +0000, ..., +1200         |
+ * | Seconds timestamp       | X     | 512969520                        |
+ * | Milliseconds timestamp  | x     | 512969520900                     |
+ *
+ * The characters wrapped in square brackets are escaped.
+ *
+ * The result may vary by locale.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @param {String} [format='YYYY-MM-DDTHH:mm:ss.SSSZ'] - the string of tokens
+ * @param {Object} [options] - the object with options
+ * @param {Object} [options.locale=enLocale] - the locale object
+ * @returns {String} the formatted date string
+ *
+ * @example
+ * // Represent 11 February 2014 in middle-endian format:
+ * var result = format(
+ *   new Date(2014, 1, 11),
+ *   'MM/DD/YYYY'
+ * )
+ * //=> '02/11/2014'
+ *
+ * @example
+ * // Represent 2 July 2014 in Esperanto:
+ * var eoLocale = require('date-fns/locale/eo')
+ * var result = format(
+ *   new Date(2014, 6, 2),
+ *   'Do [de] MMMM YYYY',
+ *   {locale: eoLocale}
+ * )
+ * //=> '2-a de julio 2014'
+ */
+function format (dirtyDate, dirtyFormatStr, dirtyOptions) {
+  var formatStr = dirtyFormatStr ? String(dirtyFormatStr) : 'YYYY-MM-DDTHH:mm:ss.SSSZ'
+  var options = dirtyOptions || {}
+
+  var locale = options.locale
+  var localeFormatters = enLocale.format.formatters
+  var formattingTokensRegExp = enLocale.format.formattingTokensRegExp
+  if (locale && locale.format && locale.format.formatters) {
+    localeFormatters = locale.format.formatters
+
+    if (locale.format.formattingTokensRegExp) {
+      formattingTokensRegExp = locale.format.formattingTokensRegExp
+    }
+  }
+
+  var date = parse(dirtyDate)
+
+  if (!isValid(date)) {
+    return 'Invalid Date'
+  }
+
+  var formatFn = buildFormatFn(formatStr, localeFormatters, formattingTokensRegExp)
+
+  return formatFn(date)
+}
+
+var formatters = {
+  // Month: 1, 2, ..., 12
+  'M': function (date) {
+    return date.getMonth() + 1
+  },
+
+  // Month: 01, 02, ..., 12
+  'MM': function (date) {
+    return addLeadingZeros(date.getMonth() + 1, 2)
+  },
+
+  // Quarter: 1, 2, 3, 4
+  'Q': function (date) {
+    return Math.ceil((date.getMonth() + 1) / 3)
+  },
+
+  // Day of month: 1, 2, ..., 31
+  'D': function (date) {
+    return date.getDate()
+  },
+
+  // Day of month: 01, 02, ..., 31
+  'DD': function (date) {
+    return addLeadingZeros(date.getDate(), 2)
+  },
+
+  // Day of year: 1, 2, ..., 366
+  'DDD': function (date) {
+    return getDayOfYear(date)
+  },
+
+  // Day of year: 001, 002, ..., 366
+  'DDDD': function (date) {
+    return addLeadingZeros(getDayOfYear(date), 3)
+  },
+
+  // Day of week: 0, 1, ..., 6
+  'd': function (date) {
+    return date.getDay()
+  },
+
+  // Day of ISO week: 1, 2, ..., 7
+  'E': function (date) {
+    return date.getDay() || 7
+  },
+
+  // ISO week: 1, 2, ..., 53
+  'W': function (date) {
+    return getISOWeek(date)
+  },
+
+  // ISO week: 01, 02, ..., 53
+  'WW': function (date) {
+    return addLeadingZeros(getISOWeek(date), 2)
+  },
+
+  // Year: 00, 01, ..., 99
+  'YY': function (date) {
+    return addLeadingZeros(date.getFullYear(), 4).substr(2)
+  },
+
+  // Year: 1900, 1901, ..., 2099
+  'YYYY': function (date) {
+    return addLeadingZeros(date.getFullYear(), 4)
+  },
+
+  // ISO week-numbering year: 00, 01, ..., 99
+  'GG': function (date) {
+    return String(getISOYear(date)).substr(2)
+  },
+
+  // ISO week-numbering year: 1900, 1901, ..., 2099
+  'GGGG': function (date) {
+    return getISOYear(date)
+  },
+
+  // Hour: 0, 1, ... 23
+  'H': function (date) {
+    return date.getHours()
+  },
+
+  // Hour: 00, 01, ..., 23
+  'HH': function (date) {
+    return addLeadingZeros(date.getHours(), 2)
+  },
+
+  // Hour: 1, 2, ..., 12
+  'h': function (date) {
+    var hours = date.getHours()
+    if (hours === 0) {
+      return 12
+    } else if (hours > 12) {
+      return hours % 12
+    } else {
+      return hours
+    }
+  },
+
+  // Hour: 01, 02, ..., 12
+  'hh': function (date) {
+    return addLeadingZeros(formatters['h'](date), 2)
+  },
+
+  // Minute: 0, 1, ..., 59
+  'm': function (date) {
+    return date.getMinutes()
+  },
+
+  // Minute: 00, 01, ..., 59
+  'mm': function (date) {
+    return addLeadingZeros(date.getMinutes(), 2)
+  },
+
+  // Second: 0, 1, ..., 59
+  's': function (date) {
+    return date.getSeconds()
+  },
+
+  // Second: 00, 01, ..., 59
+  'ss': function (date) {
+    return addLeadingZeros(date.getSeconds(), 2)
+  },
+
+  // 1/10 of second: 0, 1, ..., 9
+  'S': function (date) {
+    return Math.floor(date.getMilliseconds() / 100)
+  },
+
+  // 1/100 of second: 00, 01, ..., 99
+  'SS': function (date) {
+    return addLeadingZeros(Math.floor(date.getMilliseconds() / 10), 2)
+  },
+
+  // Millisecond: 000, 001, ..., 999
+  'SSS': function (date) {
+    return addLeadingZeros(date.getMilliseconds(), 3)
+  },
+
+  // Timezone: -01:00, +00:00, ... +12:00
+  'Z': function (date) {
+    return formatTimezone(date.getTimezoneOffset(), ':')
+  },
+
+  // Timezone: -0100, +0000, ... +1200
+  'ZZ': function (date) {
+    return formatTimezone(date.getTimezoneOffset())
+  },
+
+  // Seconds timestamp: 512969520
+  'X': function (date) {
+    return Math.floor(date.getTime() / 1000)
+  },
+
+  // Milliseconds timestamp: 512969520900
+  'x': function (date) {
+    return date.getTime()
+  }
+}
+
+function buildFormatFn (formatStr, localeFormatters, formattingTokensRegExp) {
+  var array = formatStr.match(formattingTokensRegExp)
+  var length = array.length
+
+  var i
+  var formatter
+  for (i = 0; i < length; i++) {
+    formatter = localeFormatters[array[i]] || formatters[array[i]]
+    if (formatter) {
+      array[i] = formatter
+    } else {
+      array[i] = removeFormattingTokens(array[i])
+    }
+  }
+
+  return function (date) {
+    var output = ''
+    for (var i = 0; i < length; i++) {
+      if (array[i] instanceof Function) {
+        output += array[i](date, formatters)
+      } else {
+        output += array[i]
+      }
+    }
+    return output
+  }
+}
+
+function removeFormattingTokens (input) {
+  if (input.match(/\[[\s\S]/)) {
+    return input.replace(/^\[|]$/g, '')
+  }
+  return input.replace(/\\/g, '')
+}
+
+function formatTimezone (offset, delimeter) {
+  delimeter = delimeter || ''
+  var sign = offset > 0 ? '-' : '+'
+  var absOffset = Math.abs(offset)
+  var hours = Math.floor(absOffset / 60)
+  var minutes = absOffset % 60
+  return sign + addLeadingZeros(hours, 2) + delimeter + addLeadingZeros(minutes, 2)
+}
+
+function addLeadingZeros (number, targetLength) {
+  var output = Math.abs(number).toString()
+  while (output.length < targetLength) {
+    output = '0' + output
+  }
+  return output
+}
+
+module.exports = format
+
+},{"../get_day_of_year/index.js":229,"../get_iso_week/index.js":234,"../get_iso_year/index.js":236,"../is_valid/index.js":282,"../locale/en/index.js":296,"../parse/index.js":299}],227:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Get the day of the month of the given date.
+ *
+ * @description
+ * Get the day of the month of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the day of month
+ *
+ * @example
+ * // Which day of the month is 29 February 2012?
+ * var result = getDate(new Date(2012, 1, 29))
+ * //=> 29
+ */
+function getDate (dirtyDate) {
+  var date = parse(dirtyDate)
+  var dayOfMonth = date.getDate()
+  return dayOfMonth
+}
+
+module.exports = getDate
+
+},{"../parse/index.js":299}],228:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Get the day of the week of the given date.
+ *
+ * @description
+ * Get the day of the week of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the day of week
+ *
+ * @example
+ * // Which day of the week is 29 February 2012?
+ * var result = getDay(new Date(2012, 1, 29))
+ * //=> 3
+ */
+function getDay (dirtyDate) {
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+  return day
+}
+
+module.exports = getDay
+
+},{"../parse/index.js":299}],229:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var startOfYear = require('../start_of_year/index.js')
+var differenceInCalendarDays = require('../difference_in_calendar_days/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Get the day of the year of the given date.
+ *
+ * @description
+ * Get the day of the year of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the day of year
+ *
+ * @example
+ * // Which day of the year is 2 July 2014?
+ * var result = getDayOfYear(new Date(2014, 6, 2))
+ * //=> 183
+ */
+function getDayOfYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var diff = differenceInCalendarDays(date, startOfYear(date))
+  var dayOfYear = diff + 1
+  return dayOfYear
+}
+
+module.exports = getDayOfYear
+
+},{"../difference_in_calendar_days/index.js":192,"../parse/index.js":299,"../start_of_year/index.js":324}],230:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Get the number of days in a month of the given date.
+ *
+ * @description
+ * Get the number of days in a month of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the number of days in a month
+ *
+ * @example
+ * // How many days are in February 2000?
+ * var result = getDaysInMonth(new Date(2000, 1))
+ * //=> 29
+ */
+function getDaysInMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+  var monthIndex = date.getMonth()
+  var lastDayOfMonth = new Date(0)
+  lastDayOfMonth.setFullYear(year, monthIndex + 1, 0)
+  lastDayOfMonth.setHours(0, 0, 0, 0)
+  return lastDayOfMonth.getDate()
+}
+
+module.exports = getDaysInMonth
+
+},{"../parse/index.js":299}],231:[function(require,module,exports){
+var isLeapYear = require('../is_leap_year/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Get the number of days in a year of the given date.
+ *
+ * @description
+ * Get the number of days in a year of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the number of days in a year
+ *
+ * @example
+ * // How many days are in 2012?
+ * var result = getDaysInYear(new Date(2012, 0, 1))
+ * //=> 366
+ */
+function getDaysInYear (dirtyDate) {
+  return isLeapYear(dirtyDate) ? 366 : 365
+}
+
+module.exports = getDaysInYear
+
+},{"../is_leap_year/index.js":254}],232:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Get the hours of the given date.
+ *
+ * @description
+ * Get the hours of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the hours
+ *
+ * @example
+ * // Get the hours of 29 February 2012 11:45:00:
+ * var result = getHours(new Date(2012, 1, 29, 11, 45))
+ * //=> 11
+ */
+function getHours (dirtyDate) {
+  var date = parse(dirtyDate)
+  var hours = date.getHours()
+  return hours
+}
+
+module.exports = getHours
+
+},{"../parse/index.js":299}],233:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Get the day of the ISO week of the given date.
+ *
+ * @description
+ * Get the day of the ISO week of the given date,
+ * which is 7 for Sunday, 1 for Monday etc.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the day of ISO week
+ *
+ * @example
+ * // Which day of the ISO week is 26 February 2012?
+ * var result = getISODay(new Date(2012, 1, 26))
+ * //=> 7
+ */
+function getISODay (dirtyDate) {
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+
+  if (day === 0) {
+    day = 7
+  }
+
+  return day
+}
+
+module.exports = getISODay
+
+},{"../parse/index.js":299}],234:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+var startOfISOYear = require('../start_of_iso_year/index.js')
+
+var MILLISECONDS_IN_WEEK = 604800000
+
+/**
+ * @category ISO Week Helpers
+ * @summary Get the ISO week of the given date.
+ *
+ * @description
+ * Get the ISO week of the given date.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the ISO week
+ *
+ * @example
+ * // Which week of the ISO-week numbering year is 2 January 2005?
+ * var result = getISOWeek(new Date(2005, 0, 2))
+ * //=> 53
+ */
+function getISOWeek (dirtyDate) {
+  var date = parse(dirtyDate)
+  var diff = startOfISOWeek(date).getTime() - startOfISOYear(date).getTime()
+
+  // Round the number of days to the nearest integer
+  // because the number of milliseconds in a week is not constant
+  // (e.g. it's different in the week of the daylight saving time clock shift)
+  return Math.round(diff / MILLISECONDS_IN_WEEK) + 1
+}
+
+module.exports = getISOWeek
+
+},{"../parse/index.js":299,"../start_of_iso_week/index.js":315,"../start_of_iso_year/index.js":316}],235:[function(require,module,exports){
+var startOfISOYear = require('../start_of_iso_year/index.js')
+var addWeeks = require('../add_weeks/index.js')
+
+var MILLISECONDS_IN_WEEK = 604800000
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Get the number of weeks in an ISO week-numbering year of the given date.
+ *
+ * @description
+ * Get the number of weeks in an ISO week-numbering year of the given date.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the number of ISO weeks in a year
+ *
+ * @example
+ * // How many weeks are in ISO week-numbering year 2015?
+ * var result = getISOWeeksInYear(new Date(2015, 1, 11))
+ * //=> 53
+ */
+function getISOWeeksInYear (dirtyDate) {
+  var thisYear = startOfISOYear(dirtyDate)
+  var nextYear = startOfISOYear(addWeeks(thisYear, 60))
+  var diff = nextYear.valueOf() - thisYear.valueOf()
+  // Round the number of weeks to the nearest integer
+  // because the number of milliseconds in a week is not constant
+  // (e.g. it's different in the week of the daylight saving time clock shift)
+  return Math.round(diff / MILLISECONDS_IN_WEEK)
+}
+
+module.exports = getISOWeeksInYear
+
+},{"../add_weeks/index.js":185,"../start_of_iso_year/index.js":316}],236:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Get the ISO week-numbering year of the given date.
+ *
+ * @description
+ * Get the ISO week-numbering year of the given date,
+ * which always starts 3 days before the year's first Thursday.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the ISO week-numbering year
+ *
+ * @example
+ * // Which ISO-week numbering year is 2 January 2005?
+ * var result = getISOYear(new Date(2005, 0, 2))
+ * //=> 2004
+ */
+function getISOYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+
+  var fourthOfJanuaryOfNextYear = new Date(0)
+  fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4)
+  fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0)
+  var startOfNextYear = startOfISOWeek(fourthOfJanuaryOfNextYear)
+
+  var fourthOfJanuaryOfThisYear = new Date(0)
+  fourthOfJanuaryOfThisYear.setFullYear(year, 0, 4)
+  fourthOfJanuaryOfThisYear.setHours(0, 0, 0, 0)
+  var startOfThisYear = startOfISOWeek(fourthOfJanuaryOfThisYear)
+
+  if (date.getTime() >= startOfNextYear.getTime()) {
+    return year + 1
+  } else if (date.getTime() >= startOfThisYear.getTime()) {
+    return year
+  } else {
+    return year - 1
+  }
+}
+
+module.exports = getISOYear
+
+},{"../parse/index.js":299,"../start_of_iso_week/index.js":315}],237:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Millisecond Helpers
+ * @summary Get the milliseconds of the given date.
+ *
+ * @description
+ * Get the milliseconds of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the milliseconds
+ *
+ * @example
+ * // Get the milliseconds of 29 February 2012 11:45:05.123:
+ * var result = getMilliseconds(new Date(2012, 1, 29, 11, 45, 5, 123))
+ * //=> 123
+ */
+function getMilliseconds (dirtyDate) {
+  var date = parse(dirtyDate)
+  var milliseconds = date.getMilliseconds()
+  return milliseconds
+}
+
+module.exports = getMilliseconds
+
+},{"../parse/index.js":299}],238:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Get the minutes of the given date.
+ *
+ * @description
+ * Get the minutes of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the minutes
+ *
+ * @example
+ * // Get the minutes of 29 February 2012 11:45:05:
+ * var result = getMinutes(new Date(2012, 1, 29, 11, 45, 5))
+ * //=> 45
+ */
+function getMinutes (dirtyDate) {
+  var date = parse(dirtyDate)
+  var minutes = date.getMinutes()
+  return minutes
+}
+
+module.exports = getMinutes
+
+},{"../parse/index.js":299}],239:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Get the month of the given date.
+ *
+ * @description
+ * Get the month of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the month
+ *
+ * @example
+ * // Which month is 29 February 2012?
+ * var result = getMonth(new Date(2012, 1, 29))
+ * //=> 1
+ */
+function getMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  var month = date.getMonth()
+  return month
+}
+
+module.exports = getMonth
+
+},{"../parse/index.js":299}],240:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+var MILLISECONDS_IN_DAY = 24 * 60 * 60 * 1000
+
+/**
+ * @category Range Helpers
+ * @summary Get the number of days that overlap in two date ranges
+ *
+ * @description
+ * Get the number of days that overlap in two date ranges
+ *
+ * @param {Date|String|Number} initialRangeStartDate - the start of the initial range
+ * @param {Date|String|Number} initialRangeEndDate - the end of the initial range
+ * @param {Date|String|Number} comparedRangeStartDate - the start of the range to compare it with
+ * @param {Date|String|Number} comparedRangeEndDate - the end of the range to compare it with
+ * @returns {Number} the number of days that overlap in two date ranges
+ * @throws {Error} startDate of a date range cannot be after its endDate
+ *
+ * @example
+ * // For overlapping date ranges adds 1 for each started overlapping day:
+ * getOverlappingDaysInRanges(
+ *   new Date(2014, 0, 10), new Date(2014, 0, 20), new Date(2014, 0, 17), new Date(2014, 0, 21)
+ * )
+ * //=> 3
+ *
+ * @example
+ * // For non-overlapping date ranges returns 0:
+ * getOverlappingDaysInRanges(
+ *   new Date(2014, 0, 10), new Date(2014, 0, 20), new Date(2014, 0, 21), new Date(2014, 0, 22)
+ * )
+ * //=> 0
+ */
+function getOverlappingDaysInRanges (dirtyInitialRangeStartDate, dirtyInitialRangeEndDate, dirtyComparedRangeStartDate, dirtyComparedRangeEndDate) {
+  var initialStartTime = parse(dirtyInitialRangeStartDate).getTime()
+  var initialEndTime = parse(dirtyInitialRangeEndDate).getTime()
+  var comparedStartTime = parse(dirtyComparedRangeStartDate).getTime()
+  var comparedEndTime = parse(dirtyComparedRangeEndDate).getTime()
+
+  if (initialStartTime > initialEndTime || comparedStartTime > comparedEndTime) {
+    throw new Error('The start of the range cannot be after the end of the range')
+  }
+
+  var isOverlapping = initialStartTime < comparedEndTime && comparedStartTime < initialEndTime
+
+  if (!isOverlapping) {
+    return 0
+  }
+
+  var overlapStartDate = comparedStartTime < initialStartTime
+    ? initialStartTime
+    : comparedStartTime
+
+  var overlapEndDate = comparedEndTime > initialEndTime
+    ? initialEndTime
+    : comparedEndTime
+
+  var differenceInMs = overlapEndDate - overlapStartDate
+
+  return Math.ceil(differenceInMs / MILLISECONDS_IN_DAY)
+}
+
+module.exports = getOverlappingDaysInRanges
+
+},{"../parse/index.js":299}],241:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Get the year quarter of the given date.
+ *
+ * @description
+ * Get the year quarter of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the quarter
+ *
+ * @example
+ * // Which quarter is 2 July 2014?
+ * var result = getQuarter(new Date(2014, 6, 2))
+ * //=> 3
+ */
+function getQuarter (dirtyDate) {
+  var date = parse(dirtyDate)
+  var quarter = Math.floor(date.getMonth() / 3) + 1
+  return quarter
+}
+
+module.exports = getQuarter
+
+},{"../parse/index.js":299}],242:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Get the seconds of the given date.
+ *
+ * @description
+ * Get the seconds of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the seconds
+ *
+ * @example
+ * // Get the seconds of 29 February 2012 11:45:05.123:
+ * var result = getSeconds(new Date(2012, 1, 29, 11, 45, 5, 123))
+ * //=> 5
+ */
+function getSeconds (dirtyDate) {
+  var date = parse(dirtyDate)
+  var seconds = date.getSeconds()
+  return seconds
+}
+
+module.exports = getSeconds
+
+},{"../parse/index.js":299}],243:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Timestamp Helpers
+ * @summary Get the milliseconds timestamp of the given date.
+ *
+ * @description
+ * Get the milliseconds timestamp of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the timestamp
+ *
+ * @example
+ * // Get the timestamp of 29 February 2012 11:45:05.123:
+ * var result = getTime(new Date(2012, 1, 29, 11, 45, 5, 123))
+ * //=> 1330515905123
+ */
+function getTime (dirtyDate) {
+  var date = parse(dirtyDate)
+  var timestamp = date.getTime()
+  return timestamp
+}
+
+module.exports = getTime
+
+},{"../parse/index.js":299}],244:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Get the year of the given date.
+ *
+ * @description
+ * Get the year of the given date.
+ *
+ * @param {Date|String|Number} date - the given date
+ * @returns {Number} the year
+ *
+ * @example
+ * // Which year is 2 July 2014?
+ * var result = getYear(new Date(2014, 6, 2))
+ * //=> 2014
+ */
+function getYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+  return year
+}
+
+module.exports = getYear
+
+},{"../parse/index.js":299}],245:[function(require,module,exports){
+module.exports = {
+  addDays: require('./add_days/index.js'),
+  addHours: require('./add_hours/index.js'),
+  addISOYears: require('./add_iso_years/index.js'),
+  addMilliseconds: require('./add_milliseconds/index.js'),
+  addMinutes: require('./add_minutes/index.js'),
+  addMonths: require('./add_months/index.js'),
+  addQuarters: require('./add_quarters/index.js'),
+  addSeconds: require('./add_seconds/index.js'),
+  addWeeks: require('./add_weeks/index.js'),
+  addYears: require('./add_years/index.js'),
+  areRangesOverlapping: require('./are_ranges_overlapping/index.js'),
+  closestIndexTo: require('./closest_index_to/index.js'),
+  closestTo: require('./closest_to/index.js'),
+  compareAsc: require('./compare_asc/index.js'),
+  compareDesc: require('./compare_desc/index.js'),
+  differenceInCalendarDays: require('./difference_in_calendar_days/index.js'),
+  differenceInCalendarISOWeeks: require('./difference_in_calendar_iso_weeks/index.js'),
+  differenceInCalendarISOYears: require('./difference_in_calendar_iso_years/index.js'),
+  differenceInCalendarMonths: require('./difference_in_calendar_months/index.js'),
+  differenceInCalendarQuarters: require('./difference_in_calendar_quarters/index.js'),
+  differenceInCalendarWeeks: require('./difference_in_calendar_weeks/index.js'),
+  differenceInCalendarYears: require('./difference_in_calendar_years/index.js'),
+  differenceInDays: require('./difference_in_days/index.js'),
+  differenceInHours: require('./difference_in_hours/index.js'),
+  differenceInISOYears: require('./difference_in_iso_years/index.js'),
+  differenceInMilliseconds: require('./difference_in_milliseconds/index.js'),
+  differenceInMinutes: require('./difference_in_minutes/index.js'),
+  differenceInMonths: require('./difference_in_months/index.js'),
+  differenceInQuarters: require('./difference_in_quarters/index.js'),
+  differenceInSeconds: require('./difference_in_seconds/index.js'),
+  differenceInWeeks: require('./difference_in_weeks/index.js'),
+  differenceInYears: require('./difference_in_years/index.js'),
+  distanceInWords: require('./distance_in_words/index.js'),
+  distanceInWordsStrict: require('./distance_in_words_strict/index.js'),
+  distanceInWordsToNow: require('./distance_in_words_to_now/index.js'),
+  eachDay: require('./each_day/index.js'),
+  endOfDay: require('./end_of_day/index.js'),
+  endOfHour: require('./end_of_hour/index.js'),
+  endOfISOWeek: require('./end_of_iso_week/index.js'),
+  endOfISOYear: require('./end_of_iso_year/index.js'),
+  endOfMinute: require('./end_of_minute/index.js'),
+  endOfMonth: require('./end_of_month/index.js'),
+  endOfQuarter: require('./end_of_quarter/index.js'),
+  endOfSecond: require('./end_of_second/index.js'),
+  endOfToday: require('./end_of_today/index.js'),
+  endOfTomorrow: require('./end_of_tomorrow/index.js'),
+  endOfWeek: require('./end_of_week/index.js'),
+  endOfYear: require('./end_of_year/index.js'),
+  endOfYesterday: require('./end_of_yesterday/index.js'),
+  format: require('./format/index.js'),
+  getDate: require('./get_date/index.js'),
+  getDay: require('./get_day/index.js'),
+  getDayOfYear: require('./get_day_of_year/index.js'),
+  getDaysInMonth: require('./get_days_in_month/index.js'),
+  getDaysInYear: require('./get_days_in_year/index.js'),
+  getHours: require('./get_hours/index.js'),
+  getISODay: require('./get_iso_day/index.js'),
+  getISOWeek: require('./get_iso_week/index.js'),
+  getISOWeeksInYear: require('./get_iso_weeks_in_year/index.js'),
+  getISOYear: require('./get_iso_year/index.js'),
+  getMilliseconds: require('./get_milliseconds/index.js'),
+  getMinutes: require('./get_minutes/index.js'),
+  getMonth: require('./get_month/index.js'),
+  getOverlappingDaysInRanges: require('./get_overlapping_days_in_ranges/index.js'),
+  getQuarter: require('./get_quarter/index.js'),
+  getSeconds: require('./get_seconds/index.js'),
+  getTime: require('./get_time/index.js'),
+  getYear: require('./get_year/index.js'),
+  isAfter: require('./is_after/index.js'),
+  isBefore: require('./is_before/index.js'),
+  isDate: require('./is_date/index.js'),
+  isEqual: require('./is_equal/index.js'),
+  isFirstDayOfMonth: require('./is_first_day_of_month/index.js'),
+  isFriday: require('./is_friday/index.js'),
+  isFuture: require('./is_future/index.js'),
+  isLastDayOfMonth: require('./is_last_day_of_month/index.js'),
+  isLeapYear: require('./is_leap_year/index.js'),
+  isMonday: require('./is_monday/index.js'),
+  isPast: require('./is_past/index.js'),
+  isSameDay: require('./is_same_day/index.js'),
+  isSameHour: require('./is_same_hour/index.js'),
+  isSameISOWeek: require('./is_same_iso_week/index.js'),
+  isSameISOYear: require('./is_same_iso_year/index.js'),
+  isSameMinute: require('./is_same_minute/index.js'),
+  isSameMonth: require('./is_same_month/index.js'),
+  isSameQuarter: require('./is_same_quarter/index.js'),
+  isSameSecond: require('./is_same_second/index.js'),
+  isSameWeek: require('./is_same_week/index.js'),
+  isSameYear: require('./is_same_year/index.js'),
+  isSaturday: require('./is_saturday/index.js'),
+  isSunday: require('./is_sunday/index.js'),
+  isThisHour: require('./is_this_hour/index.js'),
+  isThisISOWeek: require('./is_this_iso_week/index.js'),
+  isThisISOYear: require('./is_this_iso_year/index.js'),
+  isThisMinute: require('./is_this_minute/index.js'),
+  isThisMonth: require('./is_this_month/index.js'),
+  isThisQuarter: require('./is_this_quarter/index.js'),
+  isThisSecond: require('./is_this_second/index.js'),
+  isThisWeek: require('./is_this_week/index.js'),
+  isThisYear: require('./is_this_year/index.js'),
+  isThursday: require('./is_thursday/index.js'),
+  isToday: require('./is_today/index.js'),
+  isTomorrow: require('./is_tomorrow/index.js'),
+  isTuesday: require('./is_tuesday/index.js'),
+  isValid: require('./is_valid/index.js'),
+  isWednesday: require('./is_wednesday/index.js'),
+  isWeekend: require('./is_weekend/index.js'),
+  isWithinRange: require('./is_within_range/index.js'),
+  isYesterday: require('./is_yesterday/index.js'),
+  lastDayOfISOWeek: require('./last_day_of_iso_week/index.js'),
+  lastDayOfISOYear: require('./last_day_of_iso_year/index.js'),
+  lastDayOfMonth: require('./last_day_of_month/index.js'),
+  lastDayOfQuarter: require('./last_day_of_quarter/index.js'),
+  lastDayOfWeek: require('./last_day_of_week/index.js'),
+  lastDayOfYear: require('./last_day_of_year/index.js'),
+  max: require('./max/index.js'),
+  min: require('./min/index.js'),
+  parse: require('./parse/index.js'),
+  setDate: require('./set_date/index.js'),
+  setDay: require('./set_day/index.js'),
+  setDayOfYear: require('./set_day_of_year/index.js'),
+  setHours: require('./set_hours/index.js'),
+  setISODay: require('./set_iso_day/index.js'),
+  setISOWeek: require('./set_iso_week/index.js'),
+  setISOYear: require('./set_iso_year/index.js'),
+  setMilliseconds: require('./set_milliseconds/index.js'),
+  setMinutes: require('./set_minutes/index.js'),
+  setMonth: require('./set_month/index.js'),
+  setQuarter: require('./set_quarter/index.js'),
+  setSeconds: require('./set_seconds/index.js'),
+  setYear: require('./set_year/index.js'),
+  startOfDay: require('./start_of_day/index.js'),
+  startOfHour: require('./start_of_hour/index.js'),
+  startOfISOWeek: require('./start_of_iso_week/index.js'),
+  startOfISOYear: require('./start_of_iso_year/index.js'),
+  startOfMinute: require('./start_of_minute/index.js'),
+  startOfMonth: require('./start_of_month/index.js'),
+  startOfQuarter: require('./start_of_quarter/index.js'),
+  startOfSecond: require('./start_of_second/index.js'),
+  startOfToday: require('./start_of_today/index.js'),
+  startOfTomorrow: require('./start_of_tomorrow/index.js'),
+  startOfWeek: require('./start_of_week/index.js'),
+  startOfYear: require('./start_of_year/index.js'),
+  startOfYesterday: require('./start_of_yesterday/index.js'),
+  subDays: require('./sub_days/index.js'),
+  subHours: require('./sub_hours/index.js'),
+  subISOYears: require('./sub_iso_years/index.js'),
+  subMilliseconds: require('./sub_milliseconds/index.js'),
+  subMinutes: require('./sub_minutes/index.js'),
+  subMonths: require('./sub_months/index.js'),
+  subQuarters: require('./sub_quarters/index.js'),
+  subSeconds: require('./sub_seconds/index.js'),
+  subWeeks: require('./sub_weeks/index.js'),
+  subYears: require('./sub_years/index.js')
+}
+
+},{"./add_days/index.js":177,"./add_hours/index.js":178,"./add_iso_years/index.js":179,"./add_milliseconds/index.js":180,"./add_minutes/index.js":181,"./add_months/index.js":182,"./add_quarters/index.js":183,"./add_seconds/index.js":184,"./add_weeks/index.js":185,"./add_years/index.js":186,"./are_ranges_overlapping/index.js":187,"./closest_index_to/index.js":188,"./closest_to/index.js":189,"./compare_asc/index.js":190,"./compare_desc/index.js":191,"./difference_in_calendar_days/index.js":192,"./difference_in_calendar_iso_weeks/index.js":193,"./difference_in_calendar_iso_years/index.js":194,"./difference_in_calendar_months/index.js":195,"./difference_in_calendar_quarters/index.js":196,"./difference_in_calendar_weeks/index.js":197,"./difference_in_calendar_years/index.js":198,"./difference_in_days/index.js":199,"./difference_in_hours/index.js":200,"./difference_in_iso_years/index.js":201,"./difference_in_milliseconds/index.js":202,"./difference_in_minutes/index.js":203,"./difference_in_months/index.js":204,"./difference_in_quarters/index.js":205,"./difference_in_seconds/index.js":206,"./difference_in_weeks/index.js":207,"./difference_in_years/index.js":208,"./distance_in_words/index.js":209,"./distance_in_words_strict/index.js":210,"./distance_in_words_to_now/index.js":211,"./each_day/index.js":212,"./end_of_day/index.js":213,"./end_of_hour/index.js":214,"./end_of_iso_week/index.js":215,"./end_of_iso_year/index.js":216,"./end_of_minute/index.js":217,"./end_of_month/index.js":218,"./end_of_quarter/index.js":219,"./end_of_second/index.js":220,"./end_of_today/index.js":221,"./end_of_tomorrow/index.js":222,"./end_of_week/index.js":223,"./end_of_year/index.js":224,"./end_of_yesterday/index.js":225,"./format/index.js":226,"./get_date/index.js":227,"./get_day/index.js":228,"./get_day_of_year/index.js":229,"./get_days_in_month/index.js":230,"./get_days_in_year/index.js":231,"./get_hours/index.js":232,"./get_iso_day/index.js":233,"./get_iso_week/index.js":234,"./get_iso_weeks_in_year/index.js":235,"./get_iso_year/index.js":236,"./get_milliseconds/index.js":237,"./get_minutes/index.js":238,"./get_month/index.js":239,"./get_overlapping_days_in_ranges/index.js":240,"./get_quarter/index.js":241,"./get_seconds/index.js":242,"./get_time/index.js":243,"./get_year/index.js":244,"./is_after/index.js":246,"./is_before/index.js":247,"./is_date/index.js":248,"./is_equal/index.js":249,"./is_first_day_of_month/index.js":250,"./is_friday/index.js":251,"./is_future/index.js":252,"./is_last_day_of_month/index.js":253,"./is_leap_year/index.js":254,"./is_monday/index.js":255,"./is_past/index.js":256,"./is_same_day/index.js":257,"./is_same_hour/index.js":258,"./is_same_iso_week/index.js":259,"./is_same_iso_year/index.js":260,"./is_same_minute/index.js":261,"./is_same_month/index.js":262,"./is_same_quarter/index.js":263,"./is_same_second/index.js":264,"./is_same_week/index.js":265,"./is_same_year/index.js":266,"./is_saturday/index.js":267,"./is_sunday/index.js":268,"./is_this_hour/index.js":269,"./is_this_iso_week/index.js":270,"./is_this_iso_year/index.js":271,"./is_this_minute/index.js":272,"./is_this_month/index.js":273,"./is_this_quarter/index.js":274,"./is_this_second/index.js":275,"./is_this_week/index.js":276,"./is_this_year/index.js":277,"./is_thursday/index.js":278,"./is_today/index.js":279,"./is_tomorrow/index.js":280,"./is_tuesday/index.js":281,"./is_valid/index.js":282,"./is_wednesday/index.js":283,"./is_weekend/index.js":284,"./is_within_range/index.js":285,"./is_yesterday/index.js":286,"./last_day_of_iso_week/index.js":287,"./last_day_of_iso_year/index.js":288,"./last_day_of_month/index.js":289,"./last_day_of_quarter/index.js":290,"./last_day_of_week/index.js":291,"./last_day_of_year/index.js":292,"./max/index.js":297,"./min/index.js":298,"./parse/index.js":299,"./set_date/index.js":300,"./set_day/index.js":301,"./set_day_of_year/index.js":302,"./set_hours/index.js":303,"./set_iso_day/index.js":304,"./set_iso_week/index.js":305,"./set_iso_year/index.js":306,"./set_milliseconds/index.js":307,"./set_minutes/index.js":308,"./set_month/index.js":309,"./set_quarter/index.js":310,"./set_seconds/index.js":311,"./set_year/index.js":312,"./start_of_day/index.js":313,"./start_of_hour/index.js":314,"./start_of_iso_week/index.js":315,"./start_of_iso_year/index.js":316,"./start_of_minute/index.js":317,"./start_of_month/index.js":318,"./start_of_quarter/index.js":319,"./start_of_second/index.js":320,"./start_of_today/index.js":321,"./start_of_tomorrow/index.js":322,"./start_of_week/index.js":323,"./start_of_year/index.js":324,"./start_of_yesterday/index.js":325,"./sub_days/index.js":326,"./sub_hours/index.js":327,"./sub_iso_years/index.js":328,"./sub_milliseconds/index.js":329,"./sub_minutes/index.js":330,"./sub_months/index.js":331,"./sub_quarters/index.js":332,"./sub_seconds/index.js":333,"./sub_weeks/index.js":334,"./sub_years/index.js":335}],246:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Is the first date after the second one?
+ *
+ * @description
+ * Is the first date after the second one?
+ *
+ * @param {Date|String|Number} date - the date that should be after the other one to return true
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @returns {Boolean} the first date is after the second date
+ *
+ * @example
+ * // Is 10 July 1989 after 11 February 1987?
+ * var result = isAfter(new Date(1989, 6, 10), new Date(1987, 1, 11))
+ * //=> true
+ */
+function isAfter (dirtyDate, dirtyDateToCompare) {
+  var date = parse(dirtyDate)
+  var dateToCompare = parse(dirtyDateToCompare)
+  return date.getTime() > dateToCompare.getTime()
+}
+
+module.exports = isAfter
+
+},{"../parse/index.js":299}],247:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Is the first date before the second one?
+ *
+ * @description
+ * Is the first date before the second one?
+ *
+ * @param {Date|String|Number} date - the date that should be before the other one to return true
+ * @param {Date|String|Number} dateToCompare - the date to compare with
+ * @returns {Boolean} the first date is before the second date
+ *
+ * @example
+ * // Is 10 July 1989 before 11 February 1987?
+ * var result = isBefore(new Date(1989, 6, 10), new Date(1987, 1, 11))
+ * //=> false
+ */
+function isBefore (dirtyDate, dirtyDateToCompare) {
+  var date = parse(dirtyDate)
+  var dateToCompare = parse(dirtyDateToCompare)
+  return date.getTime() < dateToCompare.getTime()
+}
+
+module.exports = isBefore
+
+},{"../parse/index.js":299}],248:[function(require,module,exports){
+/**
+ * @category Common Helpers
+ * @summary Is the given argument an instance of Date?
+ *
+ * @description
+ * Is the given argument an instance of Date?
+ *
+ * @param {*} argument - the argument to check
+ * @returns {Boolean} the given argument is an instance of Date
+ *
+ * @example
+ * // Is 'mayonnaise' a Date?
+ * var result = isDate('mayonnaise')
+ * //=> false
+ */
+function isDate (argument) {
+  return argument instanceof Date
+}
+
+module.exports = isDate
+
+},{}],249:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Are the given dates equal?
+ *
+ * @description
+ * Are the given dates equal?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to compare
+ * @param {Date|String|Number} dateRight - the second date to compare
+ * @returns {Boolean} the dates are equal
+ *
+ * @example
+ * // Are 2 July 2014 06:30:45.000 and 2 July 2014 06:30:45.500 equal?
+ * var result = isEqual(
+ *   new Date(2014, 6, 2, 6, 30, 45, 0)
+ *   new Date(2014, 6, 2, 6, 30, 45, 500)
+ * )
+ * //=> false
+ */
+function isEqual (dirtyLeftDate, dirtyRightDate) {
+  var dateLeft = parse(dirtyLeftDate)
+  var dateRight = parse(dirtyRightDate)
+  return dateLeft.getTime() === dateRight.getTime()
+}
+
+module.exports = isEqual
+
+},{"../parse/index.js":299}],250:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Is the given date the first day of a month?
+ *
+ * @description
+ * Is the given date the first day of a month?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is the first day of a month
+ *
+ * @example
+ * // Is 1 September 2014 the first day of a month?
+ * var result = isFirstDayOfMonth(new Date(2014, 8, 1))
+ * //=> true
+ */
+function isFirstDayOfMonth (dirtyDate) {
+  return parse(dirtyDate).getDate() === 1
+}
+
+module.exports = isFirstDayOfMonth
+
+},{"../parse/index.js":299}],251:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Friday?
+ *
+ * @description
+ * Is the given date Friday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Friday
+ *
+ * @example
+ * // Is 26 September 2014 Friday?
+ * var result = isFriday(new Date(2014, 8, 26))
+ * //=> true
+ */
+function isFriday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 5
+}
+
+module.exports = isFriday
+
+},{"../parse/index.js":299}],252:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Is the given date in the future?
+ *
+ * @description
+ * Is the given date in the future?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in the future
+ *
+ * @example
+ * // If today is 6 October 2014, is 31 December 2014 in the future?
+ * var result = isFuture(new Date(2014, 11, 31))
+ * //=> true
+ */
+function isFuture (dirtyDate) {
+  return parse(dirtyDate).getTime() > new Date().getTime()
+}
+
+module.exports = isFuture
+
+},{"../parse/index.js":299}],253:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var endOfDay = require('../end_of_day/index.js')
+var endOfMonth = require('../end_of_month/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Is the given date the last day of a month?
+ *
+ * @description
+ * Is the given date the last day of a month?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is the last day of a month
+ *
+ * @example
+ * // Is 28 February 2014 the last day of a month?
+ * var result = isLastDayOfMonth(new Date(2014, 1, 28))
+ * //=> true
+ */
+function isLastDayOfMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  return endOfDay(date).getTime() === endOfMonth(date).getTime()
+}
+
+module.exports = isLastDayOfMonth
+
+},{"../end_of_day/index.js":213,"../end_of_month/index.js":218,"../parse/index.js":299}],254:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Is the given date in the leap year?
+ *
+ * @description
+ * Is the given date in the leap year?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in the leap year
+ *
+ * @example
+ * // Is 1 September 2012 in the leap year?
+ * var result = isLeapYear(new Date(2012, 8, 1))
+ * //=> true
+ */
+function isLeapYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+  return year % 400 === 0 || year % 4 === 0 && year % 100 !== 0
+}
+
+module.exports = isLeapYear
+
+},{"../parse/index.js":299}],255:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Monday?
+ *
+ * @description
+ * Is the given date Monday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Monday
+ *
+ * @example
+ * // Is 22 September 2014 Monday?
+ * var result = isMonday(new Date(2014, 8, 22))
+ * //=> true
+ */
+function isMonday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 1
+}
+
+module.exports = isMonday
+
+},{"../parse/index.js":299}],256:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Is the given date in the past?
+ *
+ * @description
+ * Is the given date in the past?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in the past
+ *
+ * @example
+ * // If today is 6 October 2014, is 2 July 2014 in the past?
+ * var result = isPast(new Date(2014, 6, 2))
+ * //=> true
+ */
+function isPast (dirtyDate) {
+  return parse(dirtyDate).getTime() < new Date().getTime()
+}
+
+module.exports = isPast
+
+},{"../parse/index.js":299}],257:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Are the given dates in the same day?
+ *
+ * @description
+ * Are the given dates in the same day?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same day
+ *
+ * @example
+ * // Are 4 September 06:00:00 and 4 September 18:00:00 in the same day?
+ * var result = isSameDay(
+ *   new Date(2014, 8, 4, 6, 0),
+ *   new Date(2014, 8, 4, 18, 0)
+ * )
+ * //=> true
+ */
+function isSameDay (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfDay = startOfDay(dirtyDateLeft)
+  var dateRightStartOfDay = startOfDay(dirtyDateRight)
+
+  return dateLeftStartOfDay.getTime() === dateRightStartOfDay.getTime()
+}
+
+module.exports = isSameDay
+
+},{"../start_of_day/index.js":313}],258:[function(require,module,exports){
+var startOfHour = require('../start_of_hour/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Are the given dates in the same hour?
+ *
+ * @description
+ * Are the given dates in the same hour?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same hour
+ *
+ * @example
+ * // Are 4 September 2014 06:00:00 and 4 September 06:30:00 in the same hour?
+ * var result = isSameHour(
+ *   new Date(2014, 8, 4, 6, 0),
+ *   new Date(2014, 8, 4, 6, 30)
+ * )
+ * //=> true
+ */
+function isSameHour (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfHour = startOfHour(dirtyDateLeft)
+  var dateRightStartOfHour = startOfHour(dirtyDateRight)
+
+  return dateLeftStartOfHour.getTime() === dateRightStartOfHour.getTime()
+}
+
+module.exports = isSameHour
+
+},{"../start_of_hour/index.js":314}],259:[function(require,module,exports){
+var isSameWeek = require('../is_same_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Are the given dates in the same ISO week?
+ *
+ * @description
+ * Are the given dates in the same ISO week?
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same ISO week
+ *
+ * @example
+ * // Are 1 September 2014 and 7 September 2014 in the same ISO week?
+ * var result = isSameISOWeek(
+ *   new Date(2014, 8, 1),
+ *   new Date(2014, 8, 7)
+ * )
+ * //=> true
+ */
+function isSameISOWeek (dirtyDateLeft, dirtyDateRight) {
+  return isSameWeek(dirtyDateLeft, dirtyDateRight, {weekStartsOn: 1})
+}
+
+module.exports = isSameISOWeek
+
+},{"../is_same_week/index.js":265}],260:[function(require,module,exports){
+var startOfISOYear = require('../start_of_iso_year/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Are the given dates in the same ISO week-numbering year?
+ *
+ * @description
+ * Are the given dates in the same ISO week-numbering year?
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same ISO week-numbering year
+ *
+ * @example
+ * // Are 29 December 2003 and 2 January 2005 in the same ISO week-numbering year?
+ * var result = isSameISOYear(
+ *   new Date(2003, 11, 29),
+ *   new Date(2005, 0, 2)
+ * )
+ * //=> true
+ */
+function isSameISOYear (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfYear = startOfISOYear(dirtyDateLeft)
+  var dateRightStartOfYear = startOfISOYear(dirtyDateRight)
+
+  return dateLeftStartOfYear.getTime() === dateRightStartOfYear.getTime()
+}
+
+module.exports = isSameISOYear
+
+},{"../start_of_iso_year/index.js":316}],261:[function(require,module,exports){
+var startOfMinute = require('../start_of_minute/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Are the given dates in the same minute?
+ *
+ * @description
+ * Are the given dates in the same minute?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same minute
+ *
+ * @example
+ * // Are 4 September 2014 06:30:00 and 4 September 2014 06:30:15
+ * // in the same minute?
+ * var result = isSameMinute(
+ *   new Date(2014, 8, 4, 6, 30),
+ *   new Date(2014, 8, 4, 6, 30, 15)
+ * )
+ * //=> true
+ */
+function isSameMinute (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfMinute = startOfMinute(dirtyDateLeft)
+  var dateRightStartOfMinute = startOfMinute(dirtyDateRight)
+
+  return dateLeftStartOfMinute.getTime() === dateRightStartOfMinute.getTime()
+}
+
+module.exports = isSameMinute
+
+},{"../start_of_minute/index.js":317}],262:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Are the given dates in the same month?
+ *
+ * @description
+ * Are the given dates in the same month?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same month
+ *
+ * @example
+ * // Are 2 September 2014 and 25 September 2014 in the same month?
+ * var result = isSameMonth(
+ *   new Date(2014, 8, 2),
+ *   new Date(2014, 8, 25)
+ * )
+ * //=> true
+ */
+function isSameMonth (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+  return dateLeft.getFullYear() === dateRight.getFullYear() &&
+    dateLeft.getMonth() === dateRight.getMonth()
+}
+
+module.exports = isSameMonth
+
+},{"../parse/index.js":299}],263:[function(require,module,exports){
+var startOfQuarter = require('../start_of_quarter/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Are the given dates in the same year quarter?
+ *
+ * @description
+ * Are the given dates in the same year quarter?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same quarter
+ *
+ * @example
+ * // Are 1 January 2014 and 8 March 2014 in the same quarter?
+ * var result = isSameQuarter(
+ *   new Date(2014, 0, 1),
+ *   new Date(2014, 2, 8)
+ * )
+ * //=> true
+ */
+function isSameQuarter (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfQuarter = startOfQuarter(dirtyDateLeft)
+  var dateRightStartOfQuarter = startOfQuarter(dirtyDateRight)
+
+  return dateLeftStartOfQuarter.getTime() === dateRightStartOfQuarter.getTime()
+}
+
+module.exports = isSameQuarter
+
+},{"../start_of_quarter/index.js":319}],264:[function(require,module,exports){
+var startOfSecond = require('../start_of_second/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Are the given dates in the same second?
+ *
+ * @description
+ * Are the given dates in the same second?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same second
+ *
+ * @example
+ * // Are 4 September 2014 06:30:15.000 and 4 September 2014 06:30.15.500
+ * // in the same second?
+ * var result = isSameSecond(
+ *   new Date(2014, 8, 4, 6, 30, 15),
+ *   new Date(2014, 8, 4, 6, 30, 15, 500)
+ * )
+ * //=> true
+ */
+function isSameSecond (dirtyDateLeft, dirtyDateRight) {
+  var dateLeftStartOfSecond = startOfSecond(dirtyDateLeft)
+  var dateRightStartOfSecond = startOfSecond(dirtyDateRight)
+
+  return dateLeftStartOfSecond.getTime() === dateRightStartOfSecond.getTime()
+}
+
+module.exports = isSameSecond
+
+},{"../start_of_second/index.js":320}],265:[function(require,module,exports){
+var startOfWeek = require('../start_of_week/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Are the given dates in the same week?
+ *
+ * @description
+ * Are the given dates in the same week?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Boolean} the dates are in the same week
+ *
+ * @example
+ * // Are 31 August 2014 and 4 September 2014 in the same week?
+ * var result = isSameWeek(
+ *   new Date(2014, 7, 31),
+ *   new Date(2014, 8, 4)
+ * )
+ * //=> true
+ *
+ * @example
+ * // If week starts with Monday,
+ * // are 31 August 2014 and 4 September 2014 in the same week?
+ * var result = isSameWeek(
+ *   new Date(2014, 7, 31),
+ *   new Date(2014, 8, 4),
+ *   {weekStartsOn: 1}
+ * )
+ * //=> false
+ */
+function isSameWeek (dirtyDateLeft, dirtyDateRight, dirtyOptions) {
+  var dateLeftStartOfWeek = startOfWeek(dirtyDateLeft, dirtyOptions)
+  var dateRightStartOfWeek = startOfWeek(dirtyDateRight, dirtyOptions)
+
+  return dateLeftStartOfWeek.getTime() === dateRightStartOfWeek.getTime()
+}
+
+module.exports = isSameWeek
+
+},{"../start_of_week/index.js":323}],266:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Are the given dates in the same year?
+ *
+ * @description
+ * Are the given dates in the same year?
+ *
+ * @param {Date|String|Number} dateLeft - the first date to check
+ * @param {Date|String|Number} dateRight - the second date to check
+ * @returns {Boolean} the dates are in the same year
+ *
+ * @example
+ * // Are 2 September 2014 and 25 September 2014 in the same year?
+ * var result = isSameYear(
+ *   new Date(2014, 8, 2),
+ *   new Date(2014, 8, 25)
+ * )
+ * //=> true
+ */
+function isSameYear (dirtyDateLeft, dirtyDateRight) {
+  var dateLeft = parse(dirtyDateLeft)
+  var dateRight = parse(dirtyDateRight)
+  return dateLeft.getFullYear() === dateRight.getFullYear()
+}
+
+module.exports = isSameYear
+
+},{"../parse/index.js":299}],267:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Saturday?
+ *
+ * @description
+ * Is the given date Saturday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Saturday
+ *
+ * @example
+ * // Is 27 September 2014 Saturday?
+ * var result = isSaturday(new Date(2014, 8, 27))
+ * //=> true
+ */
+function isSaturday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 6
+}
+
+module.exports = isSaturday
+
+},{"../parse/index.js":299}],268:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Sunday?
+ *
+ * @description
+ * Is the given date Sunday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Sunday
+ *
+ * @example
+ * // Is 21 September 2014 Sunday?
+ * var result = isSunday(new Date(2014, 8, 21))
+ * //=> true
+ */
+function isSunday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 0
+}
+
+module.exports = isSunday
+
+},{"../parse/index.js":299}],269:[function(require,module,exports){
+var isSameHour = require('../is_same_hour/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Is the given date in the same hour as the current date?
+ *
+ * @description
+ * Is the given date in the same hour as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this hour
+ *
+ * @example
+ * // If now is 25 September 2014 18:30:15.500,
+ * // is 25 September 2014 18:00:00 in this hour?
+ * var result = isThisHour(new Date(2014, 8, 25, 18))
+ * //=> true
+ */
+function isThisHour (dirtyDate) {
+  return isSameHour(new Date(), dirtyDate)
+}
+
+module.exports = isThisHour
+
+},{"../is_same_hour/index.js":258}],270:[function(require,module,exports){
+var isSameISOWeek = require('../is_same_iso_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Is the given date in the same ISO week as the current date?
+ *
+ * @description
+ * Is the given date in the same ISO week as the current date?
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this ISO week
+ *
+ * @example
+ * // If today is 25 September 2014, is 22 September 2014 in this ISO week?
+ * var result = isThisISOWeek(new Date(2014, 8, 22))
+ * //=> true
+ */
+function isThisISOWeek (dirtyDate) {
+  return isSameISOWeek(new Date(), dirtyDate)
+}
+
+module.exports = isThisISOWeek
+
+},{"../is_same_iso_week/index.js":259}],271:[function(require,module,exports){
+var isSameISOYear = require('../is_same_iso_year/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Is the given date in the same ISO week-numbering year as the current date?
+ *
+ * @description
+ * Is the given date in the same ISO week-numbering year as the current date?
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this ISO week-numbering year
+ *
+ * @example
+ * // If today is 25 September 2014,
+ * // is 30 December 2013 in this ISO week-numbering year?
+ * var result = isThisISOYear(new Date(2013, 11, 30))
+ * //=> true
+ */
+function isThisISOYear (dirtyDate) {
+  return isSameISOYear(new Date(), dirtyDate)
+}
+
+module.exports = isThisISOYear
+
+},{"../is_same_iso_year/index.js":260}],272:[function(require,module,exports){
+var isSameMinute = require('../is_same_minute/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Is the given date in the same minute as the current date?
+ *
+ * @description
+ * Is the given date in the same minute as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this minute
+ *
+ * @example
+ * // If now is 25 September 2014 18:30:15.500,
+ * // is 25 September 2014 18:30:00 in this minute?
+ * var result = isThisMinute(new Date(2014, 8, 25, 18, 30))
+ * //=> true
+ */
+function isThisMinute (dirtyDate) {
+  return isSameMinute(new Date(), dirtyDate)
+}
+
+module.exports = isThisMinute
+
+},{"../is_same_minute/index.js":261}],273:[function(require,module,exports){
+var isSameMonth = require('../is_same_month/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Is the given date in the same month as the current date?
+ *
+ * @description
+ * Is the given date in the same month as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this month
+ *
+ * @example
+ * // If today is 25 September 2014, is 15 September 2014 in this month?
+ * var result = isThisMonth(new Date(2014, 8, 15))
+ * //=> true
+ */
+function isThisMonth (dirtyDate) {
+  return isSameMonth(new Date(), dirtyDate)
+}
+
+module.exports = isThisMonth
+
+},{"../is_same_month/index.js":262}],274:[function(require,module,exports){
+var isSameQuarter = require('../is_same_quarter/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Is the given date in the same quarter as the current date?
+ *
+ * @description
+ * Is the given date in the same quarter as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this quarter
+ *
+ * @example
+ * // If today is 25 September 2014, is 2 July 2014 in this quarter?
+ * var result = isThisQuarter(new Date(2014, 6, 2))
+ * //=> true
+ */
+function isThisQuarter (dirtyDate) {
+  return isSameQuarter(new Date(), dirtyDate)
+}
+
+module.exports = isThisQuarter
+
+},{"../is_same_quarter/index.js":263}],275:[function(require,module,exports){
+var isSameSecond = require('../is_same_second/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Is the given date in the same second as the current date?
+ *
+ * @description
+ * Is the given date in the same second as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this second
+ *
+ * @example
+ * // If now is 25 September 2014 18:30:15.500,
+ * // is 25 September 2014 18:30:15.000 in this second?
+ * var result = isThisSecond(new Date(2014, 8, 25, 18, 30, 15))
+ * //=> true
+ */
+function isThisSecond (dirtyDate) {
+  return isSameSecond(new Date(), dirtyDate)
+}
+
+module.exports = isThisSecond
+
+},{"../is_same_second/index.js":264}],276:[function(require,module,exports){
+var isSameWeek = require('../is_same_week/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Is the given date in the same week as the current date?
+ *
+ * @description
+ * Is the given date in the same week as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Boolean} the date is in this week
+ *
+ * @example
+ * // If today is 25 September 2014, is 21 September 2014 in this week?
+ * var result = isThisWeek(new Date(2014, 8, 21))
+ * //=> true
+ *
+ * @example
+ * // If today is 25 September 2014 and week starts with Monday
+ * // is 21 September 2014 in this week?
+ * var result = isThisWeek(new Date(2014, 8, 21), {weekStartsOn: 1})
+ * //=> false
+ */
+function isThisWeek (dirtyDate, dirtyOptions) {
+  return isSameWeek(new Date(), dirtyDate, dirtyOptions)
+}
+
+module.exports = isThisWeek
+
+},{"../is_same_week/index.js":265}],277:[function(require,module,exports){
+var isSameYear = require('../is_same_year/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Is the given date in the same year as the current date?
+ *
+ * @description
+ * Is the given date in the same year as the current date?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is in this year
+ *
+ * @example
+ * // If today is 25 September 2014, is 2 July 2014 in this year?
+ * var result = isThisYear(new Date(2014, 6, 2))
+ * //=> true
+ */
+function isThisYear (dirtyDate) {
+  return isSameYear(new Date(), dirtyDate)
+}
+
+module.exports = isThisYear
+
+},{"../is_same_year/index.js":266}],278:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Thursday?
+ *
+ * @description
+ * Is the given date Thursday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Thursday
+ *
+ * @example
+ * // Is 25 September 2014 Thursday?
+ * var result = isThursday(new Date(2014, 8, 25))
+ * //=> true
+ */
+function isThursday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 4
+}
+
+module.exports = isThursday
+
+},{"../parse/index.js":299}],279:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Is the given date today?
+ *
+ * @description
+ * Is the given date today?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is today
+ *
+ * @example
+ * // If today is 6 October 2014, is 6 October 14:00:00 today?
+ * var result = isToday(new Date(2014, 9, 6, 14, 0))
+ * //=> true
+ */
+function isToday (dirtyDate) {
+  return startOfDay(dirtyDate).getTime() === startOfDay(new Date()).getTime()
+}
+
+module.exports = isToday
+
+},{"../start_of_day/index.js":313}],280:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Is the given date tomorrow?
+ *
+ * @description
+ * Is the given date tomorrow?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is tomorrow
+ *
+ * @example
+ * // If today is 6 October 2014, is 7 October 14:00:00 tomorrow?
+ * var result = isTomorrow(new Date(2014, 9, 7, 14, 0))
+ * //=> true
+ */
+function isTomorrow (dirtyDate) {
+  var tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  return startOfDay(dirtyDate).getTime() === startOfDay(tomorrow).getTime()
+}
+
+module.exports = isTomorrow
+
+},{"../start_of_day/index.js":313}],281:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Tuesday?
+ *
+ * @description
+ * Is the given date Tuesday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Tuesday
+ *
+ * @example
+ * // Is 23 September 2014 Tuesday?
+ * var result = isTuesday(new Date(2014, 8, 23))
+ * //=> true
+ */
+function isTuesday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 2
+}
+
+module.exports = isTuesday
+
+},{"../parse/index.js":299}],282:[function(require,module,exports){
+var isDate = require('../is_date/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Is the given date valid?
+ *
+ * @description
+ * Returns false if argument is Invalid Date and true otherwise.
+ * Invalid Date is a Date, whose time value is NaN.
+ *
+ * Time value of Date: http://es5.github.io/#x15.9.1.1
+ *
+ * @param {Date} date - the date to check
+ * @returns {Boolean} the date is valid
+ * @throws {TypeError} argument must be an instance of Date
+ *
+ * @example
+ * // For the valid date:
+ * var result = isValid(new Date(2014, 1, 31))
+ * //=> true
+ *
+ * @example
+ * // For the invalid date:
+ * var result = isValid(new Date(''))
+ * //=> false
+ */
+function isValid (dirtyDate) {
+  if (isDate(dirtyDate)) {
+    return !isNaN(dirtyDate)
+  } else {
+    throw new TypeError(toString.call(dirtyDate) + ' is not an instance of Date')
+  }
+}
+
+module.exports = isValid
+
+},{"../is_date/index.js":248}],283:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Is the given date Wednesday?
+ *
+ * @description
+ * Is the given date Wednesday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is Wednesday
+ *
+ * @example
+ * // Is 24 September 2014 Wednesday?
+ * var result = isWednesday(new Date(2014, 8, 24))
+ * //=> true
+ */
+function isWednesday (dirtyDate) {
+  return parse(dirtyDate).getDay() === 3
+}
+
+module.exports = isWednesday
+
+},{"../parse/index.js":299}],284:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Does the given date fall on a weekend?
+ *
+ * @description
+ * Does the given date fall on a weekend?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date falls on a weekend
+ *
+ * @example
+ * // Does 5 October 2014 fall on a weekend?
+ * var result = isWeekend(new Date(2014, 9, 5))
+ * //=> true
+ */
+function isWeekend (dirtyDate) {
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+  return day === 0 || day === 6
+}
+
+module.exports = isWeekend
+
+},{"../parse/index.js":299}],285:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Range Helpers
+ * @summary Is the given date within the range?
+ *
+ * @description
+ * Is the given date within the range?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @param {Date|String|Number} startDate - the start of range
+ * @param {Date|String|Number} endDate - the end of range
+ * @returns {Boolean} the date is within the range
+ * @throws {Error} startDate cannot be after endDate
+ *
+ * @example
+ * // For the date within the range:
+ * isWithinRange(
+ *   new Date(2014, 0, 3), new Date(2014, 0, 1), new Date(2014, 0, 7)
+ * )
+ * //=> true
+ *
+ * @example
+ * // For the date outside of the range:
+ * isWithinRange(
+ *   new Date(2014, 0, 10), new Date(2014, 0, 1), new Date(2014, 0, 7)
+ * )
+ * //=> false
+ */
+function isWithinRange (dirtyDate, dirtyStartDate, dirtyEndDate) {
+  var time = parse(dirtyDate).getTime()
+  var startTime = parse(dirtyStartDate).getTime()
+  var endTime = parse(dirtyEndDate).getTime()
+
+  if (startTime > endTime) {
+    throw new Error('The start of the range cannot be after the end of the range')
+  }
+
+  return time >= startTime && time <= endTime
+}
+
+module.exports = isWithinRange
+
+},{"../parse/index.js":299}],286:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Is the given date yesterday?
+ *
+ * @description
+ * Is the given date yesterday?
+ *
+ * @param {Date|String|Number} date - the date to check
+ * @returns {Boolean} the date is yesterday
+ *
+ * @example
+ * // If today is 6 October 2014, is 5 October 14:00:00 yesterday?
+ * var result = isYesterday(new Date(2014, 9, 5, 14, 0))
+ * //=> true
+ */
+function isYesterday (dirtyDate) {
+  var yesterday = new Date()
+  yesterday.setDate(yesterday.getDate() - 1)
+  return startOfDay(dirtyDate).getTime() === startOfDay(yesterday).getTime()
+}
+
+module.exports = isYesterday
+
+},{"../start_of_day/index.js":313}],287:[function(require,module,exports){
+var lastDayOfWeek = require('../last_day_of_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Return the last day of an ISO week for the given date.
+ *
+ * @description
+ * Return the last day of an ISO week for the given date.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the last day of an ISO week
+ *
+ * @example
+ * // The last day of an ISO week for 2 September 2014 11:55:00:
+ * var result = lastDayOfISOWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sun Sep 07 2014 00:00:00
+ */
+function lastDayOfISOWeek (dirtyDate) {
+  return lastDayOfWeek(dirtyDate, {weekStartsOn: 1})
+}
+
+module.exports = lastDayOfISOWeek
+
+},{"../last_day_of_week/index.js":291}],288:[function(require,module,exports){
+var getISOYear = require('../get_iso_year/index.js')
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Return the last day of an ISO week-numbering year for the given date.
+ *
+ * @description
+ * Return the last day of an ISO week-numbering year,
+ * which always starts 3 days before the year's first Thursday.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the end of an ISO week-numbering year
+ *
+ * @example
+ * // The last day of an ISO week-numbering year for 2 July 2005:
+ * var result = lastDayOfISOYear(new Date(2005, 6, 2))
+ * //=> Sun Jan 01 2006 00:00:00
+ */
+function lastDayOfISOYear (dirtyDate) {
+  var year = getISOYear(dirtyDate)
+  var fourthOfJanuary = new Date(0)
+  fourthOfJanuary.setFullYear(year + 1, 0, 4)
+  fourthOfJanuary.setHours(0, 0, 0, 0)
+  var date = startOfISOWeek(fourthOfJanuary)
+  date.setDate(date.getDate() - 1)
+  return date
+}
+
+module.exports = lastDayOfISOYear
+
+},{"../get_iso_year/index.js":236,"../start_of_iso_week/index.js":315}],289:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Return the last day of a month for the given date.
+ *
+ * @description
+ * Return the last day of a month for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the last day of a month
+ *
+ * @example
+ * // The last day of a month for 2 September 2014 11:55:00:
+ * var result = lastDayOfMonth(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 30 2014 00:00:00
+ */
+function lastDayOfMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  var month = date.getMonth()
+  date.setFullYear(date.getFullYear(), month + 1, 0)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = lastDayOfMonth
+
+},{"../parse/index.js":299}],290:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Return the last day of a year quarter for the given date.
+ *
+ * @description
+ * Return the last day of a year quarter for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the last day of a quarter
+ *
+ * @example
+ * // The last day of a quarter for 2 September 2014 11:55:00:
+ * var result = lastDayOfQuarter(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 30 2014 00:00:00
+ */
+function lastDayOfQuarter (dirtyDate) {
+  var date = parse(dirtyDate)
+  var currentMonth = date.getMonth()
+  var month = currentMonth - currentMonth % 3 + 3
+  date.setMonth(month, 0)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = lastDayOfQuarter
+
+},{"../parse/index.js":299}],291:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Return the last day of a week for the given date.
+ *
+ * @description
+ * Return the last day of a week for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Date} the last day of a week
+ *
+ * @example
+ * // The last day of a week for 2 September 2014 11:55:00:
+ * var result = lastDayOfWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sat Sep 06 2014 00:00:00
+ *
+ * @example
+ * // If the week starts on Monday, the last day of the week for 2 September 2014 11:55:00:
+ * var result = lastDayOfWeek(new Date(2014, 8, 2, 11, 55, 0), {weekStartsOn: 1})
+ * //=> Sun Sep 07 2014 00:00:00
+ */
+function lastDayOfWeek (dirtyDate, dirtyOptions) {
+  var weekStartsOn = dirtyOptions ? (Number(dirtyOptions.weekStartsOn) || 0) : 0
+
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+  var diff = (day < weekStartsOn ? -7 : 0) + 6 - (day - weekStartsOn)
+
+  date.setHours(0, 0, 0, 0)
+  date.setDate(date.getDate() + diff)
+  return date
+}
+
+module.exports = lastDayOfWeek
+
+},{"../parse/index.js":299}],292:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Return the last day of a year for the given date.
+ *
+ * @description
+ * Return the last day of a year for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the last day of a year
+ *
+ * @example
+ * // The last day of a year for 2 September 2014 11:55:00:
+ * var result = lastDayOfYear(new Date(2014, 8, 2, 11, 55, 00))
+ * //=> Wed Dec 31 2014 00:00:00
+ */
+function lastDayOfYear (dirtyDate) {
+  var date = parse(dirtyDate)
+  var year = date.getFullYear()
+  date.setFullYear(year + 1, 0, 0)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = lastDayOfYear
+
+},{"../parse/index.js":299}],293:[function(require,module,exports){
+var commonFormatterKeys = [
+  'M', 'MM', 'Q', 'D', 'DD', 'DDD', 'DDDD', 'd',
+  'E', 'W', 'WW', 'YY', 'YYYY', 'GG', 'GGGG',
+  'H', 'HH', 'h', 'hh', 'm', 'mm',
+  's', 'ss', 'S', 'SS', 'SSS',
+  'Z', 'ZZ', 'X', 'x'
+]
+
+function buildFormattingTokensRegExp (formatters) {
+  var formatterKeys = []
+  for (var key in formatters) {
+    if (formatters.hasOwnProperty(key)) {
+      formatterKeys.push(key)
+    }
+  }
+
+  var formattingTokens = commonFormatterKeys
+    .concat(formatterKeys)
+    .sort()
+    .reverse()
+  var formattingTokensRegExp = new RegExp(
+    '(\\[[^\\[]*\\])|(\\\\)?' + '(' + formattingTokens.join('|') + '|.)', 'g'
+  )
+
+  return formattingTokensRegExp
+}
+
+module.exports = buildFormattingTokensRegExp
+
+},{}],294:[function(require,module,exports){
+function buildDistanceInWordsLocale () {
+  var distanceInWordsLocale = {
+    lessThanXSeconds: {
+      one: 'less than a second',
+      other: 'less than {{count}} seconds'
+    },
+
+    xSeconds: {
+      one: '1 second',
+      other: '{{count}} seconds'
+    },
+
+    halfAMinute: 'half a minute',
+
+    lessThanXMinutes: {
+      one: 'less than a minute',
+      other: 'less than {{count}} minutes'
+    },
+
+    xMinutes: {
+      one: '1 minute',
+      other: '{{count}} minutes'
+    },
+
+    aboutXHours: {
+      one: 'about 1 hour',
+      other: 'about {{count}} hours'
+    },
+
+    xHours: {
+      one: '1 hour',
+      other: '{{count}} hours'
+    },
+
+    xDays: {
+      one: '1 day',
+      other: '{{count}} days'
+    },
+
+    aboutXMonths: {
+      one: 'about 1 month',
+      other: 'about {{count}} months'
+    },
+
+    xMonths: {
+      one: '1 month',
+      other: '{{count}} months'
+    },
+
+    aboutXYears: {
+      one: 'about 1 year',
+      other: 'about {{count}} years'
+    },
+
+    xYears: {
+      one: '1 year',
+      other: '{{count}} years'
+    },
+
+    overXYears: {
+      one: 'over 1 year',
+      other: 'over {{count}} years'
+    },
+
+    almostXYears: {
+      one: 'almost 1 year',
+      other: 'almost {{count}} years'
+    }
+  }
+
+  function localize (token, count, options) {
+    options = options || {}
+
+    var result
+    if (typeof distanceInWordsLocale[token] === 'string') {
+      result = distanceInWordsLocale[token]
+    } else if (count === 1) {
+      result = distanceInWordsLocale[token].one
+    } else {
+      result = distanceInWordsLocale[token].other.replace('{{count}}', count)
+    }
+
+    if (options.addSuffix) {
+      if (options.comparison > 0) {
+        return 'in ' + result
+      } else {
+        return result + ' ago'
+      }
+    }
+
+    return result
+  }
+
+  return {
+    localize: localize
+  }
+}
+
+module.exports = buildDistanceInWordsLocale
+
+},{}],295:[function(require,module,exports){
+var buildFormattingTokensRegExp = require('../../_lib/build_formatting_tokens_reg_exp/index.js')
+
+function buildFormatLocale () {
+  // Note: in English, the names of days of the week and months are capitalized.
+  // If you are making a new locale based on this one, check if the same is true for the language you're working on.
+  // Generally, formatted dates should look like they are in the middle of a sentence,
+  // e.g. in Spanish language the weekdays and months should be in the lowercase.
+  var months3char = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  var monthsFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  var weekdays2char = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+  var weekdays3char = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+  var weekdaysFull = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  var meridiemUppercase = ['AM', 'PM']
+  var meridiemLowercase = ['am', 'pm']
+  var meridiemFull = ['a.m.', 'p.m.']
+
+  var formatters = {
+    // Month: Jan, Feb, ..., Dec
+    'MMM': function (date) {
+      return months3char[date.getMonth()]
+    },
+
+    // Month: January, February, ..., December
+    'MMMM': function (date) {
+      return monthsFull[date.getMonth()]
+    },
+
+    // Day of week: Su, Mo, ..., Sa
+    'dd': function (date) {
+      return weekdays2char[date.getDay()]
+    },
+
+    // Day of week: Sun, Mon, ..., Sat
+    'ddd': function (date) {
+      return weekdays3char[date.getDay()]
+    },
+
+    // Day of week: Sunday, Monday, ..., Saturday
+    'dddd': function (date) {
+      return weekdaysFull[date.getDay()]
+    },
+
+    // AM, PM
+    'A': function (date) {
+      return (date.getHours() / 12) >= 1 ? meridiemUppercase[1] : meridiemUppercase[0]
+    },
+
+    // am, pm
+    'a': function (date) {
+      return (date.getHours() / 12) >= 1 ? meridiemLowercase[1] : meridiemLowercase[0]
+    },
+
+    // a.m., p.m.
+    'aa': function (date) {
+      return (date.getHours() / 12) >= 1 ? meridiemFull[1] : meridiemFull[0]
+    }
+  }
+
+  // Generate ordinal version of formatters: M -> Mo, D -> Do, etc.
+  var ordinalFormatters = ['M', 'D', 'DDD', 'd', 'Q', 'W']
+  ordinalFormatters.forEach(function (formatterToken) {
+    formatters[formatterToken + 'o'] = function (date, formatters) {
+      return ordinal(formatters[formatterToken](date))
+    }
+  })
+
+  return {
+    formatters: formatters,
+    formattingTokensRegExp: buildFormattingTokensRegExp(formatters)
+  }
+}
+
+function ordinal (number) {
+  var rem100 = number % 100
+  if (rem100 > 20 || rem100 < 10) {
+    switch (rem100 % 10) {
+      case 1:
+        return number + 'st'
+      case 2:
+        return number + 'nd'
+      case 3:
+        return number + 'rd'
+    }
+  }
+  return number + 'th'
+}
+
+module.exports = buildFormatLocale
+
+},{"../../_lib/build_formatting_tokens_reg_exp/index.js":293}],296:[function(require,module,exports){
+var buildDistanceInWordsLocale = require('./build_distance_in_words_locale/index.js')
+var buildFormatLocale = require('./build_format_locale/index.js')
+
+/**
+ * @category Locales
+ * @summary English locale.
+ */
+module.exports = {
+  distanceInWords: buildDistanceInWordsLocale(),
+  format: buildFormatLocale()
+}
+
+},{"./build_distance_in_words_locale/index.js":294,"./build_format_locale/index.js":295}],297:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Return the latest of the given dates.
+ *
+ * @description
+ * Return the latest of the given dates.
+ *
+ * @param {...(Date|String|Number)} dates - the dates to compare
+ * @returns {Date} the latest of the dates
+ *
+ * @example
+ * // Which of these dates is the latest?
+ * var result = max(
+ *   new Date(1989, 6, 10),
+ *   new Date(1987, 1, 11),
+ *   new Date(1995, 6, 2),
+ *   new Date(1990, 0, 1)
+ * )
+ * //=> Sun Jul 02 1995 00:00:00
+ */
+function max () {
+  var dirtyDates = Array.prototype.slice.call(arguments)
+  var dates = dirtyDates.map(function (dirtyDate) {
+    return parse(dirtyDate)
+  })
+  var latestTimestamp = Math.max.apply(null, dates)
+  return new Date(latestTimestamp)
+}
+
+module.exports = max
+
+},{"../parse/index.js":299}],298:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Common Helpers
+ * @summary Return the earliest of the given dates.
+ *
+ * @description
+ * Return the earliest of the given dates.
+ *
+ * @param {...(Date|String|Number)} dates - the dates to compare
+ * @returns {Date} the earliest of the dates
+ *
+ * @example
+ * // Which of these dates is the earliest?
+ * var result = min(
+ *   new Date(1989, 6, 10),
+ *   new Date(1987, 1, 11),
+ *   new Date(1995, 6, 2),
+ *   new Date(1990, 0, 1)
+ * )
+ * //=> Wed Feb 11 1987 00:00:00
+ */
+function min () {
+  var dirtyDates = Array.prototype.slice.call(arguments)
+  var dates = dirtyDates.map(function (dirtyDate) {
+    return parse(dirtyDate)
+  })
+  var earliestTimestamp = Math.min.apply(null, dates)
+  return new Date(earliestTimestamp)
+}
+
+module.exports = min
+
+},{"../parse/index.js":299}],299:[function(require,module,exports){
+var getTimezoneOffsetInMilliseconds = require('../_lib/getTimezoneOffsetInMilliseconds/index.js')
+var isDate = require('../is_date/index.js')
+
+var MILLISECONDS_IN_HOUR = 3600000
+var MILLISECONDS_IN_MINUTE = 60000
+var DEFAULT_ADDITIONAL_DIGITS = 2
+
+var parseTokenDateTimeDelimeter = /[T ]/
+var parseTokenPlainTime = /:/
+
+// year tokens
+var parseTokenYY = /^(\d{2})$/
+var parseTokensYYY = [
+  /^([+-]\d{2})$/, // 0 additional digits
+  /^([+-]\d{3})$/, // 1 additional digit
+  /^([+-]\d{4})$/ // 2 additional digits
+]
+
+var parseTokenYYYY = /^(\d{4})/
+var parseTokensYYYYY = [
+  /^([+-]\d{4})/, // 0 additional digits
+  /^([+-]\d{5})/, // 1 additional digit
+  /^([+-]\d{6})/ // 2 additional digits
+]
+
+// date tokens
+var parseTokenMM = /^-(\d{2})$/
+var parseTokenDDD = /^-?(\d{3})$/
+var parseTokenMMDD = /^-?(\d{2})-?(\d{2})$/
+var parseTokenWww = /^-?W(\d{2})$/
+var parseTokenWwwD = /^-?W(\d{2})-?(\d{1})$/
+
+// time tokens
+var parseTokenHH = /^(\d{2}([.,]\d*)?)$/
+var parseTokenHHMM = /^(\d{2}):?(\d{2}([.,]\d*)?)$/
+var parseTokenHHMMSS = /^(\d{2}):?(\d{2}):?(\d{2}([.,]\d*)?)$/
+
+// timezone tokens
+var parseTokenTimezone = /([Z+-].*)$/
+var parseTokenTimezoneZ = /^(Z)$/
+var parseTokenTimezoneHH = /^([+-])(\d{2})$/
+var parseTokenTimezoneHHMM = /^([+-])(\d{2}):?(\d{2})$/
+
+/**
+ * @category Common Helpers
+ * @summary Convert the given argument to an instance of Date.
+ *
+ * @description
+ * Convert the given argument to an instance of Date.
+ *
+ * If the argument is an instance of Date, the function returns its clone.
+ *
+ * If the argument is a number, it is treated as a timestamp.
+ *
+ * If an argument is a string, the function tries to parse it.
+ * Function accepts complete ISO 8601 formats as well as partial implementations.
+ * ISO 8601: http://en.wikipedia.org/wiki/ISO_8601
+ *
+ * If all above fails, the function passes the given argument to Date constructor.
+ *
+ * @param {Date|String|Number} argument - the value to convert
+ * @param {Object} [options] - the object with options
+ * @param {0 | 1 | 2} [options.additionalDigits=2] - the additional number of digits in the extended year format
+ * @returns {Date} the parsed date in the local time zone
+ *
+ * @example
+ * // Convert string '2014-02-11T11:30:30' to date:
+ * var result = parse('2014-02-11T11:30:30')
+ * //=> Tue Feb 11 2014 11:30:30
+ *
+ * @example
+ * // Parse string '+02014101',
+ * // if the additional number of digits in the extended year format is 1:
+ * var result = parse('+02014101', {additionalDigits: 1})
+ * //=> Fri Apr 11 2014 00:00:00
+ */
+function parse (argument, dirtyOptions) {
+  if (isDate(argument)) {
+    // Prevent the date to lose the milliseconds when passed to new Date() in IE10
+    return new Date(argument.getTime())
+  } else if (typeof argument !== 'string') {
+    return new Date(argument)
+  }
+
+  var options = dirtyOptions || {}
+  var additionalDigits = options.additionalDigits
+  if (additionalDigits == null) {
+    additionalDigits = DEFAULT_ADDITIONAL_DIGITS
+  } else {
+    additionalDigits = Number(additionalDigits)
+  }
+
+  var dateStrings = splitDateString(argument)
+
+  var parseYearResult = parseYear(dateStrings.date, additionalDigits)
+  var year = parseYearResult.year
+  var restDateString = parseYearResult.restDateString
+
+  var date = parseDate(restDateString, year)
+
+  if (date) {
+    var timestamp = date.getTime()
+    var time = 0
+    var offset
+
+    if (dateStrings.time) {
+      time = parseTime(dateStrings.time)
+    }
+
+    if (dateStrings.timezone) {
+      offset = parseTimezone(dateStrings.timezone) * MILLISECONDS_IN_MINUTE
+    } else {
+      var fullTime = timestamp + time
+      var fullTimeDate = new Date(fullTime)
+
+      offset = getTimezoneOffsetInMilliseconds(fullTimeDate)
+
+      // Adjust time when it's coming from DST
+      var fullTimeDateNextDay = new Date(fullTime)
+      fullTimeDateNextDay.setDate(fullTimeDate.getDate() + 1)
+      var offsetDiff =
+        getTimezoneOffsetInMilliseconds(fullTimeDateNextDay) -
+        getTimezoneOffsetInMilliseconds(fullTimeDate)
+      if (offsetDiff > 0) {
+        offset += offsetDiff
+      }
+    }
+
+    return new Date(timestamp + time + offset)
+  } else {
+    return new Date(argument)
+  }
+}
+
+function splitDateString (dateString) {
+  var dateStrings = {}
+  var array = dateString.split(parseTokenDateTimeDelimeter)
+  var timeString
+
+  if (parseTokenPlainTime.test(array[0])) {
+    dateStrings.date = null
+    timeString = array[0]
+  } else {
+    dateStrings.date = array[0]
+    timeString = array[1]
+  }
+
+  if (timeString) {
+    var token = parseTokenTimezone.exec(timeString)
+    if (token) {
+      dateStrings.time = timeString.replace(token[1], '')
+      dateStrings.timezone = token[1]
+    } else {
+      dateStrings.time = timeString
+    }
+  }
+
+  return dateStrings
+}
+
+function parseYear (dateString, additionalDigits) {
+  var parseTokenYYY = parseTokensYYY[additionalDigits]
+  var parseTokenYYYYY = parseTokensYYYYY[additionalDigits]
+
+  var token
+
+  // YYYY or ±YYYYY
+  token = parseTokenYYYY.exec(dateString) || parseTokenYYYYY.exec(dateString)
+  if (token) {
+    var yearString = token[1]
+    return {
+      year: parseInt(yearString, 10),
+      restDateString: dateString.slice(yearString.length)
+    }
+  }
+
+  // YY or ±YYY
+  token = parseTokenYY.exec(dateString) || parseTokenYYY.exec(dateString)
+  if (token) {
+    var centuryString = token[1]
+    return {
+      year: parseInt(centuryString, 10) * 100,
+      restDateString: dateString.slice(centuryString.length)
+    }
+  }
+
+  // Invalid ISO-formatted year
+  return {
+    year: null
+  }
+}
+
+function parseDate (dateString, year) {
+  // Invalid ISO-formatted year
+  if (year === null) {
+    return null
+  }
+
+  var token
+  var date
+  var month
+  var week
+
+  // YYYY
+  if (dateString.length === 0) {
+    date = new Date(0)
+    date.setUTCFullYear(year)
+    return date
+  }
+
+  // YYYY-MM
+  token = parseTokenMM.exec(dateString)
+  if (token) {
+    date = new Date(0)
+    month = parseInt(token[1], 10) - 1
+    date.setUTCFullYear(year, month)
+    return date
+  }
+
+  // YYYY-DDD or YYYYDDD
+  token = parseTokenDDD.exec(dateString)
+  if (token) {
+    date = new Date(0)
+    var dayOfYear = parseInt(token[1], 10)
+    date.setUTCFullYear(year, 0, dayOfYear)
+    return date
+  }
+
+  // YYYY-MM-DD or YYYYMMDD
+  token = parseTokenMMDD.exec(dateString)
+  if (token) {
+    date = new Date(0)
+    month = parseInt(token[1], 10) - 1
+    var day = parseInt(token[2], 10)
+    date.setUTCFullYear(year, month, day)
+    return date
+  }
+
+  // YYYY-Www or YYYYWww
+  token = parseTokenWww.exec(dateString)
+  if (token) {
+    week = parseInt(token[1], 10) - 1
+    return dayOfISOYear(year, week)
+  }
+
+  // YYYY-Www-D or YYYYWwwD
+  token = parseTokenWwwD.exec(dateString)
+  if (token) {
+    week = parseInt(token[1], 10) - 1
+    var dayOfWeek = parseInt(token[2], 10) - 1
+    return dayOfISOYear(year, week, dayOfWeek)
+  }
+
+  // Invalid ISO-formatted date
+  return null
+}
+
+function parseTime (timeString) {
+  var token
+  var hours
+  var minutes
+
+  // hh
+  token = parseTokenHH.exec(timeString)
+  if (token) {
+    hours = parseFloat(token[1].replace(',', '.'))
+    return (hours % 24) * MILLISECONDS_IN_HOUR
+  }
+
+  // hh:mm or hhmm
+  token = parseTokenHHMM.exec(timeString)
+  if (token) {
+    hours = parseInt(token[1], 10)
+    minutes = parseFloat(token[2].replace(',', '.'))
+    return (hours % 24) * MILLISECONDS_IN_HOUR +
+      minutes * MILLISECONDS_IN_MINUTE
+  }
+
+  // hh:mm:ss or hhmmss
+  token = parseTokenHHMMSS.exec(timeString)
+  if (token) {
+    hours = parseInt(token[1], 10)
+    minutes = parseInt(token[2], 10)
+    var seconds = parseFloat(token[3].replace(',', '.'))
+    return (hours % 24) * MILLISECONDS_IN_HOUR +
+      minutes * MILLISECONDS_IN_MINUTE +
+      seconds * 1000
+  }
+
+  // Invalid ISO-formatted time
+  return null
+}
+
+function parseTimezone (timezoneString) {
+  var token
+  var absoluteOffset
+
+  // Z
+  token = parseTokenTimezoneZ.exec(timezoneString)
+  if (token) {
+    return 0
+  }
+
+  // ±hh
+  token = parseTokenTimezoneHH.exec(timezoneString)
+  if (token) {
+    absoluteOffset = parseInt(token[2], 10) * 60
+    return (token[1] === '+') ? -absoluteOffset : absoluteOffset
+  }
+
+  // ±hh:mm or ±hhmm
+  token = parseTokenTimezoneHHMM.exec(timezoneString)
+  if (token) {
+    absoluteOffset = parseInt(token[2], 10) * 60 + parseInt(token[3], 10)
+    return (token[1] === '+') ? -absoluteOffset : absoluteOffset
+  }
+
+  return 0
+}
+
+function dayOfISOYear (isoYear, week, day) {
+  week = week || 0
+  day = day || 0
+  var date = new Date(0)
+  date.setUTCFullYear(isoYear, 0, 4)
+  var fourthOfJanuaryDay = date.getUTCDay() || 7
+  var diff = week * 7 + day + 1 - fourthOfJanuaryDay
+  date.setUTCDate(date.getUTCDate() + diff)
+  return date
+}
+
+module.exports = parse
+
+},{"../_lib/getTimezoneOffsetInMilliseconds/index.js":176,"../is_date/index.js":248}],300:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Set the day of the month to the given date.
+ *
+ * @description
+ * Set the day of the month to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} dayOfMonth - the day of the month of the new date
+ * @returns {Date} the new date with the day of the month setted
+ *
+ * @example
+ * // Set the 30th day of the month to 1 September 2014:
+ * var result = setDate(new Date(2014, 8, 1), 30)
+ * //=> Tue Sep 30 2014 00:00:00
+ */
+function setDate (dirtyDate, dirtyDayOfMonth) {
+  var date = parse(dirtyDate)
+  var dayOfMonth = Number(dirtyDayOfMonth)
+  date.setDate(dayOfMonth)
+  return date
+}
+
+module.exports = setDate
+
+},{"../parse/index.js":299}],301:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var addDays = require('../add_days/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Set the day of the week to the given date.
+ *
+ * @description
+ * Set the day of the week to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} day - the day of the week of the new date
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Date} the new date with the day of the week setted
+ *
+ * @example
+ * // Set Sunday to 1 September 2014:
+ * var result = setDay(new Date(2014, 8, 1), 0)
+ * //=> Sun Aug 31 2014 00:00:00
+ *
+ * @example
+ * // If week starts with Monday, set Sunday to 1 September 2014:
+ * var result = setDay(new Date(2014, 8, 1), 0, {weekStartsOn: 1})
+ * //=> Sun Sep 07 2014 00:00:00
+ */
+function setDay (dirtyDate, dirtyDay, dirtyOptions) {
+  var weekStartsOn = dirtyOptions ? (Number(dirtyOptions.weekStartsOn) || 0) : 0
+  var date = parse(dirtyDate)
+  var day = Number(dirtyDay)
+  var currentDay = date.getDay()
+
+  var remainder = day % 7
+  var dayIndex = (remainder + 7) % 7
+
+  var diff = (dayIndex < weekStartsOn ? 7 : 0) + day - currentDay
+  return addDays(date, diff)
+}
+
+module.exports = setDay
+
+},{"../add_days/index.js":177,"../parse/index.js":299}],302:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Set the day of the year to the given date.
+ *
+ * @description
+ * Set the day of the year to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} dayOfYear - the day of the year of the new date
+ * @returns {Date} the new date with the day of the year setted
+ *
+ * @example
+ * // Set the 2nd day of the year to 2 July 2014:
+ * var result = setDayOfYear(new Date(2014, 6, 2), 2)
+ * //=> Thu Jan 02 2014 00:00:00
+ */
+function setDayOfYear (dirtyDate, dirtyDayOfYear) {
+  var date = parse(dirtyDate)
+  var dayOfYear = Number(dirtyDayOfYear)
+  date.setMonth(0)
+  date.setDate(dayOfYear)
+  return date
+}
+
+module.exports = setDayOfYear
+
+},{"../parse/index.js":299}],303:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Set the hours to the given date.
+ *
+ * @description
+ * Set the hours to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} hours - the hours of the new date
+ * @returns {Date} the new date with the hours setted
+ *
+ * @example
+ * // Set 4 hours to 1 September 2014 11:30:00:
+ * var result = setHours(new Date(2014, 8, 1, 11, 30), 4)
+ * //=> Mon Sep 01 2014 04:30:00
+ */
+function setHours (dirtyDate, dirtyHours) {
+  var date = parse(dirtyDate)
+  var hours = Number(dirtyHours)
+  date.setHours(hours)
+  return date
+}
+
+module.exports = setHours
+
+},{"../parse/index.js":299}],304:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var addDays = require('../add_days/index.js')
+var getISODay = require('../get_iso_day/index.js')
+
+/**
+ * @category Weekday Helpers
+ * @summary Set the day of the ISO week to the given date.
+ *
+ * @description
+ * Set the day of the ISO week to the given date.
+ * ISO week starts with Monday.
+ * 7 is the index of Sunday, 1 is the index of Monday etc.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} day - the day of the ISO week of the new date
+ * @returns {Date} the new date with the day of the ISO week setted
+ *
+ * @example
+ * // Set Sunday to 1 September 2014:
+ * var result = setISODay(new Date(2014, 8, 1), 7)
+ * //=> Sun Sep 07 2014 00:00:00
+ */
+function setISODay (dirtyDate, dirtyDay) {
+  var date = parse(dirtyDate)
+  var day = Number(dirtyDay)
+  var currentDay = getISODay(date)
+  var diff = day - currentDay
+  return addDays(date, diff)
+}
+
+module.exports = setISODay
+
+},{"../add_days/index.js":177,"../get_iso_day/index.js":233,"../parse/index.js":299}],305:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var getISOWeek = require('../get_iso_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Set the ISO week to the given date.
+ *
+ * @description
+ * Set the ISO week to the given date, saving the weekday number.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} isoWeek - the ISO week of the new date
+ * @returns {Date} the new date with the ISO week setted
+ *
+ * @example
+ * // Set the 53rd ISO week to 7 August 2004:
+ * var result = setISOWeek(new Date(2004, 7, 7), 53)
+ * //=> Sat Jan 01 2005 00:00:00
+ */
+function setISOWeek (dirtyDate, dirtyISOWeek) {
+  var date = parse(dirtyDate)
+  var isoWeek = Number(dirtyISOWeek)
+  var diff = getISOWeek(date) - isoWeek
+  date.setDate(date.getDate() - diff * 7)
+  return date
+}
+
+module.exports = setISOWeek
+
+},{"../get_iso_week/index.js":234,"../parse/index.js":299}],306:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var startOfISOYear = require('../start_of_iso_year/index.js')
+var differenceInCalendarDays = require('../difference_in_calendar_days/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Set the ISO week-numbering year to the given date.
+ *
+ * @description
+ * Set the ISO week-numbering year to the given date,
+ * saving the week number and the weekday number.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} isoYear - the ISO week-numbering year of the new date
+ * @returns {Date} the new date with the ISO week-numbering year setted
+ *
+ * @example
+ * // Set ISO week-numbering year 2007 to 29 December 2008:
+ * var result = setISOYear(new Date(2008, 11, 29), 2007)
+ * //=> Mon Jan 01 2007 00:00:00
+ */
+function setISOYear (dirtyDate, dirtyISOYear) {
+  var date = parse(dirtyDate)
+  var isoYear = Number(dirtyISOYear)
+  var diff = differenceInCalendarDays(date, startOfISOYear(date))
+  var fourthOfJanuary = new Date(0)
+  fourthOfJanuary.setFullYear(isoYear, 0, 4)
+  fourthOfJanuary.setHours(0, 0, 0, 0)
+  date = startOfISOYear(fourthOfJanuary)
+  date.setDate(date.getDate() + diff)
+  return date
+}
+
+module.exports = setISOYear
+
+},{"../difference_in_calendar_days/index.js":192,"../parse/index.js":299,"../start_of_iso_year/index.js":316}],307:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Millisecond Helpers
+ * @summary Set the milliseconds to the given date.
+ *
+ * @description
+ * Set the milliseconds to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} milliseconds - the milliseconds of the new date
+ * @returns {Date} the new date with the milliseconds setted
+ *
+ * @example
+ * // Set 300 milliseconds to 1 September 2014 11:30:40.500:
+ * var result = setMilliseconds(new Date(2014, 8, 1, 11, 30, 40, 500), 300)
+ * //=> Mon Sep 01 2014 11:30:40.300
+ */
+function setMilliseconds (dirtyDate, dirtyMilliseconds) {
+  var date = parse(dirtyDate)
+  var milliseconds = Number(dirtyMilliseconds)
+  date.setMilliseconds(milliseconds)
+  return date
+}
+
+module.exports = setMilliseconds
+
+},{"../parse/index.js":299}],308:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Set the minutes to the given date.
+ *
+ * @description
+ * Set the minutes to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} minutes - the minutes of the new date
+ * @returns {Date} the new date with the minutes setted
+ *
+ * @example
+ * // Set 45 minutes to 1 September 2014 11:30:40:
+ * var result = setMinutes(new Date(2014, 8, 1, 11, 30, 40), 45)
+ * //=> Mon Sep 01 2014 11:45:40
+ */
+function setMinutes (dirtyDate, dirtyMinutes) {
+  var date = parse(dirtyDate)
+  var minutes = Number(dirtyMinutes)
+  date.setMinutes(minutes)
+  return date
+}
+
+module.exports = setMinutes
+
+},{"../parse/index.js":299}],309:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var getDaysInMonth = require('../get_days_in_month/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Set the month to the given date.
+ *
+ * @description
+ * Set the month to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} month - the month of the new date
+ * @returns {Date} the new date with the month setted
+ *
+ * @example
+ * // Set February to 1 September 2014:
+ * var result = setMonth(new Date(2014, 8, 1), 1)
+ * //=> Sat Feb 01 2014 00:00:00
+ */
+function setMonth (dirtyDate, dirtyMonth) {
+  var date = parse(dirtyDate)
+  var month = Number(dirtyMonth)
+  var year = date.getFullYear()
+  var day = date.getDate()
+
+  var dateWithDesiredMonth = new Date(0)
+  dateWithDesiredMonth.setFullYear(year, month, 15)
+  dateWithDesiredMonth.setHours(0, 0, 0, 0)
+  var daysInMonth = getDaysInMonth(dateWithDesiredMonth)
+  // Set the last day of the new month
+  // if the original date was the last day of the longer month
+  date.setMonth(month, Math.min(day, daysInMonth))
+  return date
+}
+
+module.exports = setMonth
+
+},{"../get_days_in_month/index.js":230,"../parse/index.js":299}],310:[function(require,module,exports){
+var parse = require('../parse/index.js')
+var setMonth = require('../set_month/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Set the year quarter to the given date.
+ *
+ * @description
+ * Set the year quarter to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} quarter - the quarter of the new date
+ * @returns {Date} the new date with the quarter setted
+ *
+ * @example
+ * // Set the 2nd quarter to 2 July 2014:
+ * var result = setQuarter(new Date(2014, 6, 2), 2)
+ * //=> Wed Apr 02 2014 00:00:00
+ */
+function setQuarter (dirtyDate, dirtyQuarter) {
+  var date = parse(dirtyDate)
+  var quarter = Number(dirtyQuarter)
+  var oldQuarter = Math.floor(date.getMonth() / 3) + 1
+  var diff = quarter - oldQuarter
+  return setMonth(date, date.getMonth() + diff * 3)
+}
+
+module.exports = setQuarter
+
+},{"../parse/index.js":299,"../set_month/index.js":309}],311:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Set the seconds to the given date.
+ *
+ * @description
+ * Set the seconds to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} seconds - the seconds of the new date
+ * @returns {Date} the new date with the seconds setted
+ *
+ * @example
+ * // Set 45 seconds to 1 September 2014 11:30:40:
+ * var result = setSeconds(new Date(2014, 8, 1, 11, 30, 40), 45)
+ * //=> Mon Sep 01 2014 11:30:45
+ */
+function setSeconds (dirtyDate, dirtySeconds) {
+  var date = parse(dirtyDate)
+  var seconds = Number(dirtySeconds)
+  date.setSeconds(seconds)
+  return date
+}
+
+module.exports = setSeconds
+
+},{"../parse/index.js":299}],312:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Set the year to the given date.
+ *
+ * @description
+ * Set the year to the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} year - the year of the new date
+ * @returns {Date} the new date with the year setted
+ *
+ * @example
+ * // Set year 2013 to 1 September 2014:
+ * var result = setYear(new Date(2014, 8, 1), 2013)
+ * //=> Sun Sep 01 2013 00:00:00
+ */
+function setYear (dirtyDate, dirtyYear) {
+  var date = parse(dirtyDate)
+  var year = Number(dirtyYear)
+  date.setFullYear(year)
+  return date
+}
+
+module.exports = setYear
+
+},{"../parse/index.js":299}],313:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Return the start of a day for the given date.
+ *
+ * @description
+ * Return the start of a day for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a day
+ *
+ * @example
+ * // The start of a day for 2 September 2014 11:55:00:
+ * var result = startOfDay(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Sep 02 2014 00:00:00
+ */
+function startOfDay (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfDay
+
+},{"../parse/index.js":299}],314:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Return the start of an hour for the given date.
+ *
+ * @description
+ * Return the start of an hour for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of an hour
+ *
+ * @example
+ * // The start of an hour for 2 September 2014 11:55:00:
+ * var result = startOfHour(new Date(2014, 8, 2, 11, 55))
+ * //=> Tue Sep 02 2014 11:00:00
+ */
+function startOfHour (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setMinutes(0, 0, 0)
+  return date
+}
+
+module.exports = startOfHour
+
+},{"../parse/index.js":299}],315:[function(require,module,exports){
+var startOfWeek = require('../start_of_week/index.js')
+
+/**
+ * @category ISO Week Helpers
+ * @summary Return the start of an ISO week for the given date.
+ *
+ * @description
+ * Return the start of an ISO week for the given date.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of an ISO week
+ *
+ * @example
+ * // The start of an ISO week for 2 September 2014 11:55:00:
+ * var result = startOfISOWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function startOfISOWeek (dirtyDate) {
+  return startOfWeek(dirtyDate, {weekStartsOn: 1})
+}
+
+module.exports = startOfISOWeek
+
+},{"../start_of_week/index.js":323}],316:[function(require,module,exports){
+var getISOYear = require('../get_iso_year/index.js')
+var startOfISOWeek = require('../start_of_iso_week/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Return the start of an ISO week-numbering year for the given date.
+ *
+ * @description
+ * Return the start of an ISO week-numbering year,
+ * which always starts 3 days before the year's first Thursday.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of an ISO year
+ *
+ * @example
+ * // The start of an ISO week-numbering year for 2 July 2005:
+ * var result = startOfISOYear(new Date(2005, 6, 2))
+ * //=> Mon Jan 03 2005 00:00:00
+ */
+function startOfISOYear (dirtyDate) {
+  var year = getISOYear(dirtyDate)
+  var fourthOfJanuary = new Date(0)
+  fourthOfJanuary.setFullYear(year, 0, 4)
+  fourthOfJanuary.setHours(0, 0, 0, 0)
+  var date = startOfISOWeek(fourthOfJanuary)
+  return date
+}
+
+module.exports = startOfISOYear
+
+},{"../get_iso_year/index.js":236,"../start_of_iso_week/index.js":315}],317:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Return the start of a minute for the given date.
+ *
+ * @description
+ * Return the start of a minute for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a minute
+ *
+ * @example
+ * // The start of a minute for 1 December 2014 22:15:45.400:
+ * var result = startOfMinute(new Date(2014, 11, 1, 22, 15, 45, 400))
+ * //=> Mon Dec 01 2014 22:15:00
+ */
+function startOfMinute (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setSeconds(0, 0)
+  return date
+}
+
+module.exports = startOfMinute
+
+},{"../parse/index.js":299}],318:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Return the start of a month for the given date.
+ *
+ * @description
+ * Return the start of a month for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a month
+ *
+ * @example
+ * // The start of a month for 2 September 2014 11:55:00:
+ * var result = startOfMonth(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function startOfMonth (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setDate(1)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfMonth
+
+},{"../parse/index.js":299}],319:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Return the start of a year quarter for the given date.
+ *
+ * @description
+ * Return the start of a year quarter for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a quarter
+ *
+ * @example
+ * // The start of a quarter for 2 September 2014 11:55:00:
+ * var result = startOfQuarter(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Tue Jul 01 2014 00:00:00
+ */
+function startOfQuarter (dirtyDate) {
+  var date = parse(dirtyDate)
+  var currentMonth = date.getMonth()
+  var month = currentMonth - currentMonth % 3
+  date.setMonth(month, 1)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfQuarter
+
+},{"../parse/index.js":299}],320:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Return the start of a second for the given date.
+ *
+ * @description
+ * Return the start of a second for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a second
+ *
+ * @example
+ * // The start of a second for 1 December 2014 22:15:45.400:
+ * var result = startOfSecond(new Date(2014, 11, 1, 22, 15, 45, 400))
+ * //=> Mon Dec 01 2014 22:15:45.000
+ */
+function startOfSecond (dirtyDate) {
+  var date = parse(dirtyDate)
+  date.setMilliseconds(0)
+  return date
+}
+
+module.exports = startOfSecond
+
+},{"../parse/index.js":299}],321:[function(require,module,exports){
+var startOfDay = require('../start_of_day/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Return the start of today.
+ *
+ * @description
+ * Return the start of today.
+ *
+ * @returns {Date} the start of today
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = startOfToday()
+ * //=> Mon Oct 6 2014 00:00:00
+ */
+function startOfToday () {
+  return startOfDay(new Date())
+}
+
+module.exports = startOfToday
+
+},{"../start_of_day/index.js":313}],322:[function(require,module,exports){
+/**
+ * @category Day Helpers
+ * @summary Return the start of tomorrow.
+ *
+ * @description
+ * Return the start of tomorrow.
+ *
+ * @returns {Date} the start of tomorrow
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = startOfTomorrow()
+ * //=> Tue Oct 7 2014 00:00:00
+ */
+function startOfTomorrow () {
+  var now = new Date()
+  var year = now.getFullYear()
+  var month = now.getMonth()
+  var day = now.getDate()
+
+  var date = new Date(0)
+  date.setFullYear(year, month, day + 1)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfTomorrow
+
+},{}],323:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Return the start of a week for the given date.
+ *
+ * @description
+ * Return the start of a week for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @param {Object} [options] - the object with options
+ * @param {Number} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+ * @returns {Date} the start of a week
+ *
+ * @example
+ * // The start of a week for 2 September 2014 11:55:00:
+ * var result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sun Aug 31 2014 00:00:00
+ *
+ * @example
+ * // If the week starts on Monday, the start of the week for 2 September 2014 11:55:00:
+ * var result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0), {weekStartsOn: 1})
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function startOfWeek (dirtyDate, dirtyOptions) {
+  var weekStartsOn = dirtyOptions ? (Number(dirtyOptions.weekStartsOn) || 0) : 0
+
+  var date = parse(dirtyDate)
+  var day = date.getDay()
+  var diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn
+
+  date.setDate(date.getDate() - diff)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfWeek
+
+},{"../parse/index.js":299}],324:[function(require,module,exports){
+var parse = require('../parse/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Return the start of a year for the given date.
+ *
+ * @description
+ * Return the start of a year for the given date.
+ * The result will be in the local timezone.
+ *
+ * @param {Date|String|Number} date - the original date
+ * @returns {Date} the start of a year
+ *
+ * @example
+ * // The start of a year for 2 September 2014 11:55:00:
+ * var result = startOfYear(new Date(2014, 8, 2, 11, 55, 00))
+ * //=> Wed Jan 01 2014 00:00:00
+ */
+function startOfYear (dirtyDate) {
+  var cleanDate = parse(dirtyDate)
+  var date = new Date(0)
+  date.setFullYear(cleanDate.getFullYear(), 0, 1)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfYear
+
+},{"../parse/index.js":299}],325:[function(require,module,exports){
+/**
+ * @category Day Helpers
+ * @summary Return the start of yesterday.
+ *
+ * @description
+ * Return the start of yesterday.
+ *
+ * @returns {Date} the start of yesterday
+ *
+ * @example
+ * // If today is 6 October 2014:
+ * var result = startOfYesterday()
+ * //=> Sun Oct 5 2014 00:00:00
+ */
+function startOfYesterday () {
+  var now = new Date()
+  var year = now.getFullYear()
+  var month = now.getMonth()
+  var day = now.getDate()
+
+  var date = new Date(0)
+  date.setFullYear(year, month, day - 1)
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+module.exports = startOfYesterday
+
+},{}],326:[function(require,module,exports){
+var addDays = require('../add_days/index.js')
+
+/**
+ * @category Day Helpers
+ * @summary Subtract the specified number of days from the given date.
+ *
+ * @description
+ * Subtract the specified number of days from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of days to be subtracted
+ * @returns {Date} the new date with the days subtracted
+ *
+ * @example
+ * // Subtract 10 days from 1 September 2014:
+ * var result = subDays(new Date(2014, 8, 1), 10)
+ * //=> Fri Aug 22 2014 00:00:00
+ */
+function subDays (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addDays(dirtyDate, -amount)
+}
+
+module.exports = subDays
+
+},{"../add_days/index.js":177}],327:[function(require,module,exports){
+var addHours = require('../add_hours/index.js')
+
+/**
+ * @category Hour Helpers
+ * @summary Subtract the specified number of hours from the given date.
+ *
+ * @description
+ * Subtract the specified number of hours from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of hours to be subtracted
+ * @returns {Date} the new date with the hours subtracted
+ *
+ * @example
+ * // Subtract 2 hours from 11 July 2014 01:00:00:
+ * var result = subHours(new Date(2014, 6, 11, 1, 0), 2)
+ * //=> Thu Jul 10 2014 23:00:00
+ */
+function subHours (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addHours(dirtyDate, -amount)
+}
+
+module.exports = subHours
+
+},{"../add_hours/index.js":178}],328:[function(require,module,exports){
+var addISOYears = require('../add_iso_years/index.js')
+
+/**
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Subtract the specified number of ISO week-numbering years from the given date.
+ *
+ * @description
+ * Subtract the specified number of ISO week-numbering years from the given date.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of ISO week-numbering years to be subtracted
+ * @returns {Date} the new date with the ISO week-numbering years subtracted
+ *
+ * @example
+ * // Subtract 5 ISO week-numbering years from 1 September 2014:
+ * var result = subISOYears(new Date(2014, 8, 1), 5)
+ * //=> Mon Aug 31 2009 00:00:00
+ */
+function subISOYears (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addISOYears(dirtyDate, -amount)
+}
+
+module.exports = subISOYears
+
+},{"../add_iso_years/index.js":179}],329:[function(require,module,exports){
+var addMilliseconds = require('../add_milliseconds/index.js')
+
+/**
+ * @category Millisecond Helpers
+ * @summary Subtract the specified number of milliseconds from the given date.
+ *
+ * @description
+ * Subtract the specified number of milliseconds from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of milliseconds to be subtracted
+ * @returns {Date} the new date with the milliseconds subtracted
+ *
+ * @example
+ * // Subtract 750 milliseconds from 10 July 2014 12:45:30.000:
+ * var result = subMilliseconds(new Date(2014, 6, 10, 12, 45, 30, 0), 750)
+ * //=> Thu Jul 10 2014 12:45:29.250
+ */
+function subMilliseconds (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMilliseconds(dirtyDate, -amount)
+}
+
+module.exports = subMilliseconds
+
+},{"../add_milliseconds/index.js":180}],330:[function(require,module,exports){
+var addMinutes = require('../add_minutes/index.js')
+
+/**
+ * @category Minute Helpers
+ * @summary Subtract the specified number of minutes from the given date.
+ *
+ * @description
+ * Subtract the specified number of minutes from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of minutes to be subtracted
+ * @returns {Date} the new date with the mintues subtracted
+ *
+ * @example
+ * // Subtract 30 minutes from 10 July 2014 12:00:00:
+ * var result = subMinutes(new Date(2014, 6, 10, 12, 0), 30)
+ * //=> Thu Jul 10 2014 11:30:00
+ */
+function subMinutes (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMinutes(dirtyDate, -amount)
+}
+
+module.exports = subMinutes
+
+},{"../add_minutes/index.js":181}],331:[function(require,module,exports){
+var addMonths = require('../add_months/index.js')
+
+/**
+ * @category Month Helpers
+ * @summary Subtract the specified number of months from the given date.
+ *
+ * @description
+ * Subtract the specified number of months from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of months to be subtracted
+ * @returns {Date} the new date with the months subtracted
+ *
+ * @example
+ * // Subtract 5 months from 1 February 2015:
+ * var result = subMonths(new Date(2015, 1, 1), 5)
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function subMonths (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addMonths(dirtyDate, -amount)
+}
+
+module.exports = subMonths
+
+},{"../add_months/index.js":182}],332:[function(require,module,exports){
+var addQuarters = require('../add_quarters/index.js')
+
+/**
+ * @category Quarter Helpers
+ * @summary Subtract the specified number of year quarters from the given date.
+ *
+ * @description
+ * Subtract the specified number of year quarters from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of quarters to be subtracted
+ * @returns {Date} the new date with the quarters subtracted
+ *
+ * @example
+ * // Subtract 3 quarters from 1 September 2014:
+ * var result = subQuarters(new Date(2014, 8, 1), 3)
+ * //=> Sun Dec 01 2013 00:00:00
+ */
+function subQuarters (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addQuarters(dirtyDate, -amount)
+}
+
+module.exports = subQuarters
+
+},{"../add_quarters/index.js":183}],333:[function(require,module,exports){
+var addSeconds = require('../add_seconds/index.js')
+
+/**
+ * @category Second Helpers
+ * @summary Subtract the specified number of seconds from the given date.
+ *
+ * @description
+ * Subtract the specified number of seconds from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of seconds to be subtracted
+ * @returns {Date} the new date with the seconds subtracted
+ *
+ * @example
+ * // Subtract 30 seconds from 10 July 2014 12:45:00:
+ * var result = subSeconds(new Date(2014, 6, 10, 12, 45, 0), 30)
+ * //=> Thu Jul 10 2014 12:44:30
+ */
+function subSeconds (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addSeconds(dirtyDate, -amount)
+}
+
+module.exports = subSeconds
+
+},{"../add_seconds/index.js":184}],334:[function(require,module,exports){
+var addWeeks = require('../add_weeks/index.js')
+
+/**
+ * @category Week Helpers
+ * @summary Subtract the specified number of weeks from the given date.
+ *
+ * @description
+ * Subtract the specified number of weeks from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of weeks to be subtracted
+ * @returns {Date} the new date with the weeks subtracted
+ *
+ * @example
+ * // Subtract 4 weeks from 1 September 2014:
+ * var result = subWeeks(new Date(2014, 8, 1), 4)
+ * //=> Mon Aug 04 2014 00:00:00
+ */
+function subWeeks (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addWeeks(dirtyDate, -amount)
+}
+
+module.exports = subWeeks
+
+},{"../add_weeks/index.js":185}],335:[function(require,module,exports){
+var addYears = require('../add_years/index.js')
+
+/**
+ * @category Year Helpers
+ * @summary Subtract the specified number of years from the given date.
+ *
+ * @description
+ * Subtract the specified number of years from the given date.
+ *
+ * @param {Date|String|Number} date - the date to be changed
+ * @param {Number} amount - the amount of years to be subtracted
+ * @returns {Date} the new date with the years subtracted
+ *
+ * @example
+ * // Subtract 5 years from 1 September 2014:
+ * var result = subYears(new Date(2014, 8, 1), 5)
+ * //=> Tue Sep 01 2009 00:00:00
+ */
+function subYears (dirtyDate, dirtyAmount) {
+  var amount = Number(dirtyAmount)
+  return addYears(dirtyDate, -amount)
+}
+
+module.exports = subYears
+
+},{"../add_years/index.js":186}],336:[function(require,module,exports){
 // Copyright (c) 2017 Adobe Systems Incorporated. All rights reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -12744,7 +18883,7 @@ module.exports = factory;
     typeof module != "undefined" && module.exports ? module.exports = eve : typeof define === "function" && define.amd ? define("eve", [], function () { return eve; }) : glob.eve = eve;
 })(typeof window != "undefined" ? window : this);
 
-},{}],177:[function(require,module,exports){
+},{}],337:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -12821,7 +18960,7 @@ var EventListener = {
 
 module.exports = EventListener;
 }).call(this,require('_process'))
-},{"./emptyFunction":184,"_process":234}],178:[function(require,module,exports){
+},{"./emptyFunction":344,"_process":394}],338:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -12855,7 +18994,7 @@ var ExecutionEnvironment = {
 };
 
 module.exports = ExecutionEnvironment;
-},{}],179:[function(require,module,exports){
+},{}],339:[function(require,module,exports){
 "use strict";
 
 /**
@@ -12885,7 +19024,7 @@ function camelize(string) {
 }
 
 module.exports = camelize;
-},{}],180:[function(require,module,exports){
+},{}],340:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -12923,7 +19062,7 @@ function camelizeStyleName(string) {
 }
 
 module.exports = camelizeStyleName;
-},{"./camelize":179}],181:[function(require,module,exports){
+},{"./camelize":339}],341:[function(require,module,exports){
 'use strict';
 
 /**
@@ -12961,7 +19100,7 @@ function containsNode(outerNode, innerNode) {
 }
 
 module.exports = containsNode;
-},{"./isTextNode":194}],182:[function(require,module,exports){
+},{"./isTextNode":354}],342:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -13088,7 +19227,7 @@ function createArrayFromMixed(obj) {
 
 module.exports = createArrayFromMixed;
 }).call(this,require('_process'))
-},{"./invariant":192,"_process":234}],183:[function(require,module,exports){
+},{"./invariant":352,"_process":394}],343:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -13172,7 +19311,7 @@ function createNodesFromMarkup(markup, handleScript) {
 
 module.exports = createNodesFromMarkup;
 }).call(this,require('_process'))
-},{"./ExecutionEnvironment":178,"./createArrayFromMixed":182,"./getMarkupWrap":188,"./invariant":192,"_process":234}],184:[function(require,module,exports){
+},{"./ExecutionEnvironment":338,"./createArrayFromMixed":342,"./getMarkupWrap":348,"./invariant":352,"_process":394}],344:[function(require,module,exports){
 "use strict";
 
 /**
@@ -13209,7 +19348,7 @@ emptyFunction.thatReturnsArgument = function (arg) {
 };
 
 module.exports = emptyFunction;
-},{}],185:[function(require,module,exports){
+},{}],345:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -13229,7 +19368,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = emptyObject;
 }).call(this,require('_process'))
-},{"_process":234}],186:[function(require,module,exports){
+},{"_process":394}],346:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13254,7 +19393,7 @@ function focusNode(node) {
 }
 
 module.exports = focusNode;
-},{}],187:[function(require,module,exports){
+},{}],347:[function(require,module,exports){
 'use strict';
 
 /**
@@ -13291,7 +19430,7 @@ function getActiveElement(doc) /*?DOMElement*/{
 }
 
 module.exports = getActiveElement;
-},{}],188:[function(require,module,exports){
+},{}],348:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -13386,7 +19525,7 @@ function getMarkupWrap(nodeName) {
 
 module.exports = getMarkupWrap;
 }).call(this,require('_process'))
-},{"./ExecutionEnvironment":178,"./invariant":192,"_process":234}],189:[function(require,module,exports){
+},{"./ExecutionEnvironment":338,"./invariant":352,"_process":394}],349:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13423,7 +19562,7 @@ function getUnboundedScrollPosition(scrollable) {
 }
 
 module.exports = getUnboundedScrollPosition;
-},{}],190:[function(require,module,exports){
+},{}],350:[function(require,module,exports){
 'use strict';
 
 /**
@@ -13454,7 +19593,7 @@ function hyphenate(string) {
 }
 
 module.exports = hyphenate;
-},{}],191:[function(require,module,exports){
+},{}],351:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13491,7 +19630,7 @@ function hyphenateStyleName(string) {
 }
 
 module.exports = hyphenateStyleName;
-},{"./hyphenate":190}],192:[function(require,module,exports){
+},{"./hyphenate":350}],352:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -13547,7 +19686,7 @@ function invariant(condition, format, a, b, c, d, e, f) {
 
 module.exports = invariant;
 }).call(this,require('_process'))
-},{"_process":234}],193:[function(require,module,exports){
+},{"_process":394}],353:[function(require,module,exports){
 'use strict';
 
 /**
@@ -13570,7 +19709,7 @@ function isNode(object) {
 }
 
 module.exports = isNode;
-},{}],194:[function(require,module,exports){
+},{}],354:[function(require,module,exports){
 'use strict';
 
 /**
@@ -13593,7 +19732,7 @@ function isTextNode(object) {
 }
 
 module.exports = isTextNode;
-},{"./isNode":193}],195:[function(require,module,exports){
+},{"./isNode":353}],355:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13621,7 +19760,7 @@ function memoizeStringOnly(callback) {
 }
 
 module.exports = memoizeStringOnly;
-},{}],196:[function(require,module,exports){
+},{}],356:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13642,7 +19781,7 @@ if (ExecutionEnvironment.canUseDOM) {
 }
 
 module.exports = performance || {};
-},{"./ExecutionEnvironment":178}],197:[function(require,module,exports){
+},{"./ExecutionEnvironment":338}],357:[function(require,module,exports){
 'use strict';
 
 /**
@@ -13674,7 +19813,7 @@ if (performance.now) {
 }
 
 module.exports = performanceNow;
-},{"./performance":196}],198:[function(require,module,exports){
+},{"./performance":356}],358:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -13740,7 +19879,7 @@ function shallowEqual(objA, objB) {
 }
 
 module.exports = shallowEqual;
-},{}],199:[function(require,module,exports){
+},{}],359:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -13805,7 +19944,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = warning;
 }).call(this,require('_process'))
-},{"./emptyFunction":184,"_process":234}],200:[function(require,module,exports){
+},{"./emptyFunction":344,"_process":394}],360:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -14240,7 +20379,7 @@ return Globalize;
 
 }));
 
-},{"cldrjs":100}],201:[function(require,module,exports){
+},{"cldrjs":100}],361:[function(require,module,exports){
 /*!
  * Globalize v1.4.2
  *
@@ -14693,7 +20832,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],202:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],362:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -17833,7 +23972,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],203:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],363:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -19911,7 +26050,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],204:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],364:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -21525,7 +27664,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],205:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],365:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -21900,7 +28039,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],206:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],366:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -22103,7 +28242,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],207:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],367:[function(require,module,exports){
 /**
  * Globalize v1.4.2
  *
@@ -22406,7 +28545,7 @@ return Globalize;
 
 }));
 
-},{"../globalize":200,"cldrjs":100}],208:[function(require,module,exports){
+},{"../globalize":360,"cldrjs":100}],368:[function(require,module,exports){
 /*!
  * Globalize v1.4.2
  *
@@ -22435,7 +28574,7 @@ require( "./globalize/date" );
 require( "./globalize/relative-time" );
 require( "./globalize/unit" );
 
-},{"./globalize":200,"./globalize/currency":201,"./globalize/date":202,"./globalize/message":203,"./globalize/number":204,"./globalize/plural":205,"./globalize/relative-time":206,"./globalize/unit":207}],209:[function(require,module,exports){
+},{"./globalize":360,"./globalize/currency":361,"./globalize/date":362,"./globalize/message":363,"./globalize/number":364,"./globalize/plural":365,"./globalize/relative-time":366,"./globalize/unit":367}],369:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, '__esModule', { value: true });
@@ -23385,10 +29524,10 @@ exports.locationsAreEqual = locationsAreEqual;
 exports.parsePath = parsePath;
 exports.createPath = createPath;
 
-},{"resolve-pathname":482,"tiny-invariant":492,"tiny-warning":493,"value-equal":502}],210:[function(require,module,exports){
+},{"resolve-pathname":642,"tiny-invariant":652,"tiny-warning":653,"value-equal":662}],370:[function(require,module,exports){
 "use strict";function _interopDefault(t){return t&&"object"==typeof t&&"default"in t?t.default:t}Object.defineProperty(exports,"__esModule",{value:!0});var resolvePathname=_interopDefault(require("resolve-pathname")),valueEqual=_interopDefault(require("value-equal"));require("tiny-warning");var invariant=_interopDefault(require("tiny-invariant"));function _extends(){return(_extends=Object.assign||function(t){for(var n=1;n<arguments.length;n++){var e=arguments[n];for(var a in e)Object.prototype.hasOwnProperty.call(e,a)&&(t[a]=e[a])}return t}).apply(this,arguments)}function addLeadingSlash(t){return"/"===t.charAt(0)?t:"/"+t}function stripLeadingSlash(t){return"/"===t.charAt(0)?t.substr(1):t}function hasBasename(t,n){return 0===t.toLowerCase().indexOf(n.toLowerCase())&&-1!=="/?#".indexOf(t.charAt(n.length))}function stripBasename(t,n){return hasBasename(t,n)?t.substr(n.length):t}function stripTrailingSlash(t){return"/"===t.charAt(t.length-1)?t.slice(0,-1):t}function parsePath(t){var n=t||"/",e="",a="",r=n.indexOf("#");-1!==r&&(a=n.substr(r),n=n.substr(0,r));var o=n.indexOf("?");return-1!==o&&(e=n.substr(o),n=n.substr(0,o)),{pathname:n,search:"?"===e?"":e,hash:"#"===a?"":a}}function createPath(t){var n=t.pathname,e=t.search,a=t.hash,r=n||"/";return e&&"?"!==e&&(r+="?"===e.charAt(0)?e:"?"+e),a&&"#"!==a&&(r+="#"===a.charAt(0)?a:"#"+a),r}function createLocation(t,n,e,a){var r;"string"==typeof t?(r=parsePath(t)).state=n:(void 0===(r=_extends({},t)).pathname&&(r.pathname=""),r.search?"?"!==r.search.charAt(0)&&(r.search="?"+r.search):r.search="",r.hash?"#"!==r.hash.charAt(0)&&(r.hash="#"+r.hash):r.hash="",void 0!==n&&void 0===r.state&&(r.state=n));try{r.pathname=decodeURI(r.pathname)}catch(t){throw t instanceof URIError?new URIError('Pathname "'+r.pathname+'" could not be decoded. This is likely caused by an invalid percent-encoding.'):t}return e&&(r.key=e),a?r.pathname?"/"!==r.pathname.charAt(0)&&(r.pathname=resolvePathname(r.pathname,a.pathname)):r.pathname=a.pathname:r.pathname||(r.pathname="/"),r}function locationsAreEqual(t,n){return t.pathname===n.pathname&&t.search===n.search&&t.hash===n.hash&&t.key===n.key&&valueEqual(t.state,n.state)}function createTransitionManager(){var o=null;var a=[];return{setPrompt:function(t){return o=t,function(){o===t&&(o=null)}},confirmTransitionTo:function(t,n,e,a){if(null!=o){var r="function"==typeof o?o(t,n):o;"string"==typeof r?"function"==typeof e?e(r,a):a(!0):a(!1!==r)}else a(!0)},appendListener:function(t){var n=!0;function e(){n&&t.apply(void 0,arguments)}return a.push(e),function(){n=!1,a=a.filter(function(t){return t!==e})}},notifyListeners:function(){for(var t=arguments.length,n=new Array(t),e=0;e<t;e++)n[e]=arguments[e];a.forEach(function(t){return t.apply(void 0,n)})}}}var canUseDOM=!("undefined"==typeof window||!window.document||!window.document.createElement);function getConfirmation(t,n){n(window.confirm(t))}function supportsHistory(){var t=window.navigator.userAgent;return(-1===t.indexOf("Android 2.")&&-1===t.indexOf("Android 4.0")||-1===t.indexOf("Mobile Safari")||-1!==t.indexOf("Chrome")||-1!==t.indexOf("Windows Phone"))&&(window.history&&"pushState"in window.history)}function supportsPopStateOnHashChange(){return-1===window.navigator.userAgent.indexOf("Trident")}function supportsGoWithoutReloadUsingHash(){return-1===window.navigator.userAgent.indexOf("Firefox")}function isExtraneousPopstateEvent(t){return void 0===t.state&&-1===navigator.userAgent.indexOf("CriOS")}var PopStateEvent="popstate",HashChangeEvent="hashchange";function getHistoryState(){try{return window.history.state||{}}catch(t){return{}}}function createBrowserHistory(t){void 0===t&&(t={}),canUseDOM||invariant(!1);var s=window.history,c=supportsHistory(),n=!supportsPopStateOnHashChange(),e=t,a=e.forceRefresh,h=void 0!==a&&a,r=e.getUserConfirmation,u=void 0===r?getConfirmation:r,o=e.keyLength,i=void 0===o?6:o,f=t.basename?stripTrailingSlash(addLeadingSlash(t.basename)):"";function l(t){var n=t||{},e=n.key,a=n.state,r=window.location,o=r.pathname+r.search+r.hash;return f&&(o=stripBasename(o,f)),createLocation(o,a,e)}function d(){return Math.random().toString(36).substr(2,i)}var v=createTransitionManager();function p(t){_extends(T,t),T.length=s.length,v.notifyListeners(T.location,T.action)}function g(t){isExtraneousPopstateEvent(t)||w(l(t.state))}function P(){w(l(getHistoryState()))}var m=!1;function w(n){if(m)m=!1,p();else{v.confirmTransitionTo(n,"POP",u,function(t){t?p({action:"POP",location:n}):function(t){var n=T.location,e=H.indexOf(n.key);-1===e&&(e=0);var a=H.indexOf(t.key);-1===a&&(a=0);var r=e-a;r&&(m=!0,L(r))}(n)})}}var y=l(getHistoryState()),H=[y.key];function x(t){return f+createPath(t)}function L(t){s.go(t)}var O=0;function E(t){1===(O+=t)&&1===t?(window.addEventListener(PopStateEvent,g),n&&window.addEventListener(HashChangeEvent,P)):0===O&&(window.removeEventListener(PopStateEvent,g),n&&window.removeEventListener(HashChangeEvent,P))}var S=!1;var T={length:s.length,action:"POP",location:y,createHref:x,push:function(t,n){var i=createLocation(t,n,d(),T.location);v.confirmTransitionTo(i,"PUSH",u,function(t){if(t){var n=x(i),e=i.key,a=i.state;if(c)if(s.pushState({key:e,state:a},null,n),h)window.location.href=n;else{var r=H.indexOf(T.location.key),o=H.slice(0,r+1);o.push(i.key),H=o,p({action:"PUSH",location:i})}else window.location.href=n}})},replace:function(t,n){var o="REPLACE",i=createLocation(t,n,d(),T.location);v.confirmTransitionTo(i,o,u,function(t){if(t){var n=x(i),e=i.key,a=i.state;if(c)if(s.replaceState({key:e,state:a},null,n),h)window.location.replace(n);else{var r=H.indexOf(T.location.key);-1!==r&&(H[r]=i.key),p({action:o,location:i})}else window.location.replace(n)}})},go:L,goBack:function(){L(-1)},goForward:function(){L(1)},block:function(t){void 0===t&&(t=!1);var n=v.setPrompt(t);return S||(E(1),S=!0),function(){return S&&(S=!1,E(-1)),n()}},listen:function(t){var n=v.appendListener(t);return E(1),function(){E(-1),n()}}};return T}var HashChangeEvent$1="hashchange",HashPathCoders={hashbang:{encodePath:function(t){return"!"===t.charAt(0)?t:"!/"+stripLeadingSlash(t)},decodePath:function(t){return"!"===t.charAt(0)?t.substr(1):t}},noslash:{encodePath:stripLeadingSlash,decodePath:addLeadingSlash},slash:{encodePath:addLeadingSlash,decodePath:addLeadingSlash}};function stripHash(t){var n=t.indexOf("#");return-1===n?t:t.slice(0,n)}function getHashPath(){var t=window.location.href,n=t.indexOf("#");return-1===n?"":t.substring(n+1)}function pushHashPath(t){window.location.hash=t}function replaceHashPath(t){window.location.replace(stripHash(window.location.href)+"#"+t)}function createHashHistory(t){void 0===t&&(t={}),canUseDOM||invariant(!1);var n=window.history,e=(supportsGoWithoutReloadUsingHash(),t),a=e.getUserConfirmation,i=void 0===a?getConfirmation:a,r=e.hashType,o=void 0===r?"slash":r,s=t.basename?stripTrailingSlash(addLeadingSlash(t.basename)):"",c=HashPathCoders[o],h=c.encodePath,u=c.decodePath;function f(){var t=u(getHashPath());return s&&(t=stripBasename(t,s)),createLocation(t)}var l=createTransitionManager();function d(t){_extends(E,t),E.length=n.length,l.notifyListeners(E.location,E.action)}var v=!1,p=null;function g(){var t=getHashPath(),n=h(t);if(t!==n)replaceHashPath(n);else{var e=f(),a=E.location;if(!v&&function(t,n){return t.pathname===n.pathname&&t.search===n.search&&t.hash===n.hash}(a,e))return;if(p===createPath(e))return;p=null,function(n){if(v)v=!1,d();else{l.confirmTransitionTo(n,"POP",i,function(t){t?d({action:"POP",location:n}):function(t){var n=E.location,e=y.lastIndexOf(createPath(n));-1===e&&(e=0);var a=y.lastIndexOf(createPath(t));-1===a&&(a=0);var r=e-a;r&&(v=!0,H(r))}(n)})}}(e)}}var P=getHashPath(),m=h(P);P!==m&&replaceHashPath(m);var w=f(),y=[createPath(w)];function H(t){n.go(t)}var x=0;function L(t){1===(x+=t)&&1===t?window.addEventListener(HashChangeEvent$1,g):0===x&&window.removeEventListener(HashChangeEvent$1,g)}var O=!1;var E={length:n.length,action:"POP",location:w,createHref:function(t){var n=document.querySelector("base"),e="";return n&&n.getAttribute("href")&&(e=stripHash(window.location.href)),e+"#"+h(s+createPath(t))},push:function(t,n){var o=createLocation(t,void 0,void 0,E.location);l.confirmTransitionTo(o,"PUSH",i,function(t){if(t){var n=createPath(o),e=h(s+n);if(getHashPath()!==e){p=n,pushHashPath(e);var a=y.lastIndexOf(createPath(E.location)),r=y.slice(0,a+1);r.push(n),y=r,d({action:"PUSH",location:o})}else d()}})},replace:function(t,n){var r="REPLACE",o=createLocation(t,void 0,void 0,E.location);l.confirmTransitionTo(o,r,i,function(t){if(t){var n=createPath(o),e=h(s+n);getHashPath()!==e&&(p=n,replaceHashPath(e));var a=y.indexOf(createPath(E.location));-1!==a&&(y[a]=n),d({action:r,location:o})}})},go:H,goBack:function(){H(-1)},goForward:function(){H(1)},block:function(t){void 0===t&&(t=!1);var n=l.setPrompt(t);return O||(L(1),O=!0),function(){return O&&(O=!1,L(-1)),n()}},listen:function(t){var n=l.appendListener(t);return L(1),function(){L(-1),n()}}};return E}function clamp(t,n,e){return Math.min(Math.max(t,n),e)}function createMemoryHistory(t){void 0===t&&(t={});var n=t,r=n.getUserConfirmation,e=n.initialEntries,a=void 0===e?["/"]:e,o=n.initialIndex,i=void 0===o?0:o,s=n.keyLength,c=void 0===s?6:s,h=createTransitionManager();function u(t){_extends(g,t),g.length=g.entries.length,h.notifyListeners(g.location,g.action)}function f(){return Math.random().toString(36).substr(2,c)}var l=clamp(i,0,a.length-1),d=a.map(function(t){return createLocation(t,void 0,"string"==typeof t?f():t.key||f())}),v=createPath;function p(t){var n=clamp(g.index+t,0,g.entries.length-1),e=g.entries[n];h.confirmTransitionTo(e,"POP",r,function(t){t?u({action:"POP",location:e,index:n}):u()})}var g={length:d.length,action:"POP",location:d[l],index:l,entries:d,createHref:v,push:function(t,n){var a=createLocation(t,n,f(),g.location);h.confirmTransitionTo(a,"PUSH",r,function(t){if(t){var n=g.index+1,e=g.entries.slice(0);e.length>n?e.splice(n,e.length-n,a):e.push(a),u({action:"PUSH",location:a,index:n,entries:e})}})},replace:function(t,n){var e="REPLACE",a=createLocation(t,n,f(),g.location);h.confirmTransitionTo(a,e,r,function(t){t&&(g.entries[g.index]=a,u({action:e,location:a}))})},go:p,goBack:function(){p(-1)},goForward:function(){p(1)},canGo:function(t){var n=g.index+t;return 0<=n&&n<g.entries.length},block:function(t){return void 0===t&&(t=!1),h.setPrompt(t)},listen:function(t){return h.appendListener(t)}};return g}exports.createBrowserHistory=createBrowserHistory,exports.createHashHistory=createHashHistory,exports.createMemoryHistory=createMemoryHistory,exports.createLocation=createLocation,exports.locationsAreEqual=locationsAreEqual,exports.parsePath=parsePath,exports.createPath=createPath;
 
-},{"resolve-pathname":482,"tiny-invariant":492,"tiny-warning":493,"value-equal":502}],211:[function(require,module,exports){
+},{"resolve-pathname":642,"tiny-invariant":652,"tiny-warning":653,"value-equal":662}],371:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -23399,7 +29538,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 }).call(this,require('_process'))
-},{"./cjs/history.js":209,"./cjs/history.min.js":210,"_process":234}],212:[function(require,module,exports){
+},{"./cjs/history.js":369,"./cjs/history.min.js":370,"_process":394}],372:[function(require,module,exports){
 'use strict';
 
 /**
@@ -23504,7 +29643,7 @@ function hoistNonReactStatics(targetComponent, sourceComponent, blacklist) {
 
 module.exports = hoistNonReactStatics;
 
-},{"react-is":384}],213:[function(require,module,exports){
+},{"react-is":544}],373:[function(require,module,exports){
 // =========
 // = humps =
 // =========
@@ -23647,7 +29786,7 @@ module.exports = hoistNonReactStatics;
 
 })(this);
 
-},{}],214:[function(require,module,exports){
+},{}],374:[function(require,module,exports){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
  *
@@ -28625,7 +34764,7 @@ module.exports = hoistNonReactStatics;
   return Immutable;
 
 }));
-},{}],215:[function(require,module,exports){
+},{}],375:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -28678,7 +34817,7 @@ var invariant = function(condition, format, a, b, c, d, e, f) {
 module.exports = invariant;
 
 }).call(this,require('_process'))
-},{"_process":234}],216:[function(require,module,exports){
+},{"_process":394}],376:[function(require,module,exports){
 /*!
  * Determine if an object is a Buffer
  *
@@ -28701,7 +34840,7 @@ function isSlowBuffer (obj) {
   return typeof obj.readFloatLE === 'function' && typeof obj.slice === 'function' && isBuffer(obj.slice(0, 0))
 }
 
-},{}],217:[function(require,module,exports){
+},{}],377:[function(require,module,exports){
 // the whatwg-fetch polyfill installs the fetch() function
 // on the global object (window or self)
 //
@@ -28709,7 +34848,7 @@ function isSlowBuffer (obj) {
 require('whatwg-fetch');
 module.exports = self.fetch.bind(self);
 
-},{"whatwg-fetch":504}],218:[function(require,module,exports){
+},{"whatwg-fetch":664}],378:[function(require,module,exports){
 /**
  * lodash (Custom Build) <https://lodash.com/>
  * Build: `lodash modularize exports="npm" -o ./`
@@ -28850,7 +34989,7 @@ function isPlainObject(value) {
 
 module.exports = isPlainObject;
 
-},{}],219:[function(require,module,exports){
+},{}],379:[function(require,module,exports){
 var root = require('./_root');
 
 /** Built-in value references. */
@@ -28858,7 +34997,7 @@ var Symbol = root.Symbol;
 
 module.exports = Symbol;
 
-},{"./_root":226}],220:[function(require,module,exports){
+},{"./_root":386}],380:[function(require,module,exports){
 var Symbol = require('./_Symbol'),
     getRawTag = require('./_getRawTag'),
     objectToString = require('./_objectToString');
@@ -28888,7 +35027,7 @@ function baseGetTag(value) {
 
 module.exports = baseGetTag;
 
-},{"./_Symbol":219,"./_getRawTag":223,"./_objectToString":224}],221:[function(require,module,exports){
+},{"./_Symbol":379,"./_getRawTag":383,"./_objectToString":384}],381:[function(require,module,exports){
 (function (global){
 /** Detect free variable `global` from Node.js. */
 var freeGlobal = typeof global == 'object' && global && global.Object === Object && global;
@@ -28896,7 +35035,7 @@ var freeGlobal = typeof global == 'object' && global && global.Object === Object
 module.exports = freeGlobal;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],222:[function(require,module,exports){
+},{}],382:[function(require,module,exports){
 var overArg = require('./_overArg');
 
 /** Built-in value references. */
@@ -28904,7 +35043,7 @@ var getPrototype = overArg(Object.getPrototypeOf, Object);
 
 module.exports = getPrototype;
 
-},{"./_overArg":225}],223:[function(require,module,exports){
+},{"./_overArg":385}],383:[function(require,module,exports){
 var Symbol = require('./_Symbol');
 
 /** Used for built-in method references. */
@@ -28952,7 +35091,7 @@ function getRawTag(value) {
 
 module.exports = getRawTag;
 
-},{"./_Symbol":219}],224:[function(require,module,exports){
+},{"./_Symbol":379}],384:[function(require,module,exports){
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
 
@@ -28976,7 +35115,7 @@ function objectToString(value) {
 
 module.exports = objectToString;
 
-},{}],225:[function(require,module,exports){
+},{}],385:[function(require,module,exports){
 /**
  * Creates a unary function that invokes `func` with its argument transformed.
  *
@@ -28993,7 +35132,7 @@ function overArg(func, transform) {
 
 module.exports = overArg;
 
-},{}],226:[function(require,module,exports){
+},{}],386:[function(require,module,exports){
 var freeGlobal = require('./_freeGlobal');
 
 /** Detect free variable `self`. */
@@ -29004,7 +35143,7 @@ var root = freeGlobal || freeSelf || Function('return this')();
 
 module.exports = root;
 
-},{"./_freeGlobal":221}],227:[function(require,module,exports){
+},{"./_freeGlobal":381}],387:[function(require,module,exports){
 /**
  * Checks if `value` is object-like. A value is object-like if it's not `null`
  * and has a `typeof` result of "object".
@@ -29035,7 +35174,7 @@ function isObjectLike(value) {
 
 module.exports = isObjectLike;
 
-},{}],228:[function(require,module,exports){
+},{}],388:[function(require,module,exports){
 var baseGetTag = require('./_baseGetTag'),
     getPrototype = require('./_getPrototype'),
     isObjectLike = require('./isObjectLike');
@@ -29099,7 +35238,7 @@ function isPlainObject(value) {
 
 module.exports = isPlainObject;
 
-},{"./_baseGetTag":220,"./_getPrototype":222,"./isObjectLike":227}],229:[function(require,module,exports){
+},{"./_baseGetTag":380,"./_getPrototype":382,"./isObjectLike":387}],389:[function(require,module,exports){
 (function (global){
 /**
  * @license
@@ -46215,7 +52354,7 @@ module.exports = isPlainObject;
 }.call(this));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],230:[function(require,module,exports){
+},{}],390:[function(require,module,exports){
 //! moment.js locale configuration
 
 ;(function (global, factory) {
@@ -46308,7 +52447,7 @@ module.exports = isPlainObject;
 
 })));
 
-},{"../moment":231}],231:[function(require,module,exports){
+},{"../moment":391}],391:[function(require,module,exports){
 //! moment.js
 
 ;(function (global, factory) {
@@ -50912,7 +57051,7 @@ module.exports = isPlainObject;
 
 })));
 
-},{}],232:[function(require,module,exports){
+},{}],392:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, '__esModule', { value: true });
@@ -51515,7 +57654,7 @@ exports.denormalize = denormalize$1;
 exports.normalize = normalize$1;
 exports.schema = schema;
 
-},{}],233:[function(require,module,exports){
+},{}],393:[function(require,module,exports){
 /*
 object-assign
 (c) Sindre Sorhus
@@ -51607,7 +57746,7 @@ module.exports = shouldUseNative() ? Object.assign : function (target, source) {
 	return to;
 };
 
-},{}],234:[function(require,module,exports){
+},{}],394:[function(require,module,exports){
 // shim for using process in browser
 var process = module.exports = {};
 
@@ -51793,7 +57932,7 @@ process.chdir = function (dir) {
 };
 process.umask = function() { return 0; };
 
-},{}],235:[function(require,module,exports){
+},{}],395:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -51899,7 +58038,7 @@ checkPropTypes.resetWarningCache = function() {
 module.exports = checkPropTypes;
 
 }).call(this,require('_process'))
-},{"./lib/ReactPropTypesSecret":240,"_process":234}],236:[function(require,module,exports){
+},{"./lib/ReactPropTypesSecret":400,"_process":394}],396:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -51920,7 +58059,7 @@ module.exports = function(isValidElement) {
   return factory(isValidElement, throwOnDirectAccess);
 };
 
-},{"./factoryWithTypeCheckers":238}],237:[function(require,module,exports){
+},{"./factoryWithTypeCheckers":398}],397:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -51986,7 +58125,7 @@ module.exports = function() {
   return ReactPropTypes;
 };
 
-},{"./lib/ReactPropTypesSecret":240}],238:[function(require,module,exports){
+},{"./lib/ReactPropTypesSecret":400}],398:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -52581,7 +58720,7 @@ module.exports = function(isValidElement, throwOnDirectAccess) {
 };
 
 }).call(this,require('_process'))
-},{"./checkPropTypes":235,"./lib/ReactPropTypesSecret":240,"_process":234,"object-assign":233,"react-is":384}],239:[function(require,module,exports){
+},{"./checkPropTypes":395,"./lib/ReactPropTypesSecret":400,"_process":394,"object-assign":393,"react-is":544}],399:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -52604,7 +58743,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 }).call(this,require('_process'))
-},{"./factoryWithThrowingShims":237,"./factoryWithTypeCheckers":238,"_process":234,"react-is":384}],240:[function(require,module,exports){
+},{"./factoryWithThrowingShims":397,"./factoryWithTypeCheckers":398,"_process":394,"react-is":544}],400:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -52618,7 +58757,7 @@ var ReactPropTypesSecret = 'SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED';
 
 module.exports = ReactPropTypesSecret;
 
-},{}],241:[function(require,module,exports){
+},{}],401:[function(require,module,exports){
 'use strict';
 
 var replace = String.prototype.replace;
@@ -52646,7 +58785,7 @@ module.exports = util.assign(
     Format
 );
 
-},{"./utils":245}],242:[function(require,module,exports){
+},{"./utils":405}],402:[function(require,module,exports){
 'use strict';
 
 var stringify = require('./stringify');
@@ -52659,7 +58798,7 @@ module.exports = {
     stringify: stringify
 };
 
-},{"./formats":241,"./parse":243,"./stringify":244}],243:[function(require,module,exports){
+},{"./formats":401,"./parse":403,"./stringify":404}],403:[function(require,module,exports){
 'use strict';
 
 var utils = require('./utils');
@@ -52904,7 +59043,7 @@ module.exports = function (str, opts) {
     return utils.compact(obj);
 };
 
-},{"./utils":245}],244:[function(require,module,exports){
+},{"./utils":405}],404:[function(require,module,exports){
 'use strict';
 
 var utils = require('./utils');
@@ -53185,7 +59324,7 @@ module.exports = function (object, opts) {
     return joined.length > 0 ? prefix + joined : '';
 };
 
-},{"./formats":241,"./utils":245}],245:[function(require,module,exports){
+},{"./formats":401,"./utils":405}],405:[function(require,module,exports){
 'use strict';
 
 var has = Object.prototype.hasOwnProperty;
@@ -53422,7 +59561,7 @@ module.exports = {
     merge: merge
 };
 
-},{}],246:[function(require,module,exports){
+},{}],406:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -54234,11 +60373,11 @@ var _initialiseProps = function _initialiseProps() {
 };
 
 exports.default = Autosuggest;
-},{"./theme":248,"prop-types":239,"react":464,"react-autowhatever":254,"shallow-equal/arrays":486}],247:[function(require,module,exports){
+},{"./theme":408,"prop-types":399,"react":624,"react-autowhatever":414,"shallow-equal/arrays":646}],407:[function(require,module,exports){
 'use strict';
 
 module.exports = require('./Autosuggest').default;
-},{"./Autosuggest":246}],248:[function(require,module,exports){
+},{"./Autosuggest":406}],408:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -54297,7 +60436,7 @@ var mapToAutowhateverTheme = exports.mapToAutowhateverTheme = function mapToAuto
 
   return result;
 };
-},{}],249:[function(require,module,exports){
+},{}],409:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -54736,7 +60875,7 @@ Autowhatever.defaultProps = {
   theme: defaultTheme
 };
 exports.default = Autowhatever;
-},{"./ItemsList":251,"./SectionTitle":252,"prop-types":239,"react":464,"react-themeable":437,"section-iterator":483}],250:[function(require,module,exports){
+},{"./ItemsList":411,"./SectionTitle":412,"prop-types":399,"react":624,"react-themeable":597,"section-iterator":643}],410:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -54876,7 +61015,7 @@ Item.propTypes = {
   onClick: _propTypes2.default.func
 };
 exports.default = Item;
-},{"./compareObjects":253,"prop-types":239,"react":464}],251:[function(require,module,exports){
+},{"./compareObjects":413,"prop-types":399,"react":624}],411:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -55006,7 +61145,7 @@ ItemsList.defaultProps = {
   sectionIndex: null
 };
 exports.default = ItemsList;
-},{"./Item":250,"./compareObjects":253,"prop-types":239,"react":464}],252:[function(require,module,exports){
+},{"./Item":410,"./compareObjects":413,"prop-types":399,"react":624}],412:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -55082,7 +61221,7 @@ SectionTitle.propTypes = {
   sectionKeyPrefix: _propTypes2.default.string.isRequired
 };
 exports.default = SectionTitle;
-},{"./compareObjects":253,"prop-types":239,"react":464}],253:[function(require,module,exports){
+},{"./compareObjects":413,"prop-types":399,"react":624}],413:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -55145,16 +61284,16 @@ function compareObjects(objA, objB) {
 
   return false;
 }
-},{}],254:[function(require,module,exports){
+},{}],414:[function(require,module,exports){
 'use strict';
 
 module.exports = require('./Autowhatever').default;
-},{"./Autowhatever":249}],255:[function(require,module,exports){
+},{"./Autowhatever":409}],415:[function(require,module,exports){
 'use strict';
 
 module.exports = require('./lib/ReactDOM');
 
-},{"./lib/ReactDOM":285}],256:[function(require,module,exports){
+},{"./lib/ReactDOM":445}],416:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -55226,7 +61365,7 @@ var ARIADOMPropertyConfig = {
 };
 
 module.exports = ARIADOMPropertyConfig;
-},{}],257:[function(require,module,exports){
+},{}],417:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -55248,7 +61387,7 @@ var AutoFocusUtils = {
 };
 
 module.exports = AutoFocusUtils;
-},{"./ReactDOMComponentTree":288,"fbjs/lib/focusNode":186}],258:[function(require,module,exports){
+},{"./ReactDOMComponentTree":448,"fbjs/lib/focusNode":346}],418:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -55630,7 +61769,7 @@ var BeforeInputEventPlugin = {
 };
 
 module.exports = BeforeInputEventPlugin;
-},{"./EventPropagators":274,"./FallbackCompositionState":275,"./SyntheticCompositionEvent":339,"./SyntheticInputEvent":343,"fbjs/lib/ExecutionEnvironment":178}],259:[function(require,module,exports){
+},{"./EventPropagators":434,"./FallbackCompositionState":435,"./SyntheticCompositionEvent":499,"./SyntheticInputEvent":503,"fbjs/lib/ExecutionEnvironment":338}],419:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -55783,7 +61922,7 @@ var CSSProperty = {
 };
 
 module.exports = CSSProperty;
-},{}],260:[function(require,module,exports){
+},{}],420:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -55998,7 +62137,7 @@ var CSSPropertyOperations = {
 
 module.exports = CSSPropertyOperations;
 }).call(this,require('_process'))
-},{"./CSSProperty":259,"./ReactInstrumentation":317,"./dangerousStyleValue":356,"_process":234,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/camelizeStyleName":180,"fbjs/lib/hyphenateStyleName":191,"fbjs/lib/memoizeStringOnly":195,"fbjs/lib/warning":199}],261:[function(require,module,exports){
+},{"./CSSProperty":419,"./ReactInstrumentation":477,"./dangerousStyleValue":516,"_process":394,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/camelizeStyleName":340,"fbjs/lib/hyphenateStyleName":351,"fbjs/lib/memoizeStringOnly":355,"fbjs/lib/warning":359}],421:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -56117,7 +62256,7 @@ var CallbackQueue = function () {
 
 module.exports = PooledClass.addPoolingTo(CallbackQueue);
 }).call(this,require('_process'))
-},{"./PooledClass":279,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],262:[function(require,module,exports){
+},{"./PooledClass":439,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],422:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -56427,7 +62566,7 @@ var ChangeEventPlugin = {
 };
 
 module.exports = ChangeEventPlugin;
-},{"./EventPluginHub":271,"./EventPropagators":274,"./ReactDOMComponentTree":288,"./ReactUpdates":332,"./SyntheticEvent":341,"./getEventTarget":364,"./inputValueTracking":370,"./isEventSupported":372,"./isTextInputElement":373,"fbjs/lib/ExecutionEnvironment":178}],263:[function(require,module,exports){
+},{"./EventPluginHub":431,"./EventPropagators":434,"./ReactDOMComponentTree":448,"./ReactUpdates":492,"./SyntheticEvent":501,"./getEventTarget":524,"./inputValueTracking":530,"./isEventSupported":532,"./isTextInputElement":533,"fbjs/lib/ExecutionEnvironment":338}],423:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -56653,7 +62792,7 @@ var DOMChildrenOperations = {
 
 module.exports = DOMChildrenOperations;
 }).call(this,require('_process'))
-},{"./DOMLazyTree":264,"./Danger":268,"./ReactDOMComponentTree":288,"./ReactInstrumentation":317,"./createMicrosoftUnsafeLocalFunction":355,"./setInnerHTML":377,"./setTextContent":378,"_process":234}],264:[function(require,module,exports){
+},{"./DOMLazyTree":424,"./Danger":428,"./ReactDOMComponentTree":448,"./ReactInstrumentation":477,"./createMicrosoftUnsafeLocalFunction":515,"./setInnerHTML":537,"./setTextContent":538,"_process":394}],424:[function(require,module,exports){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
  *
@@ -56769,7 +62908,7 @@ DOMLazyTree.queueHTML = queueHTML;
 DOMLazyTree.queueText = queueText;
 
 module.exports = DOMLazyTree;
-},{"./DOMNamespaces":265,"./createMicrosoftUnsafeLocalFunction":355,"./setInnerHTML":377,"./setTextContent":378}],265:[function(require,module,exports){
+},{"./DOMNamespaces":425,"./createMicrosoftUnsafeLocalFunction":515,"./setInnerHTML":537,"./setTextContent":538}],425:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -56787,7 +62926,7 @@ var DOMNamespaces = {
 };
 
 module.exports = DOMNamespaces;
-},{}],266:[function(require,module,exports){
+},{}],426:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -56996,7 +63135,7 @@ var DOMProperty = {
 
 module.exports = DOMProperty;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],267:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],427:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -57231,7 +63370,7 @@ var DOMPropertyOperations = {
 
 module.exports = DOMPropertyOperations;
 }).call(this,require('_process'))
-},{"./DOMProperty":266,"./ReactDOMComponentTree":288,"./ReactInstrumentation":317,"./quoteAttributeValueForBrowser":374,"_process":234,"fbjs/lib/warning":199}],268:[function(require,module,exports){
+},{"./DOMProperty":426,"./ReactDOMComponentTree":448,"./ReactInstrumentation":477,"./quoteAttributeValueForBrowser":534,"_process":394,"fbjs/lib/warning":359}],428:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -57277,7 +63416,7 @@ var Danger = {
 
 module.exports = Danger;
 }).call(this,require('_process'))
-},{"./DOMLazyTree":264,"./reactProdInvariant":375,"_process":234,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/createNodesFromMarkup":183,"fbjs/lib/emptyFunction":184,"fbjs/lib/invariant":192}],269:[function(require,module,exports){
+},{"./DOMLazyTree":424,"./reactProdInvariant":535,"_process":394,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/createNodesFromMarkup":343,"fbjs/lib/emptyFunction":344,"fbjs/lib/invariant":352}],429:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -57301,7 +63440,7 @@ module.exports = Danger;
 var DefaultEventPluginOrder = ['ResponderEventPlugin', 'SimpleEventPlugin', 'TapEventPlugin', 'EnterLeaveEventPlugin', 'ChangeEventPlugin', 'SelectEventPlugin', 'BeforeInputEventPlugin'];
 
 module.exports = DefaultEventPluginOrder;
-},{}],270:[function(require,module,exports){
+},{}],430:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -57397,7 +63536,7 @@ var EnterLeaveEventPlugin = {
 };
 
 module.exports = EnterLeaveEventPlugin;
-},{"./EventPropagators":274,"./ReactDOMComponentTree":288,"./SyntheticMouseEvent":345}],271:[function(require,module,exports){
+},{"./EventPropagators":434,"./ReactDOMComponentTree":448,"./SyntheticMouseEvent":505}],431:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -57671,7 +63810,7 @@ var EventPluginHub = {
 
 module.exports = EventPluginHub;
 }).call(this,require('_process'))
-},{"./EventPluginRegistry":272,"./EventPluginUtils":273,"./ReactErrorUtils":308,"./accumulateInto":352,"./forEachAccumulated":360,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],272:[function(require,module,exports){
+},{"./EventPluginRegistry":432,"./EventPluginUtils":433,"./ReactErrorUtils":468,"./accumulateInto":512,"./forEachAccumulated":520,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],432:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -57924,7 +64063,7 @@ var EventPluginRegistry = {
 
 module.exports = EventPluginRegistry;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],273:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],433:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -58150,7 +64289,7 @@ var EventPluginUtils = {
 
 module.exports = EventPluginUtils;
 }).call(this,require('_process'))
-},{"./ReactErrorUtils":308,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199}],274:[function(require,module,exports){
+},{"./ReactErrorUtils":468,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359}],434:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -58284,7 +64423,7 @@ var EventPropagators = {
 
 module.exports = EventPropagators;
 }).call(this,require('_process'))
-},{"./EventPluginHub":271,"./EventPluginUtils":273,"./accumulateInto":352,"./forEachAccumulated":360,"_process":234,"fbjs/lib/warning":199}],275:[function(require,module,exports){
+},{"./EventPluginHub":431,"./EventPluginUtils":433,"./accumulateInto":512,"./forEachAccumulated":520,"_process":394,"fbjs/lib/warning":359}],435:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -58377,7 +64516,7 @@ _assign(FallbackCompositionState.prototype, {
 PooledClass.addPoolingTo(FallbackCompositionState);
 
 module.exports = FallbackCompositionState;
-},{"./PooledClass":279,"./getTextContentAccessor":368,"object-assign":233}],276:[function(require,module,exports){
+},{"./PooledClass":439,"./getTextContentAccessor":528,"object-assign":393}],436:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -58612,7 +64751,7 @@ var HTMLDOMPropertyConfig = {
 };
 
 module.exports = HTMLDOMPropertyConfig;
-},{"./DOMProperty":266}],277:[function(require,module,exports){
+},{"./DOMProperty":426}],437:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -58669,7 +64808,7 @@ var KeyEscapeUtils = {
 };
 
 module.exports = KeyEscapeUtils;
-},{}],278:[function(require,module,exports){
+},{}],438:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -58807,7 +64946,7 @@ var LinkedValueUtils = {
 
 module.exports = LinkedValueUtils;
 }).call(this,require('_process'))
-},{"./ReactPropTypesSecret":325,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"prop-types/factory":236,"react/lib/React":441}],279:[function(require,module,exports){
+},{"./ReactPropTypesSecret":485,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"prop-types/factory":396,"react/lib/React":601}],439:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -58919,7 +65058,7 @@ var PooledClass = {
 
 module.exports = PooledClass;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],280:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],440:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -59241,7 +65380,7 @@ var ReactBrowserEventEmitter = _assign({}, ReactEventEmitterMixin, {
 });
 
 module.exports = ReactBrowserEventEmitter;
-},{"./EventPluginRegistry":272,"./ReactEventEmitterMixin":309,"./ViewportMetrics":351,"./getVendorPrefixedEventName":369,"./isEventSupported":372,"object-assign":233}],281:[function(require,module,exports){
+},{"./EventPluginRegistry":432,"./ReactEventEmitterMixin":469,"./ViewportMetrics":511,"./getVendorPrefixedEventName":529,"./isEventSupported":532,"object-assign":393}],441:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -59394,7 +65533,7 @@ var ReactChildReconciler = {
 
 module.exports = ReactChildReconciler;
 }).call(this,require('_process'))
-},{"./KeyEscapeUtils":277,"./ReactReconciler":327,"./instantiateReactComponent":371,"./shouldUpdateReactComponent":379,"./traverseAllChildren":380,"_process":234,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],282:[function(require,module,exports){
+},{"./KeyEscapeUtils":437,"./ReactReconciler":487,"./instantiateReactComponent":531,"./shouldUpdateReactComponent":539,"./traverseAllChildren":540,"_process":394,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],442:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -59420,7 +65559,7 @@ var ReactComponentBrowserEnvironment = {
 };
 
 module.exports = ReactComponentBrowserEnvironment;
-},{"./DOMChildrenOperations":263,"./ReactDOMIDOperations":292}],283:[function(require,module,exports){
+},{"./DOMChildrenOperations":423,"./ReactDOMIDOperations":452}],443:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -59464,7 +65603,7 @@ var ReactComponentEnvironment = {
 
 module.exports = ReactComponentEnvironment;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],284:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],444:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -60364,7 +66503,7 @@ var ReactCompositeComponent = {
 
 module.exports = ReactCompositeComponent;
 }).call(this,require('_process'))
-},{"./ReactComponentEnvironment":283,"./ReactErrorUtils":308,"./ReactInstanceMap":316,"./ReactInstrumentation":317,"./ReactNodeTypes":322,"./ReactReconciler":327,"./checkReactTypeSpec":354,"./reactProdInvariant":375,"./shouldUpdateReactComponent":379,"_process":234,"fbjs/lib/emptyObject":185,"fbjs/lib/invariant":192,"fbjs/lib/shallowEqual":198,"fbjs/lib/warning":199,"object-assign":233,"react/lib/React":441,"react/lib/ReactCurrentOwner":445}],285:[function(require,module,exports){
+},{"./ReactComponentEnvironment":443,"./ReactErrorUtils":468,"./ReactInstanceMap":476,"./ReactInstrumentation":477,"./ReactNodeTypes":482,"./ReactReconciler":487,"./checkReactTypeSpec":514,"./reactProdInvariant":535,"./shouldUpdateReactComponent":539,"_process":394,"fbjs/lib/emptyObject":345,"fbjs/lib/invariant":352,"fbjs/lib/shallowEqual":358,"fbjs/lib/warning":359,"object-assign":393,"react/lib/React":601,"react/lib/ReactCurrentOwner":605}],445:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -60475,7 +66614,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = ReactDOM;
 }).call(this,require('_process'))
-},{"./ReactDOMComponentTree":288,"./ReactDOMInvalidARIAHook":294,"./ReactDOMNullInputValuePropHook":295,"./ReactDOMUnknownPropertyHook":302,"./ReactDefaultInjection":305,"./ReactInstrumentation":317,"./ReactMount":320,"./ReactReconciler":327,"./ReactUpdates":332,"./ReactVersion":333,"./findDOMNode":358,"./getHostComponentFromComposite":365,"./renderSubtreeIntoContainer":376,"_process":234,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/warning":199}],286:[function(require,module,exports){
+},{"./ReactDOMComponentTree":448,"./ReactDOMInvalidARIAHook":454,"./ReactDOMNullInputValuePropHook":455,"./ReactDOMUnknownPropertyHook":462,"./ReactDefaultInjection":465,"./ReactInstrumentation":477,"./ReactMount":480,"./ReactReconciler":487,"./ReactUpdates":492,"./ReactVersion":493,"./findDOMNode":518,"./getHostComponentFromComposite":525,"./renderSubtreeIntoContainer":536,"_process":394,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/warning":359}],446:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -61489,7 +67628,7 @@ _assign(ReactDOMComponent.prototype, ReactDOMComponent.Mixin, ReactMultiChild.Mi
 
 module.exports = ReactDOMComponent;
 }).call(this,require('_process'))
-},{"./AutoFocusUtils":257,"./CSSPropertyOperations":260,"./DOMLazyTree":264,"./DOMNamespaces":265,"./DOMProperty":266,"./DOMPropertyOperations":267,"./EventPluginHub":271,"./EventPluginRegistry":272,"./ReactBrowserEventEmitter":280,"./ReactDOMComponentFlags":287,"./ReactDOMComponentTree":288,"./ReactDOMInput":293,"./ReactDOMOption":296,"./ReactDOMSelect":297,"./ReactDOMTextarea":300,"./ReactInstrumentation":317,"./ReactMultiChild":321,"./ReactServerRenderingTransaction":329,"./escapeTextContentForBrowser":357,"./inputValueTracking":370,"./isEventSupported":372,"./reactProdInvariant":375,"./validateDOMNesting":381,"_process":234,"fbjs/lib/emptyFunction":184,"fbjs/lib/invariant":192,"fbjs/lib/shallowEqual":198,"fbjs/lib/warning":199,"object-assign":233}],287:[function(require,module,exports){
+},{"./AutoFocusUtils":417,"./CSSPropertyOperations":420,"./DOMLazyTree":424,"./DOMNamespaces":425,"./DOMProperty":426,"./DOMPropertyOperations":427,"./EventPluginHub":431,"./EventPluginRegistry":432,"./ReactBrowserEventEmitter":440,"./ReactDOMComponentFlags":447,"./ReactDOMComponentTree":448,"./ReactDOMInput":453,"./ReactDOMOption":456,"./ReactDOMSelect":457,"./ReactDOMTextarea":460,"./ReactInstrumentation":477,"./ReactMultiChild":481,"./ReactServerRenderingTransaction":489,"./escapeTextContentForBrowser":517,"./inputValueTracking":530,"./isEventSupported":532,"./reactProdInvariant":535,"./validateDOMNesting":541,"_process":394,"fbjs/lib/emptyFunction":344,"fbjs/lib/invariant":352,"fbjs/lib/shallowEqual":358,"fbjs/lib/warning":359,"object-assign":393}],447:[function(require,module,exports){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
  *
@@ -61505,7 +67644,7 @@ var ReactDOMComponentFlags = {
 };
 
 module.exports = ReactDOMComponentFlags;
-},{}],288:[function(require,module,exports){
+},{}],448:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -61700,7 +67839,7 @@ var ReactDOMComponentTree = {
 
 module.exports = ReactDOMComponentTree;
 }).call(this,require('_process'))
-},{"./DOMProperty":266,"./ReactDOMComponentFlags":287,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],289:[function(require,module,exports){
+},{"./DOMProperty":426,"./ReactDOMComponentFlags":447,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],449:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -61733,7 +67872,7 @@ function ReactDOMContainerInfo(topLevelWrapper, node) {
 
 module.exports = ReactDOMContainerInfo;
 }).call(this,require('_process'))
-},{"./validateDOMNesting":381,"_process":234}],290:[function(require,module,exports){
+},{"./validateDOMNesting":541,"_process":394}],450:[function(require,module,exports){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
  *
@@ -61791,7 +67930,7 @@ _assign(ReactDOMEmptyComponent.prototype, {
 });
 
 module.exports = ReactDOMEmptyComponent;
-},{"./DOMLazyTree":264,"./ReactDOMComponentTree":288,"object-assign":233}],291:[function(require,module,exports){
+},{"./DOMLazyTree":424,"./ReactDOMComponentTree":448,"object-assign":393}],451:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -61808,7 +67947,7 @@ var ReactDOMFeatureFlags = {
 };
 
 module.exports = ReactDOMFeatureFlags;
-},{}],292:[function(require,module,exports){
+},{}],452:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -61839,7 +67978,7 @@ var ReactDOMIDOperations = {
 };
 
 module.exports = ReactDOMIDOperations;
-},{"./DOMChildrenOperations":263,"./ReactDOMComponentTree":288}],293:[function(require,module,exports){
+},{"./DOMChildrenOperations":423,"./ReactDOMComponentTree":448}],453:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62126,7 +68265,7 @@ function _handleChange(event) {
 
 module.exports = ReactDOMInput;
 }).call(this,require('_process'))
-},{"./DOMPropertyOperations":267,"./LinkedValueUtils":278,"./ReactDOMComponentTree":288,"./ReactUpdates":332,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"object-assign":233}],294:[function(require,module,exports){
+},{"./DOMPropertyOperations":427,"./LinkedValueUtils":438,"./ReactDOMComponentTree":448,"./ReactUpdates":492,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"object-assign":393}],454:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62219,7 +68358,7 @@ var ReactDOMInvalidARIAHook = {
 
 module.exports = ReactDOMInvalidARIAHook;
 }).call(this,require('_process'))
-},{"./DOMProperty":266,"_process":234,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],295:[function(require,module,exports){
+},{"./DOMProperty":426,"_process":394,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],455:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62262,7 +68401,7 @@ var ReactDOMNullInputValuePropHook = {
 
 module.exports = ReactDOMNullInputValuePropHook;
 }).call(this,require('_process'))
-},{"_process":234,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],296:[function(require,module,exports){
+},{"_process":394,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],456:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62384,7 +68523,7 @@ var ReactDOMOption = {
 
 module.exports = ReactDOMOption;
 }).call(this,require('_process'))
-},{"./ReactDOMComponentTree":288,"./ReactDOMSelect":297,"_process":234,"fbjs/lib/warning":199,"object-assign":233,"react/lib/React":441}],297:[function(require,module,exports){
+},{"./ReactDOMComponentTree":448,"./ReactDOMSelect":457,"_process":394,"fbjs/lib/warning":359,"object-assign":393,"react/lib/React":601}],457:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62584,7 +68723,7 @@ function _handleChange(event) {
 
 module.exports = ReactDOMSelect;
 }).call(this,require('_process'))
-},{"./LinkedValueUtils":278,"./ReactDOMComponentTree":288,"./ReactUpdates":332,"_process":234,"fbjs/lib/warning":199,"object-assign":233}],298:[function(require,module,exports){
+},{"./LinkedValueUtils":438,"./ReactDOMComponentTree":448,"./ReactUpdates":492,"_process":394,"fbjs/lib/warning":359,"object-assign":393}],458:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -62794,7 +68933,7 @@ var ReactDOMSelection = {
 };
 
 module.exports = ReactDOMSelection;
-},{"./getNodeForCharacterOffset":367,"./getTextContentAccessor":368,"fbjs/lib/ExecutionEnvironment":178}],299:[function(require,module,exports){
+},{"./getNodeForCharacterOffset":527,"./getTextContentAccessor":528,"fbjs/lib/ExecutionEnvironment":338}],459:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -62956,7 +69095,7 @@ _assign(ReactDOMTextComponent.prototype, {
 
 module.exports = ReactDOMTextComponent;
 }).call(this,require('_process'))
-},{"./DOMChildrenOperations":263,"./DOMLazyTree":264,"./ReactDOMComponentTree":288,"./escapeTextContentForBrowser":357,"./reactProdInvariant":375,"./validateDOMNesting":381,"_process":234,"fbjs/lib/invariant":192,"object-assign":233}],300:[function(require,module,exports){
+},{"./DOMChildrenOperations":423,"./DOMLazyTree":424,"./ReactDOMComponentTree":448,"./escapeTextContentForBrowser":517,"./reactProdInvariant":535,"./validateDOMNesting":541,"_process":394,"fbjs/lib/invariant":352,"object-assign":393}],460:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -63116,7 +69255,7 @@ function _handleChange(event) {
 
 module.exports = ReactDOMTextarea;
 }).call(this,require('_process'))
-},{"./LinkedValueUtils":278,"./ReactDOMComponentTree":288,"./ReactUpdates":332,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"object-assign":233}],301:[function(require,module,exports){
+},{"./LinkedValueUtils":438,"./ReactDOMComponentTree":448,"./ReactUpdates":492,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"object-assign":393}],461:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
@@ -63252,7 +69391,7 @@ module.exports = {
   traverseEnterLeave: traverseEnterLeave
 };
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],302:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],462:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -63364,7 +69503,7 @@ var ReactDOMUnknownPropertyHook = {
 
 module.exports = ReactDOMUnknownPropertyHook;
 }).call(this,require('_process'))
-},{"./DOMProperty":266,"./EventPluginRegistry":272,"_process":234,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],303:[function(require,module,exports){
+},{"./DOMProperty":426,"./EventPluginRegistry":432,"_process":394,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],463:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
@@ -63725,7 +69864,7 @@ if (/[?&]react_perf\b/.test(url)) {
 
 module.exports = ReactDebugTool;
 }).call(this,require('_process'))
-},{"./ReactHostOperationHistoryHook":313,"./ReactInvalidSetStateWarningHook":318,"_process":234,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/performanceNow":197,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],304:[function(require,module,exports){
+},{"./ReactHostOperationHistoryHook":473,"./ReactInvalidSetStateWarningHook":478,"_process":394,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/performanceNow":357,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],464:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -63791,7 +69930,7 @@ var ReactDefaultBatchingStrategy = {
 };
 
 module.exports = ReactDefaultBatchingStrategy;
-},{"./ReactUpdates":332,"./Transaction":350,"fbjs/lib/emptyFunction":184,"object-assign":233}],305:[function(require,module,exports){
+},{"./ReactUpdates":492,"./Transaction":510,"fbjs/lib/emptyFunction":344,"object-assign":393}],465:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -63875,7 +70014,7 @@ function inject() {
 module.exports = {
   inject: inject
 };
-},{"./ARIADOMPropertyConfig":256,"./BeforeInputEventPlugin":258,"./ChangeEventPlugin":262,"./DefaultEventPluginOrder":269,"./EnterLeaveEventPlugin":270,"./HTMLDOMPropertyConfig":276,"./ReactComponentBrowserEnvironment":282,"./ReactDOMComponent":286,"./ReactDOMComponentTree":288,"./ReactDOMEmptyComponent":290,"./ReactDOMTextComponent":299,"./ReactDOMTreeTraversal":301,"./ReactDefaultBatchingStrategy":304,"./ReactEventListener":310,"./ReactInjection":314,"./ReactReconcileTransaction":326,"./SVGDOMPropertyConfig":334,"./SelectEventPlugin":335,"./SimpleEventPlugin":336}],306:[function(require,module,exports){
+},{"./ARIADOMPropertyConfig":416,"./BeforeInputEventPlugin":418,"./ChangeEventPlugin":422,"./DefaultEventPluginOrder":429,"./EnterLeaveEventPlugin":430,"./HTMLDOMPropertyConfig":436,"./ReactComponentBrowserEnvironment":442,"./ReactDOMComponent":446,"./ReactDOMComponentTree":448,"./ReactDOMEmptyComponent":450,"./ReactDOMTextComponent":459,"./ReactDOMTreeTraversal":461,"./ReactDefaultBatchingStrategy":464,"./ReactEventListener":470,"./ReactInjection":474,"./ReactReconcileTransaction":486,"./SVGDOMPropertyConfig":494,"./SelectEventPlugin":495,"./SimpleEventPlugin":496}],466:[function(require,module,exports){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
  *
@@ -63893,7 +70032,7 @@ module.exports = {
 var REACT_ELEMENT_TYPE = typeof Symbol === 'function' && Symbol['for'] && Symbol['for']('react.element') || 0xeac7;
 
 module.exports = REACT_ELEMENT_TYPE;
-},{}],307:[function(require,module,exports){
+},{}],467:[function(require,module,exports){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
  *
@@ -63921,7 +70060,7 @@ var ReactEmptyComponent = {
 ReactEmptyComponent.injection = ReactEmptyComponentInjection;
 
 module.exports = ReactEmptyComponent;
-},{}],308:[function(require,module,exports){
+},{}],468:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -63999,7 +70138,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = ReactErrorUtils;
 }).call(this,require('_process'))
-},{"_process":234}],309:[function(require,module,exports){
+},{"_process":394}],469:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64029,7 +70168,7 @@ var ReactEventEmitterMixin = {
 };
 
 module.exports = ReactEventEmitterMixin;
-},{"./EventPluginHub":271}],310:[function(require,module,exports){
+},{"./EventPluginHub":431}],470:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64182,7 +70321,7 @@ var ReactEventListener = {
 };
 
 module.exports = ReactEventListener;
-},{"./PooledClass":279,"./ReactDOMComponentTree":288,"./ReactUpdates":332,"./getEventTarget":364,"fbjs/lib/EventListener":177,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/getUnboundedScrollPosition":189,"object-assign":233}],311:[function(require,module,exports){
+},{"./PooledClass":439,"./ReactDOMComponentTree":448,"./ReactUpdates":492,"./getEventTarget":524,"fbjs/lib/EventListener":337,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/getUnboundedScrollPosition":349,"object-assign":393}],471:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64202,7 +70341,7 @@ var ReactFeatureFlags = {
 };
 
 module.exports = ReactFeatureFlags;
-},{}],312:[function(require,module,exports){
+},{}],472:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -64270,7 +70409,7 @@ var ReactHostComponent = {
 
 module.exports = ReactHostComponent;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],313:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],473:[function(require,module,exports){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
  *
@@ -64302,7 +70441,7 @@ var ReactHostOperationHistoryHook = {
 };
 
 module.exports = ReactHostOperationHistoryHook;
-},{}],314:[function(require,module,exports){
+},{}],474:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64334,7 +70473,7 @@ var ReactInjection = {
 };
 
 module.exports = ReactInjection;
-},{"./DOMProperty":266,"./EventPluginHub":271,"./EventPluginUtils":273,"./ReactBrowserEventEmitter":280,"./ReactComponentEnvironment":283,"./ReactEmptyComponent":307,"./ReactHostComponent":312,"./ReactUpdates":332}],315:[function(require,module,exports){
+},{"./DOMProperty":426,"./EventPluginHub":431,"./EventPluginUtils":433,"./ReactBrowserEventEmitter":440,"./ReactComponentEnvironment":443,"./ReactEmptyComponent":467,"./ReactHostComponent":472,"./ReactUpdates":492}],475:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64455,7 +70594,7 @@ var ReactInputSelection = {
 };
 
 module.exports = ReactInputSelection;
-},{"./ReactDOMSelection":298,"fbjs/lib/containsNode":181,"fbjs/lib/focusNode":186,"fbjs/lib/getActiveElement":187}],316:[function(require,module,exports){
+},{"./ReactDOMSelection":458,"fbjs/lib/containsNode":341,"fbjs/lib/focusNode":346,"fbjs/lib/getActiveElement":347}],476:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64499,7 +70638,7 @@ var ReactInstanceMap = {
 };
 
 module.exports = ReactInstanceMap;
-},{}],317:[function(require,module,exports){
+},{}],477:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
@@ -64523,7 +70662,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = { debugTool: debugTool };
 }).call(this,require('_process'))
-},{"./ReactDebugTool":303,"_process":234}],318:[function(require,module,exports){
+},{"./ReactDebugTool":463,"_process":394}],478:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
@@ -64560,7 +70699,7 @@ var ReactInvalidSetStateWarningHook = {
 
 module.exports = ReactInvalidSetStateWarningHook;
 }).call(this,require('_process'))
-},{"_process":234,"fbjs/lib/warning":199}],319:[function(require,module,exports){
+},{"_process":394,"fbjs/lib/warning":359}],479:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -64608,7 +70747,7 @@ var ReactMarkupChecksum = {
 };
 
 module.exports = ReactMarkupChecksum;
-},{"./adler32":353}],320:[function(require,module,exports){
+},{"./adler32":513}],480:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65146,7 +71285,7 @@ var ReactMount = {
 
 module.exports = ReactMount;
 }).call(this,require('_process'))
-},{"./DOMLazyTree":264,"./DOMProperty":266,"./ReactBrowserEventEmitter":280,"./ReactDOMComponentTree":288,"./ReactDOMContainerInfo":289,"./ReactDOMFeatureFlags":291,"./ReactFeatureFlags":311,"./ReactInstanceMap":316,"./ReactInstrumentation":317,"./ReactMarkupChecksum":319,"./ReactReconciler":327,"./ReactUpdateQueue":331,"./ReactUpdates":332,"./instantiateReactComponent":371,"./reactProdInvariant":375,"./setInnerHTML":377,"./shouldUpdateReactComponent":379,"_process":234,"fbjs/lib/emptyObject":185,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"react/lib/React":441,"react/lib/ReactCurrentOwner":445}],321:[function(require,module,exports){
+},{"./DOMLazyTree":424,"./DOMProperty":426,"./ReactBrowserEventEmitter":440,"./ReactDOMComponentTree":448,"./ReactDOMContainerInfo":449,"./ReactDOMFeatureFlags":451,"./ReactFeatureFlags":471,"./ReactInstanceMap":476,"./ReactInstrumentation":477,"./ReactMarkupChecksum":479,"./ReactReconciler":487,"./ReactUpdateQueue":491,"./ReactUpdates":492,"./instantiateReactComponent":531,"./reactProdInvariant":535,"./setInnerHTML":537,"./shouldUpdateReactComponent":539,"_process":394,"fbjs/lib/emptyObject":345,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"react/lib/React":601,"react/lib/ReactCurrentOwner":605}],481:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65592,7 +71731,7 @@ var ReactMultiChild = {
 
 module.exports = ReactMultiChild;
 }).call(this,require('_process'))
-},{"./ReactChildReconciler":281,"./ReactComponentEnvironment":283,"./ReactInstanceMap":316,"./ReactInstrumentation":317,"./ReactReconciler":327,"./flattenChildren":359,"./reactProdInvariant":375,"_process":234,"fbjs/lib/emptyFunction":184,"fbjs/lib/invariant":192,"react/lib/ReactCurrentOwner":445}],322:[function(require,module,exports){
+},{"./ReactChildReconciler":441,"./ReactComponentEnvironment":443,"./ReactInstanceMap":476,"./ReactInstrumentation":477,"./ReactReconciler":487,"./flattenChildren":519,"./reactProdInvariant":535,"_process":394,"fbjs/lib/emptyFunction":344,"fbjs/lib/invariant":352,"react/lib/ReactCurrentOwner":605}],482:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65632,7 +71771,7 @@ var ReactNodeTypes = {
 
 module.exports = ReactNodeTypes;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"react/lib/React":441}],323:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"react/lib/React":601}],483:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65725,7 +71864,7 @@ var ReactOwner = {
 
 module.exports = ReactOwner;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],324:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],484:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65750,7 +71889,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = ReactPropTypeLocationNames;
 }).call(this,require('_process'))
-},{"_process":234}],325:[function(require,module,exports){
+},{"_process":394}],485:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -65765,7 +71904,7 @@ module.exports = ReactPropTypeLocationNames;
 var ReactPropTypesSecret = 'SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED';
 
 module.exports = ReactPropTypesSecret;
-},{}],326:[function(require,module,exports){
+},{}],486:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -65943,7 +72082,7 @@ PooledClass.addPoolingTo(ReactReconcileTransaction);
 
 module.exports = ReactReconcileTransaction;
 }).call(this,require('_process'))
-},{"./CallbackQueue":261,"./PooledClass":279,"./ReactBrowserEventEmitter":280,"./ReactInputSelection":315,"./ReactInstrumentation":317,"./ReactUpdateQueue":331,"./Transaction":350,"_process":234,"object-assign":233}],327:[function(require,module,exports){
+},{"./CallbackQueue":421,"./PooledClass":439,"./ReactBrowserEventEmitter":440,"./ReactInputSelection":475,"./ReactInstrumentation":477,"./ReactUpdateQueue":491,"./Transaction":510,"_process":394,"object-assign":393}],487:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -66109,7 +72248,7 @@ var ReactReconciler = {
 
 module.exports = ReactReconciler;
 }).call(this,require('_process'))
-},{"./ReactInstrumentation":317,"./ReactRef":328,"_process":234,"fbjs/lib/warning":199}],328:[function(require,module,exports){
+},{"./ReactInstrumentation":477,"./ReactRef":488,"_process":394,"fbjs/lib/warning":359}],488:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -66196,7 +72335,7 @@ ReactRef.detachRefs = function (instance, element) {
 };
 
 module.exports = ReactRef;
-},{"./ReactOwner":323}],329:[function(require,module,exports){
+},{"./ReactOwner":483}],489:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -66286,7 +72425,7 @@ PooledClass.addPoolingTo(ReactServerRenderingTransaction);
 
 module.exports = ReactServerRenderingTransaction;
 }).call(this,require('_process'))
-},{"./PooledClass":279,"./ReactInstrumentation":317,"./ReactServerUpdateQueue":330,"./Transaction":350,"_process":234,"object-assign":233}],330:[function(require,module,exports){
+},{"./PooledClass":439,"./ReactInstrumentation":477,"./ReactServerUpdateQueue":490,"./Transaction":510,"_process":394,"object-assign":393}],490:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
@@ -66425,7 +72564,7 @@ var ReactServerUpdateQueue = function () {
 
 module.exports = ReactServerUpdateQueue;
 }).call(this,require('_process'))
-},{"./ReactUpdateQueue":331,"_process":234,"fbjs/lib/warning":199}],331:[function(require,module,exports){
+},{"./ReactUpdateQueue":491,"_process":394,"fbjs/lib/warning":359}],491:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
@@ -66659,7 +72798,7 @@ var ReactUpdateQueue = {
 
 module.exports = ReactUpdateQueue;
 }).call(this,require('_process'))
-},{"./ReactInstanceMap":316,"./ReactInstrumentation":317,"./ReactUpdates":332,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"react/lib/ReactCurrentOwner":445}],332:[function(require,module,exports){
+},{"./ReactInstanceMap":476,"./ReactInstrumentation":477,"./ReactUpdates":492,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"react/lib/ReactCurrentOwner":605}],492:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -66910,7 +73049,7 @@ var ReactUpdates = {
 
 module.exports = ReactUpdates;
 }).call(this,require('_process'))
-},{"./CallbackQueue":261,"./PooledClass":279,"./ReactFeatureFlags":311,"./ReactReconciler":327,"./Transaction":350,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"object-assign":233}],333:[function(require,module,exports){
+},{"./CallbackQueue":421,"./PooledClass":439,"./ReactFeatureFlags":471,"./ReactReconciler":487,"./Transaction":510,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"object-assign":393}],493:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -66922,7 +73061,7 @@ module.exports = ReactUpdates;
 'use strict';
 
 module.exports = '15.6.2';
-},{}],334:[function(require,module,exports){
+},{}],494:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67222,7 +73361,7 @@ Object.keys(ATTRS).forEach(function (key) {
 });
 
 module.exports = SVGDOMPropertyConfig;
-},{}],335:[function(require,module,exports){
+},{}],495:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67408,7 +73547,7 @@ var SelectEventPlugin = {
 };
 
 module.exports = SelectEventPlugin;
-},{"./EventPropagators":274,"./ReactDOMComponentTree":288,"./ReactInputSelection":315,"./SyntheticEvent":341,"./isTextInputElement":373,"fbjs/lib/ExecutionEnvironment":178,"fbjs/lib/getActiveElement":187,"fbjs/lib/shallowEqual":198}],336:[function(require,module,exports){
+},{"./EventPropagators":434,"./ReactDOMComponentTree":448,"./ReactInputSelection":475,"./SyntheticEvent":501,"./isTextInputElement":533,"fbjs/lib/ExecutionEnvironment":338,"fbjs/lib/getActiveElement":347,"fbjs/lib/shallowEqual":358}],496:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -67634,7 +73773,7 @@ var SimpleEventPlugin = {
 
 module.exports = SimpleEventPlugin;
 }).call(this,require('_process'))
-},{"./EventPropagators":274,"./ReactDOMComponentTree":288,"./SyntheticAnimationEvent":337,"./SyntheticClipboardEvent":338,"./SyntheticDragEvent":340,"./SyntheticEvent":341,"./SyntheticFocusEvent":342,"./SyntheticKeyboardEvent":344,"./SyntheticMouseEvent":345,"./SyntheticTouchEvent":346,"./SyntheticTransitionEvent":347,"./SyntheticUIEvent":348,"./SyntheticWheelEvent":349,"./getEventCharCode":361,"./reactProdInvariant":375,"_process":234,"fbjs/lib/EventListener":177,"fbjs/lib/emptyFunction":184,"fbjs/lib/invariant":192}],337:[function(require,module,exports){
+},{"./EventPropagators":434,"./ReactDOMComponentTree":448,"./SyntheticAnimationEvent":497,"./SyntheticClipboardEvent":498,"./SyntheticDragEvent":500,"./SyntheticEvent":501,"./SyntheticFocusEvent":502,"./SyntheticKeyboardEvent":504,"./SyntheticMouseEvent":505,"./SyntheticTouchEvent":506,"./SyntheticTransitionEvent":507,"./SyntheticUIEvent":508,"./SyntheticWheelEvent":509,"./getEventCharCode":521,"./reactProdInvariant":535,"_process":394,"fbjs/lib/EventListener":337,"fbjs/lib/emptyFunction":344,"fbjs/lib/invariant":352}],497:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67671,7 +73810,7 @@ function SyntheticAnimationEvent(dispatchConfig, dispatchMarker, nativeEvent, na
 SyntheticEvent.augmentClass(SyntheticAnimationEvent, AnimationEventInterface);
 
 module.exports = SyntheticAnimationEvent;
-},{"./SyntheticEvent":341}],338:[function(require,module,exports){
+},{"./SyntheticEvent":501}],498:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67707,7 +73846,7 @@ function SyntheticClipboardEvent(dispatchConfig, dispatchMarker, nativeEvent, na
 SyntheticEvent.augmentClass(SyntheticClipboardEvent, ClipboardEventInterface);
 
 module.exports = SyntheticClipboardEvent;
-},{"./SyntheticEvent":341}],339:[function(require,module,exports){
+},{"./SyntheticEvent":501}],499:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67741,7 +73880,7 @@ function SyntheticCompositionEvent(dispatchConfig, dispatchMarker, nativeEvent, 
 SyntheticEvent.augmentClass(SyntheticCompositionEvent, CompositionEventInterface);
 
 module.exports = SyntheticCompositionEvent;
-},{"./SyntheticEvent":341}],340:[function(require,module,exports){
+},{"./SyntheticEvent":501}],500:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -67775,7 +73914,7 @@ function SyntheticDragEvent(dispatchConfig, dispatchMarker, nativeEvent, nativeE
 SyntheticMouseEvent.augmentClass(SyntheticDragEvent, DragEventInterface);
 
 module.exports = SyntheticDragEvent;
-},{"./SyntheticMouseEvent":345}],341:[function(require,module,exports){
+},{"./SyntheticMouseEvent":505}],501:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -68046,7 +74185,7 @@ function getPooledWarningPropertyDefinition(propName, getVal) {
   }
 }
 }).call(this,require('_process'))
-},{"./PooledClass":279,"_process":234,"fbjs/lib/emptyFunction":184,"fbjs/lib/warning":199,"object-assign":233}],342:[function(require,module,exports){
+},{"./PooledClass":439,"_process":394,"fbjs/lib/emptyFunction":344,"fbjs/lib/warning":359,"object-assign":393}],502:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68080,7 +74219,7 @@ function SyntheticFocusEvent(dispatchConfig, dispatchMarker, nativeEvent, native
 SyntheticUIEvent.augmentClass(SyntheticFocusEvent, FocusEventInterface);
 
 module.exports = SyntheticFocusEvent;
-},{"./SyntheticUIEvent":348}],343:[function(require,module,exports){
+},{"./SyntheticUIEvent":508}],503:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68115,7 +74254,7 @@ function SyntheticInputEvent(dispatchConfig, dispatchMarker, nativeEvent, native
 SyntheticEvent.augmentClass(SyntheticInputEvent, InputEventInterface);
 
 module.exports = SyntheticInputEvent;
-},{"./SyntheticEvent":341}],344:[function(require,module,exports){
+},{"./SyntheticEvent":501}],504:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68197,7 +74336,7 @@ function SyntheticKeyboardEvent(dispatchConfig, dispatchMarker, nativeEvent, nat
 SyntheticUIEvent.augmentClass(SyntheticKeyboardEvent, KeyboardEventInterface);
 
 module.exports = SyntheticKeyboardEvent;
-},{"./SyntheticUIEvent":348,"./getEventCharCode":361,"./getEventKey":362,"./getEventModifierState":363}],345:[function(require,module,exports){
+},{"./SyntheticUIEvent":508,"./getEventCharCode":521,"./getEventKey":522,"./getEventModifierState":523}],505:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68267,7 +74406,7 @@ function SyntheticMouseEvent(dispatchConfig, dispatchMarker, nativeEvent, native
 SyntheticUIEvent.augmentClass(SyntheticMouseEvent, MouseEventInterface);
 
 module.exports = SyntheticMouseEvent;
-},{"./SyntheticUIEvent":348,"./ViewportMetrics":351,"./getEventModifierState":363}],346:[function(require,module,exports){
+},{"./SyntheticUIEvent":508,"./ViewportMetrics":511,"./getEventModifierState":523}],506:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68310,7 +74449,7 @@ function SyntheticTouchEvent(dispatchConfig, dispatchMarker, nativeEvent, native
 SyntheticUIEvent.augmentClass(SyntheticTouchEvent, TouchEventInterface);
 
 module.exports = SyntheticTouchEvent;
-},{"./SyntheticUIEvent":348,"./getEventModifierState":363}],347:[function(require,module,exports){
+},{"./SyntheticUIEvent":508,"./getEventModifierState":523}],507:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68347,7 +74486,7 @@ function SyntheticTransitionEvent(dispatchConfig, dispatchMarker, nativeEvent, n
 SyntheticEvent.augmentClass(SyntheticTransitionEvent, TransitionEventInterface);
 
 module.exports = SyntheticTransitionEvent;
-},{"./SyntheticEvent":341}],348:[function(require,module,exports){
+},{"./SyntheticEvent":501}],508:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68404,7 +74543,7 @@ function SyntheticUIEvent(dispatchConfig, dispatchMarker, nativeEvent, nativeEve
 SyntheticEvent.augmentClass(SyntheticUIEvent, UIEventInterface);
 
 module.exports = SyntheticUIEvent;
-},{"./SyntheticEvent":341,"./getEventTarget":364}],349:[function(require,module,exports){
+},{"./SyntheticEvent":501,"./getEventTarget":524}],509:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68453,7 +74592,7 @@ function SyntheticWheelEvent(dispatchConfig, dispatchMarker, nativeEvent, native
 SyntheticMouseEvent.augmentClass(SyntheticWheelEvent, WheelEventInterface);
 
 module.exports = SyntheticWheelEvent;
-},{"./SyntheticMouseEvent":345}],350:[function(require,module,exports){
+},{"./SyntheticMouseEvent":505}],510:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -68681,7 +74820,7 @@ var TransactionImpl = {
 
 module.exports = TransactionImpl;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],351:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],511:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68704,7 +74843,7 @@ var ViewportMetrics = {
 };
 
 module.exports = ViewportMetrics;
-},{}],352:[function(require,module,exports){
+},{}],512:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -68762,7 +74901,7 @@ function accumulateInto(current, next) {
 
 module.exports = accumulateInto;
 }).call(this,require('_process'))
-},{"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192}],353:[function(require,module,exports){
+},{"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352}],513:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68804,7 +74943,7 @@ function adler32(data) {
 }
 
 module.exports = adler32;
-},{}],354:[function(require,module,exports){
+},{}],514:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -68891,7 +75030,7 @@ function checkReactTypeSpec(typeSpecs, values, location, componentName, element,
 
 module.exports = checkReactTypeSpec;
 }).call(this,require('_process'))
-},{"./ReactPropTypeLocationNames":324,"./ReactPropTypesSecret":325,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],355:[function(require,module,exports){
+},{"./ReactPropTypeLocationNames":484,"./ReactPropTypesSecret":485,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],515:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -68921,7 +75060,7 @@ var createMicrosoftUnsafeLocalFunction = function (func) {
 };
 
 module.exports = createMicrosoftUnsafeLocalFunction;
-},{}],356:[function(require,module,exports){
+},{}],516:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -69000,7 +75139,7 @@ function dangerousStyleValue(name, value, component, isCustomProperty) {
 
 module.exports = dangerousStyleValue;
 }).call(this,require('_process'))
-},{"./CSSProperty":259,"_process":234,"fbjs/lib/warning":199}],357:[function(require,module,exports){
+},{"./CSSProperty":419,"_process":394,"fbjs/lib/warning":359}],517:[function(require,module,exports){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
  *
@@ -69120,7 +75259,7 @@ function escapeTextContentForBrowser(text) {
 }
 
 module.exports = escapeTextContentForBrowser;
-},{}],358:[function(require,module,exports){
+},{}],518:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -69180,7 +75319,7 @@ function findDOMNode(componentOrElement) {
 
 module.exports = findDOMNode;
 }).call(this,require('_process'))
-},{"./ReactDOMComponentTree":288,"./ReactInstanceMap":316,"./getHostComponentFromComposite":365,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"react/lib/ReactCurrentOwner":445}],359:[function(require,module,exports){
+},{"./ReactDOMComponentTree":448,"./ReactInstanceMap":476,"./getHostComponentFromComposite":525,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"react/lib/ReactCurrentOwner":605}],519:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -69256,7 +75395,7 @@ function flattenChildren(children, selfDebugID) {
 
 module.exports = flattenChildren;
 }).call(this,require('_process'))
-},{"./KeyEscapeUtils":277,"./traverseAllChildren":380,"_process":234,"fbjs/lib/warning":199,"react/lib/ReactComponentTreeHook":444}],360:[function(require,module,exports){
+},{"./KeyEscapeUtils":437,"./traverseAllChildren":540,"_process":394,"fbjs/lib/warning":359,"react/lib/ReactComponentTreeHook":604}],520:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69285,7 +75424,7 @@ function forEachAccumulated(arr, cb, scope) {
 }
 
 module.exports = forEachAccumulated;
-},{}],361:[function(require,module,exports){
+},{}],521:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69333,7 +75472,7 @@ function getEventCharCode(nativeEvent) {
 }
 
 module.exports = getEventCharCode;
-},{}],362:[function(require,module,exports){
+},{}],522:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69443,7 +75582,7 @@ function getEventKey(nativeEvent) {
 }
 
 module.exports = getEventKey;
-},{"./getEventCharCode":361}],363:[function(require,module,exports){
+},{"./getEventCharCode":521}],523:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69484,7 +75623,7 @@ function getEventModifierState(nativeEvent) {
 }
 
 module.exports = getEventModifierState;
-},{}],364:[function(require,module,exports){
+},{}],524:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69517,7 +75656,7 @@ function getEventTarget(nativeEvent) {
 }
 
 module.exports = getEventTarget;
-},{}],365:[function(require,module,exports){
+},{}],525:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69545,7 +75684,7 @@ function getHostComponentFromComposite(inst) {
 }
 
 module.exports = getHostComponentFromComposite;
-},{"./ReactNodeTypes":322}],366:[function(require,module,exports){
+},{"./ReactNodeTypes":482}],526:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69584,7 +75723,7 @@ function getIteratorFn(maybeIterable) {
 }
 
 module.exports = getIteratorFn;
-},{}],367:[function(require,module,exports){
+},{}],527:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69656,7 +75795,7 @@ function getNodeForCharacterOffset(root, offset) {
 }
 
 module.exports = getNodeForCharacterOffset;
-},{}],368:[function(require,module,exports){
+},{}],528:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69687,7 +75826,7 @@ function getTextContentAccessor() {
 }
 
 module.exports = getTextContentAccessor;
-},{"fbjs/lib/ExecutionEnvironment":178}],369:[function(require,module,exports){
+},{"fbjs/lib/ExecutionEnvironment":338}],529:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69786,7 +75925,7 @@ function getVendorPrefixedEventName(eventName) {
 }
 
 module.exports = getVendorPrefixedEventName;
-},{"fbjs/lib/ExecutionEnvironment":178}],370:[function(require,module,exports){
+},{"fbjs/lib/ExecutionEnvironment":338}],530:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -69907,7 +76046,7 @@ var inputValueTracking = {
 };
 
 module.exports = inputValueTracking;
-},{"./ReactDOMComponentTree":288}],371:[function(require,module,exports){
+},{"./ReactDOMComponentTree":448}],531:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -70036,7 +76175,7 @@ _assign(ReactCompositeComponentWrapper.prototype, ReactCompositeComponent, {
 
 module.exports = instantiateReactComponent;
 }).call(this,require('_process'))
-},{"./ReactCompositeComponent":284,"./ReactEmptyComponent":307,"./ReactHostComponent":312,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"object-assign":233,"react/lib/getNextDebugID":459}],372:[function(require,module,exports){
+},{"./ReactCompositeComponent":444,"./ReactEmptyComponent":467,"./ReactHostComponent":472,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"object-assign":393,"react/lib/getNextDebugID":619}],532:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70094,7 +76233,7 @@ function isEventSupported(eventNameSuffix, capture) {
 }
 
 module.exports = isEventSupported;
-},{"fbjs/lib/ExecutionEnvironment":178}],373:[function(require,module,exports){
+},{"fbjs/lib/ExecutionEnvironment":338}],533:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70143,7 +76282,7 @@ function isTextInputElement(elem) {
 }
 
 module.exports = isTextInputElement;
-},{}],374:[function(require,module,exports){
+},{}],534:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70167,7 +76306,7 @@ function quoteAttributeValueForBrowser(value) {
 }
 
 module.exports = quoteAttributeValueForBrowser;
-},{"./escapeTextContentForBrowser":357}],375:[function(require,module,exports){
+},{"./escapeTextContentForBrowser":517}],535:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70204,7 +76343,7 @@ function reactProdInvariant(code) {
 }
 
 module.exports = reactProdInvariant;
-},{}],376:[function(require,module,exports){
+},{}],536:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70218,7 +76357,7 @@ module.exports = reactProdInvariant;
 var ReactMount = require('./ReactMount');
 
 module.exports = ReactMount.renderSubtreeIntoContainer;
-},{"./ReactMount":320}],377:[function(require,module,exports){
+},{"./ReactMount":480}],537:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70314,7 +76453,7 @@ if (ExecutionEnvironment.canUseDOM) {
 }
 
 module.exports = setInnerHTML;
-},{"./DOMNamespaces":265,"./createMicrosoftUnsafeLocalFunction":355,"fbjs/lib/ExecutionEnvironment":178}],378:[function(require,module,exports){
+},{"./DOMNamespaces":425,"./createMicrosoftUnsafeLocalFunction":515,"fbjs/lib/ExecutionEnvironment":338}],538:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70364,7 +76503,7 @@ if (ExecutionEnvironment.canUseDOM) {
 }
 
 module.exports = setTextContent;
-},{"./escapeTextContentForBrowser":357,"./setInnerHTML":377,"fbjs/lib/ExecutionEnvironment":178}],379:[function(require,module,exports){
+},{"./escapeTextContentForBrowser":517,"./setInnerHTML":537,"fbjs/lib/ExecutionEnvironment":338}],539:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -70404,7 +76543,7 @@ function shouldUpdateReactComponent(prevElement, nextElement) {
 }
 
 module.exports = shouldUpdateReactComponent;
-},{}],380:[function(require,module,exports){
+},{}],540:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -70580,7 +76719,7 @@ function traverseAllChildren(children, callback, traverseContext) {
 
 module.exports = traverseAllChildren;
 }).call(this,require('_process'))
-},{"./KeyEscapeUtils":277,"./ReactElementSymbol":306,"./getIteratorFn":366,"./reactProdInvariant":375,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199,"react/lib/ReactCurrentOwner":445}],381:[function(require,module,exports){
+},{"./KeyEscapeUtils":437,"./ReactElementSymbol":466,"./getIteratorFn":526,"./reactProdInvariant":535,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359,"react/lib/ReactCurrentOwner":605}],541:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
@@ -70951,7 +77090,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = validateDOMNesting;
 }).call(this,require('_process'))
-},{"_process":234,"fbjs/lib/emptyFunction":184,"fbjs/lib/warning":199,"object-assign":233}],382:[function(require,module,exports){
+},{"_process":394,"fbjs/lib/emptyFunction":344,"fbjs/lib/warning":359,"object-assign":393}],542:[function(require,module,exports){
 (function (process){
 /** @license React v16.9.0
  * react-is.development.js
@@ -71187,7 +77326,7 @@ exports.isSuspense = isSuspense;
 }
 
 }).call(this,require('_process'))
-},{"_process":234}],383:[function(require,module,exports){
+},{"_process":394}],543:[function(require,module,exports){
 /** @license React v16.9.0
  * react-is.production.min.js
  *
@@ -71204,7 +77343,7 @@ exports.ConcurrentMode=m;exports.ContextConsumer=k;exports.ContextProvider=h;exp
 exports.isValidElementType=function(a){return"string"===typeof a||"function"===typeof a||a===e||a===m||a===g||a===f||a===p||a===q||"object"===typeof a&&null!==a&&(a.$$typeof===t||a.$$typeof===r||a.$$typeof===h||a.$$typeof===k||a.$$typeof===n||a.$$typeof===v||a.$$typeof===w)};exports.isAsyncMode=function(a){return y(a)||x(a)===l};exports.isConcurrentMode=y;exports.isContextConsumer=function(a){return x(a)===k};exports.isContextProvider=function(a){return x(a)===h};
 exports.isElement=function(a){return"object"===typeof a&&null!==a&&a.$$typeof===c};exports.isForwardRef=function(a){return x(a)===n};exports.isFragment=function(a){return x(a)===e};exports.isLazy=function(a){return x(a)===t};exports.isMemo=function(a){return x(a)===r};exports.isPortal=function(a){return x(a)===d};exports.isProfiler=function(a){return x(a)===g};exports.isStrictMode=function(a){return x(a)===f};exports.isSuspense=function(a){return x(a)===p};
 
-},{}],384:[function(require,module,exports){
+},{}],544:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -71215,7 +77354,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 }).call(this,require('_process'))
-},{"./cjs/react-is.development.js":382,"./cjs/react-is.production.min.js":383,"_process":234}],385:[function(require,module,exports){
+},{"./cjs/react-is.development.js":542,"./cjs/react-is.production.min.js":543,"_process":394}],545:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -71294,9 +77433,9 @@ var NoSSR = function (_React$Component) {
 }(_react2.default.Component);
 
 exports.default = NoSSR;
-},{"babel-runtime/core-js/object/get-prototype-of":81,"babel-runtime/helpers/classCallCheck":85,"babel-runtime/helpers/createClass":86,"babel-runtime/helpers/inherits":87,"babel-runtime/helpers/possibleConstructorReturn":88,"react":464}],386:[function(require,module,exports){
+},{"babel-runtime/core-js/object/get-prototype-of":81,"babel-runtime/helpers/classCallCheck":85,"babel-runtime/helpers/createClass":86,"babel-runtime/helpers/inherits":87,"babel-runtime/helpers/possibleConstructorReturn":88,"react":624}],546:[function(require,module,exports){
 module.exports = require('./dist/index');
-},{"./dist/index":385}],387:[function(require,module,exports){
+},{"./dist/index":545}],547:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -71383,7 +77522,7 @@ var _default = createProvider();
 
 exports.default = _default;
 }).call(this,require('_process'))
-},{"../utils/PropTypes":397,"../utils/warning":402,"@babel/runtime/helpers/inheritsLoose":3,"@babel/runtime/helpers/interopRequireDefault":4,"_process":234,"prop-types":239,"react":464}],388:[function(require,module,exports){
+},{"../utils/PropTypes":557,"../utils/warning":562,"@babel/runtime/helpers/inheritsLoose":3,"@babel/runtime/helpers/interopRequireDefault":4,"_process":394,"prop-types":399,"react":624}],548:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -71693,7 +77832,7 @@ _ref) {
   };
 }
 }).call(this,require('_process'))
-},{"../utils/PropTypes":397,"../utils/Subscription":398,"@babel/runtime/helpers/assertThisInitialized":1,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/inheritsLoose":3,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6,"_process":234,"hoist-non-react-statics":212,"invariant":215,"react":464,"react-is":384}],389:[function(require,module,exports){
+},{"../utils/PropTypes":557,"../utils/Subscription":558,"@babel/runtime/helpers/assertThisInitialized":1,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/inheritsLoose":3,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6,"_process":394,"hoist-non-react-statics":372,"invariant":375,"react":624,"react-is":544}],549:[function(require,module,exports){
 "use strict";
 
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
@@ -71809,7 +77948,7 @@ function createConnect(_temp) {
 var _default = createConnect();
 
 exports.default = _default;
-},{"../components/connectAdvanced":388,"../utils/shallowEqual":400,"./mapDispatchToProps":390,"./mapStateToProps":391,"./mergeProps":392,"./selectorFactory":393,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6}],390:[function(require,module,exports){
+},{"../components/connectAdvanced":548,"../utils/shallowEqual":560,"./mapDispatchToProps":550,"./mapStateToProps":551,"./mergeProps":552,"./selectorFactory":553,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6}],550:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -71842,7 +77981,7 @@ function whenMapDispatchToPropsIsObject(mapDispatchToProps) {
 
 var _default = [whenMapDispatchToPropsIsFunction, whenMapDispatchToPropsIsMissing, whenMapDispatchToPropsIsObject];
 exports.default = _default;
-},{"./wrapMapToProps":395,"redux":478}],391:[function(require,module,exports){
+},{"./wrapMapToProps":555,"redux":638}],551:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -71864,7 +78003,7 @@ function whenMapStateToPropsIsMissing(mapStateToProps) {
 
 var _default = [whenMapStateToPropsIsFunction, whenMapStateToPropsIsMissing];
 exports.default = _default;
-},{"./wrapMapToProps":395}],392:[function(require,module,exports){
+},{"./wrapMapToProps":555}],552:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -71921,7 +78060,7 @@ function whenMergePropsIsOmitted(mergeProps) {
 var _default = [whenMergePropsIsFunction, whenMergePropsIsOmitted];
 exports.default = _default;
 }).call(this,require('_process'))
-},{"../utils/verifyPlainObject":401,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/interopRequireDefault":4,"_process":234}],393:[function(require,module,exports){
+},{"../utils/verifyPlainObject":561,"@babel/runtime/helpers/extends":2,"@babel/runtime/helpers/interopRequireDefault":4,"_process":394}],553:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -72023,7 +78162,7 @@ function finalPropsSelectorFactory(dispatch, _ref2) {
   return selectorFactory(mapStateToProps, mapDispatchToProps, mergeProps, dispatch, options);
 }
 }).call(this,require('_process'))
-},{"./verifySubselectors":394,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6,"_process":234}],394:[function(require,module,exports){
+},{"./verifySubselectors":554,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/objectWithoutPropertiesLoose":6,"_process":394}],554:[function(require,module,exports){
 "use strict";
 
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
@@ -72048,7 +78187,7 @@ function verifySubselectors(mapStateToProps, mapDispatchToProps, mergeProps, dis
   verify(mapDispatchToProps, 'mapDispatchToProps', displayName);
   verify(mergeProps, 'mergeProps', displayName);
 }
-},{"../utils/warning":402,"@babel/runtime/helpers/interopRequireDefault":4}],395:[function(require,module,exports){
+},{"../utils/warning":562,"@babel/runtime/helpers/interopRequireDefault":4}],555:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -72127,7 +78266,7 @@ function wrapMapToPropsFunc(mapToProps, methodName) {
   };
 }
 }).call(this,require('_process'))
-},{"../utils/verifyPlainObject":401,"@babel/runtime/helpers/interopRequireDefault":4,"_process":234}],396:[function(require,module,exports){
+},{"../utils/verifyPlainObject":561,"@babel/runtime/helpers/interopRequireDefault":4,"_process":394}],556:[function(require,module,exports){
 "use strict";
 
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
@@ -72148,7 +78287,7 @@ exports.connectAdvanced = _connectAdvanced.default;
 var _connect = _interopRequireDefault(require("./connect/connect"));
 
 exports.connect = _connect.default;
-},{"./components/Provider":387,"./components/connectAdvanced":388,"./connect/connect":389,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/interopRequireWildcard":5}],397:[function(require,module,exports){
+},{"./components/Provider":547,"./components/connectAdvanced":548,"./connect/connect":549,"@babel/runtime/helpers/interopRequireDefault":4,"@babel/runtime/helpers/interopRequireWildcard":5}],557:[function(require,module,exports){
 "use strict";
 
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
@@ -72174,7 +78313,7 @@ var storeShape = _propTypes.default.shape({
 });
 
 exports.storeShape = storeShape;
-},{"@babel/runtime/helpers/interopRequireDefault":4,"prop-types":239}],398:[function(require,module,exports){
+},{"@babel/runtime/helpers/interopRequireDefault":4,"prop-types":399}],558:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72267,7 +78406,7 @@ function () {
 }();
 
 exports.default = Subscription;
-},{}],399:[function(require,module,exports){
+},{}],559:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72289,7 +78428,7 @@ function isPlainObject(obj) {
 
   return proto === baseProto;
 }
-},{}],400:[function(require,module,exports){
+},{}],560:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72323,7 +78462,7 @@ function shallowEqual(objA, objB) {
 
   return true;
 }
-},{}],401:[function(require,module,exports){
+},{}],561:[function(require,module,exports){
 "use strict";
 
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
@@ -72340,7 +78479,7 @@ function verifyPlainObject(value, displayName, methodName) {
     (0, _warning.default)(methodName + "() in " + displayName + " must return a plain object. Instead received " + value + ".");
   }
 }
-},{"./isPlainObject":399,"./warning":402,"@babel/runtime/helpers/interopRequireDefault":4}],402:[function(require,module,exports){
+},{"./isPlainObject":559,"./warning":562,"@babel/runtime/helpers/interopRequireDefault":4}],562:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72370,7 +78509,7 @@ function warning(message) {
   /* eslint-enable no-empty */
 
 }
-},{}],403:[function(require,module,exports){
+},{}],563:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -72388,7 +78527,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
 exports.matchRoutes = _matchRoutes3.default;
 exports.renderRoutes = _renderRoutes3.default;
-},{"./matchRoutes":404,"./renderRoutes":405}],404:[function(require,module,exports){
+},{"./matchRoutes":564,"./renderRoutes":565}],564:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -72429,7 +78568,7 @@ var matchRoutes = function matchRoutes(routes, pathname) {
 };
 
 exports.default = matchRoutes;
-},{"react-router/Router":425,"react-router/matchPath":429}],405:[function(require,module,exports){
+},{"react-router/Router":585,"react-router/matchPath":589}],565:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -72470,7 +78609,7 @@ var renderRoutes = function renderRoutes(routes) {
 };
 
 exports.default = renderRoutes;
-},{"react":464,"react-router/Route":424,"react-router/Switch":427}],406:[function(require,module,exports){
+},{"react":624,"react-router/Route":584,"react-router/Switch":587}],566:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72538,7 +78677,7 @@ BrowserRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = BrowserRouter;
-},{"./Router":414,"history":211,"prop-types":239,"react":464,"warning":503}],407:[function(require,module,exports){
+},{"./Router":574,"history":371,"prop-types":399,"react":624,"warning":663}],567:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72605,7 +78744,7 @@ HashRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = HashRouter;
-},{"./Router":414,"history":211,"prop-types":239,"react":464,"warning":503}],408:[function(require,module,exports){
+},{"./Router":574,"history":371,"prop-types":399,"react":624,"warning":663}],568:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72723,7 +78862,7 @@ Link.contextTypes = {
   }).isRequired
 };
 exports.default = Link;
-},{"history":211,"invariant":215,"prop-types":239,"react":464}],409:[function(require,module,exports){
+},{"history":371,"invariant":375,"prop-types":399,"react":624}],569:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72735,7 +78874,7 @@ var _MemoryRouter2 = _interopRequireDefault(_MemoryRouter);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _MemoryRouter2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/MemoryRouter":421}],410:[function(require,module,exports){
+},{"react-router/MemoryRouter":581}],570:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72827,7 +78966,7 @@ NavLink.defaultProps = {
 };
 
 exports.default = NavLink;
-},{"./Link":408,"./Route":413,"prop-types":239,"react":464}],411:[function(require,module,exports){
+},{"./Link":568,"./Route":573,"prop-types":399,"react":624}],571:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72839,7 +78978,7 @@ var _Prompt2 = _interopRequireDefault(_Prompt);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _Prompt2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/Prompt":422}],412:[function(require,module,exports){
+},{"react-router/Prompt":582}],572:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72851,7 +78990,7 @@ var _Redirect2 = _interopRequireDefault(_Redirect);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _Redirect2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/Redirect":423}],413:[function(require,module,exports){
+},{"react-router/Redirect":583}],573:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72863,7 +79002,7 @@ var _Route2 = _interopRequireDefault(_Route);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _Route2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/Route":424}],414:[function(require,module,exports){
+},{"react-router/Route":584}],574:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72875,7 +79014,7 @@ var _Router2 = _interopRequireDefault(_Router);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _Router2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/Router":425}],415:[function(require,module,exports){
+},{"react-router/Router":585}],575:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72887,7 +79026,7 @@ var _StaticRouter2 = _interopRequireDefault(_StaticRouter);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _StaticRouter2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/StaticRouter":426}],416:[function(require,module,exports){
+},{"react-router/StaticRouter":586}],576:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72899,7 +79038,7 @@ var _Switch2 = _interopRequireDefault(_Switch);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _Switch2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/Switch":427}],417:[function(require,module,exports){
+},{"react-router/Switch":587}],577:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72911,7 +79050,7 @@ var _generatePath2 = _interopRequireDefault(_generatePath);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _generatePath2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/generatePath":428}],418:[function(require,module,exports){
+},{"react-router/generatePath":588}],578:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -72989,7 +79128,7 @@ exports.Switch = _Switch3.default;
 exports.generatePath = _generatePath3.default;
 exports.matchPath = _matchPath3.default;
 exports.withRouter = _withRouter3.default;
-},{"./BrowserRouter":406,"./HashRouter":407,"./Link":408,"./MemoryRouter":409,"./NavLink":410,"./Prompt":411,"./Redirect":412,"./Route":413,"./Router":414,"./StaticRouter":415,"./Switch":416,"./generatePath":417,"./matchPath":419,"./withRouter":420}],419:[function(require,module,exports){
+},{"./BrowserRouter":566,"./HashRouter":567,"./Link":568,"./MemoryRouter":569,"./NavLink":570,"./Prompt":571,"./Redirect":572,"./Route":573,"./Router":574,"./StaticRouter":575,"./Switch":576,"./generatePath":577,"./matchPath":579,"./withRouter":580}],579:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73001,7 +79140,7 @@ var _matchPath2 = _interopRequireDefault(_matchPath);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _matchPath2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/matchPath":429}],420:[function(require,module,exports){
+},{"react-router/matchPath":589}],580:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73013,7 +79152,7 @@ var _withRouter2 = _interopRequireDefault(_withRouter);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 exports.default = _withRouter2.default; // Written in this round about way for babel-transform-imports
-},{"react-router/withRouter":433}],421:[function(require,module,exports){
+},{"react-router/withRouter":593}],581:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73081,7 +79220,7 @@ MemoryRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = MemoryRouter;
-},{"./Router":425,"history":211,"prop-types":239,"react":464,"warning":503}],422:[function(require,module,exports){
+},{"./Router":585,"history":371,"prop-types":399,"react":624,"warning":663}],582:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73172,7 +79311,7 @@ Prompt.contextTypes = {
   }).isRequired
 };
 exports.default = Prompt;
-},{"invariant":215,"prop-types":239,"react":464}],423:[function(require,module,exports){
+},{"invariant":375,"prop-types":399,"react":624}],583:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73304,7 +79443,7 @@ Redirect.contextTypes = {
   }).isRequired
 };
 exports.default = Redirect;
-},{"./generatePath":428,"history":211,"invariant":215,"prop-types":239,"react":464,"warning":503}],424:[function(require,module,exports){
+},{"./generatePath":588,"history":371,"invariant":375,"prop-types":399,"react":624,"warning":663}],584:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73462,7 +79601,7 @@ Route.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = Route;
-},{"./matchPath":429,"invariant":215,"prop-types":239,"react":464,"warning":503}],425:[function(require,module,exports){
+},{"./matchPath":589,"invariant":375,"prop-types":399,"react":624,"warning":663}],585:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73582,7 +79721,7 @@ Router.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = Router;
-},{"invariant":215,"prop-types":239,"react":464,"warning":503}],426:[function(require,module,exports){
+},{"invariant":375,"prop-types":399,"react":624,"warning":663}],586:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73752,7 +79891,7 @@ StaticRouter.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = StaticRouter;
-},{"./Router":425,"history":211,"invariant":215,"prop-types":239,"react":464,"warning":503}],427:[function(require,module,exports){
+},{"./Router":585,"history":371,"invariant":375,"prop-types":399,"react":624,"warning":663}],587:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73847,7 +79986,7 @@ Switch.propTypes = {
   location: _propTypes2.default.object
 };
 exports.default = Switch;
-},{"./matchPath":429,"invariant":215,"prop-types":239,"react":464,"warning":503}],428:[function(require,module,exports){
+},{"./matchPath":589,"invariant":375,"prop-types":399,"react":624,"warning":663}],588:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73893,7 +80032,7 @@ var generatePath = function generatePath() {
 };
 
 exports.default = generatePath;
-},{"path-to-regexp":432}],429:[function(require,module,exports){
+},{"path-to-regexp":592}],589:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -73974,7 +80113,7 @@ var matchPath = function matchPath(pathname) {
 };
 
 exports.default = matchPath;
-},{"path-to-regexp":432}],430:[function(require,module,exports){
+},{"path-to-regexp":592}],590:[function(require,module,exports){
 'use strict';
 
 /**
@@ -74044,12 +80183,12 @@ function hoistNonReactStatics(targetComponent, sourceComponent, blacklist) {
 
 module.exports = hoistNonReactStatics;
 
-},{}],431:[function(require,module,exports){
+},{}],591:[function(require,module,exports){
 module.exports = Array.isArray || function (arr) {
   return Object.prototype.toString.call(arr) == '[object Array]';
 };
 
-},{}],432:[function(require,module,exports){
+},{}],592:[function(require,module,exports){
 var isarray = require('isarray')
 
 /**
@@ -74477,7 +80616,7 @@ function pathToRegexp (path, keys, options) {
   return stringToRegexp(/** @type {string} */ (path), /** @type {!Array} */ (keys), options)
 }
 
-},{"isarray":431}],433:[function(require,module,exports){
+},{"isarray":591}],593:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -74531,7 +80670,7 @@ var withRouter = function withRouter(Component) {
 };
 
 exports.default = withRouter;
-},{"./Route":424,"hoist-non-react-statics":430,"prop-types":239,"react":464}],434:[function(require,module,exports){
+},{"./Route":584,"hoist-non-react-statics":590,"prop-types":399,"react":624}],594:[function(require,module,exports){
 (function (global){
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -92438,7 +98577,7 @@ module.exports = __webpack_amd_options__;
 /******/ ]);
 });
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"react":464}],435:[function(require,module,exports){
+},{"react":624}],595:[function(require,module,exports){
 (function ($) {
   $.extend($.summernote.lang, {
     'es-ES': {
@@ -92587,7 +98726,7 @@ module.exports = __webpack_amd_options__;
   });
 })(jQuery);
 
-},{}],436:[function(require,module,exports){
+},{}],596:[function(require,module,exports){
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
     define('ReactTagsInput', ['module', 'exports', 'react', 'prop-types'], factory);
@@ -93238,7 +99377,7 @@ module.exports = __webpack_amd_options__;
 });
 
 
-},{"prop-types":239,"react":464}],437:[function(require,module,exports){
+},{"prop-types":399,"react":624}],597:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, '__esModule', {
@@ -93281,7 +99420,7 @@ exports['default'] = function (input) {
 };
 
 module.exports = exports['default'];
-},{"object-assign":438}],438:[function(require,module,exports){
+},{"object-assign":598}],598:[function(require,module,exports){
 'use strict';
 var propIsEnumerable = Object.prototype.propertyIsEnumerable;
 
@@ -93322,11 +99461,11 @@ module.exports = Object.assign || function (target, source) {
 	return to;
 };
 
-},{}],439:[function(require,module,exports){
-arguments[4][277][0].apply(exports,arguments)
-},{"dup":277}],440:[function(require,module,exports){
-arguments[4][279][0].apply(exports,arguments)
-},{"./reactProdInvariant":462,"_process":234,"dup":279,"fbjs/lib/invariant":192}],441:[function(require,module,exports){
+},{}],599:[function(require,module,exports){
+arguments[4][437][0].apply(exports,arguments)
+},{"dup":437}],600:[function(require,module,exports){
+arguments[4][439][0].apply(exports,arguments)
+},{"./reactProdInvariant":622,"_process":394,"dup":439,"fbjs/lib/invariant":352}],601:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -93458,7 +99597,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = React;
 }).call(this,require('_process'))
-},{"./ReactBaseClasses":442,"./ReactChildren":443,"./ReactDOMFactories":446,"./ReactElement":447,"./ReactElementValidator":449,"./ReactPropTypes":452,"./ReactVersion":454,"./canDefineProperty":455,"./createClass":457,"./lowPriorityWarning":460,"./onlyChild":461,"_process":234,"object-assign":233}],442:[function(require,module,exports){
+},{"./ReactBaseClasses":602,"./ReactChildren":603,"./ReactDOMFactories":606,"./ReactElement":607,"./ReactElementValidator":609,"./ReactPropTypes":612,"./ReactVersion":614,"./canDefineProperty":615,"./createClass":617,"./lowPriorityWarning":620,"./onlyChild":621,"_process":394,"object-assign":393}],602:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -93601,7 +99740,7 @@ module.exports = {
   PureComponent: ReactPureComponent
 };
 }).call(this,require('_process'))
-},{"./ReactNoopUpdateQueue":450,"./canDefineProperty":455,"./lowPriorityWarning":460,"./reactProdInvariant":462,"_process":234,"fbjs/lib/emptyObject":185,"fbjs/lib/invariant":192,"object-assign":233}],443:[function(require,module,exports){
+},{"./ReactNoopUpdateQueue":610,"./canDefineProperty":615,"./lowPriorityWarning":620,"./reactProdInvariant":622,"_process":394,"fbjs/lib/emptyObject":345,"fbjs/lib/invariant":352,"object-assign":393}],603:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -93790,7 +99929,7 @@ var ReactChildren = {
 };
 
 module.exports = ReactChildren;
-},{"./PooledClass":440,"./ReactElement":447,"./traverseAllChildren":463,"fbjs/lib/emptyFunction":184}],444:[function(require,module,exports){
+},{"./PooledClass":600,"./ReactElement":607,"./traverseAllChildren":623,"fbjs/lib/emptyFunction":344}],604:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2016-present, Facebook, Inc.
@@ -94169,7 +100308,7 @@ var ReactComponentTreeHook = {
 
 module.exports = ReactComponentTreeHook;
 }).call(this,require('_process'))
-},{"./ReactCurrentOwner":445,"./reactProdInvariant":462,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199}],445:[function(require,module,exports){
+},{"./ReactCurrentOwner":605,"./reactProdInvariant":622,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359}],605:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -94196,7 +100335,7 @@ var ReactCurrentOwner = {
 };
 
 module.exports = ReactCurrentOwner;
-},{}],446:[function(require,module,exports){
+},{}],606:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -94365,7 +100504,7 @@ var ReactDOMFactories = {
 
 module.exports = ReactDOMFactories;
 }).call(this,require('_process'))
-},{"./ReactElement":447,"./ReactElementValidator":449,"_process":234}],447:[function(require,module,exports){
+},{"./ReactElement":607,"./ReactElementValidator":609,"_process":394}],607:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -94706,9 +100845,9 @@ ReactElement.isValidElement = function (object) {
 
 module.exports = ReactElement;
 }).call(this,require('_process'))
-},{"./ReactCurrentOwner":445,"./ReactElementSymbol":448,"./canDefineProperty":455,"_process":234,"fbjs/lib/warning":199,"object-assign":233}],448:[function(require,module,exports){
-arguments[4][306][0].apply(exports,arguments)
-},{"dup":306}],449:[function(require,module,exports){
+},{"./ReactCurrentOwner":605,"./ReactElementSymbol":608,"./canDefineProperty":615,"_process":394,"fbjs/lib/warning":359,"object-assign":393}],608:[function(require,module,exports){
+arguments[4][466][0].apply(exports,arguments)
+},{"dup":466}],609:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -94963,7 +101102,7 @@ var ReactElementValidator = {
 
 module.exports = ReactElementValidator;
 }).call(this,require('_process'))
-},{"./ReactComponentTreeHook":444,"./ReactCurrentOwner":445,"./ReactElement":447,"./canDefineProperty":455,"./checkReactTypeSpec":456,"./getIteratorFn":458,"./lowPriorityWarning":460,"_process":234,"fbjs/lib/warning":199}],450:[function(require,module,exports){
+},{"./ReactComponentTreeHook":604,"./ReactCurrentOwner":605,"./ReactElement":607,"./canDefineProperty":615,"./checkReactTypeSpec":616,"./getIteratorFn":618,"./lowPriorityWarning":620,"_process":394,"fbjs/lib/warning":359}],610:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2015-present, Facebook, Inc.
@@ -95058,9 +101197,9 @@ var ReactNoopUpdateQueue = {
 
 module.exports = ReactNoopUpdateQueue;
 }).call(this,require('_process'))
-},{"_process":234,"fbjs/lib/warning":199}],451:[function(require,module,exports){
-arguments[4][324][0].apply(exports,arguments)
-},{"_process":234,"dup":324}],452:[function(require,module,exports){
+},{"_process":394,"fbjs/lib/warning":359}],611:[function(require,module,exports){
+arguments[4][484][0].apply(exports,arguments)
+},{"_process":394,"dup":484}],612:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -95077,11 +101216,11 @@ var _require = require('./ReactElement'),
 var factory = require('prop-types/factory');
 
 module.exports = factory(isValidElement);
-},{"./ReactElement":447,"prop-types/factory":236}],453:[function(require,module,exports){
-arguments[4][325][0].apply(exports,arguments)
-},{"dup":325}],454:[function(require,module,exports){
-arguments[4][333][0].apply(exports,arguments)
-},{"dup":333}],455:[function(require,module,exports){
+},{"./ReactElement":607,"prop-types/factory":396}],613:[function(require,module,exports){
+arguments[4][485][0].apply(exports,arguments)
+},{"dup":485}],614:[function(require,module,exports){
+arguments[4][493][0].apply(exports,arguments)
+},{"dup":493}],615:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -95107,7 +101246,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = canDefineProperty;
 }).call(this,require('_process'))
-},{"_process":234}],456:[function(require,module,exports){
+},{"_process":394}],616:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -95194,7 +101333,7 @@ function checkReactTypeSpec(typeSpecs, values, location, componentName, element,
 
 module.exports = checkReactTypeSpec;
 }).call(this,require('_process'))
-},{"./ReactComponentTreeHook":444,"./ReactPropTypeLocationNames":451,"./ReactPropTypesSecret":453,"./reactProdInvariant":462,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199}],457:[function(require,module,exports){
+},{"./ReactComponentTreeHook":604,"./ReactPropTypeLocationNames":611,"./ReactPropTypesSecret":613,"./reactProdInvariant":622,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359}],617:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -95215,9 +101354,9 @@ var ReactNoopUpdateQueue = require('./ReactNoopUpdateQueue');
 var factory = require('create-react-class/factory');
 
 module.exports = factory(Component, isValidElement, ReactNoopUpdateQueue);
-},{"./ReactBaseClasses":442,"./ReactElement":447,"./ReactNoopUpdateQueue":450,"create-react-class/factory":175}],458:[function(require,module,exports){
-arguments[4][366][0].apply(exports,arguments)
-},{"dup":366}],459:[function(require,module,exports){
+},{"./ReactBaseClasses":602,"./ReactElement":607,"./ReactNoopUpdateQueue":610,"create-react-class/factory":175}],618:[function(require,module,exports){
+arguments[4][526][0].apply(exports,arguments)
+},{"dup":526}],619:[function(require,module,exports){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
  *
@@ -95236,7 +101375,7 @@ function getNextDebugID() {
 }
 
 module.exports = getNextDebugID;
-},{}],460:[function(require,module,exports){
+},{}],620:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -95301,7 +101440,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = lowPriorityWarning;
 }).call(this,require('_process'))
-},{"_process":234}],461:[function(require,module,exports){
+},{"_process":394}],621:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -95339,9 +101478,9 @@ function onlyChild(children) {
 
 module.exports = onlyChild;
 }).call(this,require('_process'))
-},{"./ReactElement":447,"./reactProdInvariant":462,"_process":234,"fbjs/lib/invariant":192}],462:[function(require,module,exports){
-arguments[4][375][0].apply(exports,arguments)
-},{"dup":375}],463:[function(require,module,exports){
+},{"./ReactElement":607,"./reactProdInvariant":622,"_process":394,"fbjs/lib/invariant":352}],622:[function(require,module,exports){
+arguments[4][535][0].apply(exports,arguments)
+},{"dup":535}],623:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2013-present, Facebook, Inc.
@@ -95517,12 +101656,12 @@ function traverseAllChildren(children, callback, traverseContext) {
 
 module.exports = traverseAllChildren;
 }).call(this,require('_process'))
-},{"./KeyEscapeUtils":439,"./ReactCurrentOwner":445,"./ReactElementSymbol":448,"./getIteratorFn":458,"./reactProdInvariant":462,"_process":234,"fbjs/lib/invariant":192,"fbjs/lib/warning":199}],464:[function(require,module,exports){
+},{"./KeyEscapeUtils":599,"./ReactCurrentOwner":605,"./ReactElementSymbol":608,"./getIteratorFn":618,"./reactProdInvariant":622,"_process":394,"fbjs/lib/invariant":352,"fbjs/lib/warning":359}],624:[function(require,module,exports){
 'use strict';
 
 module.exports = require('./lib/React');
 
-},{"./lib/React":441}],465:[function(require,module,exports){
+},{"./lib/React":601}],625:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95586,7 +101725,7 @@ function concatenateReducers(reducers) {
     return hasChanged ? finalNextState : state;
   };
 }
-},{"object-assign":233}],466:[function(require,module,exports){
+},{"object-assign":393}],626:[function(require,module,exports){
 (function (process){
 "use strict";
 
@@ -95612,7 +101751,7 @@ exports.devToolsEnhancer = (
 );
 
 }).call(this,require('_process'))
-},{"_process":234,"redux":478}],467:[function(require,module,exports){
+},{"_process":394,"redux":638}],627:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95709,7 +101848,7 @@ var createDynamicReducer = function createDynamicReducer(reducers) {
 };
 
 exports.default = createDynamicReducer;
-},{"./filteredReducer":469,"redux":478,"redux-concatenate-reducers":465}],468:[function(require,module,exports){
+},{"./filteredReducer":629,"redux":638,"redux-concatenate-reducers":625}],628:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95782,7 +101921,7 @@ var createStore = function createStore(reducer) {
 };
 
 exports.default = createStore;
-},{"./createDynamicReducer":467,"./filteredReducer":469,"./flattenReducers":470,"redux":478,"redux-concatenate-reducers":465}],469:[function(require,module,exports){
+},{"./createDynamicReducer":627,"./filteredReducer":629,"./flattenReducers":630,"redux":638,"redux-concatenate-reducers":625}],629:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95834,7 +101973,7 @@ var filteredReducer = function filteredReducer(reducer) {
 };
 
 exports.default = filteredReducer;
-},{"lodash.isplainobject":218}],470:[function(require,module,exports){
+},{"lodash.isplainobject":378}],630:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95864,7 +102003,7 @@ var flattenReducers = function flattenReducers(reducers, parentKey) {
 };
 
 exports.default = flattenReducers;
-},{}],471:[function(require,module,exports){
+},{}],631:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95881,7 +102020,7 @@ Object.defineProperty(exports, 'createStore', {
 });
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-},{"./createStore":468}],472:[function(require,module,exports){
+},{"./createStore":628}],632:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -95905,7 +102044,7 @@ var thunk = createThunkMiddleware();
 thunk.withExtraArgument = createThunkMiddleware;
 
 exports['default'] = thunk;
-},{}],473:[function(require,module,exports){
+},{}],633:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -95964,7 +102103,7 @@ function applyMiddleware() {
     };
   };
 }
-},{"./compose":476}],474:[function(require,module,exports){
+},{"./compose":636}],634:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -96016,7 +102155,7 @@ function bindActionCreators(actionCreators, dispatch) {
   }
   return boundActionCreators;
 }
-},{}],475:[function(require,module,exports){
+},{}],635:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -96162,7 +102301,7 @@ function combineReducers(reducers) {
   };
 }
 }).call(this,require('_process'))
-},{"./createStore":477,"./utils/warning":479,"_process":234,"lodash/isPlainObject":228}],476:[function(require,module,exports){
+},{"./createStore":637,"./utils/warning":639,"_process":394,"lodash/isPlainObject":388}],636:[function(require,module,exports){
 "use strict";
 
 exports.__esModule = true;
@@ -96199,7 +102338,7 @@ function compose() {
     };
   });
 }
-},{}],477:[function(require,module,exports){
+},{}],637:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -96461,7 +102600,7 @@ var ActionTypes = exports.ActionTypes = {
     replaceReducer: replaceReducer
   }, _ref2[_symbolObservable2['default']] = observable, _ref2;
 }
-},{"lodash/isPlainObject":228,"symbol-observable":490}],478:[function(require,module,exports){
+},{"lodash/isPlainObject":388,"symbol-observable":650}],638:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -96510,7 +102649,7 @@ exports.bindActionCreators = _bindActionCreators2['default'];
 exports.applyMiddleware = _applyMiddleware2['default'];
 exports.compose = _compose2['default'];
 }).call(this,require('_process'))
-},{"./applyMiddleware":473,"./bindActionCreators":474,"./combineReducers":475,"./compose":476,"./createStore":477,"./utils/warning":479,"_process":234}],479:[function(require,module,exports){
+},{"./applyMiddleware":633,"./bindActionCreators":634,"./combineReducers":635,"./compose":636,"./createStore":637,"./utils/warning":639,"_process":394}],639:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -96536,7 +102675,7 @@ function warning(message) {
   } catch (e) {}
   /* eslint-enable no-empty */
 }
-},{}],480:[function(require,module,exports){
+},{}],640:[function(require,module,exports){
 'use strict';
 
 function isAbsolute(pathname) {
@@ -96615,10 +102754,10 @@ function resolvePathname(to, from) {
 
 module.exports = resolvePathname;
 
-},{}],481:[function(require,module,exports){
+},{}],641:[function(require,module,exports){
 "use strict";function isAbsolute(e){return"/"===e.charAt(0)}function spliceOne(e,t){for(var s=t,n=s+1,i=e.length;n<i;s+=1,n+=1)e[s]=e[n];e.pop()}function resolvePathname(e,t){void 0===t&&(t="");var s,n=e&&e.split("/")||[],i=t&&t.split("/")||[],l=e&&isAbsolute(e),r=t&&isAbsolute(t),o=l||r;if(e&&isAbsolute(e)?i=n:n.length&&(i.pop(),i=i.concat(n)),!i.length)return"/";if(i.length){var u=i[i.length-1];s="."===u||".."===u||""===u}else s=!1;for(var a=0,c=i.length;0<=c;c--){var f=i[c];"."===f?spliceOne(i,c):".."===f?(spliceOne(i,c),a++):a&&(spliceOne(i,c),a--)}if(!o)for(;a--;a)i.unshift("..");!o||""===i[0]||i[0]&&isAbsolute(i[0])||i.unshift("");var h=i.join("/");return s&&"/"!==h.substr(-1)&&(h+="/"),h}module.exports=resolvePathname;
 
-},{}],482:[function(require,module,exports){
+},{}],642:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -96629,7 +102768,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 }).call(this,require('_process'))
-},{"./cjs/resolve-pathname.js":480,"./cjs/resolve-pathname.min.js":481,"_process":234}],483:[function(require,module,exports){
+},{"./cjs/resolve-pathname.js":640,"./cjs/resolve-pathname.min.js":641,"_process":394}],643:[function(require,module,exports){
 "use strict";
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
@@ -96741,11 +102880,11 @@ module.exports = function (_ref) {
   };
 };
 
-},{}],484:[function(require,module,exports){
+},{}],644:[function(require,module,exports){
 /*! Select2 4.0.10 | https://github.com/select2/select2/blob/master/LICENSE.md */
 
 !function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var e=jQuery.fn.select2.amd;e.define("select2/i18n/es",[],function(){return{errorLoading:function(){return"No se pudieron cargar los resultados"},inputTooLong:function(e){var n=e.input.length-e.maximum,r="Por favor, elimine "+n+" car";return r+=1==n?"ácter":"acteres"},inputTooShort:function(e){var n=e.minimum-e.input.length,r="Por favor, introduzca "+n+" car";return r+=1==n?"ácter":"acteres"},loadingMore:function(){return"Cargando más resultados…"},maximumSelected:function(e){var n="Sólo puede seleccionar "+e.maximum+" elemento";return 1!=e.maximum&&(n+="s"),n},noResults:function(){return"No se encontraron resultados"},searching:function(){return"Buscando…"},removeAllItems:function(){return"Eliminar todos los elementos"}}}),e.define,e.require}();
-},{}],485:[function(require,module,exports){
+},{}],645:[function(require,module,exports){
 (function (global){
 /*!
  * Select2 4.0.10
@@ -102786,7 +108925,7 @@ S2.define('jquery.select2',[
 }));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],486:[function(require,module,exports){
+},{}],646:[function(require,module,exports){
 'use strict';
 
 function shallowEqualArrays(arrA, arrB) {
@@ -102815,7 +108954,7 @@ function shallowEqualArrays(arrA, arrB) {
 
 module.exports = shallowEqualArrays;
 
-},{}],487:[function(require,module,exports){
+},{}],647:[function(require,module,exports){
 // Snap.svg 0.5.0
 //
 // Copyright (c) 2013 – 2017 Adobe Systems Incorporated. All rights reserved.
@@ -111446,7 +117585,7 @@ Snap.plugin(function (Snap, Element, Paper, glob) {
 
 return Snap;
 }));
-},{"eve":176}],488:[function(require,module,exports){
+},{"eve":336}],648:[function(require,module,exports){
 (function (global){
 /* https://github.com/DiemenDesign/summernote-cleaner */
 (function (factory) {
@@ -111628,7 +117767,7 @@ return Snap;
 }));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],489:[function(require,module,exports){
+},{}],649:[function(require,module,exports){
 /**
  * Super simple wysiwyg editor v0.8.12
  * https://summernote.org
@@ -119941,7 +126080,7 @@ return Snap;
 }));
 
 
-},{}],490:[function(require,module,exports){
+},{}],650:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -119973,7 +126112,7 @@ if (typeof self !== 'undefined') {
 var result = (0, _ponyfill2['default'])(root);
 exports['default'] = result;
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./ponyfill.js":491}],491:[function(require,module,exports){
+},{"./ponyfill.js":651}],651:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -119997,7 +126136,7 @@ function symbolObservablePonyfill(root) {
 
 	return result;
 };
-},{}],492:[function(require,module,exports){
+},{}],652:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -120018,7 +126157,7 @@ function invariant(condition, message) {
 module.exports = invariant;
 
 }).call(this,require('_process'))
-},{"_process":234}],493:[function(require,module,exports){
+},{"_process":394}],653:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -120044,7 +126183,7 @@ function warning(condition, message) {
 module.exports = warning;
 
 }).call(this,require('_process'))
-},{"_process":234}],494:[function(require,module,exports){
+},{"_process":394}],654:[function(require,module,exports){
 (function (global){
 //     Underscore.js 1.9.1
 //     http://underscorejs.org
@@ -121740,7 +127879,7 @@ module.exports = warning;
 }());
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],495:[function(require,module,exports){
+},{}],655:[function(require,module,exports){
 var v1 = require('./v1');
 var v4 = require('./v4');
 
@@ -121750,7 +127889,7 @@ uuid.v4 = v4;
 
 module.exports = uuid;
 
-},{"./v1":498,"./v4":499}],496:[function(require,module,exports){
+},{"./v1":658,"./v4":659}],656:[function(require,module,exports){
 /**
  * Convert array of 16 byte values to UUID string format of the form:
  * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
@@ -121776,7 +127915,7 @@ function bytesToUuid(buf, offset) {
 
 module.exports = bytesToUuid;
 
-},{}],497:[function(require,module,exports){
+},{}],657:[function(require,module,exports){
 // Unique ID creation requires a high quality random # generator.  In the
 // browser this is a little complicated due to unknown quality of Math.random()
 // and inconsistent support for the `crypto` API.  We do the best we can via
@@ -121812,7 +127951,7 @@ if (getRandomValues) {
   };
 }
 
-},{}],498:[function(require,module,exports){
+},{}],658:[function(require,module,exports){
 var rng = require('./lib/rng');
 var bytesToUuid = require('./lib/bytesToUuid');
 
@@ -121923,7 +128062,7 @@ function v1(options, buf, offset) {
 
 module.exports = v1;
 
-},{"./lib/bytesToUuid":496,"./lib/rng":497}],499:[function(require,module,exports){
+},{"./lib/bytesToUuid":656,"./lib/rng":657}],659:[function(require,module,exports){
 var rng = require('./lib/rng');
 var bytesToUuid = require('./lib/bytesToUuid');
 
@@ -121954,7 +128093,7 @@ function v4(options, buf, offset) {
 
 module.exports = v4;
 
-},{"./lib/bytesToUuid":496,"./lib/rng":497}],500:[function(require,module,exports){
+},{"./lib/bytesToUuid":656,"./lib/rng":657}],660:[function(require,module,exports){
 'use strict';
 
 function valueOf(obj) {
@@ -121994,10 +128133,10 @@ function valueEqual(a, b) {
 
 module.exports = valueEqual;
 
-},{}],501:[function(require,module,exports){
+},{}],661:[function(require,module,exports){
 "use strict";function valueOf(e){return e.valueOf?e.valueOf():Object.prototype.valueOf.call(e)}function valueEqual(u,r){if(u===r)return!0;if(null==u||null==r)return!1;if(Array.isArray(u))return Array.isArray(r)&&u.length===r.length&&u.every(function(e,u){return valueEqual(e,r[u])});if("object"!=typeof u&&"object"!=typeof r)return!1;var e=valueOf(u),t=valueOf(r);return e!==u||t!==r?valueEqual(e,t):Object.keys(Object.assign({},u,r)).every(function(e){return valueEqual(u[e],r[e])})}module.exports=valueEqual;
 
-},{}],502:[function(require,module,exports){
+},{}],662:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -122008,7 +128147,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 }).call(this,require('_process'))
-},{"./cjs/value-equal.js":500,"./cjs/value-equal.min.js":501,"_process":234}],503:[function(require,module,exports){
+},{"./cjs/value-equal.js":660,"./cjs/value-equal.min.js":661,"_process":394}],663:[function(require,module,exports){
 (function (process){
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -122074,7 +128213,7 @@ if (__DEV__) {
 module.exports = warning;
 
 }).call(this,require('_process'))
-},{"_process":234}],504:[function(require,module,exports){
+},{"_process":394}],664:[function(require,module,exports){
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
   typeof define === 'function' && define.amd ? define(['exports'], factory) :
@@ -122607,7 +128746,7 @@ module.exports = warning;
 
 })));
 
-},{}],505:[function(require,module,exports){
+},{}],665:[function(require,module,exports){
 (function (factory) {
 
     if ( typeof define === 'function' && define.amd ) {
@@ -122966,7 +129105,7 @@ var FormatOptions = [
 
 }));
 
-},{}],506:[function(require,module,exports){
+},{}],666:[function(require,module,exports){
 module.exports={
     "NODE_ENV": "development",
     "TEST": false,
@@ -123035,7 +129174,7 @@ module.exports={
         }
     ]
 }
-},{}],507:[function(require,module,exports){
+},{}],667:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -123050,7 +129189,7 @@ for (var k in _config2.default) {
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))
-},{"./config.json":506,"_process":234}],508:[function(require,module,exports){
+},{"./config.json":666,"_process":394}],668:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123325,7 +129464,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 })(undefined && undefined.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), undefined || global, undefined && undefined.document || global.document);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],509:[function(require,module,exports){
+},{}],669:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -123393,7 +129532,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":507,"./helpers/redux-utils":597,"./init-app":599,"./routers/reactroutes":610,"./stores/store":626,"_process":234,"react":464,"react-dom":255,"react-redux":396,"react-router-config":403,"react-router-dom":418}],510:[function(require,module,exports){
+},{"../config":667,"./helpers/redux-utils":758,"./init-app":760,"./routers/reactroutes":771,"./stores/store":787,"_process":394,"react":624,"react-dom":415,"react-redux":556,"react-router-config":563,"react-router-dom":578}],670:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123580,7 +129719,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":596,"../helpers/states":598,"prop-types":239,"react":464}],511:[function(require,module,exports){
+},{"../helpers/misc":757,"../helpers/states":759,"prop-types":399,"react":624}],671:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123801,7 +129940,7 @@ var styles = {
 exports.default = AlertBox;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../stores/error-message":616,"lodash":229,"prop-types":239,"react":464}],512:[function(require,module,exports){
+},{"../stores/error-message":777,"lodash":389,"prop-types":399,"react":624}],672:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123816,38 +129955,47 @@ var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
+var _dateFns = require('date-fns');
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// resources/assets/js/components/chat/chatsession.js
 var ChatSession = function ChatSession(props) {
   var messages = props.messages;
 
-  return messages.map(function (message) {
-    return _react2.default.createElement(
-      'li',
-      { className: 'message', key: message.id },
-      _react2.default.createElement(
-        'div',
-        null,
+
+  return _react2.default.createElement(
+    'ul',
+    { className: 'chat-messages' },
+    messages.map(function (message) {
+      var time = (0, _dateFns.format)(new Date('' + message.updatedAt), 'HH:mm');
+      return _react2.default.createElement(
+        'li',
+        { className: 'message', key: message.id },
         _react2.default.createElement(
-          'span',
-          { className: 'user-id' },
-          message.senderId
+          'div',
+          null,
+          _react2.default.createElement(
+            'span',
+            { className: 'user-id' },
+            message.senderId,
+            ' '
+          ),
+          _react2.default.createElement(
+            'span',
+            null,
+            message.text
+          )
         ),
         _react2.default.createElement(
           'span',
-          null,
-          message.text
+          { className: 'message-time' },
+          time
         )
-      ),
-      _react2.default.createElement(
-        'span',
-        { className: 'message-time' },
-        message.updatedAt
-      )
-    );
-  });
-};
+      );
+    })
+  );
+}; // resources/assets/js/components/chat/chatsession.js
+
 
 ChatSession.propTypes = {
   messages: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
@@ -123855,7 +130003,7 @@ ChatSession.propTypes = {
 
 exports.default = ChatSession;
 
-},{"prop-types":239,"react":464}],513:[function(require,module,exports){
+},{"date-fns":245,"prop-types":399,"react":624}],673:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123868,6 +130016,8 @@ var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
 
+var _reactRedux = require('react-redux');
+
 var _roomlist = require('./roomlist');
 
 var _roomlist2 = _interopRequireDefault(_roomlist);
@@ -123875,6 +130025,10 @@ var _roomlist2 = _interopRequireDefault(_roomlist);
 var _chatsession = require('./chatsession');
 
 var _chatsession2 = _interopRequireDefault(_chatsession);
+
+var _roomusers = require('./roomusers');
+
+var _roomusers2 = _interopRequireDefault(_roomusers);
 
 var _chat = require('../../helpers/chat');
 
@@ -123912,18 +130066,20 @@ var Messaging = function (_Component) {
     _this.connectToChatkit = _chat.connectToChatkit.bind(_this);
     _this.connectToRoom = _chat.connectToRoom.bind(_this);
     _this.sendMessage = _chat.sendMessage.bind(_this);
-
-    // Call connectToChatkit
-    _this.connectToChatkit();
+    _this.sendDM = _chat.sendDM.bind(_this);
     return _this;
   }
 
   _createClass(Messaging, [{
+    key: 'componentDidMount',
+    value: function componentDidMount() {
+      // Call connectToChatkit
+      this.connectToChatkit();
+    }
+  }, {
     key: 'render',
     value: function render() {
       var _state = this.state,
-          userId = _state.userId,
-          showLogin = _state.showLogin,
           rooms = _state.rooms,
           currentRoom = _state.currentRoom,
           currentUser = _state.currentUser,
@@ -123933,12 +130089,14 @@ var Messaging = function (_Component) {
           roomName = _state.roomName;
 
 
+      console.log(this.props.state);
+
       return _react2.default.createElement(
         'div',
         { className: 'App' },
         _react2.default.createElement(
           'div',
-          { className: 'mobile-12 tablet-5 large-4 xlarge-3 columns' },
+          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
           _react2.default.createElement(
             'aside',
             { className: 'sidebar left-sidebar' },
@@ -123965,40 +130123,52 @@ var Messaging = function (_Component) {
           )
         ),
         _react2.default.createElement(
-          'section',
-          { className: 'chat-screen' },
+          'div',
+          { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns' },
           _react2.default.createElement(
-            'header',
-            { className: 'chat-header' },
-            currentRoom ? _react2.default.createElement(
-              'h3',
-              null,
-              roomName
-            ) : null
-          ),
-          _react2.default.createElement(
-            'ul',
-            { className: 'chat-messages' },
-            _react2.default.createElement(_chatsession2.default, { messages: messages })
-          ),
-          _react2.default.createElement(
-            'footer',
-            { className: 'chat-footer' },
+            'section',
+            { className: 'chat-screen' },
             _react2.default.createElement(
-              'form',
-              { onSubmit: this.sendMessage, className: 'message-form' },
-              _react2.default.createElement('input', {
-                type: 'text',
-                value: newMessage,
-                name: 'newMessage',
-                className: 'message-input',
-                placeholder: 'Type your message and hit ENTER to send',
-                onChange: this.handleInput
-              })
+              'header',
+              { className: 'chat-header' },
+              currentRoom ? _react2.default.createElement(
+                'h3',
+                null,
+                roomName
+              ) : null
+            ),
+            _react2.default.createElement(_chatsession2.default, { messages: messages }),
+            _react2.default.createElement(
+              'footer',
+              { className: 'chat-footer' },
+              _react2.default.createElement(
+                'form',
+                { onSubmit: this.sendMessage, className: 'message-form' },
+                _react2.default.createElement('input', {
+                  type: 'text',
+                  value: newMessage,
+                  name: 'newMessage',
+                  className: 'message-input',
+                  placeholder: 'Type your message and hit ENTER to send',
+                  onChange: this.handleInput
+                })
+              )
             )
           )
         ),
-        _react2.default.createElement('aside', { className: 'sidebar right-sidebar' })
+        _react2.default.createElement(
+          'div',
+          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
+          _react2.default.createElement(
+            'aside',
+            { className: 'sidebar right-sidebar' },
+            currentRoom ? _react2.default.createElement(_roomusers2.default, {
+              currentUser: currentUser,
+              sendDM: this.sendDM,
+              roomUsers: roomUsers
+            }) : null
+          )
+        )
       );
     }
   }]);
@@ -124006,9 +130176,15 @@ var Messaging = function (_Component) {
   return Messaging;
 }(_react.Component);
 
-exports.default = Messaging;
+var mapStateToProps = function mapStateToProps(state) {
+  return {
+    user: state.session.user
+  };
+};
 
-},{"../../helpers/chat":592,"./chatsession":512,"./roomlist":514,"react":464}],514:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps)(Messaging);
+
+},{"../../helpers/chat":753,"./chatsession":672,"./roomlist":674,"./roomusers":675,"react":624,"react-redux":556}],674:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -124085,7 +130261,80 @@ RoomList.propTypes = {
 
 exports.default = RoomList;
 
-},{"prop-types":239,"react":464}],515:[function(require,module,exports){
+},{"prop-types":399,"react":624}],675:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// resources/assets/js/components/chat/roomusers.js
+var RoomUsers = function RoomUsers(props) {
+  var roomUsers = props.roomUsers,
+      sendDM = props.sendDM,
+      currentUser = props.currentUser;
+
+
+  var users = roomUsers.map(function (user) {
+    return _react2.default.createElement(
+      'li',
+      { className: 'room-member', key: user.id },
+      _react2.default.createElement(
+        'div',
+        null,
+        _react2.default.createElement('span', { className: 'presence ' + user.presence.state }),
+        _react2.default.createElement(
+          'span',
+          null,
+          user.name
+        )
+      ),
+      currentUser.id !== user.id ?
+      // add onClick to button
+      _react2.default.createElement(
+        'button',
+        {
+          onClick: function onClick() {
+            return sendDM(user.id);
+          },
+          title: 'Send ' + user.name + ' a direct message',
+          className: 'send-dm'
+        },
+        '+'
+      ) : null
+    );
+  });
+
+  return _react2.default.createElement(
+    'div',
+    { className: 'room-users' },
+    _react2.default.createElement(
+      'ul',
+      null,
+      users
+    )
+  );
+};
+
+RoomUsers.propTypes = {
+  roomUsers: _propTypes2.default.array.isRequired,
+  sendDM: _propTypes2.default.func.isRequired,
+  currentUser: _propTypes2.default.object.isRequired
+};
+
+exports.default = RoomUsers;
+
+},{"prop-types":399,"react":624}],676:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124186,7 +130435,7 @@ ConfirmWindow.defaultProps = {
 exports.default = ConfirmWindow;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../init-app":599,"./containers/base-modal":517,"prop-types":239,"react":464}],516:[function(require,module,exports){
+},{"../init-app":760,"./containers/base-modal":678,"prop-types":399,"react":624}],677:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124532,7 +130781,7 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute.js":595,"../../helpers/misc.js":596,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":90,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":91,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":92,"prop-types":239,"react":464,"react-summernote":434,"react-summernote/lang/summernote-es-ES.js":435,"summernote-cleaner/summernote-cleaner.js":488,"summernote/dist/summernote.js":489}],517:[function(require,module,exports){
+},{"../../helpers/laroute.js":756,"../../helpers/misc.js":757,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":90,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":91,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":92,"prop-types":399,"react":624,"react-summernote":594,"react-summernote/lang/summernote-es-ES.js":595,"summernote-cleaner/summernote-cleaner.js":648,"summernote/dist/summernote.js":649}],678:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124718,7 +130967,7 @@ BaseModal.defaultProps = {
 exports.default = BaseModal;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../init-app":599,"prop-types":239,"react":464}],518:[function(require,module,exports){
+},{"../../init-app":760,"prop-types":399,"react":624}],679:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125009,7 +131258,7 @@ FilterData.defaultProps = {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _filterData2.default)(FilterData));
 
-},{"../../helpers/misc":596,"../decorators/filterData":526,"./form":520,"prop-types":239,"qs":242,"react":464,"react-router-dom":418}],519:[function(require,module,exports){
+},{"../../helpers/misc":757,"../decorators/filterData":687,"./form":681,"prop-types":399,"qs":402,"react":624,"react-router-dom":578}],680:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125352,7 +131601,7 @@ var mapStateToProps = function mapStateToProps(state, ownProps) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(FormPublish));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../init-app":599,"../spinner-loader":563,"../top-form-publish":573,"./form":520,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418}],520:[function(require,module,exports){
+},{"../../init-app":760,"../spinner-loader":724,"../top-form-publish":734,"./form":681,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578}],681:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125578,7 +131827,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":596,"../../stores/form":618,"prop-types":239,"react":464}],521:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../stores/form":779,"prop-types":399,"react":624}],682:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125646,7 +131895,7 @@ ItemCheckLink.propTypes = {
 
 exports.default = ItemCheckLink;
 
-},{"prop-types":239,"react":464,"react-router-dom":418}],522:[function(require,module,exports){
+},{"prop-types":399,"react":624,"react-router-dom":578}],683:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125755,7 +132004,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"lodash":229,"prop-types":239,"react":464,"react-router-dom":418}],523:[function(require,module,exports){
+},{"lodash":389,"prop-types":399,"react":624,"react-router-dom":578}],684:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126093,7 +132342,7 @@ TagsAutosuggest.defaultProps = {
 
 exports.default = TagsAutosuggest;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"axios":54,"prop-types":239,"react":464,"react-autosuggest":247,"react-tagsinput":436}],524:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"axios":54,"prop-types":399,"react":624,"react-autosuggest":407,"react-tagsinput":596}],685:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126237,7 +132486,7 @@ function controlListState(WrapperList) {
     return WrapList;
 }
 
-},{"immutable":214,"lodash":229,"prop-types":239,"react":464}],525:[function(require,module,exports){
+},{"immutable":374,"lodash":389,"prop-types":399,"react":624}],686:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126355,7 +132604,7 @@ function controlStateFilter(WrapperList) {
     return WrapList;
 }
 
-},{"immutable":214,"prop-types":239,"react":464}],526:[function(require,module,exports){
+},{"immutable":374,"prop-types":399,"react":624}],687:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126378,7 +132627,7 @@ function filterData(Component) {
     });
 }
 
-},{"./selectors":529,"@orange-marmalade/paginate-this":39}],527:[function(require,module,exports){
+},{"./selectors":690,"@orange-marmalade/paginate-this":39}],688:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126401,7 +132650,7 @@ function lazyDrive(Component) {
     });
 }
 
-},{"./selectors":529,"@orange-marmalade/paginate-this":39}],528:[function(require,module,exports){
+},{"./selectors":690,"@orange-marmalade/paginate-this":39}],689:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126443,7 +132692,7 @@ var renderPreloadItems = function renderPreloadItems(count) {
 // resources/assets/js/components/decorators/renderPreloadItems.js
 exports.default = renderPreloadItems;
 
-},{"../../helpers/states":598,"../../init-app":599,"../preload":561,"lodash":229,"react":464}],529:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../preload":722,"lodash":389,"react":624}],690:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126502,7 +132751,7 @@ function select(paginator) {
     };
 } // resources/assets/js/components/decorators/selectors.js
 
-},{"@orange-marmalade/paginate-this/dist/pageInfoTranslator":51}],530:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this/dist/pageInfoTranslator":51}],691:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126528,7 +132777,7 @@ function tabulateByState(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateByState.js
 
-},{"./controlStateFilter":525,"./selectors":529,"@orange-marmalade/paginate-this":39}],531:[function(require,module,exports){
+},{"./controlStateFilter":686,"./selectors":690,"@orange-marmalade/paginate-this":39}],692:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126554,7 +132803,7 @@ function tabulateList(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateList.js
 
-},{"./controlListState":524,"./selectors":529,"@orange-marmalade/paginate-this":39}],532:[function(require,module,exports){
+},{"./controlListState":685,"./selectors":690,"@orange-marmalade/paginate-this":39}],693:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126712,7 +132961,7 @@ DiscussionCommentItem.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(DiscussionCommentItem);
 
-},{"../../helpers/misc":596,"../../helpers/redux-utils":597,"../../helpers/states":598,"../../stores/like":621,"../like/like":551,"@orange-marmalade/paginate-this":39,"moment":231,"prop-types":239,"react":464}],533:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../helpers/redux-utils":758,"../../helpers/states":759,"../../stores/like":782,"../like/like":712,"@orange-marmalade/paginate-this":39,"moment":391,"prop-types":399,"react":624}],694:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126879,7 +133128,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionCommentList));
 
-},{"../../helpers/states":598,"../../init-app":599,"../../stores/paginator":623,"../decorators/tabulateList":531,"../load-more-bound":555,"../no-results":556,"../preload":561,"./discussion-comment-item":532,"./form/editor-publish-comment":536,"lodash":229,"prop-types":239,"react":464,"react-redux":396,"redux":478}],534:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../../stores/paginator":784,"../decorators/tabulateList":692,"../load-more-bound":716,"../no-results":717,"../preload":722,"./discussion-comment-item":693,"./form/editor-publish-comment":697,"lodash":389,"prop-types":399,"react":624,"react-redux":556,"redux":638}],695:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127192,7 +133441,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(_paginateThis.decorators.withRecordProps(DiscussionItem));
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/redux-utils":597,"../../helpers/states":598,"../../init-app":599,"../../stores/discussion":615,"../../stores/discussion-comment":614,"../../stores/like":621,"../confirm-window":515,"../like/like":551,"../spinner-loader":563,"./discussion-comment-list":533,"@orange-marmalade/paginate-this":39,"moment":231,"prop-types":239,"react":464,"react-redux":396,"redux":478}],535:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/redux-utils":758,"../../helpers/states":759,"../../init-app":760,"../../stores/discussion":776,"../../stores/discussion-comment":775,"../../stores/like":782,"../confirm-window":676,"../like/like":712,"../spinner-loader":724,"./discussion-comment-list":694,"@orange-marmalade/paginate-this":39,"moment":391,"prop-types":399,"react":624,"react-redux":556,"redux":638}],696:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127342,7 +133591,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionList));
 
-},{"../../helpers/states":598,"../../init-app":599,"../../stores/paginator":623,"../decorators/tabulateList":531,"../load-more-bound":555,"../no-results":556,"../preload":561,"./discussion-item":534,"./form/editor-publish-comment":536,"lodash":229,"prop-types":239,"react":464,"react-redux":396,"redux":478}],536:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../../stores/paginator":784,"../decorators/tabulateList":692,"../load-more-bound":716,"../no-results":717,"../preload":722,"./discussion-item":695,"./form/editor-publish-comment":697,"lodash":389,"prop-types":399,"react":624,"react-redux":556,"redux":638}],697:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127587,7 +133836,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _lazyDrive2.default)(EditorPublishComment));
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/states":598,"../../../init-app":599,"../../../stores/paginator":623,"../../containers/form":520,"../../decorators/lazyDrive":527,"prop-types":239,"react":464,"react-redux":396,"redux":478}],537:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/states":759,"../../../init-app":760,"../../../stores/paginator":784,"../../containers/form":681,"../../decorators/lazyDrive":688,"prop-types":399,"react":624,"react-redux":556,"redux":638}],698:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127678,7 +133927,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ButtonPublishForum);
 
-},{"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418}],538:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578}],699:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127939,7 +134188,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/redux-utils":597,"../../../helpers/states":598,"../../../stores/forum":619,"../../containers/form-publish":519,"../../containers/tags-autosuggest":523,"../../simple-editor":562,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"redux":478}],539:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/redux-utils":758,"../../../helpers/states":759,"../../../stores/forum":780,"../../containers/form-publish":680,"../../containers/tags-autosuggest":684,"../../simple-editor":723,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"redux":638}],700:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128044,7 +134293,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ForumCategoriesBrowse);
 
-},{"../../init-app":599,"../../stores/forum":619,"../no-results":556,"./forum-themes-list":543,"react":464,"react-redux":396}],540:[function(require,module,exports){
+},{"../../init-app":760,"../../stores/forum":780,"../no-results":717,"./forum-themes-list":704,"react":624,"react-redux":556}],701:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128349,7 +134598,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.withRecordProps(ForumItemActions)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/redux-utils":597,"../../helpers/states":598,"../../init-app":599,"../../stores/forum":619,"../confirm-window":515,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418,"redux":478}],541:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/redux-utils":758,"../../helpers/states":759,"../../init-app":760,"../../stores/forum":780,"../confirm-window":676,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578,"redux":638}],702:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128497,7 +134746,7 @@ ForumThemeItem.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(ForumThemeItem);
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../spinner-loader":563,"./forum-item-actions":540,"@orange-marmalade/paginate-this":39,"moment":231,"react":464,"react-router-dom":418}],542:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../spinner-loader":724,"./forum-item-actions":701,"@orange-marmalade/paginate-this":39,"moment":391,"react":624,"react-router-dom":578}],703:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128743,7 +134992,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ForumTheme));
 
-},{"../../helpers/states":598,"../../stores/forum":619,"../discussion/discussion-list":535,"../like/like":551,"../spinner-loader":563,"../tags-list":572,"./forum-user-info":544,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418,"redux":478}],543:[function(require,module,exports){
+},{"../../helpers/states":759,"../../stores/forum":780,"../discussion/discussion-list":696,"../like/like":712,"../spinner-loader":724,"../tags-list":733,"./forum-user-info":705,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578,"redux":638}],704:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128863,7 +135112,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateList2.default)(ForumThemesList));
 
-},{"../../helpers/states":598,"../../init-app":599,"../../stores/paginator":623,"../decorators/renderPreloadItems":528,"../decorators/tabulateList":531,"../load-more-bound":555,"../no-results":556,"./forum-theme-item":541,"lodash":229,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"redux":478}],544:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../../stores/paginator":784,"../decorators/renderPreloadItems":689,"../decorators/tabulateList":692,"../load-more-bound":716,"../no-results":717,"./forum-theme-item":702,"lodash":389,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"redux":638}],705:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128941,7 +135190,7 @@ var ForumUserInfo = function ForumUserInfo(props) {
 }; // resources/assets/js/components/forum/forum-user-info.js
 exports.default = ForumUserInfo;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"moment":231,"react":464}],545:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"moment":391,"react":624}],706:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129044,7 +135293,7 @@ var styles = {
 
 exports.default = PublishingForum;
 
-},{"./button-publish-forum":537,"./form/form-forum":538,"prop-types":239,"react":464,"react-router-dom":418}],546:[function(require,module,exports){
+},{"./button-publish-forum":698,"./form/form-forum":699,"prop-types":399,"react":624,"react-router-dom":578}],707:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129178,7 +135427,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ForumFilters));
 
-},{"../../containers/item-nav-link":522,"lodash":229,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418}],547:[function(require,module,exports){
+},{"../../containers/item-nav-link":683,"lodash":389,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578}],708:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129353,7 +135602,7 @@ ForumsMoreCommented.defaultProps = {
 
 exports.default = (0, _reactRouterDom.withRouter)(_paginateThis.decorators.tabulate(ForumsMoreCommented));
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/states":598,"../../decorators/renderPreloadItems":528,"../../no-results":556,"../../preload":561,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-no-ssr":386,"react-router-dom":418}],548:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/states":759,"../../decorators/renderPreloadItems":689,"../../no-results":717,"../../preload":722,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-no-ssr":546,"react-router-dom":578}],709:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -129517,7 +135766,7 @@ var styles = {
 exports.default = (0, _reactRouterDom.withRouter)(_paginateThis.decorators.tabulate(LatestForums));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../decorators/renderPreloadItems":528,"../../no-results":556,"@orange-marmalade/paginate-this":39,"moment":231,"prop-types":239,"react":464,"react-no-ssr":386,"react-router-dom":418}],549:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../decorators/renderPreloadItems":689,"../../no-results":717,"@orange-marmalade/paginate-this":39,"moment":391,"prop-types":399,"react":624,"react-no-ssr":546,"react-router-dom":578}],710:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129659,7 +135908,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateList2.default)(RelatedThemes));
 
-},{"../../../stores/paginator":623,"../../decorators/renderPreloadItems":528,"../../decorators/tabulateList":531,"../../load-more-bound":555,"../../no-results":556,"../../preload":561,"./related-topic":550,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"redux":478}],550:[function(require,module,exports){
+},{"../../../stores/paginator":784,"../../decorators/renderPreloadItems":689,"../../decorators/tabulateList":692,"../../load-more-bound":716,"../../no-results":717,"../../preload":722,"./related-topic":711,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"redux":638}],711:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129781,7 +136030,7 @@ RelatedTopic.propTypes = {
 
 exports.default = _paginateThis.decorators.withRecordProps(RelatedTopic);
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/states":598,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-router-dom":418}],551:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/states":759,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-router-dom":578}],712:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -130021,7 +136270,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(Like);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":596,"../../init-app":599,"../../stores/like":621,"./wholike-this":554,"prop-types":239,"react":464,"react-redux":396,"redux":478}],552:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../init-app":760,"../../stores/like":782,"./wholike-this":715,"prop-types":399,"react":624,"react-redux":556,"redux":638}],713:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130114,7 +136363,7 @@ UserLikesList.defaultProps = {
 
 exports.default = _paginateThis.decorators.tabulateLean(UserLikesList);
 
-},{"../../helpers/states":598,"../../init-app":599,"../load-more-bound":555,"../no-results":556,"../preload":561,"./userlikes":553,"@orange-marmalade/paginate-this":39,"lodash":229,"prop-types":239,"react":464}],553:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../load-more-bound":716,"../no-results":717,"../preload":722,"./userlikes":714,"@orange-marmalade/paginate-this":39,"lodash":389,"prop-types":399,"react":624}],714:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130213,7 +136462,7 @@ UserLikes.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(UserLikes);
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464}],554:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624}],715:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -130383,7 +136632,7 @@ WhoLikeThis.defaultProps = {
 exports.default = WhoLikeThis;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":596,"../../init-app":599,"../../stores/like":621,"../containers/base-modal":517,"./userlikes-list":552,"prop-types":239,"react":464,"react-redux":396,"redux":478}],555:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../init-app":760,"../../stores/like":782,"../containers/base-modal":678,"./userlikes-list":713,"prop-types":399,"react":624,"react-redux":556,"redux":638}],716:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130532,7 +136781,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464}],556:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624}],717:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130578,7 +136827,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":239,"react":464}],557:[function(require,module,exports){
+},{"prop-types":399,"react":624}],718:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -130661,7 +136910,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":464}],558:[function(require,module,exports){
+},{"react":624}],719:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -130836,7 +137085,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":596,"../../../stores/payment":624,"../../containers/form":520,"./billing-data":557,"./payment-mode":559,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418,"redux":478}],559:[function(require,module,exports){
+},{"../../../helpers/misc.js":757,"../../../stores/payment":785,"../../containers/form":681,"./billing-data":718,"./payment-mode":720,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578,"redux":638}],720:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130985,7 +137234,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":598,"react":464,"react-router-dom":418}],560:[function(require,module,exports){
+},{"../../../helpers/states":759,"react":624,"react-router-dom":578}],721:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131107,7 +137356,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":239,"react":464,"react-redux":396}],561:[function(require,module,exports){
+},{"prop-types":399,"react":624,"react-redux":556}],722:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131242,7 +137491,7 @@ Preload.defaultProps = {
 exports.default = Preload;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"prop-types":239,"react":464}],562:[function(require,module,exports){
+},{"prop-types":399,"react":624}],723:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131296,7 +137545,7 @@ var SimpleEditor = function SimpleEditor(_ref) {
 
 exports.default = SimpleEditor;
 
-},{"./containers/base-editor":516,"react":464}],563:[function(require,module,exports){
+},{"./containers/base-editor":677,"react":624}],724:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131357,7 +137606,7 @@ var styles = {
 
 exports.default = SpinnerLoader;
 
-},{"prop-types":239,"react":464}],564:[function(require,module,exports){
+},{"prop-types":399,"react":624}],725:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131418,7 +137667,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":595,"../../init-app":599,"prop-types":239,"react":464}],565:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../init-app":760,"prop-types":399,"react":624}],726:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131650,7 +137899,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../../stores/article":611,"../decorators/tabulateByState":530,"../no-results":556,"../preload":561,"lodash":229,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"react-router-dom":418,"redux":478}],566:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../../stores/article":772,"../decorators/tabulateByState":691,"../no-results":717,"../preload":722,"lodash":389,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"react-router-dom":578,"redux":638}],727:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131831,7 +138080,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":522,"lodash":229,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418}],567:[function(require,module,exports){
+},{"../containers/item-nav-link":683,"lodash":389,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578}],728:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132050,7 +138299,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../../stores/course":613,"../decorators/tabulateByState":530,"../no-results":556,"../preload":561,"lodash":229,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"react-router-dom":418,"redux":478}],568:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../../stores/course":774,"../decorators/tabulateByState":691,"../no-results":717,"../preload":722,"lodash":389,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"react-router-dom":578,"redux":638}],729:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132301,7 +138550,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../../stores/event":617,"../decorators/tabulateByState":530,"../no-results":556,"../preload":561,"lodash":229,"moment":231,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"react-router-dom":418,"redux":478}],569:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../../stores/event":778,"../decorators/tabulateByState":691,"../no-results":717,"../preload":722,"lodash":389,"moment":391,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"react-router-dom":578,"redux":638}],730:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -132585,7 +138834,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ForumsSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../../stores/paginator":623,"../decorators/tabulateByState":530,"../no-results":556,"../preload":561,"lodash":229,"moment":231,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"react-router-dom":418,"redux":478}],570:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../../stores/paginator":784,"../decorators/tabulateByState":691,"../no-results":717,"../preload":722,"lodash":389,"moment":391,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"react-router-dom":578,"redux":638}],731:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132695,7 +138944,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"react":464,"react-redux":396}],571:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"react":624,"react-redux":556}],732:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132770,7 +139019,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(SocialNetworks);
 
-},{"react":464,"react-redux":396}],572:[function(require,module,exports){
+},{"react":624,"react-redux":556}],733:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132811,7 +139060,7 @@ TagsList.defaultProps = {
 
 exports.default = TagsList;
 
-},{"react":464}],573:[function(require,module,exports){
+},{"react":624}],734:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -132974,7 +139223,7 @@ var styles = {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":596,"../helpers/states":598,"prop-types":239,"react":464,"react-redux":396}],574:[function(require,module,exports){
+},{"../helpers/misc":757,"../helpers/states":759,"prop-types":399,"react":624,"react-redux":556}],735:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133053,7 +139302,7 @@ var ArticleEntry = function ArticleEntry(_ref) {
 
 exports.default = ArticleEntry;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"react":464}],575:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"react":624}],736:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133287,7 +139536,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ButtonPublishing);
 
-},{"../../helpers/misc":596,"../../helpers/states":598,"../../init-app":599,"../../stores/wall":627,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418,"redux":478}],576:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../helpers/states":759,"../../init-app":760,"../../stores/wall":788,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578,"redux":638}],737:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133373,7 +139622,7 @@ var CourseEntry = function CourseEntry(_ref) {
 
 exports.default = CourseEntry;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"react":464}],577:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"react":624}],738:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -133652,7 +139901,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)(_paginateThis.decorators.withRecordProps(EntryActions)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"../../helpers/redux-utils":597,"../../helpers/states":598,"../../init-app":599,"../../stores/wall":627,"../confirm-window":515,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418,"redux":478}],578:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"../../helpers/redux-utils":758,"../../helpers/states":759,"../../init-app":760,"../../stores/wall":788,"../confirm-window":676,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578,"redux":638}],739:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133927,7 +140176,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
 
-},{"../../helpers/misc":596,"../../helpers/redux-utils":597,"../../helpers/states":598,"../../init-app":599,"../../stores/discussion":615,"../../stores/like":621,"../discussion/discussion-list":535,"../like/like":551,"../spinner-loader":563,"./article-entry":574,"./course-entry":576,"./entry-actions":577,"./event-entry":579,"./forum-entry":587,"./post-entry":588,"./user-entry-top":590,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-redux":396}],579:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../helpers/redux-utils":758,"../../helpers/states":759,"../../init-app":760,"../../stores/discussion":776,"../../stores/like":782,"../discussion/discussion-list":696,"../like/like":712,"../spinner-loader":724,"./article-entry":735,"./course-entry":737,"./entry-actions":738,"./event-entry":740,"./forum-entry":748,"./post-entry":749,"./user-entry-top":751,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-redux":556}],740:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134019,7 +140268,7 @@ var EventEntry = function EventEntry(_ref) {
 
 exports.default = EventEntry;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"moment":231,"react":464}],580:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"moment":391,"react":624}],741:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134095,7 +140344,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":521,"prop-types":239,"react":464}],581:[function(require,module,exports){
+},{"../../containers/item-check-link":682,"prop-types":399,"react":624}],742:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134210,7 +140459,7 @@ var FilterContent = function FilterContent(_ref) {
 
 exports.default = FilterContent;
 
-},{"../../../helpers/states":598,"../../containers/filter-data":518,"react":464}],582:[function(require,module,exports){
+},{"../../../helpers/states":759,"../../containers/filter-data":679,"react":624}],743:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134528,7 +140777,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/redux-utils":597,"../../../helpers/states":598,"../../../init-app":599,"../../../stores/wall":627,"../../simple-editor":562,"./form-publish":585,"moment":231,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"redux":478}],583:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/redux-utils":758,"../../../helpers/states":759,"../../../init-app":760,"../../../stores/wall":788,"../../simple-editor":723,"./form-publish":746,"moment":391,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"redux":638}],744:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134804,7 +141053,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":595,"../../../helpers/misc":596,"../../../helpers/redux-utils":597,"../../../helpers/states":598,"../../../init-app":599,"../../../stores/wall":627,"../../containers/tags-autosuggest":523,"../../simple-editor":562,"./form-publish":585,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"redux":478}],584:[function(require,module,exports){
+},{"../../../helpers/laroute":756,"../../../helpers/misc":757,"../../../helpers/redux-utils":758,"../../../helpers/states":759,"../../../init-app":760,"../../../stores/wall":788,"../../containers/tags-autosuggest":684,"../../simple-editor":723,"./form-publish":746,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"redux":638}],745:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135024,7 +141273,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":596,"../../../helpers/redux-utils":597,"../../../helpers/states":598,"../../../init-app":599,"../../../stores/wall":627,"../../containers/base-editor":516,"./form-publish":585,"prop-types":239,"react":464,"react-redux":396,"redux":478}],585:[function(require,module,exports){
+},{"../../../helpers/misc":757,"../../../helpers/redux-utils":758,"../../../helpers/states":759,"../../../init-app":760,"../../../stores/wall":788,"../../containers/base-editor":677,"./form-publish":746,"prop-types":399,"react":624,"react-redux":556,"redux":638}],746:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -135411,7 +141660,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/redux-utils":597,"../../../helpers/states":598,"../../../init-app":599,"../../../stores/event":617,"../../../stores/forum":619,"../../../stores/wall":627,"../../containers/form":520,"../../spinner-loader":563,"../../top-form-publish":573,"@orange-marmalade/paginate-this":39,"prop-types":239,"react":464,"react-redux":396,"redux":478}],586:[function(require,module,exports){
+},{"../../../helpers/redux-utils":758,"../../../helpers/states":759,"../../../init-app":760,"../../../stores/event":778,"../../../stores/forum":780,"../../../stores/wall":788,"../../containers/form":681,"../../spinner-loader":724,"../../top-form-publish":734,"@orange-marmalade/paginate-this":39,"prop-types":399,"react":624,"react-redux":556,"redux":638}],747:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135556,7 +141805,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":596,"../../../stores/wall":627,"../../containers/form":520,"prop-types":239,"react":464,"react-redux":396,"redux":478}],587:[function(require,module,exports){
+},{"../../../helpers/misc":757,"../../../stores/wall":788,"../../containers/form":681,"prop-types":399,"react":624,"react-redux":556,"redux":638}],748:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135640,7 +141889,7 @@ var ForumEntry = function ForumEntry(_ref) {
 
 exports.default = ForumEntry;
 
-},{"../../helpers/laroute":595,"../../helpers/misc":596,"react":464}],588:[function(require,module,exports){
+},{"../../helpers/laroute":756,"../../helpers/misc":757,"react":624}],749:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -135679,7 +141928,7 @@ var PostEntry = function PostEntry(_ref) {
 
 exports.default = PostEntry;
 
-},{"react":464}],589:[function(require,module,exports){
+},{"react":624}],750:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135862,7 +142111,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"./button-publishing":575,"./form/choose-publishing":580,"./form/form-event":582,"./form/form-forum":583,"./form/form-post":584,"./form/form-subscribe-channel":586,"prop-types":239,"react":464,"react-redux":396,"react-router-dom":418}],590:[function(require,module,exports){
+},{"./button-publishing":736,"./form/choose-publishing":741,"./form/form-event":743,"./form/form-forum":744,"./form/form-post":745,"./form/form-subscribe-channel":747,"prop-types":399,"react":624,"react-redux":556,"react-router-dom":578}],751:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135978,7 +142227,7 @@ UserEntryTop.defaultProps = {
 
 exports.default = UserEntryTop;
 
-},{"../../helpers/misc":596,"../../helpers/states":598,"../account-dropdown":510,"prop-types":239,"react":464}],591:[function(require,module,exports){
+},{"../../helpers/misc":757,"../../helpers/states":759,"../account-dropdown":670,"prop-types":399,"react":624}],752:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136252,13 +142501,13 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../helpers/states":598,"../../init-app":599,"../../stores/paginator":623,"../../stores/wall":627,"../load-more-bound":555,"../no-results":556,"../preload":561,"./entry":578,"./publishing":589,"@orange-marmalade/paginate-this":39,"lodash":229,"prop-types":239,"react":464,"react-no-ssr":386,"react-redux":396,"react-router-dom":418,"redux":478}],592:[function(require,module,exports){
+},{"../../helpers/states":759,"../../init-app":760,"../../stores/paginator":784,"../../stores/wall":788,"../load-more-bound":716,"../no-results":717,"../preload":722,"./entry":739,"./publishing":750,"@orange-marmalade/paginate-this":39,"lodash":389,"prop-types":399,"react":624,"react-no-ssr":546,"react-redux":556,"react-router-dom":578,"redux":638}],753:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.sendMessage = exports.connectToRoom = exports.connectToChatkit = exports.handleInput = undefined;
+exports.sendDM = exports.sendMessage = exports.connectToRoom = exports.connectToChatkit = exports.handleInput = undefined;
 
 var _chatkitClient = require("@pusher/chatkit-client");
 
@@ -136386,18 +142635,65 @@ function sendMessage(event) {
   });
 }
 
+function createPrivateRoom(id) {
+  var _state2 = this.state,
+      currentUser = _state2.currentUser,
+      rooms = _state2.rooms;
+
+  var roomName = currentUser.id + "_" + id;
+
+  var isPrivateChatCreated = rooms.filter(function (room) {
+    if (room.customData && room.customData.isDirectMessage) {
+      var arr = [currentUser.id, id];
+      var userIds = room.customData.userIds;
+
+
+      if (arr.sort().join('') === userIds.sort().join('')) {
+        return {
+          room: room
+        };
+      }
+    }
+
+    return false;
+  });
+
+  if (isPrivateChatCreated.length > 0) {
+    return Promise.resolve(isPrivateChatCreated[0]);
+  }
+
+  return currentUser.createRoom({
+    name: "" + roomName,
+    private: true,
+    addUserIds: ["" + id],
+    customData: {
+      isDirectMessage: true,
+      userIds: [currentUser.id, id]
+    }
+  });
+}
+
+function sendDM(id) {
+  var _this3 = this;
+
+  createPrivateRoom.call(this, id).then(function (room) {
+    connectToRoom.call(_this3, room.id);
+  });
+}
+
 exports.handleInput = handleInput;
 exports.connectToChatkit = connectToChatkit;
 exports.connectToRoom = connectToRoom;
 exports.sendMessage = sendMessage;
+exports.sendDM = sendDM;
 
-},{"@pusher/chatkit-client":53}],593:[function(require,module,exports){
+},{"@pusher/chatkit-client":53}],754:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#e6e6e6","colorOpacity":"1","d":"M 17.75 129.3l0 21l113.45 0l0 -21l-113.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 18.25 165.8l0 9l128.45 0l0 -9l-128.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 90.2 90.55q12.55 -12.55 12.55 -30.2q0 -17.6 -12.55 -30.15q-12.55 -12.55 -30.15 -12.55q-17.6 0 -30.15 12.55q-12.55 12.55 -12.55 30.15q0 17.6 12.55 30.2q12.55 12.55 30.15 12.55q17.6 0 30.15 -12.55","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 315.65 101.8l0 -8.5l-195.95 0l0 8.5l195.95 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 462.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 482.3 165.8l-15.1 0l0 9l15.1 0l0 -9","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 474.2 32.8l0 -14l-355 0l0 14l355 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 563.55 170.85q0 -4.75 -3.35 -8.15q-3.4 -3.35 -8.15 -3.35q-4.75 0 -8.15 3.35q-3.35 3.4 -3.35 8.15q0 4.75 3.35 8.15q3.4 3.35 8.15 3.35q4.75 0 8.15 -3.35q3.35 -3.4 3.35 -8.15","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 516.85 165.8l0 9l15.15 0l0 -9l-15.15 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 512.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 62.8l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 82.3l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"-727.037","y1":"1045.8","x2":"1306.938","y2":"1045.8","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#ffffff","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1306.95 1146.15l0 -200.7l-2033.95 0l0 200.7l2033.95 0","pathType":"Fill","stroke":"none"}]},{"charid":"7","path":[{"color":"#f7f7f7","colorOpacity":"1","d":"M 1.2 764.35q-1.2 1.15 -1.2 2.8l0 195.2q0 1.65 1.2 2.85q1.15 1.15 2.8 1.15l571.95 0q1.65 0 2.85 -1.15q1.15 -1.2 1.15 -2.85l0 -195.2q0 -1.65 -1.15 -2.8q-1.2 -1.2 -2.85 -1.2l-571.95 0q-1.65 0 -2.8 1.2","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"9","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-290,-1045.8"}]}]},{"charid":"10","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-289.95,-1045.8"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-0.45,-0.05"},{"cmdType":"Place","charid":"9","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-436.95,100"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"Place","charid":"7","objectId":"3","placeAfter":"2","transformMatrix":"1,0,0,0.984,0.05,-751.15"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-360.45,100"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-283.9,100"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-207.4,100"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-130.85,100"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-54.35,100"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,22.2,100"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,98.7,100"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,175.2,100"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,251.75,100"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,328.25,100"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,404.8,100"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,481.3,100"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,557.8,100"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,634.35,100"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,710.85,100"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,787.4,100"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,863.9,100"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,940.45,100"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"10","objectId":"4","placeAfter":"1","transformMatrix":"1,0,0,1,1016.95,100"},{"cmdType":"UpdateColorTransform","objectId":"4","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateZOrder","objectId":"3","placeAfter":"4"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"4"}]}]}]}}
 
-},{}],594:[function(require,module,exports){
+},{}],755:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#f2f2f2","colorOpacity":"1","d":"M 184.4 89.4l0 -8.1l-166.1 0l0 8.1l166.1 0","pathType":"Fill","stroke":"none"},{"color":"#f2f2f2","colorOpacity":"1","d":"M 261.7 73.85l0 -11.7l-243.4 0l0 11.7l243.4 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"579.913","y1":"99.65","x2":"1794.188","y2":"99.65","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#fbfbfb","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1794.2 -0.7l-1214.25 0l0 200.7l1214.25 0l0 -200.7","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"7","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"charid":"8","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,0,-50.75"},{"cmdType":"Place","charid":"7","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-610.5,25"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-531.5,25"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-452.5,25"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-373.5,25"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-294.5,25"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-215.5,25"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-136.5,25"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-57.5,25"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,21.5,25"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,100.5,25"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,179.5,25"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,258.5,25"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,337.5,25"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,416.5,25"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,495.5,25"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,574.5,25"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,653.5,25"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,732.5,25"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,811.5,25"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"8","objectId":"3","placeAfter":"1","transformMatrix":"1,0,0,1,890.5,25"},{"cmdType":"UpdateColorTransform","objectId":"3","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"3"}]}]}]}}
 
-},{}],595:[function(require,module,exports){
+},{}],756:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -136593,7 +142889,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],596:[function(require,module,exports){
+},{}],757:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -138170,7 +144466,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":234}],597:[function(require,module,exports){
+},{"_process":394}],758:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -138335,7 +144631,7 @@ function composeDynamicReducers(_ref) {
     };
 }
 
-},{"../stores/store":626,"./states":598,"immutable":214,"lodash":229,"redux":478}],598:[function(require,module,exports){
+},{"../stores/store":787,"./states":759,"immutable":374,"lodash":389,"redux":638}],759:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138702,7 +144998,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],599:[function(require,module,exports){
+},{}],760:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -139863,7 +146159,7 @@ var initTabs = module.exports.initTabs = function (element) {
 };
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":636,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":631,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":633,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":634,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":635,"./animated":508,"./helpers/entry-shape-preloader.json":593,"./helpers/item-shape-preloader.json":594,"./helpers/misc":596,"_process":234,"cldr-data/supplemental/likelySubtags.json":93,"cldr-data/supplemental/ordinals.json":94,"cldr-data/supplemental/plurals.json":95,"globalize/dist/globalize":200,"globalize/dist/globalize/message":203,"globalize/dist/globalize/plural":205,"moment":231,"moment/locale/es.js":230,"select2":485,"select2/dist/js/i18n/es.js":484,"snapsvg":487,"underscore":494,"wnumb":505}],600:[function(require,module,exports){
+},{"../../lang/es/messages.json":797,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":792,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":794,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":795,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":796,"./animated":668,"./helpers/entry-shape-preloader.json":754,"./helpers/item-shape-preloader.json":755,"./helpers/misc":757,"_process":394,"cldr-data/supplemental/likelySubtags.json":93,"cldr-data/supplemental/ordinals.json":94,"cldr-data/supplemental/plurals.json":95,"globalize/dist/globalize":360,"globalize/dist/globalize/message":363,"globalize/dist/globalize/plural":365,"moment":391,"moment/locale/es.js":390,"select2":645,"select2/dist/js/i18n/es.js":644,"snapsvg":647,"underscore":654,"wnumb":665}],761:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -140171,7 +146467,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"../../config":507,"../helpers/laroute":595,"../helpers/misc":596,"_process":234,"axios":54,"humps":213}],601:[function(require,module,exports){
+},{"../../config":667,"../helpers/laroute":756,"../helpers/misc":757,"_process":394,"axios":54,"humps":373}],762:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140209,7 +146505,7 @@ var Chat = function Chat() {
 }; // resources/assets/js/pages/chat.js
 exports.default = Chat;
 
-},{"../components/chat/messaging":513,"react":464,"react-no-ssr":386}],602:[function(require,module,exports){
+},{"../components/chat/messaging":673,"react":624,"react-no-ssr":546}],763:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140320,7 +146616,7 @@ var ForumBrowse = function ForumBrowse(_ref) {
 
 exports.default = ForumBrowse;
 
-},{"../../components/forum/forum-categories-browse":539,"../../components/forum/forum-themes-list":543,"../../components/forum/publishing-forum":545,"../../components/forum/static/forum-filters":546,"../../components/forum/static/forums-more-commented":547,"../../components/forum/static/latest-forums":548,"../../stores/forum":619,"react":464,"react-router-dom":418}],603:[function(require,module,exports){
+},{"../../components/forum/forum-categories-browse":700,"../../components/forum/forum-themes-list":704,"../../components/forum/publishing-forum":706,"../../components/forum/static/forum-filters":707,"../../components/forum/static/forums-more-commented":708,"../../components/forum/static/latest-forums":709,"../../stores/forum":780,"react":624,"react-router-dom":578}],764:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140423,7 +146719,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ForumDetail);
 
-},{"../../components/forum/forum-theme":542,"../../components/forum/static/related-themes":549,"../../helpers/laroute":595,"../../helpers/misc":596,"../../init-app":599,"../../stores/forum":619,"prop-types":239,"react":464,"react-redux":396}],604:[function(require,module,exports){
+},{"../../components/forum/forum-theme":703,"../../components/forum/static/related-themes":710,"../../helpers/laroute":756,"../../helpers/misc":757,"../../init-app":760,"../../stores/forum":780,"prop-types":399,"react":624,"react-redux":556}],765:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140463,7 +146759,7 @@ var Forum = function Forum(_ref) {
 }; // resources/assets/js/pages/forum/forum.js
 exports.default = Forum;
 
-},{"qs":242,"react":464,"react-router-config":403}],605:[function(require,module,exports){
+},{"qs":402,"react":624,"react-router-config":563}],766:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -140485,7 +146781,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":464}],606:[function(require,module,exports){
+},{"react":624}],767:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140539,7 +146835,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":511,"qs":242,"react":464,"react-redux":396,"react-router-config":403}],607:[function(require,module,exports){
+},{"../components/alertbox.js":671,"qs":402,"react":624,"react-redux":556,"react-router-config":563}],768:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140590,7 +146886,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":464,"react-router-dom":418}],608:[function(require,module,exports){
+},{"react":624,"react-router-dom":578}],769:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140661,7 +146957,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":558,"../components/payment/payment-detail":560,"react":464}],609:[function(require,module,exports){
+},{"../components/payment/form/payment-form":719,"../components/payment/payment-detail":721,"react":624}],770:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140769,7 +147065,7 @@ var Wall = function Wall(props) {
 
 exports.default = Wall;
 
-},{"../components/static/active-account":564,"../components/static/articles-section":565,"../components/static/channels-filter":566,"../components/static/courses-section":567,"../components/static/events-section":568,"../components/static/forum-section":569,"../components/static/profile-completed-info":570,"../components/static/social-networks":571,"../components/wall/form/filter-content":581,"../components/wall/wall-entries":591,"../stores/article":611,"../stores/course":613,"../stores/event":617,"../stores/forum":619,"../stores/wall":627,"react":464}],610:[function(require,module,exports){
+},{"../components/static/active-account":725,"../components/static/articles-section":726,"../components/static/channels-filter":727,"../components/static/courses-section":728,"../components/static/events-section":729,"../components/static/forum-section":730,"../components/static/profile-completed-info":731,"../components/static/social-networks":732,"../components/wall/form/filter-content":742,"../components/wall/wall-entries":752,"../stores/article":772,"../stores/course":774,"../stores/event":778,"../stores/forum":780,"../stores/wall":788,"react":624}],771:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140850,7 +147146,7 @@ var routes = [{ component: _layout2.default,
 // Page components
 exports.default = routes;
 
-},{"../pages/chat":601,"../pages/forum/forum":604,"../pages/forum/forum-browse":602,"../pages/forum/forum-detail":603,"../pages/indexpage":605,"../pages/layout":606,"../pages/notfound":607,"../pages/payment":608,"../pages/wall":609}],611:[function(require,module,exports){
+},{"../pages/chat":762,"../pages/forum/forum":765,"../pages/forum/forum-browse":763,"../pages/forum/forum-detail":764,"../pages/indexpage":766,"../pages/layout":767,"../pages/notfound":768,"../pages/payment":769,"../pages/wall":770}],772:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -140963,7 +147259,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":595,"../middleware/api":600,"./paginator":623}],612:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../middleware/api":761,"./paginator":784}],773:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141004,7 +147300,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":232}],613:[function(require,module,exports){
+},{"normalizr":392}],774:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141117,7 +147413,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":595,"../middleware/api":600,"./paginator":623}],614:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../middleware/api":761,"./paginator":784}],775:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141318,7 +147614,7 @@ function reducer() {
     return state;
 }
 
-},{"../helpers/laroute.js":595,"../helpers/redux-utils":597,"../helpers/states":598,"./like":621,"./paginator":623,"lodash":229}],615:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/redux-utils":758,"../helpers/states":759,"./like":782,"./paginator":784,"lodash":389}],776:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141561,7 +147857,7 @@ function reducer() {
     return state;
 }
 
-},{"../helpers/laroute.js":595,"../helpers/redux-utils":597,"../helpers/states":598,"../middleware/api":600,"./discussion-comment":614,"./like":621,"./paginator":623,"@orange-marmalade/paginate-this":39,"lodash":229}],616:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/redux-utils":758,"../helpers/states":759,"../middleware/api":761,"./discussion-comment":775,"./like":782,"./paginator":784,"@orange-marmalade/paginate-this":39,"lodash":389}],777:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141632,7 +147928,7 @@ function reducer() {
     }
 }
 
-},{}],617:[function(require,module,exports){
+},{}],778:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141748,7 +148044,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":595,"../middleware/api":600,"./error-message":616,"./paginator":623}],618:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../middleware/api":761,"./error-message":777,"./paginator":784}],779:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -141792,7 +148088,7 @@ function reducer() {
 	}
 }
 
-},{}],619:[function(require,module,exports){
+},{}],780:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -142214,7 +148510,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":595,"../helpers/redux-utils":597,"../middleware/api":600,"./discussion":615,"./error-message":616,"./like":621,"./paginator":623,"humps":213,"lodash":229}],620:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/redux-utils":758,"../middleware/api":761,"./discussion":776,"./error-message":777,"./like":782,"./paginator":784,"humps":373,"lodash":389}],781:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -142409,7 +148705,7 @@ Object.defineProperty(exports, 'like', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":611,"./channel":612,"./course":613,"./discussion":615,"./discussion-comment":614,"./error-message":616,"./event":617,"./form":618,"./forum":619,"./like":621,"./messaging":622,"./payment":624,"./session":625,"./wall":627}],621:[function(require,module,exports){
+},{"./article":772,"./channel":773,"./course":774,"./discussion":776,"./discussion-comment":775,"./error-message":777,"./event":778,"./form":779,"./forum":780,"./like":782,"./messaging":783,"./payment":785,"./session":786,"./wall":788}],782:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -142815,7 +149111,7 @@ function reducer() {
     return state;
 }
 
-},{"../helpers/laroute.js":595,"../helpers/redux-utils":597,"../init-app":599,"../middleware/api":600,"./error-message":616,"./paginator":623,"humps":213,"lodash":229}],622:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/redux-utils":758,"../init-app":760,"../middleware/api":761,"./error-message":777,"./paginator":784,"humps":373,"lodash":389}],783:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -142840,7 +149136,7 @@ function reducer() {
 	}
 }
 
-},{}],623:[function(require,module,exports){
+},{}],784:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -143260,7 +149556,7 @@ function createPaginator(config) {
     });
 }
 
-},{"../middleware/api":600,"./error-message":616,"@orange-marmalade/paginate-this":39,"@orange-marmalade/paginate-this/dist/lib/stateManagement":44,"immutable":214}],624:[function(require,module,exports){
+},{"../middleware/api":761,"./error-message":777,"@orange-marmalade/paginate-this":39,"@orange-marmalade/paginate-this/dist/lib/stateManagement":44,"immutable":374}],785:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -143434,7 +149730,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":595,"../helpers/misc":596,"./error-message":616,"globalize":208,"isomorphic-fetch":217,"lodash":229,"qs":242}],625:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/misc":757,"./error-message":777,"globalize":368,"isomorphic-fetch":377,"lodash":389,"qs":402}],786:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -143502,7 +149798,7 @@ function reducer() {
     }
 }
 
-},{"./wall":627}],626:[function(require,module,exports){
+},{"./wall":788}],787:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -143572,7 +149868,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":600,"./":620,"@orange-marmalade/paginate-this":39,"_process":234,"redux":478,"redux-devtools-extension/developmentOnly":466,"redux-dynamic-reducer":471,"redux-thunk":472}],627:[function(require,module,exports){
+},{"../middleware/api":761,"./":781,"@orange-marmalade/paginate-this":39,"_process":394,"redux":638,"redux-devtools-extension/developmentOnly":626,"redux-dynamic-reducer":631,"redux-thunk":632}],788:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -143907,7 +150203,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":595,"../helpers/redux-utils":597,"../helpers/states":598,"../middleware/api":600,"./discussion":615,"./error-message":616,"./like":621,"./paginator":623,"@orange-marmalade/paginate-this":39,"humps":213}],628:[function(require,module,exports){
+},{"../helpers/laroute.js":756,"../helpers/redux-utils":758,"../helpers/states":759,"../middleware/api":761,"./discussion":776,"./error-message":777,"./like":782,"./paginator":784,"@orange-marmalade/paginate-this":39,"humps":373}],789:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -144081,7 +150377,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
 });
 
-},{"../global/document":629,"../global/window":630}],629:[function(require,module,exports){
+},{"../global/document":790,"../global/window":791}],790:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -144098,7 +150394,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],630:[function(require,module,exports){
+},{}],791:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -144115,7 +150411,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],631:[function(require,module,exports){
+},{}],792:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -144216,7 +150512,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":628,"./inputmask":632}],632:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":789,"./inputmask":793}],793:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -145866,7 +152162,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":628,"./global/document":629,"./global/window":630}],633:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":789,"./global/document":790,"./global/window":791}],794:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -146177,7 +152473,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":628,"./inputmask":632}],634:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":789,"./inputmask":793}],795:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -146245,7 +152541,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":628,"./inputmask":632}],635:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":789,"./inputmask":793}],796:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -146316,7 +152612,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":632}],636:[function(require,module,exports){
+},{"./inputmask":793}],797:[function(require,module,exports){
 module.exports={
 	"root": {
 		"deleting_text": "Eliminando...",
@@ -146455,6 +152751,6 @@ module.exports={
 	}
 }
 
-},{}]},{},[509]);
+},{}]},{},[669]);
 
 //# sourceMappingURL=bundle.js.map

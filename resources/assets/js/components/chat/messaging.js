@@ -1,9 +1,12 @@
 // resources/assets/js/components/chat/messaging.js
 import React, { Component } from 'react';
+import { connect } from 'react-redux';
+
 import RoomList from './roomlist';
 import ChatSession from './chatsession';
+import RoomUsers from './roomusers';
 
-import { handleInput, connectToChatkit, connectToRoom, sendMessage } from '../../helpers/chat';
+import { handleInput, connectToChatkit, connectToRoom, sendMessage, sendDM } from '../../helpers/chat';
 
 class Messaging extends Component {
   constructor() {
@@ -25,15 +28,16 @@ class Messaging extends Component {
     this.connectToChatkit = connectToChatkit.bind(this);
     this.connectToRoom = connectToRoom.bind(this);
     this.sendMessage = sendMessage.bind(this);
+    this.sendDM = sendDM.bind(this);
+  }
 
+  componentDidMount() {
     // Call connectToChatkit
     this.connectToChatkit();
   }
 
   render() {
     const {
-      userId,
-      showLogin,
       rooms,
       currentRoom,
       currentUser,
@@ -43,9 +47,11 @@ class Messaging extends Component {
       roomName,
     } = this.state;
 
+    console.log(this.props.state)
+
     return (
       <div className="App">
-        <div className="mobile-12 tablet-5 large-4 xlarge-3 columns">
+        <div className="mobile-12 tablet-3 large-3 xlarge-3 columns">
           <aside className="sidebar left-sidebar">
             {currentUser ? (
               <div className="user-profile">
@@ -64,30 +70,46 @@ class Messaging extends Component {
             ) : null}
           </aside>
         </div>
-        <section className="chat-screen">
-          <header className="chat-header">
-            {currentRoom ? <h3>{roomName}</h3> : null}
-          </header>
-          <ul className="chat-messages">
+        <div className="mobile-12 tablet-6 large-6 xlarge-6 columns">
+          <section className="chat-screen">
+            <header className="chat-header">
+              {currentRoom ? <h3>{roomName}</h3> : null}
+            </header>
+
             <ChatSession messages={messages} />
-          </ul>
-          <footer className="chat-footer">
-            <form onSubmit={this.sendMessage} className="message-form">
-              <input
-                type="text"
-                value={newMessage}
-                name="newMessage"
-                className="message-input"
-                placeholder="Type your message and hit ENTER to send"
-                onChange={this.handleInput}
-              />
-            </form>
-          </footer>
-        </section>
-        <aside className="sidebar right-sidebar"></aside>
+
+            <footer className="chat-footer">
+              <form onSubmit={this.sendMessage} className="message-form">
+                <input
+                  type="text"
+                  value={newMessage}
+                  name="newMessage"
+                  className="message-input"
+                  placeholder="Type your message and hit ENTER to send"
+                  onChange={this.handleInput}
+                />
+              </form>
+            </footer>
+          </section>
+        </div>
+        <div className="mobile-12 tablet-3 large-3 xlarge-3 columns">
+          <aside className="sidebar right-sidebar">
+              {currentRoom ? (
+                <RoomUsers
+                  currentUser={currentUser}
+                  sendDM={this.sendDM}
+                  roomUsers={roomUsers}
+                />           
+              ) : null}
+            </aside>
+        </div>
       </div>
     );
   }
 }
 
-export default Messaging
+const mapStateToProps = state => ({
+  user: state.session.user
+});
+
+export default connect(mapStateToProps)(Messaging)
