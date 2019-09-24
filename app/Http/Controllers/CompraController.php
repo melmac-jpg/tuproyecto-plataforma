@@ -433,9 +433,9 @@ class CompraController extends Controller
 								$agreement->fecha_aceptacion_entregables = date('Y-m-d');
 
 								if (date("d") > 5) {
-									$mouth = date("m") + 1;
+									$month = date("m") + 1;
 
-									$agreement->fecha_inicio_revision_entregables = date('Y').'-'.$mouth.'-'."06";
+									$agreement->fecha_inicio_revision_entregables = date('Y').'-'.$month.'-'."06";
 									$agreement->fecha_fin_revision_entregables = date("Y-m-t", strtotime($agreement->fecha_inicio_revision_entregables));
 								} else {
 									$agreement->fecha_inicio_revision_entregables = date('Y-m').'-'."06";
@@ -450,6 +450,22 @@ class CompraController extends Controller
 									case Institucion::getInstitution('innpulsa'):
 										$message = transtp('marketplace.agreement.deriverable');
 										Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
+
+										$monthCurrent = explode(' ', TuProyecto::dateFormat($agreement->fecha_inicio_revision_entregables, 'month'));
+
+										// Send notification
+										$data['_template'] = 'emails.marketplace.revisiondeliverables';
+										$data['_to'] = $sellerUser->correo_electronico;
+										$data['_to_name'] = ucwords(strtolower($sellerUser->nombre_usuario));
+										$data['_subject'] = 'Revision de entregables';
+										$data['_buyer'] = $purchaser->nombre_usuario;
+										$data['_product'] = $product->nombre_producto;
+										$data['_value_product'] = $product->precio_producto;
+										$data['_name_month'] = $monthCurrent[1];
+										$data['_date_start_revision'] = $agreement->fecha_inicio_revision_entregables;
+										$data['_date_end_revision'] = $agreement->fecha_fin_revision_entregables;
+
+										SendEmail::notification($data);
 
 										break;
 								}
