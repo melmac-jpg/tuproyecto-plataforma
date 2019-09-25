@@ -130050,7 +130050,6 @@ var Messaging = function (_Component) {
     var _this = _possibleConstructorReturn(this, (Messaging.__proto__ || Object.getPrototypeOf(Messaging)).call(this));
 
     _this.state = {
-      userId: '403',
       isLoading: false,
       currentUser: null,
       currentRoom: null,
@@ -130088,8 +130087,6 @@ var Messaging = function (_Component) {
           roomUsers = _state.roomUsers,
           roomName = _state.roomName;
 
-
-      console.log(this.props.state);
 
       return _react2.default.createElement(
         'div',
@@ -142533,13 +142530,25 @@ function handleInput(event) {
   this.setState(_defineProperty({}, name, value));
 }
 
+// function validUser(user) {
+//   Chatkit.getUser({
+//     id: `${user.codigoUsuario}`,
+//   })
+//   .then(user => console.log('got a user', user))
+//   .catch(err => console.error(err))
+// }
+
 function connectToChatkit() {
   var _this = this;
 
-  console.log('connectToChatkit');
+  var user = this.props.user;
 
-  var userId = this.state.userId;
+  console.log('connectToChatkit', user);
 
+  // ValidUser
+  // validUser(user);
+
+  var userId = "" + user.codigoUsuario;
   var tokenProvider = new _chatkitClient2.default.TokenProvider({ url: url });
   var chatManager = new _chatkitClient2.default.ChatManager({
     instanceLocator: instanceLocator,
@@ -142572,7 +142581,6 @@ function connectToRoom() {
   var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : generalRoom;
 
   console.log('connectToRoom', id);
-
   var currentUser = this.state.currentUser;
 
 

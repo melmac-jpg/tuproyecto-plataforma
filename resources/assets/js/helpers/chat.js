@@ -13,10 +13,22 @@ function handleInput(event) {
   });
 }
 
-function connectToChatkit() {
-  console.log('connectToChatkit');
+// function validUser(user) {
+//   Chatkit.getUser({
+//     id: `${user.codigoUsuario}`,
+//   })
+//   .then(user => console.log('got a user', user))
+//   .catch(err => console.error(err))
+// }
 
-  const { userId } = this.state;
+function connectToChatkit() {
+  const { user } = this.props;
+  console.log('connectToChatkit', user);
+
+  // ValidUser
+  // validUser(user);
+
+  const userId = `${user.codigoUsuario}`;
   const tokenProvider = new Chatkit.TokenProvider({ url });
   const chatManager = new Chatkit.ChatManager({
     instanceLocator,
@@ -47,7 +59,6 @@ function connectToChatkit() {
 
 function connectToRoom(id = generalRoom) {
   console.log('connectToRoom', id);
-
   const { currentUser } = this.state;
 
   this.setState({

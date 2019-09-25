@@ -11,8 +11,8 @@ import { handleInput, connectToChatkit, connectToRoom, sendMessage, sendDM } fro
 class Messaging extends Component {
   constructor() {
     super();
+
     this.state = {
-      userId: '403',
       isLoading: false,
       currentUser: null,
       currentRoom: null,
@@ -46,8 +46,6 @@ class Messaging extends Component {
       roomUsers,
       roomName,
     } = this.state;
-
-    console.log(this.props.state)
 
     return (
       <div className="App">
