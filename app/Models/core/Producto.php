@@ -9,7 +9,7 @@ use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
-use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion;
+use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion, App\EntregableServicio, App\ActividadServicio;
 
 class Producto extends BaseModel {
 
@@ -411,6 +411,8 @@ class Producto extends BaseModel {
 		return $query->first();
 	}
 
+    
+       
 	/**
 	 * Build Producto.
 	*/
@@ -499,7 +501,36 @@ class Producto extends BaseModel {
 			$newurl = Producto::validateUrl($url_product, $contador);
 		}
 		return $newurl;
-	}
+    }
+    
+    public static function getActivityServicesArray($product)
+    {
+        $query = ActividadServicio::query();
+        $query->select('descripcion_actividad_servicio as desc_actividad_acuerdo', 'responsable_actividad',
+        'sesiones_presenciales_actividad as sesiones_presencial',
+        'horas_sesiones_presen_actividad as sesiones_presencial_horas',
+        'sesiones_virtuales_actividad as sesiones_virtual',
+        'horas_sesiones_virtua_actividad as sesiones_virtual_horas',
+        DB::raw('(CASE WHEN actividad_servicio.responsable_actividad = 1 THEN 1 ELSE 0 END) AS resp_proveedor_actividad'),
+        DB::raw('(CASE WHEN actividad_servicio.responsable_actividad = 2 THEN 1 ELSE 0 END) AS resp_comprador_actividad'),
+        'codigo_estado', 'codigo_producto', 'codigo_actividad_servicio');
+        $query->where('actividad_servicio.codigo_producto', '=', $product->codigo_producto);
+        $query->where('actividad_servicio.codigo_estado', '=', Estado::getState('active'));
+        $query->orderby('codigo_actividad_servicio','asc');
+
+        return $query->get()->toArray();
+    }
+
+    public static function getDeliverableServicesArray($product)
+    {
+        $query = EntregableServicio::query();
+        $query->select('descripcion_entregable_servicio as descripcion_entregable', 'codigo_estado', 'codigo_producto', 'codigo_entregable_servicio');
+        $query->where('entregable_servicio.codigo_producto', '=', $product->codigo_producto);
+        $query->where('entregable_servicio.codigo_estado', '=', Estado::getState('active'));
+        $query->orderby('codigo_entregable_servicio','asc');
+
+        return $query->get()->toArray();
+    }
 
    	/**
 	 * Defining Relations
@@ -507,5 +538,16 @@ class Producto extends BaseModel {
 	public function usuario()
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function activityServices()
+    {
+        return $this->hasMany('App\ActividadServicio','codigo_producto','codigo_producto');
+    }
+
+
+    public function deliverableServices()
+    {
+        return $this->hasMany('App\EntregableServicio','codigo_producto','codigo_producto');
     }
 }

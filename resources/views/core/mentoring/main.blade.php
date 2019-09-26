@@ -522,11 +522,11 @@
 
 			<div class="row col-equal-height">
 				<div class="mobile-4 columns text-right">
-					<label class="label single gray-base-text">Última actividad de <strong class="gray-dark-text"><%- short_name_mentor %></strong> hace <span class="bold-text gray-dark-text">5 días</span></label>
+					<label class="label single gray-base-text">Última actividad de <strong class="gray-dark-text"><%- short_name_mentor %></strong> hace <span class="bold-text gray-dark-text"><%- ultimo_ingreso_mentor_ago %></span></label>
 				</div>
 				<div class="mobile-4 columns">&nbsp;</div>
 				<div class="mobile-4 columns text-left">
-					<label class="label single gray-base-text">Última actividad de <strong class="gray-dark-text"><%- short_name_emprendedor %></strong> hace <span class="bold-text gray-dark-text">4 días</span></label>
+					<label class="label single gray-base-text">Última actividad de <strong class="gray-dark-text"><%- short_name_emprendedor %></strong> hace <span class="bold-text gray-dark-text"><%- ultimo_ingreso_emprendedor_ago %></span></label>
 				</div>
 			</div>
 
@@ -1193,7 +1193,7 @@
 
 				<div class="row col-equal-height">
 					<div class="mobile-5 columns text-right">
-						{{-- <label class="label single gray-base-text">Última actividad hace <span class="bold-text gray-dark-text">5 días</span></label> --}}
+						{{-- <label class="label single gray-base-text">Última actividad hace <span class="bold-text gray-dark-text"> n días</span></label> --}}
 					</div>
 					<div class="mobile-2 columns">&nbsp;</div>
 					<div class="mobile-5 columns text-left">
