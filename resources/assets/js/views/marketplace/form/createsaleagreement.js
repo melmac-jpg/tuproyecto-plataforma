@@ -455,7 +455,7 @@ app || (app = {});
                 newData[data['resp_actividad_acuerdo']] = true;
 
                 // set parameter as an aditional activity
-                newData['actividad_acuerdo_fijo'] = false;
+                newData['actividad_acuerdo_fija'] = false;
 
                 // add date
                 newData['fecha_inicial_actividad_acuerdo'] = data['fecha_inicial_actividad_acuerdo_nuevo'];

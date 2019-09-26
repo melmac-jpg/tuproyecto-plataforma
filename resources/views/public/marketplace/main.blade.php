@@ -2114,7 +2114,7 @@
                 <td><%- sesiones_virtual %></td>   
                 <td><%- sesiones_virtual_horas %></td> 
                  
-                <% if( (tab.toLowerCase() == 'ventas') && (typeof(actividad_acuerdo_fijo) !== 'undefined') && !actividad_acuerdo_fijo ){%>
+                <% if( (tab.toLowerCase() == 'ventas') && (typeof(actividad_acuerdo_fija) !== 'undefined') && !actividad_acuerdo_fija ){%>
                     <td class="text-right">
                         <a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
                     </td>
