@@ -1835,11 +1835,7 @@ class Innpulsa
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
 	{
 		if( count($assignmentMembers) > 0 ){
-            
-            Log::debug(['assignmentMembers'=>$assignmentMembers]);
-            
-            
-            
+                
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1852,7 +1848,6 @@ class Innpulsa
 				SendEmail::notification($data);
 			}
         }else{
-            Log::debug(['NOassignmentMembers'=>self::$email_user_institution]);
             
 			// Send notification
 			$data = [];
@@ -1921,8 +1916,6 @@ class Innpulsa
 	{
 		if( count($assignmentMembers) > 0 ){
 
-            Log::debug(['assignmentMembers'=>$assignmentMembers]);
-
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1939,7 +1932,6 @@ class Innpulsa
 			}
 		}else{
 
-            Log::debug(['NoassignmentMembers'=>self::$email_user_institution]);
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.confirmdeliverable';

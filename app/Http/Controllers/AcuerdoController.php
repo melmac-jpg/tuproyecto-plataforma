@@ -487,9 +487,6 @@ class AcuerdoController extends Controller
                 $assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
                 
                 
-                Log::debug(['AcuerdoController@confirmar::$assignmentMembers'=> $assignmentMembers]);
-                
-
 				// Other actions institution
 				switch (RegistroSesion::getInstitution()) {
 					case Institucion::getInstitution('innpulsa'):
