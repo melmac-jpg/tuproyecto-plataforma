@@ -1956,6 +1956,9 @@
 											</div>
 										</div>
 									<% } %>
+                                    <% console.log('state_purchase', state_purchase)%>
+                                      <% console.log('seller', seller)%>
+                                       <% console.log('purchaser', purchaser)%>
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
@@ -1988,7 +1991,7 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-									<% }else if(purchaser && (state_purchase != 'removed' && state_purchase != 'cancelled') ){ %>
+                                    <% }else if(purchaser   && (state_purchase != 'cancelled') ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>

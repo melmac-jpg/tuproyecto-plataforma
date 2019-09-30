@@ -163,7 +163,7 @@ class MentorController extends Controller
         if(!$mentor instanceof Usuario) {
             abort(404);
         }
-        Log::debug(['mentor'=>Usuario::buildUser($mentor)]);
+
         if ($request->ajax()) {
             return response()->json(Usuario::buildUser($mentor));
         }
