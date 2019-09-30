@@ -1835,6 +1835,11 @@ class Innpulsa
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
 	{
 		if( count($assignmentMembers) > 0 ){
+            
+            Log::debug(['assignmentMembers'=>$assignmentMembers]);
+            
+            
+            
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1846,7 +1851,9 @@ class Innpulsa
 				$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$value->codigo_acuerdo_compra]);
 				SendEmail::notification($data);
 			}
-		}else{
+        }else{
+            Log::debug(['NOassignmentMembers'=>self::$email_user_institution]);
+            
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.agreementconfirm';
@@ -1913,6 +1920,9 @@ class Innpulsa
 	public static function sendEmailConfirmDeliverables($assignmentMembers, Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution)
 	{
 		if( count($assignmentMembers) > 0 ){
+
+            Log::debug(['assignmentMembers'=>$assignmentMembers]);
+
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1928,6 +1938,8 @@ class Innpulsa
 				SendEmail::notification($data);
 			}
 		}else{
+
+            Log::debug(['NoassignmentMembers'=>self::$email_user_institution]);
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.confirmdeliverable';

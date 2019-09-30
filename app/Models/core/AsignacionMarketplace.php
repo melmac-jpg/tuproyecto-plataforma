@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Log;
+
 class AsignacionMarketplace extends Model
 {
 	/**
@@ -30,11 +32,18 @@ class AsignacionMarketplace extends Model
 		$query->join('core.consumo_voucher', 'detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher');
 		$query->join('core.compra', 'consumo_voucher.codigo_compra', '=', 'compra.codigo_compra');
 		$query->join('core.acuerdo_compra', 'compra.codigo_compra', '=', 'acuerdo_compra.codigo_compra');
-		$query->join('seguridad.usuario', 'asignacion_marketplace.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->join('seguridad.usuario', 'asignacion_marketplace.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->join('seguridad.usuario', function($join) {
+			$join->on('asignacion_marketplace.codigo_usuario', '=','usuario.codigo_usuario')
+				->where('usuario.codigo_estado', '=', Estado::getState('active'));
+		});
+
 
 		$query->where('acuerdo_compra.codigo_acuerdo_compra', '=', $agreement);
 
-		return $query->get();
+        $return = $query->get();
+        Log::debug(['$agreement'=>$agreement, ' AsignacionMarketplace@getAssignmentsMember::return'=>$return]);
+        return $return;
 	}
 
 }
