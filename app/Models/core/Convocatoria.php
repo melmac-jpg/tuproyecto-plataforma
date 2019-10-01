@@ -89,10 +89,17 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
+        $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()  ');
+        $query->orWhere(function ($query) {
+            $query->where('convocatoria.permanente_convocatoria', true)
+                    ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+		            ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'))
+		            ->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+        });
 		$query->orderBy('convocatoria.fecha_creacion_convocatoria','desc');
 		$query->orderBy('convocatoria.hora_creacion_convocatoria','desc');
-		return $query->get();
+              
+        return $query->get();
 	}
 
 	public static function getCall($call)
@@ -156,7 +163,7 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-		// $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
+	
 
 		switch (Input::get('type')) {
 		    case Convocatoria::getCallType('internal'):
@@ -247,7 +254,7 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
-		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEnd($call->fecha_cierre_convocatoria);
+		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEnd($call->fecha_cierre_convocatoria ? $call->fecha_cierre_convocatoria : null);
 		$object->fecha_cierre_registro = $call->fecha_cierre_convocatoria;
 		$object->permanente_convocatoria = $call->permanente_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
@@ -260,7 +267,7 @@ class Convocatoria extends Model {
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
-		$object->formatoDias =  TuProyecto::dateFormat($call->fecha_cierre_convocatoria, 'daymonthnameyear');
+		$object->formatoDias = $call->fecha_cierre_convocatoria ? TuProyecto::dateFormat($call->fecha_cierre_convocatoria, 'daymonthnameyear') : '';
 
 		$object->opened =true;
 

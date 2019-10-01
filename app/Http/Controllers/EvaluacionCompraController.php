@@ -88,8 +88,12 @@ class EvaluacionCompraController extends Controller
 											array_push($valueItemsBuyer, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
 										}
 									}
-								}
-								$averageItemsBuyer = array_sum($valueItemsBuyer) / $countItemsBuyer;
+                                }
+                                if( $countItemsBuyer > 0){
+                                    $averageItemsBuyer = array_sum($valueItemsBuyer) / $countItemsBuyer;
+                                }else{
+                                    $averageItemsBuyer = 0;
+                                   }    
 
 								$evaluationPurchase->promedio_evaluacion = round($averageItemsBuyer, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
@@ -105,8 +109,13 @@ class EvaluacionCompraController extends Controller
 											array_push($valueItemsSeller, $request->get("evaluacion_item_compra_$item->codigo_item_evaluacion_compra"));
 										}
 									}
-								}
-								$averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller;
+                                }
+                               if( $countItemsSeller > 0){
+                                $averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller; 
+                               }else{
+                                $averageItemsSeller = 0;
+                               }
+								
 
 								$evaluationPurchase->promedio_evaluacion = round($averageItemsSeller, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
@@ -126,7 +135,7 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
 
-
+                      
 
                         if ($request->has('referee')) {
 							if ($request->referee === 'compras') {
@@ -156,6 +165,9 @@ class EvaluacionCompraController extends Controller
                             }
                         }
 
+                        
+                        Log::debug(['evalPurchase'=>$evaluationPurchase]);
+                    
                         // Commit Transaction
                         DB::commit();
                         return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);

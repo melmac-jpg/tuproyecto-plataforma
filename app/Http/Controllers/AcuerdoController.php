@@ -105,7 +105,8 @@ class AcuerdoController extends Controller
 					}
 
 					// User agreement
-					$usersAgreement = collect($request->input('asesor_acuerdo'));
+                    $usersAgreement = collect($request->input('asesor_acuerdo'));
+                    
 					foreach ($usersAgreement as $user_agreement) {
 
 						if(empty($user_agreement['codigo_grupo_usuario'])){
@@ -128,7 +129,8 @@ class AcuerdoController extends Controller
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$userAgreement->codigo_estado = Estado::getState('active');
 						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
-						$userAgreement->save();
+                        $userAgreement->save();
+                       
 					}
 
 					// Deliverable agreement
@@ -482,8 +484,9 @@ class AcuerdoController extends Controller
 					throw new \Exception("No es posible recuperar la institution ".RegistroSesion::getInstitution());
 				}
 
-				$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
-
+                $assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
+                
+                
 				// Other actions institution
 				switch (RegistroSesion::getInstitution()) {
 					case Institucion::getInstitution('innpulsa'):
