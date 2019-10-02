@@ -98,8 +98,8 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
                         $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
-                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        if(isset($act_agreement['actividad_acuerdo_fija']) ){
+                            $activityAgreement->actividad_acuerdo_fija = $act_agreement['actividad_acuerdo_fija'];
                         }
 						$activityAgreement->save();
 					}
@@ -284,8 +284,8 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
                         $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
-                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        if(isset($act_agreement['actividad_acuerdo_fija']) ){
+                            $activityAgreement->actividad_acuerdo_fija = $act_agreement['actividad_acuerdo_fija'];
                         }
 						$activityAgreement->save();
 

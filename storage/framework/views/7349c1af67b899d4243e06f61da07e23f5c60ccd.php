@@ -101,7 +101,8 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
-              
+                    <input type="hidden" name="activities_required" id="activities_required" value="" required>
+					<small class="error text-center">Debes agregar mínimo una actividad</small>
 					<table id="sale-agreement-activities" class="strip-separate align-top responsive-table">
 						<thead>
 							<tr>
