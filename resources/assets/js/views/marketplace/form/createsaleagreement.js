@@ -120,6 +120,7 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.modelSale, 'change:codigo_compra', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
+            this.listenTo( this.activitiesList, 'add', this.removeActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
@@ -217,6 +218,8 @@ app || (app = {});
             {
                 this.fixedActivitiesList.add(this.fixedActivitiesArray);
                 this.fixedDeliverablesList.add(this.fixedDeliverablesArray);
+                var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			    this.$('#activities_required').val( countActivities || '' );
                 var countDeliverables = this.deliverablesList.length +  this.fixedDeliverablesList.length;
 			    this.$('#deliverables_required').val( countDeliverables || '' );
 
@@ -406,10 +409,22 @@ app || (app = {});
 			});
 
 			this.$wrapperActivities.append( view.render().el );
+            var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			this.$('#activities_required').val( countActivities || '' );
+
            
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_activities"]') );
+		},
+
+
+        /**
+		* run when it's removed an activity 
+		*/
+		removeActivity: function () {
+            var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			this.$('#activities_required').val( countActivities || '' );
 		},
 
 
@@ -704,7 +719,7 @@ app || (app = {});
             var initDateRequired = false;
             var endDateRequired = false;       
             if(this.fixedActivitiesList.length){
-
+                 
                 var initDateRequired = _.every(_this.fixedActivitiesList.toJSON(), function(item) {
                         var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo: '';
                         return _this.isValidDate(new Date( initDate)) ;
@@ -824,7 +839,7 @@ app || (app = {});
                 endDate = initDate;
             }
 
-            if( (new Date(minDate)) <= (new Date(today)) )
+            if( (new Date(initDate)) <= (new Date(today)) )
             {
                 minDate = initDate;
             }
@@ -954,16 +969,29 @@ app || (app = {});
 
         onDate: function (e) {
             e.preventDefault();
-            var initDate = $(e.target).val();
+            //var initDate = $(e.target).val();
             var today = new Date();
             today.setHours(0,0,0,0);
-
-            if( (new Date(initDate)) < (today) )
+            var initDate =  $('#fecha_inicial_actividad_acuerdo_nuevo').val();
+            var endDate = $('#fecha_final_actividad_acuerdo_nuevo').val();
+               
+            console.log('validInitDate',this.isValidDate(new Date(initDate)) );
+            console.log('initDate',initDate) ;
+            console.log('validEndDate',this.isValidDate(new Date(endDate)));
+             console.log('endDate',endDate);
+             
+              if( !this.isValidDate(new Date(initDate)) || ( (new Date(initDate)) < (new Date(today)) ) )
             {
                 initDate = today;
             }
 
-            $('#fecha_final_actividad_acuerdo_nuevo').datetimepicker({
+            if( !this.isValidDate(new Date(endDate) )|| ( (new Date(endDate)) <= (new Date(initDate)) ) )
+            {
+                endDate = initDate;
+            }
+
+    
+            $('#fecha_inicial_actividad_acuerdo_nuevo').datetimepicker({
                 startDate: initDate,
                 minDate: today,
                 timepicker: false,
@@ -972,6 +1000,17 @@ app || (app = {});
                 mask: '9999-19-39',
                 scrollInput: false,
                 value: initDate
+            });
+
+            $('#fecha_final_actividad_acuerdo_nuevo').datetimepicker({
+                startDate: endDate,
+                minDate: initDate,
+                timepicker: false,
+                format: 'Y-m-d',
+                step: 30,
+                mask: '9999-19-39',
+                scrollInput: false,
+                value: endDate
             });
         }
 	});
