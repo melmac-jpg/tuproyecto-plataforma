@@ -154,7 +154,11 @@
 		<div class="row col-equal-height valign-center">
 			<div class="mobile-9 small-11 columns input-field">
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
+<<<<<<< HEAD
 					<option value="" disabled selected><?php echo e(transtp('programs.selectprogram')); ?></option>
+=======
+					<option value="" disabled selected>Elige un proyecto</option>
+>>>>>>> cb69bf2f5c667638e5463d6a8faa6169898b89c5
 					<?php $__currentLoopData = App\Entidad::getEntitysList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<option value="<?php echo e(TuProyecto::encryptSrcParams([$value->key])); ?>"><?php echo e($value->value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -296,7 +300,11 @@
 
 		<div class="row">
 			<div class="columns tablet-4 input-field">
+<<<<<<< HEAD
 				<label>Nombre </label>
+=======
+				<label>Nombre</label>
+>>>>>>> cb69bf2f5c667638e5463d6a8faa6169898b89c5
 				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 			</div>
 			<div class="columns tablet-4 input-field">

@@ -3,6 +3,18 @@
   <component name="ChangeListManager">
 <<<<<<< HEAD
     <list default="true" id="2fd381aa-5d3d-4e80-a5ff-b0690710360a" name="Default Changelist" comment="">
+<<<<<<< HEAD
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-4006249336.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-4006249336.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component-fca3e4f6d2.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component-fca3e4f6d2.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/183051ff73118927783539c9f03361b50041be60.php" beforeDir="false" />
+=======
       <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/jsLinters/jshint.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jsLinters/jshint.xml" afterDir="false" />
@@ -46,6 +58,7 @@
       <change beforePath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/storage/framework/views/f1d52aaea4ce600c0f273e7a0e3492a5bac6e396.php" beforeDir="false" />
+>>>>>>> 8a4df65b8b8e079384b37befb01194f1b6a4c831
     </list>
 =======
 <<<<<<< HEAD
@@ -898,8 +911,13 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
+<<<<<<< HEAD
       <changelist id="b5d7d93c-f5ef-42ef-b7eb-fd30133d7b0e" name="Default Changelist" comment="" />
       <created>1561497350320</created>
+=======
+      <changelist id="2fd381aa-5d3d-4e80-a5ff-b0690710360a" name="Default Changelist" comment="" />
+      <created>1553120314403</created>
+>>>>>>> cb69bf2f5c667638e5463d6a8faa6169898b89c5
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
 <<<<<<< HEAD
@@ -917,6 +935,7 @@
       <workItem from="1568637458641" duration="42347000" />
       <workItem from="1569001055060" duration="5686000" />
       <workItem from="1569242970051" duration="2922000" />
+      <workItem from="1569336416301" duration="141000" />
     </task>
     <servers />
   </component>
@@ -1081,7 +1100,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="php">
           <url>file://$PROJECT_DIR$/resources/views/core/call/main.blade.php</url>
-          <line>111</line>
+          <line>75</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="php">
@@ -1091,7 +1110,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="php">
           <url>file://$PROJECT_DIR$/resources/views/core/call/main.blade.php</url>
-          <line>281</line>
+          <line>217</line>
           <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
