@@ -5,7 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Session, Cookie, Config, Auth, Cache;
+use App\Voucher;
+
+use Session, Cookie, Config, Auth, Cache, Log;
 
 class RegistroSesion extends Model {
 
@@ -52,6 +54,8 @@ class RegistroSesion extends Model {
         Session::put('_inst_community_root', $institution->raiz_comunidad);
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
+		Session::put('_inst_voucher_encuesta_general', self::voucherGeneralEvaluation($institution->codigo_institucion) ?: NULL );
+		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
 
         Session::put('_google_analytics', $institution->google_analytics);
         Session::put('_login_social', $institution->login_social);
@@ -81,8 +85,24 @@ class RegistroSesion extends Model {
 		return $query->get();
 	}
 
+	public static function voucherGeneralEvaluation($institution){
+
+		$query = Voucher::query();
+		$query->select('encuesta.url_encuesta');
+		$query->join('core.encuesta','voucher.codigo_encuesta','encuesta.codigo_encuesta');
+		$query->where('voucher.codigo_institucion', $institution);
+		$query->where('voucher.codigo_estado', Estado::getState('active'));
+		$data = $query->first();
+
+		return is_object($data) ?  $data->url_encuesta : NULL;
+	}
+
 	public static function getInstitution() {
 		return Session::get( '_inst_key', Cookie::get('_inst_key') );
+	}
+
+	public static function getValidateIdentification() {
+		return Session::get( '_inst_validate_identification', true );
 	}
 
 	public static function getInstitutionName() {
@@ -121,9 +141,13 @@ class RegistroSesion extends Model {
     	return session('_login_social', true);
     }
 
-    public static function getHelpDesk() {
-		return session('_inst_helpdesk', self::institution()->url_helpdesk_institucion);
-    }
+	public static function getVoucherGeneralEvaluation() {
+		return session('_inst_voucher_encuesta_general', NULL);
+	}
+
+	public static function getHelpDesk() {
+	return session('_inst_helpdesk', self::institution()->url_helpdesk_institucion);
+}
 
     public static function getRecaptchaKey() {
 		return session('_inst_recaptcha_key', (self::institution()->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key')) );

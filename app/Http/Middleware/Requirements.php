@@ -56,11 +56,11 @@ class Requirements
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirements = RegistroSesion::entrySteps();
             if($requirements->count()) {
-                foreach ($requirements as $requirement) {
-                    switch ($requirement->codigo_modulo) {
+                foreach ($requirements as $requirement) {                    
+                    switch ($requirement->codigo_modulo) {                        
                         case Modulo::getModule('surveys'):
                             $surveys = Encuesta::findOrFail($requirement->codigo_recurso_modulo);
-                            return redirect()->route('encuesta.show', ['encuesta' => $surveys->url_encuesta]);
+                            return redirect()->route('encuesta.responder', ['encuesta' => $surveys->url_encuesta, 'module'=>'surveys']);
                         break;
                     }
                 }

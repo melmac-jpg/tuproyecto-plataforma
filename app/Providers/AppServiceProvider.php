@@ -8,7 +8,7 @@ use Laravel\Socialite\One\TwitterProvider;
 use Laravel\Socialite\Two\LinkedInProvider;
 use Laravel\Socialite\Two\FacebookProvider;
 use League\OAuth1\Client\Server\Twitter as TwitterServer;
-
+use Carbon\Carbon;
 use App\RegistroSesion;
 
 use Session;
@@ -22,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+
+    	// Carbon Locale
+		Carbon::setLocale(config('app.locale'));
+
+
         // Socialite
         $socialite = $this->app->make('Laravel\Socialite\Contracts\Factory');
         $socialite->extend(

@@ -3,9 +3,11 @@
 %programs-detail {
 
 	#content-program-detail {
+		// @include margin-item-top;
 
 		// top program detail
 		.top-program-detail {
+			padding-top: rem-calc(45);
 
 			#content-img-call {
 				position: relative;
@@ -13,6 +15,7 @@
 				@include box-shadow($box-shadow-item);
 
 				.program-main-image {
+					background-color: $white;
 					position: relative;
 					width: 100%;
 					height: auto;
@@ -48,6 +51,15 @@
 						}
 					}
 
+					.program-organizer-list {
+						margin-bottom: rem-calc(20);
+
+						.mask-thumb {
+							width: 67px;
+							height: 46px;
+						}
+					}
+
 					@media #{$mobile-only}, #{$small-only} {
 						position: relative;
 					}
@@ -59,11 +71,8 @@
 			}
 
 			.program-info-detail {
-				position: absolute;
 				width: 100%;
-				left: 0;
-				bottom: 0;
-				padding: rem-calc(20 10);
+				// padding: rem-calc(20 10);
 			}
 
 			.program-icons-shared {
@@ -79,6 +88,7 @@
 			}
 
 			.btn-participants-program {
+				margin-left: rem-calc(15);
 
 				.count-participants {
 					display: inline-block;
@@ -99,11 +109,12 @@
 
 			ul.list-program-stages {
 				width: auto;
-				min-width: 102%;
+				// min-width: 102%;
 				padding: 0;
 				margin: rem-calc(0 -10);
 				counter-reset: stage-counter;
 				z-index: 1;
+				overflow: visible;
 
 				li.tab-program-stage {
 					padding: rem-calc(0 10 20);
@@ -149,6 +160,7 @@
 
 								> label {
 									color: $oil;
+									cursor: pointer;
 								}
 
 								.date-program {
@@ -197,6 +209,7 @@
 						cursor: pointer;
 
 						> label {
+							padding: rem-calc(0 58);
 							display: block;
 							height: rem-calc(42);
 							margin-bottom: rem-calc(30);
@@ -356,10 +369,72 @@
 			.program-schedule-contents {
 				margin: 0;
 
+				.panel-detail {
+					padding-bottom: rem-calc(60);
+					z-index: 10;
+					
+					#call-submenu-program-schedule {
+				    margin-bottom: rem-calc(50);
+				  }
+				}
+
+				#program-phase-resources-menu-list {
+					> li {
+						margin-bottom: rem-calc(25);
+
+						.resources-icon {
+						  color: $aluminum;
+						  border-color: $aluminum;
+					  }
+
+						> a {
+							background-color: transparent;
+							color: $monsoon;
+						  font-size: rem-calc(14);
+							font-weight: 400;
+						  line-height: 1.2;
+							text-align: left;
+
+							&:hover {
+								text-decoration: underline;
+								color: $black;
+							}
+						}
+					}					
+
+					&.tabs {
+						float: none;
+						width: 100%;
+						max-width: 100%;
+						white-space: normal;
+
+						.tab-title {
+							> a {
+								border-bottom: none;
+							}
+
+							&.active {
+								> a {
+									border-bottom: none;
+									color: $black;
+
+									&:hover {
+										text-decoration: none;
+										cursor: default;
+									}
+								}
+							}
+
+							&:hover {
+								> a {
+								  border-bottom: none;
+								}
+							}
+					  }
+					}
+				}
+
 				.content {
-					margin: 0;
-					padding: rem-calc(60 0 80);
-					@include box-shadow(0px -2px 15px rgba($black, .2));
 
 					.content-close {
 						font-size: rem-calc(30);
@@ -538,6 +613,8 @@
 
 		// sub nav styles
 		#call-submenu-nav {
+			position: relative;
+			z-index: 1;
 			background-color: $color-main-wrap-alt;
 			@include box-shadow( 0px 2px 3px $iron );
 		}

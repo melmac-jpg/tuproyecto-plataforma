@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Discusion;
+use App\DiscusionAcuerdoCompra;
+use App\DiscusionInstitucion;
+use App\Modulo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -48,15 +52,15 @@ class CompraController extends Controller
 	public function create(Request $request)
 	{
 		if(!$request->has('product')) {
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\CompraController', 'El request es incorrecto'));
 			abort(404);
 		}
 
 		$product = Producto::getProductUrl($request->get('product'));
 		if(!$product instanceof Producto) {
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\CompraController', 'El código del producto no es válido'));
 			abort(404);
         }
-        
-        $product = Producto::buildProduct( $product );
 
 		return view('public/marketplace/main');
 	}
@@ -229,6 +233,7 @@ class CompraController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
+
 		if ($request->ajax()) {
 			// Decrypt id
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
@@ -257,9 +262,25 @@ class CompraController extends Controller
 					if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
 						abort(403);
 					}
+					$response->codigo_acuerdo_compra_decrypt = $codigo_acuerdo_compra;
+
+					$deliverableFinal = EntregableAcuerdo::getDeliverableFinal($codigo_acuerdo_compra);
+
 					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					if ($deliverableFinal != null) {
+						$response->codigo_adjunto_informe_final = $deliverableFinal->codigo_adjunto;
+						$response->nombre_adjunto_informe_final = $deliverableFinal->nombre_adjunto;
+						$response->direccion_adjunto_informe_final = $deliverableFinal->direccion_adjunto;
+					}
+
+					$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
+
 				}
 			}
+
+			$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
+
 			return response()->json($response);
 		}
 		abort(404);
@@ -350,32 +371,79 @@ class CompraController extends Controller
 						// Institution
 						$institution = Institucion::find(RegistroSesion::getInstitution());
 						if($purchase->seg_codigo_usuario == Auth::user()->codigo_usuario){
-							// Other actions institution
-							switch (RegistroSesion::getInstitution()) {
-								case Institucion::getInstitution('innpulsa'):
-								$message = transtp('marketplace.agreement.deriverable');
-								Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $adviser, $purchase, $product, $institution);
+						 	if ($request->has('rejection_of_deliverables')) {
+								$agreement->codigo_estado = Estado::getState('review_deliverables');
+								$agreement->save();
+							} else {
+								// Other actions institution
+								switch (RegistroSesion::getInstitution()) {
+									case Institucion::getInstitution('innpulsa'):
+										$message = transtp('marketplace.agreement.deriverable');
+										Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $adviser, $purchase, $product, $institution);
 
-								break;
+										break;
+								}
+								$state_purchase = 'confirmed';
 							}
-							$state_purchase = 'confirmed';
 						}
 
 						if($purchase->codigo_usuario == Auth::user()->codigo_usuario){
-							$agreement->codigo_estado = Estado::getState('to_finalize');
-							$agreement->save();
+							if ($request->has('refuse_deliverables') && $request->has('comment_refuse')) {
+								$module = Modulo::find($request->codigo_modulo);
+								if(!$module instanceof Modulo) {
+									abort(403);
+								}
 
-							$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
-							// Other actions institution
-							switch (RegistroSesion::getInstitution()) {
-								case Institucion::getInstitution('innpulsa'):
-								$message = transtp('marketplace.agreement.deriverable');
-								Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
+								$agreement->codigo_estado = Estado::getState('rejection_of_deliverables');
+								$agreement->save();
 
-								break;
+								$discussion = new Discusion();
+								$discussion->codigo_estado = Estado::getState('active');
+								$discussion->codigo_usuario = Auth::user()->codigo_usuario;
+								$discussion->texto_discucion = $request->comment_refuse;
+								$discussion->codigo_modulo = $module->codigo_modulo;
+								$discussion->fecha_discucion = date('Y-m-d H:i:s');
+								$discussion->save();
+
+								$discussionInst = new DiscusionInstitucion();
+								$discussionInst->codigo_discucion = $discussion->codigo_discucion;
+								$discussionInst->codigo_institucion = RegistroSesion::getInstitution();
+								$discussionInst->codigo_estado = Estado::getState('active');
+								$discussionInst->save();
+
+								$resourceDiscussion = new DiscusionAcuerdoCompra();
+								$resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
+								$resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
+								$resourceDiscussion->codigo_estado = Estado::getState('active');
+								$resourceDiscussion->fecha_discusion = date('Y-m-d H:i:s');
+								$resourceDiscussion->save();
+
+								switch (RegistroSesion::getInstitution()) {
+									case Institucion::getInstitution('innpulsa'):
+										$message = transtp('marketplace.agreement.deriverable');
+										Innpulsa::sendEmailRefuseDeliverables($purchase, $purchaser, $sellerUser, $product, $institution, $request->comment_refuse, $codigo_compra);
+
+										break;
+								}
+
+								$state_purchase = 'confirmed';
+							} else {
+								$agreement->codigo_estado = Estado::getState('to_finalize');
+								$agreement->fecha_aceptacion_entregables = date('Y-m-d');
+								$agreement->save();
+
+								$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
+								// Other actions institution
+								switch (RegistroSesion::getInstitution()) {
+									case Institucion::getInstitution('innpulsa'):
+										$message = transtp('marketplace.agreement.deriverable');
+										Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
+
+										break;
+								}
+
+								$state_purchase = 'finalized';
 							}
-
-							$state_purchase = 'finalized';
 						}
 					break;
 

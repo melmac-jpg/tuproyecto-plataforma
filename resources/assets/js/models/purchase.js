@@ -42,7 +42,12 @@ app || (app = {});
             'url_profile': '',
             'nombre_entidad': '',
             'imagen_entidad': '',
-            'codigo_usuario_entidad': ''
+            'codigo_usuario_entidad': '',
+            'codigo_adjunto': '',
+            'codigo_adjunto_informe_final': '',
+            'nombre_adjunto_informe_final': '',
+            'direccion_adjunto_informe_final': '',
+            'codigo_acuerdo_compra_decrypt': '',
         }
     });
 

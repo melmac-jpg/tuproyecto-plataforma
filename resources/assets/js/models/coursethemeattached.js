@@ -34,6 +34,7 @@ app || (app = {});
         * change state of review attached
         */
         changeStateReview: function () {
+
             this.save({
                 '_token': $('meta[name="csrf-token"]').attr('content'),
                 'srcparams': this.get('srcparams')

@@ -59,7 +59,7 @@ class Curso extends Model {
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores'))
         );
-        
+
     	$query->join('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
         $query->join('aprende.curso_institucion', function($join) {
@@ -98,7 +98,7 @@ class Curso extends Model {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
         });
-        
+
         $query->leftJoin('core.seo', function($join){
 			$join->on('curso.codigo_curso', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('learn'));
@@ -123,7 +123,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -167,6 +167,19 @@ class Curso extends Model {
 			}
 		}
 
+		if(isset($filters['payment'])){
+			$payment = $filters['payment'];
+			switch ($payment){
+				case 'pago' :
+					$query->where('curso.curso_gratis', '=', false);
+				break;
+				case 'gratis':
+					$query->where('curso.curso_gratis', '=', true);
+				break;
+
+			}
+		}
+
 		// Filter channel
 		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
 			$query->join('core.contenido_canal', function($join) {
@@ -196,7 +209,7 @@ class Curso extends Model {
 		});
 
  		// Order
-   		$query->orderBy('curso.codigo_curso','desc');
+   		$query->orderBy('curso_institucion.contador_inscritos','desc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();

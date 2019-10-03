@@ -55,7 +55,6 @@ class GrupoUsuarioController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-
 			// Decrypt src-params
 	        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -102,7 +101,6 @@ class GrupoUsuarioController extends Controller {
 			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_persona'), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_persona') ;
 			        }else{
-
 			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = $datauser->nombre_usuario;
 			        }

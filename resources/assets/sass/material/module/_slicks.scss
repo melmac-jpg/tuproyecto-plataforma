@@ -7,6 +7,33 @@
 .slick-slider {
 	.slick-prev, .slick-next {
 		overflow: hidden;
+		@extend %font-mdi;
+		font-size: 38px;
+		width: 27px;
+    height: 50px;
+
+		&:before {
+		  @extend %font-mdi;
+			color: $dark-silver;
+		}
+
+		&.slick-diasbled {
+			&:hover {
+				cursor: default;
+			}
+		}
+	}
+
+  .slick-prev {
+		&:before {
+	    content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+		&:before {
+	    content: mdi('chevron-right');
+		}
 	}
 }
 
@@ -75,6 +102,61 @@
     		}
     	}
     }
+	}
+}
+
+.slick-browse-events, .browse-list-programs {
+	margin-left: 0;
+
+	.slick-slide {
+		padding: rem-calc(0 10);
+
+		> a {
+			&:hover {
+				text-decoration: none;
+
+				p, div, h5 {
+				  text-decoration: none;
+				}
+			}
+		}
+	}
+
+	@media #{$tablet-up} {
+	  .slick-prev, .slick-next {
+      top: -50px;
+	  }
+
+	  .slick-next {
+		  right: 11px;
+	  }
+
+	  .slick-prev {
+		  right: 40px;
+		  left: auto;
+	  }
+	}
+
+	.slick-dots {
+		text-align: right;
+		bottom: 0;
+		right: 20px;
+		position: relative;
+
+		> li {
+			width: auto;
+			height: auto;
+
+			> button {
+			  width: auto;
+			  height: auto;
+
+				&:before {
+					width: auto;
+			    height: auto;
+				}
+			}
+		}
 	}
 }
 
@@ -213,6 +295,67 @@
 
 	.slick-next {
 		right: -35px;
+
+		&:before{
+			content: mdi('chevron-right');
+		}
+	}
+
+	.slick-list {
+		padding-bottom: rem-calc(100) !important;
+    margin-bottom: rem-calc(-100);
+	}
+}
+
+// Styles for slick tabs programs
+.slick-tabs-programs {
+
+	.slick-prev, .slick-next {
+		top: 50%;
+		margin-top: -30px;
+		margin-bottom: 0px;
+		font-size: rem-calc(30);
+		width: 25px;
+    height: 25px;
+
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			top: 83px;
+			margin-top: 0px;
+		}
+
+		&:before {
+			color: $black;
+			@extend %font-mdi;
+			font-size: rem-calc(45);
+			position: absolute;
+			left: -10px;
+		}
+	}
+
+	.slick-prev {
+
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			left: 25px;
+		}
+
+		@media #{$xlarge-up} {
+			left: -35px;
+		}
+
+		&:before{
+			content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+
+		@media #{$mobile-only}, #{$small-only}, #{$medium-only} {
+			right: 25px;
+		}
+
+		@media #{$xlarge-up} {
+		  right: -35px;
+		}
 
 		&:before{
 			content: mdi('chevron-right');

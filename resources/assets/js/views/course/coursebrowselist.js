@@ -106,7 +106,6 @@ app || (app = {});
         * @param replace Boolean
         */
         getFirstData: function  (dataFilter, replace) {
-
             dataFilter || (dataFilter = {});
             replace || (replace = false);
 
@@ -138,15 +137,23 @@ app || (app = {});
         * @param Object courseModel Model instance
         */
         addOne: function (courseModel) {
-
-            var view = new app.CourseBrowseItemView({
-                model: courseModel,
-                parameters: {
-                    dataFilter: this.parameters.dataFilter,
-                    type: this.parameters['type']
-                }
-            });
-
+            if (this.parameters.dataFilter.typeCourse == "noted"){
+                var view = new app.CourseBrowseItemNoted({
+                    model: courseModel,
+                    parameters: {
+                        dataFilter: this.parameters.dataFilter,
+                        type: this.parameters['type']
+                    }
+                });
+            }else{
+                var view = new app.CourseBrowseItemView({
+                    model: courseModel,
+                    parameters: {
+                        dataFilter: this.parameters.dataFilter,
+                        type: this.parameters['type']
+                    }
+                });
+            }
             this.$wrapperData.append( view.render().el );
         },
 

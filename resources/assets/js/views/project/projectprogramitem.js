@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.ProjectProgramItemView = Backbone.View.extend({
-
         tagName: 'li',
         className: 'tab-title',
         template: _.template( ($('#item-program-preview-list-tpl').html() || '') ),
@@ -169,86 +168,143 @@ app || (app = {});
 		*/
 		buildCharts: function (cdata) {
 
-			if( $('#chart-area-result-program').length ) {
-				var $elAreaResult = $('#chart-area-result-program');
+            switch(this.model.get('codigo_institucion'))
+            {
+                case window._tp.getInstitution['dinamiza']:
+                    if( $('#chart-area-result-program').length ) {
+                        var $elAreaResult = $('#chart-area-result-program');
 
-				var chartAreaResult = new Chart($elAreaResult, {
-					type: "radar",
-					data: {
-						labels: ["Gestión administrativa", "Gestión humana y cultura de la innovación", "Gestión financiera", "Gestión comercial", "Gestión de la producción"],
-				        datasets: [{
-				            label: 'Mi promedio',
-				            data: [cdata.report.data_admin_management.score,
-				            	cdata.report.data_human_management.score,
-				            	cdata.report.data_financial_management.score,
-				            	cdata.report.data_commercial_management.score,
-				            	cdata.report.data_production_management.score
-				            ],
-							backgroundColor: "rgba(62,182,255,0.2)",
-							borderColor: "rgb(62,182,255)",
-							pointBackgroundColor: "rgb(62,182,255)",
-							pointBorderColor: "#fff",
-							pointHoverBackgroundColor: "#fff",
-							pointHoverBorderColor: "rgb(62,182,255)",
-				            borderWidth: 1,
-				            pointRadius: 5
-				        },
-				        {
-				        	label: 'Promedio general',
-				        	data: [cdata.report.data_admin_management.score_general,
-					        	cdata.report.data_human_management.score_general,
-					        	cdata.report.data_financial_management.score_general,
-					        	cdata.report.data_commercial_management.score_general,
-					        	cdata.report.data_production_management.score_general
-				        	],
-				        	backgroundColor: "rgba(58,58,58,0.2)",
-							borderColor: "rgb(58,58,58)",
-							pointBackgroundColor: "rgb(58,58,58)",
-							pointBorderColor: "#fff",
-							pointHoverBackgroundColor: "#fff",
-							pointHoverBorderColor: "rgb(58,58,58)",
-				            borderWidth: 1,
-				            pointRadius: 5
-				        },
-				        {
-				        	label: 'Promedio por sector',
-				        	data: [cdata.report.data_admin_management.score_economy,
-					        	cdata.report.data_human_management.score_economy,
-					        	cdata.report.data_financial_management.score_economy,
-					        	cdata.report.data_commercial_management.score_economy,
-					        	cdata.report.data_production_management.score_economy
-				        	],
-				        	backgroundColor: "rgba(186,100,39,0.2)",
-							borderColor: "rgb(186,100,39)",
-							pointBackgroundColor: "rgb(186,100,39)",
-							pointBorderColor: "#fff",
-							pointHoverBackgroundColor: "#fff",
-							pointHoverBorderColor: "rgb(186,100,39)",
-				            borderWidth: 1,
-				            pointRadius: 5
-				        }]
-					},
-					options: {
-						legend: {
-							position: 'top',
-							labels: {
-								usePointStyle: true,
-								fontSize: 12,
-								padding: 30,
-								boxWidth: 15
-							}
-						},
-						scale: {
-							ticks: {
-								beginAtZero: true
-							},
-							pointLabels: {
-								fontSize: 12
-							}
-						}
-					}
-				});
-			}
+                        report = cdata.report;
+
+
+                        reportData = report['data_general'];
+
+                        var data = _.map(reportData['total_grupos'] , function(item){ return item.result });
+
+                        var labels = reportData['titulos_grupo'];
+
+                        var chartAreaResult = new Chart($elAreaResult, {
+                            type: "radar",
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: data,
+                                    backgroundColor: "rgba(62,182,255,0.2)",
+                                    borderColor: "rgb(62,182,255)",
+                                    pointBackgroundColor: "rgb(62,182,255)",
+                                    pointBorderColor: "#fff",
+                                    pointHoverBackgroundColor: "#fff",
+                                    pointHoverBorderColor: "rgb(62,182,255)",
+                                    borderWidth: 1,
+                                    pointRadius: 5
+                                }]
+                            },
+                            options: {
+                                legend: {
+                                    display: false
+                                },
+                                title:{
+                                    fontStyle:'bold',
+                                    padding:14
+                                },
+                                scale: {
+                                    ticks: {
+                                        beginAtZero: true
+                                    },
+                                    pointLabels: {
+                                        fontSize: 12
+                                    }
+                                }
+                            }
+                        });
+                    }
+
+                    break;
+
+                case window._tp.getInstitution['innpulsa']:
+                    if( $('#chart-area-result-program').length ) {
+                        var $elAreaResult = $('#chart-area-result-program');
+
+                        var chartAreaResult = new Chart($elAreaResult, {
+                            type: "radar",
+                            data: {
+                                labels: ["Gestión administrativa", "Gestión humana y cultura de la innovación", "Gestión financiera", "Gestión comercial", "Gestión de la producción"],
+                                datasets: [{
+                                    label: 'Mi promedio',
+                                    data: [cdata.report.data_admin_management.score,
+                                        cdata.report.data_human_management.score,
+                                        cdata.report.data_financial_management.score,
+                                        cdata.report.data_commercial_management.score,
+                                        cdata.report.data_production_management.score
+                                    ],
+                                    backgroundColor: "rgba(62,182,255,0.2)",
+                                    borderColor: "rgb(62,182,255)",
+                                    pointBackgroundColor: "rgb(62,182,255)",
+                                    pointBorderColor: "#fff",
+                                    pointHoverBackgroundColor: "#fff",
+                                    pointHoverBorderColor: "rgb(62,182,255)",
+                                    borderWidth: 1,
+                                    pointRadius: 5
+                                },
+                                    {
+                                        label: 'Promedio general',
+                                        data: [cdata.report.data_admin_management.score_general,
+                                            cdata.report.data_human_management.score_general,
+                                            cdata.report.data_financial_management.score_general,
+                                            cdata.report.data_commercial_management.score_general,
+                                            cdata.report.data_production_management.score_general
+                                        ],
+                                        backgroundColor: "rgba(58,58,58,0.2)",
+                                        borderColor: "rgb(58,58,58)",
+                                        pointBackgroundColor: "rgb(58,58,58)",
+                                        pointBorderColor: "#fff",
+                                        pointHoverBackgroundColor: "#fff",
+                                        pointHoverBorderColor: "rgb(58,58,58)",
+                                        borderWidth: 1,
+                                        pointRadius: 5
+                                    },
+                                    {
+                                        label: 'Promedio por sector',
+                                        data: [cdata.report.data_admin_management.score_economy,
+                                            cdata.report.data_human_management.score_economy,
+                                            cdata.report.data_financial_management.score_economy,
+                                            cdata.report.data_commercial_management.score_economy,
+                                            cdata.report.data_production_management.score_economy
+                                        ],
+                                        backgroundColor: "rgba(186,100,39,0.2)",
+                                        borderColor: "rgb(186,100,39)",
+                                        pointBackgroundColor: "rgb(186,100,39)",
+                                        pointBorderColor: "#fff",
+                                        pointHoverBackgroundColor: "#fff",
+                                        pointHoverBorderColor: "rgb(186,100,39)",
+                                        borderWidth: 1,
+                                        pointRadius: 5
+                                    }]
+                            },
+                            options: {
+                                legend: {
+                                    position: 'top',
+                                    labels: {
+                                        usePointStyle: true,
+                                        fontSize: 12,
+                                        padding: 30,
+                                        boxWidth: 15
+                                    }
+                                },
+                                scale: {
+                                    ticks: {
+                                        beginAtZero: true
+                                    },
+                                    pointLabels: {
+                                        fontSize: 12
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    break;
+            }
+
 		}
     });
 

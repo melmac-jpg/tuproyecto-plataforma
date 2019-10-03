@@ -87,31 +87,6 @@
       }
 
       #innpulsa-colombia-map {
-        background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/sanandres.svg');
-        background-position: 133px 0;
-        background-repeat: no-repeat;
-        background-size: 100px;
-
-        @media #{$tablet-only} {
-          background-position: 80px 66px;
-          background-size: 70px;
-        }
-
-        @media #{$medium-only} {
-          background-position: 114px 50px;
-          background-size: 80px;
-        }
-
-        @media #{$large-only} {
-          background-position: 125px 26px;
-          background-size: 87px auto;
-        }
-
-        @media #{$xlarge-only} {
-          background-position: 143px top;
-          background-size: 92px auto;
-        }
-
         > svg {
           @media #{$medium-up} {
             height: 750px;

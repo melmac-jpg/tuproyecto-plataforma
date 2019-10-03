@@ -1,7 +1,5 @@
 @extends('core.learn.learn')
-
 @section('learn.content')
-
 	{{-- ------------------ Course Templates JS -------------------- --}}
 	<script type="text/template" id="learn-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius sticky-side-nav">
@@ -13,7 +11,6 @@
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
-
 			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
 				<ul class="side-nav-slide">
 					<li class="<%- category == '' ? 'active' : '' %>" >
@@ -39,25 +36,24 @@
 	                <p>Incrementa tus conocimientos aquí.</p>
 	                                                                                                           </figure>
 	        </div>--}}
-
 			<div id="learn-inner-content" class="section-inner-content">
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
-
 						<div class="fx-main-content">
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
 									<section id="principal-curso" class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>">
 										<div class="row">
 											<div class="large-2 mobile-12 columns filters"><br>
-												<label>Precio</label><br><br>
-												<input id="checkbox1" type="checkbox"><label for="checkbox1">De pago</label><br><br>
-												<input id="checkbox2" type="checkbox"><label for="checkbox2">Gratis</label>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label>Precio</label><br><br>
+													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
+													<input id="free" type="checkbox"><label for="free">Gratis</label>
+												</form>
 											</div>
                                             <div class="medium-12 large-7 columns">
 												<div id="contentnav-course-list" class="content-data-list">
 													@include('public.noresults', ['message' => 'No hay resultados'])
-
                                                     <ul id='course-content-list' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
 													</ul>
@@ -65,28 +61,14 @@
 											</div>
 
                                             <div class="mobile-3 columns show-for-large-up">
-
-                                                <div id="contentnav-course-list" class="content-data-list">
-
+                                                <div id="contentnav-noted-list" class="content-data-list">
 						                            <h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 						                            	<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
 						                            	<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
 						                            </h6>
-
-
-                                                    <ul id='course-featured-right-list' class="inline-list-grid align-top featured-courses-list browse-list-mask">
-                                                        <li class="has-image">
-                                                            <a href="" title="" target="_blank" class="mask-thumb">
-                                                                <img class="featured-courses-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2018/10/2012986968.jpg" />
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="featured-courses-title">
-                                                            	<h6 class="black-text">Buscas factores diferenciadores</h6>
-                                                            </a>
-                                                            <p>Desarrollo empresarial</p>
-                                                        </li>
-                                                    </ul>
+													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
                                                 <div>
                                             </div>
 										</div>
@@ -205,6 +187,36 @@
                 </div>
             </div>
         </div>
+	</script>
+	<script type="text/template" id="browse-course-noted">
+
+		<div class="row col-equal-height">
+			<div class="mobile-6 columns">
+				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
+				<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
+					<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')" />
+				</a>
+				<% }else{ %>
+				<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>">
+					<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
+				</a>
+				<% } %>
+			</div>
+
+			<div class="mobile-6 columns">
+				<div class="content-item-list text-left">
+					<h5 class="title-item-list black-text ellipsis">
+						<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
+						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
+
+						<% }else{ %>
+						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
+						<% } %>
+					</h5>
+					<p class="text-xsm category-list-item bold-text light-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
+				</div>
+			</div>
+		</div>
 	</script>
 
 	{{-- Section Detail Course --}}
@@ -338,6 +350,7 @@
 		<a><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
 			<p class="block-text-xmedium description-course-theme light-text"><%- objetivo_tema_curso %></p>
+
 		</div>
 	</script>
 
@@ -454,16 +467,35 @@
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
 			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
-				<% _.each(adjuntos, function(adjunto) { %>
+				<% _.each(adjuntos, function(adjunto)
+				{
+				%>
 				<li>
+
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>"  class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
 						<span><%= adjunto.nombre_adjunto %></span>
 					</a>
-					<% }else { %>
+					<% if(adjunto.state_review){ %>
+							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+					<% } %>
+					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>" >
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
+						</a>
+							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
+						</a>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+					<% }else{ %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
-							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 						<% if(adjunto.state_review){ %>
@@ -641,13 +673,28 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
 						<span><%= adjunto.nombre_adjunto %></span>
 					</a>
+					<% if(adjunto.state_review){ %>
+							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+					<% } %>
+					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
+						</a>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
+						</a>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% }else { %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
-							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>

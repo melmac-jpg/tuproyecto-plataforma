@@ -93,6 +93,13 @@ hr {
 	position: relative;
 	border-top: 1px solid scale-color($bgcolor-main-wrap, $lightness: -12%);
 
+	@media #{$mobile-only}, #{$small-only} {
+		margin-left: -10px;
+		margin-right: -10px;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+
 	&:before{
 		content: "";
 		position: absolute;
@@ -106,6 +113,13 @@ hr {
 .h-hollow-bottom {
 	position: relative;
 	border-bottom: 1px solid $white;
+
+	@media #{$mobile-only}, #{$small-only} {
+		margin-left: -10px;
+		margin-right: -10px;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
 
 	&:after{
 		content: "";

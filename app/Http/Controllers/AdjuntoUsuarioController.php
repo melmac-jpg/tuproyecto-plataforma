@@ -82,6 +82,7 @@ class AdjuntoUsuarioController extends Controller {
 
 	        		}elseif (Request::hasFile('file')) {
 						$file = Input::file('file');
+//						Log::debug('AdjuntoUsuarioController file OK!');
 						$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
 						if(is_object($result) && $result->success === true) {
 				   			// Adjunto
@@ -273,7 +274,7 @@ class AdjuntoUsuarioController extends Controller {
 						abort(404);
 					}
 
-					// Set removed state
+					// Set removed stated
 					AdjuntoUsuario::where('codigo_adjunto', '=', $attachedUser->codigo_adjunto)->where('codigo_usuario', '=', $attachedUser->codigo_usuario)
 						->update(['codigo_estado' => Estado::getState('removed')]);
 

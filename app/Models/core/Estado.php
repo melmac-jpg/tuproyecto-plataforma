@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
 
 class Estado extends Model {
@@ -41,6 +42,8 @@ class Estado extends Model {
             case 'returned': return 26;
             case 'finalized': return 29;
             case 'to_finalize': return 30;
+			case 'review_deliverables': return 32;
+			case 'rejection_of_deliverables': return 33;
 			default: return 'Not state identified';
 		endswitch;
     }

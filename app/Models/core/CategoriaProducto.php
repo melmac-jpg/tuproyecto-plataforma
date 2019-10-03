@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache, DB, Auth;
+use Cache, DB, Auth, Log, Input;
 
 use App\Models;
 
@@ -37,6 +37,41 @@ class CategoriaProducto extends Model {
 		}		
 		
 		return $categories->pluck('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
+	}
+
+	public static function getFilterCategories($validacion_categorias_marketplace = false)
+	{
+		$query = CategoriaProducto::query();
+		$query->select('categoria_producto.nombre_categoria_producto as text','categoria_producto_insti.codigo_categoria_prod_insti as id');
+		$query->join('core.categoria_producto_insti', function($join) {
+			$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
+				->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
+		});
+
+		if(Input::has('q')){
+			$query->whereRaw("categoria_producto.nombre_categoria_producto ilike '%".trim(Input::get('q'))."%'");
+		}
+
+		if(Input::has('dataId')){
+			$query->where("categoria_producto_insti.codigo_categoria_prod_insti", '=', Input::get('dataId'));
+		}
+		$query->distinct();
+		$query->orderby('text','asc');
+		$query->limit(20);
+		$categories = $query->get();
+
+		if(Auth::check() && RegistroSesion::institution()->validacion_categorias_marketplace && $validacion_categorias_marketplace) {
+			$categories_marketplace = TipoPago::getCategoriasMarketplace();
+			$categories = $categories->filter(function ($value) use ($categories_marketplace) {
+				return in_array($value->codigo_cat_padre_producto, $categories_marketplace);
+			});
+		}
+
+
+
+
+		return $categories;
 	}
 
 	public static function getCategoryProduct($category)

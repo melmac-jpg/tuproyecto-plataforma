@@ -39,6 +39,8 @@ app || (app = {});
             'marketplace/compras/payment/:payment/edit(?*queryString)': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/evaluaciongeneral(/)(?*queryString)': 'getPurchaseGeneralEvaluation',
+            'marketplace/compras/:purchase/create(?*queryString)': 'getPurchaseOffer',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
@@ -60,6 +62,7 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
+            'encuesta/responder/:survey(?*queryString)': 'getSurveyResponse',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -790,7 +793,7 @@ app || (app = {});
                 this.marketPlaceDetailView.undelegateEvents();
             }
 
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ 
+            this.marketPlaceDetailView = new app.MarketPlaceDetailView({
                 model: this.marketPlaceModel,
                 parameters: {
                     params: queries
@@ -945,12 +948,14 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
+
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
                 return;
             }
-            var purchase_id =  queries.purchase || '' 
+            var purchase_id =  queries.purchase || '';
+
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -971,9 +976,43 @@ app || (app = {});
         },
 
         /**
-        * render marketplace purchase evaluation
-        * show create form evaluation purchase marketplace
-        */
+         * render marketplace base
+         * show create form product marketplace for offer
+         */
+        getPurchaseOffer: function (purchase, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            queries.purchase = purchase || '';
+            if(!window.Misc.checkSession(false)) {
+                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.offer.create', queries)) );
+                return;
+            }
+
+            this.purchaseModel = new app.PurchaseModel();
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product, 'purchase': queries.purchase}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
+            }
+
+
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
+        },
+
+        /**
+         * render marketplace purchase evaluation
+         * show create form evaluation purchase marketplace
+         */
         getPurchaseEvaluation: function (tab, purchase) {
             this.purchaseModel = new app.PurchaseModel();
             this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
@@ -990,6 +1029,27 @@ app || (app = {});
                 }
             });
             this.purchaseModel.fetch({data: {type:'attachment'}});
+        },
+
+        /**
+         * render marketplace purchase evaluation
+         * show create form evaluation purchase marketplace
+         */
+        getPurchaseGeneralEvaluation: function () {
+
+            this.voucherModel = new app.VoucherModel();
+
+
+            if ( this.purchaseGeneralEvaluationView instanceof Backbone.View ){
+                this.purchaseGeneralEvaluationView.stopListening();
+                this.purchaseGeneralEvaluationView.undelegateEvents();
+            }
+
+            this.purchaseGeneralEvaluationView = new app.MarketPlacePurchaseGeneralEvaluationView({
+                model: this.voucherModel
+            });
+            this.voucherModel.fetch();
+
         },
 
         /**
@@ -1200,6 +1260,28 @@ app || (app = {});
             this.surveyModel.fetch({ data: queries });
         },
 
+        getSurveyResponse: function (survey, queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });
+            this.surveyModel.fetch({ data: queries });
+        },
+
         /**
         * get survey preview
         * @param survey
@@ -1320,7 +1402,7 @@ app || (app = {});
         */
         getPayment: function (payment, queryString) {
             var parameters = { 'purchase': payment };
-            
+
             if(!_.isNull(queryString)){
                 parameters.promotion_code = queryString;
             }

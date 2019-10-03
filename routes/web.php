@@ -253,7 +253,11 @@ Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 {
 	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
-
+	Route::group(['prefix' => 'fase', 'as' => 'fase.'], function()
+	{
+		Route::resource('adjunto', 'AdjuntoFaseUsuarioController', ['only' => ['index', 'store', 'update']]);
+	});
+	Route::resource('fase', 'FaseController', ['only' => ['index', 'update']]);
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
 	Route::get('{convocatoria}', ['as' => 'convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
@@ -327,7 +331,12 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 {
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
+	//Prefix Eval Purchase
+	Route::resource('voucher', 'VoucherController', ['only' => ['index']]);
+	Route::resource('categoriaproducto', 'CategoriaProductoController', ['only' => ['index']]);
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+	Route::get('compras/evaluaciongeneral', ['as' => 'evaluaciongeneral', 'uses' => 'EvaluacionGeneralCompraController@evaluate']);
+	Route::get('providerlist', ['as' => 'provider.index', 'uses' => 'UsuarioController@listProviders']);
 
 	// Marketplace deliberables agreement purchase
 	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
@@ -341,6 +350,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 		Route::resource('promocion', 'PromocionController', ['except' => ['destroy']]);
+		Route::resource('informe', 'AdjuntoAcuerdoController', ['only' => ['index','store','update','destroy']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
@@ -351,21 +361,23 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 		{
 			Route::post('confirmar', ['as' => 'confirmar', 'uses' => 'AcuerdoController@confirmar']);
 		});
-		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
 
+		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
         Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
 
         Route::group(['middleware' => ['pasos_compra']], function () {
-            Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit','update']]);
+            Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit','update'] ]);
 		    Route::resource('payment', 'PagoCompraController', ['only' => ['edit','update']]);
 		    Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit','update']]);
+
         });
-      
+
+      	Route::get('{purchase}/create', ['as' => 'offer.create', 'uses' => 'CompraController@create']);
 		Route::get('success/{purchase}', ['as' => 'success', 'uses' => 'ConfirmarCompraController@success']);
 		Route::get('validvoucher/{purchase}', ['as' => 'validvoucher', 'uses' => 'CompraController@validVoucher']);
 	});
-	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 
+	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 	Route::get('{tab}', ['as' => 'tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
 Route::resource('marketplace', 'ProductoController', ['except' => ['edit']]);
@@ -409,7 +421,8 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 Route::group(['prefix' => 'encuesta', 'as' => 'encuesta.'], function()
 {
 	Route::get('register', ['as' => 'register', 'uses' => 'EncuestaController@register']);
-	Route::get('aplicar/{encuesta}/{usuario}', ['as' => 'aplicar', 'uses' => 'EncuestaController@aplicar']);
+	Route::get('aplicar/{encuesta}/{usuario?}', ['as' => 'aplicar', 'uses' => 'EncuestaController@aplicar']);
+	Route::get('responder/{encuesta}', ['as' => 'responder', 'uses' => 'EncuestaController@responder']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'cancelar', 'uses' => 'EncuestaController@cancelar']);
 	Route::get('informe', ['as' => 'informe', 'uses' => 'EncuestaController@informe']);

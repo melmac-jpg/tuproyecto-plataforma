@@ -12,14 +12,16 @@ use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 
 use Zizaco\Entrust\Traits\EntrustUserTrait;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
+use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 
 use App\Models;
+use App\Rol, App\TerminosCondiciones;
 
-class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
+class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
 
 	/**
@@ -42,7 +44,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'instagram_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad'];
 
 	/**
 	 * The attributes nulleables from the model.
@@ -116,7 +118,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		{
 			// Valid unique identification
 			$institution = RegistroSesion::institution();
-			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario']))
+			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario']) && RegistroSesion::getValidateIdentification())
 			{
 				$query = self::query();
 				$query->join('core.usuario_institucion', function($join) use ($institution) {
@@ -335,7 +337,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    		$query = Usuario::query();
 		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
-			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))
+			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario')),
+			DB::raw("(SELECT CASE WHEN aceptacion_terminos.fecha_aceptacion_terminos IS NULL THEN FALSE ELSE TRUE END  FROM seguridad.aceptacion_terminos
+  				JOIN param.version_terminos ON aceptacion_terminos.codigo_version_terminos = version_terminos.codigo_version_terminos
+  				JOIN param.terminos_condiciones ON version_terminos.codigo_terminos_condiciones = terminos_condiciones.codigo_terminos_condiciones
+  				JOIN core.usuario_institucion ON usuario_institucion.codigo_usuario = usuario.codigo_usuario
+  				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion." 
+  				WHERE terminos_condiciones.tipo_terminos ='".TerminosCondiciones::getTypeTerms('mentoring')."'
+  				AND usuario_institucion.codigo_usuario_institucion = aceptacion_terminos.codigo_usuario_institucion) AS terminos_aceptados")
 		);
 
 		// City / Country
@@ -527,6 +536,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->linkedin_usuario = $user->linkedin_usuario;
 
 		$object->mentor = $user->mentor;
+		$object->terminos_aceptados = $user->terminos_aceptados;
 		$object->owner = false;
 		if(Auth::check()) {
 			$object->state_friendship = $user->state_friendship;
@@ -564,7 +574,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// attachment
 			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
         }
-         
+
         if(RegistroSesion::institution()->datos_socio_economicos){
             $object->jefe_hogar = $user->jefe_hogar;
             $object->discapacidad = $user->discapacidad;
@@ -644,6 +654,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
         $query->where('item_evaluacion_compra.codigo_estado', '=', Estado::getState('active'));
         $query->where('item_evaluacion_compra.tipo_item_evaluacion_compra', '=', $type);
+        $query->where('item_evaluacion_compra.codigo_institucion', '=', RegistroSesion::getInstitution());
    		$query->orderby('nombre_item_evaluacion_compra','asc');
 
    		return $query->get()->toArray();
@@ -740,11 +751,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
 		});
 
 		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->whereNotNull('usuario.nombre_usuario');
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
@@ -759,6 +772,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$query->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution());
 		        $query->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		    });
+		}else{
+
+			$query->join('seguridad.rol_usuario', function($join) {
+				$join->on('rol_usuario.user_id', '=', 'usuario.codigo_usuario')
+					->where('rol_usuario.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('rol_usuario.codigo_estado', '=', Estado::getState('active'))
+					->where('rol_usuario.role_id','=', Rol::getRole('seller'));
+			});
 		}
 
 		if(Input::has('q')){
@@ -771,7 +792,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$query->distinct();
 		$query->orderby('text', 'asc');
-		return $query->take(50)->get();
+
+		return $query->take(20)->get();
 	}
 
 	/**
@@ -1016,5 +1038,48 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
     public function getEmailForPasswordReset()
     {
         return $this->correo_electronico;
-    }
+	}
+
+	public static function validateMailtoVote($email)
+   	{
+		$response = true;
+		$domines = array(
+			"vcbox",
+			"mygeoweb",
+			"hideweb",
+			"mailbox",
+			"yopmail",
+			"emailna",
+			"mohmal",
+			"1blackmoon",
+			"mailsac",
+			"yopmail",
+			"oqiwq",
+			"aklqo",
+			"iemclyl",
+			"vcbox",
+			"desoz",
+			"hacku",
+			"mailinbox",
+			"mywrld",
+			"qwhealth",
+			"mail777"
+		);
+		$fullDomaine = trim(substr($email, strpos($email,'@')+1));
+		$array_domine = explode(".", $fullDomaine);
+		$domine = $array_domine[0];
+		if(in_array($domine, $domines))
+			$response = false;
+
+		return $response;
+	}
+
+	public function getJWTIdentifier()
+	{
+		return $this->getKey();
+	}
+	public function getJWTCustomClaims()
+	{
+		return [];
+	}
 }

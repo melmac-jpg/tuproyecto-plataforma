@@ -4,8 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
-
-use Auth, Config, App, AWS;
+use Aws\S3\Exception\S3Exception;
+use Auth, Config, App, AWS, Log;
 
 class Adjunto extends Model {
 
@@ -47,15 +47,23 @@ class Adjunto extends Model {
 			        'Body'   =>  fopen($file_path, 'rb'),
 			        'ACL'    => 'public-read'
 			    ]);
-				
+
    				$response = new \stdClass();
 				$response->success = true;
 				$response->file_path = $result['ObjectURL'];
 				return $response;
-			} catch (\Exception $e) {
-				throw new \Exception($e->getMessage());
+			} catch (S3Exception $e) {
+				$errormsg = $e->getMessage();
+				Log::error($errormsg);
+				throw new \Exception($errormsg);
+			}catch (\Exception $e) {
+				$errormsg = $e->getMessage();
+				Log::error($errormsg);
+				throw new \Exception($errormsg);
 			}
 		}
-		throw new \Exception('file is undefined');
+		$errormsg = 'file is undefined';
+		Log::error();
+		throw new \Exception($errormsg);
 	}
 }

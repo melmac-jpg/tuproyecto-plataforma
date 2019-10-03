@@ -1,6 +1,7 @@
 %dinamiza-partners {
 	#dinamiza-partners {
-		background-color: $snow;
+		background: transparent url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/2019/partners/partners-bg.jpg') no-repeat center;
+
 		position: relative;
 		overflow: hidden;
 
@@ -14,18 +15,6 @@
 			@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 				padding: rem-calc(30 0);
 			}
-		}
-
-		&:before {
-			background-size: 100% 100%;
-			width: 100%;
-			position: absolute;
-			bottom: 0;
-			content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/partners/dinamiza-partners-bg.png');
-		}
-
-		.partners-subtitle {
-			color: $charcoal;
 		}
 
 		.slick-dinamiza-partners {

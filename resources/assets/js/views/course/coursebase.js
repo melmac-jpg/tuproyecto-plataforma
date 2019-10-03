@@ -14,8 +14,7 @@ app || (app = {});
 		el: '#course-content',
 		template: _.template( ($('#course-main-tpl').html() || '') ),
 		events: {
-            'click #checkbox1': 'clickFilter1',
-            'click #checkbox2': 'clickFilter2'
+            'change #form-filter-courses': 'clickFilter1'
 		},
 		parameters: {
 			type: 'default',
@@ -36,6 +35,7 @@ app || (app = {});
 			this.callListCourse = new app.CourseList();
 			this.callListWebinar = new app.CourseList();
 			this.callListLecture = new app.CourseList();
+
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -62,13 +62,12 @@ app || (app = {});
 			// Initialize Attributes
 			var attributes = {};
 			attributes.type = this.parameters.type;
-
-			this.$el.html( this.template(attributes) );
-
 			this.$wrapperCourse = this.$('#contentnav-course-list');
+			this.$wrapperNoted = this.$('#contentnav-noted-list');
 			this.$wrapperWebinar = this.$('#contentnav-webinar-list');
 			this.$wrapperLecture = this.$('#contentnav-lecture-list');
 			this.$el.html( this.template(attributes) );
+
 
 			$( window ).off("scroll");
 		},
@@ -97,7 +96,7 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				$(document).foundation('tab', 'reflow'); 
+				$(document).foundation('tab', 'reflow');
 			}
 		},
 
@@ -188,7 +187,29 @@ app || (app = {});
 		*/
 		onGetBrowse: function () {
 
+
+            if( this.courseNotedListView instanceof Backbone.View ) {
+                this.courseNotedListView.stopListening();
+                this.courseNotedListView.undelegateEvents();
+            }
+
+            // Intance and get Data of Course list view
+            this.courseNotedListView = new app.CourseBrowseListView( {
+                el: this.$wrapperNoted,
+                collection: this.callListCourse,
+                parameters: {
+                    dataFilter: {
+                        typeCourse: 'noted',
+                        limit: 3
+                    },
+                    'ul-view': this.$('#course-content-noted')
+                }
+            } );
+            this.courseNotedListView.render();
+            this.courseNotedListView.trigger('getdata');
+
 			// Collection Browse filter for course
+
 
 			if( this.courseBrowseListView instanceof Backbone.View ) {
 				this.courseBrowseListView.stopListening();
@@ -202,7 +223,7 @@ app || (app = {});
 				parameters: {
 					dataFilter: {
 						typeCourse: 'course',
-						limit: 5
+                        limit: 5
 					},
 					'ul-view': this.$('#course-content-list')
 				}
@@ -275,27 +296,35 @@ app || (app = {});
 			this.courseListView.render();
 			this.courseListView.trigger('getdata');
 		},
-        clickFilter1: function(){
-            var mensaje = " la funcion se ejecuto y valor del check es: ";
-            var check1 = $("#checkbox1").prop("checked");
-            if(check1){
-                mensaje = mensaje+check1;
-            }else{
-                mensaje = mensaje+check1;
-            }
-            alert(mensaje);
-        },
-        clickFilter2: function(){
-            var mensaje = " la funcion se ejecuto y valor del check es: ";
-            var check1 = $("#checkbox2").prop("checked");
-            if(check1){
-                mensaje = mensaje+check1;
-            }else{
-                mensaje = mensaje+check1;
-            }
-            alert(mensaje);
-        }
+        clickFilter1: function(e){
+		    e.preventDefault();
 
+		    var _this = this;
+
+            var check1 = $('#payment').prop("checked");
+            var check2 = $('#free').prop("checked");
+            var params = {
+                el: _this.$('#content-section-courses'),
+                collection: _this.callListCourse,
+                parameters: {
+                    type: 'cursos',
+                    action: '',
+                    dataFilter: {},
+                    'ul-view': _this.$('#browse-list-courses')
+                }
+            };
+            if(check1 && check2){
+                _this.renderViewLearn(params);
+            }else if (check1 && !check2){
+                params.parameters.dataFilter = {typeCourse: 'course',payment: 'pago'};
+                _this.renderViewLearn(params);
+            }else if(check2 && !check1){
+                params.parameters.dataFilter = {typeCourse: 'course',payment: 'gratis'};
+                _this.renderViewLearn(params);
+            }else{
+                _this.renderViewLearn(params);
+            }
+        }
 	});
 
 })(jQuery, this, this.document);

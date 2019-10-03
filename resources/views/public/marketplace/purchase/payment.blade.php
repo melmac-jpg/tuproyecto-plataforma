@@ -27,7 +27,7 @@
 			@foreach(App\TipoPago::getTypes() as $type)
 				<div class="row">
 					<div class="small-12 columns text-center">
-						<input name="payment" id="payment-{{ $type->codigo_tipo_pago }}" type="radio" class="payment-type" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
+						<input name="payment" id="payment-{{ $type->codigo_tipo_pago }}" type="radio" class="payment-type" value="{{ $type->codigo_tipo_pago }}" checked>
 						<label for="payment-{{ $type->codigo_tipo_pago }}" class="">
 							<span class="text-md dark-text lighter-text">{{ $type->nombre_tipo_pago }} <span class="light-text">{{ $type->descripcion_tipo_pago ? '('.$type->descripcion_tipo_pago.')' : '' }}</span></span>
 						</label>
@@ -57,7 +57,7 @@
 										<div class="bottom-item-list no-border">
 											<ul class="no-bullet options-bottom-item">
 												<li>
-                                                    @if(!is_null($purchase->descuento)) 
+                                                    @if(!is_null($purchase->descuento))
                                                         <span class="text-xlg dark-text heavy-text text-line-through">
                                                             ${{ number_format($purchase->valor_total_compra,2,',','.') }}
                                                         </span>
@@ -69,7 +69,7 @@
                                                             ${{ number_format($purchase->descuento,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
                                                         </span>
-                                                    @else   
+                                                    @else
                                                         <span class="text-xlg dark-text heavy-text">
                                                             ${{ number_format($purchase->valor_total_compra,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
@@ -86,7 +86,10 @@
 				</ul>
 			</div>
 			<div class="row">
-				<div class="mobile-12 small-11 tablet-4 medium-3 tablet-centered columns">
+				<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 columns">
+					<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
+				</div>
+				<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
                     @if(isset($promotion_code) && !empty($promotion_code))
 					    <input name="promotion_code" type="hidden" value="{{ $promotion_code }}">
                     @endif

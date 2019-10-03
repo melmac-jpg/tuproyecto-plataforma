@@ -26,13 +26,15 @@
 					<div class="reg-content-box">
 						<div class="row">
 							<div class="tablet-6 columns input-field">
-								<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate" required>
-								<label for="nombre_usuario">Nombre</label>
+								<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate"  required>
+								<label for="nombre_usuario">Nombre (*)</label>
+								<small class="error">¡El nombre es obligatorio!</small>
 							</div>
 
 							<div class="tablet-6 columns input-field">
 								<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" class="validate" pattern="[a-zA-Z]+" required>
-								<label for="primer_apellido_persona">Primer apellido</label>
+								<label for="primer_apellido_persona">Primer apellido (*)</label>
+								<small class="error">¡El primer apellido es obligatorio!</small>
 							</div>
 						</div>
 						<div class="row">
@@ -48,14 +50,15 @@
 										<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 									@endforeach
 								</select>
-								<label for="genero_persona">Sexo</label>
+								<label for="genero_persona">Sexo (*)</label>
 							</div>
 						</div>
 						<div class="row">
 							<div class="tablet-6 columns input-field">
 								<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 								</select>
-								<label for="codigo_ciudad">Ciudad</label>
+								<label for="codigo_ciudad">Ciudad (*)</label>
+								<small class="error">Debe seleccionar una ciudad</small>
 							</div>
 
 							<div class="tablet-6 columns input-field">
@@ -83,7 +86,7 @@
 										@endfor
 									</select>
 								</div>
-								<label class="active">Fecha de nacimiento</label>
+								<label class="active">Fecha de nacimiento (*)</label>
 							</div>
 						</div>
 						@if($institution->identificacion_registro)
@@ -91,7 +94,8 @@
 								<div class="tablet-6 columns input-field">
 									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>" data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 									</select>
-									<label for="tipo_identificacion_usuario">Tipo de identificación</label>
+									<label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
+									<small class="error">Debe seleccionar un tipo de identificación</small>
 								</div>
 
 								<div class="tablet-6 columns input-field">
@@ -104,17 +108,17 @@
 
 						<div class="row">
 							<div class="tablet-6 columns input-field">
-								<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
-								<label for="nickname_usuario">Nickname</label>
+								<input type="text" name="nickname_usuario" id="nickname_usuario" value=" <%- nickname_usuario ? nickname_usuario : '{{ $userNicknameProvisional }}' %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
+								<label for="nickname_usuario">Nickname (*)</label>
 								<span class="nickname-field-message success-text hidesoft"></span>
 								<span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
 							</div>
-
 							<div class="tablet-6 columns input-field">
 								<div>
-									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate" required>
+									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate error" required>
 								</div>
-								<label class="active" for="movil_usuario">Celular</label>
+								<label class="active" for="movil_usuario">Celular (*)</label>
+								<small class="error">Debe Ingresar un número telefónico</small>
 							</div>
                         </div>
 
@@ -276,6 +280,7 @@
                         @endif
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
+						<small class="alert-text">(*) campos obligatorios</small>
 					</div>
 				</div>
 			</div>
@@ -305,7 +310,7 @@
 	{{-- Identification template --}}
 	<script type="text/template" id="identification-user-tpl">
 		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" pattern=".{4,}" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
-        <label for="identificacion_usuario">Número de identificación</label>
+        <label for="identificacion_usuario">Número de identificación (*)</label>
         <small class="error">¡Mínimo 4 caracteres!</small>
 	</script>
 @stop

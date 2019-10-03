@@ -224,6 +224,17 @@ app || (app = {});
             this.listenTo(media, 'trackViewed', this.trackViewed);
 
             media.addEventListener('ended', function (e) {
+                $courseAttachment = new app.CourseThemeAttachedModel();
+                $courseAttachment.idAttribute = 'url_adjunto';
+
+                if(_this.currentLecture.state_review !== true)
+                {
+                    $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
+                        'url_adjunto':_this.currentLecture.url_adjunto,
+                        'srcparams': _this.currentLecture.srcparams
+                    }, {type : 'PATCH'});
+                }
+
                 _this.swapVideo('next');
             }, false);
 
@@ -258,7 +269,6 @@ app || (app = {});
         * @param String interval
         */
         trackViewed : function (timeInterval, interval) {
-
             var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length)
                 && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
                 && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
@@ -310,7 +320,7 @@ app || (app = {});
 
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
 
-                    if( inDoc != -1 ) {
+                    if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 
                         this.currentLecture = nextLecture;
                         this.currentTheme = nextTheme;
@@ -327,7 +337,7 @@ app || (app = {});
 
                 inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
 
-                if( inDoc != -1 ) {
+                if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 
                     this.currentLecture = nextLecture;
                     this.currentTheme = oldTheme;

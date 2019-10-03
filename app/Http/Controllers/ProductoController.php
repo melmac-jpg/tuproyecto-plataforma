@@ -84,6 +84,8 @@ class ProductoController extends Controller {
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
+
+
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
@@ -177,7 +179,7 @@ class ProductoController extends Controller {
             $response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
             return Response::json($response);
         }
-        
+
 		return View::make('public/marketplace/main');
 	}
 
@@ -346,7 +348,7 @@ class ProductoController extends Controller {
         if(!Institucion::hasPermission('create-products')) {
             abort(403);
         }
-        
+
 		if (Request::ajax()) {
 
 			$product = Producto::find(Input::get('codigo_producto'));

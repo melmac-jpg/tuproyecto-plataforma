@@ -1,32 +1,6 @@
 // Styles for programs main
 // ------------------------
 %programs-main {
-	@include margin-item-top;
-
-	.content-programs-list {
-		padding: {
-			top: rem-calc(15);
-		}
-
-		.browse-list-programs {
-
-			.content-item-list {
-
-				.description-list-item {
-					overflow: hidden;
-					height: rem-calc(56);
-					margin: {
-						bottom: rem-calc(10);
-					}
-				}
-
-				.program-state {
-					display: block;
-					margin: rem-calc(7 0 0);
-				}
-			}
-		}
-	}
 
 	.stage-label-content {
     display: inline-block;
@@ -62,6 +36,10 @@
 	}
 }
 
+.program-main-title {
+	font-size: rem-calc(34);
+}
+
 // icon circle program
 .wrap-icon-program {
 	margin: {
@@ -88,3 +66,23 @@
 		}
 	}
 }
+
+#program-preview-diagnostic{
+	.inner-panel-program-review{
+		#chart-area-result-program{
+            margin-top: -60px;
+            margin-bottom: -105px;
+            @media #{$mobile-only} {
+                margin-bottom: -50px;
+                margin-top:-60px;
+            }
+		}
+	}
+}
+
+#program-preview-opportunities{
+	.inner-panel-program-review{
+		margin-top: -50px;
+	}
+}
+

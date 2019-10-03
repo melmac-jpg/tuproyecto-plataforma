@@ -9,6 +9,10 @@
 	// my purchases list
 	ul.list-my-purchases, ul.list-my-sales {
 
+		> li {
+			overflow: visible;
+		}
+
 		.item-wrap-list {
 			padding-bottom: rem-calc(54);
 
@@ -35,6 +39,8 @@
 						> label {
 							display: block;
 							text-align: left;
+							word-break: normal;
+							white-space: pre-wrap;
 						}
 					}
 				}

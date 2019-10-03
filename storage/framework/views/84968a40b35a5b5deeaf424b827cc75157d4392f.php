@@ -10,7 +10,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate" length="200">
-				<label for="nombre_usuario">Nombre</label>
+				<label for="nombre_usuario">Nombre (*)</label>
 			</div>
 		</div>
 		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="">
@@ -61,7 +61,7 @@
 						<option value="<?php echo e($category->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($category->key); ?>' ? 'selected': ''%> ><?php echo e($category->value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.project.industry')); ?>:</label>
+				<label><?php echo e(transtp('entities.project.industry')); ?> (*)</label>
 			</div>
 		</div>
 
@@ -145,7 +145,13 @@
 				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
 			</div>
 		</div>
-
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-instagram prefix"></i>
+				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" placeholder="https://instagram.com" pattern="url" class="validate">
+				<label for="instagram_usuario" data-error="La url no es valida.">Instagram</label>
+			</div>
+		</div>
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-linkedin prefix"></i>
@@ -440,6 +446,55 @@
 	</div>
 </script>
 
+
+<script type="text/template" id="qq-attachments-final-report-template">
+
+	<div class="qq-uploader-selector qq-uploader-one-attachment">
+		<div class="content-attachment scroll-general-v">
+			<ul class="no-bullet inline-list-grid align-center">
+				<li class="text-right">
+					<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+						<li>
+							<div class="qq-progress-bar-container-selector">
+								<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+							</div>
+							<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+							<a class="preview-link dark-text" target="_blank">
+								<span class="qq-upload-file-selector qq-upload-file text-md"></span>
+							</a>
+							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+							<span class="qq-upload-size-selector qq-upload-size"></span>
+							<button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-close sky-blue mdi-24"></i>
+							</button>
+							<button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-reload sky-blue mdi-24"></i>
+							</button>
+							<button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+								<i class="mdi mdi-delete sky-blue mdi-24"></i>
+							</button>
+							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+						</li>
+						</li>
+					</ul>
+				</li>
+				<li class="text-right has-image no-wrap">
+					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+						<i class="mdi mdi-upload"></i>
+					</div>
+					<a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
+						<i class="mdi mdi-download"></i>
+					</a>
+					<span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
+				</li>
+			</ul>
+		</div>
+
+		
+	</div>
+</script>
+
 	
 
 
@@ -528,7 +583,7 @@
 	<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"><%- biografia_usuario %><%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> <?php echo isset($biografia) ? $biografia : ''; ?>  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
@@ -560,6 +615,15 @@
 	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
 		<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+	</div>
+</script>
+
+
+<script type="text/template" id="info-stage-project-tpl">
+	<div>
+		<% if(typeof stage !== 'undefined' && stage ) { %>
+			<span><%- stage %> </span>
+		<% } %>
 	</div>
 </script>
 
@@ -608,6 +672,9 @@
 		</li>
 		<li>
 			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
+		</li>
+		<li>
+			<a href="<%- instagram_usuario %>" title="Facebook" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
 		</li>
 		<li>
 			<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>

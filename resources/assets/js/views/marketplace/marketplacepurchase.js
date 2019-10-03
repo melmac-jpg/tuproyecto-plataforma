@@ -5,7 +5,7 @@
 */
 
 //Global App Backbone
-app || (app = {});
+app || (app = {} );
 
 (function ($, window, document, undefined) {
 
@@ -31,12 +31,19 @@ app || (app = {});
             //Init Attribute
             this.purchaseModel = new app.PurchaseModel();
 
-            if(!_.isEmpty(this.parameters.dataFilter['purchase'])){
-                purchase = this.parameters.dataFilter['purchase'];
-                this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
-                this.purchaseModel.fetch();
+            if(!_.isEmpty(this.parameters.dataFilter.purchase)){
+                _this = this;
+                this.purchaseModel.idAttribute = 'codigo_compra';
+                this.purchaseModel.set( {'codigo_compra': this.parameters.dataFilter.purchase}, {'silent':false} );
+                this.purchaseModel.fetch({ success: function () {
+                        _this.render();
+                } });
+
+
 
             }
+
+
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -60,7 +67,7 @@ app || (app = {});
         render: function() {
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
-            attributes.precio_oferta = this.purchaseModel.get('valor_total_compra') || 0;
+            attributes.oferta = this.purchaseModel.get('valor_total_compra') || 0;
 
             this.$el.html( this.template(attributes) );
 

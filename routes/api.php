@@ -13,9 +13,10 @@ use Illuminate\Http\Request;
 |
 */
 
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:api');
+/*
+| Security Token AWT Api
+*/
+Route::post('login', 'Security\AuthController@authenticate');
 
 /*
 | Prefix Api
@@ -29,3 +30,7 @@ Route::resource('curso', 'CursoController', ['only' => ['index']]);
 Route::resource('blog', 'BlogController', ['only' => ['index']]);
 Route::resource('evento', 'EventoController', ['only' => ['index']]);
 Route::resource('foro', 'ForoController', ['only' => ['index','show']]);
+
+Route::group(['middleware' => ['jwt.verify']], function() {
+	Route::resource('user', 'User\UserController', ['only' => ['store']]);
+});

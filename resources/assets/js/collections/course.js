@@ -8,20 +8,16 @@
 app || (app = {});
 
 (function (window, document, undefined) {
-
     app.CourseList = Backbone.PageableCollection.extend({
-
         mode: 'server',
         url: function (){
            return window.Misc.urlFull( Route.route('aprende.curso.index') );
         },
         model: app.CourseModel,
-
         state: {
             firstPage: 0,
             pageSize: 15 //number of records to show by page
         },
-
         queryParams: {
             totalPages: null,
             totalRecords: null,
@@ -29,26 +25,22 @@ app || (app = {});
             currentPage: null,
             offset: function () { return this.state.currentPage * this.state.pageSize; }
         },
-
         /**
         * Constructor Method
         */
         initialize : function(){
         },
-
         /**
         * order by
         */
         // comparator: function(){
         // },
-
         /**
         * parse state of the paginator collection
         */
         parseState: function (resp, queryParams, state, options) {
             return {totalRecords: resp.total_entries};
         },
-
         /**
         * Return all the posts
         * @param Object resp, response of the server
@@ -57,5 +49,4 @@ app || (app = {});
             return resp.items;
         }
    });
-
 })(this, this.document);

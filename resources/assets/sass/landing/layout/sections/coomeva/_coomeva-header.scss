@@ -6,9 +6,28 @@
 			.top-bar-section {
 				#nav-menus-grid {
 					.right-top-menu {
-						.button-inst-secondary {
-							background-color: #6e1fab !important;
-							border-color: #6e1fab !important;
+						a {
+							@include border-radius(16px);
+							text-transform: initial;
+							font-weight: normal;
+							letter-spacing: normal;
+
+							&.color-as-link {
+								color: $coomeva-bright-green-color;
+
+								&:hover {
+									border: 0;
+								}
+							}
+
+							&.has-icon-help {
+								color: $base;
+							}
+
+							.md-hamburger__layer {
+								background-color: $base;
+							}
+
 						}
 					}
 				}
@@ -17,8 +36,17 @@
 			.title-area {
 				.singin-buttons-top-menu {
 					.button-inst-secondary {
-						background-color: #6e1fab !important;
-						border-color: #6e1fab !important;
+						text-transform: initial;
+						font-weight: normal;
+						letter-spacing: normal;
+					}
+				}
+			}
+
+			.singin-buttons-top-menu {
+				.has-icon-help {
+					i {
+						color: $coomeva-bright-green-color;
 					}
 				}
 			}

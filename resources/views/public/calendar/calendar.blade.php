@@ -36,6 +36,6 @@
 	</section>
 
 	<script type="text/template" id="modal-participate-event-tpl">
-		<p>¿Realmente deseas participar en este evento?</p>
+		<p>{{ transtp('event.modal') }}</p>
 	</script>
 @stop
