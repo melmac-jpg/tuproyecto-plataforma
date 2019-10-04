@@ -1,4 +1,4 @@
-@extends('public.search.search')
+  @extends('public.search.search')
 
 @section('search.content')
 	{{-- ------------------ Search Templates JS -------------------- --}}
