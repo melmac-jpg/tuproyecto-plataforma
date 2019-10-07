@@ -70,15 +70,32 @@ class AcuerdoController extends Controller
                     Log::error(sprintf('%s:%s', 'AcuerdoController:store', 'No se encuentra la compra'));
 					abort(404);
                 }
+
+                $product = Producto::find($purchase->codigo_producto);
+                if(!$product instanceof Producto) {
+                    abort(404);
+                }
                 
 				DB::beginTransaction();
 				try {
 					// Purchase agreement
 					$purchaseAgreement->codigo_compra = $purchase->codigo_compra;
 					$purchaseAgreement->codigo_estado = Estado::getState('progress');
-					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d');
-					$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
-					$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
+                    $purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d');
+  
+                    if($request->has('alcance_acuerdo_compra')) {
+                        $purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra') ;
+                    }else{
+                        $purchaseAgreement->alcance_acuerdo_compra =  $product->alcance_servicio ?? '';
+                    }
+
+                    if($request->has('resultados_acuerdo_compra')) {
+                        $purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
+                    }else{
+                        $purchaseAgreement->resultados_acuerdo_compra = $product->resultados_servicio ?? '';
+                    }
+					 
+					
 					$purchaseAgreement->save();
 
 					// Activity agreement
@@ -98,14 +115,15 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
                         $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
-                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        if(isset($act_agreement['actividad_acuerdo_fija']) ){
+                            $activityAgreement->actividad_acuerdo_fija = $act_agreement['actividad_acuerdo_fija'];
                         }
 						$activityAgreement->save();
 					}
 
 					// User agreement
-					$usersAgreement = collect($request->input('asesor_acuerdo'));
+                    $usersAgreement = collect($request->input('asesor_acuerdo'));
+                    
 					foreach ($usersAgreement as $user_agreement) {
 
 						if(empty($user_agreement['codigo_grupo_usuario'])){
@@ -128,7 +146,8 @@ class AcuerdoController extends Controller
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$userAgreement->codigo_estado = Estado::getState('active');
 						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
-						$userAgreement->save();
+                        $userAgreement->save();
+                       
 					}
 
 					// Deliverable agreement
@@ -261,8 +280,17 @@ class AcuerdoController extends Controller
             try
             {
             	// Purchase agreement
-				$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
-				$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
+                if($request->has('alcance_acuerdo_compra')) {
+                    $purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra') ;
+                }else{
+                    $purchaseAgreement->alcance_acuerdo_compra =  $product->alcance_servicio ?? '';
+                }
+
+                if($request->has('resultados_acuerdo_compra')) {
+                    $purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
+                }else{
+                    $purchaseAgreement->resultados_acuerdo_compra = $product->resultados_servicio ?? '';
+                }
 				$purchaseAgreement->save();
 
 				$activities = collect($request->input('actividad_acuerdo'));
@@ -282,8 +310,8 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
                         $activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-                        if(isset($act_agreement['actividad_acuerdo_fijo']) ){
-                            $activityAgreement->actividad_acuerdo_fijo = $act_agreement['actividad_acuerdo_fijo'];
+                        if(isset($act_agreement['actividad_acuerdo_fija']) ){
+                            $activityAgreement->actividad_acuerdo_fija = $act_agreement['actividad_acuerdo_fija'];
                         }
 						$activityAgreement->save();
 
@@ -422,7 +450,7 @@ class AcuerdoController extends Controller
 
 	            // Commit Transaction
 				DB::commit();
-                return response()->json(['success' => true, 'message' => 'El acuerdo se ha editado correctamente!!']);
+                return response()->json(['success' => true, 'toedit' => true, 'message' => 'El acuerdo se ha editado correctamente!!']);
 
             }catch(\Exception $e){
             	DB::rollback();
@@ -482,8 +510,9 @@ class AcuerdoController extends Controller
 					throw new \Exception("No es posible recuperar la institution ".RegistroSesion::getInstitution());
 				}
 
-				$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
-
+                $assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
+                
+                
 				// Other actions institution
 				switch (RegistroSesion::getInstitution()) {
 					case Institucion::getInstitution('innpulsa'):
@@ -511,7 +540,7 @@ class AcuerdoController extends Controller
 
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true, 'message' => transtp('marketplace.agreement.confirmed')]);
+				return response()->json(['success' => true,  'message' => transtp('marketplace.agreement.confirmed')]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'AcuerdoController confirmar', $e->getMessage()));

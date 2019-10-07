@@ -87,18 +87,24 @@ app || (app = {});
             };
 
             var initDate = new Date();
-            $('.datepkactivityagree').datetimepicker({
-                startDate: initDate,
-                minDate: new Date(),
-                timepicker: false,
-                format: 'Y-m-d',
-                step: 30,
-                mask: '9999-19-39',
-                scrollInput: false,
-                value: initDate
-            });
+            if($('.datepkactivityagree').length){
+                $('.datepkactivityagree').each(function(i, obj) {
+                    obj.datetimepicker({
+                        startDate: initDate,
+                        minDate: new Date(),
+                        timepicker: false,
+                        format: 'Y-m-d',
+                        step: 30,
+                        mask: '9999-19-39',
+                        scrollInput: false,
+                        value: initDate
+                    });
+                });
+                
+                
+               
 
-  
+            }
            
 
             var _this = this;
@@ -120,6 +126,7 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.modelSale, 'change:codigo_compra', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
+            this.listenTo( this.activitiesList, 'add', this.removeActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
@@ -217,6 +224,8 @@ app || (app = {});
             {
                 this.fixedActivitiesList.add(this.fixedActivitiesArray);
                 this.fixedDeliverablesList.add(this.fixedDeliverablesArray);
+                var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			    this.$('#activities_required').val( countActivities || '' );
                 var countDeliverables = this.deliverablesList.length +  this.fixedDeliverablesList.length;
 			    this.$('#deliverables_required').val( countDeliverables || '' );
 
@@ -406,10 +415,22 @@ app || (app = {});
 			});
 
 			this.$wrapperActivities.append( view.render().el );
+            var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			this.$('#activities_required').val( countActivities || '' );
+
            
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_activities"]') );
+		},
+
+
+        /**
+		* run when it's removed an activity 
+		*/
+		removeActivity: function () {
+            var countActivities = this.activitiesList.length +  this.fixedActivitiesList.length;
+			this.$('#activities_required').val( countActivities || '' );
 		},
 
 
@@ -643,12 +664,12 @@ app || (app = {});
             if(this.fixedActivitiesList.length){
 
                 var initDateRequired = _.every(_this.fixedActivitiesList.toJSON(), function(item) {
-                        var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo: '';
+                        var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo : '';
                         return _this.isValidDate(new Date( initDate)) ;
                 });
 
                  var endDateRequired = _.every(_this.fixedActivitiesList.toJSON(), function(item) {
-                        var endDate = typeof(item.fecha_final_actividad_acuerdo)  !== 'undefined' ? item.fecha_final_actividad_acuerdo: '';
+                        var endDate = typeof(item.fecha_final_actividad_acuerdo)  !== 'undefined' ? item.fecha_final_actividad_acuerdo : '';
                         return _this.isValidDate(new Date( endDate)) ;
                 });
 
@@ -706,37 +727,51 @@ app || (app = {});
             if(this.fixedActivitiesList.length){
 
                 var initDateRequired = _.every(_this.fixedActivitiesList.toJSON(), function(item) {
-                        var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo: '';
+                        var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo : '';
                         return _this.isValidDate(new Date( initDate)) ;
                 });
 
                  var endDateRequired = _.every(_this.fixedActivitiesList.toJSON(), function(item) {
-                        var endDate = typeof(item.fecha_final_actividad_acuerdo)  !== 'undefined' ? item.fecha_final_actividad_acuerdo: '';
+                        var endDate = typeof(item.fecha_final_actividad_acuerdo)  !== 'undefined' ? item.fecha_final_actividad_acuerdo : '';
+                        return _this.isValidDate(new Date( endDate)) ;
+                });
+
+            } else if(this.activitiesList.length){
+  
+                var initDateRequired = _.every(_this.activitiesList.toJSON(), function(item) {
+                        var initDate = typeof(item.fecha_inicial_actividad_acuerdo)  !== 'undefined' ? item.fecha_inicial_actividad_acuerdo : '';
+                        return _this.isValidDate(new Date( initDate)) ;
+                });
+
+                 var endDateRequired = _.every(_this.activitiesList.toJSON(), function(item) {
+                        var endDate = typeof(item.fecha_final_actividad_acuerdo)  !== 'undefined' ? item.fecha_final_actividad_acuerdo : '';
                         return _this.isValidDate(new Date( endDate)) ;
                 });
 
             } else {
 
-                var initDateRequired = true;
+                var initDateRequired = false;
 
-                var endDateRequired = true;
+                var endDateRequired = false;
             }
 
             if(initDateRequired && endDateRequired ){
+
                 this.acceptSendConfirm = new app.ConfirmWindow({
                     model: _this.model,
                     parameters: {
                         template: _.template($("#agreement-send-to-confirm-tpl").html() || ""),
                         titleConfirm: "¡Enviar acuerdo de negociación!",
                         onConfirm: function () {
-
+                          
                             var data = window.Misc.formToJson(_this.$formCreate),
+                            
                             storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
 
                             _this.model.get('codigo_compra') || (storeData['codigo_compra'] = _this.parameters['sale']);
                             if(_this.fixedActivitiesList.length){
                                 _this.activitiesList.set(_this.fixedActivitiesList.toJSON(),{remove: false});
-                                _this.fixedActivitiesList.reset();         
+                                _this.fixedActivitiesList.reset();       
                             }
                             
                             if(_this.fixedDeliverablesList.length){
@@ -788,7 +823,7 @@ app || (app = {});
 							'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
 							'_token': $('meta[name="csrf-token"]').attr('content')
 						};
-
+                      
 						window.Misc.setSpinner( e.currentTarget );
 						$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
 
@@ -824,16 +859,14 @@ app || (app = {});
                 endDate = initDate;
             }
 
-            if( (new Date(minDate)) <= (new Date(today)) )
+            if( (new Date(initDate)) <= (new Date(today)) )
             {
                 minDate = initDate;
             }
 
-
-
              if(activity.get('codigo_actividad_acuerdo')>0)
              {
-    
+                    if($('#fecha_inicial_actividad_acuerdo-'+activity.id).length){
                         $('#fecha_inicial_actividad_acuerdo-'+activity.id).datetimepicker({
                             startDate: initDate,
                             minDate: minDate,
@@ -844,7 +877,9 @@ app || (app = {});
                             scrollInput: false,
                             value: initDate
                         });
-
+                    }
+                        
+                    if($('#fecha_final_actividad_acuerdo-'+activity.id).length){    
                         $('#fecha_final_actividad_acuerdo-'+activity.id).datetimepicker({
                             minDate: minDate,
                             timepicker: false,
@@ -855,9 +890,11 @@ app || (app = {});
                             startDate: endDate,
                             value: endDate
                         });
+                    }
 
              }else if( activity.get('codigo_actividad_servicio')>0 ){
-                             
+
+                    if($('#fecha_inicial_actividad_producto-'+activity.id).length){         
                         $('#fecha_inicial_actividad_producto-'+activity.id).datetimepicker({
                             startDate: initDate,
                             minDate: minDate,
@@ -868,7 +905,8 @@ app || (app = {});
                             scrollInput: false,
                             value: initDate
                         });
-
+                    }
+                    if($('#fecha_final_actividad_producto-'+activity.id).length){
                         $('#fecha_final_actividad_producto-'+activity.id).datetimepicker({
                             startDate: endDate,
                             minDate: minDate,
@@ -879,6 +917,8 @@ app || (app = {});
                             scrollInput: false,
                             value: endDate
                         });
+
+                    }    
              }            
         },
 
@@ -887,13 +927,18 @@ app || (app = {});
             var initDate = $(e.target).val();
             var id = $(e.target).data('id');
             var activityModel = this.activitiesList.get(id);
+
             if((typeof(activityModel) !== 'undefined') && (this.isValidDate(new Date(initDate))) ){         
                 activityModel.set('fecha_inicial_actividad_acuerdo',initDate);           
                 this.activitiesList.set(activityModel,{remove: false})
             }    
             this.activitiesList.each(function(activity) {
                  this.activityDate(activity);   
-                }, this)             
+                }, this) 
+
+                if(this.model.get('codigo_estado') === window._tp.getState['progress']){
+                    $('#send-agreement-confirm').attr("disabled", true);
+                }
             
         },
 
@@ -902,6 +947,8 @@ app || (app = {});
             var endDate = $(e.target).val();
             var id = $(e.target).data('id');
             var activityModel = this.activitiesList.get(id);
+
+           
             
             if((typeof(activityModel) !== 'undefined') && (this.isValidDate(new Date(endDate))) ){       
                 activityModel.set('fecha_final_actividad_acuerdo',endDate);         
@@ -909,7 +956,12 @@ app || (app = {});
             }
             this.activitiesList.each(function(activity) {
                  this.activityDate(activity);   
-                }, this)            
+                }, this)  
+
+                   
+            if(this.model.get('codigo_estado') === window._tp.getState['progress']){
+                $('#send-agreement-confirm').attr("disabled", true);
+            }       
             
         },
 
@@ -954,25 +1006,49 @@ app || (app = {});
 
         onDate: function (e) {
             e.preventDefault();
-            var initDate = $(e.target).val();
+           
             var today = new Date();
             today.setHours(0,0,0,0);
-
-            if( (new Date(initDate)) < (today) )
+            var initDate =  $('#fecha_inicial_actividad_acuerdo_nuevo').val();
+            var endDate = $('#fecha_final_actividad_acuerdo_nuevo').val();
+               
+            
+             
+              if( !this.isValidDate(new Date(initDate)) || ( (new Date(initDate)) < (new Date(today)) ) )
             {
                 initDate = today;
             }
 
-            $('#fecha_final_actividad_acuerdo_nuevo').datetimepicker({
-                startDate: initDate,
-                minDate: today,
-                timepicker: false,
-                format: 'Y-m-d',
-                step: 30,
-                mask: '9999-19-39',
-                scrollInput: false,
-                value: initDate
-            });
+            if( !this.isValidDate(new Date(endDate) )|| ( (new Date(endDate)) <= (new Date(initDate)) ) )
+            {
+                endDate = initDate;
+            }
+
+
+            if($('#fecha_inicial_actividad_acuerdo_nuevo').length){
+                $('#fecha_inicial_actividad_acuerdo_nuevo').datetimepicker({
+                    startDate: initDate,
+                    minDate: today,
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39',
+                    scrollInput: false,
+                    value: initDate
+                });
+            }  
+            if($('#fecha_final_actividad_acuerdo_nuevo').length){
+                $('#fecha_final_actividad_acuerdo_nuevo').datetimepicker({
+                    startDate: endDate,
+                    minDate: initDate,
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39',
+                    scrollInput: false,
+                    value: endDate
+                });
+            }
         }
 	});
 

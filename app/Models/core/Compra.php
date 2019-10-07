@@ -354,6 +354,8 @@ class Compra extends Model
             if($product instanceof Producto) {
                 $object->entregables_servicio = Producto::getDeliverableServicesArray($product);
                 $object->actividades_servicio = Producto::getActivityServicesArray($product);
+                $object->alcance_servicio = $product->alcance_servicio;
+                $object->resultados_servicio = $product->resultados_servicio;
             }
 		}
 
