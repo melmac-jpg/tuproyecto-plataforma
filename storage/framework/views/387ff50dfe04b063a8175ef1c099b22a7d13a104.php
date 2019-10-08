@@ -145,7 +145,7 @@
                                         <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                         <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                             <li>
-                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left"><?php echo e(transtp('marketplace.create.products')); ?></a>
                                             </li>
                                             <li>
                                                 <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
@@ -190,7 +190,7 @@
                                 <?php endif; ?>
                                 <?php if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') ): ?>
                                     <li>
-                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left"><?php echo e(transtp('marketplace.create.products')); ?></a>
                                     </li>
                                     <li>
                                         <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
