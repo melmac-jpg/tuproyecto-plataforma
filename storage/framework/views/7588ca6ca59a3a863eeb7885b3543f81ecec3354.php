@@ -5,8 +5,12 @@
 			<div class="tablet-4 columns input-field">
 				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
 					<option value="" disabled selected>Elige un propietario</option>
-					<option value="1">Usuario</option>
-					<option value="2">Entidad</option>
+                    <?php if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) ): ?>     
+					    <option value="<?php echo e(App\Usuario::typeUser('entity')); ?>">Entidad</option>
+                    <?php else: ?>
+                        <option value="<?php echo e(App\Usuario::typeUser('person')); ?>">Usuario</option>
+                        <option value="<?php echo e(App\Usuario::typeUser('entity')); ?>">Entidad</option>
+                    <?php endif; ?>    
 				</select>
 				<label>Propetario:</label>
 			</div>
@@ -25,9 +29,13 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-					<?php $__currentLoopData = App\ClaseProducto::getClassProductList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    <?php if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) ): ?>  
+                        <option value="<?php echo e(App\ClaseProducto::getClassProduct('service')); ?>">Servicio</option>
+                    <?php else: ?>
+                        <?php $__currentLoopData = App\ClaseProducto::getClassProductList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    <?php endif; ?>
 				</select>
 				<label>Clasificación:</label>
 			</div>

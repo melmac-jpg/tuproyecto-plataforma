@@ -4,8 +4,12 @@
 			<div class="tablet-4 columns input-field">
 				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
 					<option value="" disabled selected>Elige un propietario</option>
-					<option value="1">Usuario</option>
-					<option value="2">Entidad</option>
+                    @if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) )     
+					    <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+                    @else
+                        <option value="{{ App\Usuario::typeUser('person') }}">Usuario</option>
+                        <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+                    @endif    
 				</select>
 				<label>Propetario:</label>
 			</div>
@@ -24,9 +28,13 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+                    @if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) )  
+                        <option value="{{App\ClaseProducto::getClassProduct('service')}}">Servicio</option>
+                    @else
+                        @foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+                            <option value="{{ $key }}">{{ $value }}</option>
+                        @endforeach
+                    @endif
 				</select>
 				<label>Clasificación:</label>
 			</div>

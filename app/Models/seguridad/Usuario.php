@@ -839,8 +839,12 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	*/
 	public function institucion()
     {
-        return $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
-        			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
+        $return = $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
+                    ->where('codigo_institucion', '=', RegistroSesion::getInstitution());
+                
+                Log::debug(['institucion'=>$return->get()]);
+                    
+        return $return;
    	}
 
    	public function persona()

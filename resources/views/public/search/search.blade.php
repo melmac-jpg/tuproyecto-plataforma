@@ -114,7 +114,7 @@
 							<div class="h-hollow-bottom margin-item-bottom">
 							</div>
 						@endif
-						@if(is_array($answer) && isset($answer['event']) && count($answer['event'])> 0)
+						{{-- @if(is_array($answer) && isset($answer['event']) && count($answer['event'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Eventos ({{ $answer['facets']['type']['event'] ?? count($answer['event']) }}) </span><a href={{route('calendario.index')}} class="text-md">Ver más</a>
 							</div>
@@ -133,7 +133,7 @@
 													</div>
 													<div class="content-item-list text-left">
 														<h5 class="title-item-list is-hovered ellipsis">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-														{{-- <p class="description-list-item text-sm gray-dark-text clean-bottom ellipsis is-truncated show-for-tablet-up">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p> --}}
+													
 														<div class="bottom-item-list">
 															<ul class="inline-list-grid align-center">
 																<li class="text-right item-search-icon">
@@ -150,8 +150,8 @@
 							</div>
                         	<div class="h-hollow-bottom margin-item-bottom">
                         	</div>
-						@endif
-						@if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
+						@endif --}}  
+						{{-- @if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Servicios ({{ $answer['facets']['type']['product'] ?? count($answer['product']) }}) </span> <a href={{route('marketplace.index')}} class="text-md">Ver más</a>
 							</div>
@@ -207,8 +207,8 @@
 							</div>
 								<div class="h-hollow-bottom margin-item-bottom">
 								</div>
-						@endif
-						@if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
+						@endif --}} 
+						{{-- @if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Mentores ({{ $answer['facets']['type']['mentor'] ?? count($answer['mentor']) }}) </span>  <a href={{route('mentoria.index')}} class="text-md">Ver más</a>
 							</div>
@@ -244,7 +244,7 @@
 									@endforeach
 								</ul>
 							</div>
-						@endif {{-- end if type mentor--}}
+						@endif end if type mentor --}}
 					@else
 						@include('public.noresults', ['visible' => true, 'panel' => true])
 					@endif {{-- end if total count > 0--}}

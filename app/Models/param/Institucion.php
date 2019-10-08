@@ -265,6 +265,20 @@ class Institucion extends Model {
 		$query = Institucion::query();
 		$query->where('codigo_institucion', $codigo_institucion);
 		return $query->pluck('solicitud_directa_mentoria')->first();
+    }
+    
+    public static function getMartketplaceOnlyEntitiesOwner($codigo_institucion)
+	{
+		$query = Institucion::query();
+		$query->where('codigo_institucion', $codigo_institucion);
+		return $query->pluck('marketplace_entidad')->first();
+    }
+    
+    public static function getMartketplaceOnlyServices($codigo_institucion)
+	{
+		$query = Institucion::query();
+		$query->where('codigo_institucion', $codigo_institucion);
+		return $query->pluck('marketplace_servicios')->first();
 	}
 
 	public static function getStateValidation($codigo_institucion)

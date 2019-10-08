@@ -246,11 +246,11 @@ class CompraController extends Controller
 			if(!$purchase instanceof Compra) {
 				abort(404);
             }
-            
-            
+
+
 
             $response = Compra::buildProductUser($purchase);
-            
+
 			if($request->has('type')) {
 
 				if($purchase->codigo_estado == Estado::getState('confirm')){
@@ -260,7 +260,7 @@ class CompraController extends Controller
 				}
 
                 $response->acuerdos_adjuntos = [];
-                
+
 				if($response->acuerdo_compra){
 					// Decrypt src-params
 					list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($response->codigo_acuerdo_compra);
@@ -282,14 +282,14 @@ class CompraController extends Controller
 
 
 				}else{
-                        
+
                 }
 			}
 
             $response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();
-            
-           
-        
+
+
+
 			return  response()->json($response);
 		}
 		abort(404);
@@ -316,7 +316,6 @@ class CompraController extends Controller
 	public function update(Request $request, $id)
 	{
 		if ($request->ajax()) {
-
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -380,9 +379,12 @@ class CompraController extends Controller
 						// Institution
 						$institution = Institucion::find(RegistroSesion::getInstitution());
 						if($purchase->seg_codigo_usuario == Auth::user()->codigo_usuario){
-						 	if ($request->has('rejection_of_deliverables')) {
-								$agreement->codigo_estado = Estado::getState('review_deliverables');
-								$agreement->save();
+								if ($request->has('rejection_of_deliverables')) {
+									$message = transtp('marketplace.agreement.deriverable');
+									Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $adviser, $purchase, $product, $institution);
+
+									$agreement->codigo_estado = Estado::getState('review_deliverables');
+									$agreement->save();
 							} else {
 								// Other actions institution
 								switch (RegistroSesion::getInstitution()) {
