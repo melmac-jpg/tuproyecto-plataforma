@@ -96,6 +96,8 @@
   },
   "dependencies": {
     "@orange-marmalade/paginate-this": "^4.0.0-beta-16",
+    "@pusher/chatkit-client": "^1.13.0",
+    "@pusher/chatkit-server": "^2.1.1",
     "axios": "^0.17.0",
     "babel-register": "^6.26.0",
     "backbone": "^1.4.0",
