@@ -64,5 +64,11 @@ return [
 	'mentoring' => [
 		'invitation' => 'Aún no eres mentor. <a href="convocatoria/mentores-proveedores/aplicar/entidad" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.'
 	],
-
+	'marketplace' => [
+		'products' => 'Mis Servicios',
+		'create' => [
+			'products' => 'Crear servicio',
+			'promos' => 'Crear promoción'
+		]
+	]
 ];

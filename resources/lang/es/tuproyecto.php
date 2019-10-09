@@ -232,6 +232,10 @@ return [
 			'product' => 'Nombre de producto',
 			'upscore' => 'Mayor calificación',
 			'downscore' => 'Menor calificación'
+		],
+		'create' => [
+			'products' => 'Crear producto',
+			'promos' => 'Crear promoción'
 		]
 	],
 
