@@ -461,7 +461,8 @@ class CompraController extends Controller
 										$message = transtp('marketplace.agreement.deriverable');
 										Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
 
-										$monthCurrent = explode(' ', TuProyecto::dateFormat($agreement->fecha_inicio_revision_entregables, 'month'));
+										$monthCurrentRevision = explode(' ', TuProyecto::dateFormat($agreement->fecha_inicio_revision_entregables, 'month'));
+										$monthCurrent = explode(' ', TuProyecto::dateFormat(date('Y-m-d'), 'month'));
 
 										// Send notification
 										$data['_template'] = 'emails.marketplace.revisiondeliverables';
@@ -471,7 +472,8 @@ class CompraController extends Controller
 										$data['_buyer'] = $purchaser->nombre_usuario;
 										$data['_product'] = $product->nombre_producto;
 										$data['_value_product'] = $product->precio_producto;
-										$data['_name_month'] = $monthCurrent[1];
+										$data['_month_current'] = $monthCurrent[1];
+										$data['_name_month'] = $monthCurrentRevision[1];
 										$data['_date_start_revision'] = $agreement->fecha_inicio_revision_entregables;
 										$data['_date_end_revision'] = $agreement->fecha_fin_revision_entregables;
 
