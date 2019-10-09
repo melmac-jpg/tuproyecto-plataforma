@@ -129113,8 +129113,8 @@ var FormatOptions = [
 module.exports={
     "NODE_ENV": "production",
     "TEST": false,
-    "port": 3001,
-    "host": "http://localhost",
+    "port": 7443,
+    "host": "https://coposoftware.com",
     "db": {
         "name": "tuproyecto",
         "host": "172.31.44.90",
