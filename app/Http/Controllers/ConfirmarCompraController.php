@@ -144,8 +144,6 @@ class ConfirmarCompraController extends Controller
 	{
 		if (!$request->ajax()) {
 
-
-			//Log::debug(['ConfirmarCompraController@update$request'=>$request]);
 			// Decrypt src-params
 			list($codigo_compra) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_compra || !is_numeric($codigo_compra)) {
