@@ -64420,7 +64420,7 @@ module.exports = require('./lib/React');
 module.exports={
     "NODE_ENV": "production",
     "TEST": false,
-    "port": 8443,
+    "port": 7443,
     "host": "https://coposoftware.com",
     "db": {
         "name": "tuproyecto",
