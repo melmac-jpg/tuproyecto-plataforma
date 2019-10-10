@@ -188,6 +188,7 @@ class Evento extends Model {
 		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
 
 			// Case calendar module
+
 		    case 'calendar':
      			if(!empty($filters['month'])) {
 					$month = $filters['month'];
@@ -255,6 +256,7 @@ class Evento extends Model {
 		   		break;
 
 	    	default:
+
 	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
 
     			$query->where('evento.privacidad_evento', false);
