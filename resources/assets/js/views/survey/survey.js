@@ -624,7 +624,7 @@ app || (app = {});
                 e.preventDefault();
                 e.stopPropagation();
             }
-
+          
             if(this.surveyQuestions.hasNextPage()) {
 
                 // Remove questions than was added dynamically
@@ -664,7 +664,6 @@ app || (app = {});
          */
         onStore: function (e) {
             e.preventDefault();
-
             var _this = this;
 
             var data = window.Misc.formToJson(this.$formSurvey);
@@ -900,13 +899,10 @@ app || (app = {});
                                 result = 0,
                                 campoSlug = dataQuestion.slug || dataQuestion.campo;
 
-                            // console.log( expressionsCal );
-
                             result = _this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: campoSlug});
 
                             if( isNaN(result) ) result = 0;
 
-                            // console.log( 'option cal::', questionCal.get('numero_pregunta_encuesta'), option.texto_opcion_encuesta, result );
 
                             _this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ campoSlug).val( result )
                                 .trigger('setvalue');
@@ -934,7 +930,6 @@ app || (app = {});
                     $('#pregunta_'+ expCalc.replace(/^p|[xy]\d+/g,'') +'_opcion_'+ expCalc.replace(/^p\d+[xy]/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue')
                     : (/^[xy]/.test(expCalc) ? $('#pregunta_'+ parameters.pregunta +'_opcion_'+ expCalc.replace(/^[xy]/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue') : expCalc);
 
-                // console.log('memo::', memo, valConcact, (''+memo).concat(valConcact) );
 
                 try {
                     return eval( (''+memo).concat(valConcact) );

@@ -166,8 +166,6 @@ class EvaluacionCompraController extends Controller
                         }
 
                         
-                        Log::debug(['evalPurchase'=>$evaluationPurchase]);
-                    
                         // Commit Transaction
                         DB::commit();
                         return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);
