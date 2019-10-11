@@ -1,4 +1,4 @@
-<section id="cenisoft-us" style="transition: 0.3s ease;">
+<section id="cenisoft-us">
 	<div class="container-us">
 		<div class="mobile-10 large-6 mobile-offset-2 large-offset-0 columns">
 			<h3>¿QUÉ ES CENISOFT?</h3>

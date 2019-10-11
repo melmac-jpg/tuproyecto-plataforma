@@ -36,7 +36,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="{{ <<URL::route('usuario.index')>> }}" title="{{ Lang::get('user.search') }}">
+                                            <a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
                                                 <label class="label radius">{{ Lang::get('user.search') }}</label>
                                                 <span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
                                             </a>
