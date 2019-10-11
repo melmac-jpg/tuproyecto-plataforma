@@ -190,7 +190,7 @@ app || (app = {});
                 this.fillCarts();
             }
 
-            if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && this.model.get('asesor_acuerdo').length == 0){
+            if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && !this.model.get('asesor_acuerdo').length == 0){
                 this.advisorsList.add(this.modelSale.get('asesor_acuerdo'));
             }
 
