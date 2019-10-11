@@ -31,6 +31,9 @@ class AdjuntoAcuerdoController extends Controller
 				if ($request->has('factura')) {
 					DB::commit();
 					return response()->json(AcuerdoCompra::getAttachmentBill($codigo_compra));
+				} else if ($request->has('certificate')) {
+					DB::commit();
+					return response()->json(AcuerdoCompra::getAttachmentCertificate($codigo_compra));
 				} else {
 					DB::commit();
 					return response()->json(AcuerdoCompra::getAttachment($codigo_compra));
@@ -85,9 +88,15 @@ class AdjuntoAcuerdoController extends Controller
 						$attachment->fecha_adjunto = date('Y-m-d H:i:s');
 						$attachment->save();
 
-						AcuerdoCompra::where('codigo_compra', $codigo_compra)
-							->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
-
+						if (!$request->has('certificate')) {
+							AcuerdoCompra::where('codigo_compra', $codigo_compra)
+								->update(['codigo_adjunto' => $attachment->codigo_adjunto]);
+						} else {
+							if (isset($request->certificate)) {
+								AcuerdoCompra::where('codigo_compra', $codigo_compra)
+									->update(['camara_comercio_asesor' => $attachment->codigo_adjunto]);
+							}
+						}
 						$response->uuid= $request->codigo_compra;
 						$response->direccion_adjunto = $result->file_path;
 						$response->codigo_adjunto = $attachment->codigo_adjunto;

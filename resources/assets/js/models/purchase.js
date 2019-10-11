@@ -47,6 +47,9 @@ app || (app = {});
             'codigo_adjunto_informe_final': '',
             'nombre_adjunto_informe_final': '',
             'direccion_adjunto_informe_final': '',
+            'codigo_adjunto_certificate': '',
+            'nombre_adjunto_certificate': '',
+            'direccion_adjunto_certificate': '',
             'codigo_acuerdo_compra_decrypt': '',
         }
     });

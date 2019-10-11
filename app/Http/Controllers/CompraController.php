@@ -247,8 +247,6 @@ class CompraController extends Controller
 				abort(404);
             }
 
-
-
             $response = Compra::buildProductUser($purchase);
 
 			if($request->has('type')) {
@@ -271,11 +269,19 @@ class CompraController extends Controller
 
 					$deliverableFinal = EntregableAcuerdo::getDeliverableFinal($codigo_acuerdo_compra);
 
+					$deliverableCertificate = EntregableAcuerdo::getDeliverableCertificate($codigo_acuerdo_compra);
+
 					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
 					if ($deliverableFinal != null) {
 						$response->codigo_adjunto_informe_final = $deliverableFinal->codigo_adjunto;
 						$response->nombre_adjunto_informe_final = $deliverableFinal->nombre_adjunto;
 						$response->direccion_adjunto_informe_final = $deliverableFinal->direccion_adjunto;
+					}
+
+					if ($deliverableCertificate != null) {
+						$response->codigo_adjunto_certificate = $deliverableCertificate->codigo_adjunto;
+						$response->nombre_adjunto_certificate = $deliverableCertificate->nombre_adjunto;
+						$response->direccion_adjunto_certificate = $deliverableCertificate->direccion_adjunto;
 					}
 
 					$response->url_encuesta = RegistroSesion::getVoucherGeneralEvaluation();

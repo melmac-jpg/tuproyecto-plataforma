@@ -123,8 +123,6 @@ class AcuerdoController extends Controller
 
 					// User agreement
                     $usersAgreement = collect($request->input('asesor_acuerdo'));
-
-                    Log::debug(['store::$usersAgreement'=>$usersAgreement]);
                     
 					foreach ($usersAgreement as $user_agreement) {
 

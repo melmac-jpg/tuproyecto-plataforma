@@ -1751,6 +1751,43 @@
 															</tbody>
 														</table>
 													</div>
+													<div id="deliverable_final">
+														<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+															<tbody>
+																<tr>
+																	<td class="text-md dark-text">
+																		<% if(tab === 'compras') { %>
+																			<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
+																		<% } %>
+																		<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																	</td>
+																	<td>
+																		<ul class="no-bullet inline-list-grid align-center">
+																			<li class="text-right">
+																				<ul>
+																					<li>
+																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																						<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_certificate %>" href="<%- direccion_adjunto_certificate %>">
+																							<span class="qq-upload-file-selector qq-upload-file text-md">
+																								<%- nombre_adjunto_certificate %>
+																							</span>
+																						</a>
+																					</li>
+																				</ul>
+																			</li>
+																			<li class="text-right has-image no-wrap">
+																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_certificate %>">
+																						<i class="mdi mdi-download"></i>
+																					</a>
+																				</div>
+																			</li>
+																		</ul>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
 												<% } %>
 												<% if (purchaser && acuerdo_producto) { %>
 													<div class="row">
@@ -1770,6 +1807,22 @@
 																</td>
 																<td>
 																	<div class="uploader-attachments">
+																		
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+
+													
+													<table id="attachements-certificate-purchase" class="strip-separate radius align-center">
+														<tbody>
+															<tr>
+																<td class="text-md dark-text">
+																	<label for="check_deliverable-" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																</td>
+																<td>
+																	<div class="uploader-certificate-attachments">
 																		
 																	</div>
 																</td>
@@ -2110,7 +2163,7 @@
         </script>
 
         
-			<script type="text/template" id="item-agreement-sale-activity-tpl">  
+			<script type="text/template" id="item-agreement-sale-activity-tpl">
                 <td><%- desc_actividad_acuerdo %></td>
                 <td>
                     <% if(resp_comprador_actividad == true) { %>
@@ -2122,19 +2175,19 @@
                 </td>
             <% if((tab.toLowerCase() == 'ventas') && (typeof(codigo_actividad_servicio) !== 'undefined') && (parseInt(codigo_actividad_servicio) > 0) ) { %>
                 <td><input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_producto-<%-codigo_actividad_servicio%>" data-id="<%-codigo_actividad_servicio%>" value="" required pattern="date" class="datepk fecha_inicial_actividad_producto" data-abide-ignore></td>
-                <td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_producto-<%-codigo_actividad_servicio%>" value="" data-id="<%-codigo_actividad_servicio%>" required pattern="date" class="datepk fecha_final_actividad_producto" data-abide-ignore></td>    
-            <% }else if((tab.toLowerCase() == 'ventas') && (typeof(codigo_actividad_acuerdo) !== 'undefined') && (parseInt(codigo_actividad_acuerdo) > 0) ) { %>        
+                <td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_producto-<%-codigo_actividad_servicio%>" value="" data-id="<%-codigo_actividad_servicio%>" required pattern="date" class="datepk fecha_final_actividad_producto" data-abide-ignore></td>
+            <% }else if((tab.toLowerCase() == 'ventas') && (typeof(codigo_actividad_acuerdo) !== 'undefined') && (parseInt(codigo_actividad_acuerdo) > 0) ) { %>
                 <td><input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_acuerdo-<%-codigo_actividad_acuerdo%>" value="<%- fecha_inicial_actividad_acuerdo%>" data-id="<%-codigo_actividad_acuerdo%>"  required pattern="date" class="datepkactivityagree fecha_inicial_actividad_acuerdo" data-abide-ignore></td>
                 <td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo-<%-codigo_actividad_acuerdo%>" value="<%- fecha_inicial_actividad_acuerdo%>" data-id="<%-codigo_actividad_acuerdo%>" required pattern="date" class="datepkactivityagree fecha_final_actividad_acuerdo" data-abide-ignore></td>
-            <% } else { %>      
+            <% } else { %>
                 <td><%- window.moment(fecha_inicial_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
                 <td><%- window.moment(fecha_final_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
             <% } %>
                 <td><%- sesiones_presencial %></td>
                 <td><%- sesiones_presencial_horas %></td>
-                <td><%- sesiones_virtual %></td>   
-                <td><%- sesiones_virtual_horas %></td> 
-                 
+                <td><%- sesiones_virtual %></td>
+                <td><%- sesiones_virtual_horas %></td>
+
                 <% if( (tab.toLowerCase() == 'ventas') && (typeof(actividad_acuerdo_fija) !== 'undefined') && !actividad_acuerdo_fija ){%>
                     <td class="text-right">
                         <a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
