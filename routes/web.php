@@ -51,6 +51,11 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
+	/*
+	| Prefix Chat
+	*/
+	Route::resource('chat', 'Chat\ChatController', ['only' => ['index']]);
+
     /*
 	| Prefix Comunidad
 	*/

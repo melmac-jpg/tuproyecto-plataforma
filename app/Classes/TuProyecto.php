@@ -6,9 +6,16 @@ class TuProyecto
 {
 	public static function timeAgo($date = null, $time = null)
 	{
-		if($date === null || $time === null) {
-			return Lang::get('app.undefined_date_time');
+        
+        if($time === null) {
+			$time = '';
 	    }
+        
+        if($date === null || $time === null) {
+			return Lang::get('app.undefined_date_time');
+        }
+        
+
 		$date_time = strtotime($date.' '.$time);
 
 		$etime = time() - $date_time;

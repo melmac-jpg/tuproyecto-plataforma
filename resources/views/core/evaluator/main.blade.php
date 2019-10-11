@@ -93,7 +93,7 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="evaluation-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route text-right">
-                        
+
                     	<li class="tab-title left">
                             <a href="javascript:history.back();" class="tabs-back-button mdi mdi-chevron-left vcenter tab-icon-left button-history-back" title="Volver">Volver</a>
                     	</li>
@@ -112,7 +112,7 @@
                 <div class="small-12 columns">
                     <dl class="sub-nav">
                         <a href="javascript:history.back();" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-right vcenter"></i>Volver</a>
-                        
+
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Principal<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
                         <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="<%- section == 'evaluationList' ? 'active' : '' %>">
@@ -430,7 +430,7 @@
 				 			<div class="card-creator-info card-user-info">
 	 							<ul class="inline-list-grid no-spacing align-center">
 	 								<li class="has-image">
-	 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>" class="rounded-thumb">
+	 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {nickname:nickname_founder}) ) %>" title="<%- nombre_founder %>" class="rounded-thumb">
 											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 										</a>
 	 								</li>
@@ -438,7 +438,7 @@
 	 									<ul class="list-info-data no-bullet">
 	 										<li>
 	 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>"><%- nombre_founder %></a>
+													<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {nickname:nickname_founder}) ) %>" title="<%- nombre_founder %>"><%- nombre_founder %></a>
 												</h6>
 	 										</li>
 	 										<% if(!_.isUndefined(ciudad_founder) && !_.isNull(ciudad_founder) && ciudad_founder.length) { %>

@@ -222,6 +222,7 @@ class Evento extends Model {
 		        // Get posts
 		 		$total_entries = $query->count();
 
+		 		$query->where('evento.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
 				$query->orderBy('evento.fecha_evento','desc');
 				$query->orderBy('evento.hora_inicio_evento','desc');
 		   		$query->skip($filters['offset'])->take($filters['limit']);

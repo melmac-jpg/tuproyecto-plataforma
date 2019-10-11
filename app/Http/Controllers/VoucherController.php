@@ -38,10 +38,10 @@ class VoucherController extends Controller
 	{
 		if ($request->ajax()) {
 
-			$voucher = Voucher::getUrlEncuestaGeneral();
+            $voucher = Voucher::getUrlEncuestaGeneral();
+         
 			if(!$voucher instanceof Voucher) {
-
-				abort(404, 'Voucher not found');
+                return response()->json(['success' => false, 'errors' => 'Voucher not found']);    
 			}
 
 			$response = Voucher::buildVoucherUser($voucher);
@@ -49,7 +49,7 @@ class VoucherController extends Controller
 
 			return response()->json($response);
 		}
-		abort(404);
+		abort(404,'Voucher not found');
 	}
 
 

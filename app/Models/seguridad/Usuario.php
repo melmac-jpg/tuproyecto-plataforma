@@ -477,6 +477,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
 				$user->nickname_usuario = $nickname_usuario;
 			}
+
 			$user->save();
 
 			// Basic person validate
@@ -491,6 +492,43 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 			// User institution
             UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
+			// Return
+			return $user;
+		}catch(\Exception $e){
+			throw new \Exception($e->getMessage());
+		}
+	}
+
+	public static function storeApi($data)
+	{
+		try
+		{
+			$user = new Usuario;
+			// Basic data validate
+			if (!$user->isValid($data)) {
+				throw new \Exception($user->errors);
+			}
+
+			// User
+			$user->fill($data);
+			$user->codigo_estado = Estado::getState('confirm');
+			$user->tipo_usuario = Usuario::typeUser('person');
+
+			if(isset($data['cargo']) && !empty($data['cargo'])) {
+				$user->cargo = $data['cargo'];
+			}
+			$user->save();
+
+			// Basic person validate
+			$person = new Persona;
+			if (!$person->isValid($data)) {
+				throw new \Exception($person->errors);
+			}
+			// Person
+			$person->fill($data);
+			$person->codigo_usuario = $user->codigo_usuario;
+			$person->save();
 
 			// Return
 			return $user;
@@ -801,8 +839,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	*/
 	public function institucion()
     {
-        return $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
-        			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
+        $return = $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
+                    ->where('codigo_institucion', '=', RegistroSesion::getInstitution());
+                      
+        return $return;
    	}
 
    	public function persona()
