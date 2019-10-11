@@ -38,14 +38,17 @@ class Voucher extends Model
 
 		$query->join('core.encuesta', function($join) {
 			$join->on('encuesta.codigo_encuesta', '=', 'voucher.codigo_encuesta')
-				->where('encuesta.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('encuesta.codigo_estado', '=', Estado::getState('active'));
+				 ->where('encuesta.codigo_institucion', '=', RegistroSesion::getInstitution())
+				 ->where('encuesta.codigo_estado', '=', Estado::getState('active'));
 		});
 
 		$query->where('voucher.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('voucher.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('voucher.fecha_voucher','desc');
-		return $query->first();
+        $query->orderBy('voucher.fecha_voucher','desc');
+             
+        return $query->first();
+        
+
 	}
 
 
@@ -72,11 +75,11 @@ class Voucher extends Model
 		$query->where('voucher.codigo_estado', '=', Estado::getState('active'));
 		$query->orderBy('voucher.fecha_voucher','desc');
 		$voucher = $query->first();
-
+      
 		if($voucher instanceof Voucher) {
 			return $voucher->codigo_estado === Estado::getState('finalized');
 		}
-
+          
 		return false;
 	}
 

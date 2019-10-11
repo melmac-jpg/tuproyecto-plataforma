@@ -9,14 +9,15 @@
 
 				
 				
-
+				
+				
 				<li>
 					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == '' ? 'checked' : 'checked' %> onChange="this.form.submit()">
 					<label for="type-programs" class="text-sm"><?php echo e(transtp('programs.title')); ?> <span class="gray-lighter">(<?php echo e($answer['facets']['type']['program'] ?? 0); ?>)</span></label>
 				</li>
 				
 				
-				
+			    
 				<li id="filtro-etapa">
 				</li>
 				<li id="filtro-categoria">

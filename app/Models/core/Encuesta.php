@@ -532,7 +532,7 @@ class Encuesta extends Model {
 		$response->resource = null;
 
 		$surveyInstitution = null;
-		// dd($request->all());
+		
 		// Programs
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params
