@@ -148,10 +148,7 @@ class AcuerdoController extends Controller
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$userAgreement->codigo_estado = Estado::getState('active');
 						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
-                        $userAgreement->save();
-
-                        Log::debug(['store::$userAgreement'=>$userAgreement]);
-                       
+                        $userAgreement->save();   
 					}
 
 					// Deliverable agreement
@@ -342,7 +339,6 @@ class AcuerdoController extends Controller
                 // User agreement
 				$users = collect($request->input('asesor_acuerdo'));
 				$arUsers = $users->pluck('codigo_usuario_acuerdo');
-                Log::debug(['update::$usersAgreement'=>$users]);
 				foreach ($users as $user_agreement)
 				{
 					if(!isset($user_agreement['codigo_usuario_acuerdo'])){
@@ -372,8 +368,6 @@ class AcuerdoController extends Controller
 						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
                         $userAgreement->save();
                         
-                        Log::debug(['update::$userAgreement'=> $userAgreement]);
-
 						$arUsers[] = $userAgreement->codigo_usuario_acuerdo;
 					}
 				}

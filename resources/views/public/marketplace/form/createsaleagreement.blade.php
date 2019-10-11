@@ -197,6 +197,8 @@
 
 			<div class="row">
 				<div class="small-12 columns">
+                    <input type="hidden" name="advisors_required" id="advisors_required" value="" required>
+					<small class="error text-center">Debes agregar mínimo un integrante del equipo de trabajo del asesor</small>
 					<table id="sale-agreement-advisors" class="strip-separate align-top responsive-table">
 						<thead>
 							<tr>
@@ -241,6 +243,8 @@
 
 			<div class="row">
 				<div class="small-12 columns">
+                    <input type="hidden" name="workteam_required" id="workteam_required" value="" required>
+					<small class="error text-center">Debes agregar mínimo un integrante del equipo de trabajo del empresario</small>
 					<table id="sale-agreement-workteam" class="strip-separate align-top responsive-table">
 						<thead>
 							<tr>
