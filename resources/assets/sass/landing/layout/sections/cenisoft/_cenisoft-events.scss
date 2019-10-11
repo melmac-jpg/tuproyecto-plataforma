@@ -1,0 +1,62 @@
+%cenisoft-events {
+  #cenisoft-events {
+    .container-events{
+      background: #002133;
+      width: 100%;
+      height: 80vh;
+      .image-events{
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/events-image.png);
+        height: 80vh;
+        background-size:cover;
+        background-repeat:no-repeat;
+        h3{
+          text-align: center;
+          padding-top: 60px;
+          font-size: 4rem;
+          color: #D8D8D8;
+          letter-spacing: -1.5px;
+          font-weight: 200;
+          @media #{$mobile-only}, #{$small-only} {
+            font-size: 1.8rem;
+            font-weight:400;
+          }
+        }
+
+        .row{
+          padding-top: 80px;
+            @media #{$mobile-only}, #{$small-only} {
+              padding-top: 30px;
+            }
+          div > div.panel{
+            border: 0;
+            border-radius: 35px;
+            background: #334D5C;
+            .panel-header{
+              img{
+                border-radius: 35px;
+                width: 100%;
+              }
+            }
+            .panel-body{
+              padding: 15px 15px 20px 15px;
+               .title-event{
+                 a{
+                  font-size: 1.3rem;
+                   letter-spacing: -1px;
+                   color:#F2F2F2;
+                   font-weight: 400;
+                 }
+              }
+               .label{
+                font-size: 1.1rem;
+                 letter-spacing: -1px;
+                 color:#8B8B8B;
+                 font-weight: 200;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
