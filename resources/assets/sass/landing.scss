@@ -414,6 +414,15 @@
 	@import "landing/layout/sections/compensar/compensar-contact";
 	@import "landing/layout/sections/compensar/compensar-footer";
 
+// cenisotf
+  @import "landing/layout/sections/cenisoft/cenisoft-header";
+  @import "landing/layout/sections/cenisoft/cenisoft-banner";
+  @import "landing/layout/sections/cenisoft/cenisoft-services";
+  @import "landing/layout/sections/cenisoft/cenisoft-us";
+  @import "landing/layout/sections/cenisoft/cenisoft-events";
+  @import "landing/layout/sections/cenisoft/cenisoft-news";
+  @import "landing/layout/sections/cenisoft/cenisoft-partners";
+
 
 // states
 // -----------------------------
@@ -498,3 +507,6 @@
 
   // compensar
 	@import "landing/themes/compensar/compensar-main";
+
+// cenisoft
+  @import "landing/themes/cenisoft/cenisoft-main";
