@@ -59,7 +59,9 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
+			console.log(attributes);
             this.$uploaderFile = this.$('.uploader-attachments');
+            this.$uploaderCertificateFile = this.$('.uploader-certificate-attachments');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
 
@@ -91,6 +93,7 @@ app || (app = {});
 			// render uploadaers
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
+			this.renderUploaderCertificate();
 
 			return this;
 		},
@@ -364,6 +367,75 @@ app || (app = {});
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_compra': _this.model.get('codigo_compra')
+                    }
+                },
+                autoUpload: true,
+                multiple: false,
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFile,
+                    onDeleteComplete: _this.onCompleteDelete,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                text: window._tp.text,
+                messages: window._tp.messages,
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        },
+
+        renderUploaderCertificate: function() {
+            var _this = this;
+            this.$uploaderCertificateFile.fineUploader({
+                debug: false,
+                template: 'qq-attachments-final-report-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    params: {
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'certificate': true
+                    },
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.ventas.informe.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_compra': _this.model.get('codigo_compra'),
+                        'certificate': true
                     }
                 },
                 autoUpload: true,
