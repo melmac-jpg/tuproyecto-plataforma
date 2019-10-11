@@ -42,7 +42,7 @@
 												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
 											</a>
                                         </li>
-                                        
+
                                         @if(Auth::user()->hasRole(['jurado', 'super-admin']))
                                             <li>
                                                 <a href="{{ URL::route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
@@ -50,7 +50,7 @@
                                                     <span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-clipboard-text"></i></span>
                                                 </a>
                                             </li>
-                                        @endif 
+                                        @endif
 
 										<li>
 											<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -152,7 +152,7 @@
 												</ul>
 											</a>
 										</li>
-                                        
+
                                         @if(Auth::user()->hasRole(['jurado', 'super-admin']))
                                             <li class="divider"><hr class="no-margin"></li>
                                             <li>
@@ -163,7 +163,7 @@
                                                     </ul>
                                                 </a>
                                             </li>
-                                        @endif 
+                                        @endif
 
                                         <li class="divider"><hr class="no-margin"></li>
 										<li>
