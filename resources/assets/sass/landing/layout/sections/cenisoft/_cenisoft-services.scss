@@ -4,9 +4,9 @@
     .container-services{
       background: #002133;
       width: 100%;
-      height: 90vh;
+      height: 100vh;
       @media #{$tablet-only}, #{$medium-only} {
-          height: 90vh;
+          height: 70vh;
         }
         @media #{$mobile-only}, #{$small-only} {
           height: 100vh;

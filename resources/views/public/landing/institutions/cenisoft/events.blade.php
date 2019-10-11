@@ -7,15 +7,13 @@
 					<figure class="slick-slider-cenisoft-events">
 						@foreach ($events as $events)
 							<div class="paragraph-hpadding-both">
-
 								<div class="panel no-padding">
 									<div class="panel-header">
 										{!! HTML::image(($events->imagen_evento ? $events->imagen_evento : Config::get('tuproyecto.no_event_image'))) !!}
-
 									</div>
 									<div class="panel-body">
 										<label class="title-event"><a href="calendario/evento/{{$events->url_evento}}">{{ $events->nombre_evento }}</a></label><br>
-										<label>{{$events->fecha_evento}}</label><br>
+										<label class="date-event">{{$events->fecha_evento}}</label><br>
 									</div>
 								</div>
 							</div>
@@ -25,5 +23,4 @@
 			</div>
 		</div>
 	@endif
-
 </section>

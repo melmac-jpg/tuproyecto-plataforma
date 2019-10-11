@@ -1,6 +1,6 @@
 <section id="cenisoft-us">
 	<div class="container-us">
-		<div class="mobile-10 large-6 mobile-offset-2 large-offset-0 columns">
+		<div class="mobile-11 tablet-11 mobile-offset-1 tablet-offset-1 large-6 large-offset-0 columns padding-top">
 			<h3>¿QUÉ ES CENISOFT?</h3>
 			<div class="content-us">
 				<p><strong>CENISOFT</strong> es el centro de investigación especializado en el sector de
@@ -11,7 +11,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="small-12 tablet-10 large-6 columns no-padding show-for-large-up">
+		<div class="large-6 columns no-padding show-for-large-up">
 			<div class="image-us">
 			</div>
 		</div>
