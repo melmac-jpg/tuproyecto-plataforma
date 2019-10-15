@@ -93,6 +93,23 @@ class AcuerdoCompra extends Model
 		return $attachedPurchase;
 	}
 
+	public static function getAttachmentCertificate($codigo) {
+		$attachedPurchase = [];
+		$query = AcuerdoCompra::query();
+		$query->select('*');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.camara_comercio_asesor');
+		$query->where('codigo_compra', '=', $codigo);
+		$data = $query->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $attached) {
+				$attachedPurchase[] = AcuerdoCompra::buildAttached($attached);
+			}
+		}
+
+		return $attachedPurchase;
+	}
+
 	public static function getAttachmentBill($codigo) {
 		$attachedPurchase = [];
 		$query = AcuerdoCompra::query();

@@ -51,7 +51,7 @@ class Terms
     {
 
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            if ($this->auth->user()->institucion->validacion_terminos_marketplace) {
+            if ( isset($this->auth->user()->institucion) && $this->auth->user()->institucion->validacion_terminos_marketplace) {
                 return redirect()->route('step.politicaventas.index');
             }else if(!session('_acceptance_terms')) {
                 return redirect()->route('step.terminos.index');

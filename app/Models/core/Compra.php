@@ -189,7 +189,20 @@ class Compra extends Model
 		$response->total_entries = $total_entries;
 		$response->items = $buys;
    		return $response;
-   	}
+       }
+       
+       
+       
+    public static function getFixedDeliverableList($producto)
+   	{
+   		$query = EntregableServicio::query();
+		$query->select('descripcion_entregable_servicio', 'codigo_estado', 'codigo_entregable_servicio','codigo_producto');
+		
+        $query->where('entregable_servicio.codigo_producto', '=', $producto);
+        $query->where('entregable_servicio.codigo_estado', '=', Estado::getState('active'));
+   		$query->orderby('codigo_entregable_servicio','asc');
+   		return $query->get()->toArray();
+    }
 
    	/**
 	* Purchase data detail from id.
@@ -321,7 +334,9 @@ class Compra extends Model
 		$object->nombre_entidad = $purchase->nombre_entidad;
 		$object->nickname_entidad = $purchase->nickname_entidad;
 		$object->imagen_entidad = $purchase->imagen_entidad;
-		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
+        $object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
+        $object->entregables_servicio = [];
+        $object->actividades_servicio = [];
 
 		if(empty($purchase->codigo_usuario_entidad)){
 			$object->asesor_acuerdo = [
@@ -329,6 +344,19 @@ class Compra extends Model
 				'cargo_usuario_acuerdo' => 'Miembro equipo de trabajo',
 				'correo_usuario_acuerdo' => Auth::user()->correo_electronico
 			];
+        }
+        
+
+		if(!empty($purchase->codigo_producto)){
+    
+            $product = Producto::find($purchase->codigo_producto);
+           
+            if($product instanceof Producto) {
+                $object->entregables_servicio = Producto::getDeliverableServicesArray($product);
+                $object->actividades_servicio = Producto::getActivityServicesArray($product);
+                $object->alcance_servicio = $product->alcance_servicio;
+                $object->resultados_servicio = $product->resultados_servicio;
+            }
 		}
 
 		return $object;

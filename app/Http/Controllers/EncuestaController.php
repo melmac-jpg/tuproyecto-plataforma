@@ -84,7 +84,10 @@ class EncuestaController extends Controller
 
 		$survey = Encuesta::getSurveyUrl($id);
 		if(!$survey instanceof Encuesta) {
-			abort(404);
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'errors' => 'survey not found']); 
+            }   
+			abort(404,'Survey not found');
 		}
 
 		if ($request->ajax()) {
@@ -135,7 +138,11 @@ class EncuestaController extends Controller
 			}
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
-		abort(404);
+		$error = "encuesta no encontrada";
+
+        abort(404, $error);
+
+		return response()->json(['success' => false, 'errors' => $error]);
 	}
 
 	/**
@@ -159,7 +166,6 @@ class EncuestaController extends Controller
 	public function update(Request $request, $id)
 	{
 		if ($request->ajax()) {
-
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -257,6 +263,9 @@ class EncuestaController extends Controller
 						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
 					}
 
+                    if ($survey->redirect_encuesta) {
+                        $response->redirect_to = $survey->redirect_encuesta ?: null; 
+                    }    
 
 					if ($survey->redireccion_usuario) {
 						$response->redirect = $survey->redireccion_usuario;
@@ -271,14 +280,14 @@ class EncuestaController extends Controller
 								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
 								break;
 						}
-					} else {
+                    } else {
 						$response->redirect = false;
 					}
 
-
+                    
 					// Validations
 					$result = $survey->validate($userSurvey, $request->all());
-					//dd($result);
+					
 					if(!$result->success){
 						Log::error(sprintf('%s:Invalid Survey! %s', 'EncuestaController update',  $result->error));
 						return response()->json(['success' => false,  'errors' => 'Invalid Survey! ' . $result->error]);
@@ -498,8 +507,9 @@ class EncuestaController extends Controller
 					}
 
 					$response->success = true;
-					$response->respuestas = $answers;
-
+                    $response->respuestas = $answers;
+                  
+                    
 					// Commit Transaction
 					DB::commit();
 					return response()->json($response);

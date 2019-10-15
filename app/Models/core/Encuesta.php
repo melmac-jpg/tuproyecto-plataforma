@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Custom\Bolivar;
 use App\Custom\Compensar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
@@ -421,6 +422,14 @@ class Encuesta extends Model {
         if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
 			Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
 		}
+
+        if (in_array($this->codigo_encuesta, [Dinamiza::$mentor_provider])) {
+        	Dinamiza::addValuesOfMentorProvider($user, $request);
+		}
+
+        if (in_array($this->codigo_encuesta, [Bolivar::$survey_emprende_2020])) {
+        	Bolivar::sendMailEndApplication($user);
+		}
    	}
 
    	/**
@@ -523,7 +532,7 @@ class Encuesta extends Model {
 		$response->resource = null;
 
 		$surveyInstitution = null;
-		// dd($request->all());
+		
 		// Programs
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params

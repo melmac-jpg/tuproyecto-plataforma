@@ -99,7 +99,7 @@
 		</ul>
 	</script>
 	{{-- program detail --}}
-	<script type="text/template" id="call-detail-tpl">
+		<script type="text/template" id="call-detail-tpl">
 
 		<div id="content-program-detail">
 
@@ -180,7 +180,7 @@
 														<% if(registered) { %>
 															<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
 														<% }else{ %>
-															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" >{{ transtp('programs.apply') }}</a>
+															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" ><%- texto_boton %></a>
 														<% } %>
 													<% }else{ %>
 														<span class="text-sm lighter-text gray-base-text">{{transtp('programs.notallowedmessage')}}</span>

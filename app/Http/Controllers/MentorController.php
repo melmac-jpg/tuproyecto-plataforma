@@ -163,7 +163,7 @@ class MentorController extends Controller
         if(!$mentor instanceof Usuario) {
             abort(404);
         }
-        Log::debug(['mentor'=>Usuario::buildUser($mentor)]);
+
         if ($request->ajax()) {
             return response()->json(Usuario::buildUser($mentor));
         }
@@ -248,7 +248,7 @@ class MentorController extends Controller
 					// Terms and sales policies
 					$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
 
-					if($terms instanceof TerminosCondiciones && $data['aceptacion_terminos']) {
+					if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) && $data['aceptacion_terminos']) {
 						$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)
 							->where('codigo_version_terminos', $terms->codigo_version_terminos)
 							->first();
