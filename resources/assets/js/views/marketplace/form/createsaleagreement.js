@@ -126,11 +126,13 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.modelSale, 'change:codigo_compra', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
-            this.listenTo( this.activitiesList, 'add', this.removeActivity );
+            this.listenTo( this.activitiesList, 'remove', this.removeActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
+            this.listenTo( this.advisorsList, 'remove', this.removeAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
 			this.listenTo( this.workteamList, 'add', this.addOneWorkteamMember );
+            this.listenTo( this.workteamList, 'remove', this.removeWorkteamMember );
  
             // Events customize
             this.on( 'beforeRender', this.beforeRender );
@@ -192,6 +194,8 @@ app || (app = {});
 
             if(typeof this.modelSale.get('asesor_acuerdo') != 'undefined' && !this.model.get('asesor_acuerdo').length == 0){
                 this.advisorsList.add(this.modelSale.get('asesor_acuerdo'));
+                var countAdvisors = this.advisorsList.length;
+			    this.$('#advisors_required').val( countAdvisors || '' );
             }
 
         	if( this.model.id !== undefined && this.modelSale._changing ) {
@@ -512,9 +516,19 @@ app || (app = {});
 			});
 
 			this.$wrapperAdvisors.append( view.render().el );
+            var countAdvisors = this.advisorsList.length;
+			this.$('#advisors_required').val( countAdvisors || '' );
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_advisors"]') );
+		},
+
+         /**
+		* run when it's removed an adviser 
+		*/
+		removeAdviser: function () {
+            var countAdvisors = this.advisorsList.length;
+			this.$('#advisors_required').val( countAdvisors || '' );
 		},
 
 		/**
@@ -602,9 +616,19 @@ app || (app = {});
 			});
 
 			this.$wrapperWorkteam.append( view.render().el );
+            var countWorkTeam = this.workteamList.length;
+            this.$('#workteam_required').val( countWorkTeam || '' );
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_workteam"]') );
+		},
+
+        /**
+		* run when it's remove a workteam member
+		*/
+		removeWorkteamMember: function () {
+            var countWorkTeam = this.workteamList.length;
+            this.$('#workteam_required').val( countWorkTeam || '' );
 		},
 
 		/**
