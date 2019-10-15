@@ -1,23 +1,24 @@
 %cenisoft-us {
   #cenisoft-us {
     .container-us{
+      height: 100vh;
       @media #{$mobile-only}, #{$small-only},#{$tablet-only}, #{$medium-only} {
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/bloque3_3.png);
         background-repeat: no-repeat;
         background-size: cover;
       }
-      height: 80vh;
       div.columns{
         @media #{$mobile-only}, #{$small-only},#{$tablet-only}, #{$medium-only} {
           background: rgba(0,0,0,0.8);
           border-radius:35px 0px 0px 0px;
-          height: 70vh;
+          height: 90vh;
           margin-top: 10vh;
         }
       }
       div > h3{
           text-align: center;
-          padding-top: 60px;
+          padding-top: 6rem;
+          padding-bottom: 2rem;
           font-size: 3rem;
           color: #494949;
           letter-spacing: -1.5px;
@@ -47,7 +48,7 @@
       div > .image-us{
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/bloque3_2_2.png);
         width: 100%;
-        height: 80vh;
+        height: 100vh;
       }
     }
   }
