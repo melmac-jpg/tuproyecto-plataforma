@@ -97,6 +97,7 @@ class AlgoliaSync extends Command
     $articles = $query->get();
     if($articles->count()) {
       $this->info('Synchronizing articles index...');
+      Log::info('Synchronizing articles index...');
       if($this->sycn('article', 'blog.article', $articles)){
         // Update state sync algolia
         Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
@@ -104,6 +105,7 @@ class AlgoliaSync extends Command
       }
       
       $this->info('Articles were successfully synchronized!');
+      Log::info('Articles were successfully synchronized!');
     }
   }
   public function indexForum()
@@ -123,13 +125,14 @@ class AlgoliaSync extends Command
     $forums = $query->get();
     if($forums->count()) {
       $this->info('Synchronizing forums index...');
+      Log::info('Synchronizing forums index...');
       if($this->sycn('forum', 'forum.forum', $forums)){
         // Update state sync algolia
         Foro::where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
         Foro::where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
-      }
-      
+      }     
       $this->info('Forums were successfully synchronized!');
+      Log::info('Forums were successfully synchronized!');
     }
   }
   public function indexCourse()
@@ -146,11 +149,15 @@ class AlgoliaSync extends Command
     $query->whereIn('curso.sync_algolia', [1,3]);
     $courses = $query->get();
     if($courses->count()) {
-      $this->sycn('course', 'learn.course', $courses);
-      // Update state sync algolia
-      Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-      Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
-      $this->info('Courses were successfully synchronized!');
+        $this->info('Synchronizing courses index...');
+        Log::info('Synchronizing courses index...'); 
+        if($this->sycn('course', 'learn.course', $courses)){
+            // Update state sync algolia
+            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        }
+        $this->info('Courses were successfully synchronized!');
+        Log::info('Courses were successfully synchronized!'); 
     }
   }
   public function indexProduct()
@@ -192,6 +199,7 @@ class AlgoliaSync extends Command
 
     if($products->count()) {
       $this->info('Synchronizing products index...');
+      Log::info('Synchronizing products index...'); 
       if($this->sycn('product', 'product.product', $products)){
         // Update state sync algolia
         Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
@@ -199,6 +207,7 @@ class AlgoliaSync extends Command
       }
 
       $this->info('Products were successfully synchronized!');
+      Log::info('Products were successfully synchronized!');
     }
   }
   public function indexEvent()
@@ -255,6 +264,7 @@ class AlgoliaSync extends Command
     if($events->count()) {
       
       $this->info('Synchronizing events index...');
+      Log::info('Synchronizing events index...');
       if($this->sycn('event', 'event.event', $events)){
         // Update state sync algolia
         Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
@@ -262,6 +272,7 @@ class AlgoliaSync extends Command
       }
       
       $this->info('Events were successfully synchronized!');
+      Log::info('Events were successfully synchronized!');
     }
   }
   public function indexMentor()
@@ -310,16 +321,14 @@ class AlgoliaSync extends Command
 
     if($mentors->count()) {
       $this->info('Synchronizing mentors index...');
-      $mentorsync = $this->sycn('mentor', 'mentoring.mentor', $mentors);
-      
-      Log::debug(['mentorsync'=>$mentorsync]);
-      
-      if($mentorsync){
+      Log::info('Synchronizing mentors index...');
+      if($this->sycn('mentor', 'mentoring.mentor', $mentors)){
         // Update state sync algolia
         Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
         Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
       $this->info('Mentors were successfully synchronized!');
+      Log::info('Mentors were successfully synchronized!');
     }
   }
   public function indexProgram()
@@ -369,12 +378,14 @@ class AlgoliaSync extends Command
     if($programs->count()) {
 
       $this->info('Synchronizing programs index...');
+      Log::info('Synchronizing programs index...');
       if($this->sycn('program', 'program.program', $programs)){
         // Update state sync algolia
         Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
         Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
       $this->info('Programs were successfully synchronized!');
+      Log::info('Programs were successfully synchronized!');
     }
   }
 

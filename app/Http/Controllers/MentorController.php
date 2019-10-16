@@ -261,8 +261,10 @@ class MentorController extends Controller
 							$acceptanceTerms->codigo_estado = Estado::getState('active');
 							$acceptanceTerms->save();
 						}
-
-
+                        
+                        if($acceptanceTerms instanceof AceptacionTerminos) {
+                            $user->sync_algolia();
+                        }    
 					}
 
 
