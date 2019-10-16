@@ -53,8 +53,11 @@ class EvaluacionCompraController extends Controller
      */
     public function store(Request $request)
     {
+       
+
         if($request->ajax()) {
             $data = $request->all();
+     
             $evaluationPurchase = new EvaluacionCompra;
             if ($evaluationPurchase->isValid($data)) {
                 // Decrypt src-params
@@ -165,7 +168,6 @@ class EvaluacionCompraController extends Controller
                             }
                         }
 
-                        
                         // Commit Transaction
                         DB::commit();
                         return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);

@@ -70,7 +70,7 @@ class EvaluacionAsesoriaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
+    {      
         if ($request->ajax()) {
             $data = $request->all();
             $evaluationAdvice = new EvaluacionAsesoria;

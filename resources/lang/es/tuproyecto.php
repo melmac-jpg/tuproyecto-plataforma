@@ -124,7 +124,9 @@ return [
 		'titlesurvey' => 'Aplicación',
 		'titlecomment' => 'Comentario',
 		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.',
-		'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.',
+        'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.',
+        'typeevaluationcommentpurchaser'=>"¿Recomienda los servicios prestados por el asesor a otro empresario?",
+        'typequalitycommentpurchaser'=>'¿El producto o servicio que adquirió cumplió con las expectativas?',
 		'terms' => [
 			'title' => 'Términos y Condiciones.',
 			'link' => 'Acepto <a href=":route" target="_blank" class="sky-blue-text bold-text">Términos y Condiciones</a> de evaluador.',

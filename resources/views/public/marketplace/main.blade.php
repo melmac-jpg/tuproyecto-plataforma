@@ -1996,10 +1996,6 @@
 											</div>
 										</div>
 									<% } %>
-                                    <% console.log('state_purchase', state_purchase)%>
-                                      <% console.log('seller', seller)%>
-                                       <% console.log('purchaser', purchaser)%>
-
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -2034,17 +2030,32 @@
                                     <% }else if(purchaser   && (state_purchase != 'cancelled') ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
-												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+												<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
 													<option value="" selected disabled>Seleccione la opción</option>
 													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser')) as $value)
 													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
 													@endforeach
 												</select>
-												<label>¿Recomienda los servicios prestados por el asesor a otro empresario?</label>
+												<label for="tipo_comentario_evaluacion">{{ transtp('evaluations.typeevaluationcommentpurchaser') }}</label>
 											</div>
 											<div class="tablet-5 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+											</div>
+										</div>
+                                        <div class="row col-equal-height align-bottom">
+											<div class="tablet-7 columns input-field">
+												<select name="cor_tipo_comentario_evaluacion" id="tipo_comentario_calidad" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+													<option value="" selected disabled>Seleccione la opción</option>
+													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser'), 'quality') as $value)
+													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
+													@endforeach
+												</select>
+												<label for="tipo_comentario_calidad"> {{transtp('evaluations.typequalitycommentpurchaser')}}</label>
+											</div>
+											<div class="tablet-5 columns input-field">
+												<textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+												<label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
 											</div>
 										</div>
 									<% } %>

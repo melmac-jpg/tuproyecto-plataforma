@@ -11,7 +11,7 @@
                 <% } %>     
 				<div class="row">
 					<div class="small-12 columns input-field">
-                        <textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200"      required readonly><%- alcance_acuerdo_compra %></textarea>
+                        <textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" class="materialize-textarea"  required readonly><%- alcance_acuerdo_compra %></textarea>
                         <label for="alcance_acuerdo_compra">Descripción</label>				
 					</div>
 				</div>
@@ -170,7 +170,7 @@
                 <% } %> 
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required readonly><%- resultados_acuerdo_compra %></textarea>
+						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" class="materialize-textarea"  required readonly><%- resultados_acuerdo_compra %></textarea>
 						<label for="resultados_acuerdo_compra">Descripción</label>
 					</div>
 				</div>

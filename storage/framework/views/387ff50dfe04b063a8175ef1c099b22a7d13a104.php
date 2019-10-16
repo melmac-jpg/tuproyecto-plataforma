@@ -2047,17 +2047,32 @@
                                     <% }else if(purchaser   && (state_purchase != 'cancelled') ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
-												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+												<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
 													<option value="" selected disabled>Seleccione la opción</option>
 													<?php $__currentLoopData = App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser')); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 													    <option value="<?php echo e($value->tipo_comentario_evaluacion); ?>"><?php echo e($value->nombre_tipo_comentario); ?></option>
 													<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 												</select>
-												<label>¿Recomienda los servicios prestados por el asesor a otro empresario?</label>
+												<label for="tipo_comentario_evaluacion"><?php echo e(transtp('evaluations.typeevaluationcommentpurchaser')); ?></label>
 											</div>
 											<div class="tablet-5 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+											</div>
+										</div>
+                                        <div class="row col-equal-height align-bottom">
+											<div class="tablet-7 columns input-field">
+												<select name="cor_tipo_comentario_evaluacion" id="tipo_comentario_calidad" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+													<option value="" selected disabled>Seleccione la opción</option>
+													<?php $__currentLoopData = App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser'), 'quality'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+													    <option value="<?php echo e($value->tipo_comentario_evaluacion); ?>"><?php echo e($value->nombre_tipo_comentario); ?></option>
+													<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+												</select>
+												<label for="tipo_comentario_calidad"> <?php echo e(transtp('evaluations.typequalitycommentpurchaser')); ?></label>
+											</div>
+											<div class="tablet-5 columns input-field">
+												<textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+												<label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
 											</div>
 										</div>
 									<% } %>
