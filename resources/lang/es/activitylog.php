@@ -31,6 +31,10 @@ return [
 			'platform' => '<a class="blue" href="/usuario/:user_id">:user</a> ingresó a la plataforma'
 		],
     	'modifications' => 'Se editaron los siguiente campos <strong> :modification </strong>'
+    ],
+    
+    'mentor' => [
+    	'sync' => 'Se ha sincronizado indice de algolia el usuario :user - :user_id al mentor <strong>:mentor</strong>'
 	],
 
 	'mentoring' => [

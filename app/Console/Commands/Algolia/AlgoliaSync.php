@@ -4,7 +4,7 @@ use Illuminate\Console\Command;
 use URL, DB, Log;
 use App\Contenido,App\Convocatoria, App\Estado, App\Foro,
   App\Curso, App\Producto, App\Evento, App\Usuario,
-  App\Rol;
+  App\Rol, App\TerminosCondiciones;
 
 class AlgoliaSync extends Command
 {
@@ -58,13 +58,13 @@ class AlgoliaSync extends Command
       Log::warning('Algolia Sync is off!');
     }
 
-    // $this->indexBlog();
-    // $this->indexForum();
-    // $this->indexCourse();
-    // $this->indexProduct();
-    // $this->indexEvent();
-    // $this->indexMentor();
-    $this->indexProgram();
+    $this->indexBlog();
+    $this->indexForum();
+    $this->indexCourse();
+    $this->indexProduct();
+    $this->indexEvent();
+    $this->indexMentor();
+    //$this->indexProgram();
 
     $this->info('Algolia Sync completed!');
 
@@ -310,9 +310,20 @@ class AlgoliaSync extends Command
     $query->join('seguridad.rol', 'rol.id', '=', 'rol_usuario.role_id');
     $query->join('core.persona', 'persona.codigo_usuario', '=', 'usuario.codigo_usuario');
     $query->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+    $query->join('seguridad.aceptacion_terminos', function($join) {
+    $join->on('aceptacion_terminos.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+        ->where('aceptacion_terminos.codigo_estado', '=', Estado::getState('active') );
+    });
+        $query->join('param.version_terminos', 'version_terminos.codigo_version_terminos', '=', 'aceptacion_terminos.codigo_version_terminos');
+    $query->join('param.terminos_condiciones', function($join) {
+    $join->on('terminos_condiciones.codigo_terminos_condiciones', '=', 'version_terminos.codigo_terminos_condiciones')
+        ->where('terminos_condiciones.codigo_estado', '=', Estado::getState('active') );
+    });
     $query->leftJoin('core.especialidad', 'especialidad.codigo_especialidad', '=', 'persona.codigo_especialidad');
     $query->where('usuario.tipo_usuario', Usuario::typeUser('person'));
-    $query->where('rol.id', Rol::getRole('mentor'));
+    $query->where('rol.id', Rol::getRole('mentor') );
+    $query->where('terminos_condiciones.tipo_terminos', '=', TerminosCondiciones::getTypeTerms('mentoring'));
+        $query->whereRaw('aceptacion_terminos.fecha_aceptacion_terminos is not null');
     $query->where('usuario.codigo_estado', Estado::getState('active'));
     $query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
     $query->where('rol_usuario.codigo_estado', Estado::getState('active'));

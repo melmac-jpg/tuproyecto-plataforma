@@ -1943,10 +1943,6 @@
 											</div>
 										</div>
 									<% } %>
-                                    <% console.log('state_purchase', state_purchase)%>
-                                      <% console.log('seller', seller)%>
-                                       <% console.log('purchaser', purchaser)%>
-
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns input-field">

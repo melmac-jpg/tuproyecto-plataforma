@@ -8698,7 +8698,7 @@ module.exports={
         "_type": "numeric"
       },
       "newa": {
-        "_digits": "𑑐𑑑𑑒𑑓𑑔𑑕𑑖𑑗𑑘𑑙",
+        "_digits": "𑑐𑑑𑑒𑑓𑑔𑑕���𑑗𑑘𑑙",
         "_type": "numeric"
       },
       "nkoo": {

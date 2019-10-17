@@ -113,10 +113,14 @@ class MentorController extends Controller
                             $acceptanceTerms = new AceptacionTerminos();
                             $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
                             $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-                            $acceptanceTerms->codigo_estado = Estado::getState('active');
                             $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-                            $acceptanceTerms->save();
+                            $acceptanceTerms->codigo_estado = Estado::getState('active');
+                            $acceptanceTerms->save();    
                         }
+
+                        
+                        $user->sync_algolia = 1;
+                        $user->save();
                     }
 
                     // Role User
@@ -124,6 +128,7 @@ class MentorController extends Controller
 
                     // Commit Transaction
                     DB::commit();
+                    $user->syncIndex();
                     return response()->json(['success' => true, 'message' => 'Hemos recibido tu solicitud para registrarte como Mentor, te estaremos notificando la respuesta posterior a nuestro proceso de valoración. Gracias']);
                 }catch(\Exception $e){
                     DB::rollback();
@@ -191,7 +196,7 @@ class MentorController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-
+            $data = $request->all();
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -250,36 +255,29 @@ class MentorController extends Controller
 
 					if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) && $data['aceptacion_terminos']) {
 						$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)
-							->where('codigo_version_terminos', $terms->codigo_version_terminos)
-							->first();
-
+							->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
 						if(!$acceptanceTerms instanceof AceptacionTerminos) {
 							$acceptanceTerms = new AceptacionTerminos();
 							$acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
 							$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-							$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-							$acceptanceTerms->codigo_estado = Estado::getState('active');
-							$acceptanceTerms->save();
-						}
-                        
-                        if($acceptanceTerms instanceof AceptacionTerminos) {
-                            $user->sync_algolia();
-                        }    
-					}
+                            $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                            $acceptanceTerms->codigo_estado = Estado::getState('active');   
+                            $acceptanceTerms->save();				
+                        }
 
-
+                        $user->sync_algolia = 1;    
+                    }
+                    
                     // Prepare response
-
 					$person->save();
-					$user->save();
-
-
+                    $user->save();
+                    
 					$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
                     $response->success = true;
                     $response->message= 'Los datos del usuario fueron actualizados';
-
-
                     DB::commit();
+                    $user->syncIndex();
+                    
                     return response()->json($response);
                 }catch(\Exception $e){
                     DB::rollback();
