@@ -15,6 +15,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [       
         // Algolia
         Commands\Algolia\AlgoliaSync::class,
+        Commands\Algolia\AlgoliaDesync::class,
     ];
 
     /**

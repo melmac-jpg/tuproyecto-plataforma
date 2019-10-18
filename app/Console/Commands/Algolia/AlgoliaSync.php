@@ -64,7 +64,7 @@ class AlgoliaSync extends Command
     $this->indexProduct();
     $this->indexEvent();
     $this->indexMentor();
-    //$this->indexProgram();
+    $this->indexProgram();
 
     $this->info('Algolia Sync completed!');
 
@@ -100,10 +100,10 @@ class AlgoliaSync extends Command
       Log::info('Synchronizing articles index...');
       if($this->sycn('article', 'blog.article', $articles)){
         // Update state sync algolia
-        Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-        Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $articlesID = $articles->pluck('id')->all();
+        Contenido::whereIn('codigo_contenido', $articlesID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+        Contenido::whereIn('codigo_contenido', $articlesID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
-      
       $this->info('Articles were successfully synchronized!');
       Log::info('Articles were successfully synchronized!');
     }
@@ -128,8 +128,9 @@ class AlgoliaSync extends Command
       Log::info('Synchronizing forums index...');
       if($this->sycn('forum', 'forum.forum', $forums)){
         // Update state sync algolia
-        Foro::where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-        Foro::where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $forumsID = $forums->pluck('id')->all();
+        Foro::whereIn('codigo_foro', $forumsID)->where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+        Foro::whereIn('codigo_foro', $forumsID)->where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }     
       $this->info('Forums were successfully synchronized!');
       Log::info('Forums were successfully synchronized!');
@@ -152,9 +153,10 @@ class AlgoliaSync extends Command
         $this->info('Synchronizing courses index...');
         Log::info('Synchronizing courses index...'); 
         if($this->sycn('course', 'learn.course', $courses)){
+            $coursesID = $courses->pluck('id')->all();
             // Update state sync algolia
-            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+            Curso::whereIn('codigo_curso', $coursesID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+            Curso::whereIn('codigo_curso', $coursesID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
         }
         $this->info('Courses were successfully synchronized!');
         Log::info('Courses were successfully synchronized!'); 
@@ -188,24 +190,20 @@ class AlgoliaSync extends Command
       DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.producto_tag as tp join core.tag as t ON tp.codigo_tag = t.codigo_tag
 				WHERE tp.codigo_producto = producto.codigo_producto AND tp.codigo_estado = ". Estado::getState('active'). ") as tags")
     );
-    $query->join('core.categoria_producto_insti', 'producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti');
     $query->leftjoin('seguridad.usuario as ue', 'ue.codigo_usuario', '=', 'producto.seg_codigo_usuario');
     $query->leftjoin('core.persona', 'persona.codigo_usuario', '=', 'ue.codigo_usuario');
     $query->where('producto.codigo_estado', Estado::getState('active'));
-    $query->where('categoria_producto_insti.codigo_estado', Estado::getState('active'));
-    $query->where('categoria_producto_insti.codigo_estado', Estado::getState('active'));
     $query->whereIn('producto.sync_algolia', [1,3]);
     $products = $query->get();
-
     if($products->count()) {
       $this->info('Synchronizing products index...');
       Log::info('Synchronizing products index...'); 
       if($this->sycn('product', 'product.product', $products)){
         // Update state sync algolia
-        Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
-        Producto::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $productsID = $products->pluck('id')->all();
+        Producto::whereIn('codigo_producto', $productsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+        Producto::whereIn('codigo_producto', $productsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
-
       $this->info('Products were successfully synchronized!');
       Log::info('Products were successfully synchronized!');
     }
@@ -262,15 +260,14 @@ class AlgoliaSync extends Command
     $events = $query->get();
 
     if($events->count()) {
-      
       $this->info('Synchronizing events index...');
       Log::info('Synchronizing events index...');
       if($this->sycn('event', 'event.event', $events)){
         // Update state sync algolia
-        Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
-        Evento::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $eventsID = $events->pluck('id')->all();
+        Evento::whereIn('codigo_evento', $eventsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+        Evento::whereIn('codigo_evento', $eventsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
-      
       $this->info('Events were successfully synchronized!');
       Log::info('Events were successfully synchronized!');
     }
@@ -335,8 +332,9 @@ class AlgoliaSync extends Command
       Log::info('Synchronizing mentors index...');
       if($this->sycn('mentor', 'mentoring.mentor', $mentors)){
         // Update state sync algolia
-        Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
-        Usuario::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $mentorsID = $mentors->pluck('id')->all();
+        Usuario::whereIn('codigo_usuario', $mentorsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+        Usuario::whereIn('codigo_usuario', $mentorsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
       $this->info('Mentors were successfully synchronized!');
       Log::info('Mentors were successfully synchronized!');
@@ -392,8 +390,9 @@ class AlgoliaSync extends Command
       Log::info('Synchronizing programs index...');
       if($this->sycn('program', 'program.program', $programs)){
         // Update state sync algolia
-        Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
-        Convocatoria::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+        $programsID = $programs->pluck('id')->all();
+        Convocatoria::whereIn('codigo_convocatoria', $programsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0] );
+        Convocatoria::whereIn('codigo_convocatoria', $programsID)->where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
       }
       $this->info('Programs were successfully synchronized!');
       Log::info('Programs were successfully synchronized!');
