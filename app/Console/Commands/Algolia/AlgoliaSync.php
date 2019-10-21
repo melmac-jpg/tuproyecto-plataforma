@@ -58,9 +58,9 @@ class AlgoliaSync extends Command
       Log::warning('Algolia Sync is off!');
     }
 
-    $this->indexBlog();
-    $this->indexForum();
-    $this->indexCourse();
+    //$this->indexBlog();
+    //$this->indexForum();
+    //$this->indexCourse();
     $this->indexProduct();
     $this->indexEvent();
     $this->indexMentor();
