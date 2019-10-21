@@ -22,7 +22,7 @@
           }
         }
 
-        .row{
+        > div{
           padding-top: 80px;
             @media #{$mobile-only}, #{$small-only} {
               padding-top: 30px;
