@@ -13,13 +13,13 @@
 										<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/brain+icon.png" alt="">
 										<h5 class="">Propiedad intelectual</h5>
 									</div>
-									<div class="panel-body">
+									<div class="panel-body py">
 										<label>Registral</label><br>
 										<hr>
-										<label>Consultoria</label><br>
+										<label>Consultoría</label><br>
 										<hr>
 										<label>Formación</label><br>
-										<a class="button btn1" href="blog/general/portafolio-de-servicios-en-propiedad-intelectual">Conoce mas</a>
+										<a class="button btn1" href="blog/general/portafolio-de-servicios-en-propiedad-intelectual">Conoce más</a>
 									</div>
 								</div>
 							</div>
@@ -27,15 +27,15 @@
 								<div class="panel no-padding">
 									<div class="panel-header2" style="">
 										<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/document+icon.png" alt="">
-										<h5 class="">Gestion de proyectos</h5>
+										<h5 class="">Gestión de proyectos</h5>
 									</div>
-									<div class="panel-body">
+									<div class="panel-body py">
 										<label>Formación</label><br>
 										<hr>
 										<label>Formulación</label><br>
 										<hr>
 										<label>Ejecución</label><br>
-										<a class="button btn2" href="">Conoce mas</a>
+										<a class="button btn2" href="">Conoce más</a>
 									</div>
 								</div>
 							</div>
@@ -43,7 +43,7 @@
 								<div class="panel no-padding">
 									<div class="panel-header3">
 										<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/idea+icon.png" alt="">
-										<h5 class="">Innovacion</h5>
+										<h5 class="">Innovación</h5>
 									</div>
 									<div class="panel-body">
 										<label>Monitoreo</label><br>
@@ -53,7 +53,7 @@
 										<label>Formación</label><br>
 										<hr>
 										<label>Acompañamiento</label><br>
-										<a class="button btn3" href="">Conoce mas</a>
+										<a class="button btn3" href="">Conoce más</a>
 									</div>
 								</div>
 							</div>
@@ -63,13 +63,13 @@
 										<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/team+icon.png" alt="">
 										<h5 class="">Sinergias</h5>
 									</div>
-									<div class="panel-body">
+									<div class="panel-body py">
 										<label>I + D + i</label><br>
 										<hr>
 										<label>Transformación digital</label><br>
 										<hr>
 										<label>Estándares de Calidad</label><br>
-										<a id="redirect" class="button btn4" href="">Conoce mas</a>
+										<a class="button btn4" href="">Conoce más</a>
 									</div>
 								</div>
 							</div>
