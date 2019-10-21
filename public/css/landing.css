@@ -74646,6 +74646,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .contact-list > li h6 {
         margin-bottom: 0.25rem; }
 
+<<<<<<< HEAD
 /* line 2, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-banner.scss */
 #wrapper-land.wrapper-cenisoft #cenisoft-banner {
   height: 100%;
@@ -75135,6 +75136,8 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > hr {
     border-style: dotted; }
 
+=======
+>>>>>>> desarrollo02
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -84832,6 +84835,7 @@ ul.drop-opt-create, ul.drop-opt-md {
       width: 100%;
       margin: 0 auto; } }
 
+<<<<<<< HEAD
 /* line 1, ../../resources/assets/sass/landing/themes/cenisoft/_cenisoft-main.scss */
 #wrapper-land.wrapper-cenisoft {
   /**
@@ -84845,4 +84849,6 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
 
+=======
+>>>>>>> desarrollo02
 /*# sourceMappingURL=landing.css.map */
