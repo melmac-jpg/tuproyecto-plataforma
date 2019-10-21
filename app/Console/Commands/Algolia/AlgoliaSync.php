@@ -314,13 +314,13 @@ class AlgoliaSync extends Command
         $query->join('param.version_terminos', 'version_terminos.codigo_version_terminos', '=', 'aceptacion_terminos.codigo_version_terminos');
     $query->join('param.terminos_condiciones', function($join) {
     $join->on('terminos_condiciones.codigo_terminos_condiciones', '=', 'version_terminos.codigo_terminos_condiciones')
-        ->where('terminos_condiciones.codigo_estado', '=', Estado::getState('active') );
+        ->where('terminos_condiciones.codigo_estado', '=', Estado::getState('active') )
+        ->where('terminos_condiciones.tipo_terminos', '=', TerminosCondiciones::getTypeTerms('mentoring'));
     });
     $query->leftJoin('core.especialidad', 'especialidad.codigo_especialidad', '=', 'persona.codigo_especialidad');
     $query->where('usuario.tipo_usuario', Usuario::typeUser('person'));
     $query->where('rol.id', Rol::getRole('mentor') );
-    $query->where('terminos_condiciones.tipo_terminos', '=', TerminosCondiciones::getTypeTerms('mentoring'));
-        $query->whereRaw('aceptacion_terminos.fecha_aceptacion_terminos is not null');
+    $query->whereRaw('aceptacion_terminos.fecha_aceptacion_terminos is not null');
     $query->where('usuario.codigo_estado', Estado::getState('active'));
     $query->where('usuario_institucion.codigo_estado', Estado::getState('active'));
     $query->where('rol_usuario.codigo_estado', Estado::getState('active'));
