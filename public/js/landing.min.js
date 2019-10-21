@@ -4847,8 +4847,6 @@ var app = app || {};
                         autoplay: true,
                         autoplaySpeed: 3500,
                         arrows: false,
-
-
                         // pauseOnDotsHover: true
                     },
                     '.slick-slider-bolivar2': {

@@ -15,7 +15,7 @@
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/logo_oriente.png" alt="">
 						</div>
 					</div>
-					<div class="row hide-for-large-up tablet-4">
+					<div class="row hide-for-large-up">
 						<figure class="slick-slider-bolivar">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/logo_fede.png" alt="">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/logo_SENA.png" alt="">
@@ -33,7 +33,7 @@
 						<a href="#"><i class="fa fa-map-marker"></i>Bogotá, cra 9 No. 72 - 81, of 605</a>
 					</div>
 					<hr class="hide-for-large-up mobile-8 mobile-offset-2 tablet-8 tablet-offset-2 text-center">
-					<div class="large-3 text-center columns show-for-large-up image-company">
+					<div class="large-4 text-center columns show-for-large-up image-company">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/Cenisoft_blanco.png" alt="    ">
 					</div>
 					<div class="large-4 text-center columns follow-us">

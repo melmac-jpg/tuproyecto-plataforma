@@ -75084,64 +75084,59 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-size: 4rem;
       color: #D8D8D8;
       letter-spacing: -1.5px;
-      font-weight: 200; }
+      font-weight: 200;
+      margin-bottom: 3rem; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
         /* line 16, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
         #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-partners .image-partners h3 {
+          margin-bottom: 7rem;
           font-size: 1.8rem;
           font-weight: 400; } }
-    /* line 28, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
-    #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-partners .image-partners div {
-      margin-top: 3rem; }
-      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 28, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
-        #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-partners .image-partners div {
-          margin-top: 7rem; } }
-/* line 36, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+/* line 32, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
 #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer {
   background: #002133;
   height: 50vh;
   width: 100%;
   padding-top: 150px; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 36, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
     #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer {
       height: 80vh; } }
-  /* line 45, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 41, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us h5 {
     color: #d7d2d2;
     font-size: 1.7rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 45, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
       #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us h5 {
         font-size: 2.1rem; } }
-  /* line 52, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 48, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us a {
     font-size: 20px;
     color: #9DA6AD; }
-    /* line 55, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+    /* line 51, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
     #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us a i {
       margin: 8px;
       color: white;
       width: 25px; }
-  /* line 63, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 59, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us h5 {
     color: #d7d2d2;
     font-size: 1.7rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 63, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
       #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us h5 {
         font-size: 2.1rem; } }
-  /* line 70, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 66, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us a > i {
     margin: 20px 5px 0px 5px;
     color: white;
     width: 25px;
     font-size: 30px; }
-  /* line 78, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 74, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.image-company img {
     width: 60%; }
-  /* line 82, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 78, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > hr {
     border-style: dotted; }
 
