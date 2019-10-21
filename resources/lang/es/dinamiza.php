@@ -67,7 +67,7 @@ return [
 			'products' => 'Crear servicio',
 			'promos' => 'Crear promoción'
 		]
-	]
+    ],
     
     'search' => [
         'typeProducts' => 'Servicios'
