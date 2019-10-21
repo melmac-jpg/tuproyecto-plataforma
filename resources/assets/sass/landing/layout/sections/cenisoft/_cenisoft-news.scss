@@ -3,9 +3,9 @@
     .container-news{
       background: #F0F0F0;
       width: 100%;
-      height: 80vh;
-      @media #{$mobile-only}, #{$small-only} {
-        height: 70vh;
+      height: 100vh;
+      @media #{$tablet-only}, #{$medium-only}, #{$mobile-only}, #{$small-only} {
+        height: 80vh;
       }
       .image-news{
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/news-image.png);
@@ -33,7 +33,6 @@
             border: 0;
             margin: 5px 5px 5px 5px;
             border-radius: 15px;
-            box-shadow: 2px 9px 24px 2px rgba(0,0,0,0.1);
             .row{
               .panel-header{
                 img{
@@ -41,9 +40,8 @@
                 }
               }
               .panel-body{
-                padding: 20px 40px 8px 20px;
                 @media #{$mobile-only}, #{$small-only} {
-                  padding: 10px 5px 5px 2px;
+                  padding: 10px 5px 5px 15px;
                 }
                 .title-news{
                   font-size: 1.9rem;
@@ -81,7 +79,7 @@
                   font-weight: 500;
                   letter-spacing: -1.3px;
                   @media #{$mobile-only}, #{$small-only} {
-                    font-size: 1em;
+                    font-size: 1rem;
                     padding: 2px 10px 2px 10px;
                     margin: -15px 30px 10px 0px;
                   }

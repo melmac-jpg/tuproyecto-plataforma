@@ -26,21 +26,21 @@
 			</div>
 			<div class="container-footer">
 				<div class="row">
-					<div class="xlarge-3 xlarge-offset-1 mobile-10 tablet-6 tablet-offset-3 mobile-offset-1 columns contact-us">
-						<h5 class="text-center">Contactenos</h5>
-						<a href=""><i class="fa fa-phone"></i>6040818</a><br>
-						<a href=""><i class="fa fa-envelope"></i>info@cenisoft.org</a><br>
-						<a href=""><i class="fa fa-map-marker"></i>cra 9 No. 72 - 81, of 605</a>
+					<div class="large-4 large-offset-0 mobile-10 mobile-offset-1 tablet-6 tablet-offset-3 columns contact-us">
+						<h5 class="text-center">Contáctenos</h5>
+						<a href="#"><i class="fa fa-phone"></i>(1) 6040818</a><br>
+						<a href="#"><i class="fa fa-envelope"></i>info@cenisoft.org</a><br>
+						<a href="#"><i class="fa fa-map-marker"></i>Bogotá, cra 9 No. 72 - 81, of 605</a>
 					</div>
 					<hr class="hide-for-large-up mobile-8 mobile-offset-2 tablet-8 tablet-offset-2 text-center">
-					<div class="xlarge-4 text-center columns show-for-large-up image-company">
+					<div class="large-3 text-center columns show-for-large-up image-company">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/cenisoft/Cenisoft_blanco.png" alt="    ">
 					</div>
-					<div class="xlarge-4 text-center columns follow-us">
-						<h5 class="text-center">Siguenos</h5>
-						<a href=""><i class="fa fa-facebook-square"></i></a>
-						<a href=""><i class="fa fa-twitter"></i></a>
-						<a href=""><i class="fa fa-linkedin-square"></i></a>
+					<div class="large-4 text-center columns follow-us">
+						<h5 class="text-center">Síguenos</h5>
+						<a href="https://es-la.facebook.com/fedesoftcol/"><i class="fa fa-facebook-square"></i></a>
+						<a href="https://twitter.com/cenisoft"><i class="fa fa-twitter"></i></a>
+						<a href="https://co.linkedin.com/company/fedesoft"><i class="fa fa-linkedin-square"></i></a>
 					</div>
 				</div>
 			</div>
