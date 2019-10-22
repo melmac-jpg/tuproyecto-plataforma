@@ -119,7 +119,9 @@ class AlgoliaDesync extends Command
       Log::info('Desynchronizing forums index...');
       if($this->desycn('forum', 'forum.forum', $forums)){
         // Update state desync algolia
-       
+        $forumsID = $forums->pluck('id')->all();   
+        Foro::whereIn('codigo_foro', $forumsID)
+        ->whereNotIn('sync_algolia', [2])->update(['sync_algolia' => 2]);   
       }     
       $this->info('Forums were successfully desynchronized!');
       Log::info('Forums were successfully desynchronized!');
