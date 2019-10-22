@@ -114,7 +114,7 @@
 							<div class="h-hollow-bottom margin-item-bottom">
 							</div>
 						@endif
-						{{-- @if(is_array($answer) && isset($answer['event']) && count($answer['event'])> 0)
+						@if(is_array($answer) && isset($answer['event']) && count($answer['event'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Eventos ({{ $answer['facets']['type']['event'] ?? count($answer['event']) }}) </span><a href={{route('calendario.index')}} class="text-md">Ver más</a>
 							</div>
@@ -198,8 +198,8 @@
 							</div>
                         	<div class="h-hollow-bottom margin-item-bottom">
                         	</div>
-						@endif --}}  
-						{{-- @if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
+						@endif 
+						@if(is_array($answer) && isset($answer['product']) && count($answer['product'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Servicios ({{ $answer['facets']['type']['product'] ?? count($answer['product']) }}) </span> <a href={{route('marketplace.index')}} class="text-md">Ver más</a>
 							</div>
@@ -256,8 +256,8 @@
 							</div>
 								<div class="h-hollow-bottom margin-item-bottom">
 								</div>
-						@endif --}} 
-						{{-- @if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
+						@endif
+						@if(is_array($answer) && isset($answer['mentor']) && count($answer['mentor'])> 0)
 							<div class="section-title margin-item-bottom">
 								<span>Mentores ({{ $answer['facets']['type']['mentor'] ?? count($answer['mentor']) }}) </span>  <a href={{route('mentoria.index')}} class="text-md">Ver más</a>
 							</div>

@@ -9,8 +9,8 @@
 				<div class="rows">
 					<div class="mobile-12 mobile-offset-0 tablet-10 tablet-offset-1 large-6 large-offset-0 columns">
 						<div class="slider-content" data-magellan>
-							<H5 class="slick-title-1">Centro de Investigación de Software y Servicios Relacionados</H5>
-							<a class="button xlarge signin-button" href="#cenisoft-us">Conoce mas</a><br>
+							<H5 class="slick-title-1">Centros de Investigación de Software y Servicios Relacionados</H5>
+							<a class="button xlarge signin-button" href="#cenisoft-us">Conoce más</a><br>
 						</div>
 					</div>
 				</div>

@@ -1745,43 +1745,45 @@
 															</tbody>
 														</table>
 													</div>
-													<div id="deliverable_final">
-														<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-															<tbody>
-																<tr>
-																	<td class="text-md dark-text">
-																		<% if(tab === 'compras') { %>
-																			<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
-																		<% } %>
-																		<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
-																	</td>
-																	<td>
-																		<ul class="no-bullet inline-list-grid align-center">
-																			<li class="text-right">
-																				<ul>
-																					<li>
-																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-																						<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_certificate %>" href="<%- direccion_adjunto_certificate %>">
-																							<span class="qq-upload-file-selector qq-upload-file text-md">
-																								<%- nombre_adjunto_certificate %>
-																							</span>
+													<% if(tab === 'ventas') { %>
+														<div id="deliverable_final">
+															<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+																<tbody>
+																	<tr>
+																		<td class="text-md dark-text">
+																			<% if(tab === 'compras') { %>
+																				<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
+																			<% } %>
+																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																		</td>
+																		<td>
+																			<ul class="no-bullet inline-list-grid align-center">
+																				<li class="text-right">
+																					<ul>
+																						<li>
+																							<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																							<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_certificate %>" href="<%- direccion_adjunto_certificate %>">
+																								<span class="qq-upload-file-selector qq-upload-file text-md">
+																									<%- nombre_adjunto_certificate %>
+																								</span>
+																							</a>
+																						</li>
+																					</ul>
+																				</li>
+																				<li class="text-right has-image no-wrap">
+																					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																						<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_certificate %>">
+																							<i class="mdi mdi-download"></i>
 																						</a>
-																					</li>
-																				</ul>
-																			</li>
-																			<li class="text-right has-image no-wrap">
-																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_certificate %>">
-																						<i class="mdi mdi-download"></i>
-																					</a>
-																				</div>
-																			</li>
-																		</ul>
-																	</td>
-																</tr>
-															</tbody>
-														</table>
-													</div>
+																					</div>
+																				</li>
+																			</ul>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</div>
+													<% } %>
 												<% } %>
 												<% if (purchaser && acuerdo_producto) { %>
 													<div class="row">

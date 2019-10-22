@@ -49790,7 +49790,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -49800,7 +49800,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -49810,7 +49810,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -49820,7 +49820,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -54531,7 +54531,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -74646,6 +74646,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-compensar #compensar-footer .footer-lists .contact-list > li h6 {
         margin-bottom: 0.25rem; }
 
+<<<<<<< HEAD
 /* line 2, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-banner.scss */
 #wrapper-land.wrapper-cenisoft #cenisoft-banner {
   height: 100%;
@@ -74800,7 +74801,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           /* line 46, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-services.scss */
           #wrapper-land.wrapper-cenisoft #cenisoft-services .container-services .background-services .content-services div.row .panel div > h5 {
             margin-top: 20px;
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             letter-spacing: -1.5px;
             color: #F7F5F6;
             font-weight: 400; }
@@ -74851,6 +74852,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           /* line 97, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-services.scss */
           #wrapper-land.wrapper-cenisoft #cenisoft-services .container-services .background-services .content-services div.row .panel .panel-body .btn4 {
             background: #00953A; }
+        /* line 101, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-services.scss */
+        #wrapper-land.wrapper-cenisoft #cenisoft-services .container-services .background-services .content-services div.row .panel .py {
+          padding: 33px 0px 33px 0 !important; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-us.scss */
 #wrapper-land.wrapper-cenisoft #cenisoft-us .container-us {
@@ -74933,32 +74937,32 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-size: 1.8rem;
           font-weight: 400; } }
     /* line 25, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-    #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row {
+    #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div {
       padding-top: 80px; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
         /* line 25, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row {
+        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div {
           padding-top: 30px; } }
       /* line 30, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-      #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row div > div.panel {
+      #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div div > div.panel {
         border: 0;
         border-radius: 35px;
         background: #ffffff; }
         /* line 35, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row div > div.panel .panel-header img {
+        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div div > div.panel .panel-header img {
           border-radius: 35px;
           width: 100%; }
         /* line 40, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row div > div.panel .panel-body {
+        #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div div > div.panel .panel-body {
           padding: 15px 15px 20px 15px; }
           /* line 43, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-          #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row div > div.panel .panel-body .title-event a {
+          #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div div > div.panel .panel-body .title-event a {
             font-size: 1.1rem;
             letter-spacing: -1px;
             color: #525252;
             font-weight: 400; }
           /* line 50, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-events.scss */
-          #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events .row div > div.panel .panel-body .date-event {
+          #wrapper-land.wrapper-cenisoft #cenisoft-events .container-events .image-events > div div > div.panel .panel-body .date-event {
             font-size: 0.9rem;
             letter-spacing: -1px;
             color: #696868;
@@ -75081,60 +75085,64 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-size: 4rem;
       color: #D8D8D8;
       letter-spacing: -1.5px;
-      font-weight: 200; }
+      font-weight: 200;
+      margin-bottom: 3rem; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
         /* line 16, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
         #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-partners .image-partners h3 {
+          margin-bottom: 7rem;
           font-size: 1.8rem;
           font-weight: 400; } }
-/* line 30, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+/* line 32, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
 #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer {
   background: #002133;
   height: 50vh;
   width: 100%;
   padding-top: 150px; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 30, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
     #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer {
       height: 80vh; } }
-  /* line 39, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 41, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us h5 {
     color: #d7d2d2;
     font-size: 1.7rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
       #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us h5 {
         font-size: 2.1rem; } }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 48, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us a {
     font-size: 20px;
     color: #9DA6AD; }
-    /* line 49, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+    /* line 51, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
     #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.contact-us a i {
       margin: 8px;
       color: white;
       width: 25px; }
-  /* line 57, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 59, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us h5 {
     color: #d7d2d2;
     font-size: 1.7rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 57, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
       #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us h5 {
         font-size: 2.1rem; } }
-  /* line 64, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 66, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.follow-us a > i {
     margin: 20px 5px 0px 5px;
     color: white;
     width: 25px;
     font-size: 30px; }
-  /* line 72, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 74, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > div.image-company img {
     width: 60%; }
-  /* line 76, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
+  /* line 78, ../../resources/assets/sass/landing/layout/sections/cenisoft/_cenisoft-partners.scss */
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > hr {
     border-style: dotted; }
 
+=======
+>>>>>>> desarrollo02
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -84832,6 +84840,7 @@ ul.drop-opt-create, ul.drop-opt-md {
       width: 100%;
       margin: 0 auto; } }
 
+<<<<<<< HEAD
 /* line 1, ../../resources/assets/sass/landing/themes/cenisoft/_cenisoft-main.scss */
 #wrapper-land.wrapper-cenisoft {
   /**
@@ -84845,4 +84854,6 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
 
+=======
+>>>>>>> desarrollo02
 /*# sourceMappingURL=landing.css.map */

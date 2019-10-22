@@ -53,11 +53,11 @@ class EvaluacionCompraController extends Controller
      */
     public function store(Request $request)
     {
-       
+
 
         if($request->ajax()) {
             $data = $request->all();
-     
+
             $evaluationPurchase = new EvaluacionCompra;
             if ($evaluationPurchase->isValid($data)) {
                 // Decrypt src-params
@@ -96,7 +96,7 @@ class EvaluacionCompraController extends Controller
                                     $averageItemsBuyer = array_sum($valueItemsBuyer) / $countItemsBuyer;
                                 }else{
                                     $averageItemsBuyer = 0;
-                                   }    
+                                   }
 
 								$evaluationPurchase->promedio_evaluacion = round($averageItemsBuyer, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
@@ -114,11 +114,11 @@ class EvaluacionCompraController extends Controller
 									}
                                 }
                                if( $countItemsSeller > 0){
-                                $averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller; 
+                                $averageItemsSeller = array_sum($valueItemsSeller) / $countItemsSeller;
                                }else{
                                 $averageItemsSeller = 0;
                                }
-								
+
 
 								$evaluationPurchase->promedio_evaluacion = round($averageItemsSeller, 2);
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
@@ -138,7 +138,7 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
 
-                      
+
 
                         if ($request->has('referee')) {
 							if ($request->referee === 'compras') {
