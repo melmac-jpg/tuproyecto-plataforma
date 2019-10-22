@@ -6,17 +6,6 @@
   #learn-content-main {
 
     .section-content-learn {
-      #principal-curso{
-        > div.row{
-          > .filters{
-            margin-bottom: rem-calc(32);
-            [type="checkbox"] + label:before, [type="checkbox"]:not(.filled-in) + label:after {
-              border-radius: 4px !important;
-              opacity: 0.8;
-            }
-          }
-        }
-      }
       .title-panel {
         padding-top: rem-calc(20);
         margin-top: 0;

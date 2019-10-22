@@ -119,7 +119,8 @@ app || (app = {});
 								type: 'cursos',
 								action: '',
 								dataFilter: { typeCourse: 'course' },
-								'ul-view': _this.$('#browse-list-courses')
+								'ul-view': _this.$('#browse-list-courses'),
+                                'ul-noted': _this.$('#course-content-noted')
 							}
 						};
 
@@ -298,30 +299,58 @@ app || (app = {});
 		},
         clickFilter1: function(e){
 		    e.preventDefault();
-
-		    var _this = this;
-
+		    var ul, container, type;
+            var _this = this;
+		    var typeurl = this.parameters.type;
+		    console.log(this.parameters.type);
+            switch (typeurl) {
+                case "cursos":
+                    ul = _this.$('#browse-list-courses');
+                    container =  _this.$('#content-section-courses');
+                    type = "course";
+                    break;
+                case "webinars":
+                    ul = _this.$('#browse-list-webinars');
+                    container =  _this.$('#content-section-webinars');
+                    type = "webinar";
+                    break;
+                case "conferencias":
+                    ul = _this.$('#browse-list-conferencias');
+                    container =  _this.$('#content-section-conferencias');
+                    type = "lecture";
+                    break;
+                case "micontenido":
+                    ul = _this.$('#browse-list-mycourses');
+                    container =  _this.$('#content-section-mycourses');
+                    type = "micontenido";
+                    break;
+                default:
+                    console.log("No hay resultados");
+                    break;
+            }
             var check1 = $('#payment').prop("checked");
             var check2 = $('#free').prop("checked");
             var params = {
-                el: _this.$('#content-section-courses'),
+                el: container,
                 collection: _this.callListCourse,
                 parameters: {
-                    type: 'cursos',
+                    type: type,
                     action: '',
                     dataFilter: {},
-                    'ul-view': _this.$('#browse-list-courses')
+                    'ul-view': ul
                 }
             };
             if(check1 && check2){
+                params.parameters.dataFilter = {typeCourse: type,payment: ''};
                 _this.renderViewLearn(params);
             }else if (check1 && !check2){
-                params.parameters.dataFilter = {typeCourse: 'course',payment: 'pago'};
+                params.parameters.dataFilter = {typeCourse: type,payment: 'pago'};
                 _this.renderViewLearn(params);
             }else if(check2 && !check1){
-                params.parameters.dataFilter = {typeCourse: 'course',payment: 'gratis'};
+                params.parameters.dataFilter = {typeCourse: type,payment: 'gratis'};
                 _this.renderViewLearn(params);
             }else{
+                params.parameters.dataFilter = {typeCourse: type,payment: ''};
                 _this.renderViewLearn(params);
             }
         }

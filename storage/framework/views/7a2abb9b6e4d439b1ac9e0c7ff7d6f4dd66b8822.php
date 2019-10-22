@@ -24,65 +24,6 @@
 	<section id="course-wrapper">
 
         
-        <div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
-            <div class="row">
-                <div class="small-12 columns">
-                    <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
-                        <li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
-                            <a href="<?php echo e(route('aprende.index')); ?>">Cursos</a>
-                        </li>
-                        
-						<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
-							<a href="<?php echo e(route('aprende.index', ['type' => 'webinars'])); ?>" title="Webinars" aria-controls="webinars">Webinars</a>
-						</li>
-						<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
-							<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
-						</li>
-						<?php if(Auth::check()): ?>
-							<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Certificados</a>
-							</li>
-							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.curso.index', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
-							</li>
-						<?php endif; ?>
-                    </ul>
-                </div>
-            </div>
-        </div>
-		<!-- module responsive navigation -->
-		<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up show-for-large-down inst-bgcolor-secondary">
-			<div class="row collapse">
-				<div class="small-12 columns">
-					<dl class="sub-nav">
-						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
-							<li class="<%- type == 'cursos' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
-							</li>
-							<li class="<%- type == 'principal' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.curso.index')%>" title="Principal" aria-controls="principal-curso">Principal</a>
-							</li>
-							<li class="<%- type == 'webinars' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.curso.index', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
-							</li>
-
-							<li class="<%- type == 'conferencias' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
-							</li>
-							<?php if(Auth::check()): ?>
-								<li class="<%- type == 'conferencias' ? 'active' : '' %>">
-									<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Certificados</a>
-								</li>
-								<li class="<%- type == 'micontenido' ? 'active' : '' %>">
-									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
-								</li>
-							<?php endif; ?>
-						</ul>
-					</dl>
-				</div>
-			</div>
-		</div>
 		<section id="course-content" class="course-content">
 			
 			<?php echo $__env->yieldContent('learn.content'); ?>

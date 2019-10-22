@@ -17,6 +17,7 @@ app || (app = {});
         parameters: {
             dataFilter: {},
             'ul-view': '',
+            'ul-noted': '',
             type: ''
         },
 

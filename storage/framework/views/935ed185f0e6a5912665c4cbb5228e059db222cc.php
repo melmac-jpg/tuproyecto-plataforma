@@ -1,35 +1,70 @@
 <?php $__env->startSection('learn.content'); ?>
 	
-	<script type="text/template" id="learn-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius sticky-side-nav">
-			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
-				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
-				<span class="title-side-nav text-sm">Filtrar</span>
-			</a>
-			<a href="#" class="toggle-slide-drop show-for-tablet-up">
-				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
-				<span class="title-side-nav text-sm">Filtrar el contenido</span>
-			</a>
-			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
-				<ul class="side-nav-slide">
-					<li class="<%- category == '' ? 'active' : '' %>" >
-						<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
-					</li>
-					<?php $__currentLoopData = App\CategoriaCurso::getCategoriesCourse(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<li class="<%- category == '<?php echo e($category->url_categoria_curso); ?>' ? 'active' : '' %>" >
-							<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '<?php echo e($category->url_categoria_curso); ?>' }) %>" title="<?php echo e($category->nombre_categoria_curso); ?>"><?php echo e($category->nombre_categoria_curso); ?></a>
-						</li>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</ul>
-			</div>
-		</div>
-	</script>
 	
 	<script type="text/template" id="course-main-tpl">
     
 		<div id="learn-content-main">
 			
 			<div id="learn-inner-content" class="section-inner-content">
+				<div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+					<div class="row">
+						<div class="small-12 columns">
+							<ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
+								<li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>">Cursos</a>
+								</li>
+								
+								<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="Webinars" aria-controls="webinars">Webinars</a>
+								</li>
+								<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+								</li>
+								<?php if(Auth::check()): ?>
+									<li class="tab-title <%- type == 'certificados' ? 'active' : '' %>">
+										<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="Certificados" aria-controls="certificados">Certificados</a>
+									</li>
+									<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+										<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
+									</li>
+								<?php endif; ?>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<!-- module responsive navigation -->
+				<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up show-for-large-down inst-bgcolor-secondary">
+					<div class="row collapse">
+						<div class="small-12 columns">
+							<dl class="sub-nav">
+								<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+								<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+									<li class="<%- type == 'cursos' ? 'active' : '' %>">
+										<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+									</li>
+									<li class="<%- type == 'principal' ? 'active' : '' %>">
+										<a href="<%- Route.route('aprende.curso.index')%>" title="Principal" aria-controls="principal-curso">Principal</a>
+									</li>
+									<li class="<%- type == 'webinars' ? 'active' : '' %>">
+										<a href="<%- Route.route('aprende.curso.index', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
+									</li>
+
+									<li class="<%- type == 'conferencias' ? 'active' : '' %>">
+										<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+									</li>
+									<?php if(Auth::check()): ?>
+										<li class="<%- type == 'conferencias' ? 'active' : '' %>">
+											<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Certificados</a>
+										</li>
+										<li class="<%- type == 'micontenido' ? 'active' : '' %>">
+											<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
+										</li>
+									<?php endif; ?>
+								</ul>
+							</dl>
+						</div>
+					</div>
+				</div>
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
 						<div class="fx-main-content">
@@ -42,6 +77,7 @@
 													<label>Precio</label><br><br>
 													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
 													<input id="free" type="checkbox"><label for="free">Gratis</label>
+
 												</form>
 											</div>
                                             <div class="medium-12 large-7 columns">
@@ -52,7 +88,6 @@
 													</ul>
 												</div>
 											</div>
-
                                             <div class="mobile-3 columns show-for-large-up">
                                                 <div id="contentnav-noted-list" class="content-data-list">
 						                            <h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
@@ -66,56 +101,125 @@
                                             </div>
 										</div>
 									</section>
-
-									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
+									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses" style="margin-top: 3rem;">
 										<div class="row">
-											<div class="small-12 columns">
-												<div class="content-data-list content-course-list">
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label>Precio</label><br><br>
+													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
+													<input id="free" type="checkbox"><label for="free">Gratis</label>
+												</form>
+											</div>
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
 													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='browse-list-courses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-courses responsive-browse">
+													<ul id='browse-list-courses' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
 														<!-- Render courses list -->
 													</ul>
 												</div>
 											</div>
-										</div>
-									</section>
-
-									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
-										<div class="row">
-											<div class="small-12 columns">
-												<div class="content-data-list content-course-list h-hollow-both">
-													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='browse-list-webinars' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-webinars responsive-browse">
-														<!-- Render webinars list -->
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+													</h6>
+													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
 													</ul>
-												</div>
+												<div>
 											</div>
 										</div>
 									</section>
-
-									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
+									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars" style="margin-top: 3rem;">
 										<div class="row">
-											<div class="small-12 columns">
-												<div class="content-data-list content-course-list h-hollow-both">
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label>Precio</label><br><br>
+													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
+													<input id="free" type="checkbox"><label for="free">Gratis</label>
+												</form>
+											</div>
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
 													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-													<ul id='browse-list-conferencias' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-conferencias responsive-browse">
-														<!-- Render lectures list -->
+													<ul id='browse-list-webinars' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
 													</ul>
 												</div>
+											</div>
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+													</h6>
+													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												<div>
+											</div>
+										</div>
+									</section>
+									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias" style="margin-top: 3rem;">
+										<div class="row">
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label>Precio</label><br><br>
+													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
+													<input id="free" type="checkbox"><label for="free">Gratis</label>
+												</form>
+											</div>
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
+													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+													<ul id='browse-list-conferencias' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												</div>
+											</div>
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+													</h6>
+													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												<div>
 											</div>
 										</div>
 									</section>
 
 									<?php if(Auth::check()): ?>
-										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
+										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido" style="margin-top: 3rem;">
 											<div class="row">
-												<div class="small-12 columns">
-													<div class="content-data-list content-course-list h-hollow-both">
+												<div class="large-2 mobile-12 columns filters"><br>
+													<form action="" id="form-filter-courses" name="form-filter-courses">
+														<label>Precio</label><br><br>
+														<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
+														<input id="free" type="checkbox"><label for="free">Gratis</label>
+													</form>
+												</div>
+												<div class="medium-12 large-7 columns">
+													<div id="contentnav-course-list" class="content-data-list">
 														<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-														<ul id='browse-list-mycourses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-mycourses responsive-browse">
-															<!-- Render micontenido list -->
+														<ul id='browse-list-mycourses' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+															<!-- Render courses list -->
 														</ul>
 													</div>
+												</div>
+												<div class="mobile-3 columns show-for-large-up">
+													<div id="contentnav-noted-list" class="content-data-list">
+														<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+															<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+															<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+														</h6>
+														<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+															<!-- Render courses list -->
+														</ul>
+													<div>
 												</div>
 											</div>
 										</section>
