@@ -24,6 +24,7 @@ class RegistroSesion extends Model {
 		// Cookies prepare
 		if(!Cookie::has('_inst_slug') || Cookie::get('_inst_slug') != $institution->slug_institucion) {
 			Cookie::queue(Cookie::forever('_inst_key', $institution->codigo_institucion));
+			Cookie::queue(Cookie::forever('_inst_url', $institution->url_institucion));
 			Cookie::queue(Cookie::forever('_inst_privacy', $institution->privacidad_institucion));
 			Cookie::queue(Cookie::forever('_inst_slug', $institution->slug_institucion));
 			Cookie::queue(Cookie::forever('_inst_name', $institution->nombre_institucion));
@@ -51,6 +52,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_name', $institution->nombre_institucion);
 		Session::put('_inst_img', $institution->logo_institucion);
         Session::put('_inst_home', $institution->home);
+		Session::put('_inst_url', $institution->url_institucion);
         Session::put('_inst_community_root', $institution->raiz_comunidad);
         Session::put('_inst_helpdesk', $institution->url_helpdesk_institucion);
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
@@ -119,6 +121,10 @@ class RegistroSesion extends Model {
 
 	public static function getInstitutionHome() {
 		return Session::get( '_inst_home', 'comunidad' );
+	}
+
+	public static function getInstitutionUrl() {
+		return Session::get( '_inst_url', Cookie::get('_inst_url') );
 	}
 
 	public static function getPrivacy() {
