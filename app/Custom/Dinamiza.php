@@ -114,10 +114,10 @@ class Dinamiza
 			$queryUser->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario');
 			$queryUser->join('core.dato_entidad', 'dato_entidad.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion');
 			$queryUser->leftJoin('core.ciudad', 'ciudad.codigo_ciudad', '=', 'usuario.codigo_ciudad');
-			$queryUser->join('core.categoria_proyecto', 'categoria_proyecto.codigo_categoria_proyecto', '=', 'dato_entidad.codigo_categoria_proyecto');
-			$queryUser->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
-			$queryUser->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-			$queryUser->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+			$queryUser->leftJoin('core.categoria_proyecto', 'categoria_proyecto.codigo_categoria_proyecto', '=', 'dato_entidad.codigo_categoria_proyecto');
+			$queryUser->leftJoin('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$queryUser->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$queryUser->leftJoin('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
 			$queryUser->leftjoin('core.ciudad as ciudadf', 'owner.codigo_ciudad', '=', 'ciudadf.codigo_ciudad');
 			$queryUser->leftjoin('core.pais as paisf', 'ciudadf.codigo_pais', '=', 'paisf.codigo_pais');
 			$queryUser->leftjoin('core.persona as personaf', 'personaf.codigo_usuario', '=', 'owner.codigo_usuario');
@@ -308,8 +308,8 @@ class Dinamiza
 
 			// Mail notification
 			$dataMail = [];
-			$dataMail['_subject'] = 'Prueba';
-			$dataMail['_template'] = 'emails.custom.innpulsa.notification';
+			$dataMail['_subject'] = 'Resultados diagnostico Dinamiza';
+			$dataMail['_template'] = 'emails.custom.dinamiza.notification';
 			$dataMail['_to'] = $resultUser->correo_electronico;
 			$dataMail['_to_name'] = $resultUser->nombre_usuario;
 			$dataMail['_inst'] = $inst;

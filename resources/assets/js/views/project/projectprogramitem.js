@@ -45,6 +45,8 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
+            console.log(attributes);
+
             this.$el.html( this.template(attributes) );
 
             // reference to elements
@@ -111,6 +113,8 @@ app || (app = {});
 			var $elToRender = this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project');
 
 			var templateReview = _.template( ($('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
+
+			console.log(resp);
 
 			$elToRender.html( templateReview(resp) );
 
@@ -220,6 +224,58 @@ app || (app = {});
                     }
 
                     break;
+
+                case window._tp.getInstitution['cenisoft']:
+                    if( $('#chart-area-result-program').length ) {
+                        var $elAreaResult = $('#chart-area-result-program');
+
+                        report = cdata.report;
+
+
+                        reportData = report['data_general'];
+
+                        var data = _.map(reportData['total_grupos'] , function(item){ return item.result });
+
+                        var labels = reportData['titulos_grupo'];
+
+                        var chartAreaResult = new Chart($elAreaResult, {
+                            type: "radar",
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: data,
+                                    backgroundColor: "rgba(62,182,255,0.2)",
+                                    borderColor: "rgb(62,182,255)",
+                                    pointBackgroundColor: "rgb(62,182,255)",
+                                    pointBorderColor: "#fff",
+                                    pointHoverBackgroundColor: "#fff",
+                                    pointHoverBorderColor: "rgb(62,182,255)",
+                                    borderWidth: 1,
+                                    pointRadius: 5
+                                }]
+                            },
+                            options: {
+                                legend: {
+                                    display: false
+                                },
+                                title:{
+                                    fontStyle:'bold',
+                                    padding:14
+                                },
+                                scale: {
+                                    ticks: {
+                                        beginAtZero: true
+                                    },
+                                    pointLabels: {
+                                        fontSize: 12
+                                    }
+                                }
+                            }
+                        });
+                    }
+
+                    break;
+
 
                 case window._tp.getInstitution['innpulsa']:
                     if( $('#chart-area-result-program').length ) {

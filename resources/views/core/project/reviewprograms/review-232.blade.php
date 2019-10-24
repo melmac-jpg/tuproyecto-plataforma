@@ -17,7 +17,7 @@
 				</li>
 			</ul>
 		</div> -->
-		
+
 		<!-- <div class="tabs-content"> -->
 			<div id="program-preview-diagnostic" class="">
 				<div class="inner-panel-program-review">
@@ -25,7 +25,7 @@
 					<br>
 					<p>A continuación encontraras los resultados del diagnóstico de tu empresa/emprendimiento. Estos resultados se componen de una gráfica de radar con el puntaje de las tres áreas evaluadas, una recomendación general para cada área y recomendaciones de recursos con los que puedes fortalecer tu empresa/emprendimieno.</p>
 				</div>
-				<div class="inner-panel-program-review">	
+				<div class="inner-panel-program-review">
 					<canvas id="chart-area-result-program"></canvas>
 				</div>
 			</div>
@@ -39,10 +39,10 @@
 				</div>
 			</div>
 
-			
+
 
 			<div id="program-preview-opportunities" class="">
-				
+
 
 			<%	if(!_.isUndefined(report['oportunidades']) && _.size(report['oportunidades']) > 0) {%>
 				<div class="inner-panel-program-review">
@@ -69,7 +69,7 @@
 									<div class="top-item-list">
 										<a href="<%- window.Misc.urlFull( Route.route('convocatoria.convocatoria',{convocatoria:item.url_convocatoria}) )%>" title="<%- item.nombre_convocatoria %>" target="_blank" class="wrapper-pointer-item">
 											<img src="<%- item.imagen_convocatoria %>" alt="<%- item.nombre_convocatoria %>">
-										</a>	
+										</a>
 									</div>
 								</div>
 								<div class="mobile-8 medium-7 columns">
@@ -98,7 +98,7 @@
 												<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
 											</li>
 										<% } %>
-										</ul>										
+										</ul>
 									</div>
 								</div>
 								<div class="medium-1 columns hide-for-mobile-only hide-for-tablet-only">
@@ -107,12 +107,12 @@
 											<a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':item.nickname_usuario}) )  %>" class="organizer">
 												<img src="<%- item.imagen_usuario %>" class="rounded-img"/>
 											</a>
-										<% } %>	
+										<% } %>
 									</div>
 								</div>
 							</div>
 						</div>
-					
+
 				</li>
 				<% }); %>
 			</ul>

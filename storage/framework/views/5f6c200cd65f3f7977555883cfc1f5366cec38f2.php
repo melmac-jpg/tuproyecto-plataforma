@@ -17,7 +17,7 @@
 												<label class="title-news"><?php echo e($articles->nombre_contenido); ?></label><br>
 												<label class="date-news"><?php echo e($articles->fecha_contenido); ?></label><br><br>
 												<label class="description-news"><?php echo e($articles->resumen_contenido); ?></label><br>
-												<a class="button right" href="blog/general/<?php echo e($articles->url_contenido); ?>">Conoce mas</a>
+												<a class="button right" href="blog/general/<?php echo e($articles->url_contenido); ?>">Conoce más</a>
 											</div>
 										</div>
 									</div>

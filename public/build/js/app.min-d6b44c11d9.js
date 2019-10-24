@@ -18040,6 +18040,8 @@ app || (app = {});
 		* switch types mentoring
 		*/
 		stuffType: function ( type, action ) {
+		    console.log(type);
+
 			action = (action = '');
 
 			var _this = this,
@@ -39838,6 +39840,7 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
+			console.log(attributes);
             this.$uploaderFile = this.$('.uploader-attachments');
             this.$uploaderCertificateFile = this.$('.uploader-certificate-attachments');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
@@ -39871,7 +39874,7 @@ app || (app = {});
 			// render uploadaers
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
-            this.renderUploaderCertificate();
+			this.renderUploaderCertificate();
 
 			return this;
 		},
