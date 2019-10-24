@@ -153,7 +153,7 @@
                 7:'mdi mdi-file-image',
                 8: 'mdi mdi-link-variant'
             },
-            
+
             docAttached: {
                 'image': 5,
                 'curriculum': 10
@@ -260,7 +260,8 @@
                 'terpel': 37,
                 'ecopetrol': 53,
                 'innpulsa':51,
-                'dinamiza':69
+                'dinamiza':69,
+                'cenisoft': 46
             },
 
             typeNotify: {

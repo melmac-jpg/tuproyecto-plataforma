@@ -2857,7 +2857,7 @@ module.exports={
             "symbol": "XFO"
           },
           "XFU": {
-            "displayName": "franco UIC francés",
+            "displayName": "franco UIC franc��s",
             "displayName-count-one": "franco UIC francés",
             "displayName-count-other": "francos UIC franceses",
             "symbol": "XFU"
