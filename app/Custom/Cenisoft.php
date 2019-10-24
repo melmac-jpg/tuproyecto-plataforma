@@ -9,6 +9,7 @@ use App\Encuesta;
 use App\Estado;
 use App\OpcionPreguntaEncuesta;
 use App\PreguntaEncuesta;
+use App\RegistroSesion;
 use App\RespuestaEncuesta;
 use App\Usuario;
 use App\UsuarioEncuesta;
@@ -54,7 +55,7 @@ class Cenisoft
 
 		// call api report
 		$user_survey = TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]);
-		$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : session('institution')->url_institucion), $user_survey);
+		$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : RegistroSesion::getInstitutionUrl()), $user_survey);
 
 		$client = new Client;
 		$report = $client->request('GET', $api_url)->getBody()->getContents();
