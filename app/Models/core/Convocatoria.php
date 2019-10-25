@@ -98,7 +98,7 @@ class Convocatoria extends Model {
         });
 		$query->orderBy('convocatoria.fecha_creacion_convocatoria','desc');
 		$query->orderBy('convocatoria.hora_creacion_convocatoria','desc');
-              
+
         return $query->get();
 	}
 
@@ -163,7 +163,7 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-	
+
 
 		switch (Input::get('type')) {
 		    case Convocatoria::getCallType('internal'):
@@ -478,7 +478,7 @@ class Convocatoria extends Model {
 			$data = [];
 			$data['_subject'] = trans('innpulsa.mail.program');
 			$data['_template'] = 'emails.program.notification';
-			$data['_to'] = $user->correo_electronico;
+			$data['_to'] = 'backend01tuproyecto@gmail.com';
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
             $data['program_name'] = $parameters['nombre_convocatoria'];
