@@ -150,15 +150,24 @@ class Curso extends Model {
 		$typeCourse = isset($filters['typeCourse']) && !empty($filters['typeCourse']) ? $filters['typeCourse'] : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
-			    case 'course':
+			    case 'coursesNoted':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 		 		break;
+				case 'course':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
+					break;
 		 		case 'webinar':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
 		 		break;
+				case 'webinarsNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
+					break;
 		 		case 'lecture':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
 		 		break;
+				case 'lecturesNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
+					break;
 			    case 'micontenido':
 			    	if(Auth::check()) {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
@@ -207,15 +216,17 @@ class Curso extends Model {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
 		});
-
  		// Order
-   		$query->orderBy('curso_institucion.contador_inscritos','desc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		$query->orderBy('curso.codigo_curso', 'desc');
+		if($typeCourse == 'coursesNoted'){
+   			$query->orderBy('curso_institucion.contador_inscritos','desc');
+		}else{
+			$query->orderBy('curso.fecha_registro_curso', 'desc');
+		}
 		$data = $query->skip(isset($filters['offset']) && !empty($filters['offset']) ? $filters['offset'] : '')->take($filters['limit'])->get();
 
 		if(count($data) > 0) {

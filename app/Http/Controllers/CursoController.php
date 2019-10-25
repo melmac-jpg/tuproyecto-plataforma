@@ -27,6 +27,7 @@ class CursoController extends Controller {
 	 */
 	public function index()
 	{
+
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
 		}

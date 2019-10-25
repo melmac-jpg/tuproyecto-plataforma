@@ -32,6 +32,7 @@ app || (app = {});
 				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
 			// Init Attributes
+			this.callListNoted = new app.CourseList();
 			this.callListCourse = new app.CourseList();
 			this.callListWebinar = new app.CourseList();
 			this.callListLecture = new app.CourseList();
@@ -112,6 +113,16 @@ app || (app = {});
 						_this.onGetBrowse();
 					},
 					'cursos' : function() {
+					    var paramsNoted = {
+                            el: _this.$('#content-section-courses'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'coursesNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'coursesNoted', limit: 4},
+                                'ul-view': _this.$('#course-content-noted-courses')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-courses'),
 							collection: _this.callListCourse,
@@ -119,14 +130,23 @@ app || (app = {});
 								type: 'cursos',
 								action: '',
 								dataFilter: { typeCourse: 'course' },
-								'ul-view': _this.$('#browse-list-courses'),
-                                'ul-noted': _this.$('#course-content-noted')
+								'ul-view': _this.$('#browse-list-courses')
 							}
 						};
-
+						_this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'webinars' : function() {
+                        var paramsNoted = {
+                            el: _this.$('#content-section-webinars'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'webinarsNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'webinarsNoted', limit: 4},
+                                'ul-view': _this.$('#course-content-noted-webinars')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-webinars'),
 							collection: _this.callListCourse,
@@ -137,10 +157,20 @@ app || (app = {});
 								'ul-view': _this.$('#browse-list-webinars')
 							}
 						};
-
+                        _this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'conferencias' : function() {
+                        var paramsNoted = {
+                            el: _this.$('#content-section-lectures'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'lecturesNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'lecturesNoted', limit: 4},
+                                'ul-view': _this.$('#course-content-noted-lectures')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-lectures'),
 							collection: _this.callListCourse,
@@ -151,7 +181,7 @@ app || (app = {});
 								'ul-view': _this.$('#browse-list-conferencias')
 							}
 						};
-
+                        _this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'micontenido' : function() {
@@ -297,12 +327,24 @@ app || (app = {});
 			this.courseListView.render();
 			this.courseListView.trigger('getdata');
 		},
+        renderViewLearnNoted: function (paramsNoted) {
+
+            paramsNoted || (paramsNoted = {});
+
+            if( this.courseNotedView instanceof Backbone.View ) {
+                this.courseNotedView.stopListening();
+                this.courseNotedView.undelegateEvents();
+            }
+            this.courseNotedView = new app.CourseNotedListView( paramsNoted );
+            this.courseNotedView.render();
+            this.courseNotedView.trigger('getdata');
+
+        },
         clickFilter1: function(e){
 		    e.preventDefault();
 		    var ul, container, type;
             var _this = this;
 		    var typeurl = this.parameters.type;
-		    console.log(this.parameters.type);
             switch (typeurl) {
                 case "cursos":
                     ul = _this.$('#browse-list-courses');

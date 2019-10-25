@@ -17,7 +17,6 @@ app || (app = {});
         parameters: {
             dataFilter: {},
             'ul-view': '',
-            'ul-noted': '',
             type: ''
         },
 
@@ -138,15 +137,7 @@ app || (app = {});
         * @param Object courseModel Model instance
         */
         addOne: function (courseModel) {
-            if (this.parameters.dataFilter.typeCourse == "noted"){
-                var view = new app.CourseBrowseItemNoted({
-                    model: courseModel,
-                    parameters: {
-                        dataFilter: this.parameters.dataFilter,
-                        type: this.parameters['type']
-                    }
-                });
-            }else{
+
                 var view = new app.CourseBrowseItemView({
                     model: courseModel,
                     parameters: {
@@ -154,8 +145,7 @@ app || (app = {});
                         type: this.parameters['type']
                     }
                 });
-            }
-            this.$wrapperData.append( view.render().el );
+                this.$wrapperData.append( view.render().el );
         },
 
         /**

@@ -124,7 +124,7 @@
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
 														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
 													</h6>
-													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+													<ul id='course-content-noted-courses' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
 													</ul>
 												<div>
@@ -154,7 +154,7 @@
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
 														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
 													</h6>
-													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+													<ul id='course-content-noted-webinars' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
 													</ul>
 												<div>
@@ -184,7 +184,7 @@
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
 														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
 													</h6>
-													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
+													<ul id='course-content-noted-lectures' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
 													</ul>
 												<div>
@@ -202,24 +202,13 @@
 														<input id="free" type="checkbox"><label for="free">Gratis</label>
 													</form>
 												</div>
-												<div class="medium-12 large-7 columns">
+												<div class="medium-12 large-8 columns left">
 													<div id="contentnav-course-list" class="content-data-list">
 														<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 														<ul id='browse-list-mycourses' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
 															<!-- Render courses list -->
 														</ul>
 													</div>
-												</div>
-												<div class="mobile-3 columns show-for-large-up">
-													<div id="contentnav-noted-list" class="content-data-list">
-														<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
-															<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-															<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
-														</h6>
-														<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
-															<!-- Render courses list -->
-														</ul>
-													<div>
 												</div>
 											</div>
 										</section>
@@ -451,7 +440,7 @@
 	</script>
 
 	
-	<script type="text/template" id="course-contentcourse-tpl">
+	<script type="text/template" id="course-content course-tpl">
 		<div class="wrapper-content-course">
 			<div class="row">
 				<div class="medium-12 columns">

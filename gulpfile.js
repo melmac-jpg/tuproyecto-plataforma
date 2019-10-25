@@ -511,6 +511,7 @@ var PATHS = {
 			'views/user/form/buttonsfriendly.js',
 			'views/course/coursebrowselist.js',
 			'views/course/coursebrowseitemnoted.js',
+			'views/course/courseNotedList.js',
 			'views/course/coursebrowseitem.js',
 			'views/course/course.js',
 			'views/course/coursethemebase.js',

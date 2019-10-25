@@ -37,7 +37,6 @@ app || (app = {});
             attributes.dataFilter = this.parameters['dataFilter'];
             attributes.type = this.parameters['type'];
             this.$el.html( this.template(attributes));
-
             // trigger plugins
             if( typeof window.initComponent.configEllipsis == 'function' )
                 window.initComponent.configEllipsis();
