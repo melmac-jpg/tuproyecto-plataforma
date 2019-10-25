@@ -19,7 +19,8 @@ app || (app = {});
 			'submit #form-create-product': 'onStore',
             'change #seg_codigo_usuario': 'onCreateEntity',
 			'click #change-image-product': 'onChangeImage',
-            'change #codigo_clase_producto': 'onModality'
+            'change #codigo_clase_producto': 'onModality',
+            'change #producto_sin_precio': 'onChangeFreeProduct'
 		},
 
 		/**
@@ -469,7 +470,21 @@ app || (app = {});
 		},
 
         /**
-        * Render
+        *  onChangeFreeProduct
+        */
+        onChangeFreeProduct: function (e) {
+            var checked = this.$(e.currentTarget).prop('checked');
+            if(checked){
+                    this.$('#precio_producto').prop('readonly', true);
+                    this.$('#precio_producto').prop('required', false);
+            }else{
+                this.$('#precio_producto').prop('readonly', false);
+                 this.$('#precio_producto').prop('required',true);
+            }
+        },
+
+        /**
+        *  onChangeType
         */
         onChangeType: function (e) {
             e.preventDefault();

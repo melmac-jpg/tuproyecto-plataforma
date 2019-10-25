@@ -878,7 +878,6 @@ app || (app = {});
 		},
 		onBack: function(e){
 		    e.preventDefault();
-		    console.log("holaa");
         }
    });
 

@@ -3,7 +3,7 @@
 namespace App\Validation;
 
 use Illuminate\Validation\Validator;
-use GuzzleHttp\Client;
+use GuzzleHttp\Client, Log;
 
 use App\Models\Param\Institucion, App\RegistroSesion;
 
@@ -45,8 +45,42 @@ class CustomValidator extends Validator
 
     public function validateSmaller($attribute, $value, $parameters)
     {
+                
+        if(is_numeric($value)){
+            $value = (double)  $value;
+        }
+
         $comparator = isset($parameters[0]) ? $parameters[0] : false;
+        if(is_numeric($comparator)){
+            $comparator = (double)  $comparator;
+        }
+        
         if($comparator && $value <= $comparator){
+
+            return true;
+        }
+        return false;
+        
+    }
+
+    public function validateSmallerPrice($attribute, $value, $parameters)
+    {
+        if(is_numeric($value)){
+            $value = (float)  $value*100;
+            $value = (int) $value;
+        }else{
+            $return =  false;
+        }
+
+        $comparator = isset($parameters[0]) ? $parameters[0] : false;
+        if(is_numeric($value)){
+            $comparator = (float)  $comparator*100;
+            $comparator = (int) $comparator;          
+        }else{
+            $return =  false; 
+        }
+
+        if(isset($comparator) && $value <= $comparator){
             return true;
         }
 

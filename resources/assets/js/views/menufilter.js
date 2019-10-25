@@ -150,7 +150,7 @@ app || (app = {});
 
             var $formFilter = $(e.currentTarget).closest('form');
 
-            console.log(e);
+            //console.log(e);
             $formFilter.submit();
         },
 

@@ -58,7 +58,7 @@ class OfertaController extends Controller
                 abort(404);
             }
             
-            $data['precio_producto'] = $product->precio_producto;
+            $data['precio_producto'] = $product->producto_sin_precio ? 0: $product->precio_producto;
 			if ($purchase->isValid($data)) {
             
                 $class = ClaseProducto::find($product->codigo_clase_producto);
