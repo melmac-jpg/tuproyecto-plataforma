@@ -1586,7 +1586,7 @@
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="lighter-header sky-blue-text title-info">Adjuntos de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<h5 class="lighter-header sky-blue-text title-info"><%- tab == 'compras' ? 'Revisa los entregables de tu servicio' : 'Adjuntos de la venta' %></h5>
 									<!-- <p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p> -->
 								</div>
 							</div>
