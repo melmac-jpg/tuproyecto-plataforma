@@ -1237,7 +1237,6 @@
 			<div class="bottom-item-list card-action">
 				<ul class="inline-list-grid align-center">
 					<li class="product-price">
-                    <% console.log('log1',!producto_sin_precio);%>
 						<span class="black-text heavy-text">$<%- (precio_producto > 0 && !producto_sin_precio)? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%></span>
 					</li>
 					<li>

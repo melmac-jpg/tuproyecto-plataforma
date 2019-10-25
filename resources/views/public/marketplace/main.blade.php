@@ -680,7 +680,6 @@
                                             <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                         </span>
                                     <% }else{ %>
-                                    <% console.log('log1',producto_sin_precio);%>
                                         <span class="gray-dark-text heavy-text text-xbg">
                                             <%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                         </span>
