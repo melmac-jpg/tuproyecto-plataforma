@@ -629,8 +629,10 @@ app || (app = {});
                 var _this = this,
                     data = window.Misc.formToJson(this.$('#form-buy-product')),
                     offerData = _.pick(data, 'unidades', 'valor_total_compra', '_token');
-
-                if(offerData.valor_total_compra > this.model.get('precio_producto')){
+                console.log('sin_precio',);
+                var precioProducto = this.model.get('producto_sin_precio') ? 0 : this.model.get('precio_producto');
+                 console.log('precioProducto',precioProducto);
+                if(offerData.valor_total_compra > precioProducto){
                     var config = {
                         'text': 'El valor de la oferta debe ser menor al valor del producto.',
                         'type': 'alert'

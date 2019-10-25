@@ -84,8 +84,6 @@ class ProductoController extends Controller {
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
-
-
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
@@ -109,7 +107,8 @@ class ProductoController extends Controller {
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = Producto::validateUrl($seo_url);
-		            $product->codigo_institucion = RegistroSesion::getInstitution();
+                    $product->codigo_institucion = RegistroSesion::getInstitution();
+                    $product->precio_producto = Input::has('producto_sin_precio') && Input::get('producto_sin_precio') ? 0 : Input::get('precio_producto');
 		   			$product->save();
 
 					// Images gallery
