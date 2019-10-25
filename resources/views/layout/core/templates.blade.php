@@ -1220,7 +1220,7 @@
 					</ul>
 				</li>
 			<% }else if( state_purchase == 'confirm' ) { %>
-				<% if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'])) { %>
+				<% if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'] && state_purchase == window._tp.getState['review_deliverables'])) { %>
 					<li>
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
@@ -1234,6 +1234,8 @@
 							<% } %>
 						</ul>
 					</li>
+				<% } else if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'] && state_purchase !== window._tp.getState['review_deliverables'])) { %>
+					<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando entregables</span>
 				<% } %>
 			<% }else if(state_purchase == 'offered'){ %>
 
@@ -1293,11 +1295,11 @@
 				<% if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'])) { %>
 					<li>
 						<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
-							 Confirmar Venta
+							 Completar requisitos
 						</a>
 						<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 							<li class="<%- acuerdo_producto === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-								<a href="#" class="confirm-sale">Finalizar transacción</a>
+								<a href="#" class="confirm-sale">Cargar entregables</a>
 							</li>
 
 							<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
