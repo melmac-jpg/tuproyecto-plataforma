@@ -112,7 +112,7 @@ class CompraController extends Controller
 				abort(404);
             }
 
-            $data['precio_producto'] = $product->precio_producto;
+            $data['precio_producto'] = $product->producto_sin_precio ? 0 : $product->precio_producto;
 			if ($purchase->isValid($data)) {
 
 				$class = ClaseProducto::find($product->codigo_clase_producto);
@@ -152,12 +152,13 @@ class CompraController extends Controller
 						$purchase->unidad_producto = intval($request->unidades);
                     }
 
-                    if(!empty($purchase->valor_total_compra) && $purchase->valor_total_compra > 0){
+                    if(!empty($purchase->valor_total_compra) && $purchase->valor_total_compra > 0 && !$product->producto_sin_precio){
                         $valor_total_compra = $purchase->valor_total_compra;
-                    }else {
+                    }else if(!empty($product->precio_producto) && !$product->producto_sin_precio) {
                         $valor_total_compra = $product->precio_producto;
+                    }else{
+                        $valor_total_compra = 0;
                     }
-
 
                     if($request->has('promotion_code') && !empty($request->promotion_code)){
                         $promotion = DetallePromocion::where('codigo_promocion', $request->promotion_code)->first();
@@ -357,7 +358,7 @@ class CompraController extends Controller
 			if(!$adviser instanceof Usuario){
 				abort(404);
 			}
-
+            dd("OK");
 			DB::beginTransaction();
 			try {
 				$state_purchase = $message = null;
@@ -477,7 +478,7 @@ class CompraController extends Controller
 										$data['_subject'] = 'Revision de entregables';
 										$data['_buyer'] = $purchaser->nombre_usuario;
 										$data['_product'] = $product->nombre_producto;
-										$data['_value_product'] = $product->precio_producto;
+										$data['_value_product'] = $product->producto_sin_precio ? 0 : $product->precio_producto;
 										$data['_month_current'] = $monthCurrent[1];
 										$data['_name_month'] = $monthCurrentRevision[1];
 										$data['_date_start_revision'] = $agreement->fecha_inicio_revision_entregables;

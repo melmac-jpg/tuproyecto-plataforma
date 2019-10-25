@@ -111,13 +111,14 @@ class PromocionController extends Controller
 						$product = Producto::find($request->codigo_producto);
 						if(!$product instanceof Producto){
 							abort(404);
-						}
-
+                        }
+                        
+                        $precio_producto = $product->producto_sin_precio ? 0 : $product->precio_producto;
 						$promotionDetail = new DetallePromocion;
 						$promotionDetail->codigo_producto = $request->codigo_producto;
 						$promotionDetail->codigo_promocion = $promotion->codigo_promocion;
 						$promotionDetail->codigo_estado = Estado::getState('pending');
-						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $precio_producto;
 						$promotionDetail->porcentaje_descuento_promocion = $request->porcentaje_descuento_promocion;
 						$promotionDetail->save();
 
@@ -278,9 +279,9 @@ class PromocionController extends Controller
 						if(!$product instanceof Producto){
 							throw new \Exception("No se ha encontrado el código: $request->codigo_producto");
 						}
-
+                        $producto = $product->producto_sin_precio ? 0 : $product->precio_producto;
 						$promotionDetail->codigo_producto = $request->codigo_producto;
-						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $product->precio_producto;
+						$promotionDetail->valor_detalle_promocion = ($request->porcentaje_descuento_promocion / 100) * $producto;
 						$promotionDetail->porcentaje_descuento_promocion = $request->porcentaje_descuento_promocion;
 						$promotionDetail->save();
 

@@ -46,15 +46,15 @@
                             </li>
 
                             <li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
 							</li>
 
 							<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="{{transtp('learn.type.webinars')}}" aria-controls="webinars">{{transtp('learn.type.webinars')}}</a>
 							</li>
 
 							<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="{{transtp('learn.type.conferences')}}" aria-controls="conferencias">{{transtp('learn.type.conferences')}}</a>
 							</li>
 
                             @if(Auth::check())
@@ -79,15 +79,15 @@
                                 </li>
 
                                 <li class="<%- type == 'cursos' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+                                    <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
                                 </li>
 
                                 <li class="<%- type == 'webinars' ? 'active' : '' %>">
-								    <a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
+								    <a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="{{transtp('learn.type.webinars')}}" aria-controls="webinars">{{transtp('learn.type.webinars')}}</a>
                                 </li>
 
                                 <li class="<%- type == 'conferencias' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+                                    <a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="{{transtp('learn.type.conferences')}}" aria-controls="conferencias">{{transtp('learn.type.conferences')}}</a>
                                 </li>
 
                                 @if(Auth::check())
@@ -118,8 +118,8 @@
 									<section class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>" id="principal-curso">
 										<div class="row">
 											<div class="small-12 columns">
-												<div id="contentnav-course-list" class="content-browse-list content-data-list">
-													<h4 class="lighter-header gray-dark-text">Cursos</h4>
+												<div id="contentnav-course-list" class="content-browse-list content-data-list h-hollow-top">
+													<h4 class="lighter-header gray-dark-text">{{transtp('learn.type.courses')}}</h4>
 													@include('public.noresults', ['message' => 'No hay resultados'])
 													<ul id='course-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
 														<!-- Render courses list -->
@@ -129,7 +129,7 @@
 													</div>
 												</div>
 												<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
-													<h4 class="lighter-header gray-dark-text">Webinars</h4>
+													<h4 class="lighter-header gray-dark-text">{{transtp('learn.type.webinars')}}</h4>
 													@include('public.noresults', ['message' => 'No hay resultados'])
 													<ul id='webinar-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
 														<!-- Render webinars list -->
@@ -139,7 +139,7 @@
 													</div>
 												</div>
 												<div id="contentnav-lecture-list" class="content-browse-list content-data-list h-hollow-top">
-													<h4 class="lighter-header gray-dark-text">Conferencias</h4>
+													<h4 class="lighter-header gray-dark-text">{{transtp('learn.type.conferences')}}</h4>
 													@include('public.noresults', ['message' => 'No hay resultados'])
 													<ul id='lecture-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
 														<!-- Render lecture list -->
