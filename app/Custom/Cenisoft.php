@@ -16,7 +16,7 @@ use App\UsuarioEncuesta;
 use App\VerPregEncuesta;
 use Illuminate\Support\Collection;
 use TuProyecto;
-use DB, App, AWS;
+use Auth, Log, DB, URL, App, AWS;
 use GuzzleHttp\Client;
 use JpGraph\JpGraph;
 use RadarGraph;
@@ -29,221 +29,225 @@ class Cenisoft
 
 	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call) {
 
-		// Init Graph
-		$graph = new JpGraph();
-		$graph->load();
-		$graph->module('radar');
+		try {
 
-		$queryUser = Usuario::query();
-		$queryUser->select('owner.nombre_usuario as nombre_usuario', 'usuario.codigo_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento', 'categoria_proyecto.nombre_categoria_proyecto', 'ciudad.nombre_ciudad', 'ciudad.distrito_ciudad',
-			DB::raw("(CASE WHEN owner.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(owner.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE owner.nombre_usuario END) as nombre_founder"),
-			DB::raw("trim(initcap(ciudadf.nombre_ciudad)) as ciudad_founder"),
-			DB::raw("COALESCE(initcap(ciudadf.distrito_ciudad), '') as distrito_ciudad_founder"));
-		$queryUser->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$queryUser->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$queryUser->join('core.dato_entidad', 'dato_entidad.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion');
-		$queryUser->leftJoin('core.ciudad', 'ciudad.codigo_ciudad', '=', 'usuario.codigo_ciudad');
-		$queryUser->leftJoin('core.categoria_proyecto', 'categoria_proyecto.codigo_categoria_proyecto', '=', 'dato_entidad.codigo_categoria_proyecto');
-		$queryUser->leftJoin('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
-		$queryUser->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-		$queryUser->leftJoin('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
-		$queryUser->leftjoin('core.ciudad as ciudadf', 'owner.codigo_ciudad', '=', 'ciudadf.codigo_ciudad');
-		$queryUser->leftjoin('core.pais as paisf', 'ciudadf.codigo_pais', '=', 'paisf.codigo_pais');
-		$queryUser->leftjoin('core.persona as personaf', 'personaf.codigo_usuario', '=', 'owner.codigo_usuario');
-		$queryUser->where('usuario.codigo_usuario', $user->codigo_usuario);
-		$resultUser = $queryUser->first();
+			// Init Graph
+			$graph = new JpGraph();
+			$graph->load();
+			$graph->module('radar');
 
-		// call api report
-		$user_survey = TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]);
-		$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : RegistroSesion::getInstitutionUrl()), $user_survey);
+			$queryUser = Usuario::query();
+			$queryUser->select('owner.nombre_usuario as nombre_usuario', 'usuario.codigo_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento', 'categoria_proyecto.nombre_categoria_proyecto', 'ciudad.nombre_ciudad', 'ciudad.distrito_ciudad',
+				DB::raw("(CASE WHEN owner.tipo_usuario = " . Usuario::typeUser('person') . " THEN (trim(owner.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE owner.nombre_usuario END) as nombre_founder"),
+				DB::raw("trim(initcap(ciudadf.nombre_ciudad)) as ciudad_founder"),
+				DB::raw("COALESCE(initcap(ciudadf.distrito_ciudad), '') as distrito_ciudad_founder"));
+			$queryUser->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$queryUser->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+			$queryUser->join('core.dato_entidad', 'dato_entidad.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion');
+			$queryUser->leftJoin('core.ciudad', 'ciudad.codigo_ciudad', '=', 'usuario.codigo_ciudad');
+			$queryUser->leftJoin('core.categoria_proyecto', 'categoria_proyecto.codigo_categoria_proyecto', '=', 'dato_entidad.codigo_categoria_proyecto');
+			$queryUser->leftJoin('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$queryUser->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$queryUser->leftJoin('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+			$queryUser->leftjoin('core.ciudad as ciudadf', 'owner.codigo_ciudad', '=', 'ciudadf.codigo_ciudad');
+			$queryUser->leftjoin('core.pais as paisf', 'ciudadf.codigo_pais', '=', 'paisf.codigo_pais');
+			$queryUser->leftjoin('core.persona as personaf', 'personaf.codigo_usuario', '=', 'owner.codigo_usuario');
+			$queryUser->where('usuario.codigo_usuario', $user->codigo_usuario);
+			$resultUser = $queryUser->first();
 
-		$client = new Client;
-		$report = $client->request('GET', $api_url)->getBody()->getContents();
-		$report = json_decode($report);
+			// call api report
+			$user_survey = TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]);
+			$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : RegistroSesion::getInstitutionUrl()), $user_survey);
 
-		$survey = Encuesta::find($userSurvey->codigo_encuesta);
-		if(!$survey instanceof Encuesta){
-			abort(404);
-		}
+			$client = new Client;
+			$report = $client->request('GET', $api_url)->getBody()->getContents();
+			$report = json_decode($report);
 
-		// Answers
-		$query = RespuestaEncuesta::query();
-		$query->select('respuesta_encuesta.*', 'texto_opcion_encuesta','puntaje_opcion_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'tipo_pregunta_encuesta', 'codigo_usuario_encuesta');
-		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-		$query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
-		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-		$arAnswers = $query->get();
-
-		// Preparar respuestas
-		$answers = [];
-		foreach ($arAnswers as $answer) {
-			switch ($answer->tipo_pregunta_encuesta) {
-				case PreguntaEncuesta::getType('open'):
-					$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
-					break;
-				case PreguntaEncuesta::getType('single'):
-					$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
-					break;
-				case PreguntaEncuesta::getType('multiple'):
-					$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"][$answer->codigo_opcion_encuesta] = $answer;
-					break;
-				case PreguntaEncuesta::getType('upload'):
-					$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
-					break;
-				case PreguntaEncuesta::getType('matriz'):
-					$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}_x{$answer->cor_codigo_opcion_encuesta}_y{$answer->codigo_opcion_encuesta}"] = $answer;
-					break;
+			$survey = Encuesta::find($userSurvey->codigo_encuesta);
+			if (!$survey instanceof Encuesta) {
+				abort(404);
 			}
-		}
 
-		// Questions
-		$query = $survey->questions();
-		$query->select('pregunta_encuesta.*', 'ver_preg_encuesta.numero_pregunta_version as numero_pregunta_encuesta', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'ver_preg_encuesta.clase_pregunta_encuesta', 'pregunta.codigo_subpregunta_encuesta', 'pregunta.orden_subpregunta_encuesta');
-		$query->join('core.ver_preg_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'ver_preg_encuesta.codigo_pregunta_encuesta');
-		$query->leftJoin('core.subpregunta_encuesta as pregunta', function($join) {
-			$join->on('pregunta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-			$join->on('pregunta.codigo_version_encuesta', '=', 'ver_preg_encuesta.codigo_version_encuesta');
-			$join->where('pregunta.codigo_estado', '=', Estado::getState('active'));
-		});
+			// Answers
+			$query = RespuestaEncuesta::query();
+			$query->select('respuesta_encuesta.*', 'texto_opcion_encuesta', 'puntaje_opcion_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'tipo_pregunta_encuesta', 'codigo_usuario_encuesta');
+			$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+			$query->leftjoin('core.opcion_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', '=', 'opcion_encuesta.codigo_opcion_encuesta');
+			$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+			$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+			$arAnswers = $query->get();
 
-		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('ver_preg_encuesta.codigo_version_encuesta', $userSurvey->codigo_version_encuesta);
-		$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc');
-		$query->orderBy('pregunta.orden_subpregunta_encuesta', 'asc');
-		$query->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
-		$arQuestions = $query->get();
-
-		$matriz = $questions = $subquestions = [];
-		foreach ($arQuestions as $question) {
-			if(!in_array($question->tipo_campo_pregunta, [6, 7])) {
-				switch ($question->clase_pregunta_encuesta) {
-					case VerPregEncuesta::surveyQuestionClass('question'):
-						if(isset($question->codigo_grupo_pregunta_encuesta) && !empty($question->codigo_grupo_pregunta_encuesta)) {
-							$questions[$question->codigo_grupo_pregunta_encuesta][$question->codigo_pregunta_encuesta] = $question;
-						}else{
-							$questions['detached'][$question->codigo_pregunta_encuesta] = $question;
-						}
+			// Preparar respuestas
+			$answers = [];
+			foreach ($arAnswers as $answer) {
+				switch ($answer->tipo_pregunta_encuesta) {
+					case PreguntaEncuesta::getType('open'):
+						$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
 						break;
-					case VerPregEncuesta::surveyQuestionClass('subquestion'):
-						$subquestions["{$question->pregunta_padre}_{$question->codigo_opcion_encuesta}"][$question->codigo_pregunta_encuesta] = $question;
+					case PreguntaEncuesta::getType('single'):
+						$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
 						break;
-				}
-				switch ($question->tipo_pregunta_encuesta) {
+					case PreguntaEncuesta::getType('multiple'):
+						$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"][$answer->codigo_opcion_encuesta] = $answer;
+						break;
+					case PreguntaEncuesta::getType('upload'):
+						$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}"] = $answer;
+						break;
 					case PreguntaEncuesta::getType('matriz'):
-						// Choices closed questions
-						$matriz["{$question->codigo_pregunta_encuesta}_x"] = opcionPreguntaEncuesta::select('opcion_encuesta.*')
-							->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
-							->join('core.encuesta', 'pregunta_encuesta.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
-							->where('encuesta.codigo_encuesta', $question->codigo_encuesta)
-							->where('pregunta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)
-							->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
-							->where('opcion_encuesta.codigo_estado', Estado::getState('active'))
-							->orderBy('orden_opcion_encuesta', 'asc')
-							->orderBy('codigo_opcion_encuesta', 'asc')
-							->get();
-						$matriz["{$question->codigo_pregunta_encuesta}_y"] = OpcionPreguntaEncuesta::select('opcion_encuesta.*')
-							->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
-							->join('core.encuesta', 'pregunta_encuesta.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
-							->where('encuesta.codigo_encuesta', $question->codigo_encuesta)
-							->where('pregunta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)
-							->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))
-							->where('opcion_encuesta.codigo_estado', Estado::getState('active'))
-							->orderBy('orden_opcion_encuesta', 'asc')
-							->orderBy('codigo_opcion_encuesta', 'asc')
-							->get();
+						$answers["{$answer->codigo_usuario_encuesta}_{$answer->codigo_pregunta_encuesta}_x{$answer->cor_codigo_opcion_encuesta}_y{$answer->codigo_opcion_encuesta}"] = $answer;
 						break;
 				}
 			}
-		}
 
-		$groupings = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta', 'pagina_grupo_pregunta')->orderBy('pagina_grupo_pregunta', 'asc')->orderBy('codigo_grupo_pregunta_encuesta', 'asc')->get();
+			// Questions
+			$query = $survey->questions();
+			$query->select('pregunta_encuesta.*', 'ver_preg_encuesta.numero_pregunta_version as numero_pregunta_encuesta', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'ver_preg_encuesta.clase_pregunta_encuesta', 'pregunta.codigo_subpregunta_encuesta', 'pregunta.orden_subpregunta_encuesta');
+			$query->join('core.ver_preg_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'ver_preg_encuesta.codigo_pregunta_encuesta');
+			$query->leftJoin('core.subpregunta_encuesta as pregunta', function ($join) {
+				$join->on('pregunta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$join->on('pregunta.codigo_version_encuesta', '=', 'ver_preg_encuesta.codigo_version_encuesta');
+				$join->where('pregunta.codigo_estado', '=', Estado::getState('active'));
+			});
+
+			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+			$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
+			$query->where('ver_preg_encuesta.codigo_version_encuesta', $userSurvey->codigo_version_encuesta);
+			$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc');
+			$query->orderBy('pregunta.orden_subpregunta_encuesta', 'asc');
+			$query->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
+			$arQuestions = $query->get();
+
+			$matriz = $questions = $subquestions = [];
+			foreach ($arQuestions as $question) {
+				if (!in_array($question->tipo_campo_pregunta, [6, 7])) {
+					switch ($question->clase_pregunta_encuesta) {
+						case VerPregEncuesta::surveyQuestionClass('question'):
+							if (isset($question->codigo_grupo_pregunta_encuesta) && !empty($question->codigo_grupo_pregunta_encuesta)) {
+								$questions[$question->codigo_grupo_pregunta_encuesta][$question->codigo_pregunta_encuesta] = $question;
+							} else {
+								$questions['detached'][$question->codigo_pregunta_encuesta] = $question;
+							}
+							break;
+						case VerPregEncuesta::surveyQuestionClass('subquestion'):
+							$subquestions["{$question->pregunta_padre}_{$question->codigo_opcion_encuesta}"][$question->codigo_pregunta_encuesta] = $question;
+							break;
+					}
+					switch ($question->tipo_pregunta_encuesta) {
+						case PreguntaEncuesta::getType('matriz'):
+							// Choices closed questions
+							$matriz["{$question->codigo_pregunta_encuesta}_x"] = opcionPreguntaEncuesta::select('opcion_encuesta.*')
+								->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
+								->join('core.encuesta', 'pregunta_encuesta.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+								->where('encuesta.codigo_encuesta', $question->codigo_encuesta)
+								->where('pregunta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)
+								->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
+								->where('opcion_encuesta.codigo_estado', Estado::getState('active'))
+								->orderBy('orden_opcion_encuesta', 'asc')
+								->orderBy('codigo_opcion_encuesta', 'asc')
+								->get();
+							$matriz["{$question->codigo_pregunta_encuesta}_y"] = OpcionPreguntaEncuesta::select('opcion_encuesta.*')
+								->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
+								->join('core.encuesta', 'pregunta_encuesta.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+								->where('encuesta.codigo_encuesta', $question->codigo_encuesta)
+								->where('pregunta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)
+								->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))
+								->where('opcion_encuesta.codigo_estado', Estado::getState('active'))
+								->orderBy('orden_opcion_encuesta', 'asc')
+								->orderBy('codigo_opcion_encuesta', 'asc')
+								->get();
+							break;
+					}
+				}
+			}
+
+			$groupings = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta', 'pagina_grupo_pregunta')->orderBy('pagina_grupo_pregunta', 'asc')->orderBy('codigo_grupo_pregunta_encuesta', 'asc')->get();
 
 //			$program_register = RegistroConvocatoria::getUsersPrograms($call, $resultUser->codigo_usuario);
 //			$program_register->codigo_registro_convocatoria;
 
-		$data = [];
-		$data['title'] = 'Diagnostico dinamiza';
-		$data['proyect'] = $resultUser;
-		$data['nombre_encuesta'] = $survey->nombre_encuesta;
-		$data['survey'] = $survey;
-		$data['report'] = $report->report;
+			$data = [];
+			$data['title'] = 'Diagnostico dinamiza';
+			$data['proyect'] = $resultUser;
+			$data['nombre_encuesta'] = $survey->nombre_encuesta;
+			$data['survey'] = $survey;
+			$data['report'] = $report->report;
 
 
-		$data['userSurvey'] = $userSurvey;
-		$data['answers'] = $answers;
-		$data['questions'] = $questions;
-		$data['subquestions'] = $subquestions;
-		$data['groupings'] = $groupings;
+			$data['userSurvey'] = $userSurvey;
+			$data['answers'] = $answers;
+			$data['questions'] = $questions;
+			$data['subquestions'] = $subquestions;
+			$data['groupings'] = $groupings;
 
-		$titles = $report->report->data_general->titulos_grupo;
-		$totalGroups = $report->report->data_general->total_grupos;
-		$score = [];
-		foreach ($totalGroups as $totalScore) {
-			array_push($score, $totalScore->result);
+			$titles = $report->report->data_general->titulos_grupo;
+			$totalGroups = $report->report->data_general->total_grupos;
+			$score = [];
+			foreach ($totalGroups as $totalScore) {
+				array_push($score, $totalScore->result);
+			}
+
+			$graph = new RadarGraph (950, 400);
+			$graph->img->SetImgFormat('jpeg');
+			$graph->title->Set(utf8_decode("Resultado por área de la empresa"));
+
+			$graph->SetTitles($titles);
+			$graph->SetCenter(0.5, 0.55);
+			$graph->HideTickMarks();
+			$graph->axis->SetColor('darkgray@0.7');
+			$graph->grid->Show();
+
+			$graph->SetGridDepth(DEPTH_BACK);
+
+			// Score plot
+			$scoreGroups = new RadarPlot($score);
+			$scoreGroups->SetColor('blue@0.1');
+			$scoreGroups->SetLineWeight(1);
+			$scoreGroups->SetFillColor('blue@0.9');
+			$scoreGroups->mark->SetType(MARK_IMG_SBALL, 'navy');
+
+
+			$graph->Add($scoreGroups);
+
+			// Prepare file
+			$filename = sprintf('%s_%s.jpeg', 'image_result', $userSurvey->codigo_usuario_encuesta);
+			$filepath = sprintf('%s/temp/%s', public_path(), $filename);
+
+			// Save temp file
+			$graph->Stroke(_IMG_HANDLER);
+			$graph->img->Stream($filepath);
+			$data['graph'] = asset("temp/$filename");
+
+			$pdf = App::make('dompdf.wrapper');
+			$pdf->loadHTML(view('reports.cenisoft.diagnostico', $data));
+
+
+			$s3 = AWS::createClient('s3');
+
+			$bucket = 'static.tuproyecto.com';
+
+			$filename = sprintf('%s_%s_%s.pdf', 'diagnostico', 'cenisoft', date('YmdHms'));
+			$key = sprintf('%s/%d/%d/%s', 'documents', date('Y'), date('m'), $filename);
+
+			$result = $s3->putObject([
+				'Bucket' => $bucket,
+				'Key' => $key,
+				'Body' => $pdf->output(),
+				'ACL' => 'public-read'
+			]);
+
+			// Mail notification
+			$dataMail = [];
+			$dataMail['_subject'] = 'Resultados diagnostico Cenisoft';
+			$dataMail['_template'] = 'emails.custom.cenisoft.notification';
+			$dataMail['_to'] = 'backend01tuproyecto@gmail.com';
+			$dataMail['_to_name'] = $resultUser->nombre_usuario;
+			$dataMail['_inst'] = $inst;
+			$dataMail['_url_action'] = $result['ObjectURL'];
+
+			SendEmail::notification($dataMail);
+		} catch (\Exception $e) {
+			Log::error(sprintf('%s:%s', 'Cenisoft notification', $e->getMessage()));
 		}
-
-		$graph = new RadarGraph (950,400);
-		$graph->img->SetImgFormat('jpeg');
-		$graph->title->Set(utf8_decode("Resultado por área de la empresa"));
-
-		$graph->SetTitles($titles);
-		$graph->SetCenter(0.5,0.55);
-		$graph->HideTickMarks();
-		$graph->axis->SetColor('darkgray@0.7');
-		$graph->grid->Show();
-
-		$graph->SetGridDepth(DEPTH_BACK);
-
-		// Score plot
-		$scoreGroups = new RadarPlot($score);
-		$scoreGroups->SetColor('blue@0.1');
-		$scoreGroups->SetLineWeight(1);
-		$scoreGroups->SetFillColor('blue@0.9');
-		$scoreGroups->mark->SetType(MARK_IMG_SBALL,'navy');
-
-
-		$graph->Add($scoreGroups);
-
-		// Prepare file
-		$filename = sprintf('%s_%s.jpeg', 'image_result', $userSurvey->codigo_usuario_encuesta);
-		$filepath = sprintf('%s/temp/%s', public_path(), $filename);
-
-		// Save temp file
-		$graph->Stroke(_IMG_HANDLER);
-		$graph->img->Stream($filepath);
-		$data['graph'] = asset("temp/$filename");
-
-		$pdf = App::make('dompdf.wrapper');
-		$pdf->loadHTML(view('reports.cenisoft.diagnostico', $data));
-
-
-		$s3 = AWS::createClient('s3');
-
-		$bucket = 'static.tuproyecto.com';
-
-		$filename = sprintf('%s_%s_%s.pdf', 'diagnostico', 'cenisoft', date('YmdHms'));
-		$key = sprintf('%s/%d/%d/%s', 'documents', date('Y'), date('m'), $filename);
-
-		$result = $s3->putObject([
-			'Bucket' =>  $bucket,
-			'Key'    =>  $key,
-			'Body'   =>  $pdf->output(),
-			'ACL'    => 'public-read'
-		]);
-
-		// Mail notification
-		$dataMail = [];
-		$dataMail['_subject'] = 'Resultados diagnostico Cenisoft';
-		$dataMail['_template'] = 'emails.custom.cenisoft.notification';
-		$dataMail['_to'] = $resultUser->correo_electronico;
-		$dataMail['_to_name'] = $resultUser->nombre_usuario;
-		$dataMail['_inst'] = $inst;
-		$data['_attach'] = [ $result['ObjectURL'] => $filename ];
-		$data['url_action'] = $result['ObjectURL'];
-
-		SendEmail::notification($dataMail);
 	}
 
 	public static function diagnosticReport(Collection $answers, UsuarioEncuesta $userSurvey) {

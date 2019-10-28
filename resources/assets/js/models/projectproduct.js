@@ -29,7 +29,8 @@ app || (app = {});
             'privacidad_producto': 0,
             'nombre_privacidad_producto': '',
             'cantidad_producto': 0,
-            'manejo_unidades': false
+            'manejo_unidades': false,
+            'producto_sin_precio': false
         },
 
         /**

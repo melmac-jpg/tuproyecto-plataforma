@@ -1974,7 +1974,7 @@ class Innpulsa
 			$join->on('detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher')
 				->where('consumo_voucher.codigo_compra', '=', $purchase->codigo_compra);
 		});
-
+        
 		return $query->first();
     }
     

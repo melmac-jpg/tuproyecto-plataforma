@@ -324,5 +324,14 @@ return [
 
 	'search' => [
 		'typeProducts' => 'Productos'
-	]
+    ],
+
+	// Aprende
+    'learn' => [
+        'type' => [
+            'courses' => 'Cursos',
+            'webinars'=> 'Webinars',
+            'conferences'=>'Conferencias'
+        ]
+    ]
 ];

@@ -546,8 +546,7 @@
 									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 								</div>
 							</li>
-						</ul>
-
+						</ul>   
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">
@@ -556,7 +555,7 @@
 										<li>
                                             <% if(descuento > 0){ %>
                                                 <span class="gray-light-text heavy-text text-line-through">
-                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                 </span>
                                                 <br>
                                                 <span class="gray-light-text heavy-text text-xbg">
@@ -568,7 +567,7 @@
                                                 </span>
                                             <% }else{ %>
                                                 <span class="gray-dark-text heavy-text text-xbg">
-                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                 </span>
                                             <% } %>
@@ -628,7 +627,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio)? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%></span>
 						</li>
 						<li>
 							<span class="right">
@@ -669,9 +668,9 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-                                    <% if(descuento > 0){ %>
+                                    <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
                                         <span class="gray-light-text heavy-text text-line-through">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                         </span>
                                         <br>
                                         <span class="gray-light-text heavy-text text-xbg">
@@ -682,7 +681,7 @@
                                         </span>
                                     <% }else{ %>
                                         <span class="gray-dark-text heavy-text text-xbg">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                            <%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                         </span>
                                     <% } %>
 								</li>
@@ -1039,7 +1038,7 @@
 							<% } %>
 							<% if( precio_producto && state_purchase == 'offered' ) { %>
 								<li>
-									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- producto_sin_precio ? window.copCurrencyF.to(parseFloat(0)) : window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
 							<% if(unidad_producto > 0) { %>
@@ -1226,7 +1225,7 @@
 							<% } %>
 							<% if( precio_producto && state_purchase == 'offered' ) { %>
 								<li>
-									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- producto_sin_precio ? window.copCurrencyF.to(parseFloat(0)) : window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
 							<% if(unidad_producto > 0) { %>
@@ -1516,9 +1515,9 @@
 																			</li>
 																			<li>
 
-                                                                                <% if(descuento > 0){ %>
+                                                                                <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
                                                                                     <span class="gray-light-text heavy-text text-line-through">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                                                     </span>
                                                                                     <br>
                                                                                     <span class="gray-light-text heavy-text text-xbg">
@@ -1536,7 +1535,7 @@
                                                                                 <% }else{  %>
 
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                                                        <%- precio_producto > 0 && !producto_sin_precio ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
                                                                                 <% } %>
@@ -1586,7 +1585,7 @@
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="lighter-header sky-blue-text title-info">Adjuntos de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<h5 class="lighter-header sky-blue-text title-info"><%- tab == 'compras' ? 'Revisa los entregables de tu servicio' : 'Adjuntos de la venta' %></h5>
 									<!-- <p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p> -->
 								</div>
 							</div>
@@ -2042,7 +2041,7 @@
 											</div>
 											<div class="tablet-5 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
 											</div>
 										</div>
                                         <div class="row col-equal-height align-bottom">
@@ -2057,7 +2056,7 @@
 											</div>
 											<div class="tablet-5 columns input-field">
 												<textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+												<label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
 											</div>
 										</div>
 									<% } %>

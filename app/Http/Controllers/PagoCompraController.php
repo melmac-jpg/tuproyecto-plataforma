@@ -94,6 +94,8 @@ class PagoCompraController extends Controller
             abort(404);
         }
 
+        $productItem = Producto::buildProduct($product);
+
         // Validate secure transaction, only the buyer
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
@@ -104,6 +106,8 @@ class PagoCompraController extends Controller
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
 
+
+        
         // Validate previus requierements    
            
         $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
@@ -115,7 +119,7 @@ class PagoCompraController extends Controller
 
         $data['action'] = 'payment';
         $data['purchase'] = $purchase;
-        $data['product'] = $product;
+        $data['product'] = $productItem;
 
 
         if($request->has('promotion_code') && !empty($request->promotion_code)){
@@ -140,23 +144,29 @@ class PagoCompraController extends Controller
     public function update(Request $request, $id)
     {
         if (!$request->ajax()) {
-
+           
             // Decrypt src-params
             list($codigo_compra) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                abort(403);
+                $errmsg = sprintf('%s %s', 'No es valido el codigo de compra ', $codigo_compra);
+                Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
+                abort(404, $errmsg );
             }
 
             $purchase = Compra::find($codigo_compra);
             if(!$purchase instanceof Compra) {
+                $errmsg = sprintf('%s %s', 'No existe la compra de codigo ', $codigo_compra);
+                Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
                 abort(404);
             }
 
             // Validate secure transaction, only the buyer
             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                $errmsg = sprintf('%s %s', 'No esta autorizado ', Auth::user()->codigo_usuario);
+                Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
                 abort(403);
             }
-
+        
             try {
             	// Validate payment type
 	            $payment = null;
@@ -164,15 +174,21 @@ class PagoCompraController extends Controller
 	            	$payment = TipoPagoInstitucion::join('core.tipo_pago', 'tipo_pago_institucion.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago')
 	            		->where('tipo_pago_institucion.codigo_tipo_pago', '=', $request->payment)
 	            		->where('tipo_pago_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
-	            }
-	            if(!$payment instanceof TipoPagoInstitucion) {
-    	            return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => trans('app.exception')] );
-	            }
+                }
 
+	            if(!$payment instanceof TipoPagoInstitucion) {
+                    $errmsg = sprintf('%s %s', 'No existe el medio de pago ',  $payment);
+                    Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
+                     return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => $errmsg] );
+                }
+                
+           
 	            // Validate
 	            $totalVoucher = DetalleVoucher::getBalanceVoucher();
-	            if($payment->moneda_virtual && $totalVoucher < $purchase->valor_total_compra){
-    	            return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago])] );
+	            if($payment->moneda_virtual && ($totalVoucher < (float) $purchase->valor_total_compra) ){
+                    $errmsg = trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]);
+                    Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
+    	            return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => $errmsg] );
 	            }
 
                 if($request->has('payment')) {
@@ -190,7 +206,7 @@ class PagoCompraController extends Controller
                 return redirect()->route('marketplace.compras.confirm.edit', $data);
             }catch(\Exception $e){
                 Log::error($e->getMessage());
-                abort(500);
+                abort(500,$e->getMessage());
             }
         }
         abort(404);
