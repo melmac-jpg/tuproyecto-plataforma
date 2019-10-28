@@ -274,7 +274,7 @@
 						<div class="mobile-7 small-8 medium-9 columns">
                             <% if(descuento > 0){ %> 
                                 <span class="gray-light-text heavy-text text-line-through">
-                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) :  window.copCurrencyF.to(parseFloat(0)) %>
                                 </span>
                                 <br>
                                 <span class="gray-light-text heavy-text text-xbg">
@@ -286,7 +286,7 @@
                                 </span>
                             <% }else{ %>    
                                 <span class="gray-dark-text heavy-text text-xbg">
-                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) :  window.copCurrencyF.to(parseFloat(0)) %> 
                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                 </span>
                             <% } %>

@@ -386,12 +386,7 @@ app || (app = {});
                     }
 
                     if( resp.toedit ) {
-                        setTimeout(function(){
-
-                            window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
-
-                        }, 3000);
-
+                        window.Misc.redirect( window.Misc.urlFull(Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra')}) ));
                     }else if( resp.toconfirm ) {
                         window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
 
