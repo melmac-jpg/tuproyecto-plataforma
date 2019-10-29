@@ -478,7 +478,7 @@ class Convocatoria extends Model {
 			$data = [];
 			$data['_subject'] = trans('innpulsa.mail.program');
 			$data['_template'] = 'emails.program.notification';
-			$data['_to'] = 'backend01tuproyecto@gmail.com';
+			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
             $data['program_name'] = $parameters['nombre_convocatoria'];

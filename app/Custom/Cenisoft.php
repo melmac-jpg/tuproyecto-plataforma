@@ -239,7 +239,7 @@ class Cenisoft
 			$dataMail = [];
 			$dataMail['_subject'] = 'Resultados diagnostico Cenisoft';
 			$dataMail['_template'] = 'emails.custom.cenisoft.notification';
-			$dataMail['_to'] = 'backend01tuproyecto@gmail.com';
+			$dataMail['_to'] = $resultUser->correo_electronico;
 			$dataMail['_to_name'] = $resultUser->nombre_usuario;
 			$dataMail['_inst'] = $inst;
 			$dataMail['_url_action'] = $result['ObjectURL'];
