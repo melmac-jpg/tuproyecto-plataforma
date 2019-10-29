@@ -85,7 +85,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 
-		
+
             this.$el.html( this.templateTop() );
             this.$el.append( this.template(attributes) );
 			// Initialize attributes

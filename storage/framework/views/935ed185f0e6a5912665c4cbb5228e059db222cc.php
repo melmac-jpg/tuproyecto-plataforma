@@ -1,113 +1,91 @@
 <?php $__env->startSection('learn.content'); ?>
 	
 	
+	<script type="text/template" id="learn-navbar">
+        <div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+            <div class="row">
+                <div class="small-12 columns">
+                    <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
+						<li class="tab-title left">
+							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback" title="" aria-controls="">Volver</a>
+						</li>
+                        <li class="tab-title">
+                            <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>">Cursos</a>
+                        </li>
+						
+                        <li class="tab-title">
+                            <a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="Webinars" aria-controls="webinars">Webinars</a>
+                        </li>
+                        <li class="tab-title">
+                            <a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+                        </li>
+						<?php if(Auth::check()): ?>
+                        <li class="tab-title">
+                            <a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="Certificados" aria-controls="certificados">Certificados</a>
+                        </li>
+                        <li class="tab-title">
+                            <a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
+                        </li>
+						<?php endif; ?>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- module responsive navigation -->
+		<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up show-for-large-down inst-bgcolor-secondary">
+			<div class="row collapse">
+				<div class="small-12 columns">
+					<dl class="sub-nav">
+						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+
+							<li class="">
+								<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
+							</li>
+							<li class="">
+								<a href="<%- Route.route('aprende.curso.index')%>" title="Principal" aria-controls="principal-curso">Principal</a>
+							</li>
+							<li class="">
+								<a href="<%- Route.route('aprende.curso.index', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
+							</li>
+
+							<li class="">
+								<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
+							</li>
+							<?php if(Auth::check()): ?>
+								<li class="">
+									<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Certificados</a>
+								</li>
+								<li class="">
+									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
+								</li>
+							<?php endif; ?>
+						</ul>
+					</dl>
+				</div>
+			</div>
+		</div>
+	</script>
+
 	<script type="text/template" id="course-main-tpl">
     
 		<div id="learn-content-main">
 			
 			<div id="learn-inner-content" class="section-inner-content">
-				<div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
-					<div class="row">
-						<div class="small-12 columns">
-							<ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
-								<li class="tab-title <%- type == 'cursos' ? 'active' : '' %>">
-									<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>">Cursos</a>
-								</li>
-								
-								<li class="tab-title <%- type == 'webinars' ? 'active' : '' %>">
-									<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="Webinars" aria-controls="webinars">Webinars</a>
-								</li>
-								<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
-									<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
-								</li>
-								<?php if(Auth::check()): ?>
-									<li class="tab-title <%- type == 'certificados' ? 'active' : '' %>">
-										<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="Certificados" aria-controls="certificados">Certificados</a>
-									</li>
-									<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-										<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
-									</li>
-								<?php endif; ?>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<!-- module responsive navigation -->
-				<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up show-for-large-down inst-bgcolor-secondary">
-					<div class="row collapse">
-						<div class="small-12 columns">
-							<dl class="sub-nav">
-								<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-								<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
-									<li class="<%- type == 'cursos' ? 'active' : '' %>">
-										<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" title="Cursos" aria-controls="courses">Cursos</a>
-									</li>
-									<li class="<%- type == 'principal' ? 'active' : '' %>">
-										<a href="<%- Route.route('aprende.curso.index')%>" title="Principal" aria-controls="principal-curso">Principal</a>
-									</li>
-									<li class="<%- type == 'webinars' ? 'active' : '' %>">
-										<a href="<%- Route.route('aprende.curso.index', { 'type': 'webinars' })%>" title="Webinars" aria-controls="webinars">Webinars</a>
-									</li>
 
-									<li class="<%- type == 'conferencias' ? 'active' : '' %>">
-										<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
-									</li>
-									<?php if(Auth::check()): ?>
-										<li class="<%- type == 'conferencias' ? 'active' : '' %>">
-											<a href="<%- Route.route('aprende.curso.index', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Certificados</a>
-										</li>
-										<li class="<%- type == 'micontenido' ? 'active' : '' %>">
-											<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
-										</li>
-									<?php endif; ?>
-								</ul>
-							</dl>
-						</div>
-					</div>
-				</div>
 				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
 						<div class="fx-main-content">
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
-									<section id="principal-curso" class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>">
-										<div class="row">
-											<div class="large-2 mobile-12 columns filters"><br>
-												<form action="" id="form-filter-courses" name="form-filter-courses">
-													<label>Precio</label><br><br>
-													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
-													<input id="free" type="checkbox"><label for="free">Gratis</label>
 
-												</form>
-											</div>
-                                            <div class="medium-12 large-7 columns">
-												<div id="contentnav-course-list" class="content-data-list">
-													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-                                                    <ul id='course-content-list' class="browse-list-learn browse-list-mask responsive-browse">
-														<!-- Render courses list -->
-													</ul>
-												</div>
-											</div>
-                                            <div class="mobile-3 columns show-for-large-up">
-                                                <div id="contentnav-noted-list" class="content-data-list">
-						                            <h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
-						                            	<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-						                            	<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
-						                            </h6>
-													<ul id='course-content-noted' class="browse-list-learn browse-list-mask responsive-browse">
-														<!-- Render courses list -->
-													</ul>
-                                                <div>
-                                            </div>
-										</div>
-									</section>
 									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses" style="margin-top: 3rem;">
 										<div class="row">
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>Precio</label><br><br>
-													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
-													<input id="free" type="checkbox"><label for="free">Gratis</label>
+													<input id="payment-courses" type="checkbox"><label for="payment-courses">De pago</label><br><br>
+													<input id="free-courses" type="checkbox"><label for="free-courses">Gratis</label>
 												</form>
 											</div>
 											<div class="medium-12 large-7 columns">
@@ -136,8 +114,8 @@
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>Precio</label><br><br>
-													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
-													<input id="free" type="checkbox"><label for="free">Gratis</label>
+													<input id="payment-webinars" type="checkbox"><label for="payment-webinars">De pago</label><br><br>
+													<input id="free-webinars" type="checkbox"><label for="free-webinars">Gratis</label>
 												</form>
 											</div>
 											<div class="medium-12 large-7 columns">
@@ -166,8 +144,8 @@
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>Precio</label><br><br>
-													<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
-													<input id="free" type="checkbox"><label for="free">Gratis</label>
+													<input id="payment-lectures" type="checkbox"><label for="payment-lectures">De pago</label><br><br>
+													<input id="free-lectures" type="checkbox"><label for="free-lectures">Gratis</label>
 												</form>
 											</div>
 											<div class="medium-12 large-7 columns">
@@ -198,8 +176,8 @@
 												<div class="large-2 mobile-12 columns filters"><br>
 													<form action="" id="form-filter-courses" name="form-filter-courses">
 														<label>Precio</label><br><br>
-														<input id="payment" type="checkbox"><label for="payment">De pago</label><br><br>
-														<input id="free" type="checkbox"><label for="free">Gratis</label>
+														<input id="payment-mycourses" type="checkbox"><label for="payment-mycourses">De pago</label><br><br>
+														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">Gratis</label>
 													</form>
 												</div>
 												<div class="medium-12 large-8 columns left">
@@ -244,30 +222,19 @@
                 <div class="content-item-list text-left">
                     <h5 class="title-item-list black-text ellipsis">
                         <% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-                            <a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
+                            <a  href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
 
                         <% }else{ %>
-                            <a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
+                            <a  href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
                         <% } %>
                     </h5>
-                    <p class="text-xsm description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
-                    <p class="text-xsm category-list-item bold-text light-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
+                    <p class="text-xmd description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
+                    <p class="text-xmd category-list-item bold-text light-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
 
                     <div class="bottom-item-list no-border">
                         <div class="foot-info-mask">
                             <% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
-                            <ul class="list-icons-mask list-icons-browse vcenter">
-                                <?php if(Auth::check()): ?>
-                                    <% if(inscripcion){ %>
-                                        <li class="registered succes text-lg bold-text">Ya estás inscrito
-                                            <i class="mdi gutter-left mdi-check mdi-18 success"></i>
-                                        </li>
-                                    <% } %>
-                                <?php endif; ?>
-                                <li>
-                                    <i class="mdi mdi-teach mdi-21 gray-light"></i>
-                                </li>
-                            </ul>
+
                         </div>
                     </div>
                 </div>
@@ -279,11 +246,11 @@
 		<div class="row col-equal-height">
 			<div class="mobile-6 columns">
 				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-				<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
+				<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb-noted">
 					<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.no_project_image')); ?>')" />
 				</a>
 				<% }else{ %>
-				<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>">
+				<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb-noted">
 					<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
 				</a>
 				<% } %>
@@ -291,7 +258,7 @@
 
 			<div class="mobile-6 columns">
 				<div class="content-item-list text-left">
-					<h5 class="title-item-list black-text ellipsis">
+					<h5 class="text-xmd">
 						<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
 						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
 
@@ -319,11 +286,17 @@
 										<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>"  title="<%- nombre_curso %>" />
 									</div>
 								</div>
+								<br><br>
+
+
 								<div class="large-12 columns">
-									<% if(contador_inscritos > 0){ %>
 									<div class="registered-students">
 									<span class="text-xmd">
-										<a href="#"><%- contador_inscritos %> personas</a> inscritas en este curso
+										<% if(contador_inscritos > 0){ %>
+											<a href="#"><%- contador_inscritos %> personas</a> inscritas en este curso
+										<% }else{ %>
+											<a href="#">0 personas</a> inscritas en este curso
+										<% } %>
 										<ul class="mobile-text-center medium-text-right program-icons-shared social-box-icons right">
 										<li>
 											<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
@@ -367,18 +340,13 @@
 									</span>
 									</div>
 								</div>
-
-
-								<br><br>
-								<% } %>
-
 								<div class="large-12 columns show-for-medium-up">
 									<strong>Descripción</strong><br><br>
 									<p><%- descripcion_curso %></p>
 								</div>
 							</div>
 						</div>
-						<div class="medium-6 columns">
+						<div class="large-6 columns">
 							<h2 class="title-course-main bold-header"><%- nombre_curso %></h2>
 							<strong><%- nombre_categoria_curso%></strong>
 							<hr>
@@ -440,7 +408,7 @@
 	</script>
 
 	
-	<script type="text/template" id="course-content course-tpl">
+	<script type="text/template" id="course-contentcourse-tpl">
 		<div class="wrapper-content-course">
 			<div class="row">
 				<div class="medium-12 columns">

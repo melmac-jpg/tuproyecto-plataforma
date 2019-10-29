@@ -222,7 +222,7 @@ class Curso extends Model {
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		if($typeCourse == 'coursesNoted'){
+		if($typeCourse == 'coursesNoted' || $typeCourse == 'webinarsNoted' || $typeCourse == 'lecturesNoted'){
    			$query->orderBy('curso_institucion.contador_inscritos','desc');
 		}else{
 			$query->orderBy('curso.fecha_registro_curso', 'desc');

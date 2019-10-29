@@ -23869,7 +23869,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 
-		
+
             this.$el.html( this.templateTop() );
             this.$el.append( this.template(attributes) );
 			// Initialize attributes
@@ -24419,7 +24419,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
-
             // reference to elements
             this.$countLikes = this.$('.data-count-likes');
             this.$likeLink = this.$('.data-post-share.TPlikelink');
@@ -24446,7 +24445,6 @@ app || (app = {});
                         'data-srcparams': this.model.get('srcparams')
                     }
                 });
-
                 this.likeLinkView.$countLikes = this.$countLikes;
             }
 
@@ -34403,6 +34401,7 @@ app || (app = {});
 
         el: '#course-content',
         template: _.template( ($('#course-detail-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .register-course': 'onStore',
             'click .on-unsubscribe-course': 'onUnsubscribe'
@@ -34474,8 +34473,8 @@ app || (app = {});
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-
-            this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar() );
+            this.$el.append( this.template(attributes) );
 
             //Init Attributes
             this.$moreAboutCourse = this.$('.wrap-about-course.container-more');
@@ -34730,6 +34729,7 @@ app || (app = {});
 	app.CourseContentView = Backbone.View.extend({
 		el: '#course-content',
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
 		events: {
 			'click .on-unsubscribe-course': 'onUnsubscribe'
 		},
@@ -34786,7 +34786,8 @@ app || (app = {});
 			if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
 				attributes.type = this.attributes.type;
 			}
-			this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar() );
+			this.$el.append( this.template(attributes) );
 
 			//Init Attributes
 			this.$wrapperDiscussion = this.$('#wrapper-course-discussion');
@@ -36495,8 +36496,10 @@ app || (app = {});
 
 		el: '#course-content',
 		template: _.template( ($('#course-main-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
 		events: {
-            'change #form-filter-courses': 'clickFilter1'
+            'change #form-filter-courses': 'clickFilter1',
+            'click #onback':'onback',
 		},
 		parameters: {
 			type: 'default',
@@ -36549,7 +36552,8 @@ app || (app = {});
 			this.$wrapperNoted = this.$('#contentnav-noted-list');
 			this.$wrapperWebinar = this.$('#contentnav-webinar-list');
 			this.$wrapperLecture = this.$('#contentnav-lecture-list');
-			this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar());
+			this.$el.append( this.template(attributes) );
 
 
 			$( window ).off("scroll");
@@ -36601,7 +36605,7 @@ app || (app = {});
                             parameters: {
                                 type: 'coursesNoted',
                                 action: '',
-                                dataFilter: {typeCourse: 'coursesNoted', limit: 4},
+                                dataFilter: {typeCourse: 'coursesNoted', limit: 3},
                                 'ul-view': _this.$('#course-content-noted-courses')
                             }
                         };
@@ -36625,7 +36629,7 @@ app || (app = {});
                             parameters: {
                                 type: 'webinarsNoted',
                                 action: '',
-                                dataFilter: {typeCourse: 'webinarsNoted', limit: 4},
+                                dataFilter: {typeCourse: 'webinarsNoted', limit: 3},
                                 'ul-view': _this.$('#course-content-noted-webinars')
                             }
                         };
@@ -36649,7 +36653,7 @@ app || (app = {});
                             parameters: {
                                 type: 'lecturesNoted',
                                 action: '',
-                                dataFilter: {typeCourse: 'lecturesNoted', limit: 4},
+                                dataFilter: {typeCourse: 'lecturesNoted', limit: 3},
                                 'ul-view': _this.$('#course-content-noted-lectures')
                             }
                         };
@@ -36824,7 +36828,7 @@ app || (app = {});
         },
         clickFilter1: function(e){
 		    e.preventDefault();
-		    var ul, container, type;
+		    var ul, container, type, check1, check2;
             var _this = this;
 		    var typeurl = this.parameters.type;
             switch (typeurl) {
@@ -36832,28 +36836,34 @@ app || (app = {});
                     ul = _this.$('#browse-list-courses');
                     container =  _this.$('#content-section-courses');
                     type = "course";
+                    check1 = $('#payment-courses').prop("checked");
+                    check2 = $('#free-courses').prop("checked");
                     break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');
                     container =  _this.$('#content-section-webinars');
                     type = "webinar";
+                    check1 = $('#payment-webinars').prop("checked");
+                    check2 = $('#free-webinars').prop("checked");
                     break;
                 case "conferencias":
                     ul = _this.$('#browse-list-conferencias');
                     container =  _this.$('#content-section-conferencias');
                     type = "lecture";
+                    check1 = $('#payment-lectures').prop("checked");
+                    check2 = $('#free-lectures').prop("checked");
                     break;
                 case "micontenido":
                     ul = _this.$('#browse-list-mycourses');
                     container =  _this.$('#content-section-mycourses');
                     type = "micontenido";
+                    check1 = $('#payment-mycourses').prop("checked");
+                    check2 = $('#free-mycourses').prop("checked");
                     break;
                 default:
                     console.log("No hay resultados");
                     break;
             }
-            var check1 = $('#payment').prop("checked");
-            var check2 = $('#free').prop("checked");
             var params = {
                 el: container,
                 collection: _this.callListCourse,
@@ -36877,6 +36887,10 @@ app || (app = {});
                 params.parameters.dataFilter = {typeCourse: type,payment: ''};
                 _this.renderViewLearn(params);
             }
+        },
+        onback: function (e) {
+            e.preventDefault();
+            history.back(1);
         }
 	});
 

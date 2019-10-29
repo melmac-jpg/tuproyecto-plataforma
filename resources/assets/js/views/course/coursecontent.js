@@ -12,6 +12,7 @@ app || (app = {});
 	app.CourseContentView = Backbone.View.extend({
 		el: '#course-content',
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
 		events: {
 			'click .on-unsubscribe-course': 'onUnsubscribe'
 		},
@@ -68,7 +69,8 @@ app || (app = {});
 			if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
 				attributes.type = this.attributes.type;
 			}
-			this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar() );
+			this.$el.append( this.template(attributes) );
 
 			//Init Attributes
 			this.$wrapperDiscussion = this.$('#wrapper-course-discussion');

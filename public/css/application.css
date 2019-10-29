@@ -59288,10 +59288,6 @@ ul.format-countdown > li {
   margin-bottom: 1.25rem;
   padding-bottom: 0.9375rem; }
 /* line 50, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
-#main-wrap #course-wrapper ul.browse-list-learn > li {
-  padding-top: 1.25rem !important;
-  padding-bottom: 1.25rem !important; }
-/* line 55, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb {
   border-radius: 9px;
   position: relative;
@@ -59300,11 +59296,33 @@ ul.format-countdown > li {
   overflow: hidden;
   height: 70px; }
   @media only screen and (min-width: 40.0625em) {
-    /* line 55, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+    /* line 50, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
     #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb {
       height: 136px; } }
-  /* line 66, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  /* line 60, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
   #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb > img {
+    position: absolute;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    top: 0px;
+    left: -100%;
+    right: -100%;
+    margin: 0 auto !important;
+    -moz-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0); }
+/* line 72, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper ul.browse-list-learn .mask-thumb-noted {
+  border-radius: 9px;
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  height: 90px; }
+  /* line 79, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+  #main-wrap #course-wrapper ul.browse-list-learn .mask-thumb-noted > img {
     position: absolute;
     width: 100%;
     max-width: none;
@@ -59321,40 +59339,47 @@ ul.format-countdown > li {
   /* line 49, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
   #main-wrap #course-wrapper ul.browse-list-learn {
     margin-bottom: 0.875rem; } }
-/* line 85, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 98, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .description-list-item {
   height: 5rem;
   overflow: hidden; }
-/* line 90, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 103, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .category-list-item {
   height: 1rem; }
-/* line 94, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 107, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .bottom-item-list {
   border-top: none; }
-/* line 99, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+/* line 112, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper #principal-curso {
   margin-top: 3rem; }
 
-/* line 9, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 11, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+#main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #principal-curso > div.row > .filters, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-courses > div.row > .filters, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-webinars > div.row > .filters, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-lectures > div.row > .filters, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-mycourses > div.row > .filters {
+  margin-bottom: 2rem; }
+  /* line 13, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #principal-curso > div.row > .filters [type="checkbox"] + label:before, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #principal-curso > div.row > .filters [type="checkbox"]:not(.filled-in) + label:after, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-courses > div.row > .filters [type="checkbox"] + label:before, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-courses > div.row > .filters [type="checkbox"]:not(.filled-in) + label:after, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-webinars > div.row > .filters [type="checkbox"] + label:before, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-webinars > div.row > .filters [type="checkbox"]:not(.filled-in) + label:after, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-lectures > div.row > .filters [type="checkbox"] + label:before, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-lectures > div.row > .filters [type="checkbox"]:not(.filled-in) + label:after, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-mycourses > div.row > .filters [type="checkbox"] + label:before, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn #content-section-mycourses > div.row > .filters [type="checkbox"]:not(.filled-in) + label:after {
+    border-radius: 4px !important;
+    opacity: 0.8; }
+/* line 20, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel {
   padding-top: 1.25rem;
   margin-top: 0;
   display: table; }
-  /* line 14, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  /* line 25, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
   #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel span, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel i {
     display: table-cell;
     vertical-align: middle; }
-  /* line 19, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  /* line 30, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
   #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .title-panel .title-panel-list {
     padding-left: 0.625rem; }
-/* line 26, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 37, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn h5 > a, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .discussion-post-box .post-content-box .text-description-post h5 > a, #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment h5 > a {
   color: #000000; }
-/* line 31, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 42, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .browse-list-learn .registered {
   font-size: 0.875rem;
   color: #14ce00; }
-/* line 39, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 50, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li > .mask-thumb {
   position: relative;
   display: block;
@@ -59364,7 +59389,7 @@ ul.format-countdown > li {
   -webkit-border-radius: 4px;
   border-radius: 4px;
   height: 76px; }
-  /* line 47, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+  /* line 58, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
   #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li > .mask-thumb > img {
     position: absolute;
     width: auto;
@@ -59378,16 +59403,16 @@ ul.format-countdown > li {
     -ms-transform: translate(0, 0);
     -webkit-transform: translate(0, 0);
     transform: translate(0, 0); }
-/* line 61, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 72, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li .featured-courses-title:hover {
   text-decoration-color: #000000; }
-/* line 66, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 77, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li h6 {
   font-size: 0.8125rem; }
-/* line 70, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 81, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .featured-courses-list > li p {
   font-size: 0.75rem; }
-/* line 76, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
+/* line 87, ../../resources/assets/sass/material/layout/sections/learn/_courses-list.scss */
 #main-wrap #course-wrapper #course-content #learn-content-main .section-content-learn .content-browse-list {
   padding: 1.25rem 0 0.9375rem; }
 
