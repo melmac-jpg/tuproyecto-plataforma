@@ -358,7 +358,7 @@ class CompraController extends Controller
 			if(!$adviser instanceof Usuario){
 				abort(404);
 			}
-            dd("OK");
+
 			DB::beginTransaction();
 			try {
 				$state_purchase = $message = null;
