@@ -285,9 +285,9 @@ class Cenisoft
 
 			switch (strtoupper((string)$groups->nombre_grupo)) {
 				case "PILA BASE":
-					$texto_a = "Empresas que no tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación.";
-					$texto_b = "Empresas que tienen cierta claridad en su propósito, cultura y estructura para incentivar los temas de innovación pero todavía tienen que asentarlos en la organización.";
-					$texto_c = "Empresas que tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación.";
+					$texto_a = " Empresas que no tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación.	En este sentido tienes que fortalecer cómo la organización está visualizando la innovación y crear un conocimiento adecuado para poder abordarla con más sentido.";
+					$texto_b = "Empresas que tienen cierta claridad en su propósito, cultura y estructura para incentivar los temas de innovación pero todavía tienen que asentarlos en la organización. En este sentido tienes que identificar esos elementos a fortalecer en tu base para poderla reforzarla y hacerla más sólida.";
+					$texto_c = "Empresas que tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación. En ese sentido tu ya has trabajado bien las bases de la organización y ahora lo que tienes es que seguir manteniendo y ampliando para que un mayor número de personas estén involucrados en esas bases.";
 
 					if ($groups->result > 0 && $groups->result <= 23) {
 						$texto_respuesta .= "
@@ -314,9 +314,9 @@ class Cenisoft
 					break;
 				case "PILAR ACCIONES":
 
-					$texto_a = "Empresas que no están haciendo acciones para empoderar a los colaboradores, invertir en personas y proyectos ni desarrollan un relacionamiento con los actores del ecosistema.";
-					$texto_b = "Empresas que están haciendo algunas acciones para empoderar a los colaboradores, invertir algo en personas y proyectos y están empezando a desarrollar su relacionamiento con los actores del ecosistema.";
-					$texto_c = " Empresas que están haciendo acciones para empoderar a los colaboradores, invertir en personas y proyectos y desarrollan un relacionamiento con los actores del ecosistema.";
+					$texto_a = "Empresas que no están haciendo acciones para empoderar a los colaboradores, invertir en personas y proyectos ni desarrollan un relacionamiento con los actores del ecosistema. En este sentido tienes que revisar detalladamente qué entendemos por innovación y cómo quieres conseguirla. La implementa es imprescindible para que la innovación suceda.";
+					$texto_b = "Empresas que están haciendo algunas acciones para empoderar a los colaboradores, invertir algo en personas y proyectos y están empezando a desarrollar su relacionamiento con los actores del ecosistema. En ese sentido sería importante identificar si las acciones que estas realizando son estratégicas y el impacto que están generando.";
+					$texto_c = "Empresas que están haciendo acciones para empoderar a los colaboradores, invertir en personas y proyectos y desarrollan un relacionamiento con los actores del ecosistema. En este sentido tu ya estás poniendo en movimiento la innovación a todos sus niveles. Sigue manteniendo ese nivel para que la innovación no sea cosa de un momento.";
 
 
 					if ($groups->result > 0 && $groups->result <= 23) {
@@ -343,9 +343,9 @@ class Cenisoft
 					}
 					break;
 				case "PILAR RESULTADOS":
-					$texto_a = "Empresas que no han conseguido que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno.";
-					$texto_b = "Empresas que están empezando a conseguir que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno.";
-					$texto_c = "Empresas que han conseguido que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno.";
+					$texto_a = "Empresas que no han conseguido que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno. En ese sentido es importante revisar que tipo de bases y acciones estás realizando para conseguir ese nivel. Preguntar y reevaluar las acciones que la organización está haciendo.";
+					$texto_b = "Empresas que están empezando a conseguir que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno. En ese sentido este es el camino. Reconoce los logros, aprende de los errores y sigue el camino de la implementación.";
+					$texto_c = "Empresas que han conseguido que sus innovaciones sean apropiadas, generen impacto y que este provoque transformaciones internamente, en usuarios y el entorno. En este sentido tu ya estás consiguiendo lo que todas buscan a la hora de implementar la innovación. No bajes el nivel y mira cómo hacer que esos resultados cada vez estén más integrados con el propósito.";
 
 					if ($groups->result > 0 && $groups->result <= 30) {
 						$texto_respuesta .= "
