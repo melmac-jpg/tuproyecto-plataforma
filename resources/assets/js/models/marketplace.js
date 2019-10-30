@@ -44,6 +44,7 @@ app || (app = {});
             'codigo_clase_producto': 0,
             'manejo_unidades': false,
             'owner': false,
+            'producto_sin_precio':false,
             'averagepurchase': [],
             'srcparams': '',
             'contador_like': 0,

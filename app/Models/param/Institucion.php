@@ -100,6 +100,7 @@ class Institucion extends Model {
 		    case 'creame': return 64;
 			case 'dinamiza': return 69;
 			case 'compensar': return 30;
+			case 'cenisoft': return 46;
 			default: return 'Not institution identified';
 		endswitch;
     }
@@ -266,14 +267,14 @@ class Institucion extends Model {
 		$query->where('codigo_institucion', $codigo_institucion);
 		return $query->pluck('solicitud_directa_mentoria')->first();
     }
-    
+
     public static function getMartketplaceOnlyEntitiesOwner($codigo_institucion)
 	{
 		$query = Institucion::query();
 		$query->where('codigo_institucion', $codigo_institucion);
 		return $query->pluck('marketplace_entidad')->first();
     }
-    
+
     public static function getMartketplaceOnlyServices($codigo_institucion)
 	{
 		$query = Institucion::query();

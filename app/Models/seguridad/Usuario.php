@@ -44,7 +44,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'instagram_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'instagram_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario', 'codigo_barrio_localidad', 'codigo_localidad_ciudad','sync_algolia'];
 
 	/**
 	 * The attributes nulleables from the model.
@@ -340,10 +340,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario')),
 			DB::raw("(SELECT CASE WHEN aceptacion_terminos.fecha_aceptacion_terminos IS NULL THEN FALSE ELSE TRUE END  FROM seguridad.aceptacion_terminos
   				JOIN param.version_terminos ON aceptacion_terminos.codigo_version_terminos = version_terminos.codigo_version_terminos
-  				JOIN param.terminos_condiciones ON version_terminos.codigo_terminos_condiciones = terminos_condiciones.codigo_terminos_condiciones
+                JOIN param.terminos_condiciones ON version_terminos.codigo_terminos_condiciones = terminos_condiciones.codigo_terminos_condiciones
+                AND terminos_condiciones.codigo_estado = ".Estado::getState('active')."
   				JOIN core.usuario_institucion ON usuario_institucion.codigo_usuario = usuario.codigo_usuario
   				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion." 
-  				WHERE terminos_condiciones.tipo_terminos ='".TerminosCondiciones::getTypeTerms('mentoring')."'
+                WHERE terminos_condiciones.tipo_terminos ='".TerminosCondiciones::getTypeTerms('mentoring')."'
   				AND usuario_institucion.codigo_usuario_institucion = aceptacion_terminos.codigo_usuario_institucion) AS terminos_aceptados")
 		);
 
@@ -1121,5 +1122,30 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function getJWTCustomClaims()
 	{
 		return [];
-	}
+    }
+    	 /**
+   * Sync Algolia index
+   */
+	public function syncIndex(){
+        // run algolia sync command
+        \Artisan::queue('algolia:sync');
+        
+		$user = Usuario::find(\Auth::user()->codigo_usuario);
+		if(!$user instanceof Usuario) {
+		$errormsg = "App\Usuario@syncIndex: Error recuperando usuario ".\Auth::user()->codigo_usuario;
+		Log::error(['error'=> $errormsg]);
+		throw new \Exception($errormsg);
+        }
+        
+		activity()
+		->performedOn($user)
+		->withProperties([
+			'attributes' => [
+			'user' => $user->nombre_usuario,
+			'user_id' => $user->codigo_usuario,
+			'mentor' => $this->nickname()
+			]
+		])
+		->log('activitylog.mentor.sync');
+	} 
 }

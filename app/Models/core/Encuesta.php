@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Custom\Bolivar;
+use App\Custom\Cenisoft;
 use App\Custom\Compensar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
@@ -350,10 +351,6 @@ class Encuesta extends Model {
 			$detallevoucher->save();
 		}
 
-
-
-
-
 		// Check middleware requirements
 		if($step instanceof PasoIngresoInstitucion)
 		{
@@ -419,10 +416,6 @@ class Encuesta extends Model {
 			Dinamiza::challenge($user, $userSurvey);
 		}
 
-        if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
-			Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
-		}
-
         if (in_array($this->codigo_encuesta, [Dinamiza::$mentor_provider])) {
         	Dinamiza::addValuesOfMentorProvider($user, $request);
 		}
@@ -431,6 +424,36 @@ class Encuesta extends Model {
         	Bolivar::sendMailEndApplication($user);
 		}
    	}
+
+	/**
+	 * Custom validate after insert.
+	 */
+
+	public function afterApplyDiagnostic(Usuario $user, Request $request, UsuarioEncuesta $userSurvey) {
+
+		// If survey is required for apply program
+		if($request->has('codigo_convocatoria')) {
+
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call = Convocatoria::find($codigo_convocatoria);
+			if(!$call instanceof Convocatoria) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
+			}
+
+			if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
+				Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria);
+			}
+
+			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
+				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
+			}
+		}
+
+	}
 
    	/**
 	 * Custom validate before insert.
@@ -532,7 +555,7 @@ class Encuesta extends Model {
 		$response->resource = null;
 
 		$surveyInstitution = null;
-		
+
 		// Programs
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params

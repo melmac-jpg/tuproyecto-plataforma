@@ -53,10 +53,7 @@ return [
 				'participate' => 'Asistir',
 				'stopparticipating' => 'Dejar de asistir'
 			]
-		],
-		'search' => [
-			'typeProducts' => 'Servicios'
-		],
+		]
 	],
 
 	// Mentorias
@@ -70,5 +67,10 @@ return [
 			'products' => 'Crear servicio',
 			'promos' => 'Crear promoción'
 		]
-	]
+    ],
+    
+    'search' => [
+        'typeProducts' => 'Servicios'
+    ],
+
 ];

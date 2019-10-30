@@ -31,10 +31,10 @@ class Compra extends Model
         $rules = [
         	'codigo_producto' => 'required',
             'unidades' => 'integer',
-            'valor_total_compra' => 'smaller:'.$data['precio_producto']
+            'valor_total_compra' => 'smaller_price:'.$data['precio_producto']
         ];
         $message = [
-            'valor_total_compra.smaller' => trans('validation.smaller', [
+            'valor_total_compra.smaller_price' => trans('validation.smaller', [
                 'value' => $data['valor_total_compra'], 
                 'comparator' => $data['precio_producto']
             ])
@@ -96,7 +96,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('usuario.codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'usuario.imagen_usuario', 'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'usuario.telefono_usuario', 'usuario.movil_usuario', 'usuario.correo_electronico', 'acuerdo_producto', 'nombre_ciudad','nombre_pais', 'url_producto', 'imagen_producto', 'nombre_producto', 'precio_producto', 'compra.codigo_tipo_pago', 'nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
+		$query->select('usuario.codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'usuario.imagen_usuario', 'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'usuario.telefono_usuario', 'usuario.movil_usuario', 'usuario.correo_electronico', 'acuerdo_producto', 'nombre_ciudad','nombre_pais', 'url_producto', 'imagen_producto', 'nombre_producto','precio_producto','producto.producto_sin_precio', 'compra.codigo_tipo_pago', 'nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -210,7 +210,7 @@ class Compra extends Model
 	public static function getPurchase($purchase)
 	{
 		$query = Compra::query();
-		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.codigo_producto', 'acuerdo_producto',
+		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.producto_sin_precio','producto.codigo_producto', 'acuerdo_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo', 'acuerdo_compra.codigo_adjunto',
 			DB::raw('(CASE WHEN pepurchaser.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_purchaser'),
 			DB::raw('(CASE WHEN peseller.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_seller'));
@@ -254,19 +254,19 @@ class Compra extends Model
 		$query->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario);
 		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
 		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
-		$balanceuser = $query->first();
-
+        $balanceuser = $query->first();
+        
 		if($balanceuser instanceof DetalleVoucher) {
-			if($balanceInitial < $this->attributes['valor_total_compra']){
+			if($balanceInitial <= $this->attributes['valor_total_compra']){
 	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
 				if($balanceInitial < $this->attributes['valor_total_compra']){
 					$balance = 0;
 				}else{
 					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
 				}
-
+                  
 				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
-
+                 
 	    		// Set balance
 	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)->update(['saldo_detalle_voucher' => $balance]);
 
@@ -277,11 +277,10 @@ class Compra extends Model
 	            $consumeVoucher->valor_consumo_voucher = $balanceconsumption;
 	            $consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
 	            $consumeVoucher->save();
-
+                  
 	        	$balanceInitial = Compra::consumeVoucher($balanceInitial);
 	        }
         }
-
         return $balanceInitial;
     }
 
@@ -310,7 +309,8 @@ class Compra extends Model
 		$object->unidad_producto = $purchase->unidad_producto;
 		$object->resumen_producto = $purchase->resumen_producto;
 		$object->nombre_producto = $purchase->nombre_producto;
-		$object->precio_producto = $purchase->precio_producto;
+        $object->precio_producto = $purchase->precio_producto;
+        $object->producto_sin_precio = $purchase->producto_sin_precio;
 		$object->acuerdo_producto = $purchase->acuerdo_producto;
 
 		$object->nickname_usuario = $purchase->nickname_usuario;
@@ -356,6 +356,7 @@ class Compra extends Model
                 $object->actividades_servicio = Producto::getActivityServicesArray($product);
                 $object->alcance_servicio = $product->alcance_servicio;
                 $object->resultados_servicio = $product->resultados_servicio;
+                $object->producto_sin_precio = $product->producto_sin_precio;
             }
 		}
 
@@ -393,17 +394,18 @@ class Compra extends Model
         if(!$product instanceof Producto) {
             abort(404);
         }
-
+        
         $seller = Usuario::find($product->codigo_usuario);
         if(!$seller instanceof Usuario){
             abort(404);
         }
+        
 
         $purchaser = Usuario::find(Auth::user()->codigo_usuario);
         if(!$purchaser instanceof Usuario){
             abort(404);
         }
-
+         
         if($payment)
         {
             if(!$payment instanceof TipoPago) {
@@ -430,9 +432,8 @@ class Compra extends Model
                 $proyectEntity = Innpulsa::getProyectEntity($this);
                 if(!$purchaser instanceof Usuario){
                     abort(404);
-                }
-                $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario;
-                
+                }   
+                $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
 			break;
 			default:
 				$data['_name_entity_user_action'] = '';

@@ -44,5 +44,7 @@
 		@include('core.project.reviewprograms.review-198')
 	@elseif(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza'))
 		@include('core.project.reviewprograms.review-232')
+	@elseif(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('cenisoft'))
+		@include('core.project.reviewprograms.review-365')
 	@endif
 @stop

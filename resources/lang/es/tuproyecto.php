@@ -318,10 +318,20 @@ return [
 	'calls' => [
 		'category' => 'Categoría',
 		'stage' => 'Etapa',
-		'Entity' => 'Entidad'
+		'Entity' => 'Entidad',
+		'diagnostic' => 'Queremos que conozcas los resultados de tu aplicación a la herramienta de diagnóstico, adjunto encontrarás un documento con los resultados obtenidos.'
 	],
 
 	'search' => [
 		'typeProducts' => 'Productos'
-	]
+    ],
+
+	// Aprende
+    'learn' => [
+        'type' => [
+            'courses' => 'Cursos',
+            'webinars'=> 'Webinars',
+            'conferences'=>'Conferencias'
+        ]
+    ]
 ];

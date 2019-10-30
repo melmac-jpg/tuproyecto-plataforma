@@ -11,6 +11,6 @@
 		Por favor realizar los ajustes sugeridos por el emprendedor, modificando la información en la plataforma en los tiempos establecidos por el equipo de iNNpulsa Colombia.
 	</p>
 
-	@include('emails.calltoaction', ['label' => 'Carga los entregables aquí', 'action' => "$_url_action", 'color' => $_inst_color])
+	@include('emails.calltoaction', ['label' => 'Ajusta tus entregables aquí', 'action' => "$_url_action", 'color' => $_inst_color])
 @stop
 

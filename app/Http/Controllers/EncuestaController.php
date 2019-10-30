@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Custom\Cenisoft;
 use Custom\Dinamiza;
 use Illuminate\Http\Request;
 
@@ -85,8 +86,8 @@ class EncuestaController extends Controller
 		$survey = Encuesta::getSurveyUrl($id);
 		if(!$survey instanceof Encuesta) {
             if ($request->ajax()) {
-                return response()->json(['success' => false, 'errors' => 'survey not found']); 
-            }   
+                return response()->json(['success' => false, 'errors' => 'survey not found']);
+            }
 			abort(404,'Survey not found');
 		}
 
@@ -101,7 +102,6 @@ class EncuestaController extends Controller
 					abort(403);
 				}
 				$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
-
 			}else{
 				// Decrypt src-params
 				if($request->has('codigo_usuario')) {
@@ -264,8 +264,8 @@ class EncuestaController extends Controller
 					}
 
                     if ($survey->redirect_encuesta) {
-                        $response->redirect_to = $survey->redirect_encuesta ?: null; 
-                    }    
+                        $response->redirect_to = $survey->redirect_encuesta ?: null;
+                    }
 
 					if ($survey->redireccion_usuario) {
 						$response->redirect = $survey->redireccion_usuario;
@@ -284,10 +284,10 @@ class EncuestaController extends Controller
 						$response->redirect = false;
 					}
 
-                    
+
 					// Validations
 					$result = $survey->validate($userSurvey, $request->all());
-					
+
 					if(!$result->success){
 						Log::error(sprintf('%s:Invalid Survey! %s', 'EncuestaController update',  $result->error));
 						return response()->json(['success' => false,  'errors' => 'Invalid Survey! ' . $result->error]);
@@ -508,10 +508,15 @@ class EncuestaController extends Controller
 
 					$response->success = true;
                     $response->respuestas = $answers;
-                  
-                    
+
+
 					// Commit Transaction
 					DB::commit();
+
+					if ($request->has('ended')) {
+						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
+					}
+
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
@@ -694,6 +699,10 @@ class EncuestaController extends Controller
 					case Dinamiza::$diagnostic:
 						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
+						break;
+					case Cenisoft::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
 						break;
 				}
             	return response()->json($response);

@@ -1,6 +1,6 @@
 @extends('reports.layout', ['title' => $title, 'type' => 'PDF'])
 @section('content')
-	@if(!is_null($proyect->imagen_usuario) && !empty($proyect->imagen_usuario))
+	@if(isset($proyect->imagen_usuario) && !is_null($proyect->imagen_usuario) && !empty($proyect->imagen_usuario))
 		<center>
 			<img src="{{ $proyect->imagen_usuario }}" class="img-user">
 		</center>

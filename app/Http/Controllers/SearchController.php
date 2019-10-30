@@ -55,7 +55,9 @@ class SearchController extends Controller
             'numericFilters' => $numericFilters,
             'facetFilters' =>$facetFilters,
 			'page' => $page ?? 0,
-			'facets' => ['type']
+            'facets' => ['type'],
+            'distinct'=>6,
+            'hitsPerPage'=>160
         ]);
 
 

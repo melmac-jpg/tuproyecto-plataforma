@@ -46,7 +46,6 @@ app || (app = {});
                     srcparams: this.model.get('srcparams')
                 }
             });
-            console.log('aca es', this.model);
             
             return this;
         }

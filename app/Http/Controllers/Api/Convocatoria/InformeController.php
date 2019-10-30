@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Convocatoria;
 
+use App\Custom\Cenisoft;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -85,6 +86,10 @@ class InformeController extends Controller
 			case Dinamiza::$diagnostic:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Dinamiza::diagnosticReport($answers, $userSurvey);
+				break;
+			case Cenisoft::$diagnostic:
+				$response->identificacion_usuario = $user->identificacion_usuario;
+				$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
 				break;
 		}
 
