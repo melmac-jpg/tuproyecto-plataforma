@@ -98,7 +98,7 @@
                                     
                                     <ul class="right singin-buttons-top-menu inline-list-grid valign-center">
                                         <li class="no-warp">
-                                            <a href="<?php echo e(URL::route('login')); ?>" class="button xtiny">Iniciar Sesión</a>
+                                            <a href="<?php echo e(URL::route('login')); ?>" class="button button-inst-secondary xtiny">Iniciar Sesión</a>
                                         </li>
                                     </ul>
                                 </li>

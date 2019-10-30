@@ -331,7 +331,7 @@
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
 				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
-						<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
+						<a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
 					</li>
 					<!-- <li>
 						<a href="#">Solicitar sesión</a>
@@ -350,8 +350,12 @@
 						<%- nombre_estado %> por aprobación
 					<% } %>
 				<% } %>
-
+             
 				<% if( codigo_estado == window._tp.getState['rejected'] ){ %>
+					<%- nombre_estado %>
+				<% } %>
+
+                <% if( codigo_estado == window._tp.getState['closed'] ){ %>
 					<%- nombre_estado %>
 				<% } %>
 			</td>
@@ -414,17 +418,40 @@
 					</dd> --}}
 					<dd>
 						<label class="label single text-sm"><em>Evaluación:</em></label>
-						<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-							<a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
-							<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
-								<li>
-									<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
-								</li>
-								<li>
-									<a href="#">Solicitar sesión</a>
-								</li>
-							</ul>
-						<% } %>
+                        <% if( codigo_estado == window._tp.getState['active'] ){ %>
+                            <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+                                <a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
+                                <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+                                    <li>
+                                        {{-- <a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a> --}}
+                                        <a id="opt-close-mentoring-question" href="">Finalizar pregunta</a>
+                                    </li>
+                                    {{-- <li>
+                                        <a href="#">Solicitar sesión</a>
+                                    </li> --}}
+                                </ul>
+                            <% } %>
+                         <% } else { %>
+                           
+                            <% if( codigo_estado == window._tp.getState['pending'] ){ %>
+                                <% if( mentor && !evaluation_mentor ){ %>
+                                    <%- nombre_estado %> por aprobar
+                                <% } %>
+
+                                <% if( emprendedor && !evaluation_entrepreneur ){ %>
+                                    <%- nombre_estado %> por aprobación
+                                <% } %>
+                            <% } %>
+                        
+                            <% if( codigo_estado == window._tp.getState['rejected'] ){ %>
+                                <%- nombre_estado %>
+                            <% } %>
+
+                            <% if( codigo_estado == window._tp.getState['closed'] ){ %>
+                                <%- nombre_estado %>
+                            <% } %>
+		
+                         <% } %>
 					</dd>
 					<dd class="text-center">
 						<% if(mentor){ %>

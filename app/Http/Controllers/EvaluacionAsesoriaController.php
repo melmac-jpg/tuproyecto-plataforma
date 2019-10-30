@@ -77,17 +77,21 @@ class EvaluacionAsesoriaController extends Controller
             if ($evaluationAdvice->isValid($data)) {
                 // Decrypt src-params
                 list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->input('codigo_asesoria'));
+         
                 if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
                     abort(403);
                 }
 
                 // Validation user
                 $advice = Asesoria::getMentoringEvaluation($codigo_asesoria);
+                Log::debug(['advice'=>$advice]);
                 if(!$advice instanceof Asesoria) {
-                    abort(403);
+                    abort(500);
                 }
-
+                
+               
                 // Validate users advice
+             
                 if(in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers()))
                 {
 					// Default values for email

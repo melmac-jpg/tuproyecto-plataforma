@@ -14,7 +14,8 @@ app || (app = {});
         tagName: 'tr',
         template: _.template( ($('#mentoring-question-tpl').html() || '') ),
         events: {
-            'click .tp_link-title': 'onValidateTitle'
+            'click .tp_link-title': 'onValidateTitle',
+            'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
         },
         parameters: {
             //
@@ -69,6 +70,23 @@ app || (app = {});
                 confAlert = $.extend({}, this.configAlert, conf);
                 window.Misc.showAlertBox( confAlert );
             }
+        },
+
+        onCloseMentoringQuestion: function (e) {
+            e.preventDefault();
+
+                console.log(this.model.toJSON());
+                var data = {};
+                data['']
+                this.model.save(storeData, {patch: true, wait:true});
+
+                var conf = {
+                    text: 'paila!',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            
         }
 
     });
