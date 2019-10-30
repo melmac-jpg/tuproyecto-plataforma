@@ -2,5 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/mongo-php-driver" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/mongo-php-driver/src/libmongoc" vcs="Git" />
   </component>
 </project>
