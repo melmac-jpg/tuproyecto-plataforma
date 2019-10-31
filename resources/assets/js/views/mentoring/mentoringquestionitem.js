@@ -60,33 +60,63 @@ app || (app = {});
         onValidateTitle: function (e) {
             e.preventDefault();
 
-            if(this.model.get('codigo_estado') != window._tp.getState['pending']){
-                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
-            }else{
+            if(this.model.get('codigo_estado') == window._tp.getState['pending']){
                 var conf = {
                     text: 'La solicitud de asesoría no se ha aprobado.',
                     type: 'alert'
                 };
                 confAlert = $.extend({}, this.configAlert, conf);
                 window.Misc.showAlertBox( confAlert );
+            }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
+                var conf = {
+                    text: 'La solicitud de asesoría se encuentra cerrada.',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }else{
+                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
             }
         },
 
         onCloseMentoringQuestion: function (e) {
             e.preventDefault();
 
-                console.log(this.model.toJSON());
                 var data = {};
-                data['']
-                this.model.save(storeData, {patch: true, wait:true});
+                data['codigo_estado'] = window._tp.getState['closed'];
+                _this = this;
+                this.model.save(data, {patch: true, wait: true,
+                    success: function (model, resp) {
+                        // response success or error
+                        var text = resp.success ? resp.message : resp.errors,
+                            type = resp.success ? 'success' : 'alert';
 
-                var conf = {
-                    text: 'paila!',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                        if( resp.success ){
+                            window.Misc.showAlertBox( _this.configAlert );
+                            _this.$el.html( _this.templateRemove() );
+                            _this.onInstanceViewParticipants(model);
+                        }
+                    }
+                });
+
         }
 
     });

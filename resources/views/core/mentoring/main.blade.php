@@ -188,7 +188,7 @@
 					<dd>
 						<div class="row">
 							<div class="small-12 tablet-4 medium-7 tablet-centered columns text-center">
-								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" class="button white-skyblue small radius btn-shadow btn-lowerc is-hovered btn-viewmore-item">Ver más</a>
+								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" class="button white-skyblue small radius btn-shadow btn-lowerc is-hovered btn-viewmore-item ">Ver más</a>
 							</div>
 						</div>
 					</dd>
@@ -423,8 +423,8 @@
                                 <a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
                                 <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
                                     <li>
-                                        {{-- <a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a> --}}
-                                        <a id="opt-close-mentoring-question" href="">Finalizar pregunta</a>
+                                        <a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
+                                      
                                     </li>
                                     {{-- <li>
                                         <a href="#">Solicitar sesión</a>
@@ -531,7 +531,7 @@
 											</li>
 											<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 												<li>
-													<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
+													<a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
 														<i class="mdi mdi-export icon-btn vtop"></i>
 														Finalizar conversación
 													</a>

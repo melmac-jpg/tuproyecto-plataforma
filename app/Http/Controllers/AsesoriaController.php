@@ -207,7 +207,36 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+        
+        // Decrypt src-params
+		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+			abort(403);
+		}
+
+		$advice = Asesoria::getMentoring($codigo_asesoria);
+		if(!$advice instanceof Asesoria) {
+            abort(404);
+		}
+
+        if(Request::ajax()) {            
+            $data = Input::all();
+            try{       
+                AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
+                ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->update(['codigo_estado' => Estado::getState('closed')]);
+                
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
+                return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+            }
+
+            return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.closed')]);
+            
+        }
+
+        abort(404);
 	}
 
 

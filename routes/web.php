@@ -86,7 +86,7 @@ Route::group(['middleware' => 'auth'], function()
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index', 'store']]);
 			});
 		});
-		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store']]);
+		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store','update']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});
 	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
