@@ -111,7 +111,7 @@ class CartaCompromisoController extends Controller
 	public function show($id)
 	{
 		// Decrypt src-params
-		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);		
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
 		}

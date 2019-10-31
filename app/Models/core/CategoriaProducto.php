@@ -34,8 +34,8 @@ class CategoriaProducto extends Model {
 			$categories = $categories->filter(function ($value) use ($categories_marketplace) {
 				return in_array($value->codigo_cat_padre_producto, $categories_marketplace);
 			});
-		}		
-		
+		}
+
 		return $categories->pluck('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
 	}
 
@@ -83,13 +83,15 @@ class CategoriaProducto extends Model {
 	{
 		$categories = [];
 		$query = CategoriaProducto::query();
-		$query->select('categoria_producto.codigo_categoria_producto','categoria_producto_insti.codigo_categoria_prod_insti', 'nombre_categoria_producto','recom_producto_eval.codigo_categoria_producto as cod_categoria'
+		$query->select('categoria_producto.codigo_categoria_producto','categoria_producto_insti.codigo_categoria_prod_insti', 'nombre_categoria_producto','recom_producto_eval.codigo_categoria_producto as cod_categoria', 'cat_padre_producto.nombre_cat_padre_producto'
 			);
 		$query->join('core.categoria_producto_insti', function($join) {
 			$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
 				->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		});
+
+		$query->join('core.cat_padre_producto', 'cat_padre_producto.codigo_cat_padre_producto', '=', 'categoria_producto_insti.codigo_cat_padre_producto');
 
 		$query->join('core.recom_producto_eval', function($join) use($register){
 			$join->on('recom_producto_eval.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
@@ -98,6 +100,7 @@ class CategoriaProducto extends Model {
 
 		// Get total posts
 		$query->orderby('codigo_categoria_prod_insti','asc');
+		$query->groupBy('categoria_producto.codigo_categoria_producto', 'categoria_producto_insti.codigo_categoria_prod_insti', 'recom_producto_eval.codigo_categoria_producto', 'cat_padre_producto.codigo_cat_padre_producto');
 		// Get posts
 		return $query->get();
 

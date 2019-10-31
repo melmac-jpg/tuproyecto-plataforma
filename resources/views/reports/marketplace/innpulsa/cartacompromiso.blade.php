@@ -28,7 +28,7 @@
 	<p class="justify"> Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas de acuerdo con el resultado del reto 2 ¡Conversa con Expertos¡:  </p>
 	@foreach($categories as $category)
 		<ul>
-			<li>{{ $category->nombre_categoria_producto }}</li>
+			<li>{{ $category->nombre_cat_padre_producto }}</li>
 		</ul>
 	@endforeach
 	<p class="justify"> <b> DÉCIMA: </b> INNPULSA COLOMBIA a través de convocatoria pública ha seleccionado al grupo de asesores que se encuentran habilitados para prestar los servicios especializados en cada una de las temáticas mencionadas anteriormente.  </p>
