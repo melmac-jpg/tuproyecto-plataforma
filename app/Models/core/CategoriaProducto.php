@@ -83,7 +83,7 @@ class CategoriaProducto extends Model {
 	{
 		$categories = [];
 		$query = CategoriaProducto::query();
-		$query->select('categoria_producto_insti.codigo_categoria_prod_insti', 'nombre_categoria_producto','recom_producto_eval.codigo_categoria_producto as cod_categoria', 'cat_padre_producto.nombre_cat_padre_producto'
+		$query->select('categoria_producto_insti.codigo_categoria_prod_insti','recom_producto_eval.codigo_categoria_producto as cod_categoria', 'cat_padre_producto.nombre_cat_padre_producto'
 			);
 		$query->join('core.categoria_producto_insti', function($join) {
 			$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
