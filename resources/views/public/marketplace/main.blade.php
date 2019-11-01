@@ -1964,7 +1964,6 @@
 						<div class="row">
 							<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
-
 									<% if(state_purchase == 'confirmed' || state_purchase == 'finalized'){ %>
 										<div class="row">
 											<div class="small-12 columns">
@@ -2028,7 +2027,7 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-                                    <% }else if(purchaser   && (state_purchase != 'cancelled') ){ %>
+                                    <% }else if(purchaser  && state_purchase != 'cancelled'  ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
 												<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
@@ -2044,23 +2043,29 @@
 												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
 											</div>
 										</div>
-                                        <div class="row col-equal-height align-bottom">
-											<div class="tablet-7 columns input-field">
-												<select name="cor_tipo_comentario_evaluacion" id="tipo_comentario_calidad" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
-													<option value="" selected disabled>Seleccione la opción</option>
-													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser'), 'quality') as $value)
-													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
-													@endforeach
-												</select>
-												<label for="tipo_comentario_calidad"> {{transtp('evaluations.typequalitycommentpurchaser')}}</label>
-											</div>
-											<div class="tablet-5 columns input-field">
-												<textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
-											</div>
-										</div>
+                                        <% if( (state_purchase != 'cancelled') && (state_purchase != 'removed'  ) ){ %>
+                                            @php
+                                                $typeEvaluationQualityCommentList = App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser'), 'quality');
+                                            @endphp
+                                            @if( !empty($typeEvaluationQualityCommentList) && ($typeEvaluationQualityCommentList  instanceof Illuminate\Database\Eloquent\Collection) && $typeEvaluationQualityCommentList->isNotEmpty())
+                                                <div class="row col-equal-height align-bottom">
+                                                    <div class="tablet-7 columns input-field">
+                                                        <select name="cor_tipo_comentario_evaluacion" id="tipo_comentario_calidad" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+                                                            <option value="" selected disabled>Seleccione la opción</option>
+                                                            @foreach( $typeEvaluationQualityCommentList as $value)
+                                                                <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="tipo_comentario_calidad"> {{transtp('evaluations.typequalitycommentpurchaser')}}</label>
+                                                    </div>
+                                                    <div class="tablet-5 columns input-field">
+                                                        <textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+                                                        <label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        <% } %>
 									<% } %>
-
 									<div class="row">
 											<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 
