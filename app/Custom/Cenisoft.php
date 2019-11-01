@@ -284,7 +284,7 @@ class Cenisoft
 			array_push($titulos_grupo, $groups->nombre_grupo);
 
 			switch (strtoupper((string)$groups->nombre_grupo)) {
-				case "PILA BASE":
+				case "PILAR BASE":
 					$texto_a = " Empresas que no tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación.	En este sentido tienes que fortalecer cómo la organización está visualizando la innovación y crear un conocimiento adecuado para poder abordarla con más sentido.";
 					$texto_b = "Empresas que tienen cierta claridad en su propósito, cultura y estructura para incentivar los temas de innovación pero todavía tienen que asentarlos en la organización. En este sentido tienes que identificar esos elementos a fortalecer en tu base para poderla reforzarla y hacerla más sólida.";
 					$texto_c = "Empresas que tienen una solidez en su propósito, cultura y estructura para incentivar los temas de innovación. En ese sentido tu ya has trabajado bien las bases de la organización y ahora lo que tienes es que seguir manteniendo y ampliando para que un mayor número de personas estén involucrados en esas bases.";
@@ -312,7 +312,7 @@ class Cenisoft
 					";
 					}
 					break;
-				case "PILAR ACCIONES":
+				case "PILAR ACCIÓN":
 
 					$texto_a = "Empresas que no están haciendo acciones para empoderar a los colaboradores, invertir en personas y proyectos ni desarrollan un relacionamiento con los actores del ecosistema. En este sentido tienes que revisar detalladamente qué entendemos por innovación y cómo quieres conseguirla. La implementa es imprescindible para que la innovación suceda.";
 					$texto_b = "Empresas que están haciendo algunas acciones para empoderar a los colaboradores, invertir algo en personas y proyectos y están empezando a desarrollar su relacionamiento con los actores del ecosistema. En ese sentido sería importante identificar si las acciones que estas realizando son estratégicas y el impacto que están generando.";
