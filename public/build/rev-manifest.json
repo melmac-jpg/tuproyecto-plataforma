@@ -1,29 +1,14 @@
 {
-<<<<<<< HEAD
-  "css/application.css": "css/application-705c6f519e.css",
+  "css/application.css": "css/application-59c27935df.css",
   "css/landing.css": "css/landing-5f3287bd2c.css",
-  "css/vendor-landing.min.css": "css/vendor-landing.min-48ff17aa25.css",
-  "css/vendor.min.css": "css/vendor.min-fd8dcc1690.css",
+  "css/vendor-landing.min.css": "css/vendor-landing.min-82bc5d4fe0.css",
+  "css/vendor.min.css": "css/vendor.min-88183cbce8.css",
   "js/app.min.js": "js/app.min-2d6e267fed.js",
-  "js/bundle.js": "js/bundle-9c01247c80.js",
+  "js/bundle.js": "js/bundle-8e71de1a60.js",
   "js/component.js": "js/component-3be252ea72.js",
   "js/landing.min.js": "js/landing.min-ac098fa5fe.js",
   "js/realtime.app.js": "js/realtime.app-1abb94da90.js",
-  "js/vendor/third-party.js": "js/vendor/third-party-e01659e714.js",
-  "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-bb0b29cd17.js",
-  "js/vendor/vendor.min.js": "js/vendor/vendor.min-8ac3d435e2.js"
-=======
-  "css/application.css": "css/application-59c27935df.css",
-  "css/landing.css": "css/landing-00fe318d19.css",
-  "css/vendor-landing.min.css": "css/vendor-landing.min-bd6ad8e82e.css",
-  "css/vendor.min.css": "css/vendor.min-e55d49b54a.css",
-  "js/app.min.js": "js/app.min-e3655220d7.js",
-  "js/bundle.js": "js/bundle-9c568c6c5f.js",
-  "js/component.js": "js/component-6237727988.js",
-  "js/landing.min.js": "js/landing.min-375b3f8aa9.js",
-  "js/realtime.app.js": "js/realtime.app-891dd5773e.js",
-  "js/vendor/third-party.js": "js/vendor/third-party-e01659e714.js",
-  "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-aa07b86116.js",
-  "js/vendor/vendor.min.js": "js/vendor/vendor.min-e64cb1d868.js"
->>>>>>> frontend
+  "js/vendor/third-party.js": "js/vendor/third-party-16c61a9201.js",
+  "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-ecb8beab87.js",
+  "js/vendor/vendor.min.js": "js/vendor/vendor.min-ca5aa3516d.js"
 }

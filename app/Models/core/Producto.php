@@ -108,7 +108,7 @@ class Producto extends BaseModel {
 
 
    	public static function getProducts()
-   	{
+   	{		
    		$products = [];
 		$query = Producto::query();
 		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto',
@@ -198,7 +198,8 @@ class Producto extends BaseModel {
 				}
     		break;
 
-    		case 'owner':
+			case 'owner':
+				$query->where('producto.codigo_estado', '!=', Estado::getState('removed'));
 				$query->where('producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        break;
 
@@ -325,7 +326,7 @@ class Producto extends BaseModel {
 	* Product list all
 	*/
 	public static function productsByUser()
-	{
+	{		
 		$query = Producto::query();
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
