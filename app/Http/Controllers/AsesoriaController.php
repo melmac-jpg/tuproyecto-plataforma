@@ -284,14 +284,14 @@ class AsesoriaController extends Controller {
 					SendEmail::notification($data);
 
                     // Broadcasting event
-                    event(new Notification([
-                        'title' => 'Solicitud de mentoría rechazada',
-                        'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
-                        'url' => route('mentoria.preguntas.index'),
-                        'receivedBy' => $advice->emprendedor,
-                        'module' => Modulo::getModule('mentoring'),
-                        'resource' => $advice->codigo_asesoria
-                    ]));
+                    // event(new Notification([
+                    //     'title' => 'Solicitud de mentoría rechazada',
+                    //     'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
+                    //     'url' => route('mentoria.preguntas.index'),
+                    //     'receivedBy' => $advice->emprendedor,
+                    //     'module' => Modulo::getModule('mentoring'),
+                    //     'resource' => $advice->codigo_asesoria
+                    // ]));
 
 					// Commit Transaction
 					DB::commit();

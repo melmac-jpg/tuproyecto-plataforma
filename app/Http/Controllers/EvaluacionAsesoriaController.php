@@ -79,14 +79,15 @@ class EvaluacionAsesoriaController extends Controller
                 list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->input('codigo_asesoria'));
          
                 if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+                    Log::error(sprintf('%s:%s %s', 'EvaluacionAsesoriaController:store', 'No es valido el codigo asesoria'), $codigo_asesoria );
                     abort(403);
                 }
-
+                
                 // Validation user
                 $advice = Asesoria::getMentoringEvaluation($codigo_asesoria);
-                Log::debug(['advice'=>$advice]);
                 if(!$advice instanceof Asesoria) {
-                    abort(500);
+                    Log::error(sprintf('%s:%s', 'EvaluacionAsesoriaController:store', 'La asesoria no existe'));
+                    abort(403);
                 }
                 
                
@@ -148,7 +149,7 @@ class EvaluacionAsesoriaController extends Controller
                         return response()->json(['success' => true, 'message' => Lang::get('mentoring.evaluation.entrepreneur.success')]);
                     }catch(\Exception $e){
                         DB::rollback();
-                        Log::error($e->getMessage());
+                        Log::error(sprintf('%s:%s', 'EvaluacionAsesoriaController:store', $e->getMessage()));
                         return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                     }
                 }

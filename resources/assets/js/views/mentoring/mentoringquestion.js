@@ -14,7 +14,7 @@ app || (app = {});
         el: '#mentoring-content',
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         events: {
-            //
+            'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
         },
         parameters: {
             rol: ''
@@ -27,6 +27,13 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters)
             }
+
+            this.configAlert = {
+                'wrapper': '#mentoring-wrapper',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
             //Init Attribute
@@ -138,6 +145,44 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
+        },
+
+        /**
+         * 
+         */
+        onCloseMentoringQuestion: function (e) {
+            e.preventDefault();
+                console.log(this.model.toJSON());
+                var data = {};
+                data['codigo_estado'] = window._tp.getState['closed'];
+                _this = this;
+                this.model.save(data, {patch: true, wait: true,
+                    success: function (model, resp) {
+                        // response success or error
+                        var text = resp.success ? resp.message : resp.errors,
+                            type = resp.success ? 'success' : 'alert';
+
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                    }
+                });
+
         }
    });
 

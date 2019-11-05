@@ -96,7 +96,7 @@ app || (app = {});
                     }
                 });
 
-        }
+        },
 
         onValidateTitle: function (e) {
             e.preventDefault();
@@ -110,7 +110,7 @@ app || (app = {});
                 window.Misc.showAlertBox( confAlert );
             }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
                 var conf = {
-                    text: 'La solicitud de asesoría se encuentra cerrada.',
+                    text: 'El proceso de asesoría se encuentra cerrado.',
                     type: 'alert'
                 };
                 confAlert = $.extend({}, this.configAlert, conf);
