@@ -207,7 +207,36 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+        
+        // Decrypt src-params
+		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+			abort(403);
+		}
+
+		$advice = Asesoria::getMentoring($codigo_asesoria);
+		if(!$advice instanceof Asesoria) {
+            abort(404);
+		}
+
+        if(Request::ajax()) {            
+            $data = Input::all();
+            try{       
+                AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
+                ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->update(['codigo_estado' => Estado::getState('closed')]);
+                
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
+                return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+            }
+
+            return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.closed')]);
+            
+        }
+
+        abort(404);
 	}
 
 
@@ -255,14 +284,14 @@ class AsesoriaController extends Controller {
 					SendEmail::notification($data);
 
                     // Broadcasting event
-                    event(new Notification([
-                        'title' => 'Solicitud de mentoría rechazada',
-                        'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
-                        'url' => route('mentoria.preguntas.index'),
-                        'receivedBy' => $advice->emprendedor,
-                        'module' => Modulo::getModule('mentoring'),
-                        'resource' => $advice->codigo_asesoria
-                    ]));
+                    // event(new Notification([
+                    //     'title' => 'Solicitud de mentoría rechazada',
+                    //     'content' => sprintf('Tu solicitud realizada al mentor %s, de a cuerdo a su criterio de evaluacion no ha sido aceptada.', ucwords(strtolower($advice->short_name_mentor))),
+                    //     'url' => route('mentoria.preguntas.index'),
+                    //     'receivedBy' => $advice->emprendedor,
+                    //     'module' => Modulo::getModule('mentoring'),
+                    //     'resource' => $advice->codigo_asesoria
+                    // ]));
 
 					// Commit Transaction
 					DB::commit();
@@ -318,14 +347,14 @@ class AsesoriaController extends Controller {
 					SendEmail::notification($data);
 
                     // Broadcasting event
-                    event(new Notification([
-                        'title' => 'Solicitud de mentoría aceptada',
-                        'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-                        'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
-                        'receivedBy' => $advice->emprendedor,
-                        'module' => Modulo::getModule('mentoring'),
-                        'resource' => $advice->codigo_asesoria
-                    ]));
+                    // event(new Notification([
+                    //     'title' => 'Solicitud de mentoría aceptada',
+                    //     'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
+                    //     'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
+                    //     'receivedBy' => $advice->emprendedor,
+                    //     'module' => Modulo::getModule('mentoring'),
+                    //     'resource' => $advice->codigo_asesoria
+                    // ]));
 
 					// Commit Transaction
 					DB::commit();
