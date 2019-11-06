@@ -140,7 +140,8 @@
                 'html': 5,
                 'imagen': 6,
                 'gallery': 7,
-                'link':8
+                'link':8,
+                'survey':9
             },
 
             getIconTypeAttachment: {
