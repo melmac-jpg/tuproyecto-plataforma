@@ -188,7 +188,7 @@
 					<dd>
 						<div class="row">
 							<div class="small-12 tablet-4 medium-7 tablet-centered columns text-center">
-								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" class="button white-skyblue small radius btn-shadow btn-lowerc is-hovered btn-viewmore-item">Ver más</a>
+								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" class="button white-skyblue small radius btn-shadow btn-lowerc is-hovered btn-viewmore-item ">Ver más</a>
 							</div>
 						</div>
 					</dd>
@@ -331,13 +331,26 @@
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
 				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
-						<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
+						<a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
 					</li>
 					<!-- <li>
 						<a href="#">Solicitar sesión</a>
 					</li> -->
 				</ul>
 			<% } %>
+	    </td>
+        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
+	    <td class="text-right">
+	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
+				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+					<li>
+						<a id="opt-evaluate-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Evaluar</a>
+					</li>
+				</ul>
+			<% }else{ %> 
+                <%- nombre_estado %>
+            <% } %>
 	    </td>
 		<% }else{ %>
 			<td class="text-center">
@@ -350,7 +363,7 @@
 						<%- nombre_estado %> por aprobación
 					<% } %>
 				<% } %>
-
+             
 				<% if( codigo_estado == window._tp.getState['rejected'] ){ %>
 					<%- nombre_estado %>
 				<% } %>
@@ -414,17 +427,43 @@
 					</dd> --}}
 					<dd>
 						<label class="label single text-sm"><em>Evaluación:</em></label>
-						<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-							<a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
-							<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
-								<li>
-									<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
-								</li>
-								<li>
-									<a href="#">Solicitar sesión</a>
-								</li>
-							</ul>
-						<% } %>
+                        <% if( codigo_estado == window._tp.getState['active'] ){ %>
+                            <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+                                <a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
+                                <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+                                    <li>
+                                        <a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
+                                      
+                                    </li>
+                                </ul>
+                            <% } %>
+                        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
+                            <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+                                <a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
+                                <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+                                    <li>
+                                        <a id="opt-evaluate-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Evaluar</a>         
+                                    </li>
+                                </ul>
+                            <% } else { %>
+                                <%- nombre_estado %>
+                            <% } %>  
+                         <% } else { %>
+                           
+                            <% if( codigo_estado == window._tp.getState['pending'] ){ %>
+                                <% if( mentor && !evaluation_mentor ){ %>
+                                    <%- nombre_estado %> por aprobar
+                                <% } %>
+
+                                <% if( emprendedor && !evaluation_entrepreneur ){ %>
+                                    <%- nombre_estado %> por aprobación
+                                <% } %>
+                            <% } %>
+                        
+                            <% if( codigo_estado == window._tp.getState['rejected'] ){ %>
+                                <%- nombre_estado %>
+                            <% } %>
+                         <% } %>
 					</dd>
 					<dd class="text-center">
 						<% if(mentor){ %>
@@ -502,16 +541,27 @@
 													Volver a preguntas
 												</a>
 											</li>
-											<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-												<li>
-													<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
-														<i class="mdi mdi-export icon-btn vtop"></i>
-														Finalizar conversación
-													</a>
-												</li>
-											<% } %>
+                                            <% if( codigo_estado == window._tp.getState['closed'] ){ %>
+                                                <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+                                                    <li>
+                                                        <a id="opt-evaluate-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Evaluar conversación!">
+                                                            <i class="mdi mdi-export icon-btn vtop"></i>
+                                                            Evaluar
+                                                        </a>
+                                                    </li>
+                                                <% } %>
+                                            <% } else { %>
+                                                 <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+                                                    <li>
+                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
+                                                            <i class="mdi mdi-export icon-btn vtop"></i>
+                                                            Finalizar Conversación
+                                                        </a>
+                                                    </li>
+                                                <% } %>
 										</ul>
 									<% } %>
+                                <% } %>    
 								@endif
 							</div>
 						</div>
@@ -540,16 +590,19 @@
 							<p class="text-md thin-text gray-base-text"><%- descripcion_asesoria %>.</p>
 
 							<div class="attachments-mentoring-feedback">
-								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>
-								<section id="wrap-documents" class="">
-									{{-- Render Documents --}}
-								</section>
+                            <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
+								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>			     
+                                    <section id="wrap-documents" class="">
+                                        {{-- Render Documents --}}
+                                    </section>
+                            <% } %>
 							</div>
 						</div>
 					</div>
 					<div class="small-6 columns">
 						<div class="panel-content radius" id="wrapper-posts-discussion">
 							@if(Auth::check())
+                           <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ) !!}
 									<div class="textarea-post-discussion clearfix">
 										<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
@@ -559,6 +612,7 @@
 									<input type="hidden" name="codigo_asesoria" value="<%= codigo_asesoria %>" />
 								{!! Form::close() !!}
 							@endif
+                            <% } %>
 							@include('public.noresults', ['message' => 'No hay discusiones'])
 							<section id="discussion-posts-wrap" class="">
 								{{-- Render Tasks template --}}
