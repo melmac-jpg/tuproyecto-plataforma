@@ -2,7 +2,7 @@
     <div class="row align-middle">
         <div class="mobile-12 tablet-7 columns">
             <h3 class="bold-text">Quiénes somos</h3>
-            <p>La Agencia de Empleo y Emprendimiento es un servicio de Compensar que presta acompañamiento a los colombianos cesantes para que puedan encontrar un trabajo acorde a su perfil.</p><p>Facilitamos el encuentro entre las empresas ideales y las personas idóneas, mediante el acompañamiento, el fortalecimiento de competencias, habilidades y la generación de redes que contribuyen a la empleabilidad y el emprendimiento, para la transformación de vidas.</p>
+            <p>Bienvenido a este espacio donde las nuevas ideas pueden encontrar su rumbo, donde se puede aprender con el ejemplo y donde encontrarás otras empresas que como la tuya, han recorrido un camino con disciplina, esfuerzo y determinación.</p><p>Si estás vinculado a nuestro programa de emprendimiento, te invitamos a <a href="login">iniciar sesión</a> en nuestra plataforma y harás parte de la comunidad de emprendedores compensar donde encontrarás además de información relevante y de interés para tu emprendimiento, la posibilidad de interactuar con otros emprendedores y participar en diferentes actividades y eventos.</p>
         </div>
         <div class="mobile-12 tablet-5 columns">
             <div class="flex-video widescreen vimeo about-video">
