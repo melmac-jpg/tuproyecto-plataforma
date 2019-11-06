@@ -224,7 +224,7 @@
 														<li>
 															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius show-for-large-up" data-dropdown-content>
 																<li>
-																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+																		<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 																</li>
 															</ul>
 															<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
@@ -421,7 +421,6 @@
 					</div>
 				</div>
 			</div>
-
 			<div class="main-program-detail">
 				<div class="row">
 					<div class="small-12 columns">
@@ -436,7 +435,6 @@
 									<div class="call-content-inner"><%= descripcion_convocatoria %></div>
 								</div>
 							</div>
-
 							<div class="content" id="content-discussion-call">
 								<div class="row">
 									<div class="small-12 tablet-6 columns">
@@ -476,7 +474,6 @@
 									</div>
 								</div>
 							</div>
-
 							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 								<div class="content" id="content-terms-call">
 									<div class="panel-content radius with-title">
@@ -488,7 +485,6 @@
 									</div>
 								</div>
 							<% }%>
-
 							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 								<div class="content" id="content-policies-call">
 									<div class="panel-content radius with-title">
@@ -500,7 +496,6 @@
 									</div>
 								</div>
 							<% }%>
-
 							<% if(documentos.length) { %>
 								<div class="content" id="content-documents-call">
 									<div class="panel-content radius with-title">
@@ -526,11 +521,8 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
-
 	</script>
-
 	{{-- template call list --}}
 	<script type="text/template" id="list-call-tpl">
 		<div id="content-browse-programs">
@@ -573,7 +565,6 @@
 			</div>
 		</div>
 	</script>
-
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="list-item-wrap">
@@ -584,9 +575,6 @@
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
-
-
-
 					<div class="text-left content-item-list">
 
                         <ul class="inline-list-grid align-center">

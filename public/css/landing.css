@@ -25669,23 +25669,11 @@ form input[type="checkbox"].md-radio + label:before,
 * @link tuproyecto.com
 * ---------------
 */
-/* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
-.margin-item-top {
-  margin-top: 0.625rem; }
-  @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
-    .margin-item-top {
-      margin-top: 0; } }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 198, ../../resources/assets/sass/material/base/_mixins.scss */
-    .margin-item-top {
-      margin-top: 1.25rem; } }
-
-/* line 210, ../../resources/assets/sass/material/base/_mixins.scss */
+/* line 223, ../../resources/assets/sass/material/base/_mixins.scss */
 .margin-item-bottom {
   margin-bottom: 0.625rem; }
   @media only screen and (min-width: 75.0625em) {
-    /* line 210, ../../resources/assets/sass/material/base/_mixins.scss */
+    /* line 223, ../../resources/assets/sass/material/base/_mixins.scss */
     .margin-item-bottom {
       margin-bottom: 1.25rem; } }
 

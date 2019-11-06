@@ -332,7 +332,9 @@ return [
         'type' => [
             'courses' => 'Cursos',
             'webinars'=> 'Webinars',
-            'conferences'=>'Conferencias'
+            'conferences'=>'Conferencias',
+            'certificates'=>'Certificados',
+            'mycontent'=>'Mi contenido'
         ]
     ]
 ];
