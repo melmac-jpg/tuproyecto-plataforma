@@ -113,16 +113,12 @@ app || (app = {});
                 data.auth_like = !this.model.get('auth_like');
 
                 if( !this.$el.hasClass('disabled') ) {
-
                     if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
-
                             this.model.destroy({
                                 processData: true,
                                 data: data,
                                 success: function (model, resp) {
-
                                     if(resp.success !== undefined) {
-
                                         if(resp.success) {
                                             _this.counterLikes = resp.contador_like;
                                             _this.refreshCountLikes();

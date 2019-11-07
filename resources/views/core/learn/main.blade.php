@@ -324,12 +324,12 @@
 										<li>
 											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 												<li>
-													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes">0</span> emprendedores</a> les gusta esto.</span>
 												</li>
 											</ul>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="icon icon-like"></i>
-												<span class="data-count-likes"><%- contador_like %></span>
+												<span class="data-count-likes">0</span>
 											</a>
 										</li>
 									</ul>
@@ -382,7 +382,7 @@
 								<div class="wrapper-themes-course">
 									{{--<button class="button sky-blue radius xmedium" href="#"><i class="mdi mdi-school"></i>&nbsp;Tomar evaluación de este curso</button>
 									<br><br>--}}
-									<h6 class="dark-text">Temas del curso</h6><br>
+									<h6 class="dark-text">Temasss del curso</h6><br>
 									<ul class="themes-course themes-course-detail no-bullet ordering">
 										<!-- Render course themes list -->
 									</ul>
