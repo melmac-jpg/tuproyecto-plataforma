@@ -31,7 +31,7 @@
         <div class="row">
             <div class="mobile-12 medium-8 medium-centered columns">
                 <div class="paragraph-hpadding-both">
-                    <h3 class="text-center paragraph-vpadding-bottom">Ruta de emprendimiento</h3>
+                    <h3 class="text-center paragraph-vpadding-bottom">Para ser parte de nuestra comunidad es importante tener en cuenta</h3>
                     <div class="row collapse align-middle">
                         <div class="mobile-12 tablet-6 columns">
                             <div class="text-right route-step steps step-1">
