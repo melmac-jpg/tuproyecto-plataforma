@@ -29,6 +29,7 @@ app || (app = {});
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
+            'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
@@ -683,6 +684,36 @@ app || (app = {});
                 this.courseModel.fetch();
             }
         },
+
+         /**
+        * show view in CourseClass
+        * @param String theme
+        * @param String show
+        */
+       getCourseSurvey: function (type, category, course, survey) {
+
+        if(window.Misc.checkSession(true)) {
+
+            if ( this.courseSurveyView instanceof Backbone.View ){
+                this.courseSurveyView.stopListening();
+                this.courseSurveyView.undelegateEvents();
+            }
+
+            var parameters = {
+                course: course,
+                survey: survey,
+                type: type
+            };
+
+            this.courseModel = new app.CourseModel();
+            this.courseModel.idAttribute = 'url_curso';
+            this.courseModel.set( {'url_curso': course}, {'silent':true} );
+
+            this.courseSurveyView = new app.CourseSurveyView({ model: this.courseModel, parameters: parameters });
+
+            this.courseModel.fetch();
+        }
+    },
 
         /**
         * Init Main Blog

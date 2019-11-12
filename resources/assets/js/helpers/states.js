@@ -152,7 +152,8 @@
                 5: 'mdi mdi-language-html5',
                 6:'mdi mdi-file-image',
                 7:'mdi mdi-file-image',
-                8: 'mdi mdi-link-variant'
+                8: 'mdi mdi-link-variant',
+                9: 'mdi mdi-format-list-checks'
             },
 
             docAttached: {
@@ -363,7 +364,7 @@
                 advertisement: 2
             },
 
-            confirmMessage: "Estás seguro que quieres eliminar {filename}?"
+            confirmMessage: "Estás seguro de que quieres eliminar {filename}?"
         };
 
     }).call(this);

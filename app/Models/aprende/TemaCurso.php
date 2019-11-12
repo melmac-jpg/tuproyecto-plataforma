@@ -37,7 +37,7 @@ class TemaCurso extends Model {
 		$query = TemaCurso::query();
 		$query->select('adjunto_tema.url_adjunto','tema_curso.codigo_tema_curso','tema_curso.codigo_curso','tema_curso.nombre_tema_curso',
 			'tema_curso.objetivo_tema_curso','tema_curso.url_tema_curso','adjunto_tema.codigo_adjunto','adjunto.direccion_adjunto', 'adjunto_tema.url_adjunto', 'adjunto.codigo_tipo_adjunto',
-			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado',
+			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado', 'contenido_curso.*',
 			// state_review
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
 				DB::raw('false AS state_review') )

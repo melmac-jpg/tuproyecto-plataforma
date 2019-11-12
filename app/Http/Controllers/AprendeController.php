@@ -159,7 +159,7 @@ class AprendeController extends Controller {
 	}
 
 	public function showContentCourse($type, $category, $course)
-	{
+	{  
 		$dataCourse = Curso::getCourseUrl($course, $category);
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);
@@ -186,5 +186,11 @@ class AprendeController extends Controller {
 			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
 		}
 		return view('core/learn/main');
+    }
+    
+    public function showCourseThemeSurvey($type,$category,$course, $survey)
+	{
+           
+		return view('core/survey/main');
 	}
 }

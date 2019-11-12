@@ -119,6 +119,10 @@ class Encuesta extends Model {
     }
 
 	public static function getSurveyUrl($url) {
+
+        
+        Log::debug(['getSurveyURl'=>$url]);
+        
 		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
 			->whereRaw("trim(lower(url_encuesta)) != ''")
 			->whereNotNull('url_encuesta')

@@ -1,6 +1,6 @@
 /**
 * Class CourseClassView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrollador : @xindykatalina, @refo44
 * @link http://TuProyecto.com
 */
 
@@ -179,13 +179,25 @@ app || (app = {});
         */
         changeVideo: function (lecture, model) {
 
+            console.log('lecture',lecture);
+            console.log('model', this.model);
+            
             var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
 
+            console.log('srcVideo',srcVideo);
+
             var attributes = {
-                src: window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
-                codigo_tipo_adjunto: lecture.codigo_tipo_adjunto
+                src:  window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
+                codigo_tipo_adjunto: typeof lecture !== 'undefined' ? lecture.codigo_tipo_adjunto : null
             };
 
+
+            if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == 9 ){
+                attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
+            }
+           
+            console.log('attributes',attributes);
+            
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 
@@ -193,9 +205,10 @@ app || (app = {});
 
             // reference to video player
             this.$playerVideo = this.$('#player-video-lecture');
+            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ]; 
 
             // video player object
-            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) ){
+           if( _.contains( typeAttachedVideo  ,  attributes['codigo_tipo_adjunto'] ) ){
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),

@@ -44,7 +44,7 @@ app || (app = {});
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
-
+            console.log('surveyparam',this.parameters);
             // Init Attributes
             this.$contentQuestions = null;
             this.surveyQuestions = new app.surveyQuestionsList();
@@ -88,7 +88,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
-
+            console.log('surveyAttr',attributes)
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -153,8 +153,8 @@ app || (app = {});
 
         renderProgress: function () {
             // console.log('model', this.model); // DEBUG
-            //console.log('surveyQuestions', this.surveyQuestions); // DEBUG
-            //console.log('params', this.parameters); // DEBUG
+            // console.log('surveyQuestions', this.surveyQuestions); // DEBUG
+            // console.log('params', this.parameters); // DEBUG
 
             switch (this.model.get('tipo_paginacion_encuesta')) {
                 case 1:
@@ -178,10 +178,10 @@ app || (app = {});
             }
 
             // DEBUG
-            /*console.log('full collection', this.model.get('total_preguntas_padre') );
-            console.log('total records', this.surveyQuestions.state.totalRecords);
-            console.log('total pages',this.surveyQuestions.state.totalPages);
-            console.log('last page', this.surveyQuestions.state.lastPage );*/
+            // console.log('full collection', this.model.get('total_preguntas_padre') );
+            // console.log('total records', this.surveyQuestions.state.totalRecords);
+            // console.log('total pages',this.surveyQuestions.state.totalPages);
+            // console.log('last page', this.surveyQuestions.state.lastPage );
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -208,7 +208,6 @@ app || (app = {});
          * response of the server
          */
         responseServer: function ( target, resp, opts ) {
-
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
@@ -681,7 +680,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-
+                console.log(resp);
                     if( !resp.success )
                         return;
 
@@ -696,9 +695,11 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-
+                    console.log('next',_this.surveyQuestions.hasNextPage());
+                    
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
+
                         if( resp.message && resp.redirect === false ) {
                             _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
