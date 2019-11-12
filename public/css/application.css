@@ -9262,19 +9262,24 @@ select {
     .reveal-modal {
       top: 6.25rem; } }
   /* line 185, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  .reveal-modal.cenisoft {
+    padding: 20px 0px 20px 0px;
+    box-shadow: none;
+    border-radius: 40px; }
+  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.tiny, .buttons-sub-nav > li button.reveal-modal.tiny, .buttons-sub-nav > li .reveal-modal.button.tiny, .buttons-sub-nav > dd button.reveal-modal.tiny, .buttons-sub-nav > dd .reveal-modal.button.tiny, .views-sub-nav > li button.reveal-modal.tiny, .views-sub-nav > li .reveal-modal.button.tiny, .views-sub-nav > dd button.reveal-modal.tiny, .views-sub-nav > dd .reveal-modal.button.tiny, .views-filter-nav > li button.reveal-modal.tiny, .views-filter-nav > li .reveal-modal.button.tiny, .views-filter-nav > dd button.reveal-modal.tiny, .views-filter-nav > dd .reveal-modal.button.tiny, .anchors-sub-nav > li button.reveal-modal.tiny, .anchors-sub-nav > li .reveal-modal.button.tiny, .anchors-sub-nav > dd button.reveal-modal.tiny, .anchors-sub-nav > dd .reveal-modal.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -9282,7 +9287,7 @@ select {
       right: 0;
       width: 30%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.small, .buttons-sub-nav > li button.reveal-modal.small, .buttons-sub-nav > li .reveal-modal.button.small, .buttons-sub-nav > dd button.reveal-modal.small, .buttons-sub-nav > dd .reveal-modal.button.small, .views-sub-nav > li button.reveal-modal.small, .views-sub-nav > li .reveal-modal.button.small, .views-sub-nav > dd button.reveal-modal.small, .views-sub-nav > dd .reveal-modal.button.small, .views-filter-nav > li button.reveal-modal.small, .views-filter-nav > li .reveal-modal.button.small, .views-filter-nav > dd button.reveal-modal.small, .views-filter-nav > dd .reveal-modal.button.small, .anchors-sub-nav > li button.reveal-modal.small, .anchors-sub-nav > li .reveal-modal.button.small, .anchors-sub-nav > dd button.reveal-modal.small, .anchors-sub-nav > dd .reveal-modal.button.small, .note-modal-content .reveal-modal.note-btn {
       left: 0;
       margin: 0 auto;
@@ -9290,7 +9295,7 @@ select {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.medium, .buttons-sub-nav > li button.reveal-modal.medium, .buttons-sub-nav > li .reveal-modal.button.medium, .buttons-sub-nav > dd button.reveal-modal.medium, .buttons-sub-nav > dd .reveal-modal.button.medium, .views-sub-nav > li button.reveal-modal.medium, .views-sub-nav > li .reveal-modal.button.medium, .views-sub-nav > dd button.reveal-modal.medium, .views-sub-nav > dd .reveal-modal.button.medium, .views-filter-nav > li button.reveal-modal.medium, .views-filter-nav > li .reveal-modal.button.medium, .views-filter-nav > dd button.reveal-modal.medium, .views-filter-nav > dd .reveal-modal.button.medium, .anchors-sub-nav > li button.reveal-modal.medium, .anchors-sub-nav > li .reveal-modal.button.medium, .anchors-sub-nav > dd button.reveal-modal.medium, .anchors-sub-nav > dd .reveal-modal.button.medium {
       left: 0;
       margin: 0 auto;
@@ -9298,7 +9303,7 @@ select {
       right: 0;
       width: 60%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.large, .buttons-sub-nav > li button.reveal-modal.large, .buttons-sub-nav > li .reveal-modal.button.large, .buttons-sub-nav > dd button.reveal-modal.large, .buttons-sub-nav > dd .reveal-modal.button.large, .views-sub-nav > li button.reveal-modal.large, .views-sub-nav > li .reveal-modal.button.large, .views-sub-nav > dd button.reveal-modal.large, .views-sub-nav > dd .reveal-modal.button.large, .views-filter-nav > li button.reveal-modal.large, .views-filter-nav > li .reveal-modal.button.large, .views-filter-nav > dd button.reveal-modal.large, .views-filter-nav > dd .reveal-modal.button.large, .anchors-sub-nav > li button.reveal-modal.large, .anchors-sub-nav > li .reveal-modal.button.large, .anchors-sub-nav > dd button.reveal-modal.large, .anchors-sub-nav > dd .reveal-modal.button.large {
       left: 0;
       margin: 0 auto;
@@ -9306,14 +9311,14 @@ select {
       right: 0;
       width: 70%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 95%; } }
-  /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.full {
     height: 100vh;
     height: 100%;
@@ -9323,17 +9328,17 @@ select {
     min-height: 100vh;
     top: 0; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+      /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
       .reveal-modal.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100%; } }
-  /* line 205, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 206, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.toback {
     z-index: 1003; }
-  /* line 209, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 210, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal .close-reveal-modal, .reveal-modal .note-modal-content .close, .note-modal-content .reveal-modal .close {
     color: #AAAAAA;
     cursor: pointer;
@@ -9828,8 +9833,56 @@ table {
     float: none;
     display: block;
     top: auto; }
+  /* line 82, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft, .cenisoft.tabs-navigation, .cenisoft.tabs-sub-nav, .cenisoft.tabs-sub-nav-alt, .cenisoft.tabs-sidemenu, .cenisoft.tabs-choice {
+    box-shadow: 0px 9px 20px 0px rgba(0, 0, 0, 0.4); }
+    /* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs.cenisoft .tab-title, .cenisoft.tabs-navigation .tab-title, .cenisoft.tabs-sub-nav .tab-title, .cenisoft.tabs-sub-nav-alt .tab-title, .cenisoft.tabs-sidemenu .tab-title, .cenisoft.tabs-choice .tab-title {
+      float: left;
+      list-style: none;
+      margin-bottom: 0 !important;
+      position: relative; }
+      /* line 90, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title > a, .cenisoft.tabs-navigation .tab-title > a, .cenisoft.tabs-sub-nav .tab-title > a, .cenisoft.tabs-sub-nav-alt .tab-title > a, .cenisoft.tabs-sidemenu .tab-title > a, .cenisoft.tabs-choice .tab-title > a, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title > a, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title > a, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title > a {
+        font-size: 1.8rem;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        letter-spacing: -1.7px; }
+        /* line 97, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+        .tabs.cenisoft .tab-title > a:hover, .cenisoft.tabs-navigation .tab-title > a:hover, .cenisoft.tabs-sub-nav .tab-title > a:hover, .cenisoft.tabs-sub-nav-alt .tab-title > a:hover, .cenisoft.tabs-sidemenu .tab-title > a:hover, .cenisoft.tabs-choice .tab-title > a:hover, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a:hover, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title > a:hover, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title > a:hover, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title > a:hover, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title > a:hover, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title > a:hover, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title > a:hover {
+          background-color: transparent; }
+      /* line 102, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title.active > a {
+        line-height: 1.36; }
+  /* line 109, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-choice .tab-title > a {
+    background: #E2231A; }
+  /* line 115, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_1 .tabs-content > .content a.button, .cenisoft_service_1.tabs-navigation .tabs-content > .content a.button, .cenisoft_service_1.tabs-sub-nav .tabs-content > .content a.button, .cenisoft_service_1.tabs-sub-nav-alt .tabs-content > .content a.button, .cenisoft_service_1.tabs-sidemenu .tabs-content > .content a.button, .cenisoft_service_1.tabs-choice .tabs-content > .content a.button {
+    border-radius: 10px;
+    padding: 3px 15px 5px 15px;
+    margin: 15px 0 25px 0;
+    text-transform: lowercase;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -1.3px;
+    background: #E2231A; }
+  /* line 130, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-choice .tab-title > a {
+    background: #0082CA; }
+  /* line 136, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_2 .tabs-content > .content a.button, .cenisoft_service_2.tabs-navigation .tabs-content > .content a.button, .cenisoft_service_2.tabs-sub-nav .tabs-content > .content a.button, .cenisoft_service_2.tabs-sub-nav-alt .tabs-content > .content a.button, .cenisoft_service_2.tabs-sidemenu .tabs-content > .content a.button, .cenisoft_service_2.tabs-choice .tabs-content > .content a.button {
+    border-radius: 10px;
+    padding: 3px 15px 5px 15px;
+    margin: 15px 0 25px 0;
+    text-transform: lowercase;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -1.3px;
+    background: #0082CA; }
 
-/* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 151, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .tabs-content {
   margin-bottom: 1.5rem;
   width: 100%; }
@@ -9840,28 +9893,28 @@ table {
   /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
   .tabs-content:after {
     clear: both; }
-  /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 156, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content > .content {
     display: none;
     float: left;
     padding: 0 0;
     width: 100%; }
-    /* line 95, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 162, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.active {
       display: block;
       float: none; }
-    /* line 99, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 166, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.contained {
       padding: 0; }
-  /* line 104, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 171, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     display: block; }
-    /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 174, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content.vertical > .content {
       padding: 0 0; }
 
 @media only screen and (min-width: 61.3125em) {
-  /* line 115, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 182, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs.vertical, .vertical.tabs-navigation, .vertical.tabs-sub-nav, .vertical.tabs-sub-nav-alt, .vertical.tabs-sidemenu, .vertical.tabs-choice {
     float: left;
     margin: 0;
@@ -9869,14 +9922,14 @@ table {
     max-width: 20%;
     width: 20%; }
 
-  /* line 125, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     float: left;
     margin-left: -1px;
     max-width: 80%;
     padding-left: 1rem;
     width: 80%; } }
-/* line 136, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 203, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .no-js .tabs-content > .content {
   display: block;
   float: none; }
