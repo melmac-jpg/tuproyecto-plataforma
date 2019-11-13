@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Martes, 12 de noviembre de 2019</h5>
-                            <p class="talk-time">2:00 pm a 03:30 pm</p>
+                            <h5>Martes, 19 de noviembre de 2019</h5>
+                            <p class="talk-time">8:30 am a 10:00 am</p>
                             <p class="talk-place">Av.1°de Mayo, trans 73D-38c 91sur</p>
                         </li>
                     </ul>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 20 de noviembre de 2019</h5>
+                            <h5>Miércoles, 20 de noviembre de 2019</h5>
                             <p class="talk-time">2:00 pm a 03:30 pm</p>
                             <p class="talk-place">Calle 68 N° 6 - 27</p>
                         </li>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 21 de noviembre de 2019</h5>
+                            <h5>Jueves, 21 de noviembre de 2019</h5>
                             <p class="talk-time">8:30 am a 10:00 am</p>
                             <p class="talk-place">Calle 14 N° 6 - 76</p>
                         </li>
@@ -52,12 +52,24 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 22 de noviembre de 2019</h5>
+                            <h5>Viernes, 22 de noviembre de 2019</h5>
                             <p class="talk-time">2:00 pm a 03:30 pm</p>
                             <p class="talk-place">Calle 146B N° 91 - 60</p>
                         </li>
                     </ul>
                 </li>
+				<li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>Lunes, 25 de noviembre de 2019</h5>
+							<p class="talk-time">8:30 am a 10:00 am</p>
+							<p class="talk-place">Calle 14 N° 6 - 76</p>
+						</li>
+					</ul>
+				</li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
