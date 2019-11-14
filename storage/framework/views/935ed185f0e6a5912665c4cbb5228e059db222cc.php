@@ -380,7 +380,7 @@
 							<div class="content-datail-course">
 								<div class="wrapper-themes-course">
 									
-									<h6 class="dark-text">Temasss del curso</h6><br>
+									<h6 class="dark-text">Temas del curso</h6><br>
 									<ul class="themes-course themes-course-detail no-bullet ordering">
 										<!-- Render course themes list -->
 									</ul>
@@ -564,7 +564,7 @@
 
 	
 	<script type="text/template" id="course-course-theme-lecture-tpl">
-		<div id="lecture-course" class="fx-main-content full-width">
+		<div id="" class="fx-main-content full-width">
 
 			<div class="course-lecture-main fx-col-content">
 				<div class="top-lecture-player">

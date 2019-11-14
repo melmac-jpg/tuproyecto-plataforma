@@ -34087,7 +34087,7 @@ app || (app = {});
             if( this.parameters.dataFilter.limit ) {
 	        	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
 					pageSize: this.parameters.dataFilter.limit
-				}));
+				}));2
             }else {
             	$( window ).on("scroll", this.onLoadMore);
             	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
@@ -35217,6 +35217,7 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .prev-video': 'onPrevVideo',
             'click .next-video': 'onNextVideo'
@@ -35271,8 +35272,8 @@ app || (app = {});
             if( _.isObject(this.parameters) && this.parameters.type !== undefined ){
                 attributes.type = this.parameters.type;
             }
-
-            this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar(attributes));
+            this.$el.append( this.template(attributes) );
 
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');

@@ -382,7 +382,7 @@
 								<div class="wrapper-themes-course">
 									{{--<button class="button sky-blue radius xmedium" href="#"><i class="mdi mdi-school"></i>&nbsp;Tomar evaluación de este curso</button>
 									<br><br>--}}
-									<h6 class="dark-text">Temasss del curso</h6><br>
+									<h6 class="dark-text">Temas del curso</h6><br>
 									<ul class="themes-course themes-course-detail no-bullet ordering">
 										<!-- Render course themes list -->
 									</ul>

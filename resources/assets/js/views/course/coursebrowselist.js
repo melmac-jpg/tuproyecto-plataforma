@@ -62,7 +62,7 @@ app || (app = {});
             if( this.parameters.dataFilter.limit ) {
 	        	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
 					pageSize: this.parameters.dataFilter.limit
-				}));
+				}));2
             }else {
             	$( window ).on("scroll", this.onLoadMore);
             	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
