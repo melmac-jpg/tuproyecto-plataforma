@@ -65,9 +65,8 @@ class MentorController extends Controller
             if(!$user instanceof Usuario) {
                 abort(404);
             }
-
+            
             if ($user->isValidMentor($data)) {
-
                 DB::beginTransaction();
                 try {
 
@@ -81,10 +80,10 @@ class MentorController extends Controller
                         abort(404);
                     }
 
-                    $person->codigo_especialidad = $request->input("codigo_especialidad_destaca");
+                    $person->codigo_especialidad = $request->input("codigo_especialidad_destacada");
                     $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
                     $person->save();
-
+             
                     // Stage Mentoring
                     $items = EtapaProyecto::getStages();
 
@@ -195,8 +194,10 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        
         if($request->ajax()) {
             $data = $request->all();
+            
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -210,28 +211,34 @@ class MentorController extends Controller
             if(!$person instanceof Persona) {
                 App::abort(404);
             }
+
             // Validate users update mentor
             if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
-                $data = $request->all();
-
+                
                 DB::beginTransaction();
                 try{
                     $person->fill($data);
-                    if($request->has('codigo_especialidad_destaca')){
-                        $person->codigo_especialidad = $request->input("codigo_especialidad_destaca");
+                    if($request->has('codigo_especialidad')){
+                        $data['codigo_especialidad_destacada'] = $request->input("codigo_especialidad");
+                    }else{
+                        $data['codigo_especialidad_destacada'] = $person->codigo_especialidad;
                     }
-
+                  
                     if($request->has('forma_ayuda_mentoria')){
                         $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
+                    }else{
+                        $data['forma_ayuda_mentoria'] =  $person->forma_ayuda_mentoria; 
                     }
 
                     $user->fill($data);
+                    // Prepare response
+					$person->save();
+                    $user->save();
 
                     // Stage Mentoring
                     $items = EtapaProyecto::getStages();
-
-                    $user->estapamentoria()->detach();
-
+                    
+                    if($request->has('changed_level_attributes') &&  $request->input("changed_level_attributes") )
                     foreach ($items as $item) {
                         if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
                             //Stage mentoring for user
@@ -243,31 +250,45 @@ class MentorController extends Controller
                                 $stageMentoring->codigo_estado = Estado::getState('active');
                                 $stageMentoring->save();
                             }
+                        }else{
+                            $user->estapamentoria()->detach($item->codigo_etapa_proyecto);
                         }
                     }
 
-
+                    
 					// Get user institution
 					$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-					// Terms and sales policies
-					$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+                        // Terms and sales policies
+                        $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+                        if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) && $data['aceptacion_terminos']) {
+                            $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)
+                                ->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+                            
+                            
+                            if(!$acceptanceTerms instanceof AceptacionTerminos) {
+                                if ($user->isValidMentor($data)) {   
+                                    $acceptanceTerms = new AceptacionTerminos();
+                                    $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+                                    $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+                                    $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                                    $acceptanceTerms->codigo_estado = Estado::getState('active');   
+                                    $acceptanceTerms->save();
+                                } else {
+                                    DB::rollback();
+                                    $errmsg = $user->errors;
+                                    Log::error(sprintf('%s:%s', 'MentorController::update', $errmsg));
+                                    return response()->json(['success' => false, 'errors' => $errmsg]);
+                                }				
+                            }
 
-					if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) && $data['aceptacion_terminos']) {
-						$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)
-							->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
-						if(!$acceptanceTerms instanceof AceptacionTerminos) {
-							$acceptanceTerms = new AceptacionTerminos();
-							$acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-							$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-                            $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-                            $acceptanceTerms->codigo_estado = Estado::getState('active');   
-                            $acceptanceTerms->save();				
+                            $user->sync_algolia = 1;    
                         }
-
-                        $user->sync_algolia = 1;    
-                    }
                     
+                    
+                    
+                   
+
                     // Prepare response
 					$person->save();
                     $user->save();
@@ -279,7 +300,7 @@ class MentorController extends Controller
                     $user->syncIndex();
                     
                     return response()->json($response);
-                }catch(\Exception $e){
+                } catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);

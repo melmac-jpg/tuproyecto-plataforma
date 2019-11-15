@@ -80,7 +80,7 @@
 							<div class="small-6 columns input-field">
 								<h4 class="thin-header sky-blue-text">Especialidad Destacada</h4>
 								<div id="mentor-specialities-container" class="input-field">
-									<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="choice-filter-specialities" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
+									<select name="codigo_especialidad_destacada" id="codigo_especialidad_destacada" class="choice-filter-specialities" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
 										<option value="" selected disabled>Seleccione una especialidad</option>
 										<?php $__currentLoopData = App\Especialidad::getSpecialties( App\Especialidad::getSpecialty('other') ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 											<option value="<?php echo e($key); ?>" <%- codigo_especialidad == '<?php echo e($key); ?>' ? 'selected': ''%> ><?php echo e($value); ?></option>
@@ -91,12 +91,12 @@
 							<div class="small-6 columns">
 								<div class="input-field">
 									<h4 class="thin-header sky-blue-text">Nivel de desarrollo</h4>
-									<p class="clean-bottom gray-dark-text">¿En qué nivel de desarrollo te gustaría apoyar más?</p>
+									<p class="clean-bottom gray-dark-text"> ¿En qué nivel de desarrollo te gustaría apoyar más? </p>
 								</div>
 								<ul class="no-bullet list-separator">
 									<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 										<li>
-											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-group" name="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" id="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" value="<?php echo e($value->codigo_etapa_proyecto); ?>"  <%- (_.contains(stage_mentoring, <?php echo e($value->codigo_etapa_proyecto); ?>) ? 'checked' : '')%> >
+											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-group" name="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" class="etapa_proyecto" id="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" value="<?php echo e($value->codigo_etapa_proyecto); ?>"  <%- (_.contains(stage_mentoring, <?php echo e($value->codigo_etapa_proyecto); ?>) ? 'checked' : '')%> >
 											<label for="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>">
 												<?php echo e($value->nombre_etapa_proyecto); ?>
 
@@ -119,7 +119,10 @@
 								</section>
 							</div>
 						</div>
-
+                        <?php
+                            $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
+                        ?>  
+                        <?php if($terms): ?>
 						<div class="row">
 							<div class="small-12 columns save-section">
 								<div id="terms-content" class="terms-content text-center">
@@ -133,7 +136,7 @@
 								</div>
 							</div>
 						</div>
-
+                        <?php endif; ?>
 						<div class="row">
 							<div class="small-12 tablet-4 medium-2 tablet-centered columns save-section">
 								<?php echo Form::submit('Ser Mentor', ['class' => 'button small sky-blue expand btn-shadow radius']); ?>

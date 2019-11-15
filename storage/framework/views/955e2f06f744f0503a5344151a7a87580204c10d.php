@@ -60,7 +60,7 @@
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<div id="mentor-specialities-container">
-						<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="browser-default choice-select choice-filter-specialities" required placeholder="Seleccione una especialidad">
+						<select name="codigo_especialidad_destacada" id="codigo_especialidad_destacada" class="browser-default choice-select choice-filter-specialities" required placeholder="Seleccione una especialidad">
 							<option></option>
 							<?php $__currentLoopData = App\Especialidad::getSpecialties(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e($key); ?>" <%- codigo_especialidad == '<?php echo e($key); ?>' ? 'selected': ''%> ><?php echo e($value); ?>
@@ -85,8 +85,13 @@
 	</script>
 
 	<script type="text/template" id="edit-mentor-terms-form-tpl">
+    <?php
+        $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
+    ?>   
+    <?php if($terms): ?>
 		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-terms') ); ?>
 
+       
 			<div class="row">
 				<div class="small-12 columns save-section">
 					<div id="terms-content" class="terms-content text-center">
@@ -100,9 +105,9 @@
 					</div>
 				</div>
 			</div>
-
 		<?php echo Form::close(); ?>
 
+    <?php endif; ?>
 	</script>
 
 	<script type="text/template" id="edit-mentor-level-development-form-tpl">
@@ -118,7 +123,7 @@
 					<ul class="no-bullet list-separator">
 						<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 							<li>
-								<input type="checkbox" name="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" id="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" value="<?php echo e($value->codigo_etapa_proyecto); ?>" class="filled-in" <%- (_.contains(stage_mentoring, <?php echo e($value->codigo_etapa_proyecto); ?>) ? 'checked' : '')%> >
+								<input type="checkbox" name="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" id="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" value="<?php echo e($value->codigo_etapa_proyecto); ?>" class="filled-in etapa_proyecto" <%- (_.contains(stage_mentoring, <?php echo e($value->codigo_etapa_proyecto); ?>) ? 'checked' : '')%> >
 								<label for="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>">
 									<?php echo e($value->nombre_etapa_proyecto); ?>
 

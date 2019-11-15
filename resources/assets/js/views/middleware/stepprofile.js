@@ -256,8 +256,7 @@ app || (app = {});
         onChangeTypeID: function (e) {
             e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
-            this.validateInputIdentity( typeIdenti<<
-                aty );
+            this.validateInputIdentity( typeIdentity );
         },
 
         validateInputIdentity: function (data) {
