@@ -23,10 +23,8 @@
 										<span class="confirm-circle circle-reflex-bottom">
 											<i class="mdi mdi-account-key"></i>
 										</span>
-									</div>
-
-									<p class="text-center lighter-text gray-base-text">Para ser parte de <span class="sky-blue-text bold-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}</span>, debes completar un registro y recibir confirmación.</p>
-
+									</div>									
+									{!! transtp('register.invitation', ['institution' => ucwords( App\RegistroSesion::getInstitutionName() )]) !!}
 									{!! $institution->contenido_registro_institucion !!}
 								</div>
 							</div>
