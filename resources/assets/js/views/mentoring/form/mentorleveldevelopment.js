@@ -16,7 +16,8 @@ app || (app = {});
         className: 'edit-form',
         template: _.template( ($('#edit-mentor-level-development-form-tpl').html() || '') ),  
         events: {
-            'submit #form-edit-mentor-level-development': 'onEditForm'
+            'submit #form-edit-mentor-level-development': 'onEditForm',
+            'change .etapa_proyecto':'onChangeField'
         },
         parameters: {
             'dropdown': false
@@ -29,7 +30,7 @@ app || (app = {});
 
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
-
+            this.parameters['changedLevelAttributes'] = false;
             // Init Attributes
 
             // Events Listener
@@ -52,9 +53,8 @@ app || (app = {});
 
         onEditForm: function (e) {
             e.preventDefault();
-
             var data = window.Misc.formToJson( e.target );
-
+            data['changed_level_attributes'] = this.parameters.changedLevelAttributes || false;   
             this.model.save(data, {patch:true, wait:true});
         },
 
@@ -64,7 +64,19 @@ app || (app = {});
         loadSpinner: function ( target, xhr, opts ) {
             window.Misc.setSpinner( this.$el ); 
         },
+        
+        /**
+        * change  fields
+        */
+       onChangeField: function(e) {
+            e.preventDefault();        
+            var attributes = this.model.toJSON();
+            if( e.target.type === 'checkbox' ){
+                this.parameters['changedLevelAttributes'] = true;
+                }
 
+            return;
+        },
         /**
         * response of the server
         */

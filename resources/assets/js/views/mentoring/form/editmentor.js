@@ -125,26 +125,33 @@ app || (app = {});
         onAcceptMentorTerms: function (e) {
             e.preventDefault();
             e.stopPropagation();
-            checked = e.target.value;
+            checked = e.target.checked;
             data = this.model.toJSON();
-
+         
             if(checked)
             {
-
+                console.log('model',data);        
                 data['aceptacion_terminos'] = true;
-
+                data['codigo_especialidad_destacada'] = this.model.get('codigo_especialidad');
+                _this = this;
                 this.model.save(data,
                     {
                         patch:true,
                         wait:true,
                         success: function(model, response){
-                            console.log('success');
+                            if(response.success){
+                                _this.$('#mentor-terms-container').html('');
+                            }else{
+                                console.log('error en aceptacion de terminos');
+                                _this.$('#aceptacion_terminos').prop('checked', false);
+                                checked = false;
+                            }
                         },
                         error: function(){
-                            console.log('error');
-                        }} );
-
-                this.$('#mentor-terms-container').html('');
+                            console.log('error en aceptacion de terminos');
+                            _this.$('#aceptacion_terminos').prop('checked', false);
+                            checked = false;
+                        }});
             }
 
         },
@@ -264,7 +271,7 @@ app || (app = {});
                 toRenderView['default']();
             }
         },
-
+       
         /**
         * to render edit view
         * @param String nameForm
