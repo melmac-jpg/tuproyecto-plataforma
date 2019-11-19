@@ -33,7 +33,7 @@
             border-bottom: 0px !important;
             background: white;
             i {
-              color:#d80053;
+              color: $sky-blue;
             }
           }
         }
@@ -62,7 +62,7 @@
           border: none !important;
           .attached-list-theme {
             .active {
-              background: #d80053!important;
+              background: $sky-blue !important;
             }
           }
         }

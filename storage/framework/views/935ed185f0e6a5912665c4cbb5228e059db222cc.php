@@ -546,7 +546,7 @@
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-                    
+
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
@@ -572,7 +572,6 @@
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p><?php echo e(Lang::get('learn.unsubscribe.confirm')); ?></p>
 	</script>
-
 	
 	<script type="text/template" id="course-course-theme-lecture-tpl">
 		<div id="lecture-course" class="">
@@ -583,7 +582,6 @@
 				<p id="description-lecture-main">
 					
 				</p>
-
 				<div id="course-lecture-video" class="">
 					
 				</div>
@@ -612,7 +610,6 @@
 					</div>
 				</div>
 			</div>
-
 			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture large-3 columns right">
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
@@ -688,7 +685,7 @@
 	
 	<script type="text/template" id="course-lecture-video-tpl">
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] ) {  %>
-                
+
 			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
                         <iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
@@ -720,7 +717,6 @@
 					<param name="wmode" value="opaque">
 					<param name="bgcolor" value="#000000">
 					<param name="flashvars" value="" />
-
 					
 				</object>
 			</video>
@@ -778,7 +774,6 @@
 			</ul>
 		</div>
 	</script>
-
 
 <script type="text/template" id="discussion-post-class-tpl">
 <?php if(Auth::check()): ?>
