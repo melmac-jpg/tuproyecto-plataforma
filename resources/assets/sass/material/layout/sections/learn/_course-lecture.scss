@@ -5,6 +5,9 @@
 		// content main, where the player will be
 		.course-lecture-main {
       padding:6rem 4.3rem 4.3rem 4.3rem;
+      @media #{$mobile-only}, #{$small-only}{
+        padding: 4rem 1rem 3rem 1rem;
+      }
       >p#description-lecture-main{
         margin-bottom:2.3rem;
       }
@@ -17,7 +20,10 @@
       position:fixed;
       bottom:0;
       right:0;
-
+      @media #{$mobile-only}, #{$small-only},#{$medium-only},#{$tablet-only} {
+         position:relative;
+         padding:0;
+      }
       .tabs-sidemenu{
         border: none;
         .active{
@@ -51,22 +57,23 @@
 		}
 		// side themes of course lecture
 		#side-course-themes {
-			.attached-list-theme {
-				.active {
-					&:before {
-						@include css-triangle(
-							$triangle-size: rem-calc(8),
-							$triangle-color: $white,
-							$triangle-direction: left
-						);
-					}
-				}
-			}
+      dl{
+        dd.active{
+          border: none !important;
+          .attached-list-theme {
+            .active {
+              background: #d80053!important;
+            }
+          }
+        }
+      }
+
 		}
 		// side attachements of course lecture
 		#side-course-attachments {
 			#course-attachments-wrap {
 				background-color: $white;
+        border:none;
 				> li {
 					padding: rem-calc(15 15);
 
@@ -150,3 +157,6 @@
 		}
 	}
 }
+
+
+
