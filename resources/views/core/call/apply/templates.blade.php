@@ -97,8 +97,8 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p><%- resumen_convocatoria %></p>
-			<p>{{ transtp('programs.mterms') }}</p>
+			{{-- <p><%- resumen_convocatoria %></p> --}}
+			<p>{!! transtp('programs.mterms') !!}</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
