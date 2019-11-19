@@ -564,31 +564,20 @@
 
 	
 	<script type="text/template" id="course-course-theme-lecture-tpl">
-		<div id="" class="fx-main-content full-width">
+		<div id="lecture-course" class="">
+			<div class="course-lecture-main large-9 columns">
+				<h4 id="title-lecture-main">
+					
+				</h4>
+				<p id="description-lecture-main">
+					
+				</p>
 
-			<div class="course-lecture-main fx-col-content">
-				<div class="top-lecture-player">
-					<div class="row full-width">
-						<div class="small-6 columns">
-							<ul class="left inline-list-items controls-lecture">
-								<li>
-									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras" class="btn-control-lecture">
-										<i class="mdi mdi-chevron-double-left vcenter"></i>
-										Ir al contenido
-									</a>
-								</li>
-							</ul>
-						</div>
-						<div class="small-6 columns">
-
-						</div>
-					</div>
-				</div>
-				<div id="course-lecture-video" class="flex-player">
+				<div id="course-lecture-video" class="">
 					
 				</div>
 				<div class="bottom-lecture-player">
-					<div class="row full-width">
+					<div class="row">
 						<div class="mobile-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
@@ -613,22 +602,28 @@
 				</div>
 			</div>
 
-			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture fx-col-right">
+			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture large-3 columns right">
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
 				<ul class="tabs-sidemenu" data-tab>
-					<li class="tab-title active">
-						<a href="#side-course-themes"><i class="mdi mdi-format-list-bulleted mdi-30"></i></a>
+					<li class="tab-title large-1">
+						<a href="#" class="disabled"></a>
 					</li>
-					<li class="tab-title">
-						<a href="#side-course-attachments"><i class="mdi mdi-paperclip mdi-30"></i></a>
+					<li class="tab-title active large-2">
+						<a href="#side-course-themes" class="middle"><i class="mdi mdi-book-open-variant mdi-24px"></i></a>
 					</li>
-					<li class="tab-title">
-						<a href="#side-course-notes"><i class="mdi mdi-file-document mdi-30"></i></a>
+					<li class="tab-title large-2">
+						<a href="#side-course-attachments" class="middle"><i class="mdi mdi-link mdi-24px"></i></a>
 					</li>
-					<li class="tab-title">
-						<a href="#wrapper-lecture-discussion"><i class="mdi mdi-comment-multiple-outline mdi-30"></i></a>
+					<li class="tab-title large-2">
+						<a href="#wrapper-lecture-discussion" class="middle"><i class="mdi mdi-comment-multiple-outline mdi-24px"></i></a>
+					</li>
+					<li class="tab-title large-2">
+						<a href="#side-course-notes" class="middle"><i class="mdi mdi-pin mdi-24px"></i></a>
+					</li>
+					<li class="tab-title large-3">
+						<a href="#" class="disabled"></a>
 					</li>
 				</ul>
 				<div class="tabs-content">
@@ -682,12 +677,14 @@
 	
 	<script type="text/template" id="course-lecture-video-tpl">
 
+
+
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html']) {%>
-			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+				<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
-			<video id="player-video-lecture" class="" controls preload="auto" width="640" height="264">
+			<video id="player-video-lecture" class="" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
-				<object class="" width="640" height="264" type="application/x-shockwave-flash"
+				<object class="" type="application/x-shockwave-flash"
 					data="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>">
 					<param name="movie" value="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>" />
 					<param name="allowfullscreen" value="true" />
@@ -701,9 +698,9 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class=" mejs-vimeo-player" controls preload="auto" width="640" height="264">
+			<video id="player-video-lecture" class=" mejs-vimeo-player" controls preload="auto">
 				<source type="video/vimeo" src="<%- src %>" />
-				<object class="" width="640" height="264" type="application/x-shockwave-flash"
+				<object class="" type="application/x-shockwave-flash"
 					data="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>">
 					<param name="movie" value="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>" />
 					<param name="allowfullscreen" value="true" />
@@ -928,7 +925,7 @@
 
 <script type="text/template" id="course-attached-list-tpl">
 	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-attached-theme">
-		<%= nombre_adjunto %>
+		<%= nombre_adjunto %
 	</a>
 </script>
 

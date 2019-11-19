@@ -78,6 +78,8 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-lecture-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
             this.$wrapperUserNote = this.$('#side-course-notes');
+            this.$titleCourse = this.$('#title-lecture-main');
+            this.$descriptionCourse = this.$('#description-lecture-main');
         },
 
         /**
@@ -186,7 +188,8 @@ app || (app = {});
                 src: window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
                 codigo_tipo_adjunto: lecture.codigo_tipo_adjunto
             };
-
+            this.$titleCourse.html(model.attributes.nombre_tema_curso);
+            this.$descriptionCourse.html(model.attributes.objetivo_tema_curso);
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 

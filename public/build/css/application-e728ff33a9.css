@@ -59795,159 +59795,114 @@ ul.format-countdown > li {
         width: auto;
         height: 2.5rem; }
 
-/* line 5, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-#main-wrap #course-wrapper #course-content #lecture-course {
-  background: #444444;
-  top: 0px;
-  left: 0px;
-  width: 100%;
+/* line 6, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main {
+  padding: 6rem 4.3rem 4.3rem 4.3rem; }
+  /* line 8, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main > p#description-lecture-main {
+    margin-bottom: 2.3rem; }
+/* line 13, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture {
+  border-left: 1px solid #C9C9C9;
+  padding: 10rem 0 0 0;
   height: 100%;
-  min-height: 100%;
-  z-index: 100;
-  overflow: hidden; }
-  /* line 16, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main {
-    position: relative;
-    top: 0px;
-    left: 0px; }
-  /* line 23, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture {
-    position: relative;
-    width: 21.875rem; }
-    /* line 29, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tab-title > a i {
-      line-height: 1.6; }
-    /* line 35, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture.is-hide {
-      margin-right: -21.875rem !important; }
-    /* line 41, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .hide-fx-right-btn {
-      position: absolute;
-      width: 2.5rem;
-      top: 1.125rem;
-      left: auto;
-      right: 100%;
-      color: #FFFFFF;
-      background-color: transparent;
-      text-align: center;
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none; }
-      /* line 52, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .hide-fx-right-btn .side-nav-arrow {
-        position: relative;
-        vertical-align: middle;
-        top: 0px;
-        font-size: 1.875rem;
-        left: auto;
-        right: auto; }
-    /* line 62, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-content {
-      position: absolute;
-      width: 100%;
-      height: auto;
-      top: 3.1875rem;
-      left: 0px;
-      bottom: 0px;
-      overflow-y: auto;
-      margin-bottom: 0px; }
-  /* line 80, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-themes .attached-list-theme .active {
-    position: relative; }
-    /* line 83, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-themes .attached-list-theme .active:before {
-      border: inset 0.5rem;
-      content: "";
-      display: block;
-      height: 0;
-      width: 0;
-      border-color: transparent transparent transparent #FFFFFF;
-      border-left-style: solid;
-      position: absolute;
-      top: 14px;
-      left: 0px; }
-  /* line 100, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap {
-    background-color: #FFFFFF; }
-    /* line 103, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li {
-      padding: 0.9375rem 0.9375rem; }
-      /* line 106, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li .link-attached-theme {
-        font-size: 0.875rem;
-        font-weight: 500; }
-  /* line 120, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes form#form-note-course .wrap-field-comment {
-    border: none;
-    border-bottom: 1px solid #cfcfcf;
-    padding: 0.3125rem 0.3125rem 0.3125rem 0.625rem; }
-  /* line 127, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap {
-    background-color: #FFFFFF; }
-    /* line 130, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li {
-      position: relative;
-      padding: 0.9375rem 1.25rem; }
-      /* line 134, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post {
-        font-size: 0.875rem; }
-        /* line 138, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-        #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post > * {
-          font-size: inherit; }
-      /* line 145, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .content-close {
-        top: 2px;
-        right: 10px;
-        font-weight: 300; }
-      /* line 153, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-more, #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-less {
-        font-size: 0.875rem; }
-  /* line 163, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #wrapper-posts-discussion {
-    background-color: #FFFFFF;
-    padding: 0.3125rem 0.9375rem; }
-  /* line 168, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
-    position: absolute;
-    left: 0px;
-    background-color: #2E2E2E;
-    padding: 0 0.3125rem;
-    width: 100%;
-    height: 3.125rem; }
-    /* line 176, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player .controls-lecture, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player .controls-lecture {
-      line-height: 3.125rem;
-      height: 3.125rem; }
-  /* line 182, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player {
-    top: 0px; }
-  /* line 185, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
-    bottom: 0px; }
-  /* line 188, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #course-lecture-video {
-    position: absolute;
-    top: 3.125rem;
-    left: 0px;
-    bottom: 3.125rem;
-    width: 100%;
-    height: auto;
-    overflow: hidden; }
-  /* line 200, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture > li {
-    vertical-align: top;
-    height: 100%; }
-  /* line 205, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture {
-    color: #AAAAAA;
+  position: fixed;
+  bottom: 0;
+  right: 0; }
+  /* line 20, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu {
+    border: none; }
+    /* line 23, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .active > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .active > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .active > a {
+      border-radius: 6px 6px 0px 0px;
+      border: 1px solid #C9C9C9;
+      border-bottom: 0px !important;
+      background: white; }
+      /* line 28, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .active > a i {
+        color: #d80053; }
+    /* line 33, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title {
+      background: white; }
+      /* line 35, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a {
+        padding: 0.7rem;
+        border-bottom: 1px solid #C9C9C9; }
+        /* line 38, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+        #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a i {
+          line-height: 2; }
+      /* line 42, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a.disabled, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a.disabled, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a.disabled {
+        disabled: true;
+        cursor: default; }
+    /* line 46, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title:hover {
+      background: white; }
+/* line 55, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-themes .attached-list-theme .active:before {
+  border: inset 0.5rem;
+  content: "";
+  display: block;
+  height: 0;
+  width: 0;
+  border-color: transparent transparent transparent #FFFFFF;
+  border-left-style: solid; }
+/* line 67, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap {
+  background-color: #FFFFFF; }
+  /* line 69, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li {
+    padding: 0.9375rem 0.9375rem; }
+    /* line 72, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li .link-attached-theme {
+      font-size: 0.875rem;
+      font-weight: 500; }
+/* line 84, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-notes form#form-note-course .wrap-field-comment {
+  border: none;
+  border-bottom: 1px solid #cfcfcf;
+  padding: 0.3125rem 0.3125rem 0.3125rem 0.625rem; }
+/* line 90, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap {
+  background-color: #FFFFFF; }
+  /* line 94, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post {
     font-size: 0.875rem; }
-    /* line 211, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture > i {
-      font-size: 1.8em; }
-    /* line 215, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:hover, #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:focus {
-      color: #FFFFFF;
-      text-decoration: none; }
+    /* line 98, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post > * {
+      font-size: inherit; }
+  /* line 104, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-more, #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-less {
+    font-size: 0.875rem; }
+/* line 113, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #wrapper-posts-discussion {
+  background-color: #FFFFFF;
+  padding: 0.3125rem 0.9375rem; }
+/* line 118, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player .controls-lecture, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player .controls-lecture {
+  line-height: 3.125rem;
+  height: 3.125rem; }
+/* line 123, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player {
+  top: 0px; }
+/* line 126, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
+  bottom: 0px; }
+/* line 132, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .controls-lecture > li {
+  vertical-align: top;
+  height: 100%; }
+/* line 136, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture {
+  color: #AAAAAA;
+  font-size: 0.875rem; }
+  /* line 141, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture > i {
+    font-size: 1.8em; }
+  /* line 144, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:hover, #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:focus {
+    color: #FFFFFF;
+    text-decoration: none; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
 #main-wrap #blog-wrapper .article-published {
