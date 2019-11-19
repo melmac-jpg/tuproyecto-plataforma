@@ -343,7 +343,7 @@
 												<div class="program-phase-resources-content tabs-content">
 
 													<% _.each(fase.resources, function(resource, indexResource) { %>
-													
+
 														<div class="content <%- indexResource === 0 ? 'active' : ''%>" id="panel-<%-indexResource +1%>">
 															<ul class="inline-list-grid list-small-thumb-item">
 																<li class="has-image">

@@ -14,6 +14,7 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .prev-video': 'onPrevVideo',
             'click .next-video': 'onNextVideo'
@@ -68,8 +69,8 @@ app || (app = {});
             if( _.isObject(this.parameters) && this.parameters.type !== undefined ){
                 attributes.type = this.parameters.type;
             }
-
-            this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar(attributes));
+            this.$el.append( this.template(attributes) );
 
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');
@@ -77,6 +78,8 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-lecture-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
             this.$wrapperUserNote = this.$('#side-course-notes');
+            this.$titleCourse = this.$('#title-lecture-main');
+            this.$descriptionCourse = this.$('#description-lecture-main');
         },
 
         /**
@@ -192,15 +195,17 @@ app || (app = {});
             };
 
 
+
             if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == 9 ){
                 attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
             }
            
             console.log('attributes',attributes);
-            
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 
+            this.$titleCourse.html(model.attributes.nombre_tema_curso);
+            this.$descriptionCourse.html(model.attributes.objetivo_tema_curso);
             this.$lectureVideo.html( this.templatePlayer(attributes) );
 
             // reference to video player

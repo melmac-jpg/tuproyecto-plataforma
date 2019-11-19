@@ -1,106 +1,79 @@
 // Styles for course lecture
 //-------------------------
 %course-lecture {
-
 	#lecture-course {
-		background: $tuatara;
-		position: fixed;
-		top: 0px;
-		left: 0px;
-		width: 100%;
-		height: 100%;
-		min-height: 100%;
-		z-index: 100;
-		overflow: hidden;
-
 		// content main, where the player will be
 		.course-lecture-main {
-			position: relative;
-			top: 0px;
-			left: 0px;
+      padding:6rem 4.3rem 4.3rem 4.3rem;
+      @media #{$mobile-only}, #{$small-only}{
+        padding: 4rem 1rem 3rem 1rem;
+      }
+      >p#description-lecture-main{
+        margin-bottom:2.3rem;
+      }
 		}
-
 		// side menu of course lecture
 		.sidemenu-course-lecture {
-			position: relative;
-			width: rem-calc(350);
-
-			.tab-title {
-				> a {
-					i {
-						line-height: 1.6;
-					}
-				}
-			}
-
-			&.is-hide {
-				margin: {
-					right: rem-calc(-350) !important;
-				}
-			}
-
-			.hide-fx-right-btn {
-				position: absolute;
-				width: rem-calc(40);
-				top: rem-calc(18);
-				left: auto;
-				right: 100%;
-				color: $white;
-				background-color: transparent;
-				text-align: center;
-				@include box-shadow(none);
-
-				.side-nav-arrow {
-					position: relative;
-					vertical-align: middle;
-					top: 0px;
-					font-size: rem-calc(30);
-					left: auto;
-					right: auto;
-				}
-			}
-
-			.tabs-content {
-				position: absolute;
-				width: 100%;
-				height: auto;
-				top: rem-calc(51);
-				left: 0px;
-				bottom: 0px;
-				overflow-y: auto;
-				margin: {
-					bottom: 0px;
-				}
-			}
+      border-left:1px solid #C9C9C9;
+      padding:10rem 0 0 0;
+      height: 100%;
+      position:fixed;
+      bottom:0;
+      right:0;
+      @media #{$mobile-only}, #{$small-only},#{$medium-only},#{$tablet-only} {
+         position:relative;
+         padding:0;
+      }
+      .tabs-sidemenu{
+        border: none;
+        .active{
+          > a {
+            border-radius: 6px 6px 0px 0px;
+            border: 1px solid #C9C9C9;
+            border-bottom: 0px !important;
+            background: white;
+            i {
+              color:#d80053;
+            }
+          }
+        }
+        .tab-title {
+          background:white;
+          > a {
+            padding: 0.7rem;
+            border-bottom:1px solid #C9C9C9;
+            i {
+              line-height: 2;
+            }
+          }
+          > a.disabled{
+            disabled:true;cursor:default;
+          }
+        }
+        .tab-title:hover{
+          background: white;
+        }
+      }
 		}
-
 		// side themes of course lecture
 		#side-course-themes {
+      dl{
+        dd.active{
+          border: none !important;
+          .attached-list-theme {
+            .active {
+              background: #d80053!important;
+            }
+          }
+        }
+      }
 
-			.attached-list-theme {
-				.active {
-					position: relative;
-
-					&:before {
-						@include css-triangle(
-							$triangle-size: rem-calc(8),
-							$triangle-color: $white,
-							$triangle-direction: left
-						);
-						position: absolute;
-						top: 14px;
-						left: 0px;
-					}
-				}
-			}
 		}
-
 		// side attachements of course lecture
 		#side-course-attachments {
-
 			#course-attachments-wrap {
 				background-color: $white;
-
+        border:none;
 				> li {
 					padding: rem-calc(15 15);
 
@@ -113,10 +86,8 @@
 				}
 			}
 		}
-
 		// side notes of course lecture
 		#side-course-notes {
-
 			form#form-note-course {
 				.wrap-field-comment {
 					border: none;
@@ -124,14 +95,10 @@
 					padding: rem-calc(5 5 5 10);
 				}
 			}
-
 			#notes-posts-wrap {
 				background-color: $white;
 
 				> li {
-					position: relative;
-					padding: rem-calc(15 20);
-
 					.text-description-post {
 						font: {
 							size: rem-calc(14)
@@ -142,15 +109,6 @@
 							}
 						}
 					}
-
-					.content-close {
-						top: 2px;
-						right: 10px;
-						font: {
-							weight: 300;
-						}
-					}
-
 					.link-more, .link-less {
 						font: {
 							size: rem-calc(14);
@@ -159,27 +117,17 @@
 				}
 			}
 		}
-
 		// side discussions of course lecture
 		#wrapper-posts-discussion {
 			background-color: $white;
 			padding: rem-calc(5 15);
 		}
-
 		.top-lecture-player, .bottom-lecture-player {
-			position: absolute;
-			left: 0px;
-			background-color: $oil;
-			padding: rem-calc(0 5);
-			width: 100%;
-			height: rem-calc(50);
-
 			.controls-lecture {
 				line-height: rem-calc(50);
 				height: rem-calc(50);
 			}
 		}
-
 		.top-lecture-player {
 			top: 0px;
 		}
@@ -187,32 +135,20 @@
 			bottom: 0px;
 		}
 		#course-lecture-video {
-			position: absolute;
-			top: rem-calc(50);
-			left: 0px;
-			bottom: rem-calc(50);
-			width: 100%;
-			height: auto;
-			overflow: hidden;
 		}
-
 		.controls-lecture {
-
 			> li {
 				vertical-align: top;
 				height: 100%;
 			}
-
 			.btn-control-lecture {
 				color: $base;
 				font: {
 					size: rem-calc(14);
 				}
-
 				> i {
 					font-size: 1.8em;
 				}
-
 				&:hover, &:focus {
 					color: $white;
 					text-decoration: none;
@@ -221,3 +157,6 @@
 		}
 	}
 }
+
+
+

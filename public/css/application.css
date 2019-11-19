@@ -9262,19 +9262,24 @@ select {
     .reveal-modal {
       top: 6.25rem; } }
   /* line 185, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  .reveal-modal.cenisoft {
+    padding: 20px 0px 20px 0px;
+    box-shadow: none;
+    border-radius: 40px; }
+  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.tiny, .buttons-sub-nav > li button.reveal-modal.tiny, .buttons-sub-nav > li .reveal-modal.button.tiny, .buttons-sub-nav > dd button.reveal-modal.tiny, .buttons-sub-nav > dd .reveal-modal.button.tiny, .views-sub-nav > li button.reveal-modal.tiny, .views-sub-nav > li .reveal-modal.button.tiny, .views-sub-nav > dd button.reveal-modal.tiny, .views-sub-nav > dd .reveal-modal.button.tiny, .views-filter-nav > li button.reveal-modal.tiny, .views-filter-nav > li .reveal-modal.button.tiny, .views-filter-nav > dd button.reveal-modal.tiny, .views-filter-nav > dd .reveal-modal.button.tiny, .anchors-sub-nav > li button.reveal-modal.tiny, .anchors-sub-nav > li .reveal-modal.button.tiny, .anchors-sub-nav > dd button.reveal-modal.tiny, .anchors-sub-nav > dd .reveal-modal.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -9282,7 +9287,7 @@ select {
       right: 0;
       width: 30%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.small, .buttons-sub-nav > li button.reveal-modal.small, .buttons-sub-nav > li .reveal-modal.button.small, .buttons-sub-nav > dd button.reveal-modal.small, .buttons-sub-nav > dd .reveal-modal.button.small, .views-sub-nav > li button.reveal-modal.small, .views-sub-nav > li .reveal-modal.button.small, .views-sub-nav > dd button.reveal-modal.small, .views-sub-nav > dd .reveal-modal.button.small, .views-filter-nav > li button.reveal-modal.small, .views-filter-nav > li .reveal-modal.button.small, .views-filter-nav > dd button.reveal-modal.small, .views-filter-nav > dd .reveal-modal.button.small, .anchors-sub-nav > li button.reveal-modal.small, .anchors-sub-nav > li .reveal-modal.button.small, .anchors-sub-nav > dd button.reveal-modal.small, .anchors-sub-nav > dd .reveal-modal.button.small, .note-modal-content .reveal-modal.note-btn {
       left: 0;
       margin: 0 auto;
@@ -9290,7 +9295,7 @@ select {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.medium, .buttons-sub-nav > li button.reveal-modal.medium, .buttons-sub-nav > li .reveal-modal.button.medium, .buttons-sub-nav > dd button.reveal-modal.medium, .buttons-sub-nav > dd .reveal-modal.button.medium, .views-sub-nav > li button.reveal-modal.medium, .views-sub-nav > li .reveal-modal.button.medium, .views-sub-nav > dd button.reveal-modal.medium, .views-sub-nav > dd .reveal-modal.button.medium, .views-filter-nav > li button.reveal-modal.medium, .views-filter-nav > li .reveal-modal.button.medium, .views-filter-nav > dd button.reveal-modal.medium, .views-filter-nav > dd .reveal-modal.button.medium, .anchors-sub-nav > li button.reveal-modal.medium, .anchors-sub-nav > li .reveal-modal.button.medium, .anchors-sub-nav > dd button.reveal-modal.medium, .anchors-sub-nav > dd .reveal-modal.button.medium {
       left: 0;
       margin: 0 auto;
@@ -9298,7 +9303,7 @@ select {
       right: 0;
       width: 60%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.large, .buttons-sub-nav > li button.reveal-modal.large, .buttons-sub-nav > li .reveal-modal.button.large, .buttons-sub-nav > dd button.reveal-modal.large, .buttons-sub-nav > dd .reveal-modal.button.large, .views-sub-nav > li button.reveal-modal.large, .views-sub-nav > li .reveal-modal.button.large, .views-sub-nav > dd button.reveal-modal.large, .views-sub-nav > dd .reveal-modal.button.large, .views-filter-nav > li button.reveal-modal.large, .views-filter-nav > li .reveal-modal.button.large, .views-filter-nav > dd button.reveal-modal.large, .views-filter-nav > dd .reveal-modal.button.large, .anchors-sub-nav > li button.reveal-modal.large, .anchors-sub-nav > li .reveal-modal.button.large, .anchors-sub-nav > dd button.reveal-modal.large, .anchors-sub-nav > dd .reveal-modal.button.large {
       left: 0;
       margin: 0 auto;
@@ -9306,14 +9311,14 @@ select {
       right: 0;
       width: 70%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 95%; } }
-  /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.full {
     height: 100vh;
     height: 100%;
@@ -9323,17 +9328,17 @@ select {
     min-height: 100vh;
     top: 0; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+      /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
       .reveal-modal.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100%; } }
-  /* line 205, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 206, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.toback {
     z-index: 1003; }
-  /* line 209, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 210, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal .close-reveal-modal, .reveal-modal .note-modal-content .close, .note-modal-content .reveal-modal .close {
     color: #AAAAAA;
     cursor: pointer;
@@ -9828,8 +9833,59 @@ table {
     float: none;
     display: block;
     top: auto; }
+  /* line 82, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft, .cenisoft.tabs-navigation, .cenisoft.tabs-sub-nav, .cenisoft.tabs-sub-nav-alt, .cenisoft.tabs-sidemenu, .cenisoft.tabs-choice {
+    box-shadow: 0px 9px 20px 0px rgba(0, 0, 0, 0.4); }
+    /* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs.cenisoft .tab-title, .cenisoft.tabs-navigation .tab-title, .cenisoft.tabs-sub-nav .tab-title, .cenisoft.tabs-sub-nav-alt .tab-title, .cenisoft.tabs-sidemenu .tab-title, .cenisoft.tabs-choice .tab-title {
+      float: left;
+      list-style: none;
+      margin-bottom: 0 !important;
+      position: relative; }
+      /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title > a, .cenisoft.tabs-navigation .tab-title > a, .cenisoft.tabs-sub-nav .tab-title > a, .cenisoft.tabs-sub-nav-alt .tab-title > a, .cenisoft.tabs-sidemenu .tab-title > a, .cenisoft.tabs-choice .tab-title > a, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title > a, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title > a, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title > a {
+        font-size: 1.26rem;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        letter-spacing: -1.7px; }
+      /* line 97, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title.active > a {
+        line-height: 1.36; }
+        @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+          /* line 97, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+          .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title.active > a, .tabs.cenisoft .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft .tab-title.active > a, .cenisoft.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-navigation .tab-title.active > a, .cenisoft.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav .tab-title.active > a, .cenisoft.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sub-nav-alt .tab-title.active > a, .cenisoft.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-sidemenu .tab-title.active > a, .cenisoft.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft.tabs-choice .tab-title.active > a {
+            line-height: 1.5; } }
+  /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-choice .tab-title > a {
+    background: #E2231A; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_1 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_1 .tab-title > a, .cenisoft_service_1.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-navigation .tab-title > a, .cenisoft_service_1.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav .tab-title > a, .cenisoft_service_1.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_1.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-sidemenu .tab-title > a, .cenisoft_service_1.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_1.tabs-choice .tab-title > a {
+        width: 100vw; } }
+  /* line 117, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-choice .tab-title > a {
+    background: #0082CA; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 117, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_2 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_2 .tab-title > a, .cenisoft_service_2.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-navigation .tab-title > a, .cenisoft_service_2.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav .tab-title > a, .cenisoft_service_2.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_2.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-sidemenu .tab-title > a, .cenisoft_service_2.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_2.tabs-choice .tab-title > a {
+        width: 100vw; } }
+  /* line 127, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_3 .tab-title > a, .cenisoft_service_3.tabs-navigation .tab-title > a, .cenisoft_service_3.tabs-sub-nav .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_3.tabs-sidemenu .tab-title > a, .cenisoft_service_3.tabs-choice .tab-title > a, .tabs.cenisoft_service_3 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_3 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_3 .tab-title > a, .cenisoft_service_3.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-navigation .tab-title > a, .cenisoft_service_3.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sub-nav .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_3.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sidemenu .tab-title > a, .cenisoft_service_3.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-choice .tab-title > a {
+    background: #FDD835; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 127, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_3 .tab-title > a, .cenisoft_service_3.tabs-navigation .tab-title > a, .cenisoft_service_3.tabs-sub-nav .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_3.tabs-sidemenu .tab-title > a, .cenisoft_service_3.tabs-choice .tab-title > a, .tabs.cenisoft_service_3 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_3.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_3 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_3 .tab-title > a, .cenisoft_service_3.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-navigation .tab-title > a, .cenisoft_service_3.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sub-nav .tab-title > a, .cenisoft_service_3.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_3.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-sidemenu .tab-title > a, .cenisoft_service_3.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_3.tabs-choice .tab-title > a {
+        width: 100vw; } }
+  /* line 137, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_4 .tab-title > a, .cenisoft_service_4.tabs-navigation .tab-title > a, .cenisoft_service_4.tabs-sub-nav .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_4.tabs-sidemenu .tab-title > a, .cenisoft_service_4.tabs-choice .tab-title > a, .tabs.cenisoft_service_4 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_4 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_4 .tab-title > a, .cenisoft_service_4.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-navigation .tab-title > a, .cenisoft_service_4.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sub-nav .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_4.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sidemenu .tab-title > a, .cenisoft_service_4.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-choice .tab-title > a {
+    background: #00953A; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 137, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_4 .tab-title > a, .cenisoft_service_4.tabs-navigation .tab-title > a, .cenisoft_service_4.tabs-sub-nav .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_4.tabs-sidemenu .tab-title > a, .cenisoft_service_4.tabs-choice .tab-title > a, .tabs.cenisoft_service_4 .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-navigation .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sub-nav .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, .cenisoft_service_4.tabs-choice .discussion-post-box .post-content-box .text-description-post .tab-title > a, .tabs.cenisoft_service_4 .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs.cenisoft_service_4 .tab-title > a, .cenisoft_service_4.tabs-navigation .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-navigation .tab-title > a, .cenisoft_service_4.tabs-sub-nav .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sub-nav .tab-title > a, .cenisoft_service_4.tabs-sub-nav-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sub-nav-alt .tab-title > a, .cenisoft_service_4.tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-sidemenu .tab-title > a, .cenisoft_service_4.tabs-choice .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .cenisoft_service_4.tabs-choice .tab-title > a {
+        width: 100vw; } }
 
-/* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 147, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .tabs-content {
   margin-bottom: 1.5rem;
   width: 100%; }
@@ -9840,28 +9896,49 @@ table {
   /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
   .tabs-content:after {
     clear: both; }
-  /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 152, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content > .content {
     display: none;
     float: left;
     padding: 0 0;
     width: 100%; }
-    /* line 95, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 157, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.button, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-content > .content > a.button {
+      border-radius: 10px;
+      padding: 3px 15px 5px 15px;
+      margin: 15px 0 25px 0;
+      text-transform: lowercase;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -1.3px; }
+    /* line 166, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn1, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-content > .content > a.btn1 {
+      background: #E2231A; }
+    /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn2, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-content > .content > a.btn2 {
+      background: #0082CA; }
+    /* line 172, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn3, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-content > .content > a.btn3 {
+      background: #FDD835; }
+    /* line 175, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn4, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tabs-content > .content > a.btn4 {
+      background: #00953A; }
+    /* line 178, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.active {
       display: block;
       float: none; }
-    /* line 99, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 182, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.contained {
       padding: 0; }
-  /* line 104, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     display: block; }
-    /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content.vertical > .content {
       padding: 0 0; }
 
 @media only screen and (min-width: 61.3125em) {
-  /* line 115, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 198, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs.vertical, .vertical.tabs-navigation, .vertical.tabs-sub-nav, .vertical.tabs-sub-nav-alt, .vertical.tabs-sidemenu, .vertical.tabs-choice {
     float: left;
     margin: 0;
@@ -9869,14 +9946,14 @@ table {
     max-width: 20%;
     width: 20%; }
 
-  /* line 125, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 208, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     float: left;
     margin-left: -1px;
     max-width: 80%;
     padding-left: 1rem;
     width: 80%; } }
-/* line 136, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 219, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .no-js .tabs-content > .content {
   display: block;
   float: none; }
@@ -59718,160 +59795,121 @@ ul.format-countdown > li {
         width: auto;
         height: 2.5rem; }
 
-/* line 5, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-#main-wrap #course-wrapper #course-content #lecture-course {
-  background: #444444;
-  position: fixed;
-  top: 0px;
-  left: 0px;
-  width: 100%;
+/* line 6, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main {
+  padding: 6rem 4.3rem 4.3rem 4.3rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 6, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main {
+      padding: 4rem 1rem 3rem 1rem; } }
+  /* line 11, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main > p#description-lecture-main {
+    margin-bottom: 2.3rem; }
+/* line 16, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture {
+  border-left: 1px solid #C9C9C9;
+  padding: 10rem 0 0 0;
   height: 100%;
-  min-height: 100%;
-  z-index: 100;
-  overflow: hidden; }
-  /* line 17, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .course-lecture-main {
-    position: relative;
-    top: 0px;
-    left: 0px; }
-  /* line 24, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture {
-    position: relative;
-    width: 21.875rem; }
-    /* line 30, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tab-title > a i {
-      line-height: 1.6; }
-    /* line 36, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture.is-hide {
-      margin-right: -21.875rem !important; }
-    /* line 42, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .hide-fx-right-btn {
-      position: absolute;
-      width: 2.5rem;
-      top: 1.125rem;
-      left: auto;
-      right: 100%;
-      color: #FFFFFF;
-      background-color: transparent;
-      text-align: center;
-      -moz-box-shadow: none;
-      -webkit-box-shadow: none;
-      box-shadow: none; }
-      /* line 53, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .hide-fx-right-btn .side-nav-arrow {
-        position: relative;
-        vertical-align: middle;
-        top: 0px;
-        font-size: 1.875rem;
-        left: auto;
-        right: auto; }
-    /* line 63, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-content {
-      position: absolute;
-      width: 100%;
-      height: auto;
-      top: 3.1875rem;
-      left: 0px;
-      bottom: 0px;
-      overflow-y: auto;
-      margin-bottom: 0px; }
-  /* line 81, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-themes .attached-list-theme .active {
-    position: relative; }
-    /* line 84, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-themes .attached-list-theme .active:before {
-      border: inset 0.5rem;
-      content: "";
-      display: block;
-      height: 0;
-      width: 0;
-      border-color: transparent transparent transparent #FFFFFF;
-      border-left-style: solid;
-      position: absolute;
-      top: 14px;
-      left: 0px; }
-  /* line 101, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap {
-    background-color: #FFFFFF; }
-    /* line 104, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li {
-      padding: 0.9375rem 0.9375rem; }
-      /* line 107, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li .link-attached-theme {
-        font-size: 0.875rem;
-        font-weight: 500; }
-  /* line 121, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes form#form-note-course .wrap-field-comment {
-    border: none;
-    border-bottom: 1px solid #cfcfcf;
-    padding: 0.3125rem 0.3125rem 0.3125rem 0.625rem; }
-  /* line 128, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap {
-    background-color: #FFFFFF; }
-    /* line 131, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li {
+  position: fixed;
+  bottom: 0;
+  right: 0; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 16, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture {
       position: relative;
-      padding: 0.9375rem 1.25rem; }
-      /* line 135, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post {
-        font-size: 0.875rem; }
-        /* line 139, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-        #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post > * {
-          font-size: inherit; }
-      /* line 146, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .content-close {
-        top: 2px;
-        right: 10px;
-        font-weight: 300; }
-      /* line 154, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-      #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-more, #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-less {
-        font-size: 0.875rem; }
-  /* line 164, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #wrapper-posts-discussion {
-    background-color: #FFFFFF;
-    padding: 0.3125rem 0.9375rem; }
-  /* line 169, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
-    position: absolute;
-    left: 0px;
-    background-color: #2E2E2E;
-    padding: 0 0.3125rem;
-    width: 100%;
-    height: 3.125rem; }
-    /* line 177, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player .controls-lecture, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player .controls-lecture {
-      line-height: 3.125rem;
-      height: 3.125rem; }
-  /* line 183, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player {
-    top: 0px; }
-  /* line 186, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
-    bottom: 0px; }
-  /* line 189, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course #course-lecture-video {
-    position: absolute;
-    top: 3.125rem;
-    left: 0px;
-    bottom: 3.125rem;
-    width: 100%;
-    height: auto;
-    overflow: hidden; }
-  /* line 201, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture > li {
-    vertical-align: top;
-    height: 100%; }
-  /* line 206, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture {
-    color: #AAAAAA;
+      padding: 0; } }
+  /* line 27, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu {
+    border: none; }
+    /* line 30, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .active > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .active > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .active > a {
+      border-radius: 6px 6px 0px 0px;
+      border: 1px solid #C9C9C9;
+      border-bottom: 0px !important;
+      background: white; }
+      /* line 35, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .active > a i {
+        color: #d80053; }
+    /* line 40, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title {
+      background: white; }
+      /* line 42, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a {
+        padding: 0.7rem;
+        border-bottom: 1px solid #C9C9C9; }
+        /* line 45, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+        #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a i {
+          line-height: 2; }
+      /* line 49, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+      #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title > a.disabled, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-content-box .text-description-post .tab-title > a.disabled, #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a.disabled {
+        disabled: true;
+        cursor: default; }
+    /* line 53, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course .sidemenu-course-lecture .tabs-sidemenu .tab-title:hover {
+      background: white; }
+/* line 61, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-themes dl dd.active {
+  border: none !important; }
+  /* line 64, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-themes dl dd.active .attached-list-theme .active {
+    background: #d80053 !important; }
+/* line 74, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap {
+  background-color: #FFFFFF;
+  border: none; }
+  /* line 77, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li {
+    padding: 0.9375rem 0.9375rem; }
+    /* line 80, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course #side-course-attachments #course-attachments-wrap > li .link-attached-theme {
+      font-size: 0.875rem;
+      font-weight: 500; }
+/* line 92, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-notes form#form-note-course .wrap-field-comment {
+  border: none;
+  border-bottom: 1px solid #cfcfcf;
+  padding: 0.3125rem 0.3125rem 0.3125rem 0.625rem; }
+/* line 98, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap {
+  background-color: #FFFFFF; }
+  /* line 102, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post {
     font-size: 0.875rem; }
-    /* line 212, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture > i {
-      font-size: 1.8em; }
-    /* line 216, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
-    #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:hover, #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:focus {
-      color: #FFFFFF;
-      text-decoration: none; }
+    /* line 106, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+    #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .text-description-post > * {
+      font-size: inherit; }
+  /* line 112, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-more, #main-wrap #course-wrapper #course-content #lecture-course #side-course-notes #notes-posts-wrap > li .link-less {
+    font-size: 0.875rem; }
+/* line 121, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course #wrapper-posts-discussion {
+  background-color: #FFFFFF;
+  padding: 0.3125rem 0.9375rem; }
+/* line 126, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player .controls-lecture, #main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player .controls-lecture {
+  line-height: 3.125rem;
+  height: 3.125rem; }
+/* line 131, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .top-lecture-player {
+  top: 0px; }
+/* line 134, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .bottom-lecture-player {
+  bottom: 0px; }
+/* line 140, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .controls-lecture > li {
+  vertical-align: top;
+  height: 100%; }
+/* line 144, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+#main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture {
+  color: #AAAAAA;
+  font-size: 0.875rem; }
+  /* line 149, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture > i {
+    font-size: 1.8em; }
+  /* line 152, ../../resources/assets/sass/material/layout/sections/learn/_course-lecture.scss */
+  #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:hover, #main-wrap #course-wrapper #course-content #lecture-course .controls-lecture .btn-control-lecture:focus {
+    color: #FFFFFF;
+    text-decoration: none; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/blog/_blog-main.scss */
 #main-wrap #blog-wrapper .article-published {

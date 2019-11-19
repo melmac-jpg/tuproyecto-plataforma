@@ -341,7 +341,8 @@ app || (app = {});
 		* reference to views
 		*/
 		referenceViews: function () {
-
+            console.log("entro");
+            console.log(this.model);
 			// instance of discussion view
 			this.discussionListView = new app.DiscussionListView({
 				el: this.$wrapperDiscussion,
@@ -371,9 +372,8 @@ app || (app = {});
 					collection: this.likeList,
 					attributes: {
 						'data-srcparams': this.model.get('srcparams')
-					}
+                    }
 				});
-
 				this.likeLinkView.$countLikes = this.$countLikes;
 			}
 		},

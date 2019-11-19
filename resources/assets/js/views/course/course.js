@@ -79,7 +79,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
             var attributes = this.model.toJSON();
 
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
