@@ -82,7 +82,7 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
-       
+      
 		$survey = Encuesta::getSurveyUrl($id);
 		if(!$survey instanceof Encuesta) {
             Log::error(sprintf('%s:%s', 'EncuestaController show', 'survey not found'));
@@ -98,7 +98,6 @@ class EncuestaController extends Controller
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
-
 				list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
 				if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
 					abort(403);
@@ -124,14 +123,12 @@ class EncuestaController extends Controller
 				$resource = $survey->getResource($request);
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
                     // Usuario encuesta
-                    
                     $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
 				}else{
-
                     $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_estado', Estado::getState('active'))->first();
 				}
-			}
-
+            }
+           
 			if(Auth::check() && $userSurvey instanceof UsuarioEncuesta)
 			{
 				$query = RespuestaEncuesta::query();
@@ -140,7 +137,9 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
-			}
+            }
+            
+            
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
 		$error = "encuesta no encontrada";

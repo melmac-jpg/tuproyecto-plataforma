@@ -701,10 +701,11 @@ app || (app = {});
 
             var parameters = {
                 course: course,
+                category:category,
                 survey: survey,
                 type: type
             };
-
+            console.log('urlparam',parameters);
             this.courseModel = new app.CourseModel();
             this.courseModel.idAttribute = 'url_curso';
             this.courseModel.set( {'url_curso': course}, {'silent':true} );

@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use View, Auth, App, Log;
 
-use Request, View, Auth, App;
 
-use App\Curso, App\CategoriaCurso, App\InscripcionCurso;
+use App\Curso, App\CategoriaCurso, App\InscripcionCurso, App\Encuesta, App\UsuarioEncuesta, App\Estado;
 
 class AprendeController extends Controller {
 
@@ -26,9 +27,9 @@ class AprendeController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
+		if($request->ajax()){
 			return Response::json(Curso::getCourses());
 		}
 		return view('core/learn/main');
@@ -63,9 +64,9 @@ class AprendeController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function show($url)
+	public function show(Request $request,$url)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			$course = Curso::getCourseUrl($url);
 
 			if(!$course instanceof Curso) {
@@ -133,13 +134,13 @@ class AprendeController extends Controller {
 	* @param  String  $course
 	* @return Response
 	*/
-	public function showUrl($course)
+	public function showUrl(Request $request, $course)
 	{
 		$course = Curso::getCourseUrl($course);
 		if(!$course instanceof Curso) {
             App::abort(404);
 		}
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			return Response::json(Curso::buildCourse($course));
 		}
 
@@ -188,9 +189,39 @@ class AprendeController extends Controller {
 		return view('core/learn/main');
     }
     
-    public function showCourseThemeSurvey($type,$category,$course, $survey)
+    public function showCourseThemeSurvey(Request $request,$type,$category,$course, $survey)
 	{
-           
+        
+        $surveyItem = Encuesta::getCompletedSurveyUrl($survey);
+		if(!$surveyItem instanceof Encuesta) {
+            Log::error(sprintf('%s:%s', 'AprendeController::showCourseThemeSurvey', 'survey not found'));
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'errors' => 'survey not found']);
+            }
+            
+			abort(404,'Survey not found');
+        }
+
+        $codigo_usuario = Auth::user()->codigo_usuario;
+        $resource = $surveyItem->getResource($request);
+        if(!is_null($resource->resource) && !is_null($resource->module)) {
+            // Usuario encuesta
+            $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $surveyItem->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->whereNotIn('codigo_estado',[ Estado::getState('inactive'), Estado::getState('removed')])->first();
+        }else{
+            $errmsg = "survey doesn't belongs to current module or resource";
+            Log::error(sprintf('%s:%s', 'AprendeController::showCourseThemeSurvey',$errmsg));
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'errors' => $errmsg]);
+            }
+            
+			abort(404,'Survey not found');
+        }
+
+        if(Auth::check() && $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete'))
+		{
+           return view('core/survey/complete');
+        }
+
 		return view('core/survey/main');
 	}
 }

@@ -38,8 +38,6 @@ app || (app = {});
 				'speedClose': 500
 			};
 
-
-
 			// Events Listener
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -118,11 +116,12 @@ app || (app = {});
          */
         renderForm: function () {
 
-
+            console.log('model',this.model.toJSON());
+            console.log('param', this.parameters);
             //Init Attributes   
             this.modelApplySurvey = new app.SurveyModel();
             this.modelApplySurvey.idAttribute = 'url_encuesta';
-            this.modelApplySurvey.set({'url_encuesta': 'prueba-formulario-cursos' }, {'silent':true});
+            this.modelApplySurvey.set({'url_encuesta': this.parameters}, {'silent':true});
             
 
          var sendParams = {

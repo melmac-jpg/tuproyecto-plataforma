@@ -120,9 +120,6 @@ class Encuesta extends Model {
 
 	public static function getSurveyUrl($url) {
 
-        
-        Log::debug(['getSurveyURl'=>$url]);
-        
 		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
 			->whereRaw("trim(lower(url_encuesta)) != ''")
 			->whereNotNull('url_encuesta')
@@ -130,6 +127,19 @@ class Encuesta extends Model {
 				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
 					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+	        })
+			->first();
+       }
+       
+       public static function getCompletedSurveyUrl($url) {
+
+		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
+			->whereRaw("trim(lower(url_encuesta)) != ''")
+			->whereNotNull('url_encuesta')
+			->join('core.encuesta_institucion', function($join) {
+				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+					
 	        })
 			->first();
    	}

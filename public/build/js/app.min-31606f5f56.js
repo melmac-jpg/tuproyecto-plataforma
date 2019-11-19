@@ -35618,8 +35618,6 @@ app || (app = {});
 				'speedClose': 500
 			};
 
-
-
 			// Events Listener
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -35698,7 +35696,8 @@ app || (app = {});
          */
         renderForm: function () {
 
-
+            console.log('model',this.model.toJSON());
+            console.log('param', this.parameters);
             //Init Attributes   
             this.modelApplySurvey = new app.SurveyModel();
             this.modelApplySurvey.idAttribute = 'url_encuesta';
@@ -53364,7 +53363,7 @@ app || (app = {});
                     if( !_this.surveyQuestions.hasNextPage() ) {
 
                         if( resp.message && resp.redirect === false ) {
-                            _this.$el.html( _this.templateAlert({message:"ok", nickname: _this.model.get('nickname_usuario')}) );
+                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                         } else if(resp.redirect) {
@@ -58687,10 +58686,11 @@ app || (app = {});
 
             var parameters = {
                 course: course,
+                category:category,
                 survey: survey,
                 type: type
             };
-
+            console.log('urlparam',parameters);
             this.courseModel = new app.CourseModel();
             this.courseModel.idAttribute = 'url_curso';
             this.courseModel.set( {'url_curso': course}, {'silent':true} );
