@@ -25,8 +25,8 @@ class TemaCursoController extends Controller {
 	            abort(404);
 			}
 			if (Request::ajax()) {
-
-				return Response::json(TemaCurso::getThemesCourse($course->codigo_curso));
+                $themes = TemaCurso::getThemesCourse($course->codigo_curso);
+				return Response::json($themes);
 			}
 		}
 		abort(404);

@@ -193,7 +193,6 @@ class AprendeController extends Controller {
     
     public function showCourseThemeSurvey(Request $request,$type,$category,$course, $survey)
 	{
-        
         $surveyItem = Encuesta::getCompletedSurveyUrl($survey);
 		if(!$surveyItem instanceof Encuesta) {
             Log::error(sprintf('%s:%s', 'AprendeController::showCourseThemeSurvey', 'survey not found'));
@@ -206,6 +205,7 @@ class AprendeController extends Controller {
 
         $codigo_usuario = Auth::user()->codigo_usuario;
         $resource = $surveyItem->getResource($request);
+        $userSurvey = null;
         if(!is_null($resource->resource) && !is_null($resource->module)) {
             // Usuario encuesta
             $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $surveyItem->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->whereNotIn('codigo_estado',[ Estado::getState('inactive'), Estado::getState('removed')])->first();
@@ -218,12 +218,18 @@ class AprendeController extends Controller {
             
 			abort(404,'Survey not found');
         }
-
+      
         if(Auth::check() && $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete'))
 		{
            return view('core/survey/complete');
         }
 
-		return view('core/survey/main');
+        if($request->has('iframe') && $request->input('iframe'))
+        {
+            return view('core/survey/surveyiframe');
+        }
+
+        return view('core/survey/main');
+		
 	}
 }

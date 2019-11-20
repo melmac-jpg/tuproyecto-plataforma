@@ -27,9 +27,9 @@ app || (app = {});
             'convocatoria/:convocatoria/aplicar/:step(?*queryString)': 'applyToProgram',
             'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
+            'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
-            'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
@@ -691,7 +691,7 @@ app || (app = {});
         * @param String show
         */
        getCourseSurvey: function (type, category, course, survey) {
-
+        console.log("ACA!");
         if(window.Misc.checkSession(true)) {
 
             if ( this.courseSurveyView instanceof Backbone.View ){

@@ -82,8 +82,9 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
-      
-		$survey = Encuesta::getSurveyUrl($id);
+ 
+        $survey = Encuesta::getSurveyUrl($id);
+
 		if(!$survey instanceof Encuesta) {
             Log::error(sprintf('%s:%s', 'EncuestaController show', 'survey not found'));
             if ($request->ajax()) {

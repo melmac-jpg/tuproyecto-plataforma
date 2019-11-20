@@ -337,7 +337,8 @@ app || (app = {});
                     nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-
+                    console.log('inDoc', inDoc);
+                    // inDoc != -1 ||
                     if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 
                         this.currentLecture = nextLecture;
@@ -354,7 +355,8 @@ app || (app = {});
             }else {
 
                 inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-
+                console.log('inDoc', inDoc);
+                //inDoc != -1 ||
                 if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 
                     this.currentLecture = nextLecture;
