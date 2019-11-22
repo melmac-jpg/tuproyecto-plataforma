@@ -97,8 +97,8 @@
 		</div>
 
 		<div class="gray-dark-text">
-			
-			<p><?php echo transtp('programs.mterms'); ?></p>
+			<p><%- resumen_convocatoria %></p>
+			<p><?php echo e(transtp('programs.mterms')); ?></p>
 		</div>
 
 		<?php echo Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')); ?>

@@ -113,17 +113,19 @@
 								</div>
 							<% }%>
 							<div class="row collapse col-equal-height">
+								<div class="tablet-12 mobile-12 columns" id="anounciement-calls">
+									<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
+									<p>En este momento, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+								</div>
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
 									</figure>
 								</div>
-
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
 										<h4 class="dark-text text-h-lg"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
-
 										<ul class="inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
@@ -172,7 +174,6 @@
 												</li>
 											</ul>
                                         <% } %>
-
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
 												<div class="mobile-6 medium-5 columns">
@@ -343,7 +344,7 @@
 												<div class="program-phase-resources-content tabs-content">
 
 													<% _.each(fase.resources, function(resource, indexResource) { %>
-													
+
 														<div class="content <%- indexResource === 0 ? 'active' : ''%>" id="panel-<%-indexResource +1%>">
 															<ul class="inline-list-grid list-small-thumb-item">
 																<li class="has-image">
