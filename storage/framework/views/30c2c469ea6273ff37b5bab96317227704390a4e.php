@@ -113,10 +113,12 @@
 								</div>
 							<% }%>
 							<div class="row collapse col-equal-height">
+                            <% if( this.model.get('texto_alerta_convocaotoria') ) { %>
 								<div class="tablet-12 mobile-12 columns" id="anounciement-calls">
 									<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
-									<p>En este momento, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+									<%= this.model.get('texto_alerta_convocaotoria')  %>
 								</div>
+                            <% }%>
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
