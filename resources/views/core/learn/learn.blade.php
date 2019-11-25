@@ -5,7 +5,7 @@
 	@section('meta_url'){{ URL::route($course->inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', ['type' => $course->url_tipo_curso, 'category' => $course->url_categoria_curso, 'course' => $course->url_curso]) }}@stop
 	@section('meta_description'){{{ !empty($course->descripcion_curso) ? trim($course->descripcion_curso) : trim($course->nombre_curso) }}}@stop
     @section('meta_keywords'){{{ trim($course->tags_content) }}}@stop
-    
+
     @if(!empty($course->url_canonica) && !is_null($course->url_canonica))
         @section('canonical_url'){{{ trim($course->url_canonica) }}}@stop
     @endif

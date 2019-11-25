@@ -58,7 +58,7 @@
                                 </li>
                             </ul>
                         </div>
-						<div class="small-12 tablet-8 tablet-offset-2 columns">
+						<div class="small-12 tablet-8 tablet-offset-2 columns hide-for-mobile-only">
 							<div class="text-center">
 								<H5 class="banner-title-2 paragraph-hpadding-both">CONVOCATORIA SOLO PARA EMPRENDEDORES DE LA ECONOMÍA
 									NARANJA QUE OPERAN FUERA DE BOGOTÁ</H5>

@@ -5,6 +5,10 @@
 	<div id="content-apply-program">
 
 		<div class="row">
+			<div class="tablet-12 mobile-12 columns" id="anounciement-terms">
+				<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
+				<p>En este momento, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+			</div>
 			<div class="small-12 columns">
 
 				<div class="content-progress-apply-program panel-info radius">
@@ -97,8 +101,8 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p><%- resumen_convocatoria %></p>
-			<p><?php echo e(transtp('programs.mterms')); ?></p>
+			
+			<p><?php echo transtp('programs.mterms'); ?></p>
 		</div>
 
 		<?php echo Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')); ?>

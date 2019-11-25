@@ -43,14 +43,15 @@
           #anounciement-landing{
             background: #FFDB70;
             padding: 1rem 3rem;
-            margin: 4.2rem 2.5rem 2rem 2.5rem;
+            margin: 2.5rem 2.5rem 2rem 2.5rem;
             border-radius: 3px;
             > p {
               font-size: 0.8rem;
               line-height: 1rem;
+              margin-bottom: 0;
             }
-            @media #{$mobile-only}, #{$small-only}, #{$tablet-only},#{$medium-only} {
-              margin: 1rem 1rem 1rem 1rem;
+            @media #{$mobile-only}, #{$small-only} {
+              margin: 4rem 1rem 1rem 1rem;
               padding: 0.3rem 1rem;
             }
           }
@@ -59,13 +60,13 @@
 						margin-bottom: 23px;
 
 						@media #{$mobile-only}, #{$small-only} {
-							width: 140px;
-							margin-bottom: 20px;
+							width: 120px;
+							margin-bottom: 10px;
 						}
 
 						@media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
 							width: 240px;
-              margin-bottom: rem-calc(40);
+              margin-bottom: rem-calc(16);
 						}
 					}
 
@@ -83,9 +84,9 @@
 						}
 
 						@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-							font-size: rem-calc(30);
+							font-size: rem-calc(24);
 							line-height: 1.2;
-							margin-bottom: 40px;
+							margin-bottom: 10px;
 						}
 					}
           .banner-title-2 {
@@ -102,9 +103,9 @@
              }
 
              @media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-               font-size: rem-calc(24);
+               font-size: rem-calc(16);
                line-height: 1.2;
-               margin-bottom: 40px;
+               margin-bottom: 20px;
              }
            }
 
@@ -120,7 +121,7 @@
             }
 
             @media #{$large-only}, #{$xlarge-only} {
-              margin-bottom: 30px;
+              margin-bottom: 20px;
             }
 					}
 

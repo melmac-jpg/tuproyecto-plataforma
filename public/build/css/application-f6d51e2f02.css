@@ -68434,7 +68434,7 @@ ul.format-countdown > li {
   #main-wrap #calls-wrapper #calls-content #content-program-detail .top-program-detail #anounciement-calls {
     background: #FFDB70;
     padding: 1rem 3rem;
-    margin: 1rem 2.5rem 1rem 2.5rem;
+    margin: 1rem 0rem 1rem 0rem;
     border-radius: 3px; }
     /* line 16, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .top-program-detail #anounciement-calls > p {
@@ -69160,25 +69160,41 @@ ul.format-countdown > li {
   padding-left: 1.25rem;
   padding-right: 1.25rem; }
 
-/* line 7, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 6, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+#main-wrap #calls-wrapper #calls-content #content-apply-program #anounciement-terms {
+  width: auto;
+  background: #FFDB70;
+  padding: 1rem 3rem;
+  margin: 1rem 0.6rem 1rem 0.6rem;
+  border-radius: 3px; }
+  /* line 12, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  #main-wrap #calls-wrapper #calls-content #content-apply-program #anounciement-terms > p {
+    font-size: 0.8rem;
+    line-height: 1rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 6, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    #main-wrap #calls-wrapper #calls-content #content-apply-program #anounciement-terms {
+      margin: 1rem 1rem 1rem 1rem;
+      padding: 0.3rem 1rem; } }
+/* line 22, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program {
   margin-bottom: 1.875rem;
   padding: 2.8125rem 6.25rem 5.3125rem; }
-/* line 12, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 27, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program {
   padding: 3.125rem 5rem; }
-  /* line 15, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 30, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program {
     top: -3.125rem;
     left: -5rem;
     padding: 2.1875rem 5rem; }
-    /* line 21, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 36, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h1, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h2, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h3, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h4, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h5, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h6 {
       margin-right: 5.9375rem; }
-    /* line 26, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 41, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .circle-icon-hpanel {
       right: 5rem; }
-  /* line 31, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 46, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user {
     width: 100%;
     border: 2px solid #FFFFFF;
@@ -69188,14 +69204,14 @@ ul.format-countdown > li {
     box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.4);
     max-width: 20.9375rem;
     min-height: 12.31618rem; }
-    /* line 39, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 54, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity > img, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity > img, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user > img {
       width: 100%;
       height: auto; }
-    /* line 44, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 59, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity .flex-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity .flex-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user .flex-video {
       margin-bottom: 0; }
-    /* line 48, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 63, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity .edit-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity .change-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity .edit-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity .change-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity .edit-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity .change-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity .edit-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity .change-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user .edit-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user .change-photo, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user .edit-video, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user .change-video {
       width: auto;
       height: auto;
@@ -69205,11 +69221,11 @@ ul.format-countdown > li {
       clip: auto;
       filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
       opacity: 1; }
-  /* line 59, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 74, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-user {
     max-width: 15rem;
     min-height: 15rem; }
-/* line 67, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 82, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #content-apply-program #apply-survey-program .content-step-apply-program {
   padding-top: 0;
   padding-left: 0;
@@ -69218,65 +69234,65 @@ ul.format-countdown > li {
   -moz-box-shadow: none;
   -webkit-box-shadow: none;
   box-shadow: none; }
-  /* line 76, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 91, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program #apply-survey-program .content-step-apply-program .header-panel-program {
     top: 0;
     left: 0;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-/* line 86, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 101, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #content-apply-program #apply-entity-program .btn-floating {
   width: 2.8125rem;
   height: 2.8125rem; }
-  /* line 90, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 105, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program #apply-entity-program .btn-floating > i {
     line-height: 2.8125rem; }
-/* line 98, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 113, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program dd, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .tab-title {
   -webkit-flex: 0 0 33.33333%;
   flex: 0 0 33.33333%; }
-  /* line 101, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 116, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program dd > a, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .discussion-post-box .post-content-box .text-description-post dd > a, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment dd > a, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .discussion-post-box .post-content-box .text-description-post .tab-title > a, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tab-title > a {
     position: relative;
     width: 8px; }
-  /* line 106, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 121, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program dd:last-of-type, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program .tab-title:last-of-type {
     -webkit-flex: 0;
     flex: 0; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 114, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 129, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-progress-apply-program {
     padding: 1.875rem 2.1875rem 5.3125rem;
     overflow-x: scroll;
     text-align: center; }
-  /* line 120, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+  /* line 135, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
   #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program {
     padding: 1.875rem 1.5625rem; }
-    /* line 123, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 138, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program {
       top: -1.875rem;
       left: -1.5625rem;
       padding: 1.875rem 1.5625rem; }
-      /* line 129, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+      /* line 144, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
       #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h1, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h2, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h3, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h4, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h5, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .hpanel-title h6 {
         margin-right: 0px; }
-      /* line 134, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+      /* line 149, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
       #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .header-panel-program .circle-icon-hpanel {
         right: 1.5625rem; }
-    /* line 139, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 154, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .image-profile-entity, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .video-profile-entity {
       max-width: none;
       min-height: auto; }
-    /* line 145, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 160, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .save-section button, #main-wrap #calls-wrapper #calls-content #content-apply-program .content-step-apply-program .save-section .button {
       padding: 0.5625rem 1.125rem 0.625rem;
       font-size: 0.8125rem; } }
-/* line 154, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+/* line 169, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
 #main-wrap #calls-wrapper #calls-content #container-form-videodata {
   width: 43.75rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 154, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
+    /* line 169, ../../resources/assets/sass/material/layout/sections/programs/_programs-apply-main.scss */
     #main-wrap #calls-wrapper #calls-content #container-form-videodata {
       width: auto; } }
 
