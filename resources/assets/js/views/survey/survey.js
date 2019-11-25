@@ -88,7 +88,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
-            console.log('surveyAttr',attributes)
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -680,7 +679,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-                console.log(resp);
+             
                     if( !resp.success )
                         return;
 
@@ -695,15 +694,14 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-                    console.log('next',_this.surveyQuestions.hasNextPage());
                     
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
 
                         if( resp.message && resp.redirect === false ) {
-                           console.log('nextModel', _this.model.toJSON());
-                           console.log('resp',    resp);
-                           console.log('el',_this.$el);
+                        //console.log('nextModel', _this.model.toJSON());
+                        //    console.log('resp',    resp);
+                        //    console.log('el',_this.$el);
                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );

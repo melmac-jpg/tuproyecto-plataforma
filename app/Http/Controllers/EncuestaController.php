@@ -664,6 +664,64 @@ class EncuestaController extends Controller
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
 		return redirect()->route('muro.index');
+    }
+    
+    /**
+	 * Check estatus from survey.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function respondida(Request $request)
+	{
+		if($request->ajax())
+    	{
+			if($request->has('codigo_usuario_encuesta'))
+    		{
+				// Decrypt src-params
+	            list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+	            if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
+	                abort(403);
+	            }
+
+	            $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+	            if(!$userSurvey instanceof UsuarioEncuesta){
+	            	abort(403);
+	            }
+
+	            $user = Usuario::find($userSurvey->codigo_usuario);
+	            if(!$user instanceof Usuario) {
+	            	abort(403);
+	            }
+
+	            // Get data
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
+
+
+        		// Prepare response
+        		$response = new \stdClass();
+
+				switch ($userSurvey->codigo_encuesta) {
+					case Innpulsa::$challenge:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
+                    break;
+                    case Innpulsa::$challenge_empodera:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
+					break;
+					case Dinamiza::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
+						break;
+					case Cenisoft::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
+						break;
+				}
+            	return response()->json($response);
+    		}
+    	}
+    	abort(404,'no existe la ruta ajax');
 	}
 
 	/**

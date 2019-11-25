@@ -194,10 +194,22 @@ app || (app = {});
                 codigo_tipo_adjunto: typeof lecture !== 'undefined' ? lecture.codigo_tipo_adjunto : null
             };
 
-
-
             if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == 9 ){
                 attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
+
+                this.modelApplySurvey = new app.SurveyModel();
+                this.modelApplySurvey.idAttribute = 'url_encuesta';
+                this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
+            
+
+                var sendParams = {
+                        'codigo_usuario': this.model.get('codigo_usuario')
+                    };
+
+                    _this = this;    
+                    this.modelApplySurvey.fetch({data: sendParams, success:function(data){
+                        console.log("sucess:",data);
+                    }});
             }
            
             console.log('attributes',attributes);
@@ -305,13 +317,14 @@ app || (app = {});
             }
         },
 
-
+       
         /**
         * swap video lecture
         * @param String direction
         */
         swapVideo: function (direction) {
-
+             console.log('swap!');
+             console.log('model',this.model);
             direction || (direction = 'next');
 
             var oldLecture = this.currentLecture,
@@ -337,6 +350,7 @@ app || (app = {});
                     nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
+                    console.log('nextLectureTipoAdjunto',nextLecture['codigo_tipo_adjunto'])
                     console.log('inDoc', inDoc);
                     // inDoc != -1 ||
                     if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {

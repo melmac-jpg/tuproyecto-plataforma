@@ -691,7 +691,6 @@ app || (app = {});
         * @param String show
         */
        getCourseSurvey: function (type, category, course, survey) {
-        console.log("ACA!");
         if(window.Misc.checkSession(true)) {
 
             if ( this.courseSurveyView instanceof Backbone.View ){
@@ -705,7 +704,6 @@ app || (app = {});
                 survey: survey,
                 type: type
             };
-            console.log('urlparam',parameters);
             this.courseModel = new app.CourseModel();
             this.courseModel.idAttribute = 'url_curso';
             this.courseModel.set( {'url_curso': course}, {'silent':true} );

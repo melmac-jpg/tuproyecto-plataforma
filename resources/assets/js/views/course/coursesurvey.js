@@ -25,7 +25,6 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 			_.bindAll(this, 'onReadyFile');
-            console.log('initizalize course survey!');
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
 				this.parameters = $.extend({},this.parameters, opts.parameters);
@@ -116,8 +115,6 @@ app || (app = {});
          */
         renderForm: function () {
 
-            console.log('model',this.model.toJSON());
-            console.log('param', this.parameters);
             //Init Attributes   
             this.modelApplySurvey = new app.SurveyModel();
             this.modelApplySurvey.idAttribute = 'url_encuesta';

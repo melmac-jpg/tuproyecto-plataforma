@@ -35399,10 +35399,22 @@ app || (app = {});
                 codigo_tipo_adjunto: typeof lecture !== 'undefined' ? lecture.codigo_tipo_adjunto : null
             };
 
-
-
             if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == 9 ){
                 attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
+
+                this.modelApplySurvey = new app.SurveyModel();
+                this.modelApplySurvey.idAttribute = 'url_encuesta';
+                this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
+            
+
+                var sendParams = {
+                        'codigo_usuario': this.model.get('codigo_usuario')
+                    };
+
+                    _this = this;    
+                    this.modelApplySurvey.fetch({data: sendParams, success:function(data){
+                        console.log("sucess:",data);
+                    }});
             }
            
             console.log('attributes',attributes);
@@ -35510,13 +35522,14 @@ app || (app = {});
             }
         },
 
-
+       
         /**
         * swap video lecture
         * @param String direction
         */
         swapVideo: function (direction) {
-
+             console.log('swap!');
+             console.log('model',this.model);
             direction || (direction = 'next');
 
             var oldLecture = this.currentLecture,
@@ -35542,6 +35555,7 @@ app || (app = {});
                     nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
+                    console.log('nextLectureTipoAdjunto',nextLecture['codigo_tipo_adjunto'])
                     console.log('inDoc', inDoc);
                     // inDoc != -1 ||
                     if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
@@ -35606,7 +35620,6 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 			_.bindAll(this, 'onReadyFile');
-            console.log('initizalize course survey!');
 			//Init parameters
 			if(!_.isUndefined(opts) && _.isObject(opts.parameters))
 				this.parameters = $.extend({},this.parameters, opts.parameters);
@@ -35697,8 +35710,6 @@ app || (app = {});
          */
         renderForm: function () {
 
-            console.log('model',this.model.toJSON());
-            console.log('param', this.parameters);
             //Init Attributes   
             this.modelApplySurvey = new app.SurveyModel();
             this.modelApplySurvey.idAttribute = 'url_encuesta';
@@ -52751,7 +52762,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
-            console.log('surveyAttr',attributes)
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -53343,7 +53353,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-                console.log(resp);
+             
                     if( !resp.success )
                         return;
 
@@ -53358,15 +53368,14 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-                    console.log('next',_this.surveyQuestions.hasNextPage());
                     
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
 
                         if( resp.message && resp.redirect === false ) {
-                           console.log('nextModel', _this.model.toJSON());
-                           console.log('resp',    resp);
-                           console.log('el',_this.$el);
+                        //console.log('nextModel', _this.model.toJSON());
+                        //    console.log('resp',    resp);
+                        //    console.log('el',_this.$el);
                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
@@ -58680,7 +58689,6 @@ app || (app = {});
         * @param String show
         */
        getCourseSurvey: function (type, category, course, survey) {
-        console.log("ACA!");
         if(window.Misc.checkSession(true)) {
 
             if ( this.courseSurveyView instanceof Backbone.View ){
@@ -58694,7 +58702,6 @@ app || (app = {});
                 survey: survey,
                 type: type
             };
-            console.log('urlparam',parameters);
             this.courseModel = new app.CourseModel();
             this.courseModel.idAttribute = 'url_curso';
             this.courseModel.set( {'url_curso': course}, {'silent':true} );
