@@ -49,8 +49,8 @@ app || (app = {});
         * open edit form
         */
         onOpenEditForm: function (e) {
-            e.preventDefault();
-
+           // e.preventDefault();
+            console.log('openEditform!!!');
             var nameFormTmpl = '',
                 $editField = $(e.currentTarget);
 
