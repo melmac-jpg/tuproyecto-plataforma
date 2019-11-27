@@ -615,23 +615,23 @@
 					<i class="side-nav-arrow"></i>
 				</a>
 				<ul class="tabs-sidemenu" data-tab>
-					<li class="tab-title large-1">
-						<a href="#" class="disabled"></a>
+					<li class="tab-title large-1 disabled">
+						<a href="#"></a>
 					</li>
 					<li class="tab-title active large-2">
-						<a href="#side-course-themes" class="middle"><i class="mdi mdi-book-open-variant mdi-24px"></i></a>
+						<a href="#side-course-themes" class="middle"><i class="mdi mdi-book-open-variant mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#side-course-attachments" class="middle"><i class="mdi mdi-link mdi-24px"></i></a>
+						<a href="#side-course-attachments" class="middle"><i class="mdi mdi-link mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#wrapper-lecture-discussion" class="middle"><i class="mdi mdi-comment-multiple-outline mdi-24px"></i></a>
+						<a href="#wrapper-lecture-discussion" class="middle"><i class="mdi mdi-comment-multiple-outline mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#side-course-notes" class="middle"><i class="mdi mdi-pin mdi-24px"></i></a>
+						<a href="#side-course-notes" class="middle"><i class="mdi mdi-pin mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
-					<li class="tab-title large-3">
-						<a href="#" class="disabled"></a>
+					<li class="tab-title large-3 disabled">
+						<a href="#"></a>
 					</li>
 				</ul>
 				<div class="tabs-content">

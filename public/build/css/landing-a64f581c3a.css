@@ -8263,19 +8263,24 @@ ul.pagination {
     .reveal-modal {
       top: 6.25rem; } }
   /* line 185, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  .reveal-modal.cenisoft {
+    padding: 20px 0px 20px 0px;
+    box-shadow: none;
+    border-radius: 40px; }
+  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 186, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 188, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.tiny, .buttons-sub-nav > li button.reveal-modal.tiny, .buttons-sub-nav > li .reveal-modal.button.tiny, .buttons-sub-nav > dd button.reveal-modal.tiny, .buttons-sub-nav > dd .reveal-modal.button.tiny, .views-sub-nav > li button.reveal-modal.tiny, .views-sub-nav > li .reveal-modal.button.tiny, .views-sub-nav > dd button.reveal-modal.tiny, .views-sub-nav > dd .reveal-modal.button.tiny, .views-filter-nav > li button.reveal-modal.tiny, .views-filter-nav > li .reveal-modal.button.tiny, .views-filter-nav > dd button.reveal-modal.tiny, .views-filter-nav > dd .reveal-modal.button.tiny, .anchors-sub-nav > li button.reveal-modal.tiny, .anchors-sub-nav > li .reveal-modal.button.tiny, .anchors-sub-nav > dd button.reveal-modal.tiny, .anchors-sub-nav > dd .reveal-modal.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -8283,7 +8288,7 @@ ul.pagination {
       right: 0;
       width: 30%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 189, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.small, .note-modal-content .reveal-modal.note-btn, .buttons-sub-nav > li button.reveal-modal.small, .buttons-sub-nav > li .reveal-modal.button.small, .buttons-sub-nav > dd button.reveal-modal.small, .buttons-sub-nav > dd .reveal-modal.button.small, .views-sub-nav > li button.reveal-modal.small, .views-sub-nav > li .reveal-modal.button.small, .views-sub-nav > dd button.reveal-modal.small, .views-sub-nav > dd .reveal-modal.button.small, .views-filter-nav > li button.reveal-modal.small, .views-filter-nav > li .reveal-modal.button.small, .views-filter-nav > dd button.reveal-modal.small, .views-filter-nav > dd .reveal-modal.button.small, .anchors-sub-nav > li button.reveal-modal.small, .anchors-sub-nav > li .reveal-modal.button.small, .anchors-sub-nav > dd button.reveal-modal.small, .anchors-sub-nav > dd .reveal-modal.button.small {
       left: 0;
       margin: 0 auto;
@@ -8291,7 +8296,7 @@ ul.pagination {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.medium, .buttons-sub-nav > li button.reveal-modal.medium, .buttons-sub-nav > li .reveal-modal.button.medium, .buttons-sub-nav > dd button.reveal-modal.medium, .buttons-sub-nav > dd .reveal-modal.button.medium, .views-sub-nav > li button.reveal-modal.medium, .views-sub-nav > li .reveal-modal.button.medium, .views-sub-nav > dd button.reveal-modal.medium, .views-sub-nav > dd .reveal-modal.button.medium, .views-filter-nav > li button.reveal-modal.medium, .views-filter-nav > li .reveal-modal.button.medium, .views-filter-nav > dd button.reveal-modal.medium, .views-filter-nav > dd .reveal-modal.button.medium, .anchors-sub-nav > li button.reveal-modal.medium, .anchors-sub-nav > li .reveal-modal.button.medium, .anchors-sub-nav > dd button.reveal-modal.medium, .anchors-sub-nav > dd .reveal-modal.button.medium {
       left: 0;
       margin: 0 auto;
@@ -8299,7 +8304,7 @@ ul.pagination {
       right: 0;
       width: 60%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 191, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.large, .buttons-sub-nav > li button.reveal-modal.large, .buttons-sub-nav > li .reveal-modal.button.large, .buttons-sub-nav > dd button.reveal-modal.large, .buttons-sub-nav > dd .reveal-modal.button.large, .views-sub-nav > li button.reveal-modal.large, .views-sub-nav > li .reveal-modal.button.large, .views-sub-nav > dd button.reveal-modal.large, .views-sub-nav > dd .reveal-modal.button.large, .views-filter-nav > li button.reveal-modal.large, .views-filter-nav > li .reveal-modal.button.large, .views-filter-nav > dd button.reveal-modal.large, .views-filter-nav > dd .reveal-modal.button.large, .anchors-sub-nav > li button.reveal-modal.large, .anchors-sub-nav > li .reveal-modal.button.large, .anchors-sub-nav > dd button.reveal-modal.large, .anchors-sub-nav > dd .reveal-modal.button.large {
       left: 0;
       margin: 0 auto;
@@ -8307,14 +8312,14 @@ ul.pagination {
       right: 0;
       width: 70%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 192, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+    /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
     .reveal-modal.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 95%; } }
-  /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.full {
     height: 100vh;
     height: 100%;
@@ -8324,17 +8329,17 @@ ul.pagination {
     min-height: 100vh;
     top: 0; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 193, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+      /* line 194, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
       .reveal-modal.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100%; } }
-  /* line 205, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 206, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal.toback {
     z-index: 1003; }
-  /* line 209, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
+  /* line 210, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
   .reveal-modal .close-reveal-modal, .reveal-modal .note-modal-content .close, .note-modal-content .reveal-modal .close {
     color: #AAAAAA;
     cursor: pointer;
@@ -8669,8 +8674,59 @@ table {
     float: none;
     display: block;
     top: auto; }
+  /* line 82, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft {
+    box-shadow: 0px 9px 20px 0px rgba(0, 0, 0, 0.4); }
+    /* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs.cenisoft .tab-title {
+      float: left;
+      list-style: none;
+      margin-bottom: 0 !important;
+      position: relative; }
+      /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title > a {
+        font-size: 1.26rem;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        letter-spacing: -1.7px; }
+      /* line 97, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft .tab-title.active > a {
+        line-height: 1.36; }
+        @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+          /* line 97, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+          .tabs.cenisoft .tab-title.active > a {
+            line-height: 1.5; } }
+  /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_1 .tab-title > a {
+    background: #E2231A; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_1 .tab-title > a {
+        width: 100vw; } }
+  /* line 117, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_2 .tab-title > a {
+    background: #0082CA; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 117, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_2 .tab-title > a {
+        width: 100vw; } }
+  /* line 127, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_3 .tab-title > a {
+    background: #FDD835; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 127, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_3 .tab-title > a {
+        width: 100vw; } }
+  /* line 137, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  .tabs.cenisoft_service_4 .tab-title > a {
+    background: #00953A; }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 137, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+      .tabs.cenisoft_service_4 .tab-title > a {
+        width: 100vw; } }
 
-/* line 84, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 147, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .tabs-content {
   margin-bottom: 1.5rem;
   width: 100%; }
@@ -8681,28 +8737,49 @@ table {
   /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
   .tabs-content:after {
     clear: both; }
-  /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 152, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content > .content {
     display: none;
     float: left;
     padding: 0.9375rem 0;
     width: 100%; }
-    /* line 95, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 157, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.button {
+      border-radius: 10px;
+      padding: 3px 15px 5px 15px;
+      margin: 15px 0 25px 0;
+      text-transform: lowercase;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -1.3px; }
+    /* line 166, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn1 {
+      background: #E2231A; }
+    /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn2 {
+      background: #0082CA; }
+    /* line 172, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn3 {
+      background: #FDD835; }
+    /* line 175, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    .tabs-content > .content > a.btn4 {
+      background: #00953A; }
+    /* line 178, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.active {
       display: block;
       float: none; }
-    /* line 99, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 182, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content > .content.contained {
       padding: 0.9375rem; }
-  /* line 104, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 187, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     display: block; }
-    /* line 107, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+    /* line 190, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
     .tabs-content.vertical > .content {
       padding: 0 0.9375rem; }
 
 @media only screen and (min-width: 61.3125em) {
-  /* line 115, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 198, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs.vertical {
     float: left;
     margin: 0;
@@ -8710,14 +8787,14 @@ table {
     max-width: 20%;
     width: 20%; }
 
-  /* line 125, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+  /* line 208, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
   .tabs-content.vertical {
     float: left;
     margin-left: -1px;
     max-width: 80%;
     padding-left: 1rem;
     width: 80%; } }
-/* line 136, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
+/* line 219, ../../resources/assets/libs/foundation/scss/foundation/components/_tabs.scss */
 .no-js .tabs-content > .content {
   display: block;
   float: none; }
@@ -64147,108 +64224,143 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content {
         display: table-cell;
         vertical-align: middle; }
-        /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
-        #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
-          width: 360px;
-          margin-bottom: 100px; }
+        /* line 43, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content #anounciement-landing {
+          background: #FFDB70;
+          padding: 1rem 3rem;
+          margin: 2.5rem 2.5rem 2rem 2.5rem;
+          border-radius: 3px; }
+          /* line 48, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content #anounciement-landing > p {
+            font-size: 0.8rem;
+            line-height: 1rem;
+            margin-bottom: 0; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 43, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content #anounciement-landing {
+              margin: 4rem 1rem 1rem 1rem;
+              padding: 0.3rem 1rem; } }
+        /* line 58, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
+          width: 280px;
+          margin-bottom: 23px; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+            /* line 58, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
-              width: 140px;
-              margin-bottom: 20px; } }
+              width: 120px;
+              margin-bottom: 10px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 58, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .aldea-logo {
               width: 240px;
-              margin-bottom: 2.5rem; } }
-        /* line 59, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+              margin-bottom: 1rem; } }
+        /* line 73, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
           color: #EE3A43;
-          font-size: 2.375rem;
+          font-size: 1.5625rem;
           line-height: 1.3;
           text-align: center;
           font-family: 'FuturaStd-Bold';
-          margin-bottom: 70px; }
+          margin-bottom: 15px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-            /* line 59, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 73, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
               font-size: 0.9375rem;
               margin-bottom: 10px; } }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 59, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 73, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-1 {
-              font-size: 1.875rem;
+              font-size: 1.5rem;
               line-height: 1.2;
-              margin-bottom: 40px; } }
-        /* line 79, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+              margin-bottom: 10px; } }
+        /* line 92, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-2 {
+          color: #EE3A43;
+          font-size: 1.125rem;
+          line-height: 1.3;
+          text-align: center;
+          font-family: 'FuturaStd-Bold';
+          margin-bottom: 30px; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+            /* line 92, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-2 {
+              font-size: 0.75rem;
+              margin-bottom: 10px; } }
+          @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+            /* line 92, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .banner-title-2 {
+              font-size: 1rem;
+              line-height: 1.2;
+              margin-bottom: 20px; } }
+        /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
-          margin-bottom: 80px; }
+          margin-bottom: 30px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 79, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
               margin-bottom: 10px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 79, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
-              margin-bottom: 30px; } }
+              margin-bottom: 20px; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 79, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 112, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .steps-list {
-              margin-bottom: 40px; } }
-        /* line 95, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+              margin-bottom: 20px; } }
+        /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
           width: 165px; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 95, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 80px; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 95, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 120px; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 95, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-image {
               width: 130px; } }
-        /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 144, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
           color: #EE3A43;
           font-size: 1.5rem;
           line-height: 1.3;
           font-family: 'FuturaStd-Heavy';
           margin-bottom: 80px; }
-          /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          /* line 151, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text > a {
             color: #EE3A43; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 144, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.0625rem; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 144, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.125rem; } }
           @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-            /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 144, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text {
               font-size: 1.3125rem; } }
-          /* line 134, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+          /* line 167, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .step-text.step-link {
             text-decoration: underline; }
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+        /* line 172, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
           background-color: #EE3A43;
-          font-size: 1.875rem;
+          font-size: 1.125rem;
           font-family: 'FuturaStd-Bold'; }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 172, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
-              font-size: 1.3125rem; } }
+              font-size: 1rem; } }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+            /* line 172, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
             #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button {
-              font-size: 1.625rem; } }
-          /* line 152, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
+              font-size: 1rem; } }
+          /* line 185, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-video-tabs.scss */
           #wrapper-land.wrapper-innpulsa #innpulsa-video-tabs .banner-video .banner-video-content .banner-content .signin-button:hover {
             color: #FFFFFF; }
 
@@ -74143,10 +74255,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   background-color: #EFEFEF; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
   #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-title-1 {
-    font-size: 2.25rem; }
+    font-size: 2.7rem; }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-slider.scss */
   #wrapper-land.wrapper-compensar #compensar-slider .slick-slider .slick-title-2 {
-    font-size: 1rem; }
+    font-size: 1.6rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/compensar/_compensar-about.scss */
 #wrapper-land.wrapper-compensar #main-land #compensar-about {

@@ -68,7 +68,8 @@ class UsuarioController extends Controller {
 	{
 		// Basic data validate
 		$data = Input::all();
-		$user = new Usuario;
+        $user = new Usuario;
+  
 		if ($user->isValid($data)) {
 			// Advanced data validation
 			$validator = Validator::make(Input::all(), [
@@ -157,6 +158,10 @@ class UsuarioController extends Controller {
                 ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
                 ->first();
             if(!$userInstitution instanceof UsuarioInstitucion) {
+                Log::error(sprintf('%s:%s', 'UsuarioController update', 'el usuario no esta asociado a la institucion'));
+                if(Request::ajax()){
+                    return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+                }
                 abort(404);
             }
 

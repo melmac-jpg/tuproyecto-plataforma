@@ -15,7 +15,8 @@ app || (app = {});
         template: _.template( ($('#profile-mentor-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
         events: {
-        	'submit #form-mentor-profile': 'onStore'
+        	'submit #form-mentor-profile': 'onStore',
+            'change .etapa_proyecto':'onChangeField'
         },
         parameters: {
            //
@@ -36,7 +37,7 @@ app || (app = {});
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 _.extend(this.parameters, opts.parameters);
-
+            this.parameters['stage_mentoring'] = [];    
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-mentor-profile');
 
@@ -449,10 +450,25 @@ app || (app = {});
             $(document).off('closed.fndtn.reveal');
         },
 
+        /**
+        * change  fields
+        */
+       onChangeField: function(e) {
+            e.preventDefault();        
+
+            if( e.target.type === 'checkbox' && typeof e.target.value !== 'undefined' && !isNaN(parseInt(e.target.value))){
+                this.parameters['changedLevelAttributes'] = true;
+                this.parameters['stage_mentoring'].push(parseInt(e.target.value));
+            }
+
+            return;
+        },
+
         onStore: function (e) {
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            data['stage_mentoring'] = this.parameters['stage_mentoring'];
             this.mentorModel.save( data, {patch: true, wait: true} );
         }
    });
