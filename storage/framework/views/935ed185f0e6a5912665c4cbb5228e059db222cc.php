@@ -686,9 +686,9 @@
 	<script type="text/template" id="course-lecture-video-tpl">
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] ) {  %>
 
-			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-                        <iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+		<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />

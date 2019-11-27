@@ -440,9 +440,18 @@ ul.list-circles-entrepreneurship {
       &:hover{
         color: #{$secondary-color} !important;
       }
-      &:active{
-        color: #{$secondary-color} !important;
+    }
+    #side-course-themes {
+      dl{
+        dd.active{
+          .attached-list-theme {
+            .active {
+              background: #{$secondary-bg-color} !important;
+            }
+          }
+        }
       }
+
     }
 	}
 
