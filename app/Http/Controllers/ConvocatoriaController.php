@@ -146,7 +146,6 @@ class ConvocatoriaController extends Controller {
 		if(!$program instanceof Convocatoria) {
         	abort(404);
 		}
-
 		if ($request->ajax()) {
 			return response()->json(Convocatoria::buildCall($program));
 		}

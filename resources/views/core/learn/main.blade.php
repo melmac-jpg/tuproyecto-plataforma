@@ -540,13 +540,6 @@
 							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-survey state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-                    {{-- <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['ext_survey']) { %>
-						<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-survey" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>" >
-							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
-						</a>
-							<span class="right icon-circle tiny state-attached-survey state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span> --}}
-                    
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
@@ -572,7 +565,6 @@
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p>{{ Lang::get('learn.unsubscribe.confirm') }}</p>
 	</script>
-
 	{{-- Themes Course response --}}
 	<script type="text/template" id="course-course-theme-lecture-tpl">
 		<div id="lecture-course" class="">
@@ -583,7 +575,6 @@
 				<p id="description-lecture-main">
 					{{-- Render Theme Name--}}
 				</p>
-
 				<div id="course-lecture-video" class="">
 					{{-- Render course lecture video--}}
 				</div>
@@ -612,29 +603,28 @@
 					</div>
 				</div>
 			</div>
-
 			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture large-3 columns right">
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
 				<ul class="tabs-sidemenu" data-tab>
-					<li class="tab-title large-1">
-						<a href="#" class="disabled"></a>
+					<li class="tab-title large-1 disabled">
+						<a href="#"></a>
 					</li>
 					<li class="tab-title active large-2">
-						<a href="#side-course-themes" class="middle"><i class="mdi mdi-book-open-variant mdi-24px"></i></a>
+						<a href="#side-course-themes" class="middle"><i class="mdi mdi-book-open-variant mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#side-course-attachments" class="middle"><i class="mdi mdi-link mdi-24px"></i></a>
+						<a href="#side-course-attachments" class="middle"><i class="mdi mdi-link mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#wrapper-lecture-discussion" class="middle"><i class="mdi mdi-comment-multiple-outline mdi-24px"></i></a>
+						<a href="#wrapper-lecture-discussion" class="middle"><i class="mdi mdi-comment-multiple-outline mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
 					<li class="tab-title large-2">
-						<a href="#side-course-notes" class="middle"><i class="mdi mdi-pin mdi-24px"></i></a>
+						<a href="#side-course-notes" class="middle"><i class="mdi mdi-pin mdi-24px sky-blue-text tab-aprende"></i></a>
 					</li>
-					<li class="tab-title large-3">
-						<a href="#" class="disabled"></a>
+					<li class="tab-title large-3 disabled">
+						<a href="#"></a>
 					</li>
 				</ul>
 				<div class="tabs-content">
@@ -686,7 +676,7 @@
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>       
 			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-                        <iframe id="player-video-lecture" src="<%- src %>?iframe=1" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="{{-- mejs-player --}}" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
@@ -699,7 +689,6 @@
 					<param name="wmode" value="opaque">
 					<param name="bgcolor" value="#000000">
 					<param name="flashvars" value="" />
-
 					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
 				</object>
 			</video>
@@ -715,7 +704,6 @@
 					<param name="wmode" value="opaque">
 					<param name="bgcolor" value="#000000">
 					<param name="flashvars" value="" />
-
 					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
 				</object>
 			</video>
@@ -773,7 +761,6 @@
 			</ul>
 		</div>
 	</script>
-
 {{-- post Discussion Class template --}}
 <script type="text/template" id="discussion-post-class-tpl">
 @if (Auth::check())
@@ -989,3 +976,4 @@
 </script>
 
 @stop
+

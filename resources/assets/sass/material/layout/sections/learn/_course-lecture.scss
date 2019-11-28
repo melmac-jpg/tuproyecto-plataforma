@@ -26,32 +26,28 @@
       }
       .tabs-sidemenu{
         border: none;
-        .active{
-          > a {
-            border-radius: 6px 6px 0px 0px;
-            border: 1px solid #C9C9C9;
-            border-bottom: 0px !important;
-            background: white;
-            i {
-              color:#d80053;
-            }
-          }
+        .disappear{
+          pointer-events: none;
         }
         .tab-title {
           background:white;
           > a {
             padding: 0.7rem;
             border-bottom:1px solid #C9C9C9;
-            i {
-              line-height: 2;
-            }
           }
-          > a.disabled{
-            disabled:true;cursor:default;
+        }
+        .active{
+          > a {
+            border-radius: 6px 6px 0px 0px;
+            border: 1px solid #C9C9C9;
+            border-bottom: 0px !important;
+            background: white;
           }
         }
         .tab-title:hover{
-          background: white;
+          a{
+            background: white !important;
+          }
         }
       }
 		}
@@ -60,14 +56,8 @@
       dl{
         dd.active{
           border: none !important;
-          .attached-list-theme {
-            .active {
-              background: #d80053!important;
-            }
-          }
         }
       }
-
 		}
 		// side attachements of course lecture
 		#side-course-attachments {

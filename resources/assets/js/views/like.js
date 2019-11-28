@@ -92,7 +92,7 @@ app || (app = {});
         */
         refreshCountLikes: function () {
 
-            if(this.$countLikes.length) {
+            if(typeof this.$countLikes !== 'undefined' && this.$countLikes.length) {
                 this.$countLikes.html( this.counterLikes || 0 );
             }
         },

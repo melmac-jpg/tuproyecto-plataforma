@@ -91,13 +91,27 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		return false;
 	}
 
+		/**
+	* Valid create content.
+	*/
 	public function isValidMentor($data)
 	{
 		$rules = [
-			// 'linkedin_usuario' => 'required_if:direccion_adjunto,==,"" && required_if:linkedin_usuario,==,""'
+			'codigo_especialidad_destacada'=> 'required',
+			'experiencia_usuario'	=> 'required',
+			'forma_ayuda_mentoria'	=> 'required',
+			'stage_mentoring'		=> 'required',
 		];
 
-		$validator = Validator::make($data, $rules);
+		$messages = [
+			'codigo_especialidad_destacada.required' => 'Debe seleccionar una especialidad destacada',
+			'experiencia_usuario.required'	=> 'El campo "experiencia" es obligatorio',
+			'forma_ayuda_mentoria.required'	=> 'El campo "Forma de ayuda de la mentoría" es obligatorio',
+			'stage_mentoring.required'		=> 'Debe seleccionar un nivel de desarrollo ',
+		];
+		
+
+		$validator = Validator::make($data, $rules, $messages);
 		if ($validator->passes()) {
 			return true;
 		}

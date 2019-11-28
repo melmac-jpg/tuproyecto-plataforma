@@ -12,6 +12,11 @@
                 <div class="banner-content">
 
                     <div class="row align-middle">
+						<div class="tablet-12 mobile-12 columns" id="anounciement-landing">
+							<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
+							<p>En este momento, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+						</div>
+
                         <div class="small-12 columns">
                             <div class="text-center">
                                 <img class="aldea-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/aldea-innpulsa-logo.svg" alt="aldea logo">
@@ -53,8 +58,12 @@
                                 </li>
                             </ul>
                         </div>
-
-
+						<div class="small-12 tablet-8 tablet-offset-2 columns hide-for-mobile-only">
+							<div class="text-center">
+								<H5 class="banner-title-2 paragraph-hpadding-both">CONVOCATORIA SOLO PARA EMPRENDEDORES DE LA ECONOMÍA
+									NARANJA QUE OPERAN FUERA DE BOGOTÁ</H5>
+							</div>
+						</div>
 
                         <div class="small-12 columns">
                             <div class="text-center">

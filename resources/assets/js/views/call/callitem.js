@@ -70,7 +70,7 @@ app || (app = {});
                         'data-srcparams': this.model.get('srcparams')
                     }
                 });
-z
+
                 this.likeLinkView.$countLikes = this.$countLikes;
             }
 

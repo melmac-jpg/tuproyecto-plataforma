@@ -431,10 +431,28 @@ ul.list-circles-entrepreneurship {
 	* =============================
 	*/
 	#course-wrapper {
-
 		.header-section {
 			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
+    .tab-aprende{
+      color: grey !important;
+      line-height: 2;
+      &:hover{
+        color: #{$secondary-color} !important;
+      }
+    }
+    #side-course-themes {
+      dl{
+        dd.active{
+          .attached-list-theme {
+            .active {
+              background: #{$secondary-bg-color} !important;
+            }
+          }
+        }
+      }
+
+    }
 	}
 
 	/**
@@ -785,7 +803,7 @@ ul.list-circles-entrepreneurship {
           &.open {
             background-color: #{$secondary-color};
           }
-          
+
           > li {
             background-color: #{$secondary-color};
           }
@@ -814,7 +832,7 @@ ul.list-circles-entrepreneurship {
 	* 16. Styles for lists
 	* ====================
 	*/
-	
+
 	.content-data-list {
 		.browse-list-mask {
 
@@ -832,5 +850,5 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
-	
+
 }

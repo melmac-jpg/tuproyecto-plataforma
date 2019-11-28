@@ -47,7 +47,9 @@ app || (app = {});
             'url_organizador': '',
             'nombre_organizador' : '',
             'imagen_organizador' : '',
-            'mensaje_tiempo_restante':''
+            'mensaje_tiempo_restante':'',
+            'texto_alerta_convocaotoria':'',
+            'permanente_convocatoria':false
         },
 
         /**

@@ -6,7 +6,8 @@ return [
 		'adviselogin' => [
 			'text' => 'Si ya te has registrado antes,',
 			'button' => 'Inicia sesión'
-		]
+		],
+		'invitation' => '<p class="text-center lighter-text gray-base-text">Para ser parte de <span class="sky-blue-text bold-text">:institution</span>, debes completar un registro y recibir confirmación.</p>'
 	],
 
 	'myprojects' => 'Mis emprendimientos',

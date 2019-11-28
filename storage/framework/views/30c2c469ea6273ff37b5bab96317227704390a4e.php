@@ -113,17 +113,21 @@
 								</div>
 							<% }%>
 							<div class="row collapse col-equal-height">
+                            <% if( this.model.get('texto_alerta_convocaotoria') ) { %>
+								<div class="tablet-12 mobile-12 columns" id="anounciement-calls">
+									<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
+									<%= this.model.get('texto_alerta_convocaotoria')  %>
+								</div>
+                            <% }%>
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
 									</figure>
 								</div>
-
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
 										<h4 class="dark-text text-h-lg"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
-
 										<ul class="inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
@@ -172,7 +176,6 @@
 												</li>
 											</ul>
                                         <% } %>
-
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
 												<div class="mobile-6 medium-5 columns">

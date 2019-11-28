@@ -106,7 +106,7 @@ class Convocatoria extends Model {
 	{
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria.codigo_convocatoria',
-			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario',
+			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'convocatoria.texto_alerta_convocaotoria',
 			'organizador.nombre_usuario as nombre_organizador', 'organizador.imagen_usuario as imagen_organizador',
 			'organizador.nickname_usuario as url_organizador',
 			DB::raw("( SELECT string_agg(categoria_proceso.nombre_categoria_proceso::text, ',') as categorias
@@ -256,7 +256,8 @@ class Convocatoria extends Model {
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
 		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEnd($call->fecha_cierre_convocatoria ? $call->fecha_cierre_convocatoria : null);
 		$object->fecha_cierre_registro = $call->fecha_cierre_convocatoria;
-		$object->permanente_convocatoria = $call->permanente_convocatoria;
+        $object->permanente_convocatoria = $call->permanente_convocatoria;
+        $object->texto_alerta_convocaotoria = $call->texto_alerta_convocaotoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
