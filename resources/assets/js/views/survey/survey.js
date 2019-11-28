@@ -44,7 +44,7 @@ app || (app = {});
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
-            console.log('surveyparam',this.parameters);
+
             // Init Attributes
             this.$contentQuestions = null;
             this.surveyQuestions = new app.surveyQuestionsList();
@@ -88,7 +88,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
-            console.log('surveyAttr',attributes)
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -680,7 +679,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-                console.log(resp);
+             
                     if( !resp.success )
                         return;
 
@@ -695,13 +694,15 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-                    console.log('next',_this.surveyQuestions.hasNextPage());
                     
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
 
                         if( resp.message && resp.redirect === false ) {
-                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
+                        //console.log('nextModel', _this.model.toJSON());
+                        //    console.log('resp',    resp);
+                        //    console.log('el',_this.$el);
+                           _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                         } else if(resp.redirect) {

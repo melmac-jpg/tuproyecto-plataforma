@@ -27,9 +27,9 @@ app || (app = {});
             'convocatoria/:convocatoria/aplicar/:step(?*queryString)': 'applyToProgram',
             'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
+            'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
-            'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
@@ -691,7 +691,6 @@ app || (app = {});
         * @param String show
         */
        getCourseSurvey: function (type, category, course, survey) {
-
         if(window.Misc.checkSession(true)) {
 
             if ( this.courseSurveyView instanceof Backbone.View ){
@@ -705,7 +704,6 @@ app || (app = {});
                 survey: survey,
                 type: type
             };
-            console.log('urlparam',parameters);
             this.courseModel = new app.CourseModel();
             this.courseModel.idAttribute = 'url_curso';
             this.courseModel.set( {'url_curso': course}, {'silent':true} );

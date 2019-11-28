@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use DB, Log;
+
 class EstadoAdjuntoUsuario extends Model {
 
 	/**
@@ -19,12 +21,17 @@ class EstadoAdjuntoUsuario extends Model {
 
    	public $timestamps = false;
 
-   	public static function stateAttachedUser($user, $attached, $theme){
+   	public static function stateAttachedUser($user, $attached, $theme = null){
 
-        return EstadoAdjuntoUsuario::select('estado_adjunto_usuario.*')
+        $query = EstadoAdjuntoUsuario::select('estado_adjunto_usuario.*')
             ->where('codigo_adjunto', '=', $attached)
-            ->where('codigo_usuario', '=', $user)
-            ->where('codigo_tema_curso', '=', $theme)
-            ->first();
+            ->where('codigo_usuario', '=', $user);
+
+        if(!empty($theme))
+        {
+            $query->where('codigo_tema_curso', '=', $theme);
+        }
+        
+        return $query->first();    
     }
 }

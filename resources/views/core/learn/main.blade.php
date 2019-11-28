@@ -521,43 +521,36 @@
 				%>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) > -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>"  class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>"  class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
-						<span><%= adjunto.nombre_adjunto %></span>
+						<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 					</a>
 					<% if(adjunto.state_review){ %>
 							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
-						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>" >
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>" >
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
                      <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-survey link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop""></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
-						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-                    <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['bk_survey']) { %>
-						<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>" >
-							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
-						</a>
-							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-
+						<span class="right icon-circle tiny state-attached-survey state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% }else{ %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>"  title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<% if(adjunto.state_review){ %>
 							<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'gray-light' %> disabled"><i class="mdi mdi-check"></i></span>
@@ -614,7 +607,7 @@
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
-				<ul class="tabs-sidemenu" id="container-tab-main" data-tab>
+				<ul class="tabs-sidemenu" data-tab>
 					<li class="tab-title large-1 disabled">
 						<a href="#"></a>
 					</li>
@@ -680,11 +673,10 @@
 	</script>
 	{{-- Player for course lecture --}}
 	<script type="text/template" id="course-lecture-video-tpl">
-		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] ) {  %>
-
-			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="width: 100%;height: 100%;"></iframe>
+		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>       
+			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-		<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="width: 100%;height: 100%;"></iframe>
+            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="{{-- mejs-player --}}" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
@@ -697,12 +689,11 @@
 					<param name="wmode" value="opaque">
 					<param name="bgcolor" value="#000000">
 					<param name="flashvars" value="" />
-
 					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto" style="width: 100%;height: 100%;">
+			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto">
 				<source type="video/vimeo" src="<%- src %>" />
 				<object class="" type="application/x-shockwave-flash"
 					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
@@ -727,41 +718,41 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
-						<span><%= adjunto.nombre_adjunto %></span>
+						<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 					</a>
 					<% if(adjunto.state_review){ %>
 							<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
-						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
                     <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-survey link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop""></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
-						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-                    <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['bk_survey']) { %>
-						<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto %>">
+						<span class="right icon-circle tiny state-attached-survey state-attached-theme  change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+                    {{-- <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['ext_survey']) { %> 
+						<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-survey" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
-						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+						<span class="right icon-circle tiny state-attached-survey state-attached-theme  change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span> --}}
 					<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% }else { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>

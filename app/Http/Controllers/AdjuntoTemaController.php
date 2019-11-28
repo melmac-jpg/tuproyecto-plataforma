@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
-use Request, Response, Auth, Input, App, DB, Log, Lang;
+use Response, Auth, Input, App, DB, Log, Lang;
 
 use TuProyecto;
 
@@ -79,9 +80,11 @@ class AdjuntoTemaController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
-	{
-		if (Request::ajax()) {
+	public function update(Request $request, $id)
+    {       
+        $data = $request->all();
+       // dd($data);
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_tema_curso, $codigo_adjunto) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
 			if(!$codigo_tema_curso || !is_numeric($codigo_tema_curso)) {
@@ -98,7 +101,10 @@ class AdjuntoTemaController extends Controller {
     			$estado_adjunto = Estado::getState('active');
         		if($attachedUser instanceof EstadoAdjuntoUsuario) {
         			if($attachedUser->codigo_estado == Estado::getState('active')){
-    					$estado_adjunto = Estado::getState('inactive');
+                        if(empty($data['activate']))
+                        {
+                            $estado_adjunto = Estado::getState('inactive');
+                        }	 
         			}
     				$attachedUser->codigo_estado = $estado_adjunto;
         		}else{

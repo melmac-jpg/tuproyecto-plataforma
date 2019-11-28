@@ -78,7 +78,9 @@ class TemaCurso extends Model {
 						$attachment = new \stdClass();
 						$attachment->direccion_adjunto = $item->direccion_adjunto;
 						$attachment->url_adjunto = $item->url_adjunto;
-						$attachment->nombre_adjunto = $item->nombre_adjunto;
+                        $attachment->nombre_adjunto = $item->nombre_adjunto;
+                        $attachment->nombre_contenido = $item->titulo_contenido_curso;
+                        $attachment->url_contenido = $item->url_contenido_curso;
 						$attachment->codigo_tipo_adjunto = $item->codigo_tipo_adjunto;
 						$attachment->state_review = $item->state_review;
 						$attachment->srcparams = TuProyecto::encryptSrcParams([$item->codigo_tema_curso, $item->codigo_adjunto]);
@@ -133,6 +135,6 @@ class TemaCurso extends Model {
 				$attachments = [];
 			}
 		}
-		return $themes;
+        return $themes;
 	}
 }
