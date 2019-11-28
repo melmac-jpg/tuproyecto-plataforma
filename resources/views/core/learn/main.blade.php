@@ -607,7 +607,7 @@
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
-				<ul class="tabs-sidemenu" data-tab>
+				<ul class="tabs-sidemenu" data-tab id="container-tab-main">
 					<li class="tab-title large-1 disabled">
 						<a href="#"></a>
 					</li>
@@ -673,7 +673,7 @@
 	</script>
 	{{-- Player for course lecture --}}
 	<script type="text/template" id="course-lecture-video-tpl">
-		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>       
+		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>
 			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
             <iframe id="player-video-lecture" src="<%- src %>?iframe=1" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
@@ -737,7 +737,7 @@
 							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
 						</a>
 						<span class="right icon-circle tiny state-attached-survey state-attached-theme  change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
-                    {{-- <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['ext_survey']) { %> 
+                    {{-- <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['ext_survey']) { %>
 						<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-survey" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
 							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
