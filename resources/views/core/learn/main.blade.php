@@ -614,7 +614,7 @@
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
-				<ul class="tabs-sidemenu" data-tab>
+				<ul class="tabs-sidemenu" id="container-tab-main" data-tab>
 					<li class="tab-title large-1 disabled">
 						<a href="#"></a>
 					</li>
@@ -682,9 +682,9 @@
 	<script type="text/template" id="course-lecture-video-tpl">
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] ) {  %>
 
-			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="width: 100%;height: 100%;"></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-		<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+		<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="width: 100%;height: 100%;"></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="{{-- mejs-player --}}" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
@@ -702,7 +702,7 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto">
+			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/vimeo" src="<%- src %>" />
 				<object class="" type="application/x-shockwave-flash"
 					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">

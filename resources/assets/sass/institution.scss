@@ -434,24 +434,40 @@ ul.list-circles-entrepreneurship {
 		.header-section {
 			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
-    .tab-aprende{
-      color: grey !important;
-      line-height: 2;
-      &:hover{
-        color: #{$secondary-color} !important;
-      }
-    }
-    #side-course-themes {
-      dl{
-        dd.active{
-          .attached-list-theme {
-            .active {
-              background: #{$secondary-bg-color} !important;
-            }
+    ul.nav-interactive{
+      .tab-title{
+        > a{
+          &:active,&:hover{
+            color: #{$secondary-bg-color} !important;
           }
         }
       }
-
+      .active{
+        > a{
+          color: #{$secondary-bg-color} !important;
+        }
+      }
+    }
+    #container-tab-main{
+      li.active{
+        a{
+          i{
+            color: #{$secondary-color} !important;
+          }
+        }
+      }
+      .tab-aprende{
+        color: grey !important;
+        line-height: 2;
+        &:hover{
+          color: #{$secondary-color} !important;
+        }
+      }
+    }
+    .attached-list-theme {
+      .active {
+        background: #{$secondary-bg-color} !important;
+      }
     }
 	}
 
