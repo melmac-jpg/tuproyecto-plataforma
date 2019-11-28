@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use View, Auth, App, Log;
+use View, Auth, App, Log, DB;
 
 
-use App\Curso, App\CategoriaCurso, App\InscripcionCurso, App\Encuesta, App\UsuarioEncuesta, App\Estado;
+use App\Curso, App\CategoriaCurso, App\InscripcionCurso, App\Encuesta, App\UsuarioEncuesta, App\EstadoAdjuntoUsuario, App\Estado;
 
 class AprendeController extends Controller {
 
@@ -218,9 +218,43 @@ class AprendeController extends Controller {
             
 			abort(404,'Survey not found');
         }
-      
+        
         if(Auth::check() && $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete'))
 		{
+            if(isset($resource->resource) && !empty($resource->resource)){
+                $codigo_adjunto = $resource->resource;
+    
+                DB::beginTransaction();
+                try {
+                    // Estado Adjunto Usuario
+                    $attachedUser = EstadoAdjuntoUsuario::stateAttachedUser(Auth::user()->codigo_usuario, $codigo_adjunto);
+                    
+                    
+                    if($attachedUser instanceof EstadoAdjuntoUsuario) {
+                        if($attachedUser->codigo_estado == Estado::getState('inactive')){
+                            $attachedUser->codigo_estado = Estado::getState('active');
+                        }
+                    }else{
+                        $attachedUser = new EstadoAdjuntoUsuario;
+                        $attachedUser->codigo_adjunto = $codigo_adjunto;
+                        $attachedUser->codigo_tema_curso = $codigo_tema_curso;
+                        $attachedUser->codigo_usuario = Auth::user()->codigo_usuario;
+                        $attachedUser->codigo_estado = Estado::getState('active');
+                    }
+                    $attachedUser->save();
+                   
+                    // Commit Transaction
+                    DB::commit();
+
+                } catch(\Exception $e){
+                    DB::rollback();
+                    Log::error(sprintf('%s:%s', 'AprendeController::showCourseThemeSurvey',$e->getMessage()));     
+                    if ($request->ajax()) {
+                        return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    }
+                    abort(404,'Resource not found');
+                }
+            }
            return view('core/survey/complete');
         }
 

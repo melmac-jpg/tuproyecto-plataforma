@@ -112,24 +112,24 @@ class EncuestaController extends Controller
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						abort(403);
                     }
-                    
-                    $user = Usuario::findOrfail($codigo_usuario);
-                    
-                   
-
+                    $user = Usuario::findOrfail($codigo_usuario);       
 				}
 
 				// Active form
 				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
-				$resource = $survey->getResource($request);
+                $resource = $survey->getResource($request);
+                $states =  [ Estado::getState('active')];
+                if ($request->has('completed')) {
+                    array_push($states, Estado::getState('complete'));
+                }
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
-                    // Usuario encuesta
-                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
+                    // Usuario encuesta    
+                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso',$resource->resource)->whereIn('codigo_estado', $states)->first();
 				}else{
-                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_estado', Estado::getState('active'))->first();
+                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->whereIn('codigo_estado', $states)->first();
 				}
             }
-           
+            
 			if(Auth::check() && $userSurvey instanceof UsuarioEncuesta)
 			{
 				$query = RespuestaEncuesta::query();
@@ -170,7 +170,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-       
+     
 		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
@@ -311,9 +311,7 @@ class EncuestaController extends Controller
 				try {
                     foreach ($questions as $question)
 					{
-                        
-                        Log::debug(['question'=>$question]);
-                        
+                                                
 						// Prepare answer response
 						$answerResponse = new \stdClass();
 						$answerResponse->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -511,13 +509,13 @@ class EncuestaController extends Controller
 					if ($request->has('ended')) {
                         $survey->callback($user, $request, $userSurvey);
 					}
-
+                  
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
 							$response->total_respuestas_padre = $userSurvey->answers( ($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta );
 						}
 					}
-
+                   
 					$response->success = true;
                     $response->respuestas = $answers;
 
@@ -527,8 +525,8 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
-					}
-
+                    }
+                    
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();

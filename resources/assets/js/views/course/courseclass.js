@@ -33,7 +33,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
             }
-
+            
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
             this.discussionList = new app.DiscussionList();
@@ -80,6 +80,7 @@ app || (app = {});
             this.$wrapperUserNote = this.$('#side-course-notes');
             this.$titleCourse = this.$('#title-lecture-main');
             this.$descriptionCourse = this.$('#description-lecture-main');
+            this.stateAttachedTheme = this.$('.state-attached-theme');
         },
 
         /**
@@ -179,40 +180,23 @@ app || (app = {});
         /**
         * listener when select video
         * @param Object lecture
+        * @param Object model
         */
         changeVideo: function (lecture, model) {
 
-            console.log('lecture',lecture);
-            console.log('model', this.model);
-            
             var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
-
-            console.log('srcVideo',srcVideo);
 
             var attributes = {
                 src:  window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
                 codigo_tipo_adjunto: typeof lecture !== 'undefined' ? lecture.codigo_tipo_adjunto : null
             };
 
-            if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == 9 ){
-                attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
+            if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
+                 attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
 
-                this.modelApplySurvey = new app.SurveyModel();
-                this.modelApplySurvey.idAttribute = 'url_encuesta';
-                this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
-            
-
-                var sendParams = {
-                        'codigo_usuario': this.model.get('codigo_usuario')
-                    };
-
-                    _this = this;    
-                    this.modelApplySurvey.fetch({data: sendParams, success:function(data){
-                        console.log("sucess:",data);
-                    }});
+                this.surveyCompleted(lecture);
             }
            
-            console.log('attributes',attributes);
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 
@@ -280,8 +264,11 @@ app || (app = {});
         */
         onPrevVideo: function (e) {
             e.preventDefault();
-
+            if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
+                this.surveyCompleted(this.currentLecture);
+            }
             this.swapVideo('prev');
+            return true;
         },
 
         /**
@@ -289,8 +276,11 @@ app || (app = {});
         */
         onNextVideo: function (e) {
             e.preventDefault();
-
-            this.swapVideo('next');
+            if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
+                this.surveyCompleted(this.currentLecture);
+            }
+            this.swapVideo('next'); 
+            return true;
         },
 
         /**
@@ -317,14 +307,49 @@ app || (app = {});
             }
         },
 
+        /**
+        * Change Reviewed state after survey completed
+        * @param Object lecture
+        */
+        surveyCompleted : function (lecture) {
+                var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
+                this.modelApplySurvey = new app.SurveyModel();
+                this.modelApplySurvey.idAttribute = 'url_encuesta';
+                this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
+            
+                var sendParams = {
+                        'codigo_usuario': this.model.get('codigo_usuario'),
+                        'completed':true
+                    };
+
+                    _this = this;    
+                    this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
+                        if(typeof response['completed'] !== 'undefined' && response['completed']){
+                            $courseAttachment = new app.CourseThemeAttachedModel();
+                            $courseAttachment.idAttribute = 'url_adjunto';
        
+                            if(_this.currentLecture.state_review !== true)
+                            {
+                                _this.currentLecture.state_review = true;
+                                $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
+                                    'url_adjunto':_this.currentLecture.url_adjunto,
+                                    'srcparams': _this.currentLecture.srcparams,
+                                    'activate':true
+                                }, {type : 'PATCH'});
+                            }
+                            _this.stateAttachedTheme = $('.state-attached-survey');
+                            _this.stateAttachedTheme.removeClass('gray-light')
+                                           .addClass('success');
+                            _this.swapVideo();
+                        }
+                    }});
+        },
+
         /**
         * swap video lecture
         * @param String direction
         */
         swapVideo: function (direction) {
-             console.log('swap!');
-             console.log('model',this.model);
             direction || (direction = 'next');
 
             var oldLecture = this.currentLecture,
@@ -350,8 +375,7 @@ app || (app = {});
                     nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-                    console.log('nextLectureTipoAdjunto',nextLecture['codigo_tipo_adjunto'])
-                    console.log('inDoc', inDoc);
+
                     // inDoc != -1 ||
                     if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 
@@ -369,7 +393,6 @@ app || (app = {});
             }else {
 
                 inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-                console.log('inDoc', inDoc);
                 //inDoc != -1 ||
                 if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
 

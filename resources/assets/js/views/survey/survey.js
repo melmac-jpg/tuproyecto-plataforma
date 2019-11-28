@@ -44,7 +44,7 @@ app || (app = {});
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
-            console.log('surveyparam',this.parameters);
+
             // Init Attributes
             this.$contentQuestions = null;
             this.surveyQuestions = new app.surveyQuestionsList();

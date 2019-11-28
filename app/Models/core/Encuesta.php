@@ -177,7 +177,8 @@ class Encuesta extends Model {
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
-		$object->nickname_usuario = $nickname;
+        $object->nickname_usuario = $nickname;
+        $object->completed = $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ;
 
 		switch ($survey->clase_encuesta) {
 
@@ -191,10 +192,12 @@ class Encuesta extends Model {
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
-				$object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
+                $object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
+                
 
 				// Survey version
-				$version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
+                $version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
+                
 
 				// Prepare questions
 				$query = $survey->questions();
@@ -384,6 +387,7 @@ class Encuesta extends Model {
 			}
 		}
 
+      
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
 
@@ -393,7 +397,7 @@ class Encuesta extends Model {
         $userSurvey->puntaje_total_encuesta = $total_score;
         $userSurvey->fecha_fin_usuario_encuesta = date('Y-m-d H:i:s');
 		$userSurvey->save();
-
+        
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
 		{
@@ -419,6 +423,7 @@ class Encuesta extends Model {
             }else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
+
 		}
 
 		// After actions
@@ -436,7 +441,9 @@ class Encuesta extends Model {
 
         if (in_array($this->codigo_encuesta, [Bolivar::$survey_emprende_2020])) {
         	Bolivar::sendMailEndApplication($user);
-		}
+        }
+         
+        return true;
    	}
 
 	/**
