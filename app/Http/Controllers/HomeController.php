@@ -62,6 +62,7 @@ class HomeController extends Controller {
             RegistroSesion::dataPrepare($institution);
 
             $data = Institucion::getLandingData($institution);
+
             // Landing page personalization
             if($institution->personalizacion_landing) {
                 return view("public.landing.institutions.{$institution->slug_institucion}", $data);
@@ -73,7 +74,7 @@ class HomeController extends Controller {
         abort(404);
     }
 
-    public function landing($category, $slug)  
+    public function landing($category, $slug)
     {
         $page = LandingPage::getPage($category, $slug);
         if(!$page instanceof LandingPage){

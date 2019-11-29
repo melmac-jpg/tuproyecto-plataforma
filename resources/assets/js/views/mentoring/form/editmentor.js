@@ -12,8 +12,10 @@ app || (app = {});
     app.EditMentor = Backbone.View.extend({
 
         el: '#mentoring-content',
+        templateMentorTerms: _.template( ($('#edit-mentor-terms-form-tpl').html() || '') ),
         events: {
-            'click .edit-field': 'onOpenEditForm'
+            'click .edit-field': 'onOpenEditForm',
+            'change #aceptacion_terminos': 'onAcceptMentorTerms'
         },
         parameters: {
             'viewProfile': null
@@ -44,6 +46,8 @@ app || (app = {});
 
             var _this = this;
 
+            this.$('#mentor-terms-container').html( this.templateMentorTerms( this.model.toJSON()) );
+
             this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
@@ -67,9 +71,14 @@ app || (app = {});
         render: function() {
 
             $(this.el).off('click', '.edit-field');
+            $(this.el).off('change', '#aceptacion_terminos');
+
             this.delegateEvents({
-                'click .edit-field': 'onOpenEditForm'
+                'click .edit-field': 'onOpenEditForm',
+                'change #aceptacion_terminos': 'onAcceptMentorTerms'
             });
+
+
 
             return this;
         },
@@ -109,6 +118,44 @@ app || (app = {});
 
             this.swicthEditForm(nameFormTmpl);
         },
+
+        /**
+         * accept mentor terms
+         */
+        onAcceptMentorTerms: function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            checked = e.target.checked;
+            data = this.model.toJSON();
+         
+            if(checked)
+            {
+                console.log('model',data);        
+                data['aceptacion_terminos'] = true;
+                data['codigo_especialidad_destacada'] = this.model.get('codigo_especialidad');
+                _this = this;
+                this.model.save(data,
+                    {
+                        patch:true,
+                        wait:true,
+                        success: function(model, response){
+                            if(response.success){
+                                _this.$('#mentor-terms-container').html('');
+                            }else{
+                                console.log('error en aceptacion de terminos');
+                                _this.$('#aceptacion_terminos').prop('checked', false);
+                                checked = false;
+                            }
+                        },
+                        error: function(){
+                            console.log('error en aceptacion de terminos');
+                            _this.$('#aceptacion_terminos').prop('checked', false);
+                            checked = false;
+                        }});
+            }
+
+        },
+
 
         /**
         * switch for edit forms
@@ -224,7 +271,7 @@ app || (app = {});
                 toRenderView['default']();
             }
         },
-
+       
         /**
         * to render edit view
         * @param String nameForm

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache, DB;
+use Cache, DB, Log;
 
 use App\Estado, App\RegistroSesion;
 
@@ -36,7 +36,7 @@ class ItemEvaluacionCompra extends Model
             $query->where('codigo_institucion', '=', RegistroSesion::getInstitution());
             $query->where('codigo_estado', '=', Estado::getState('active'));
             $query->orderby('nombre_item_evaluacion_compra', 'asc');
-            return $query->get();    
+            return $query->get();
         });
     }
 }

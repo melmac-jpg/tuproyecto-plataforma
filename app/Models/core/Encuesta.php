@@ -2,6 +2,9 @@
 
 namespace App;
 
+use App\Custom\Bolivar;
+use App\Custom\Cenisoft;
+use App\Custom\Compensar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -9,7 +12,10 @@ use Illuminate\Http\Request;
 
 use TuProyecto;
 
-use Auth, URL, Input, Queue;
+use App\Estado;
+use App\DetalleVoucher;
+
+use Auth, URL, Input, Queue, Log;
 
 use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
 
@@ -113,6 +119,7 @@ class Encuesta extends Model {
     }
 
 	public static function getSurveyUrl($url) {
+
 		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
 			->whereRaw("trim(lower(url_encuesta)) != ''")
 			->whereNotNull('url_encuesta')
@@ -120,6 +127,19 @@ class Encuesta extends Model {
 				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
 					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+	        })
+			->first();
+       }
+       
+       public static function getCompletedSurveyUrl($url) {
+
+		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
+			->whereRaw("trim(lower(url_encuesta)) != ''")
+			->whereNotNull('url_encuesta')
+			->join('core.encuesta_institucion', function($join) {
+				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+					
 	        })
 			->first();
    	}
@@ -149,7 +169,7 @@ class Encuesta extends Model {
 		return $query->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $userSurvey = null, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $userSurvey = null, $arAnswers = null, $nickname =  null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -157,6 +177,8 @@ class Encuesta extends Model {
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
+        $object->nickname_usuario = $nickname;
+        $object->completed = $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ;
 
 		switch ($survey->clase_encuesta) {
 
@@ -170,10 +192,12 @@ class Encuesta extends Model {
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
-				$object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
+                $object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
+                
 
 				// Survey version
-				$version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
+                $version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
+                
 
 				// Prepare questions
 				$query = $survey->questions();
@@ -332,6 +356,18 @@ class Encuesta extends Model {
 			->where('codigo_recurso_modulo', $this->codigo_encuesta)
 			->first();
 
+		$detallevoucher = DetalleVoucher::query()
+			->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario)
+			->where('detalle_voucher.codigo_estado', '=', Estado::getState('finalized'))
+			->orderBy('detalle_voucher.fecha_detalle_voucher','desc')
+			->orderBy('detalle_voucher.codigo_detalle_voucher','desc')
+			->first();
+
+		if( $detallevoucher instanceof DetalleVoucher){
+			$detallevoucher->codigo_estado = Estado::getState('complete');
+			$detallevoucher->save();
+		}
+
 		// Check middleware requirements
 		if($step instanceof PasoIngresoInstitucion)
 		{
@@ -351,6 +387,7 @@ class Encuesta extends Model {
 			}
 		}
 
+      
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
 
@@ -360,7 +397,7 @@ class Encuesta extends Model {
         $userSurvey->puntaje_total_encuesta = $total_score;
         $userSurvey->fecha_fin_usuario_encuesta = date('Y-m-d H:i:s');
 		$userSurvey->save();
-
+        
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
 		{
@@ -373,6 +410,7 @@ class Encuesta extends Model {
 			if(!$call instanceof Convocatoria) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
+
 			$call->apply($user, $userSurvey);
 
 			// Send apply message
@@ -382,20 +420,61 @@ class Encuesta extends Model {
             }else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])){
 				// Queue email Innpulsa
 				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
-            }else{                
+            }else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
+
 		}
 
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
 			Terpel::challenge($user, $userSurvey);
         }
-        
+
         if(in_array($this->codigo_encuesta, [Dinamiza::$challenge])) {
 			Dinamiza::challenge($user, $userSurvey);
 		}
+
+        if (in_array($this->codigo_encuesta, [Dinamiza::$mentor_provider])) {
+        	Dinamiza::addValuesOfMentorProvider($user, $request);
+		}
+
+        if (in_array($this->codigo_encuesta, [Bolivar::$survey_emprende_2020])) {
+        	Bolivar::sendMailEndApplication($user);
+        }
+         
+        return true;
    	}
+
+	/**
+	 * Custom validate after insert.
+	 */
+
+	public function afterApplyDiagnostic(Usuario $user, Request $request, UsuarioEncuesta $userSurvey) {
+
+		// If survey is required for apply program
+		if($request->has('codigo_convocatoria')) {
+
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call = Convocatoria::find($codigo_convocatoria);
+			if(!$call instanceof Convocatoria) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
+			}
+
+			if (in_array($this->codigo_encuesta, [Dinamiza::$diagnostic])) {
+				Dinamiza::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria);
+			}
+
+			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
+				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
+			}
+		}
+
+	}
 
    	/**
 	 * Custom validate before insert.
@@ -425,6 +504,12 @@ class Encuesta extends Model {
 		}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
 			// Terpel valid apply challenge
 			$valid = Terpel::validApplyChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+		} else if (in_array($this->codigo_encuesta, [Compensar::$challenge])) {
+			$valid = Compensar::validApplyChallenge($userSurvey, $request);
 			if(!$valid->success) {
 				$response->error = $valid->data;
 				return $response;
@@ -491,6 +576,7 @@ class Encuesta extends Model {
 		$response->resource = null;
 
 		$surveyInstitution = null;
+
 		// Programs
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params
@@ -510,9 +596,12 @@ class Encuesta extends Model {
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $fase->codigo_fase)->where('codigo_modulo', Modulo::getModule('phases'))->first();
 
-		}else{
+		}else if($request->has('module')){
 			// Default register
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule( $request->module ))->first();
+		}else{
+			// Default register
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 		}
 
 		// Set module and resource

@@ -1597,7 +1597,21 @@ class Innpulsa
                             )
                             THEN -100 ELSE 0
                         END)
-                        ELSE 0 END) +
+						ELSE 0 END) +
+					(CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1853)
+						THEN ( CASE
+							WHEN (
+								(
+									SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
+									FROM core.respuesta_encuesta as resp
+									WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+									AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+									AND resp.codigo_pregunta_encuesta in (1934)
+								) >= 0
+							)
+							THEN -100 ELSE 0
+						END)
+						ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
             		    THEN (
 							CASE WHEN (
@@ -1821,6 +1835,7 @@ class Innpulsa
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
 	{
 		if( count($assignmentMembers) > 0 ){
+                
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1832,7 +1847,8 @@ class Innpulsa
 				$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$value->codigo_acuerdo_compra]);
 				SendEmail::notification($data);
 			}
-		}else{
+        }else{
+            
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.agreementconfirm';
@@ -1899,6 +1915,7 @@ class Innpulsa
 	public static function sendEmailConfirmDeliverables($assignmentMembers, Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution)
 	{
 		if( count($assignmentMembers) > 0 ){
+
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -1914,6 +1931,7 @@ class Innpulsa
 				SendEmail::notification($data);
 			}
 		}else{
+
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.confirmdeliverable';
@@ -1929,6 +1947,22 @@ class Innpulsa
 		}
 	}
 
+	public static function sendEmailRefuseDeliverables(Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution, $comment) {
+		// Send notification
+		$data = [];
+		$data['_template'] = 'emails.marketplace.refusedeliverable';
+		$data['_inst'] = RegistroSesion::getInstitution();
+		$data['_subject'] = 'Rechazo Entregables acuerdo';
+		$data['_to'] = $seller->correo_electronico;
+		$data['_to_name'] = $seller->nombre_usuario;
+		$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+		$data['_project'] = ucwords(strtolower($product->nombre_producto));
+		$data['_purchaser'] = ucwords(strtolower($purchaser->nombre_usuario));
+		$data['_comment'] = strtolower($comment);
+		$data['_url_action'] = $institution->url_institucion.'/marketplace/ventas/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
+		SendEmail::notification($data);
+	}
+
 	public static function getProyectEntity(Compra $purchase)
 	{
 		$query = Usuario::query();
@@ -1940,7 +1974,7 @@ class Innpulsa
 			$join->on('detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher')
 				->where('consumo_voucher.codigo_compra', '=', $purchase->codigo_compra);
 		});
-
+        
 		return $query->first();
     }
     

@@ -37,7 +37,7 @@ class TemaCurso extends Model {
 		$query = TemaCurso::query();
 		$query->select('adjunto_tema.url_adjunto','tema_curso.codigo_tema_curso','tema_curso.codigo_curso','tema_curso.nombre_tema_curso',
 			'tema_curso.objetivo_tema_curso','tema_curso.url_tema_curso','adjunto_tema.codigo_adjunto','adjunto.direccion_adjunto', 'adjunto_tema.url_adjunto', 'adjunto.codigo_tipo_adjunto',
-			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado',
+			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado', 'contenido_curso.*',
 			// state_review
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
 				DB::raw('false AS state_review') )
@@ -64,7 +64,7 @@ class TemaCurso extends Model {
 
 		$query->where('aprende.tema_curso.codigo_curso', $course);
 		$query->orderBy('tema_curso.codigo_tema_curso', 'asc');
-		$query->orderBy('adjunto_tema.codigo_adjunto', 'asc');
+		$query->orderBy('contenido_curso.orden_contenido_curso', 'asc');
 		$data = $query->get();
 
 		$themes = [];
@@ -78,7 +78,9 @@ class TemaCurso extends Model {
 						$attachment = new \stdClass();
 						$attachment->direccion_adjunto = $item->direccion_adjunto;
 						$attachment->url_adjunto = $item->url_adjunto;
-						$attachment->nombre_adjunto = $item->nombre_adjunto;
+                        $attachment->nombre_adjunto = $item->nombre_adjunto;
+                        $attachment->nombre_contenido = $item->titulo_contenido_curso;
+                        $attachment->url_contenido = $item->url_contenido_curso;
 						$attachment->codigo_tipo_adjunto = $item->codigo_tipo_adjunto;
 						$attachment->state_review = $item->state_review;
 						$attachment->srcparams = TuProyecto::encryptSrcParams([$item->codigo_tema_curso, $item->codigo_adjunto]);
@@ -133,6 +135,6 @@ class TemaCurso extends Model {
 				$attachments = [];
 			}
 		}
-		return $themes;
+        return $themes;
 	}
 }

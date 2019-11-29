@@ -168,6 +168,10 @@
 			.margin-bottom-60 {
 				margin-bottom: 60px;
 			}
+
+			.page_break {
+				page-break-before: always;
+			}
 			
             .global td {
                 padding: 3px 5px;

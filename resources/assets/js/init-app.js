@@ -681,6 +681,7 @@ const configInputMask = module.exports.configInputMask = (element) => {
             max: null,
             unmaskAsNumber: true,
             clearMaskOnLostFocus: false,
+            showMaskOnHover: false,
             oncleared: function  (event) {
                 var $input = $(this);
 

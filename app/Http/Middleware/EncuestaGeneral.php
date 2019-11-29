@@ -49,14 +49,14 @@ class EncuestaGeneral
 	 */
 	public function handle($request, Closure $next)
 	{
-
+       
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]) && !Auth::user()->hasRole('seller'))
 		{
+            
 			if($request->segment(1) == 'marketplace' && Voucher::isVoucherFinalized()) {
-
 				return redirect()->route('marketplace.evaluaciongeneral');
 			}
-		}
+        }
 		return $next($request);
 	}
 

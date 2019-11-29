@@ -21,6 +21,7 @@
 
 @section('content')
 	<section id="calls-wrapper">
+        <!-- module navigation -->
 
 		<div class="fx-main-content">
 			{{-- <div class="fx-col-left is-hide">
@@ -31,6 +32,7 @@
 			<div class="fx-col-content">
 
 				<section id="calls-content" class="calls-content">
+                    <!-- module navigation -->
 					{{-- Calls dinamic content  --}}
 					@yield('call.content')
 				</section>

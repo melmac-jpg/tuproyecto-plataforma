@@ -5,8 +5,11 @@
 	<div id="content-apply-program">
 
 		<div class="row">
+			<div class="tablet-12 mobile-12 columns" id="anounciement-terms">
+				<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
+				<p>En este momento, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+			</div>
 			<div class="small-12 columns">
-
 				<div class="content-progress-apply-program panel-info radius">
 					<ul class="list-program-apply tabs-progress-bar tabs-route disabled" data-tab data-tab-init="is_hover:false">
 						<li class="bar">
@@ -97,8 +100,8 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p><%- resumen_convocatoria %></p>
-			<p>{{ transtp('programs.mterms') }}</p>
+			{{-- <p><%- resumen_convocatoria %></p> --}}
+			<p>{!! transtp('programs.mterms') !!}</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
@@ -152,7 +155,7 @@
 		<div class="row col-equal-height valign-center">
 			<div class="mobile-9 small-11 columns input-field">
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-					<option value="" disabled selected>Elige un proyecto</option>
+					<option value="" disabled selected>{{ transtp('programs.selectprogram') }}</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
 						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
@@ -291,7 +294,7 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-user-program')) !!}
 		<div class="row">
 			<div class="columns tablet-4 input-field">
-				<label>Nombre</label>
+				<label>Nombre </label>
 				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 			</div>
 			<div class="columns tablet-4 input-field">

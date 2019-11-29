@@ -20,7 +20,7 @@
 
 	{{-- Info mentoring asisstance template --}}
 	<script type="text/template" id="info-assistance-mentor-tpl">
-		<div class="text-dmd gray-dark-text text-assistance-mentoring mentoring-top-info-item"><%= forma_ayuda_mentoria %><%= !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
+		<div class="text-dmd gray-dark-text text-assistance-mentoring mentoring-top-info-item"><%= forma_ayuda_mentoria ? typeof forma_ayuda_mentoria === 'string' ? forma_ayuda_mentoria : !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' : ''%></div>
 	</script>
 
 	{{-- Info user experience template --}}
@@ -44,7 +44,7 @@
 	</script>
 
 	<script type="text/template" id="info-experience-mentor-tpl">
-		<div class="text-dmd gray-dark-text text-experience-mentor mentor-top-info-item"><%= experiencia_usuario %><%= !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
+		<div class="text-dmd gray-dark-text text-experience-mentor mentor-top-info-item"><%= experiencia_usuario ? typeof experiencia_usuario === 'string' ? experiencia_usuario : !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' : '' %></div>
 	</script>
 
 	<script type="text/template" id="edit-mentor-expertise-form-tpl">
@@ -53,7 +53,7 @@
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<div id="mentor-specialities-container">
-						<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="browser-default choice-select choice-filter-specialities" required placeholder="Seleccione una especialidad">
+						<select name="codigo_especialidad_destacada" id="codigo_especialidad_destacada" class="browser-default choice-select choice-filter-specialities" required placeholder="Seleccione una especialidad">
 							<option></option>
 							@foreach( App\Especialidad::getSpecialties() as $key => $value)
 								<option value="{{ $key }}" <%- codigo_especialidad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}
@@ -74,6 +74,28 @@
 
 	</script>
 
+	<script type="text/template" id="edit-mentor-terms-form-tpl">
+    @php
+        $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
+    @endphp   
+    @if($terms)
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-terms') ) !!}
+       
+			<div class="row">
+				<div class="small-12 columns save-section">
+					<div id="terms-content" class="terms-content text-center">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="true" class="filled-in" required>
+						<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
+							{!! transtp('mentoring.create.terms1') !!}
+							{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} {!! transtp('mentoring.create.terms2') !!}
+						</label>
+					</div>
+				</div>
+			</div>
+		{!! Form::close() !!}
+    @endif
+	</script>
+
 	<script type="text/template" id="edit-mentor-level-development-form-tpl">
 
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-level-development') ) !!}
@@ -86,7 +108,7 @@
 					<ul class="no-bullet list-separator">
 						@foreach( App\EtapaProyecto::getStages() as $value)
 							<li>
-								<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+								<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in etapa_proyecto" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
 								<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
 									{{ $value->nombre_etapa_proyecto }}
 									<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>

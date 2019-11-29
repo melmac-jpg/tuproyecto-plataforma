@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models;
+use App\Models, App\RegistroSesion;
 
 use Cache;
 
@@ -54,6 +54,53 @@ class Fase extends Model {
         	return $query->get();
         });
     }
+
+	public static function getResourceOfPhase($convocatoria, $fase) {
+		$query = Fase::query();
+		$query->select('fase.*','adjunto_fase.*','adjunto.*','tipo_recurso_fase.*',
+			DB::raw("afu.codigo_adjunto_fase_usuario IS  NOT NULL as  recurso_fase_completada")
+			);
+		$query->join('core.adjunto_fase', 'adjunto_fase.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'adjunto_fase.codigo_adjunto');
+		$query->leftjoin('core.tipo_recurso_fase', 'tipo_recurso_fase.codigo_tipo_recurso_fase', '=', 'adjunto_fase.codigo_tipo_recurso_fase');
+		$query->leftjoin(DB::raw('(SELECT DISTINCT ON (codigo_adjunto_fase, adjunto_fase_usuario.codigo_usuario_institucion) codigo_adjunto_fase,adjunto_fase_usuario.codigo_adjunto_fase_usuario FROM core.adjunto_fase_usuario 
+										JOIN core.usuario_institucion 
+											ON usuario_institucion.codigo_usuario_institucion = adjunto_fase_usuario.codigo_usuario_institucion
+									WHERE codigo_usuario = ' .  Auth::user()->codigo_usuario .  ' 
+									AND usuario_institucion.codigo_institucion = ' .  RegistroSesion::getInstitution()  .   ')
+               				as afu'),
+			function($leftJoin)
+			{
+				$leftJoin->on('afu.codigo_adjunto_fase', '=', 'adjunto_fase.codigo_adjunto_fase');
+			});
+		$query->where('fase.codigo_convocatoria', '=', $convocatoria);
+		$query->where('fase.codigo_fase', '=', $fase);
+		$data = $query->get();
+		$totalRecord = $data->count();
+
+		if ($totalRecord > 0) {
+			$collection = collect([]);
+			foreach ($data as $item)
+			{
+				$obj =  new \stdClass();
+				$obj->codigo_adjunto = $item->codigo_adjunto;
+				$obj->codigo_tipo_adjunto = $item->codigo_tipo_adjunto;
+				$obj->direccion_adjunto = $item->direccion_adjunto;
+				$obj->nombre_adjunto = $item->nombre_adjunto;
+				$obj->nombre_tipo_recurso_fase = $item->nombre_tipo_recurso_fase;
+				$obj->icono_tipo_recurso_fase = $item->icono_tipo_recurso_fase;
+				$obj->recurso_fase_completada = $item->recurso_fase_completada;
+				$obj->codigo_adjunto_fase = $item->codigo_adjunto_fase;
+				$obj->descripcion_adjunto_fase = $item->descripcion_adjunto_fase;
+
+				$collection->push($obj);
+			}
+
+			return $collection;
+		} else {
+			return null;
+		}
+	}
 
     /**
      * Defining Relations

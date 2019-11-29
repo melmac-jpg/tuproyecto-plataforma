@@ -6,5 +6,6 @@
 <ul>
     <li>Número de aplicación: {{$program_aplication_number}}</li>
     <li>Fecha de aplicación: {{$program_aplication_date}}</li>
+	<li>Aplicante: {{$nombre_aplicante}}</li>
 </ul>
 @stop

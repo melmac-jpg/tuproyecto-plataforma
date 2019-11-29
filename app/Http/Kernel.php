@@ -34,7 +34,8 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\Email::class,
             \App\Http\Middleware\Confirm::class,
             \App\Http\Middleware\Requirements::class,
-            \App\Http\Middleware\Commitment::class
+            \App\Http\Middleware\Commitment::class,
+			\App\Http\Middleware\EncuestaGeneral::class
         ],
         'api' => [
             // 'throttle:60,1',
@@ -57,5 +58,6 @@ class Kernel extends HttpKernel
         'ability' => \App\Http\Middleware\EntrustAbility::class,
         'react' => \App\Http\Middleware\React::class,
         'pasos_compra' => \App\Http\Middleware\PasosCompra::class,
+        'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
     ];
 }

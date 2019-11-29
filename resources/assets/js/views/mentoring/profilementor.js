@@ -437,7 +437,6 @@ app || (app = {});
 		* render info experience
 		*/
 		renderInfoExperience: function (model, value, opts) {
-
 			this.$('#mentor-experience-container .content-experience-mentor').removeClass('editing').html( this.templateExperience(this.model.toJSON()) );
 			this.ready();
 		},

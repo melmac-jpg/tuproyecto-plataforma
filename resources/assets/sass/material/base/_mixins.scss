@@ -195,25 +195,33 @@ $breakpoint-queries:
 	}
 }
 
+
 @mixin padding-item-top {
 
-	@media #{$mobile-only} {
-		margin-top: 0;
-	}
+  @media #{$mobile-only} {
+    margin-top: 0;
+  }
 
-	margin-top: rem-calc(10);
+  margin-top: rem-calc(10);
 
-	@media #{$xlarge-up} {
-		margin-top: rem-calc(20);
-	}
+  @media #{$xlarge-up} {
+    margin-top: rem-calc(20);
+  }
+  .margin-item-top {
+    @include margin-item-top;
+
+  }
 }
-
 @mixin margin-item-bottom {
 	margin-bottom: rem-calc(10);
 
 	@media #{$xlarge-up} {
 		margin-bottom: rem-calc(20);
 	}
+}
+
+.margin-item-bottom {
+	@include margin-item-bottom;
 }
 
 // margins and paddings specific items

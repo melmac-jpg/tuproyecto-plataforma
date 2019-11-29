@@ -20,7 +20,7 @@ class EntregableAcuerdo extends Model
 	public static function getDeliverableAttachment($agreement)
    	{
    		$query = EntregableAcuerdo::query();
-		$query->select('descripcion_entregable', 'direccion_adjunto', 'nombre_adjunto', 'codigo_entregable_acuerdo');
+		$query->select('descripcion_entregable', 'direccion_adjunto', 'nombre_adjunto', 'entregable_acuerdo_fijo','codigo_entregable_acuerdo');
 		$query->leftjoin('core.adjunto', 'entregable_acuerdo.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
 
         $query->where('entregable_acuerdo.codigo_acuerdo_compra', '=', $agreement);
@@ -28,4 +28,24 @@ class EntregableAcuerdo extends Model
    		$query->orderby('codigo_entregable_acuerdo','asc');
    		return $query->get()->toArray();
    	}
+
+   	public static function getDeliverableFinal($agreement) {
+		$query = AcuerdoCompra::query();
+		$query->select('adjunto.codigo_adjunto', 'adjunto.direccion_adjunto', 'adjunto.nombre_adjunto');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.codigo_adjunto');
+		$query->where('acuerdo_compra.codigo_acuerdo_compra', '=', $agreement);
+		$result = $query->first();
+
+		return $result;
+	}
+
+	public static function getDeliverableCertificate($agreement) {
+		$query = AcuerdoCompra::query();
+		$query->select('adjunto.codigo_adjunto', 'adjunto.direccion_adjunto', 'adjunto.nombre_adjunto');
+		$query->join('core.adjunto', 'adjunto.codigo_adjunto', '=', 'acuerdo_compra.camara_comercio_asesor');
+		$query->where('acuerdo_compra.codigo_acuerdo_compra', '=', $agreement);
+		$result = $query->first();
+
+		return $result;
+	}
 }

@@ -273,7 +273,7 @@ class AdjuntoUsuarioController extends Controller {
 						abort(404);
 					}
 
-					// Set removed state
+					// Set removed stated
 					AdjuntoUsuario::where('codigo_adjunto', '=', $attachedUser->codigo_adjunto)->where('codigo_usuario', '=', $attachedUser->codigo_usuario)
 						->update(['codigo_estado' => Estado::getState('removed')]);
 

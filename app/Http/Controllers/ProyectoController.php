@@ -10,7 +10,8 @@ use TuProyecto, SendEmail, Config, Queue, Session;
 
 use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\ClaseEmprendimientoInstitucion;
 
-class ProyectoController extends Controller {
+class
+ProyectoController extends Controller {
 
     /**
      * Instantiate a new ProyectoController instance.
@@ -30,6 +31,7 @@ class ProyectoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()) {
+
 			return Response::json(Entidad::getEntitys());
 		}
 
@@ -83,11 +85,29 @@ class ProyectoController extends Controller {
 						$user->pagina_web_usuario = Input::get('pagina_web_usuario');
 					}
 
+					if( Input::has('facebook_usuario') && Input::get('facebook_usuario') != '' ){
+						$user->facebook_usuario = Input::get('facebook_usuario');
+					}
+
+					if( Input::has('twitter_usuario') && Input::get('twitter_usuario') != '' ){
+						$user->twitter_usuario = Input::get('twitter_usuario');
+					}
+
+					if( Input::has('linkedin_usuario') && Input::get('linkedin_usuario') != '' ){
+						$user->linkedin_usuario = Input::get('linkedin_usuario');
+					}
+
+					if( Input::has('instagram_usuario') && Input::get('instagram_usuario') != '' ){
+						$user->instagram_usuario = Input::get('instagram_usuario');
+					}
+
 					if( Input::has('telefono_usuario') && Input::get('telefono_usuario') != '' ){
 						$user->telefono_usuario = Input::get('telefono_usuario');
 					}
 
-		   			if( Input::has('fecha_nacimiento_usuario') && Input::get('fecha_nacimiento_usuario') != '' ){
+
+		   			if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
+
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
 	        		}
 
@@ -180,7 +200,10 @@ class ProyectoController extends Controller {
 			if(!$question instanceof Entidad) {
 	            abort(404);
 			}
-			return Response::json(Entidad::buildEntity($question));
+
+			$response =  Response::json(Entidad::buildEntity($question));
+
+			return $response;
 		}
 		abort(404);
 	}
@@ -403,11 +426,15 @@ class ProyectoController extends Controller {
             abort(404);
 		}
 		if (Request::ajax()) {
-			return Response::json(Entidad::buildEntity($user));
+			$response = Response::json(Entidad::buildEntity($user));
+			return $response;
 		}
+
+		$bio = Entidad::buildEntity($user);
 
 		$data = [];
 		$data['entity'] = $user;
+		$data['biografia'] = $bio->biografia_usuario;
 
 		return View::make('core/project/main', $data);
 	}

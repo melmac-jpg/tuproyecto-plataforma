@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Convocatoria;
 
+use App\Custom\Cenisoft;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -9,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use App\UsuarioEncuesta, App\Usuario, App\RespuestaEncuesta, Custom\Innpulsa;
+use App\UsuarioEncuesta, App\Usuario, App\RespuestaEncuesta, Custom\Innpulsa, Custom\Dinamiza;
 
 class InformeController extends Controller
 {
@@ -82,6 +83,14 @@ class InformeController extends Controller
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 			break;
+			case Dinamiza::$diagnostic:
+				$response->identificacion_usuario = $user->identificacion_usuario;
+				$response->report = Dinamiza::diagnosticReport($answers, $userSurvey);
+				break;
+			case Cenisoft::$diagnostic:
+				$response->identificacion_usuario = $user->identificacion_usuario;
+				$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
+				break;
 		}
 
     	return response()->json($response);

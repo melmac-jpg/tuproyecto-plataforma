@@ -1,6 +1,7 @@
 <?php
 
 return array(
+	'mentor' => 'Mentor|Mentors',
 	'mentoring' => 'Mentoring',
 	'error.title' => 'There is already a mentoring associated with this description for this project, <a href=":url" target="_blank">View</a>.',
 	

@@ -32,6 +32,8 @@ $color-function-factor: -15% !default;
 // 12. Styles for User profile
 // 13. Styles for search section
 // 14. Styles for modules menu
+// 15. Styles for slick slider
+// 16. Styles for lists
 
 // =====================
 // a. list global styles
@@ -340,7 +342,14 @@ ul.list-circles-entrepreneurship {
 
 					ul.list-program-stages {
 
+						.slick-prev, .slick-next {
+							&:before {
+								color: #{$primary-color};
+							}
+						}
+
 						li.tab-program-stage {
+
 							&:hover, &.active {
 								.item-program-stage {
 
@@ -355,12 +364,12 @@ ul.list-circles-entrepreneurship {
 							}
 
 							.item-program-stage {
-
 								.progress-stage {
 									.meter-progress-stage {
 										background-color: #{$secondary-bg-color};
 									}
 								}
+
 								// Stage finalized program
 								&.finalized {
 
@@ -422,10 +431,44 @@ ul.list-circles-entrepreneurship {
 	* =============================
 	*/
 	#course-wrapper {
-
 		.header-section {
 			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
+    ul.nav-interactive{
+      li.tab-title{
+        > a{
+          &:active,&:hover{
+            color: #{$secondary-color} !important;
+          }
+        }
+      }
+      li.active{
+        > a{
+          color: #{$secondary-color} !important;
+        }
+      }
+    }
+    #container-tab-main{
+      li.active{
+        a{
+          i{
+            color: #{$secondary-color} !important;
+          }
+        }
+      }
+      .tab-aprende{
+        color: grey !important;
+        line-height: 2;
+        &:hover{
+          color: #{$secondary-color} !important;
+        }
+      }
+    }
+    .attached-list-theme {
+      .active {
+        background: #{$secondary-bg-color} !important;
+      }
+    }
 	}
 
 	/**
@@ -682,12 +725,70 @@ ul.list-circles-entrepreneurship {
 	*/
 
 	#search-wrapper {
+		.search-results {
+			color: #{$secondary-color};
+		}
+
+		.slick-dots {
+		  .slick-active {
+				button {
+					&:before {
+						color: #{$secondary-color};
+					}
+				}
+			}
+
+			> li {
+				> button {
+					&:hover {
+						&:before {
+						  color: #{$secondary-color};
+						}
+					}
+				}
+			}
+	  }
+
 		.browse-list-search {
 			.item-wrap-list {
 				.content-item-list {
-					.title-item-list {
+					.list-item-title {
 						.highlight-search {
 							color: #{$secondary-color};
+						}
+					}
+				}
+			}
+		}
+
+		.menu-filter-panel {
+			.side-nav-slide {
+				> li {
+					[type="checkbox"] {
+						+ label {
+							&:hover {
+								color: #{$secondary-color} !important;
+
+								&:after, &:before {
+									color: #{$secondary-color};
+								}
+							}
+						}
+					}
+
+					[type="checkbox"]:checked {
+						+ label {
+							border-color: #{$secondary-color};
+							color: #{$secondary-color};
+
+							&:after {
+								color: #{$secondary-color};
+							}
+
+							&:before {
+								border-right-color: #{$secondary-color};
+								border-bottom-color: #{$secondary-color};
+							}
 						}
 					}
 				}
@@ -700,6 +801,11 @@ ul.list-circles-entrepreneurship {
 	* 14. Styles for modules menu tabs
 	* ====================================
 	*/
+
+	.wrapper-module-menu-section, .wrapper-module-responsive-nav, #drop-desk-nav, #drop-main-menu {
+    background-color: rgba($secondary-color, 0.85);
+	}
+
   .wrapper-submenu-section {
     .tabs-sub-nav-alt {
       background-color: #{$secondary-color};
@@ -713,7 +819,7 @@ ul.list-circles-entrepreneurship {
           &.open {
             background-color: #{$secondary-color};
           }
-          
+
           > li {
             background-color: #{$secondary-color};
           }
@@ -721,4 +827,44 @@ ul.list-circles-entrepreneurship {
       }
     }
   }
+
+  /*
+	* ====================================
+	* 15. Styles for slick slider
+	* ====================================
+	*/
+	.slick-slider {
+		.slick-prev, .slick-next {
+			&:not(.slick-disabled) {
+				&:before {
+					color: #{$secondary-color};
+				}
+			}
+		}
+	}
+
+	/*
+	* ====================
+	* 16. Styles for lists
+	* ====================
+	*/
+
+	.content-data-list {
+		.browse-list-mask {
+
+
+			.list-item-wrap {
+
+				&:hover {
+					.content-item-list {
+            .participate-action {
+				      color: #{$secondary-color};
+            }
+				  }
+				}
+			}
+		}
+	}
+
+
 }

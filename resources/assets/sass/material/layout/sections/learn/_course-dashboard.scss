@@ -43,9 +43,6 @@
           font-size: rem-calc(14.4);
           font-weight: 600;
           color: #424242;
-          &:active,&:hover{
-            color: #d80053;
-          }
           @media #{$mobile-only}, #{$small-only},#{$medium-only},#{$large-only},#{$tablet-only} {
             font-size: rem-calc(11.2);
           }
@@ -56,9 +53,6 @@
         border-left:1px solid #c7c7c7 !important;
         border-right:1px solid #c7c7c7 !important;
         border-top:1px solid #c7c7c7 !important;
-        > a{
-          color: #d80053;
-        }
       }
       .spacing{
         width: 30%;

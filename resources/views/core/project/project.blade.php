@@ -39,6 +39,12 @@
 	@include('public.surveytemplates')
 
 	{{-- Templates review programs --}}
-	@include('core.project.reviewprograms.review-113')
-    @include('core.project.reviewprograms.review-198')
+	@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('innpulsa')) {
+		@include('core.project.reviewprograms.review-113')
+		@include('core.project.reviewprograms.review-198')
+	@elseif(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza'))
+		@include('core.project.reviewprograms.review-232')
+	@elseif(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('cenisoft'))
+		@include('core.project.reviewprograms.review-365')
+	@endif
 @stop

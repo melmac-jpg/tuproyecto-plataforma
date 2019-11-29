@@ -452,9 +452,16 @@ html, html a {
 	}
 }
 
+.text-h-lg {
+	font-size: rem-calc($text-large * 2);
+	font-weight: 700;
+}
+
 // Style for headers
 // -----------------
 #{headers(all)} {
+	line-height: 1.2;
+
 	&.thin-header {
 		font: {
 			weight: $font-weight-lighter !important;

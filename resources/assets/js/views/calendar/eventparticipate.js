@@ -76,7 +76,7 @@ app || (app = {});
                 model: _this.model,
                 parameters: {
                     template: _.template($("#modal-participate-event-tpl").html() || ""),
-                    titleConfirm: "¡Participar!",
+                    titleConfirm: "¡Confirma tu interés en el evento!",
                     onConfirm: function () {
 
                         _this.model.save(data, {patch: true, wait: true,

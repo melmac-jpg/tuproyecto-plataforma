@@ -1,21 +1,3 @@
-Skip to content
-Search or jump to…
-
-Pull requests
-Issues
-Marketplace
-Explore
-
-@backend01
-4
-01tuproyecto/plataforma Private
- Code Issues 0 Pull requests 0 Projects 0 Wiki Security Insights
-plataforma/.gitignore
-@backend02 backend02 modify gitignore
-f15be4e 14 days ago
-@krobing@backend02@dropecamargo@dgc1681@backend01
-Executable File  113 lines (89 sloc)  2 KB
-
 # Framework
 /vendor
 /node_modules
@@ -100,7 +82,7 @@ out/
 atlassian-ide-plugin.xml
 
 # Cursive Clojure plugin
-.idea/replstate.xml
+.idea/*
 
 # Crashlytics plugin (for Android Studio and IntelliJ)
 com_crashlytics_export_strings.xml
@@ -128,15 +110,3 @@ fabric.properties
 # End of https://www.gitignore.io/api/phpstorm
 .vscode/*
 *.code-*
-© 2019 GitHub, Inc.
-Terms
-Privacy
-Security
-Status
-Help
-Contact GitHub
-Pricing
-API
-Training
-Blog
-About

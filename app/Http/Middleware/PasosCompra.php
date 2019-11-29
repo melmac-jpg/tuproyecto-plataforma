@@ -38,7 +38,7 @@ class PasosCompra
                 }elseif ($request->query('codigo_compra')) {
                     $purchase_id = $request->query('codigo_compra');
                 }
-        
+
                 if($purchase_id) {
                     list($codigo_compra) = TuProyecto::decryptSrcParams($purchase_id);
                     if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -58,9 +58,9 @@ class PasosCompra
                         Log::error(sprintf('%s:%s', 'App\Http\Middleware\PasosCompra', 'No se encuentra al producto'));
                         abort(404);
                     }
-                } 
- 
-                return redirect()->route('marketplace.compras.create', ['product'=>$product->url_producto, 'purchase'=>$purchase_id]);
+                }
+
+                return redirect()->route('marketplace.compras.offer.create', ['product'=>$product->url_producto, 'purchase'=>$purchase_id]);
             }        				
 		}
         

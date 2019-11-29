@@ -178,7 +178,6 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
-
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
@@ -232,7 +231,7 @@ app || (app = {});
                 validation: {
                     // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
                     itemLimit: 0,
-                    sizeLimit: (12 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                    sizeLimit: (100 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
                 // Events handlers
                 callbacks: {
@@ -280,7 +279,6 @@ app || (app = {});
 		*/
 		onUploadFiles: function (e) {
 			e.preventDefault();
-
 			this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
 
@@ -339,7 +337,6 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
-
             var _this = this,
                 count = 0;
 

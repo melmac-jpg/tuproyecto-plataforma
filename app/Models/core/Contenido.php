@@ -112,7 +112,7 @@ class Contenido extends Model {
 
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-        
+
         $query->leftJoin('core.seo', function($join){
 			$join->on('contenido.codigo_contenido', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('blog'));
@@ -163,7 +163,6 @@ class Contenido extends Model {
 		}
 		$query->orderBy('contenido.fecha_contenido','desc');
 		$query->orderBy('contenido.hora_contenido','desc');
-
 		return $query->take($limit)->get();
 	}
 
@@ -341,7 +340,7 @@ class Contenido extends Model {
 		$object->nickname_usuario = $article->nickname_usuario;
 
         $object->url_profile = $article->usuario->getProfileUrl();
-        
+
         // SEO
 		$object->nombre_facebook = $article->nombre_facebook;
 		$object->nombre_twitter = $article->nombre_twitter;

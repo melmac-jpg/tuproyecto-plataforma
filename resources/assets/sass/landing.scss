@@ -267,16 +267,11 @@
 
   // coomeva
   @import "landing/layout/sections/coomeva/coomeva-header";
-  @import "landing/layout/sections/coomeva/coomeva-slider";
+  @import "landing/layout/sections/coomeva/coomeva-video-banner";
+  @import "landing/layout/sections/coomeva/coomeva-modules";
   @import "landing/layout/sections/coomeva/coomeva-about";
-  @import "landing/layout/sections/coomeva/coomeva-benefits";
   @import "landing/layout/sections/coomeva/coomeva-news";
   @import "landing/layout/sections/coomeva/coomeva-partners";
-  @import "landing/layout/sections/coomeva/coomeva-support";
-
-  // @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
-  // @import "landing/layout/sections/coomeva/coomeva-services-section";
-  // @import "landing/layout/sections/coomeva/coomeva-galardon-section";
 
   // mapacine
   @import "landing/layout/sections/mapacine/mapacine-institution-description";
@@ -386,16 +381,14 @@
 
 // dinamiza
   @import "landing/layout/sections/dinamiza/dinamiza-header";
-  @import "landing/layout/sections/dinamiza/dinamiza-slider";
-	@import "landing/layout/sections/dinamiza/dinamiza-about";
-	@import "landing/layout/sections/dinamiza/dinamiza-activate";
-	@import "landing/layout/sections/dinamiza/dinamiza-programs";
-	@import "landing/layout/sections/dinamiza/dinamiza-mercaton";
-	@import "landing/layout/sections/dinamiza/dinamiza-stats";
+	@import "landing/layout/sections/dinamiza/dinamiza-banner";
+	@import "landing/layout/sections/dinamiza/dinamiza-testimonial";
+	@import "landing/layout/sections/dinamiza/dinamiza-video";
+	@import "landing/layout/sections/dinamiza/dinamiza-ecosistema";
+	@import "landing/layout/sections/dinamiza/dinamiza-register";
+	@import "landing/layout/sections/dinamiza/dinamiza-partners";
 	@import "landing/layout/sections/dinamiza/dinamiza-contact";
 	@import "landing/layout/sections/dinamiza/dinamiza-footer";
-  @import "landing/layout/sections/dinamiza/dinamiza-partners";
-	@import "landing/layout/sections/dinamiza/dinamiza-events";
 
 // sacudete
 	@import "landing/layout/sections/sacudete/sacudete-header";
@@ -408,6 +401,27 @@
   @import "landing/layout/sections/bolivar/bolivar-header";
   @import "landing/layout/sections/bolivar/bolivar-banner";
 	@import "landing/layout/sections/bolivar/bolivar-about";
+
+// compensar
+	@import "landing/layout/sections/compensar/compensar-header";
+	@import "landing/layout/sections/compensar/compensar-slider";
+	@import "landing/layout/sections/compensar/compensar-about";
+	@import "landing/layout/sections/compensar/compensar-target-route";
+	@import "landing/layout/sections/compensar/compensar-projects";
+	@import "landing/layout/sections/compensar/compensar-info-talk";
+	@import "landing/layout/sections/compensar/compensar-tips";
+	@import "landing/layout/sections/compensar/compensar-faq";
+	@import "landing/layout/sections/compensar/compensar-contact";
+	@import "landing/layout/sections/compensar/compensar-footer";
+
+// cenisotf
+  @import "landing/layout/sections/cenisoft/cenisoft-header";
+  @import "landing/layout/sections/cenisoft/cenisoft-banner";
+  @import "landing/layout/sections/cenisoft/cenisoft-services";
+  @import "landing/layout/sections/cenisoft/cenisoft-us";
+  @import "landing/layout/sections/cenisoft/cenisoft-events";
+  @import "landing/layout/sections/cenisoft/cenisoft-news";
+  @import "landing/layout/sections/cenisoft/cenisoft-partners";
 
 
 // states
@@ -490,3 +504,9 @@
 
   // fundación bolívar
 	@import "landing/themes/bolivar/bolivar-main";
+
+  // compensar
+	@import "landing/themes/compensar/compensar-main";
+
+// cenisoft
+  @import "landing/themes/cenisoft/cenisoft-main";

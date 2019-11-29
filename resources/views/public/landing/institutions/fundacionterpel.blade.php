@@ -14,21 +14,11 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-1920x650.png" alt="">
-					<img class="slider-img img-980x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-980x650.png" alt="">
-					<img class="slider-img img-480x650-1" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-disenaelcambio-slider-1-480x650.png" alt="">
-					<div class="slick-slider-content">
-						<div class="row align-middle">
-							<div class="small-8 tablet-6 columns small-centered">
-								<div class="slider-content">
-									<H1 class="slick-title-1 paragraph-hpadding-both">Hoy todos los niños tienen el derecho de graduarse con la <span>mentalidad</span></H1>
-									<h2 class="slick-title-2">"YO PUEDO"</h2>
-								</div>
-							</div>
-						</div>
-					</div>
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-7-1920x650.jpg" alt="">
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-7-1200x650.jpg" alt="">
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-7-480x650.jpg" alt="">
 				</div>
-				<div class="wrap-img-slider">
+				<!-- <div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
@@ -53,7 +43,7 @@
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
-				</div>
+				</div> -->
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}

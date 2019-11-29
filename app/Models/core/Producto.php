@@ -5,11 +5,11 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, Input, Auth, DB, Lang;
+use Validator, Input, Auth, DB, Lang, Log;
 
 use TuProyecto;
 
-use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion;
+use App\Estado, App\ClaseProducto, App\TipoPago, App\RegistroSesion, App\Institucion, App\EntregableServicio, App\ActividadServicio;
 
 class Producto extends BaseModel {
 
@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto', 'descripcion_producto', 'codigo_categoria_prod_insti', 'precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto', 'cantidad_producto', 'imagen_producto', 'domicilio_producto', 'producto_oferta', 'acuerdo_producto', 'modalidad_prestacion_servicio'];
+   	protected $fillable = ['nombre_producto', 'descripcion_producto', 'codigo_categoria_prod_insti', 'precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto', 'cantidad_producto', 'imagen_producto', 'domicilio_producto', 'producto_oferta', 'acuerdo_producto', 'modalidad_prestacion_servicio', 'producto_sin_precio'];
 
 	protected $nullable = ['codigo_iva_producto', 'cantidad_producto', 'modalidad_prestacion_servicio'];
 
@@ -36,12 +36,19 @@ class Producto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-			'precio_producto' => 'required',
             'nombre_producto' => 'required|max:80',
             'resumen_producto' => 'required|string|words:1,200'
-       	);
+           );
+           
+        $messages = [
+        	'precio_producto.required' => Lang::get('marketplace.publication.required', ['attribute' => 'precio']),
+        	'precio_producto.min' => Lang::get('marketplace.publication.required', ['attribute' => 'precio'])
+        ];
 
-     	$validator = Validator::make($data, $rules);
+         $validator = Validator::make($data, $rules);
+         $validator->sometimes('precio_producto', 'required|numeric|min:1', function ($input) {
+            return !$input->producto_sin_precio;
+        });
         if ($validator->passes()) {
      		return true;
         }
@@ -55,7 +62,6 @@ class Producto extends BaseModel {
    	public function isValidPublication($data)
     {
         $rules = [
-            'precio_producto' => 'required|numeric|min:1',
           	'nombre_producto' => 'required|max:80',
             'resumen_producto' => 'required|string|words:1,200',
           	'imagen_producto' => 'required'
@@ -66,7 +72,11 @@ class Producto extends BaseModel {
         	'precio_producto.min' => Lang::get('marketplace.publication.required', ['attribute' => 'precio'])
         ];
 
-     	$validator = Validator::make($data, $rules, $messages);
+        $validator = Validator::make($data, $rules, $messages);
+        $validator->sometimes('precio_producto', 'required|numeric|min:1', function ($input) {
+            return !$input->producto_sin_precio;
+        });
+
         if ($validator->passes()) {
      		return true;
         }
@@ -98,11 +108,11 @@ class Producto extends BaseModel {
 
 
    	public static function getProducts()
-   	{
+   	{		
    		$products = [];
 		$query = Producto::query();
 		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto',
-		 	DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'producto.contador_like', 'precio_producto', 'producto.codigo_clase_producto', 'nombre_categoria_producto','producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario',
+		 	DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'producto.contador_like', 'precio_producto', 'producto_sin_precio','producto.codigo_clase_producto', 'nombre_categoria_producto','producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'entity.nombre_usuario as nombre_entidad', 'modalidad_prestacion_servicio', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', DB::raw(sprintf('%s %s', Producto::$raw_product_modality, 'as modalidad_texto')),
 			// Favorite
 			(Auth::check() ?
@@ -188,7 +198,8 @@ class Producto extends BaseModel {
 				}
     		break;
 
-    		case 'owner':
+			case 'owner':
+				$query->where('producto.codigo_estado', '!=', Estado::getState('removed'));
 				$query->where('producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        break;
 
@@ -315,7 +326,7 @@ class Producto extends BaseModel {
 	* Product list all
 	*/
 	public static function productsByUser()
-	{
+	{		
 		$query = Producto::query();
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
@@ -347,7 +358,7 @@ class Producto extends BaseModel {
 		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario', 'usuario.movil_usuario',
 			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 
 			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"), 
-			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto',
+			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto','producto_sin_precio',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw(sprintf('%s %s', Producto::$raw_product_modality, 'as modalidad_texto')),
 			// Favorite
 			(Auth::check() ?
@@ -411,6 +422,8 @@ class Producto extends BaseModel {
 		return $query->first();
 	}
 
+    
+       
 	/**
 	 * Build Producto.
 	*/
@@ -425,8 +438,10 @@ class Producto extends BaseModel {
 		$object->nombre_producto = $product->nombre_producto;
 		$object->descripcion_producto =  $product->descripcion_producto;
 		$object->contador_like =  $product->contador_like;
-		$object->url_producto = $product->url_producto;
-		$object->precio_producto = doubleval($product->precio_producto);
+        $object->url_producto = $product->url_producto;
+        $precio_producto = $product->producto_sin_precio ? 0 : doubleval($product->precio_producto);
+        $object->precio_producto =  $precio_producto;
+        $object->producto_sin_precio = $product->producto_sin_precio;
 		$object->cantidad_producto = $product->cantidad_producto?:0;
 		$object->manejo_unidades = $product->manejo_unidades;
 		$object->codigo_favorito = $product->codigo_favorito;
@@ -448,8 +463,9 @@ class Producto extends BaseModel {
 		$object->codigo_estado = $product->codigo_estado;
 		$object->domicilio_producto = $product->domicilio_producto;
 		$object->acuerdo_producto = $product->acuerdo_producto;
-		$object->producto_oferta = $product->producto_oferta;
-		$object->descuento = !is_null($product->descuento) ? doubleval($product->precio_producto - $product->descuento) : $product->descuento;
+        $object->producto_oferta = $product->producto_oferta;
+        $descuento = !is_null($product->descuento) ? doubleval($precio_producto - $product->descuento) : $product->descuento;
+		$object->descuento = ($descuento > 0) ? $descuento : null;
 		$object->porcentaje_descuento = $product->porcentaje_descuento;
 		$object->promotion_code = $product->promotion_code;
 
@@ -499,7 +515,36 @@ class Producto extends BaseModel {
 			$newurl = Producto::validateUrl($url_product, $contador);
 		}
 		return $newurl;
-	}
+    }
+    
+    public static function getActivityServicesArray($product)
+    {
+        $query = ActividadServicio::query();
+        $query->select('descripcion_actividad_servicio as desc_actividad_acuerdo', 'responsable_actividad',
+        'sesiones_presenciales_actividad as sesiones_presencial',
+        'horas_sesiones_presen_actividad as sesiones_presencial_horas',
+        'sesiones_virtuales_actividad as sesiones_virtual',
+        'horas_sesiones_virtua_actividad as sesiones_virtual_horas',
+        DB::raw('(CASE WHEN actividad_servicio.responsable_actividad = 1 THEN 1 ELSE 0 END) AS resp_proveedor_actividad'),
+        DB::raw('(CASE WHEN actividad_servicio.responsable_actividad = 2 THEN 1 ELSE 0 END) AS resp_comprador_actividad'),
+        'codigo_estado', 'codigo_producto', 'codigo_actividad_servicio');
+        $query->where('actividad_servicio.codigo_producto', '=', $product->codigo_producto);
+        $query->where('actividad_servicio.codigo_estado', '=', Estado::getState('active'));
+        $query->orderby('codigo_actividad_servicio','asc');
+
+        return $query->get()->toArray();
+    }
+
+    public static function getDeliverableServicesArray($product)
+    {
+        $query = EntregableServicio::query();
+        $query->select('descripcion_entregable_servicio as descripcion_entregable', 'codigo_estado', 'codigo_producto', 'codigo_entregable_servicio');
+        $query->where('entregable_servicio.codigo_producto', '=', $product->codigo_producto);
+        $query->where('entregable_servicio.codigo_estado', '=', Estado::getState('active'));
+        $query->orderby('codigo_entregable_servicio','asc');
+
+        return $query->get()->toArray();
+    }
 
    	/**
 	 * Defining Relations
@@ -507,5 +552,16 @@ class Producto extends BaseModel {
 	public function usuario()
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function activityServices()
+    {
+        return $this->hasMany('App\ActividadServicio','codigo_producto','codigo_producto');
+    }
+
+
+    public function deliverableServices()
+    {
+        return $this->hasMany('App\EntregableServicio','codigo_producto','codigo_producto');
     }
 }

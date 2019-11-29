@@ -278,13 +278,20 @@
 	}
 }
 
+.menu-filter-panel {
+	@include margin-item-top;
+	.title-panel {
+		font-weight: bold;
+	}
+}
+
 .side-nav-slide {
 	@include side-nav;
 	padding-top: 0;
 	height: 100%;
 
 	> li {
-		padding: rem-calc(5 20);
+		padding: rem-calc(5 0);
 
 		// &:not(.divider) {
 		// 	margin: {
@@ -292,10 +299,6 @@
 		// 		right: rem-calc(20);
 		// 	}
 		// }
-
-		&:hover {
-			background-color: $gray-light-alt;
-		}
 
 		&.active {
 			a {
@@ -324,6 +327,18 @@
 				vertical-align: middle;
 			}
 
+			&.check-left {
+
+				&:before, &:after {
+					left: 0px;
+	    		right: auto;
+				}
+
+				&:before {
+					margin-left: rem-calc(-28);
+				}
+			}
+
 			&.check-right {
 				&:before, &:after {
 					right: 0px;
@@ -338,10 +353,16 @@
 					right: 9px;
 				}
 			}
+
+			&.check-left {
+				&:before {
+					left: 24px;
+				}
+			}
 		}
 
 		[type="checkbox"]:not(:checked) + label {
-			&.check-right {
+			&.check-right, &.check-left {
 				> span {
 					color: $tuatara;
 				}
@@ -349,8 +370,52 @@
 				&:before {
 					border-color: $gris;
 					@include border-radius($global-radius);
-					margin-top: rem-calc(4);
 				}
+			}
+		}
+
+		[type="checkbox"] {
+
+			+ label {
+				color: $charcoal;
+				font-size: rem-calc(15);
+				line-height: 20px;
+				padding: rem-calc(8 0 8 30);
+				position: relative;
+				width: 100%;
+				@include border-radius($global-radius);
+				@include transition(box-shadow ease-out 300ms);
+
+				&:after {
+					@extend %font-mdi;
+					content: mdi('pound');
+					position: absolute;
+					top: 50%;
+					margin-top: -8px;
+					left: 15px;
+					margin-right: 4px;
+				}
+
+				&:before {
+					position: absolute;
+					top: 50%;
+					margin-top: -9px;
+					left: auto;
+				}
+
+				&:hover {
+					cursor: pointer;
+				}
+			}
+		}
+
+		[type="checkbox"]:checked {
+
+			+ label:before  {
+				margin-top: -13px;
+				right: 26px;
+				border-top: 2px solid transparent;
+				border-left: 2px solid transparent;
 			}
 		}
 

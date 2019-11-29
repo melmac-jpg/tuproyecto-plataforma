@@ -17,11 +17,19 @@ class Persona extends BaseModel
 	 */
     protected $table = 'core.persona';
 
-   	protected $primaryKey = 'codigo_persona';
+    protected $primaryKey = 'codigo_persona';
+       
 
    	public $timestamps = false;
 
-    protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma'];
+    protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma', 'codigo_especialidad', 'codigo_especialidad_destacada'];
+
+    /**
+	 * The attributes nulleables from the model.
+	 *
+	 * @var array
+	 */
+    protected $appends = ['codigo_especialidad_destacada'];
        
     /**
 	 * The attributes nulleables from the model.
@@ -66,17 +74,33 @@ class Persona extends BaseModel
 
 		// User Mentor
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
-		$query->join('seguridad.rol_usuario', 'persona.codigo_usuario', '=', 'rol_usuario.user_id');
+		$query->leftJoin('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
+        $query->join('seguridad.rol_usuario', 'persona.codigo_usuario', '=', 'rol_usuario.user_id');
+        
+        //
+
+        $query->join('core.usuario_institucion', function($join) {
+            $join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+        $query->join('seguridad.aceptacion_terminos', function($join) {
+            $join->on('aceptacion_terminos.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+        $query->join('param.version_terminos','version_terminos.codigo_version_terminos','aceptacion_terminos.codigo_version_terminos');
+        $query->join('param.terminos_condiciones', function($join) {
+            $join->on('terminos_condiciones.codigo_terminos_condiciones', '=', 'version_terminos.codigo_terminos_condiciones')
+                ->where('terminos_condiciones.tipo_terminos', '=', TerminosCondiciones::getTypeTerms('mentoring'));
+        });
 
 		// City / Country
-		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+		$query->leftJoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftJoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
 		$query->where('rol_usuario.role_id', Rol::getRole('mentor'));
 		$query->where('rol_usuario.codigo_institucion', RegistroSesion::getInstitution());
-		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
-
+        $query->where('rol_usuario.codigo_estado', Estado::getState('active'));
+       
  		if(Input::has('specialty')) {
 
  			$specialty = Input::get('specialty');
@@ -134,6 +158,27 @@ class Persona extends BaseModel
 	public function usuario()
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    /**
+     * acceder al valor de codigo_especialdiad usando el alias codigo_especialidad destacada.
+     *
+     * @return int
+     */
+    public function getCodigoEspecialidadDestacadaAttribute($value)
+    {
+        return $this->attributes['codigo_especialidad'];
+    }
+
+    /**
+     * Set el valor codigo_esepcialidad_destacada
+     *
+     * @param  int  $value
+     * @return void
+     */
+    public function setCodigoEspecialidadDestacadaAttribute($value)
+    {
+        $this->attributes['codigo_especialidad'] = $value;
     }
 
 }

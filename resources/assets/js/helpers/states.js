@@ -25,7 +25,9 @@
                 'rejected': 25,
                 'returned': 26,
                 'finalized': 29,
-                'to_finalize': 30
+                'to_finalize': 30,
+                'review_deliverables': 32,
+                'rejection_of_deliverables': 33
             },
 
             getModule: function (module) {
@@ -137,7 +139,21 @@
                 'vimeo': 4,
                 'html': 5,
                 'imagen': 6,
-                'gallery': 7
+                'gallery': 7,
+                'link':8,
+                'survey':9
+            },
+
+            getIconTypeAttachment: {
+                1: 'mdi mdi-file',
+                2: 'mdi mdi-play-circle-outline',
+                3:'mdi mdi mdi-flash',
+                4: 'mdi mdi-play-circle-outline',
+                5: 'mdi mdi-language-html5',
+                6:'mdi mdi-file-image',
+                7:'mdi mdi-file-image',
+                8: 'mdi mdi-link-variant',
+                9: 'mdi mdi-format-list-checks'
             },
 
             docAttached: {
@@ -244,7 +260,10 @@
 
             getInstitution: {
                 'terpel': 37,
-                'ecopetrol': 53
+                'ecopetrol': 53,
+                'innpulsa':51,
+                'dinamiza':69,
+                'cenisoft': 46
             },
 
             typeNotify: {
@@ -345,7 +364,7 @@
                 advertisement: 2
             },
 
-            confirmMessage: "Estás seguro que quieres eliminar {filename}?"
+            confirmMessage: "Estás seguro de que quieres eliminar {filename}?"
         };
 
     }).call(this);

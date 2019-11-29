@@ -19,9 +19,9 @@ class EvaluacionCompra extends BaseModel
 
 	public $timestamps = false;
 
-	protected $fillable = ['cometario_evaluacion_compra', 'codigo_motivo_cancel_compra', 'tipo_comentario_evaluacion'];
+	protected $fillable = ['cometario_evaluacion_compra', 'cometario_calidad_compra','codigo_motivo_cancel_compra', 'tipo_comentario_evaluacion', 'cor_tipo_comentario_evaluacion'];
 
-    protected $nullable = ['cometario_evaluacion_compra', 'tipo_comentario_evaluacion'];
+    protected $nullable = ['cometario_evaluacion_compra', 'cometario_calidad_compra', 'tipo_comentario_evaluacion', 'cor_tipo_comentario_evaluacion'];
 
     /**
 	* Valid create purchase.

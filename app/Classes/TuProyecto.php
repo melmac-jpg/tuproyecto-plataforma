@@ -1,14 +1,21 @@
 <?php
 
-use App\RegistroSesion;
+use App\RegistroSesion, Carbon\Carbon;
 
 class TuProyecto
 {
 	public static function timeAgo($date = null, $time = null)
 	{
-		if($date === null || $time === null) {
-			return Lang::get('app.undefined_date_time');
+        
+        if($time === null) {
+			$time = '';
 	    }
+        
+        if($date === null || $time === null) {
+			return Lang::get('app.undefined_date_time');
+        }
+        
+
 		$date_time = strtotime($date.' '.$time);
 
 		$etime = time() - $date_time;
@@ -37,6 +44,28 @@ class TuProyecto
 				}
 			}
 		}
+	}
+
+	public static function remainingDaysToEnd($date, $lang = 'es')
+	{
+		if($date === null) {
+			return null;
+		}
+		//$date_time = strtotime($date);
+
+
+		Carbon::setlocale(LC_TIME, 'es');
+
+
+		$date2 = new  Carbon($date);
+		$date1 = Carbon::now();
+
+		if($date1->lessThan($date2)){
+			$message = $date2->diffForHumans($date1, ['syntax' =>1]);
+			return $message;
+		}
+
+		return false;
 	}
 
 	public static function postsDateFormat($date = null, $time = null)
@@ -73,7 +102,10 @@ class TuProyecto
 			case 'complete':
 	    		$date_format = "%s, %s %d, %d";
 				return sprintf($date_format, substr(Lang::get("app.$day_week") ,0), substr(Lang::get("app.$month") ,0), date('d',$date), date('Y',$date));
-	    	case 'month':
+			case 'daymonthnameyear':
+				$date_format = "%d de %s, %d";
+				return sprintf($date_format, date('d',$date),  substr(Lang::get("app.$month") ,0), date('Y',$date));
+			case 'month':
 			    $date_format = "%s %s";
 				return sprintf($date_format, date('Y',$date), Lang::get("app.$month"));
 			case 'day':
@@ -274,6 +306,10 @@ class TuProyecto
 			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => self::category($hit['_categories'])], true);
 			case 'forum': return URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
 			case 'course': return URL::route('aprende.categoria.curso', ['course' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'cursos'], true);
+			case 'product': return URL::route('marketplace.show', ['product' => $hit['url']], true);
+			case 'event': return URL::route('calendario.evento.show', ['event' => $hit['url']], true);
+			case 'mentor': return URL::route('mentoria.mentores.show', ['mentor' => $hit['url']], true);
+			case 'program': return URL::route('convocatoria.convocatoria', ['convocatoria' => $hit['url']], true);
 			default: return;
 		}
 	}

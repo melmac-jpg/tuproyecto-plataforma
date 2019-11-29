@@ -145,7 +145,6 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
 
-            // extend with data filters
             _.extend(data, this.parameters.dataFilter);
 
             data.texto_discucion = window.Misc.stripTags( data.texto_discucion, 'a' );

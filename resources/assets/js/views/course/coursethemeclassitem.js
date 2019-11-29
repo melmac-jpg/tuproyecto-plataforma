@@ -31,6 +31,7 @@ app || (app = {});
             this.listenTo( this.attachments, 'add', this.addOneAttached );
             // this.listenTo( this.attachments, 'reset', this.addAllAttached );
             this.listenTo( this.model, 'active', this.activeTheme );
+            //this.listenTo( this.model, 'sync', this.responseServer );
         },
 
         /**
@@ -52,7 +53,7 @@ app || (app = {});
         * get lecture object of theme
         * @param lecture
         */
-        getLecture: function (lecture) {
+        getLecture: function(lecture) {
             return _.findWhere(this.model.get('adjuntos'), {url_adjunto: lecture});
         },
 

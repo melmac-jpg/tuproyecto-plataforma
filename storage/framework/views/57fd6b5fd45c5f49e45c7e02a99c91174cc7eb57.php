@@ -19,12 +19,14 @@
 
 <?php $__env->startSection('content'); ?>
 	<section id="calls-wrapper">
+        <!-- module navigation -->
 
 		<div class="fx-main-content">
 			
 			<div class="fx-col-content">
 
 				<section id="calls-content" class="calls-content">
+                    <!-- module navigation -->
 					
 					<?php echo $__env->yieldContent('call.content'); ?>
 				</section>

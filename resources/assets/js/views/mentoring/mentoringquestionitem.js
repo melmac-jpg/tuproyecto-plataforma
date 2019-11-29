@@ -14,7 +14,8 @@ app || (app = {});
         tagName: 'tr',
         template: _.template( ($('#mentoring-question-tpl').html() || '') ),
         events: {
-            'click .tp_link-title': 'onValidateTitle'
+            'click .tp_link-title': 'onValidateTitle',
+            'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
         },
         parameters: {
             //
@@ -59,16 +60,63 @@ app || (app = {});
         onValidateTitle: function (e) {
             e.preventDefault();
 
-            if(this.model.get('codigo_estado') != window._tp.getState['pending']){
-                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
-            }else{
+            if(this.model.get('codigo_estado') == window._tp.getState['pending']){
                 var conf = {
                     text: 'La solicitud de asesoría no se ha aprobado.',
                     type: 'alert'
                 };
                 confAlert = $.extend({}, this.configAlert, conf);
                 window.Misc.showAlertBox( confAlert );
+            }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
+                var conf = {
+                    text: 'El proceso de asesoría se encuentra cerrado.',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }else{
+                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
             }
+        },
+
+        onCloseMentoringQuestion: function (e) {
+            e.preventDefault();
+
+                var data = {};
+                data['codigo_estado'] = window._tp.getState['closed'];
+                _this = this;
+                this.model.save(data, {patch: true, wait: true,
+                    success: function (model, resp) {
+                        // response success or error
+                        var text = resp.success ? resp.message : resp.errors,
+                            type = resp.success ? 'success' : 'alert';
+
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                        if( resp.success ){
+                            window.Misc.showAlertBox( _this.configAlert );
+                            _this.$el.html( _this.templateRemove() );
+                            _this.onInstanceViewParticipants(model);
+                        }
+                    }
+                });
+
         }
 
     });

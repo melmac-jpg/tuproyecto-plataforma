@@ -2,10 +2,14 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row col-equal-height valign-center">
 			<div class="tablet-4 columns input-field">
-				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propetario" placeholder="Elige un propetario">
-					<option value="" disabled selected>Elige un propetario</option>
-					<option value="1">Usuario</option>
-					<option value="2">Entidad</option>
+				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
+					<option value="" disabled selected>Elige un propietario</option>
+                    @if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) )     
+					    <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+                    @else
+                        <option value="{{ App\Usuario::typeUser('person') }}">Usuario</option>
+                        <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+                    @endif    
 				</select>
 				<label>Propetario:</label>
 			</div>
@@ -24,9 +28,13 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+                    @if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) )  
+                        <option value="{{App\ClaseProducto::getClassProduct('service')}}">Servicio</option>
+                    @else
+                        @foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+                            <option value="{{ $key }}">{{ $value }}</option>
+                        @endforeach
+                    @endif
 				</select>
 				<label>Clasificación:</label>
 			</div>
@@ -41,13 +49,9 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
-					<option value="" disabled selected>Seleccione una categoria</option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value )
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
+				<select name="codigo_categoria_prod_insti" id="codigo_categoria_prod_insti" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"  data-param="category" data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"   data-placeholder="Seleccione Categoría" placeholder="Seleccione Categoría }}" required>
 				</select>
-				<label>Categoría:</label>
+				<label for="categoria_producto">Categoría:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
@@ -58,8 +62,8 @@
 				</select>
 				<label>Modalidad:</label>
 			</div>
-			<div class="tablet-2 columns input-field">
-				<input type="text" name="precio_producto" id="precio_producto" value="" required placeholder="Precio del producto" class="currency-mask-cop">
+			<div class="tablet-2 columns input-field"> 
+				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop" required>
 				<label for="precio_producto">Precio:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
@@ -69,17 +73,21 @@
 		</div>
 		<br>
 		<div class="row">
-			<div class="tablet-4 columns">
+			<div class="tablet-3 columns">
 				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
 				<label for="domicilio_producto" class="thin-text">Envío Domicilio</label>
 			</div>
-			<div class="tablet-4 columns">
+			<div class="tablet-3 columns">
 				<input name="producto_oferta" id="producto_oferta" type="checkbox" value="true" class="filled-in">
 				<label for="producto_oferta" class="thin-text">Recibir Oferta</label>
 			</div>
-			<div class="tablet-4 columns">
+			<div class="tablet-3 columns">
 				<input name="acuerdo_producto" id="acuerdo_producto" type="checkbox" value="true" class="filled-in">
 				<label for="acuerdo_producto" class="thin-text">Acuerdo de servicio</label>
+			</div>
+            <div class="tablet-3 columns">
+				<input name="producto_sin_precio" id="producto_sin_precio" type="checkbox" value="true" class="filled-in">
+				<label for="producto_sin_precio" class="thin-text">Producto sin precio</label>
 			</div>
 		</div>
 		<br>

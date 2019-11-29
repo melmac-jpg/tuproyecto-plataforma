@@ -20,7 +20,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
+									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.provider.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
 									</select>
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
@@ -37,13 +37,9 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="category" placeholder="Categorías" class="change-choice">
-										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-										@foreach(App\CategoriaProducto::getCategories(true) as $key => $value)
-											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
-										@endforeach
+									<select name="category" id="categoria_producto" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"  data-param="category" data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"   data-placeholder="Seleccione Categoría" placeholder="Seleccione Categoría }}">
 									</select>
-									<label>Categoría:</label>
+									<label for="categoria_producto">Categoría:</label>
 								</div>
 							</div>
 						</li>
@@ -149,7 +145,7 @@
                                         <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                         <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
                                             <li>
-                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                                <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">{{ transtp('marketplace.create.products') }}</a>
                                             </li>
                                             <li>
                                                 <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
@@ -194,7 +190,7 @@
                                 @endif
                                 @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
                                     <li>
-                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">Crear producto</a>
+                                        <a href="<%- window.Misc.urlFull(Route.route('marketplace.create')) %>" class="mdi mdi-plus drop-icon-left">{{ transtp('marketplace.create.products') }}</a>
                                     </li>
                                     <li>
                                         <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
@@ -550,17 +546,16 @@
 									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 								</div>
 							</li>
-						</ul>
-
+						</ul>   
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">
 									<ul class="inline-list-items">
 										<% if(precio_producto) {%>
 										<li>
-                                            <% if(descuento > 0){ %> 
+                                            <% if(descuento > 0){ %>
                                                 <span class="gray-light-text heavy-text text-line-through">
-                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                 </span>
                                                 <br>
                                                 <span class="gray-light-text heavy-text text-xbg">
@@ -570,9 +565,9 @@
                                                     <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                 </span>
-                                            <% }else{ %>    
+                                            <% }else{ %>
                                                 <span class="gray-dark-text heavy-text text-xbg">
-                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                    <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                     <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                 </span>
                                             <% } %>
@@ -632,7 +627,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio)? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%></span>
 						</li>
 						<li>
 							<span class="right">
@@ -646,7 +641,7 @@
 			</div>
 		</div>
     </script>
-    
+
 	{{-- view product roster on list --}}
 	<script type="text/template" id="product-roster-list-tpl">
 		<div class="item-wrap-list radius">
@@ -673,9 +668,9 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-                                    <% if(descuento > 0){ %> 
+                                    <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
                                         <span class="gray-light-text heavy-text text-line-through">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                         </span>
                                         <br>
                                         <span class="gray-light-text heavy-text text-xbg">
@@ -684,9 +679,9 @@
                                         <span class="gray-dark-text heavy-text text-xbg">
                                             <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                         </span>
-                                    <% }else{ %>    
+                                    <% }else{ %>
                                         <span class="gray-dark-text heavy-text text-xbg">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                            <%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                         </span>
                                     <% } %>
 								</li>
@@ -879,7 +874,7 @@
                                                         <% if(!_.isNull(telefono_usuario)){ %><span><%- telefono_usuario %> &middot;</span><% } %>
                                                         <span><%- correo_electronico %></span>
                                                     </span>
-                                                </li>  
+                                                </li>
                                             <% } %>
 											<li>
 												<div class="stars-rating stars-18 readonly disabled">
@@ -964,7 +959,7 @@
                             </div>
                         </div>
                     <% } %>
-                    
+
 					<div class="tablet-6 columns">
 						<div id="section-product-discussion" class="panel-content radius">
 							<div class="" id="wrapper-posts-discussion">
@@ -979,7 +974,7 @@
                                             <input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
                                         {!! Form::close() !!}
                                     <% } %>
-                                        
+
                                     @include('public.noresults', ['message' => 'No hay discusiones'])
                                     <section id="discussion-posts-wrap" class="">
                                         {{-- Render Tasks template --}}
@@ -1043,7 +1038,7 @@
 							<% } %>
 							<% if( precio_producto && state_purchase == 'offered' ) { %>
 								<li>
-									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- producto_sin_precio ? window.copCurrencyF.to(parseFloat(0)) : window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
 							<% if(unidad_producto > 0) { %>
@@ -1101,7 +1096,21 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
-											<% } else { %>
+											<% } else if(state_agreement === window._tp.getState['review_deliverables'] || state_agreement === window._tp.getState['rejection_of_deliverables']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } else if (state_agreement === window._tp.getState['to_finalize']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }} (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											 <% } else { %>
 												<li class="has-image">
 													<i class="mdi mdi-check mdi-24 success vcenter"></i>
 												</li>
@@ -1109,7 +1118,6 @@
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
 											<% } %>
-
 										<% } else { %>
 											<li class="has-image">
 												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
@@ -1217,7 +1225,7 @@
 							<% } %>
 							<% if( precio_producto && state_purchase == 'offered' ) { %>
 								<li>
-									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- producto_sin_precio ? window.copCurrencyF.to(parseFloat(0)) : window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
 							<% if(unidad_producto > 0) { %>
@@ -1268,14 +1276,28 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized'] || state_agreement === window._tp.getState['review_deliverables']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 												</li>
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 												</li>
-											<% } else { %>
+											<% } else if (state_agreement === window._tp.getState['rejection_of_deliverables']) { %>
+											 	<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Pendiente de entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											 <% } else if (state_agreement === window._tp.getState['to_finalize']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }} (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											  <% } else { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 												</li>
@@ -1492,9 +1514,10 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-                                                                                <% if(descuento > 0){ %> 
+
+                                                                                <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
                                                                                     <span class="gray-light-text heavy-text text-line-through">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%>
+                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                                                     </span>
                                                                                     <br>
                                                                                     <span class="gray-light-text heavy-text text-xbg">
@@ -1504,17 +1527,19 @@
                                                                                         <%- window.copCurrencyF.to(parseFloat(descuento)) %>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
-                                                                                <% }else if(precio_oferta > 0){ %>    
+                                                                                <% }else if( (typeof oferta !== 'undefined' && oferta > 0) ){  %>
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_oferta > 0 ? window.copCurrencyF.to(parseFloat(precio_oferta)) : ''%> 
+                                                                                        <%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
-                                                                                    </span>   
-                                                                                <% }else{ %>    
+                                                                                    </span>
+                                                                                <% }else{  %>
+
                                                                                     <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> 
+                                                                                        <%- precio_producto > 0 && !producto_sin_precio ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
                                                                                         <em class="gray-light-text text-xbg normal-text">iva incl.</em>
                                                                                     </span>
                                                                                 <% } %>
+
 																			</li>
 																		</ul>
 																	</div>
@@ -1531,7 +1556,7 @@
                                             </div>
 											<div class="mobile-12 small-4 tablet-4 medium-4 columns">
 												{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']) !!}
-                                            </div>                                            
+                                            </div>
                                             <div class="mobile-12 small-3 medium-3 columns end">
                                                 <a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
                                             </div>
@@ -1560,7 +1585,7 @@
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="lighter-header sky-blue-text title-info">Adjuntos de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<h5 class="lighter-header sky-blue-text title-info"><%- tab == 'compras' ? 'Revisa los entregables de tu servicio' : 'Adjuntos de la venta' %></h5>
 									<!-- <p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p> -->
 								</div>
 							</div>
@@ -1625,7 +1650,7 @@
 										</br>
 										<div class="row">
 											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
+												<% if(tab ==='compras') { %>
 													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
 												<% } else { %>
 													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
@@ -1634,32 +1659,191 @@
 
 												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 													<tbody>
+
 														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 															<tr>
+
 																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% if(tab === 'compras') { %>
+																		<% if(deliverable.direccion_adjunto) { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																		<% } else { %>
+																			<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required disabled>
+																		<% } %>
 																	<% } %>
 																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
 																</td>
 																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
+																	<% if (state_agreement != window._tp.getState['finalized']) { %>
+																		<div class="uploader-attachments-deliverables">
+																			{{-- Render attachements deliverables --}}
+																		</div>
+																	<% } else { %>
+																		<ul class="no-bullet inline-list-grid align-center">
+																			<li class="text-right">
+																				<ul>
+																					<li>
+																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																						<a class="preview-link dark-text" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																							<span class="qq-upload-file-selector qq-upload-file text-md">
+																								<%- deliverable.nombre_adjunto %>
+																							</span>
+																						</a>
+																					</li>
+																				</ul>
+																			</li>
+																			<li class="text-right has-image no-wrap">
+																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																						<i class="mdi mdi-download"></i>
+																					</a>
+																				</div>
+																			</li>
+																		</ul>
+																	<% } %>
 																</td>
 															</tr>
 														<% }) %>
 													</tbody>
 												</table>
+												<% if((purchaser) || (seller && state_agreement == window._tp.getState['finalized'])) { %>
+													<div id="deliverable_final">
+														<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+															<tbody>
+																<tr>
+																	<td class="text-md dark-text">
+																		<% if(tab === 'compras') { %>
+																			<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto %>" class="filled-in" required>
+																		<% } %>
+																		<label for="check_deliverable-<%- codigo_adjunto %>" class="dark-text"> Informe Final </label>
+																	</td>
+																	<td>
+																		<ul class="no-bullet inline-list-grid align-center">
+																			<li class="text-right">
+																				<ul>
+																					<li>
+																						<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																						<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_informe_final %>" href="<%- direccion_adjunto_informe_final %>">
+																							<span class="qq-upload-file-selector qq-upload-file text-md">
+																								<%- nombre_adjunto_informe_final %>
+																							</span>
+																						</a>
+																					</li>
+																				</ul>
+																			</li>
+																			<li class="text-right has-image no-wrap">
+																				<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																					<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_informe_final %>">
+																						<i class="mdi mdi-download"></i>
+																					</a>
+																				</div>
+																			</li>
+																		</ul>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+													<% if(tab === 'ventas') { %>
+														<div id="deliverable_final">
+															<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+																<tbody>
+																	<tr>
+																		<td class="text-md dark-text">
+																			<% if(tab === 'compras') { %>
+																				<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
+																			<% } %>
+																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																		</td>
+																		<td>
+																			<ul class="no-bullet inline-list-grid align-center">
+																				<li class="text-right">
+																					<ul>
+																						<li>
+																							<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																							<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_certificate %>" href="<%- direccion_adjunto_certificate %>">
+																								<span class="qq-upload-file-selector qq-upload-file text-md">
+																									<%- nombre_adjunto_certificate %>
+																								</span>
+																							</a>
+																						</li>
+																					</ul>
+																				</li>
+																				<li class="text-right has-image no-wrap">
+																					<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																						<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_certificate %>">
+																							<i class="mdi mdi-download"></i>
+																						</a>
+																					</div>
+																				</li>
+																			</ul>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</div>
+													<% } %>
+												<% } %>
+												<% if (purchaser && acuerdo_producto) { %>
+													<div class="row">
+														<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
+															<textarea name="cometario_evaluacion_compra" id="comentario_rechazo_entregables" cols="500" rows="3" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+															<label for="comentario_rechazo_entregables" data-error="El campo esta vació o tiene muy pocos caracteres">Si los entrégales no cumplen con lo pactado en el acuerdo de negociación, diligencia este campo y oprime el botón de rechazar. </label>
+														</div>
+													</div>
+												<% } %>
+												{{--  Uploader Final Report Marketplace  --}}
+												<% if (seller && state_agreement != window._tp.getState['finalized']) { %>
+													<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+														<tbody>
+															<tr>
+																<td class="text-md dark-text">
+																	<label for="check_deliverable-" class="dark-text">Informe Final </label>
+																</td>
+																<td>
+																	<div class="uploader-attachments">
+																		{{-- Render report final attach --}}
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+
+													{{-- Uploader Certificate Marketplace --}}
+													<table id="attachements-certificate-purchase" class="strip-separate radius align-center">
+														<tbody>
+															<tr>
+																<td class="text-md dark-text">
+																	<label for="check_deliverable-" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																</td>
+																<td>
+																	<div class="uploader-certificate-attachments">
+																		{{-- Render report final attach --}}
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												<% } %>
 											</div>
 										</div>
 									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
-											<div class="small-11 tablet-4 medium-3 small-centered columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+											<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
+												<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 											</div>
+											<% if(state_agreement != window._tp.getState['finalized']) { %>
+												<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
+													<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit"><%- state_agreement == window._tp.getState['rejection_of_deliverables'] ? 'Enviar' : 'Siguiente'  %></button>
+												</div>
+											<% } %>
+											<% if (purchaser && acuerdo_producto) { %>
+												<div class="mobile-4 small-4 mobile-center tablet-4 medium-3 columns">
+													<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar</button>
+												</div>
+											<% } %>
 										<% } else { %>
 											<div class="small-12 columns save-section">
 												<% if(purchaser){ %>
@@ -1678,6 +1862,46 @@
 							</div>
 						</div>
 					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-6 columns">
+					<div id="wrapper-posts-discussion" class="panel-content radius">
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-sale-deliverables') ) !!}
+							<div class="textarea-post-discussion clearfix">
+								<textarea placeholder="Comenta sobre el acuerdo" required name="texto_discucion" id="texto_discucion_entregables" cols="50" rows="2" class="materialize-textarea validate"></textarea>
+								<label for="texto_discucion_entregables" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+							</div>
+						{!! Form::close() !!}
+						@include('public.noresults', ['message' => 'No hay discusiones'])
+						<section id="discussion-posts-wrap" class="">
+							{{-- Render Tasks template --}}
+						</section>
+					</div>
+				</div>
+				<div class="small-6 columns">
+					<label class="label single text-md lighter-text gray-dark-text">Participantes en esta discusión</label>
+
+					<div id="participant-discussion-deliverables" class="content-data-list">
+						@include('public.noresults', ['message' => 'No hay resultados'] )
+						<ul id="participants-discussion-wrap" class="mobile-block-grid-1 browse-list-users">
+							{{-- Render Tasks template --}}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</script>
+
+		<script type="text/template" id="deliverable-final-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+					<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+					<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+						<tbody>
+
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</script>
@@ -1740,7 +1964,6 @@
 						<div class="row">
 							<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
-
 									<% if(state_purchase == 'confirmed' || state_purchase == 'finalized'){ %>
 										<div class="row">
 											<div class="small-12 columns">
@@ -1773,7 +1996,6 @@
 											</div>
 										</div>
 									<% } %>
-
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -1805,29 +2027,55 @@
 												<label>Elige si tu comentario es positivo, negativo o neutral</label>
 											</div>
 										</div>
-									<% }else if(purchaser && (state_purchase != 'removed' && state_purchase != 'cancelled') ){ %>
+                                    <% }else if(purchaser  && state_purchase != 'cancelled'  ){ %>
 										<div class="row col-equal-height align-bottom">
 											<div class="tablet-7 columns input-field">
-												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+												<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
 													<option value="" selected disabled>Seleccione la opción</option>
 													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser')) as $value)
 													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
 													@endforeach
 												</select>
-												<label>¿Recomienda los servicios prestados por el asesor a otro empresario?</label>
+												<label for="tipo_comentario_evaluacion">{{ transtp('evaluations.typeevaluationcommentpurchaser') }}</label>
 											</div>
 											<div class="tablet-5 columns input-field">
 												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
 											</div>
 										</div>
+                                        <% if( (state_purchase != 'cancelled') && (state_purchase != 'removed'  ) ){ %>
+                                            @php
+                                                $typeEvaluationQualityCommentList = App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser'), 'quality');
+                                            @endphp
+                                            @if( !empty($typeEvaluationQualityCommentList) && ($typeEvaluationQualityCommentList  instanceof Illuminate\Database\Eloquent\Collection) && $typeEvaluationQualityCommentList->isNotEmpty())
+                                                <div class="row col-equal-height align-bottom">
+                                                    <div class="tablet-7 columns input-field">
+                                                        <select name="cor_tipo_comentario_evaluacion" id="tipo_comentario_calidad" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+                                                            <option value="" selected disabled>Seleccione la opción</option>
+                                                            @foreach( $typeEvaluationQualityCommentList as $value)
+                                                                <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="tipo_comentario_calidad"> {{transtp('evaluations.typequalitycommentpurchaser')}}</label>
+                                                    </div>
+                                                    <div class="tablet-5 columns input-field">
+                                                        <textarea required name="cometario_calidad_compra" id="comentario_calidad_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+                                                        <label for="comentario_calidad_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Por qué?</label>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        <% } %>
 									<% } %>
-
 									<div class="row">
-										<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
-											<div class="small-11 tablet-4 medium-3 small-centered columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
+											<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos) && validationDeliverables) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
+
+											<div class="mobile-12 small-12 tablet-offset-2 tablet-4 medium-3 medium-offset-3 columns">
+												<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn  btn-shadow radius btn-lowerc">Ver mis compras</a>
 											</div>
+											<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
+												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn btn-submit" type="submit">Enviar</button>
+											</div>
+
 										<% } else { %>
 											<div class="small-12 columns save-section">
 												<% if(purchaser){ %>
@@ -1839,6 +2087,9 @@
 													</p>
 												<% } %>
 											</div>
+											<div class="small-11 tablet-4 medium-3 small-centered columns">
+												<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+											</div>
 										<% } %>
 									</div>
 
@@ -1847,6 +2098,20 @@
 						</div>
 
 					</div>
+				</div>
+			</div>
+		</script>
+
+		<script type="text/template" id="marketplace-purchase-general-evaluation-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+
+						{{-- Render survey --}}
+						<section id="survey-content" class="survey-content">
+							{{-- Render survey --}}
+						</section>
+
+
 				</div>
 			</div>
 		</script>
@@ -1895,28 +2160,40 @@
 				</div>
 			</div>
         </script>
-        
+
         {{-- Render tempalte item agreement sale activity --}}
-		<script type="text/template" id="item-agreement-sale-activity-tpl">
-			<td><%- desc_actividad_acuerdo %></td>
-			<td>
-				<% if(resp_comprador_actividad === true) { %>
-					<i class="mdi mdi-briefcase mdi-24 gray-light vcenter"></i> Empresario
-				<% }else if(resp_proveedor_actividad === true) { %>
-					<i class="mdi mdi-truck mdi-24 gray-light vcenter"></i> Proveedor
-				<% } %>
-			</td>
-			<td><%- window.moment(fecha_inicial_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
-			<td><%- window.moment(fecha_final_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
-			<td><%- sesiones_presencial %></td>
-			<td><%- sesiones_presencial_horas %></td>
-			<td><%- sesiones_virtual %></td>
-			<td><%- sesiones_virtual_horas %></td>
-			<% if(tab.toLowerCase() == 'ventas') { %>
-				<td class="text-right">
-					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
-				</td>
-			<% } %>
+			<script type="text/template" id="item-agreement-sale-activity-tpl">
+                <td><%- desc_actividad_acuerdo %></td>
+                <td>
+                    <% if(resp_comprador_actividad == true) { %>
+                        <i class="mdi mdi-briefcase mdi-24 gray-light vcenter"></i> Empresario
+                         
+                    <% }else if(resp_proveedor_actividad == true) { %>
+                        <i class="mdi mdi-truck mdi-24 gray-light vcenter"></i> Proveedor
+                    <% } %>
+                </td>
+            <% if((tab.toLowerCase() == 'ventas') && (typeof(codigo_actividad_servicio) !== 'undefined') && (parseInt(codigo_actividad_servicio) > 0) ) { %>
+                <td><input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_producto-<%-codigo_actividad_servicio%>" data-id="<%-codigo_actividad_servicio%>" value="" required pattern="date" class="datepk fecha_inicial_actividad_producto" data-abide-ignore></td>
+                <td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_producto-<%-codigo_actividad_servicio%>" value="" data-id="<%-codigo_actividad_servicio%>" required pattern="date" class="datepk fecha_final_actividad_producto" data-abide-ignore></td>
+            <% }else if((tab.toLowerCase() == 'ventas') && (typeof(codigo_actividad_acuerdo) !== 'undefined') && (parseInt(codigo_actividad_acuerdo) > 0) ) { %>
+                <td><input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_acuerdo-<%-codigo_actividad_acuerdo%>" value="<%- fecha_inicial_actividad_acuerdo%>" data-id="<%-codigo_actividad_acuerdo%>"  required pattern="date" class="datepkactivityagree fecha_inicial_actividad_acuerdo" data-abide-ignore></td>
+                <td><input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo-<%-codigo_actividad_acuerdo%>" value="<%- fecha_inicial_actividad_acuerdo%>" data-id="<%-codigo_actividad_acuerdo%>" required pattern="date" class="datepkactivityagree fecha_final_actividad_acuerdo" data-abide-ignore></td>
+            <% } else { %>
+                <td><%- window.moment(fecha_inicial_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
+                <td><%- window.moment(fecha_final_actividad_acuerdo, 'YYYY-MM-DD').format('DD/MM/YYYY') %></td>
+            <% } %>
+                <td><%- sesiones_presencial %></td>
+                <td><%- sesiones_presencial_horas %></td>
+                <td><%- sesiones_virtual %></td>
+                <td><%- sesiones_virtual_horas %></td>
+
+                <% if( (tab.toLowerCase() == 'ventas') && (typeof(actividad_acuerdo_fija) !== 'undefined') && !actividad_acuerdo_fija ){%>
+                    <td class="text-right">
+                        <a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
+                    </td>
+                <% } else{%>
+                    <td></td>
+                <% }%>
 		</script>
 		<script type="text/template" id="item-agreement-sale-adviser-tpl">
 			<td><%- nombre_usuario_acuerdo %></td>
@@ -1932,7 +2209,7 @@
 		</script>
 		<script type="text/template" id="item-agreement-sale-deliverable-tpl">
 			<td style="width:90%"><%- descripcion_entregable %></td>
-			<% if(tab.toLowerCase() == 'ventas') { %>
+			<% if( (tab.toLowerCase() == 'ventas') && (typeof(entregable_acuerdo_fijo) !== 'undefined') && !entregable_acuerdo_fijo ) { %>
 				<td class="text-right" style="width:10%">
 					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
 				</td>
@@ -1949,4 +2226,7 @@
 			<% } %>
 		</script>
 	@endif
+	@include('public.surveytemplates')
 @stop
+
+

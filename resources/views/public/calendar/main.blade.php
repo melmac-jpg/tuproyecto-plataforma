@@ -15,11 +15,9 @@
 									<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
 							<div class="section-events-filter">
-								<div class="">
-									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
-								</div>
-								<div class="">
-									{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
+								<div class="tablet-6 columns input-field">
+									<label for="fecha_nacimiento_usuario">Fecha del evento</label>
+									<input type="text" name="fecha_evento" id="fecha_evento" value="<% (typeof(fecha_evento) !=='undefined') ? fecha_evento :''  %>"class="dateafterpk validate" required>
 								</div>
 								<div class="">
 									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
@@ -80,7 +78,7 @@
 			<div id="date-events-<%- id %>" class="date-events-content">
 				{{-- Render template id="date-events-content-tpl" --}}
 			</div>
-			<div id="content-events-list-<%- id %>" class="events-content panel-content radius-tablet-up">
+			<div id="content-events-list-<%- id %>" class="events-content">
 				<ul id="calendar-events-list-<%- id %>" class="mobile-block-grid-1 browse-list-mask browse-list-events adaptive-images events-list">
 					{{-- Render Template id="calendar-item-event-tpl" --}}
 				</ul>
@@ -123,26 +121,57 @@
 								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
 									<span>, <%- window.moment(fecha_fin_evento).format("dddd DD [{{ Lang::get('app.of') }}] MMMM [{{ Lang::get('app.of') }}] YYYY") %></span>
 								<% } %>
-								<span class="vertical-separator">·</span>
-								<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+								<% if (hora_inicio_evento || hora_fin_evento) {%>
+									<span class="vertical-separator">·</span>
+									<% if(hora_inicio_evento && !hora_fin_evento) { %>
+										<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %></span>
+									<% } else if (!hora_inicio_evento && hora_fin_evento) { %>
+										<span><%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+									<% } else { %>
+										<span><%- window.moment(hora_inicio_evento, "H:mm").format("HH:mm") %> {{ Lang::get('app.to') }} <%- window.moment(hora_fin_evento, "H:mm").format("HH:mm") %></span>
+									<% } %>
+								<% } %>
 							</li>
 						</ul>
 
-						<div class="bottom-item-list">
-							<ul class="card-user-entry inline-list-grid align-center no-spacing">
-								<li class="has-image">
-									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+
+                        <% if(etapas) { %>
+						<label class="label single dark-text bold-text text-xsm"> Fase(s): <span class="lighter-text gray-dark-text"><%- etapas %></span></label>
+						<br>
+                        <% } %>
+
+                        <% if(etapas) { %>
+						<label class="label single dark-text bold-text text-xsm"> Categoria(s):  <span class="lighter-text gray-dark-text"><%- categorias %></span></label>
+                        <% } %>
+
+                        <div class="event-botom-list">
+                            <ul class="inline-list-grid align-center">
+                                <li class="text-left">
+                                    <% if(nombre_organizador_principal){ %>
+                                    <ul class="card-user-entry inline-list-grid align-center no-spacing">
+								        <li class="has-image">
+									        <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
+										        <img class="rounded-img" src="<%- imagen_organizador_principal ? imagen_organizador_principal : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+									        </a>
+								        </li>
+								        <li class="card-user-name">
+									        <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_organizador}) )  %>" class="bold-text text-sm"><%- nombre_organizador_principal ? nombre_organizador_principal : '' %></a>
+								        </li>
+                                    </ul>
+                                    <% } %>
+                                </li>
+
+                                <li class="text-right">
+                                    <div class="card-user-entry">
+                                        <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
 										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
-									</a>
-								</li>
-								<li class="card-user-name">
-									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="bold-text text-sm"><%- nombre_usuario %></a>
-								</li>
-								<li>
-									 <i class="<%- icono_tipo_evento %> mdi-21 vcenter gray-light right"></i>
-								</li>
-							</ul>
-						</div>
+									    </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
 					</div>
 				</div>
 			</div>
@@ -190,13 +219,21 @@
 							</div>
 							<div>
 								<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isSame(fecha_evento) ) { %>
-								<span class="vertical-separator show-for-tablet-up">·</span>
-								<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
 								{{-- time --}}
-								<span class="time">
-									<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
-									<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
-								</span>
+									<% if (hora_inicio_evento) { %>
+										<span class="vertical-separator show-for-tablet-up">·</span>
+										<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
+										 <% if (hora_inicio_evento && !hora_fin_evento) { %>
+											<span class="time">
+												<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %>
+											</span>
+										<% } else if (hora_inicio_evento && hora_fin_evento) { %>
+											<span class="time">
+												<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
+												<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
+											</span>
+										<% } %>
+									<% } %>
 								<% } %>
 							</div>
 							<div>
@@ -211,7 +248,11 @@
 								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 							</div>
 						</div>
-
+						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
+						<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
+						<br>
+						<label class="label single dark-text text-ms bold-text"> Categorias(s): <span class="lighter-text gray-dark-text text-md"> <%- categorias ? categorias : '' %> </span></label>
+						<br><br>
 						<div class="row">
 							<div class="mobile-12 tablet-9 columns">
 								<div class="event-owner">
@@ -241,9 +282,15 @@
 								<div class="event-url-group">
 									<div class="event-url-icon-group">
 										<i class="activator-selection mdi mdi-14 mdi-content-copy vcenter inst-color-secondary icon-circle gutter-right event-url-icon" title="Haz click para copiar vínculo del evento"></i>
-										<span class="selection-text text-sm gray-base-text">
-											<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
-										</span>
+										<% if(url_evento_organizador) { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-left text-sm" value="<%- url_evento_organizador %>">
+											</span>
+										<% } else { %>
+											<span class="selection-text text-sm gray-base-text">
+												<input readonly class="selection-text event-url medium-text-right text-sm" value="<%- window.Misc.urlFull( Route.route('calendario.evento.show', { evento: url_evento }) ) %>">
+											</span>
+										<% } %>
 									</div>
 								</div>
 							</div>
@@ -394,7 +441,13 @@
 
 	{{-- template edit event title --}}
 	<script type="text/template" id="participate-event-tpl">
-		<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">{{ transtp('event.button.participate') }}</a>
+	@if (isset($event) && $event->registro_interes_evento)
+		@if (isset(Auth::user()->codigo_usuario))
+			<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">{{ transtp('event.button.participate') }}</a>
+		@else
+			<a href="" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right" data-reveal-id="modal-login">{{ transtp('event.button.participate') }} </a>
+		@endif
+	@endif
 	</script>
 
 	{{-- template edit event title --}}

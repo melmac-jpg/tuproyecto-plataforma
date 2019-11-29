@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache;
+use Cache, Log;
 
 class SectorInteres extends Model {
 
@@ -27,17 +27,34 @@ class SectorInteres extends Model {
 
     public static function getInterests()
     {
+        
         if (Cache::has('_reasons_interests_ciiu')) {
             return Cache::get('_reasons_interests_ciiu');
         }
 
         return Cache::rememberForever('_reasons_interests_ciiu', function() {
             $query = SectorInteres::query();
-            $query->select('codigo_sector_interes', 'nombre_sector_interes');
-            $query->where('clase_sector_interes', self::getClass('children'));
-            $query->orderby('codigo_sector_interes', 'asc');
-            $query->orderby('nombre_sector_interes', 'asc');
-            return $query->get();
+            $query->select('sector_interes.codigo_sector_interes', 'sector_interes.nombre_sector_interes');
+            $query->where('sector_interes.clase_sector_interes', self::getClass('children'));
+            $query->join('core.sector_interes_institucion', function($join) {
+                $join->on('sector_interes_institucion.codigo_sector_interes', '=', 'sector_interes.codigo_sector_interes')
+                 ->where('sector_interes_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                 ->where('sector_interes_institucion.codigo_estado', '=', Estado::getState('active'));
+            });
+            $query->orderby('sector_interes.codigo_sector_interes', 'asc');
+            $query->orderby('sector_interes.nombre_sector_interes', 'asc');
+            $results = $query->get();
+                
+            if(!$results || $results->count() == 0){
+                $query = SectorInteres::query();
+                $query->select('sector_interes.codigo_sector_interes', 'sector_interes.nombre_sector_interes');
+                $query->where('sector_interes.clase_sector_interes', self::getClass('children'));
+                $query->orderby('sector_interes.codigo_sector_interes', 'asc');
+                $query->orderby('sector_interes.nombre_sector_interes', 'asc');
+                $results = $query->get(); 
+            }
+    
+            return $results;
         });
     }
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Custom\Cenisoft;
+use Custom\Dinamiza;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -11,7 +13,7 @@ use Auth, Cache, DB, Log, Lang, URL;
 
 use TuProyecto, Custom\Terpel, Custom\Innpulsa;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, Appcatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -44,7 +46,11 @@ class EncuestaController extends Controller
                 return response()->json(Encuesta::getSurveyEntity($user->codigo_usuario));
             }
         }
-        abort(404);
+		$error = "encuesta no encontrada";
+
+        abort(404, $error);
+
+		return response()->json(['success' => false, 'errors' => $error]);
 	}
 
 	/**
@@ -76,13 +82,20 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
-		$survey = Encuesta::getSurveyUrl($id);
+ 
+        $survey = Encuesta::getSurveyUrl($id);
+
 		if(!$survey instanceof Encuesta) {
-			abort(404);
+            Log::error(sprintf('%s:%s', 'EncuestaController show', 'survey not found'));
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'errors' => 'survey not found']);
+            }
+            
+			abort(404,'Survey not found');
 		}
 
 		if ($request->ajax()) {
-
+           
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
@@ -90,28 +103,33 @@ class EncuestaController extends Controller
 				if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
 					abort(403);
 				}
-				$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
-
+                $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
 			}else{
 				// Decrypt src-params
 				if($request->has('codigo_usuario')) {
+
 					list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						abort(403);
-					}
-					$user = Usuario::findOrfail($codigo_usuario);
+                    }
+                    $user = Usuario::findOrfail($codigo_usuario);       
 				}
 
 				// Active form
 				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
-				$resource = $survey->getResource($request);
-
+                $resource = $survey->getResource($request);
+                $states =  [ Estado::getState('active')];
+                if ($request->has('completed')) {
+                    array_push($states, Estado::getState('complete'));
+                }
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
-					// Usuario encuesta
-					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
+                    // Usuario encuesta    
+                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso',$resource->resource)->whereIn('codigo_estado', $states)->first();
+				}else{
+                    $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->whereIn('codigo_estado', $states)->first();
 				}
-			}
-
+            }
+            
 			if(Auth::check() && $userSurvey instanceof UsuarioEncuesta)
 			{
 				$query = RespuestaEncuesta::query();
@@ -120,10 +138,16 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
-			}
+            }
+            
+            
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
-		abort(404);
+		$error = "encuesta no encontrada";
+
+        abort(404, $error);
+
+		return response()->json(['success' => false, 'errors' => $error]);
 	}
 
 	/**
@@ -146,23 +170,29 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
+     
 		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
-				abort(403);
+				$message = 'error con el código de encuesta: ' . $codigo_encuesta;
+				Log::error(sprintf('%s:%s', 'EncuestaController update', $message));
+				abort(403, $message);
 			}
 
 			$survey = Encuesta::find($codigo_encuesta);
 			if(!$survey instanceof Encuesta) {
-				abort(404);
+				$message = 'no se encuentra la encuesta de codigo: ' . $codigo_encuesta;
+                Log::error(sprintf('%s:%s', 'EncuestaController update', $message));
+				abort(404, $message);
 			}
-
+        
 			$response = new \stdClass();
 			$response->message = $survey->respuesta_encuesta;
 
 			$answers = [];
-			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
+            $questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
+         
 			if($questions->count()) {
 
 				// Custom actions before insert survey
@@ -173,8 +203,11 @@ class EncuestaController extends Controller
 					// Before
 					$result = $survey->before($request->all());
 					if(!$result->success){
+                        Log::error(sprintf('%s:%s', 'EncuestaController update', $result->data));
 						return response()->json(['success' => false, 'errors' => $result->data]);
 					}
+
+
 
 					// User manual
 					if($request->has('codigo_usuario')) {
@@ -188,6 +221,8 @@ class EncuestaController extends Controller
 						if(!$user instanceof Usuario) {
 							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "find codigo_usuario $codigo_usuario"));
 						}
+
+
 					}
 
 					// User auto
@@ -198,6 +233,8 @@ class EncuestaController extends Controller
 							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "Usuario no identificado para encuesta"));
 						}
 					}
+
+
 
 					// Usuario encuesta
 					if($request->has('codigo_usuario_encuesta')) {
@@ -233,22 +270,48 @@ class EncuestaController extends Controller
 					if(!$userSurvey instanceof UsuarioEncuesta) {
 						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
 					}
+                
+                    if ($survey->redirect_encuesta) {
+                        $response->redirect_to = $survey->redirect_encuesta ?: null;
+                    }
+
+					if ($survey->redireccion_usuario) {
+						$response->redirect = $survey->redireccion_usuario;
+
+						switch ($survey->codigo_orientacion_encuesta) {
+							case 1:
+								$response->orientacion = 'Entidades';
+								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
+								break;
+							case 2:
+								$response->orientacion = 'Personas';
+								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
+								break;
+						}
+                    } else {
+						$response->redirect = false;
+					}
+
 
 					// Validations
-					$result = $survey->validate($userSurvey, $request->all());
+                    $result = $survey->validate($userSurvey, $request->all());
+                    
+
 					if(!$result->success){
-						return response()->json(['success' => false, 'errors' => $result->error]);
+						Log::error(sprintf('%s:Invalid Survey! %s', 'EncuestaController update',  $result->error));
+						return response()->json(['success' => false,  'errors' => 'Invalid Survey! ' . $result->error]);
 					}
 				}catch(\Exception $e){
-					Log::error($e->getMessage());
+                    Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-
+            
 				// Init save survey
 				DB::beginTransaction();
 				try {
                     foreach ($questions as $question)
 					{
+                                                
 						// Prepare answer response
 						$answerResponse = new \stdClass();
 						$answerResponse->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -442,29 +505,37 @@ class EncuestaController extends Controller
 					}
 
 					// custom actions after insert survey
-					if ($request->has('ended')) {
-                        $survey->callback($user, $request, $userSurvey);                        
-                    }                    
 
+					if ($request->has('ended')) {
+                        $survey->callback($user, $request, $userSurvey);
+					}
+                  
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
 							$response->total_respuestas_padre = $userSurvey->answers( ($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta );
 						}
 					}
-
+                   
 					$response->success = true;
-					$response->respuestas = $answers;                    
-                    
+                    $response->respuestas = $answers;
+
+
 					// Commit Transaction
 					DB::commit();
+
+					if ($request->has('ended')) {
+						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
+                    }
+                    
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
-					return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+					return response()->json(['success' => false,'errors' => trans('app.exception')]);
 				}
 			}
-		}
+        }
+        Log::error(sprintf('%s:%s', 'EncuestaController update', 'Recurso no encontrado'));
 		abort(404);
 	}
 
@@ -551,6 +622,23 @@ class EncuestaController extends Controller
 		return view('core.survey.main');
 	}
 
+	public function responder(Request $request, $survey)
+	{
+		$survey = Encuesta::getSurveyUrl($survey);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+
+		$codigo_usuario = Auth::user()->codigo_usuario;
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
+			abort(404);
+		}
+
+		return view('core.survey.main');
+	}
+
 	/**
 	 * Display the specified resource version review.
 	 *
@@ -574,6 +662,64 @@ class EncuestaController extends Controller
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
 		return redirect()->route('muro.index');
+    }
+    
+    /**
+	 * Check estatus from survey.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function respondida(Request $request)
+	{
+		if($request->ajax())
+    	{
+			if($request->has('codigo_usuario_encuesta'))
+    		{
+				// Decrypt src-params
+	            list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+	            if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
+	                abort(403);
+	            }
+
+	            $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+	            if(!$userSurvey instanceof UsuarioEncuesta){
+	            	abort(403);
+	            }
+
+	            $user = Usuario::find($userSurvey->codigo_usuario);
+	            if(!$user instanceof Usuario) {
+	            	abort(403);
+	            }
+
+	            // Get data
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
+
+
+        		// Prepare response
+        		$response = new \stdClass();
+
+				switch ($userSurvey->codigo_encuesta) {
+					case Innpulsa::$challenge:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
+                    break;
+                    case Innpulsa::$challenge_empodera:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
+					break;
+					case Dinamiza::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
+						break;
+					case Cenisoft::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
+						break;
+				}
+            	return response()->json($response);
+    		}
+    	}
+    	abort(404,'no existe la ruta ajax');
 	}
 
 	/**
@@ -606,8 +752,10 @@ class EncuestaController extends Controller
 	            // Get data
         		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
 
+
         		// Prepare response
         		$response = new \stdClass();
+
 				switch ($userSurvey->codigo_encuesta) {
 					case Innpulsa::$challenge:
 						$response->identificacion_usuario = $user->identificacion_usuario;
@@ -617,11 +765,18 @@ class EncuestaController extends Controller
 						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 					break;
+					case Dinamiza::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Dinamiza::diagnosticReport($answers,$userSurvey);
+						break;
+					case Cenisoft::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
+						break;
 				}
-
             	return response()->json($response);
     		}
     	}
-    	abort(404);
+    	abort(404,'no existe la ruta ajax');
 	}
 }

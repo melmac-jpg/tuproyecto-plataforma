@@ -35,12 +35,11 @@ class ProductoController extends Controller {
 	 */
 	public function index()
 	{
-		if(Request::ajax()){
-			if(Request::has('user')){
+		if(Request::ajax()){			
+			if(Request::has('user')){				
 				return Response::json(Producto::productsByUser());
 			}
-
-			if(Request::has('list') || Request::has('dataId')){
+			if(Request::has('list') || Request::has('dataId')){				
 				return Response::json(Producto::productsList());
 			}
 			return Response::json(Producto::getProducts());
@@ -107,7 +106,8 @@ class ProductoController extends Controller {
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = Producto::validateUrl($seo_url);
-		            $product->codigo_institucion = RegistroSesion::getInstitution();
+                    $product->codigo_institucion = RegistroSesion::getInstitution();
+                    $product->precio_producto = Input::has('producto_sin_precio') && Input::get('producto_sin_precio') ? 0 : Input::get('precio_producto');
 		   			$product->save();
 
 					// Images gallery
@@ -177,7 +177,7 @@ class ProductoController extends Controller {
             $response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
             return Response::json($response);
         }
-        
+
 		return View::make('public/marketplace/main');
 	}
 
@@ -346,7 +346,7 @@ class ProductoController extends Controller {
         if(!Institucion::hasPermission('create-products')) {
             abort(403);
         }
-        
+
 		if (Request::ajax()) {
 
 			$product = Producto::find(Input::get('codigo_producto'));

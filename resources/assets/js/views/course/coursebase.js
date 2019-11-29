@@ -13,9 +13,10 @@ app || (app = {});
 
 		el: '#course-content',
 		template: _.template( ($('#course-main-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
 		events: {
-            'click #checkbox1': 'clickFilter1',
-            'click #checkbox2': 'clickFilter2'
+            'change #form-filter-courses': 'clickFilter1',
+            'click #onback':'onback',
 		},
 		parameters: {
 			type: 'default',
@@ -33,9 +34,11 @@ app || (app = {});
 				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
 			// Init Attributes
+			this.callListNoted = new app.CourseList();
 			this.callListCourse = new app.CourseList();
 			this.callListWebinar = new app.CourseList();
 			this.callListLecture = new app.CourseList();
+
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -62,13 +65,13 @@ app || (app = {});
 			// Initialize Attributes
 			var attributes = {};
 			attributes.type = this.parameters.type;
-
-			this.$el.html( this.template(attributes) );
-
 			this.$wrapperCourse = this.$('#contentnav-course-list');
+			this.$wrapperNoted = this.$('#contentnav-noted-list');
 			this.$wrapperWebinar = this.$('#contentnav-webinar-list');
 			this.$wrapperLecture = this.$('#contentnav-lecture-list');
-			this.$el.html( this.template(attributes) );
+            this.$el.html( this.template_navbar(attributes));
+			this.$el.append( this.template(attributes) );
+
 
 			$( window ).off("scroll");
 		},
@@ -113,6 +116,16 @@ app || (app = {});
 						_this.onGetBrowse();
 					},
 					'cursos' : function() {
+					    var paramsNoted = {
+                            el: _this.$('#content-section-courses'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'coursesNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'coursesNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-courses')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-courses'),
 							collection: _this.callListCourse,
@@ -123,10 +136,20 @@ app || (app = {});
 								'ul-view': _this.$('#browse-list-courses')
 							}
 						};
-
+						_this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'webinars' : function() {
+                        var paramsNoted = {
+                            el: _this.$('#content-section-webinars'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'webinarsNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'webinarsNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-webinars')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-webinars'),
 							collection: _this.callListCourse,
@@ -137,10 +160,20 @@ app || (app = {});
 								'ul-view': _this.$('#browse-list-webinars')
 							}
 						};
-
+                        _this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'conferencias' : function() {
+                        var paramsNoted = {
+                            el: _this.$('#content-section-lectures'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'lecturesNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'lecturesNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-lectures')
+                            }
+                        };
 						var params = {
 							el: _this.$('#content-section-lectures'),
 							collection: _this.callListCourse,
@@ -151,7 +184,7 @@ app || (app = {});
 								'ul-view': _this.$('#browse-list-conferencias')
 							}
 						};
-
+                        _this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
 					'micontenido' : function() {
@@ -188,7 +221,29 @@ app || (app = {});
 		*/
 		onGetBrowse: function () {
 
+
+            if( this.courseNotedListView instanceof Backbone.View ) {
+                this.courseNotedListView.stopListening();
+                this.courseNotedListView.undelegateEvents();
+            }
+
+            // Intance and get Data of Course list view
+            this.courseNotedListView = new app.CourseBrowseListView( {
+                el: this.$wrapperNoted,
+                collection: this.callListCourse,
+                parameters: {
+                    dataFilter: {
+                        typeCourse: 'noted',
+                        limit: 3
+                    },
+                    'ul-view': this.$('#course-content-noted')
+                }
+            } );
+            this.courseNotedListView.render();
+            this.courseNotedListView.trigger('getdata');
+
 			// Collection Browse filter for course
+
 
 			if( this.courseBrowseListView instanceof Backbone.View ) {
 				this.courseBrowseListView.stopListening();
@@ -202,7 +257,7 @@ app || (app = {});
 				parameters: {
 					dataFilter: {
 						typeCourse: 'course',
-						limit: 5
+                        limit: 5
 					},
 					'ul-view': this.$('#course-content-list')
 				}
@@ -275,27 +330,85 @@ app || (app = {});
 			this.courseListView.render();
 			this.courseListView.trigger('getdata');
 		},
-        clickFilter1: function(){
-            var mensaje = " la funcion se ejecuto y valor del check es: ";
-            var check1 = $("#checkbox1").prop("checked");
-            if(check1){
-                mensaje = mensaje+check1;
-            }else{
-                mensaje = mensaje+check1;
-            }
-            alert(mensaje);
-        },
-        clickFilter2: function(){
-            var mensaje = " la funcion se ejecuto y valor del check es: ";
-            var check1 = $("#checkbox2").prop("checked");
-            if(check1){
-                mensaje = mensaje+check1;
-            }else{
-                mensaje = mensaje+check1;
-            }
-            alert(mensaje);
-        }
+        renderViewLearnNoted: function (paramsNoted) {
 
+            paramsNoted || (paramsNoted = {});
+
+            if( this.courseNotedView instanceof Backbone.View ) {
+                this.courseNotedView.stopListening();
+                this.courseNotedView.undelegateEvents();
+            }
+            this.courseNotedView = new app.CourseNotedListView( paramsNoted );
+            this.courseNotedView.render();
+            this.courseNotedView.trigger('getdata');
+
+        },
+        clickFilter1: function(e){
+		    e.preventDefault();
+		    var ul, container, type, check1, check2;
+            var _this = this;
+		    var typeurl = this.parameters.type;
+            switch (typeurl) {
+                case "cursos":
+                    ul = _this.$('#browse-list-courses');
+                    container =  _this.$('#content-section-courses');
+                    type = "course";
+                    check1 = $('#payment-courses').prop("checked");
+                    check2 = $('#free-courses').prop("checked");
+                    break;
+                case "webinars":
+                    ul = _this.$('#browse-list-webinars');
+                    container =  _this.$('#content-section-webinars');
+                    type = "webinar";
+                    check1 = $('#payment-webinars').prop("checked");
+                    check2 = $('#free-webinars').prop("checked");
+                    break;
+                case "conferencias":
+                    ul = _this.$('#browse-list-conferencias');
+                    container =  _this.$('#content-section-conferencias');
+                    type = "lecture";
+                    check1 = $('#payment-lectures').prop("checked");
+                    check2 = $('#free-lectures').prop("checked");
+                    break;
+                case "micontenido":
+                    ul = _this.$('#browse-list-mycourses');
+                    container =  _this.$('#content-section-mycourses');
+                    type = "micontenido";
+                    check1 = $('#payment-mycourses').prop("checked");
+                    check2 = $('#free-mycourses').prop("checked");
+                    break;
+                default:
+                    console.log("No hay resultados");
+                    break;
+            }
+            var params = {
+                el: container,
+                collection: _this.callListCourse,
+                parameters: {
+                    type: type,
+                    action: '',
+                    dataFilter: {},
+                    'ul-view': ul
+                }
+            };
+            if(check1 && check2){
+                params.parameters.dataFilter = {typeCourse: type,payment: ''};
+                _this.renderViewLearn(params);
+            }else if (check1 && !check2){
+                params.parameters.dataFilter = {typeCourse: type,payment: 'pago'};
+                _this.renderViewLearn(params);
+            }else if(check2 && !check1){
+                params.parameters.dataFilter = {typeCourse: type,payment: 'gratis'};
+                _this.renderViewLearn(params);
+            }else{
+                params.parameters.dataFilter = {typeCourse: type,payment: ''};
+                _this.renderViewLearn(params);
+            }
+        },
+        onback: function (e) {
+            e.preventDefault();
+            history.back(1);
+        }
 	});
 
 })(jQuery, this, this.document);

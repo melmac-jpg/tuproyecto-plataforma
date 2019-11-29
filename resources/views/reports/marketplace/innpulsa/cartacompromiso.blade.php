@@ -1,118 +1,124 @@
 @extends('reports.layout', ['title' => $title, 'type' => 'PDF'])
 @section('content')
-<table class="rtable" border="0" cellspacing="0" cellpadding="0">
-    <tbody>
-        <tr>
-            <th class="center titleespecial">
-            CARTA DE COMPROMISO SUSCRITA POR {{ strtoupper($data->nombre_empresa) }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015 (INNPULSA COLOMBIA)
-            </th>
-        </tr>
-    </tbody>
-</table>
-<br>
-<p class="justify">El suscrito {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}, identificado con la cédula de ciudadanía número {{ $data->identificacion_rep_legal }} expedida en {{ $data->ciudad_rep_legal }}, quien actúa en nombre y representación legal de {{ strtoupper($data->nombre_empresa) }}, sociedad domiciliada en la ciudad de {{ $data->ciudad_empresa }}, identificada con NIT {{ $data->nit_empresa }}, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará LA EMPRESA, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
+	<table class="rtable" border="0" cellspacing="0" cellpadding="0">
+		<tbody>
+		<tr>
+			<th class="center titleespecial">
+				CARTA DE COMPROMISO SUSCRITA POR {{ strtoupper($data->nombre_empresa) }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL - INNPULSA COLOMBIA
+			</th>
+		</tr>
+		</tbody>
+	</table>
+	<br>
+	<p class="justify">El suscrito {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}, identificado con la cédula de ciudadanía número {{ $data->identificacion_rep_legal }} expedida en {{ $data->ciudad_rep_legal }}, quien actúa en nombre y representación legal de {{ strtoupper($data->nombre_empresa) }}, sociedad domiciliada en la ciudad de {{ $data->ciudad_empresa }}, identificada con NIT {{ $data->nit_empresa }}, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará LA EMPRESA, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial quien en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
 
-<h3 class="justify">CONSIDERACIONES: </h3>
+	<h3 class="justify">CONSIDERACIONES: </h3>
 
-<ol>
-	<li class="justify">Que la Ley 1753 de 2015 (Plan Nacional de Desarrollo 2014-2018) en su artículo 13 ordenó la unificación del Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y de la Unidad de Desarrollo e Innovación en los siguientes términos:
-		<p class="justify">Artículo 13º. Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación: Unifíquese en un sólo patrimonio autónomo el Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación, creados por la Ley 590 de 2000 y 1450 de 2011. Este patrimonio autónomo, se regirá por normas de derecho privado, y será administrado por el Banco de Comercio Exterior S.A. (Bancóldex), de acuerdo con los lineamientos que fije el Gobierno Nacional a través de la Política pública que para el efecto defina el Ministerio de Comercio, Industria y Turismo.</p>
-		<p class="justify">Los recursos que integrarán el patrimonio autónomo son los siguientes:</p>
-
+	<p class="justify"> <b> PRIMERA: </b> Que la Ley 1753 de 2015 (Plan Nacional de Desarrollo 2014-2018) en su artículo 13 ordenó la unificación del Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y de la Unidad de Desarrollo e Innovación en los siguientes términos: </p>
+	<p class="justify"> “Artículo 13º. Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación: Unifíquese en un sólo patrimonio autónomo el Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación, creados por la Ley 590 de 2000 y 1450 de 2011. Este patrimonio autónomo, se regirá por normas de derecho privado, y será administrado por el Banco de Comercio Exterior S.A. (Bancóldex), de acuerdo con los lineamientos que fije el Gobierno Nacional a través de la Política pública que para el efecto defina el Ministerio de Comercio, Industria y Turismo”. </p>
+	<p class="justify"> <b> SEGUNDA: </b>  Que conforme a lo ordenado en el artículo 13 de la Ley 1753 de 2015, el 15 de julio de 2015 se celebró entre el Ministerio de Comercio, Industria y Turismo y el Banco de Comercio Exterior de Colombia S.A. – Bancóldex, el Convenio Interadministrativo 375, estableciendo las directrices para el cumplimiento de dicha administración por parte de BANCÓLDEX. </p>
+	<p class="justify"> <b> TERCERA:</b> Que el artículo 126 de la Ley 1815 del 7 de diciembre del año 2016 por medio de la cual “se decreta el Presupuesto de Rentas y Recursos de Capital y Ley de Apropiaciones para la vigencia fiscal del 1o de enero al 31 de diciembre de 2017”, estableció que “Los patrimonios autónomos cuya administración haya sido asignada por ley al Banco de Comercio de Colombia S.A. – Bancóldex, podrán administrarse directamente por este o a través de sus filiales”. </p>
+	<p class="justify"> <b> CUARTA: </b> Que en razón a la autorización legal impartida y por definición de Política por parte del Ministerio de Comercio, Industria y Turismo, Bancóldex, Fiduciaria Colombiana de Comercio Exterior S.A., sociedad de servicios financieros de economía mixta indirecta del orden nacional, filial de Bancóldex y el Ministerio de Comercio, Industria y Turismo, suscribieron el 24 de marzo de 2017 contrato de cesión del Convenio 375 de 2015 con efectos a partir del 1º de abril de 2017. </p>
+	<p class="justify"> <b> QUINTA: </b> Una vez celebrado el contrato de cesión de posición contractual, el Ministerio de Comercio, Industria y Turismo y Fiduciaria Colombiana de Comercio Exterior S.A. Fiducóldex S.A. celebraron el contrato de fiducia mercantil de administración número 006-2017 cuyo objeto es la administración del patrimonio autónomo Unidad de Gestión de Crecimiento Empresarial - Innpulsa Colombia, por parte de Fiducóldex, quien actúa como vocera del mismo. </p>
+	<p class="justify"> <b> SEXTA: </b> Que uno de los objetivos principales de INNPULSA COLOMBIA es acompañar y propiciar las condiciones necesarias para que los emprendedores innovadores y el ecosistema de emprendimiento se consoliden y potencialicen, generando sostenidamente empresas innovadoras de alto crecimiento que impacten positivamente el país. </p>
+	<p class="justify"> INNPULSA COLOMBIA estimula la creación de alianzas entre el sector público, el sector privado y la academia, como eje fundamental del desarrollo empresarial y pilar de la estrategia nacional de innovación y trabaja por generar una cultura del emprendimiento y la innovación en el país. </p>
+	<p class="justify"> <b> SÉPTIMA: </b> Que el día 03 de octubre de 2016, INNPULSA COLOMBIA abrió la invitación pública “ALDEA Emprendamos juntos una aventura que nos conecta” la cual tiene por objeto “Apoyar a empresarios y emprendedores innovadores en Colombia a superar sus obstáculos y encontrar financiación, dinamizando sus entornos regionales de innovación y emprendimiento, para que alcancen el máximo potencial de sus empresas, a través de una comunidad en la que pueden encontrar conexiones claves.” </p>
+	<p class="justify"> <b> OCTAVA: </b> Qué en cumplimiento de sus objetivos, INNPULSA COLOMBIA busca por medio de ALDEA construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: Primer Reto: ¡Conozcámonos!, Segundo Reto: ¡Conversa con Expertos!, Tercer Reto: ¡Conéctate con tus asesores!, y Cuarto Reto: ¡Levantemos Capital! </p>
+	<p class="justify"> <b> NOVENA: </b> Que luego de realizados y superados el primer y segundo reto del programa ALDEA definidos en los términos de invitación, LA EMPRESA ha pasado a desarrollar el tercer reto ¡Conéctate con tus asesores!, de acuerdo con la identificación y priorización de sus necesidades empresariales, por lo anterior, ha sido acreedor(a) de la(s) llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} ${{ number_format($valor_llave_acceso,0,',','.') }} para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia. </p>
+	<p class="justify"> Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas de acuerdo con el resultado del reto 2 ¡Conversa con Expertos¡:  </p>
+	@foreach($categories as $category)
 		<ul>
-			<li class="justify">Recursos provenientes del Presupuesto General de la Nación.</li>
-			<li class="justify">Recursos aportados por las entidades nacionales, territoriales o por particulares a través de convenios o trasferencias.</li>
-			<li class="justify">Donaciones.</li>
-			<li class="justify">Recursos de cooperación nacional o internacional.</li>
-			<li class="justify">Rendimientos financieros generados por los recursos entregados, los cuales se reinvertirán de pleno derecho en el vehículo.</li>
-			<li class="justify">Las utilidades del Banco de Comercio Exterior (Bancóldex) previa aprobación del CONPES.</li>
-			<li class="justify">Los demás recursos que obtenga o se le asignen a cualquier título.</li>
+			<li>{{ $category->nombre_cat_padre_producto }}</li>
 		</ul>
-		<p class="justify">Los gastos de funcionamiento y administración en que incurra por la operación de este patrimonio se reintegrarán a Bancóldex.</p>
-	</li>
-	<li class="justify">Que conforme a lo ordenado en el artículo 13 de la Ley 1753 de 2015, el 15 de julio de 2015 se celebró entre el Ministerio de Comercio, Industria y Turismo y el Banco de Comercio Exterior de Colombia S.A.– Bancóldex, el Convenio Interadministrativo 375 de 2015 para dar cumplimiento al artículo 13 de la Ley 1753 de 2015, estableciendo las directrices para el cumplimiento de dicha administración por parte de BANCÓLDEX. De esta manera, la Unidad de Desarrollo e Innovación se transforma en la Unidad de Gestión de Crecimiento Empresarial, en adelante INNPULSA COLOMBIA por su marca comercial, la cual nace como un esfuerzo del Gobierno Nacional por generar condiciones para apalancar el desarrollo empresarial del País desde la innovación.</li>
-	<li class="justify">Que el artículo 126 de la Ley 1815 del 7 de diciembre del año 2016 por medio de la cual “se decreta el Presupuesto de Rentas y Recursos de Capital y Ley de Apropiaciones para la vigencia fiscal del 1o de enero al 31 de diciembre de 2017”, estableció que “Los patrimonios autónomos cuya administración haya sido asignada por ley al Banco de Comercio de Colombia S.A. – Bancóldex, podrán administrarse directamente por este o a través de sus filiales”.</li>
-	<li class="justify">Que en razón a la autorización legal impartida y, por definición de Política por parte del Ministerio de Comercio, Industria y Turismo, Bancóldex, Fiduciaria Colombiana de Comercio Exterior S.A., sociedad de servicios financieros de economía mixta indirecta del orden nacional, filial de Bancóldex y el Ministerio de Comercio, Industria y Turismo, suscribieron el 24 de marzo de 2017 contrato de cesión del Convenio 375 de 2012 con efectos a partir del 1º de abril de 2017.</li>
-	<li class="justify">Una vez celebrado el contrato de cesión de posición contractual, el Ministerio de Comercio, Industria y Turismo y Fiduciaria Colombiana de Comercio Exterior S.A. FIDUCOLDEX S.A. celebraron el contrato de fiducia mercantil de administración número 006-2017 cuyo objeto es la administración del patrimonio autónomo Unidad de Gestión de Crecimiento Empresarial INNPULSA COLOMBIA por parte de FIDUCOLDEX, quien actúa como vocera del mismo.</li>
-	<li class="justify">
-	Que el objetivo principal de INNPULSA COLOMBIA es intervenir sobre los diferentes actores del sector productivo para conseguir que más innovadores y empresarios incursionen en procesos de desarrollo empresarial jalonados por la innovación. INNPULSA COLOMBIA estimula la creación de alianzas entre el sector público, el sector privado y la academia, como eje fundamental del desarrollo empresarial y pilar de la estrategia nacional de innovación y trabaja por generar una cultura del emprendimiento y la innovación en el país.
-	</li>
-	<li class="justify">
-	Que el día 03 de octubre de 2016, INNPULSA COLOMBIA abrió la invitación pública “ALDEA Emprendamos juntos una aventura que nos conecta” la cual tiene por objeto “Apoyar a empresarios y emprendedores innovadores en Colombia a superar sus obstáculos y encontrar financiación, dinamizando sus entornos regionales de innovación y emprendimiento, para que alcancen el máximo potencial de sus empresas, a través de una comunidad en la que pueden encontrar conexiones claves.”
-	</li>
-	<li class="justify">
-	Que en cumplimiento de sus objetivos, INNPULSA COLOMBIA busca por medio de ALDEA construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: Primer Reto: ¡Conozcámonos!, Segundo Reto: ¡Conversa con Expertos!, Tercer Reto: ¡Conéctate con tus asesores!, y Cuarto Reto: ¡Levantemos Capital!.
-	</li>
-	<li class="justify">
-	Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, LA EMPRESA ha sido acreedora de la(s)llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia.
-	</li>
-	<li class="justify">Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas:
-		@foreach($categories as $category)
-		<ul>
-			<li>{{ $category->nombre_categoria_producto }}</li>
-		</ul>
-		@endforeach
-	</li>
-	<li class="justify">Que INNPULSA COLOMBIA suministrará a LA EMPRESA información de los asesores y servicios especializados que se encuentran en cada una de las temáticas mencionadas anteriormente, la descripción del servicio, alcance, precio, equipo de trabajo, entre otra información para facilitar la selección del ASESOR por parte de LA EMPRESA.</li>
-	<li class="justify">Que LA EMPRESA deberá escoger, contactar y negociar a partir de las temáticas de servicio mencionadas y valor de la llave de acceso correspondiente aquellos asesores que le resulten más atractivos a partir de la información enviada previamente por INNPULSA COLOMBIA para la prestación del servicio.</li>
-	<li class="justify">Que por la naturaleza y propósitos del programa ALDEA, resulta crucial la participación activa y comprometida de LA EMPRESA como un actor clave alrededor del cual se desarrollarán gran parte las actividades del mismo.</li>
-	<li class="justify">Que LA EMPRESA firma la presente carta de compromiso para su vinculación y participación en el tercer reto del programa ALDEA.
-	</li>
-</ol>
-<p class="justify">Previas las anteriores consideraciones la presente carta de compromiso se regirá por las siguientes:</p>
-<h3 class="text-center">CLÁUSULAS: </h3>
-<p class="justify">PRIMERA. - En virtud de la presente CARTA DE COMPROMISO y de conformidad con lo establecido en la Invitación publicada el 3 de octubre de 2016 con sus respectivas adendas, LA EMPRESA se obliga de forma unilateral, incondicional e irrevocable a favor de INNPULSA COLOMBIA a:</p>
-<ol>
-	<li class="justify">A participar de forma activa y comprometida en todas las actividades propuestas en el marco del programa ALDEA.</li>
-	<li class="justify">Seleccionar en un plazo prudente, que en todo caso no podrá ser superior a treinta (30) días siguientes a la entrega de la información relacionada con el listado de asesores por parte de INNPULSA COLOMBIA, al ASESOR que prestará el/los servicios que permitirán solucionar las problemáticas previamente identificadas y priorizadas y para las cuales fue otorgada la llave de acceso correspondiente.</li>
-	<li class="justify">Realizar el proceso de negociación de manera directa con el/los ASESORES habilitados por INNPULSA COLOMBIA en cuanto al objeto, alcance y valor de los servicios, así como demás aspectos que considere indispensables para la adecuada ejecución del objeto y la protección de sus intereses. Serán de exclusiva responsabilidad de LA EMPRESA las condiciones pactadas en el correspondiente “Acuerdo de negociación” que resultare de lo acordado entre las Partes del mismo y en tal sentido INNPULSA COLOMBIA no será responsable por cualquier perjuicio ocasionado por lo pactado u omitido en dicho acuerdo.</li>
-	<li class="justify">Firmar el “Acuerdo de Negociación” pactado con el ASESOR, en el cual se describirá el alcance, actividades, número de sesiones de trabajo, entregables, resultados y demás condiciones pactadas del/los servicio(s) correspondiente(s) que se definan de común acuerdo con EL ASESOR, para asegurar la prestación del servicio en el plazo, precio y calidad esperada. Al respecto, se precisa que dicho acuerdo deberá ser aprobado por INNPULSA COLOMBIA de forma previa a la firma del mismo, para lo cual su labor de revisión se circunscribirá, por una parte, a verificar que el acuerdo contemple los servicios recomendados como resultado de las actividades desarrolladas en el segundo reto del programa ALDEA y por otra, a que el servicio se defina a partir de las condiciones habilitadas por INNPULSA COLOMBIA en relación con los servicios que deberán ser prestados por los asesores, las demás condiciones que se pacten en el acuerdo, se reitera, serán de exclusiva responsabilidad de LA EMPRESA .</li>
-	<li class="justify">Recibir el/los servicio(s) conforme al alcance, actividades, número de sesiones de trabajo, entregables, resultados y condiciones pactadas y consignadas en el documento denominado “Acuerdo de negociación” firmado entre el ASESOR y LA EMPRESA.</li>
-	<li class="justify">Disponer el equipo de trabajo necesario para el desarrollo de las actividades que permitan la prestación del servicio por el ASESOR e informar a INNPULSA COLOMBIA quien será el interlocutor encargado de coordinar tales actividades (agendas, reuniones, participación de los actores requeridos, lugares de reunión, logística, etc.)</li>
-	<li class="justify">Recibir y aplicar los conocimientos y herramientas transferidos por EL ASESOR conforme a los servicios prestados y consignados en el acuerdo de negociación firmado entre el ASESOR y LA EMPRESA.</li>
-	<li class="justify">Suministrar a INNPULSA COLOMBIA la información que ésta le solicite para adelantar la supervisión del contrato de prestación de servicios celebrado entre ésta y EL ASESOR, así como aquella información que le permita a INNPULSA COLOMBIA conocer la evolución de LA EMPRESA a partir del recibo del servicio prestado por el ASESOR.</li>
-	<li class="justify">Mantener en forma permanente a disposición de INNPULSA COLOMBIA, los soportes documentales relacionados con la ejecución del acuerdo de negociación (control de asistencia de las sesiones de trabajo, correos electrónicos, conceptos, entre otros)</li>
-	<li class="justify">Informar a INNPULSA COLOMBIA sobre el desempeño, disposición y compromiso del ASESOR prestador del servicio.</li>
-	<li class="justify">A la finalización del Acuerdo de Negociación deberá presentar a INNPULSA COLOMBIA una evaluación integral del servicio prestado por EL ASESOR en el formato que para estos efectos se establezca.</li>
-	<li class="justify">Si el precio del servicio negociado supera el valor del servicio habilitado por INNPULSA COLOMBIA, bien sea porque se haya pactado un alcance del servicio superior al habilitado o por un aumento en la tasa de cambio (en el caso de servicios ofertados por asesores extranjeros en monedas diferentes a pesos colombianos - COP), este valor adicional deberá ser asumido por LA EMPRESA en un primer pago que realizará ésta al ASESOR; INNPULSA COLOMBIA no tendrá ninguna responsabilidad sobre el valor que supere el monto del servicio habilitado.</li>
-	<li class="justify">LA EMPRESA se compromete a asumir cualquier valor adicional al valor otorgado en la Llave de Acceso cuando la sumatoria del valor de los servicios correspondientes supere el monto de la misma; INNPULSA COLOMBIA no tendrá ninguna responsabilidad sobre el valor que supere el monto de la Llave de Acceso.</li>
-	<li class="justify">
-	LA EMPRESA se obliga a reconocer y pagar a EL ASESOR la remuneración que le corresponda conforme a la diferencia que llegare a existir entre el valor total del servicio seleccionado y el valor del servicio habilitado por INNPULSA COLOMBIA, de conformidad con lo que haya sido pactado en el acuerdo de negociación.
-	</li>
-	<li class="justify">
-	Autorizar expresa e irrevocablemente a INNPULSA COLOMBIA para reproducir, distribuir, comunicar públicamente en cualquier forma y por cualquier medio la información relacionada con su experiencia en el programa ALDEA de INNPULSA COLOMBIA.
-	</li>
-</ol>
-<p class="justify">
-	SEGUNDA. - El presente compromiso será irrevocable y su plazo dependerá de la duración del servicio pactado en el acuerdo de negociación entre LA EMPRESA y INNPULSA COLOMBIA y tres (3) meses más.
-</p>
-<p class="justify">
-	TERCERA. -EL EMPRESARIO acepta que INNPULSA COLOMBIA no se hace responsable bajo ningún concepto de la calidad del servicio prestado por EL ASESOR de Servicios Especializados, por lo que LA EMPRESA deberá prever en el Acuerdo de negociación que celebre con EL ASESOR, lo que considere necesario para recibir el servicio a satisfacción.
-</p>
-<p class="justify">
-	CUARTA. - LA EMPRESA se compromete a pagar incondicionalmente a la orden de INNPULSA COLOMBIA, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento, de cualquiera de las obligaciones señaladas en el presente instrumento la suma de {{ $valor_llave_acceso_letras }} ${{ number_format($valor_llave_acceso,0,',','.') }}, correspondiente al valor de la llave de acceso otorgada, suma que podrá ser exigida ejecutivamente por INNPULSA COLOMBIA, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora a LA EMPRESA.  Lo anterior, sin perjuicio de que INNPULSA COLOMBIA pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
-</p>
-<p class="justify">
-	QUINTA. - LA EMPRESA certifica a FIDUCOLDEX, COMO VOCERA Y ADMINISTRADORA DE INNPULSA COLOMBIA DE GESTION DE CRECIMIENTO EMPRESARIAL que sus recursos no provienen ni se destinan al ejercicio de ninguna actividad ilícita o de actividades de lavado de dinero proveniente de éstas o de actividades relacionadas con la financiación del terrorismo.
-</p>
-<p class="justify">
-	LA EMPRESA se obliga a realizar todas las actividades encaminadas a asegurar que todos sus socios, administradores, clientes, proveedores, empleados, etc., y los recursos de estos, no se encuentren relacionados o provengan, de actividades ilícitas, particularmente de lavado de activos o financiación del terrorismo.
-</p>
-<p class="justify">
-	En todo caso, si durante el plazo de vigencia del presente compromiso LA EMPRESA, algunos de sus administradores o socios llegaren a resultar inmiscuidos en una investigación de cualquier tipo (penal, administrativa, etc.) relacionada con actividades ilícitas, lavado de dinero o financiamiento del terrorismo, o fuese incluido en listas de control como las de la ONU, OFAC, etc., FIDUCOLDEX COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL informará a LA EMPRESA y al respectivo asesor, su exclusión inmediata del Programa ALDEA y a exigirá inmediatamente el pago de la suma establecida en la Cláusula Cuarta de este instrumento sin que por este hecho esté obligado a indemnizar ningún tipo de perjuicio a LA EMPRESA.
-</p>
+	@endforeach
+	<p class="justify"> <b> DÉCIMA: </b> INNPULSA COLOMBIA a través de convocatoria pública ha seleccionado al grupo de asesores que se encuentran habilitados para prestar los servicios especializados en cada una de las temáticas mencionadas anteriormente.  </p>
+	<p class="justify"> <b> DÉCIMA PRIMERA: </b> INNPULSA COLOMBIA suministrará a LA EMPRESA toda la información de los asesores que se encuentran habilitados para la prestación de los servicios especializados en cada una de las temáticas en las que LA EMPRESA deba redimir sus llaves de acceso, eso se hará a través del Marketplace del programa ALDEA o en el medio que INNPULSA COLOMBIA disponga para ello, así mismo, entregará la información de la descripción del servicio, alcance, precio máximo, equipo de trabajo, entre otra información presentada previamente por el ASESOR, para facilitar la selección del ASESOR por parte de LA EMPRESA. </p>
+	<p class="justify"> <b> DÉCIMA SEGUNDA: </b> LA EMPRESA a partir de las temáticas de servicio en las que debe redimir su llave de acceso y el valor de la misma, deberá escoger, contactar y negociar con aquellos asesores que le resulten más atractivos a partir de la información publicada en el Marketplace del programa ALDEA o en el medio que INNPULSA COLOMBIA disponga para ello. </p>
+	<p class="justify"> <b> DÉCIMA TERCERA: </b> Que por la naturaleza y propósitos del programa ALDEA, LA EMPRESA se compromete a participar de forma activa en el programa como un actor clave alrededor del cual se desarrollarán gran parte las actividades del mismo. </p>
+	<p class="justify"> <b> DÉCIMA CUARTA: </b> De acuerdo con lo anterior, LA EMPRESA suscribe la presente carta de compromiso para su vinculación y participación en el tercer reto ¡Conéctate con tus Asesores! del programa ALDEA. </p>
+	<p class="justify">Previas las anteriores consideraciones la presente carta de compromiso se regirá por las siguientes:</p>
+	<h3 class="text-center">CLÁUSULAS: </h3>
+	<p class="justify"> <b> PRIMERA: </b> En virtud de la presente CARTA DE COMPROMISO y de conformidad con lo establecido en la Invitación publicada el 3 de octubre de 2016 con sus respectivas adendas, LA EMPRESA se obliga de forma unilateral, incondicional e irrevocable a favor de INNPULSA COLOMBIA a: </p>
+	<ol>
+		<li class="justify">Participar de forma activa y comprometida en todas las actividades que se deban desarrollar en el marco del programa ALDEA.</li>
+		<li class="justify">LA EMPRESA contará con <b> treinta (30) días calendario </b>, desde la habilitación del acceso al Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, para surtir el proceso de selección de servicios, negociación y cierre de acuerdos correspondientes con los asesores, por tanto, iNNpulsa Colombia solo reconocerá los acuerdos de negociación suscritos en este plazo. <b> En caso de que el empresario no haya seleccionado servicios en el plazo establecido, iNNpulsa Colombia no reconocerá la totalidad del valor de la llave de acceso otorgada al emprendedor y éste perderá su beneficio y/o remanente de la llave de acceso ALDEA. </b></li>
+		<li class="justify">LA EMPRESA deberá seleccionar el/los asesores que más se ajuste a su necesidad, a partir de la información contenida en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, por lo tanto, deberá tener en cuenta:</li>
+		<div>
+			<ul>
+				<li>No debe seleccionar servicios similares o con el mismo alcance. </li>
+				<li class="justify">Es responsabilidad de LA EMPRESA elegir el asesor y el servicio que se ajuste a sus necesidades. En este proceso puede: aumentar los beneficios ofrecidos, definir las fechas oportunas para la ejecución, disminuir el valor del servicio sin perder el alcance.</li>
+				<p class="justify"><b> Nota: </b> En ningún caso podrá superar el monto establecido en la oferta publicada. </p>
+			</ul>
+		</div>
+		<li class="justify">LA EMPRESA una vez decida adquirir un servicio a través de la opción de compra u oferta (sí es aceptada), el asesor generará un acuerdo de negociación, el cual deberá contener como mínimo, el alcance, las actividades, equipo de trabajo, responsabilidades de las partes, es decir de LA EMPRESA y del asesor, número de sesiones de trabajo, número de horas de trabajo por sesión, modalidad del servicio, es decir presencial o semipresencial, entregable, resultados, duración fecha de inicio y fin del acompañamiento, precio y forma de pago. </li>
+		<li class="justify">Cuando el ASESOR del servicio cree el acuerdo de negociación, será enviada una notificación al correo electrónico de LA EMPRESA para que acceda a la información descrita. LA EMPRESA debe verificar que dicho acuerdo contenga como mínimo todos los apartes descritos en el numeral anterior, y que corresponda a lo negociado.</li>
+		<p class="justify"> Sí LA EMPRESA está de acuerdo con lo contenido en el ACUERDO DE NEGOCIACIÓN y corresponde a lo pactado, debe proceder a aprobar el Acuerdo, de lo contrario lo puede devolver al asesor indicando los comentarios y observaciones en la ventana habilitada para ello en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello </p>
+		<p class="justify"> <b> Nota: INNPULSA COLOMBIA </b> revisará el acuerdo de negociación y deberá aprobarlo, en ningún caso será posible iniciar actividades si el acuerdo no está aprobado por iNNpulsa Colombia. </p>
+		<li class="justify">En el caso que iNNpulsa Colombia solicite un ajuste, EL ASESOR y LA EMPRESA deberán iniciar nuevamente el proceso.</li>
+		<li class="justify">Una vez iNNpulsa Colombia apruebe el acuerdo de negociación el Asesor y LA EMPRESA recibirán una notificación indicando el inicio de las actividades correspondientes, así como la opción de descargar la versión final del documento.</li>
+		<li class="justify">Solo puede suscribir acuerdos de negociación con los Asesores que se encuentren en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello y conforme a los servicios habilitados por iNNpulsa Colombia.</li>
+		<li class="justify">LA EMPRESA debe disponer del equipo de trabajo necesario para el desarrollo de las actividades que permitan la prestación del servicio por parte del ASESOR.</li>
+		<li class="justify">LA EMPRESA debe recibir y aplicar los conocimientos y herramientas transferidos por EL ASESOR conforme a los servicios prestados y consignados en el acuerdo de negociación firmado.</li>
+		<li class="justify">LA EMPRESA debe informar de manera permanente a INNPULSA COLOMBIA sobre el desempeño, disposición y compromiso del ASESOR prestador del servicio.</li>
+		<li class="justify">LA EMPRESA deberá informar a INNPULSA COLOMBIA, cualquier situación que afecte la prestación normal del servicio y/o que altere la ejecución del acuerdo de negociación suscrito, con el fin de identificar soluciones y tomar las medidas correspondientes.</li>
+		<li class="justify">LA EMPRESA dentro de los treinta (30) días siguientes de finalizado la prestación del servicio por parte del ASESOR deberá presentar a INNPULSA COLOMBIA una <b> evaluación integral del servicio prestado por EL ASESOR por medio de la plataforma de ALDEA </b> o en el medio que INNPULSA COLOMBIA disponga para ello.</li>
+		<li class="justify">
+			El precio del servicio a negociar entre LA EMPRESA y asesor no podrá superar en ningún caso el valor del servicio presentado por el asesor y publicado en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello.
+		</li>
+		<li class="justify">
+			INNPULSA COLOMBIA no tendrá ninguna responsabilidad si LA EMPRESA decide contratar servicios por un valor superior al monto de la Llave de Acceso otorgada. Por lo anterior, es obligación de LA EMPRESA reconocer y pagar a EL ASESOR la remuneración que le corresponda, conforme a la diferencia que llegare a existir entre el valor total del servicio seleccionado y el valor del servicio habilitado por INNPULSA COLOMBIA.
+		</li>
+		<li class="justify">
+			LA EMPRESA autoriza expresa e irrevocablemente a INNPULSA COLOMBIA para reproducir, distribuir, comunicar públicamente en cualquier forma y por cualquier medio la información relacionada con su experiencia en el programa ALDEA de INNPULSA COLOMBIA.
+		</li>
+		<li class="justify">
+			LA EMPRESA debe hacer uso de el/los servicios contratados en el tiempo estimado en el acuerdo de negociación
+		</li>
+		<li class="justify">
+			En caso de requerirse un plazo adicional para la culminación de las actividades definidas en el acuerdo, <b> el ASESOR y LA EMPRESA deberán informar a INNPULSA COLOMBIA para su aprobación con treinta (30) días calendario de anterioridad al vencimiento del servicio, la justificación y el tiempo adicional requerido para la culminación de las actividades, el cual en ningún caso podrá ser superior a sesenta (60) días calendario adicionales al plazo inicialmente establecido. </b>
+		</li>
+	</ol>
+	<p class="justify">
+		<b> SEGUNDA: </b> LA EMPRESA conoce y acepta las siguientes condiciones generales del tercer reto ¡Conéctate con tus Asesores! del programa ALDEA:
+	</p>
+	<ol>
+		<li class="justify">El uso de la Llave de Acceso estará sujeto a la disponibilidad de recursos de iNNpulsa Colombia.</li>
+		<li class="justify">En ningún caso iNNpulsa Colombia podrá pagar AL ASESOR un valor superior al previamente habilitado.</li>
+		<li class="justify">No es posible contratar la prestación de un servicio diferente al ofertado en el MarketPlace o en el medio que INNPULSA COLOMBIA disponga para ello.</li>
+		<li class="justify">Por la naturaleza pública de los recursos que se manejan en el programa ALDEA, cualquier irregularidad en la que incurra LA EMPRESA durante el proceso de negociación y/o durante la prestación del servicio, generará para LA EMPRESA la pérdida de beneficio obtenido en el programa Aldea. Para estos casos, iNNpulsa Colombia implementará las acciones que considere pertinentes.</li>
+		<li class="justify">LA EMPRESA debe cumplir con todas y cada una de las condiciones que se pacten en el acuerdo de negociación. </li>
+		<li class="justify">LA EMPRESA debe participar en cada parte del proceso a que se refiere este reto; si decide abandonarlo, perderá el beneficio otorgado y no podrá postularse al programa ALDEA hasta un año después de la notificación de pérdida de beneficio enviada por parte de iNNpulsa Colombia.</li>
+		<li class="justify">Si existe alguna inconformidad deberá reportarlo oportunamente a iNNpulsa Colombia. </li>
+		<li class="justify">Deberá evaluar al Asesor de Servicios Especializados cuando la prestación del servicio haya finalizado.</li>
+		<li class="justify">iNNpulsa Colombia podrá solicitarle información de la evolución de la empresa en cualquier momento, así como información necesaria para conocer el impacto de cara a los servicios recibidos. </li>
+		<li class="justify">LA EMPRESA no podrá trasladar o trasferir la llave de acceso a otras empresas. LA EMPRESA solo podrá utilizar las llaves de acceso para prestaciones de servicios de asesores sobre ella, quien fue la que surtió los retos anteriores del programa ALDEA, en ningún caso LA EMPRESA podrá hacer uso de los servicios especializados para fortalecer otras personas diferente a ella misma. </li>
+		<li class="justify"><b>Las demás obligaciones indicadas en los términos de invitación del programa ALDEA y sus respectivas adendas.</b></li>
+	</ol>
+	<p class="justify">
+		<b> TERCERO: LA EMPRESA </b> acepta que INNPULSA COLOMBIA no se hace responsable bajo ningún concepto de la calidad del servicio prestado por EL ASESOR de Servicios Especializados, por lo que LA EMPRESA deberá prever en el Acuerdo de negociación que celebre con EL ASESOR, lo que considere necesario para recibir el servicio a satisfacción.
+	</p>
+	<p class="justify">
+		<b> CUARTA: LA EMPRESA </b> se compromete a pagar incondicionalmente a la orden de INNPULSA COLOMBIA, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento, de cualquiera de las obligaciones señaladas en el presente instrumento la suma correspondiente al valor de la llave de acceso otorgada, suma que podrá ser exigida ejecutivamente por INNPULSA COLOMBIA, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora a LA EMPRESA. Lo anterior, sin perjuicio de que INNPULSA COLOMBIA pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
+	</p>
+	<p class="justify">
+		<b> QUINTA: LA EMPRESA </b> certifica a FIDUCOLDEX, COMO VOCERA Y ADMINISTRADORA DE INNPULSA COLOMBIA que sus recursos no provienen ni se destinan al ejercicio de ninguna actividad ilícita o de actividades de lavado de dinero proveniente de éstas o de actividades relacionadas con la financiación del terrorismo.
+	</p>
+	<p class="justify">
+		LA EMPRESA se obliga a realizar todas las actividades encaminadas a asegurar que todos sus socios, administradores, clientes, proveedores, empleados, etc., y los recursos de estos, no se encuentren relacionados o provengan, de actividades ilícitas, particularmente de lavado de activos o financiación del terrorismo.
+	</p>
+	<p class="justify">
+		En todo caso, si durante el plazo de vigencia del presente compromiso LA EMPRESA, algunos de sus administradores o socios llegaren a resultar inmersos en una investigación de cualquier tipo (penal, administrativa, etc.) relacionada con actividades ilícitas, lavado de dinero o financiamiento del terrorismo, o fuese incluido en listas de control como las de la ONU, OFAC, etc., FIDUCOLDEX COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL informará a LA EMPRESA y al respectivo asesor, su exclusión inmediata del Programa ALDEA y a exigirá inmediatamente el pago de la suma establecida en la Cláusula cuarta de este instrumento sin que por este hecho esté obligado a indemnizar ningún tipo de perjuicio a LA EMPRESA.
+	</p>
 
-<p class="justify">
-	SEXTA.- MERITO EJECUTIVO: Para todos los efectos legales el presente instrumento presta merito ejecutivo.
-</p>
+	<p class="justify">
+		<b> SEXTA - MERITO EJECUTIVO: </b> Con la suscripción del presente documento, LA EMPRESA reconoce expresamente el mérito ejecutivo, con todos los efectos legales que este reconocimiento conlleva, razón por la cual, en caso de incumplimiento de cualquiera de las obligaciones contenidas en el presente, conllevaran a que LA EMPRESA deba pagar a INNPULSA el valor de la suma correspondiente a la llave de acceso dentro de los treinta (30) días calendario después de notificado el valor a cancelar y las condiciones del pago, de no ser canceladas las sumas de dinero adeudadas dentro del plazo pactado, la obligación tendrá el carácter de expresa, clara y exigible, facultando por este concepto a INNPULSA, para que adelante las acciones judiciales y extrajudiciales que considere procedentes, en orden a obtener el pago de tales obligaciones.
+	</p>
 
-<p class="justify">
-	Para constancia se acepta por parte de LA EMPRESA a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}.
-</p>
-<br>
-<p>{{ strtoupper($data->nombre_empresa) }}</p>
-<br>
-<br>
-<p>	{{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }} </p>
-<p>	C.C {{ $data->identificacion_rep_legal }}</p>
+	<p class="justify"> Para todos los efectos legales el presente instrumento presta mérito ejecutivo. Para constancia se acepta por parte de LA EMPRESA a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}. </p>
+	<br>
+	<p>{{ strtoupper($data->nombre_empresa) }}</p>
+	<br>
+	<br>
+	<p>	{{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }} </p>
+	<p>	C.C {{ $data->identificacion_rep_legal }}</p>
 @stop
