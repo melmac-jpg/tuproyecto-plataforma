@@ -294,6 +294,7 @@ class Curso extends Model {
 
 		$object->inscripcion = $course->inscripcion;
 		$object->porcentaje_progreso = $course->porcentaje_progreso;
+		$object->srcparams = TuProyecto::encryptSrcParams([$course->codigo_curso, Recurso::getResource('aprende.gestion')]);
 		return $object;
    	}
 

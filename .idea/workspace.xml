@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="b03b9c5c-3b69-4e6f-aba5-9503e5470ef7" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/public/build/css/landing-fa788282f0.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css~Stashed changes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-014dc5aa25.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-f85a034308.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_1~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/0669c1b2947175f81a7bbfd56a69d197426d2fbe.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/0b854376ce86bb816ac4eff1f287cdd2481ac0af.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/15af62d3ad9c7fc0f4852ca193bc6782b047a8eb.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/231e91304a3fde149855f17aba05f6367c64aa56.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/239c408e7f6d8db990f454cdd560a30456ea4931.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/363e9fd5f7c655068d8e56ed8b094ebf024658fe.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/3a541619a66f6b2d7a40499c1e084e77754d9c78.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/4216e937a7421242593201824c5c49786347eb2a.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/47c4bc4c2d4c08de759c61838b16bd31401daa8c.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/b85145195c4e94bff11f707c00a02d1907e390b1.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/b97b24a0e783884acb70d529b260c311999da418.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/b993a34ee05c59678ea6b5c2e90ec95461a5e0c4.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/cbdf11f7fcc979ca9790a9033cc3a99cf9d08092.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/ccf8682fd289c56d0cecf3722347abdb9d35ea44.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/d836120348bd5a140861fd8f57564c3a19d8fb1c.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/eaf8fd90d64b0afcc66c65576837ae5e40f156ee.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storage/framework/views/eb3a6bc1c464a26ba3865bdb49ecd35b3642a786.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/plataforma.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/plataforma.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/CursoController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/CursoController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Models/aprende/Curso.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/aprende/Curso.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap/cache/packages.php" beforeDir="false" afterPath="$PROJECT_DIR$/bootstrap/cache/packages.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap/cache/services.php" beforeDir="false" afterPath="$PROJECT_DIR$/bootstrap/cache/services.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/application.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application-fb26470eab.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/application.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/landing.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor-landing.min-bd6ad8e82e.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor-landing.min-bd6ad8e82e.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor-landing.min.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor-landing.min.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-e55d49b54a.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-e55d49b54a.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-6d8b44096b.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-6d8b44096b.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~Stashed changes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component-292e1472ae.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD~Stashed changes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-aa07b86116.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-aa07b86116.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_1" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_1~Stashed changes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-e64cb1d868.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-e64cb1d868.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende~Stashed changes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/application.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/application.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/application.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/application.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/landing.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/core/survey/surveyiframe.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/core/survey/surveyiframe.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1b00c9bff09d0340f4e0fe9a940e30617b5197ba.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1b00c9bff09d0340f4e0fe9a940e30617b5197ba.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1bdcabf5f8636d34f0181e03679eee37246acdf8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/1bdcabf5f8636d34f0181e03679eee37246acdf8.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/22e06df66f77938c73ac60a6ed027ebf2773d6b8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/22e06df66f77938c73ac60a6ed027ebf2773d6b8.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/246adeab89e42949936b4519fea4edc877c3673f.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/25e064e3021ec2f8f2f3e5100553ef52ea57afee.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/25e064e3021ec2f8f2f3e5100553ef52ea57afee.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/280f03947b52377c57f898d7627509b6f21c05b1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2945be4f2223f90a043bf6c607bb86cbb74429c2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/2945be4f2223f90a043bf6c607bb86cbb74429c2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/2a2ef53922c687554e261ddc661d5feb435433dc.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2b9f4e3bf5e24978bb3597e5102e5282be6ca0a2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/2b9f4e3bf5e24978bb3597e5102e5282be6ca0a2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/31d3147819c1783bda39bcb008e8f9ae644d6c54.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3541fbb692e2ec9946cf47155eeab772c5e04654.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3541fbb692e2ec9946cf47155eeab772c5e04654.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/39846f285fc03a01f95176e32e4be2569e339c82.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/39846f285fc03a01f95176e32e4be2569e339c82.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3a03d9ae7f114d0df49af4354dcd4a0b6b0d2550.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3a03d9ae7f114d0df49af4354dcd4a0b6b0d2550.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3f96fcc3438f74b3a72097eecffa88181b8a2216.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/3f96fcc3438f74b3a72097eecffa88181b8a2216.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/4007b654b985ea8f1ec7952294e00a3cd862e1d0.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/486a3703a2c64effe826430644042f1c8ad9bce1.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/491d1d4fdc1e2513b213ab1365888b849ee0e91f.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/491d1d4fdc1e2513b213ab1365888b849ee0e91f.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/5d4d1a0461455f7ecb876c456b7b2e2c665c57d4.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/5d4d1a0461455f7ecb876c456b7b2e2c665c57d4.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6cd4f740069f57158a198f7238d460b971f4cf46.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6cd4f740069f57158a198f7238d460b971f4cf46.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/6f102bd391aa6c9153129fe1e2efab02c30cf656.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/81125719a8848882918f67cc282ea2489d583c3b.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/833c69aa74d33ff1d3c55803f3e28e123497f83c.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/837ca124c1d9b7a3dc4bfe42706032e1a7014b63.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8ac6a7dd6ea18885d0d013e318b2f22c2da5d918.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8b405558a0dc119217ecee8f499d7e8aa6725ffd.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8b405558a0dc119217ecee8f499d7e8aa6725ffd.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8b9f71346f5fc9b647dcb3788e94179cbdab080d.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8b9f71346f5fc9b647dcb3788e94179cbdab080d.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/982ebc78073134a268e4b7c1744ad83d8ddd554d.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/982ebc78073134a268e4b7c1744ad83d8ddd554d.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/9aacf6a48979450acb5cc26df484371e730d43a2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/9aacf6a48979450acb5cc26df484371e730d43a2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/9e6b655551cd71a3f956438c3183d150e1d1a218.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/9e6b655551cd71a3f956438c3183d150e1d1a218.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/a4a2a121a26ea807e7cfed5f6e5a7310d8a797c6.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/a4a2a121a26ea807e7cfed5f6e5a7310d8a797c6.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/ad40b432024ede4b9500f73e38cf22ee61d8f5c7.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b71c898b244c17372320bd2ad03f4b5e078f0aec.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/b71c898b244c17372320bd2ad03f4b5e078f0aec.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/bf4e1f79b21a161d2591869a6afb9526d97f3cc2.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/bf4e1f79b21a161d2591869a6afb9526d97f3cc2.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/cb43968575cb61216071d57bb777955c3fe820d8.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/cb43968575cb61216071d57bb777955c3fe820d8.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/de787fd4402f1d1fb9660f1badc861d1673743d6.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/de787fd4402f1d1fb9660f1badc861d1673743d6.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/e0d5dad57587a36321f548154ad5bfeec4ee4cc3.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/e0d5dad57587a36321f548154ad5bfeec4ee4cc3.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/e898134972501fd00e9dafd117a3c1c9d7f8ecce.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/e898134972501fd00e9dafd117a3c1c9d7f8ecce.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/fdb92be7fb752ac46ba84e8cd7a9d40c6108391c.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/fdb92be7fb752ac46ba84e8cd7a9d40c6108391c.php" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
+    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
+    <execution>
+      <executable />
+    </execution>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration">
+    <include_path>
+      <path value="$PROJECT_DIR$/vendor/webmozart/assert" />
+      <path value="$PROJECT_DIR$/vendor/phar-io/version" />
+      <path value="$PROJECT_DIR$/vendor/guzzlehttp/psr7" />
+      <path value="$PROJECT_DIR$/vendor/phar-io/manifest" />
+      <path value="$PROJECT_DIR$/vendor/guzzlehttp/promises" />
+      <path value="$PROJECT_DIR$/vendor/stripe/stripe-php" />
+      <path value="$PROJECT_DIR$/vendor/guzzlehttp/guzzle" />
+      <path value="$PROJECT_DIR$/vendor/ralouphie/getallheaders" />
+      <path value="$PROJECT_DIR$/vendor/anahkiasen/underscore-php" />
+      <path value="$PROJECT_DIR$/vendor/swiftmailer/swiftmailer" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/php-token-stream" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/version" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/php-timer" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/vendor/filp/whoops" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/php-text-template" />
+      <path value="$PROJECT_DIR$/vendor/hamcrest/hamcrest-php" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/global-state" />
+      <path value="$PROJECT_DIR$/vendor/laravel/cashier" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/php-file-iterator" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/object-reflector" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/phpunit-mock-objects" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/vendor/laravel/socialite" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/resource-operations" />
+      <path value="$PROJECT_DIR$/vendor/laravel/framework" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/php-code-coverage" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/object-enumerator" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/environment" />
+      <path value="$PROJECT_DIR$/vendor/sebastian/code-unit-reverse-lookup" />
+      <path value="$PROJECT_DIR$/vendor/mtdowling/cron-expression" />
+      <path value="$PROJECT_DIR$/vendor/jpgraph/jpgraph" />
+      <path value="$PROJECT_DIR$/vendor/fzaninotto/faker" />
+      <path value="$PROJECT_DIR$/vendor/erusev/parsedown" />
+      <path value="$PROJECT_DIR$/vendor/lord/laroute" />
+      <path value="$PROJECT_DIR$/vendor/league/oauth1-client" />
+      <path value="$PROJECT_DIR$/vendor/league/flysystem" />
+      <path value="$PROJECT_DIR$/vendor/kylekatarnls/update-helper" />
+      <path value="$PROJECT_DIR$/vendor/tijsverkoyen/css-to-inline-styles" />
+      <path value="$PROJECT_DIR$/vendor/predis/predis" />
+      <path value="$PROJECT_DIR$/vendor/tymon/jwt-auth" />
+      <path value="$PROJECT_DIR$/vendor/phpdocumentor/type-resolver" />
+      <path value="$PROJECT_DIR$/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/vendor/monolog/monolog" />
+      <path value="$PROJECT_DIR$/vendor/jenssegers/mongodb" />
+      <path value="$PROJECT_DIR$/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php72" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-util" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-intl-idn" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-ctype" />
+      <path value="$PROJECT_DIR$/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/vendor/symfony/thanks" />
+      <path value="$PROJECT_DIR$/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/vendor/symfony/translation-contracts" />
+      <path value="$PROJECT_DIR$/vendor/symfony/translation" />
+      <path value="$PROJECT_DIR$/vendor/symfony/debug" />
+      <path value="$PROJECT_DIR$/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/vendor/paragonie/random_compat" />
+      <path value="$PROJECT_DIR$/vendor/symfony/process" />
+      <path value="$PROJECT_DIR$/vendor/symfony/css-selector" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php70" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php56" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-iconv" />
+      <path value="$PROJECT_DIR$/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/vendor/patchwork/utf8" />
+      <path value="$PROJECT_DIR$/vendor/sabberworm/php-css-parser" />
+      <path value="$PROJECT_DIR$/vendor/ramsey/uuid" />
+      <path value="$PROJECT_DIR$/vendor/phpspec/prophecy" />
+      <path value="$PROJECT_DIR$/vendor/mongodb/mongodb" />
+      <path value="$PROJECT_DIR$/vendor/vlucas/phpdotenv" />
+      <path value="$PROJECT_DIR$/vendor/mockery/mockery" />
+      <path value="$PROJECT_DIR$/vendor/artisaninweb/laravel-soap" />
+      <path value="$PROJECT_DIR$/vendor/namshi/jose" />
+      <path value="$PROJECT_DIR$/vendor/dompdf/dompdf" />
+      <path value="$PROJECT_DIR$/vendor/zizaco/entrust" />
+      <path value="$PROJECT_DIR$/vendor/theseer/tokenizer" />
+      <path value="$PROJECT_DIR$/vendor/intervention/image" />
+      <path value="$PROJECT_DIR$/vendor/lcobucci/jwt" />
+      <path value="$PROJECT_DIR$/vendor/composer" />
+      <path value="$PROJECT_DIR$/vendor/algolia/algoliasearch-client-php" />
+      <path value="$PROJECT_DIR$/vendor/laravelcollective/html" />
+      <path value="$PROJECT_DIR$/vendor/phenx/php-font-lib" />
+      <path value="$PROJECT_DIR$/vendor/barryvdh/laravel-dompdf" />
+      <path value="$PROJECT_DIR$/vendor/mtdowling/jmespath.php" />
+      <path value="$PROJECT_DIR$/vendor/phenx/php-svg-lib" />
+      <path value="$PROJECT_DIR$/vendor/myclabs/deep-copy" />
+      <path value="$PROJECT_DIR$/vendor/leafo/scssphp" />
+      <path value="$PROJECT_DIR$/vendor/spatie/string" />
+      <path value="$PROJECT_DIR$/vendor/spatie/laravel-activitylog" />
+      <path value="$PROJECT_DIR$/vendor/phpunit/phpunit" />
+      <path value="$PROJECT_DIR$/vendor/arielcr/numero-a-letras" />
+      <path value="$PROJECT_DIR$/vendor/nesbot/carbon" />
+      <path value="$PROJECT_DIR$/vendor/psr/http-message" />
+      <path value="$PROJECT_DIR$/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/vendor/psr/simple-cache" />
+      <path value="$PROJECT_DIR$/vendor/aws/aws-sdk-php" />
+      <path value="$PROJECT_DIR$/vendor/aws/aws-sdk-php-laravel" />
+      <path value="$PROJECT_DIR$/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/vendor/egulias/email-validator" />
+      <path value="$PROJECT_DIR$/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/vendor/doctrine/inflector" />
+      <path value="$PROJECT_DIR$/vendor/symfony/contracts" />
+    </include_path>
+  </component>
+  <component name="ProjectId" id="1UIsZx7AzLjqxt54rmFot8cwtGR" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showExcludedFiles" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+  </component>
+  <component name="RunManager">
+    <configuration name="phpunit.xml" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner scope="XML" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="ServiceViewManager">
+    <option name="viewStates">
+      <list>
+        <serviceView>
+          <treeState>
+            <expand />
+            <select />
+          </treeState>
+        </serviceView>
+      </list>
+    </option>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b03b9c5c-3b69-4e6f-aba5-9503e5470ef7" name="Default Changelist" comment="" />
+      <created>1575055502207</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1575055502207</updated>
+      <workItem from="1575055506202" duration="604000" />
+      <workItem from="1575056125395" duration="5107000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="726" y="311" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1575061584535">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="726" y="311" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/67.27.1853.1053@67.27.1853.1053" timestamp="1575061584535" />
+    <state x="242" y="117" width="1482" height="872" key="MergeDialog" timestamp="1575062729163">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="242" y="117" width="1482" height="872" key="MergeDialog/67.27.1853.1053@67.27.1853.1053" timestamp="1575062729163" />
+    <state x="692" y="261" width="592" height="584" key="MultipleFileMergeDialog" timestamp="1575062730444">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="692" y="261" width="592" height="584" key="MultipleFileMergeDialog/67.27.1853.1053@67.27.1853.1053" timestamp="1575062730444" />
+    <state x="630" y="273" width="727" height="560" key="find.popup" timestamp="1575060136773">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="630" y="273" width="727" height="560" key="find.popup/67.27.1853.1053@67.27.1853.1053" timestamp="1575060136773" />
+    <state x="656" y="259" width="672" height="678" key="search.everywhere.popup" timestamp="1575061091187">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="656" y="259" width="672" height="678" key="search.everywhere.popup/67.27.1853.1053@67.27.1853.1053" timestamp="1575061091187" />
+    <state x="713" y="460" width="540" height="186" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1575063061649">
+      <screen x="67" y="27" width="1853" height="1053" />
+    </state>
+    <state x="713" y="460" width="540" height="186" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/67.27.1853.1053@67.27.1853.1053" timestamp="1575063061649" />
+  </component>
+</project>
