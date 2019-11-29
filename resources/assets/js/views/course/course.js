@@ -16,7 +16,8 @@ app || (app = {});
         template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .register-course': 'onStore',
-            'click .on-unsubscribe-course': 'onUnsubscribe'
+            'click .on-unsubscribe-course': 'onUnsubscribe',
+            'click .TPlikelink': 'onLikeCourse',
         },
 
         /**
@@ -80,6 +81,7 @@ app || (app = {});
         */
         render: function() {
             var attributes = this.model.toJSON();
+            console.log(attributes);
 
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
@@ -231,6 +233,17 @@ app || (app = {});
         */
         removeRegistration: function (model, opts) {
             this.model.set('inscripcion', false);
+        },
+
+        onLikeCourse: function(e) {
+            e.preventDefault();
+
+            var attributes = this.model.toJSON();
+
+            this.model.save(attributes, {success: function(model) {
+                    console.log('Enviado');
+                }
+            });
         }
 
    });
