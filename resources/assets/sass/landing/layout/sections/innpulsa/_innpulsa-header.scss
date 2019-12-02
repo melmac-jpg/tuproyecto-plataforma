@@ -15,7 +15,6 @@
 				&.menu-icon {
 					> a {
 						color: $innpulsa-bright-red-color;
-
 						span {
 							&:after {
 								box-shadow: 0 0 0 1px $innpulsa-bright-red-color, 0 7px 0 1px $innpulsa-bright-red-color, 0 14px 0 1px $innpulsa-bright-red-color
@@ -247,7 +246,7 @@
         font-family: 'FuturaStd-Bold';
       }
       > p {
-        font-family: 'FuturaStd-light';
+        font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
         font-size: 0.9rem;
         line-height: 1.4rem;
         margin-bottom: 0;
