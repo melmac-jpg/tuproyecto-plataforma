@@ -346,7 +346,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
                 JOIN param.terminos_condiciones ON version_terminos.codigo_terminos_condiciones = terminos_condiciones.codigo_terminos_condiciones
                 AND terminos_condiciones.codigo_estado = ".Estado::getState('active')."
   				JOIN core.usuario_institucion ON usuario_institucion.codigo_usuario = usuario.codigo_usuario
-  				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion." 
+  				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion."
                 WHERE terminos_condiciones.tipo_terminos ='".TerminosCondiciones::getTypeTerms('mentoring')."'
   				AND usuario_institucion.codigo_usuario_institucion = aceptacion_terminos.codigo_usuario_institucion) AS terminos_aceptados")
 		);
@@ -516,6 +516,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
 				// Return
+				return $user;
+			} else if ($userInstitution instanceof UsuarioInstitucion && $userData instanceof Usuario) {
+				$user = new \stdClass();
+				$user->exist = true;
+
 				return $user;
 			}
 		}catch(\Exception $e){

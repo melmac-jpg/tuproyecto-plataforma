@@ -84,6 +84,10 @@ class UsuarioController extends Controller {
 				$user = Usuario::store($data);
 				if(gettype($user) != "object") {
 					throw new \Exception("Error creando usuario");
+				} elseif ($user->exist) {
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'UsuarioController store', 'Usuario ya existente'));
+					return redirect()->route('register')->withErrors(trans('app.exception.userexist'))->withInput();
 				}
 
 				// Send mail confirmation
