@@ -47,7 +47,7 @@ class Curso extends Model {
 	{
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis', 'seo.*',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -59,6 +59,7 @@ class Curso extends Model {
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores'))
         );
+
 
     	$query->join('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
@@ -255,6 +256,7 @@ class Curso extends Model {
 		$object->nombre_curso = $course->nombre_curso;
 		$object->descripcion_curso =  $course->descripcion_curso;
 		$object->contador_inscritos =  $course->contador_inscritos;
+		$object->contador_likes =  $course->contador_like;
 		$object->url_curso = $course->url_curso;
 
 		$object->nombre_categoria_curso = $course->nombre_categoria_curso;

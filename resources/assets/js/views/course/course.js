@@ -81,7 +81,6 @@ app || (app = {});
         */
         render: function() {
             var attributes = this.model.toJSON();
-            console.log(attributes);
 
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
@@ -238,8 +237,9 @@ app || (app = {});
         onLikeCourse: function(e) {
             e.preventDefault();
 
-            var attributes = this.model.toJSON();
 
+w
+            var attributes = this.model.toJSON();
             this.model.save(attributes, {success: function(model) {
                     console.log('Enviado');
                 }

@@ -323,12 +323,12 @@
 										<li>
 											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 												<li>
-													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes">0</span> emprendedores</a> les gusta esto.</span>
+													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_likes%></span> emprendedores</a> les gusta esto.</span>
 												</li>
 											</ul>
 											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="<?php echo e(csrf_token()); ?>" title="Me gusta">
 												<i class="icon icon-like"></i>
-												<span class="data-count-likes">0</span>
+												<span class="data-count-likes"><%- contador_likes%></span>
 											</a>
 										</li>
 									</ul>

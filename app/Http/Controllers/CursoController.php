@@ -176,6 +176,7 @@ class CursoController extends Controller {
             abort(404);
 		}
 		if (Request::ajax()) {
+
 			return Response::json(Curso::buildCourse($course));
 		}
 		return view('core/learn/main');
