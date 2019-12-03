@@ -1,4 +1,4 @@
-@extends('core.learn.learn')
+@eeextends('core.learn.learn')
 
 @section('learn.content')
 
