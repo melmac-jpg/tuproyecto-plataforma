@@ -142,7 +142,9 @@ class ConvocatoriaController extends Controller {
 	 */
 	public function showUrl(Request $request, $program)
 	{
-		$program = Convocatoria::getCall($program);
+      
+        $program = Convocatoria::getCall($program);
+        
 		if(!$program instanceof Convocatoria) {
         	abort(404);
 		}

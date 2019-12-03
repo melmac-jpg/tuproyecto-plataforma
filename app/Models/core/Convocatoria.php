@@ -31,6 +31,16 @@ class Convocatoria extends Model {
 		endswitch;
     }
 
+    public static function getPrivacy($privacy)
+	{
+		switch ($privacy) :
+			case 'public': return 1;
+            case 'private': return 2;
+            case 'hidden': return 3;
+			default: return 'Not privacy identified';
+		endswitch;
+	}
+
 	public static function getProgramList()
     {
         $cache = sprintf('_%s_%s', 'program_list', RegistroSesion::getInstitution());
@@ -104,6 +114,7 @@ class Convocatoria extends Model {
 
 	public static function getCall($call)
 	{
+    
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria.codigo_convocatoria',
 			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'convocatoria.texto_alerta_convocaotoria',
@@ -130,8 +141,16 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-		$query->whereRaw("trim(lower(url_convocatoria)) != ''");
-		$query->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))");
+        $query->whereRaw("trim(lower(url_convocatoria)) != ''");
+        $query->where(function ($query) {
+			$query->whereIn('convocatoria.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
+			if(Auth::check()) {
+				$query->orWhere('convocatoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+        });
+        
+        $query->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))");
+   
 		return $query->first();
 	}
 
@@ -161,7 +180,12 @@ class Convocatoria extends Model {
 		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
+        $query->where(function ($query) {
+			$query->whereIn('convocatoria.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public')]);
+			if(Auth::check()) {
+				$query->orWhere('convocatoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+        });
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 
 

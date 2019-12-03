@@ -71,7 +71,8 @@ class Contenido extends Model {
 	{
 		switch ($privacy) :
 			case 'public': return 1;
-			case 'private': return 2;
+            case 'private': return 2;
+            case 'hidden': return 3;
 			default: return 'Not privacy identified';
 		endswitch;
 	}
@@ -204,7 +205,8 @@ class Contenido extends Model {
 		});
 
 		$query->where(function ($query) {
-    		$query->where('privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+            $query->where('privacidad_contenido', '=', 
+            PrivacidadContenido::getPrivacy('public'));
 			if(Auth::check()) {
 				$query->orWhere('contenido.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
