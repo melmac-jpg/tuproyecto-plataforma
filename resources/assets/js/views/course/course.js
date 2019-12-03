@@ -190,15 +190,12 @@ app || (app = {});
         * response of the server model registrationCourse
         */
         responseServerRegistration: function ( model, resp, opts ) {
-
             // response success or error
             var type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
-
             if( _.isObject( resp.errors ) ){
-
                 var listError = '<ul>';
 
                 $.each(resp.errors, function(field, item) {
@@ -208,13 +205,11 @@ app || (app = {});
 
                 text = listError;
             }
-
             var config = {
                 'text': text,
                 'type': type
             };
             _.extend( this.configAlert, config );
-
             this.$buttonRegistration.removeClass('disabled');
             if( resp.success ){
                 if(resp.inscripcion){
@@ -226,26 +221,17 @@ app || (app = {});
                 window.Misc.showAlertBox( this.configAlert );
             }
         },
-
          /**
         * Event for register course
         */
         removeRegistration: function (model, opts) {
             this.model.set('inscripcion', false);
         },
-
-        onLikeCourse: function(e) {
-            e.preventDefault();
-
-
-w
+        onLikeCourse: function() {
+            console.log("entra");
             var attributes = this.model.toJSON();
-            this.model.save(attributes, {success: function(model) {
-                    console.log('Enviado');
-                }
+            this.model.save(attributes, {success: function(model) {}
             });
         }
-
    });
-
 })(jQuery, this, this.document);
