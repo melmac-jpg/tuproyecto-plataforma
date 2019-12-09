@@ -17,7 +17,6 @@ app || (app = {});
         events: {
             'click .register-course': 'onStore',
             'click .on-unsubscribe-course': 'onUnsubscribe',
-            'click .TPlikelink': 'onLikeCourse',
         },
 
         /**
@@ -45,6 +44,8 @@ app || (app = {});
             });
 
             // Init Attribute
+            this.likeList = new app.LikeList();
+            this.$countLikes = this.$('.data-count-likes');
             this.courseThemeList = new app.CourseThemeList();
             this.courseThemeListView = new app.CourseThemeListView( {
                 collection: this.courseThemeList,
@@ -80,14 +81,16 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var attributes = this.model.toJSON();
 
+
+            var attributes = this.model.toJSON();
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
             this.$el.html( this.template_navbar(attributes) );
             this.$el.append( this.template(attributes) );
-
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.onLikeCourse();
             //Init Attributes
             this.$moreAboutCourse = this.$('.wrap-about-course.container-more');
             this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
@@ -116,7 +119,6 @@ app || (app = {});
             // Init Attributes
             this.$buttonRegistration = this.$('.register-course');
             this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true }, reset:true} );
-
             return this;
         },
 
@@ -228,10 +230,14 @@ app || (app = {});
             this.model.set('inscripcion', false);
         },
         onLikeCourse: function() {
-            console.log("entra");
-            var attributes = this.model.toJSON();
-            this.model.save(attributes, {success: function(model) {}
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
             });
+            this.likeLinkView.$countLikes = this.$countLikes;
         }
    });
 })(jQuery, this, this.document);

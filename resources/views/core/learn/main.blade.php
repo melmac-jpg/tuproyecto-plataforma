@@ -327,9 +327,9 @@
 													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_likes%></span> emprendedores</a> les gusta esto.</span>
 												</li>
 											</ul>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<a href="#" class="data-post-share no-text-like TPlikelink" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="icon icon-like"></i>
-												<span class="data-count-likes"><%- contador_likes%></span>
+												<span class="data-count-likes"><%- contador_likes %></span>
 											</a>
 										</li>
 									</ul>

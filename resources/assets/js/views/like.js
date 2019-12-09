@@ -102,7 +102,6 @@ app || (app = {});
         */
         onILike: function (e) {
             e.preventDefault();
-
             // check out if there is session to like that
             if( window.Misc.checkSession(false) ) {
                 var data = {},
