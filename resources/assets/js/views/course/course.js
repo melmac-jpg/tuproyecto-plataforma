@@ -45,7 +45,6 @@ app || (app = {});
 
             // Init Attribute
             this.likeList = new app.LikeList();
-            this.$countLikes = this.$('.data-count-likes');
             this.courseThemeList = new app.CourseThemeList();
             this.courseThemeListView = new app.CourseThemeListView( {
                 collection: this.courseThemeList,
@@ -90,6 +89,7 @@ app || (app = {});
             this.$el.html( this.template_navbar(attributes) );
             this.$el.append( this.template(attributes) );
             this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
             this.onLikeCourse();
             //Init Attributes
             this.$moreAboutCourse = this.$('.wrap-about-course.container-more');

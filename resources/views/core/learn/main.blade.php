@@ -322,14 +322,14 @@
 											</a>
 										</li>
 										<li>
-											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius show-for-large-up" data-dropdown-content>
 												<li>
-													<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_likes%></span> emprendedores</a> les gusta esto.</span>
+														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_likes %></span> emprendedores</a> les gusta esto.</span>
 												</li>
 											</ul>
-											<a href="#" class="data-post-share no-text-like TPlikelink" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="icon icon-like"></i>
-												<span class="data-count-likes"><%- contador_likes %></span>
+											<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+												<span class="data-count-likes text-xmd"><%- contador_likes %></span>
 											</a>
 										</li>
 									</ul>
