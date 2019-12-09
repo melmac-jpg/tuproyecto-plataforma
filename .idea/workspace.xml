@@ -2,39 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5a0c10d6-3093-4ee9-9c92-ce912d1ac8aa" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8562cfb4f9.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/183051ff73118927783539c9f03361b50041be60.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/1b00c9bff09d0340f4e0fe9a940e30617b5197ba.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/1bdcabf5f8636d34f0181e03679eee37246acdf8.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/22e06df66f77938c73ac60a6ed027ebf2773d6b8.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/25e064e3021ec2f8f2f3e5100553ef52ea57afee.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/2945be4f2223f90a043bf6c607bb86cbb74429c2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/2b9f4e3bf5e24978bb3597e5102e5282be6ca0a2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/3541fbb692e2ec9946cf47155eeab772c5e04654.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/3a03d9ae7f114d0df49af4354dcd4a0b6b0d2550.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/3f96fcc3438f74b3a72097eecffa88181b8a2216.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/491d1d4fdc1e2513b213ab1365888b849ee0e91f.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/6cd4f740069f57158a198f7238d460b971f4cf46.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/8b405558a0dc119217ecee8f499d7e8aa6725ffd.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/8b9f71346f5fc9b647dcb3788e94179cbdab080d.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/9aacf6a48979450acb5cc26df484371e730d43a2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/9e6b655551cd71a3f956438c3183d150e1d1a218.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/b71c898b244c17372320bd2ad03f4b5e078f0aec.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/bf4e1f79b21a161d2591869a6afb9526d97f3cc2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/cb43968575cb61216071d57bb777955c3fe820d8.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/de787fd4402f1d1fb9660f1badc861d1673743d6.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/e898134972501fd00e9dafd117a3c1c9d7f8ecce.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/fdb92be7fb752ac46ba84e8cd7a9d40c6108391c.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-6afd6d1712.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/like.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/like.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/935ed185f0e6a5912665c4cbb5228e059db222cc.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/935ed185f0e6a5912665c4cbb5228e059db222cc.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -197,7 +165,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1575392153583</updated>
-      <workItem from="1575392155033" duration="25903000" />
+      <workItem from="1575392155033" duration="26761000" />
     </task>
     <servers />
   </component>
