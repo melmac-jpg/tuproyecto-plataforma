@@ -30,9 +30,11 @@ class EventoController extends Controller {
 	 */
 	public function index(Request $request)
 	{
-
+        $data = $request->all();
+        
 		if($request->ajax()){
-			return response()->json(Evento::getEvents( $request->all() ));
+            
+			return response()->json(Evento::getEvents($data));
 		}
 		return view('public/calendar/main');
 	}
