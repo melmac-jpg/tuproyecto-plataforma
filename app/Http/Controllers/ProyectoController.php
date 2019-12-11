@@ -423,6 +423,11 @@ ProyectoController extends Controller {
 		}
 
 		if(!$user instanceof Entidad) {
+            if (Request::ajax()) {
+                Log::error(sprintf('%s:%s', 'ProyectoController::showUrl', "No se encuentra la entidad de id: ".$id));
+                return Response::json(array('success' => false, 'errors' =>"No se encuentra la entidad seleccionada"));
+            }
+
             abort(404);
 		}
 		if (Request::ajax()) {
