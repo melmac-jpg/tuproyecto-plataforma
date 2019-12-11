@@ -7,9 +7,7 @@
 				<li class="name">
 					<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 						<?php if(Auth::guest()): ?>
-							<li>
-								<a href="<?php echo e(URL::route('register')); ?>" class="button xtiny radius button-inst-secondary"><?php echo e(transtp('register.principalbutton')); ?></a>
-							</li>
+							
 							<li>
 								<a href="<?php echo e(URL::route('login')); ?>" title="Iniciar sesión" class="small icon-login-land">
 									<i class="mdi mdi-24 mdi-account-key"></i>
@@ -41,17 +39,7 @@
 												<label class="label radius"><?php echo e(Lang::get('user.search')); ?></label>
 												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
 											</a>
-                                        </li>
-
-                                        <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
-                                            <li>
-                                                <a href="<?php echo e(URL::route('evaluacion.index')); ?>" title="<?php echo e(transtp('menu.evaluations')); ?>">
-                                                    <label class="label radius"><?php echo e(transtp('menu.evaluations')); ?></label>
-                                                    <span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-clipboard-text"></i></span>
-                                                </a>
-                                            </li>
-                                        <?php endif; ?>
-
+										</li>
 										<li>
 											<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
 												<label class="label radius"><?php echo e(Lang::get('app.logout')); ?></label>
@@ -80,7 +68,7 @@
 					<li class="left-nav-top-bar">
 						
 						<div class="left wrap-inst-logo show-for-medium-up">
-							<a href="<?php echo e(App\RegistroSesion::getCommunityRoot()); ?>" class="left inst-logo" title="<?php echo e(Lang::get('app.home')); ?>">
+							<a href="<?php echo e(URL::route('comunidad.index')); ?>" class="left inst-logo" title="<?php echo e(Lang::get('app.home')); ?>">
 							<?php echo HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()); ?>
 
 							</a>
@@ -93,9 +81,7 @@
 
 									<div class="field-search text-left">
 										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
-										<button type="button" class="btn-search text-left" data-focuses="search-txt">
-											<i class="mdi mdi-24 mdi-magnify icon-search"></i>
-										</button>
+										
 									</div>
 								<?php echo Form::close(); ?>
 
@@ -109,11 +95,9 @@
 									
 									<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 										<li class="no-warp">
-											<a href="<?php echo e(URL::route('login')); ?>" class="button radius xtiny inst-secondary-outline color-as-link">Iniciar Sesión</a>
+											<a href="<?php echo e(URL::route('login')); ?>" class="color-as-link">Iniciar Sesión</a>
 										</li>
-										<li class="no-warp">
-											<a href="<?php echo e(URL::route('register')); ?>" class="button radius xtiny button-inst-secondary"><?php echo e(transtp('register.principalbutton')); ?></a>
-										</li>
+										
 									</ul>
 								</li>
 								<li>
@@ -155,20 +139,7 @@
 												</ul>
 											</a>
 										</li>
-
-                                        <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
-                                            <li class="divider"><hr class="no-margin"></li>
-                                            <li>
-                                                <a href="<?php echo e(route('evaluacion.index')); ?>" title="<?php echo e(transtp('menu.evaluations')); ?>">
-                                                    <ul class="inline-list-grid valign-center">
-                                                        <li><?php echo e(transtp('menu.evaluations')); ?></li>
-                                                        <li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
-                                                    </ul>
-                                                </a>
-                                            </li>
-                                        <?php endif; ?>
-
-                                        <li class="divider"><hr class="no-margin"></li>
+										<li class="divider"><hr class="no-margin"></li>
 										<li>
 											<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
 												<ul class="inline-list-grid valign-center">

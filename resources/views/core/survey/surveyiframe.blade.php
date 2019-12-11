@@ -41,7 +41,7 @@
 
 	{{-- preloader full screen --}}
 	@include('layout.preloader')
-	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
+	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas style="transform: translateY(-4rem);">
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
@@ -96,4 +96,4 @@
 </body>
 </html>
 
-    
+
