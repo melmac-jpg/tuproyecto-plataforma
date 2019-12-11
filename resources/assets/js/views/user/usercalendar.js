@@ -23,7 +23,6 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onEventSelect', 'onEventClick');
             //Init Attributes
             this.eventMentoring = new app.EventModel();
-
             this.scheduleMentoring = new app.ConfirmScheduleMentoringView({ model:this.eventMentoring });
             this.eventCalendarModel = new app.EventModel();
             this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });
@@ -139,10 +138,15 @@ app || (app = {});
             var calendar = this.$calendarUser.fullCalendar('getCalendar'),
                 attrsEvent = {
                     start: calendar.moment(start).format('YYYY-MM-DD HH:mm'),
-                    end: calendar.moment(end).format('YYYY-MM-DD HH:mm')
+                    end: calendar.moment(end).format('YYYY-MM-DD HH:mm'),
+                    now: calendar.moment().format('YYYY-MM-DD HH:mm')
                 };
-
+                
+           if( attrsEvent['now'] < attrsEvent['end'])
+           {
             this.renderEventEdit(attrsEvent);
+           }
+           
         },
 
         /**
@@ -157,11 +161,11 @@ app || (app = {});
                     start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),
                     end: calendar.moment( calEvent.end ).format('MMMM Do YYYY, h:mm:ss a'),
                     stateEvent: _.find(calEvent.className, function (eventClasses) {
-                        return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed';
+                        return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
                     })
                 };
-
-            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 ){
+         
+            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner){
                 _.extend(attrsSchedule, {
                     start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
@@ -173,8 +177,7 @@ app || (app = {});
             }
         },
 
-        renderEventEdit: function (attrsEvent, calEvent) {
-
+        renderEventEdit: function (attrsEvent, calEvent) {  
             attrsEvent || (attrsEvent = {});
             calEvent || (calEvent = {});
 
@@ -193,7 +196,9 @@ app || (app = {});
         },
 
         renderEventShedule: function (attrsSchedule, calEvent) {
-
+            attrsSchedule || (attrsSchedule = {});
+            calEvent || (calEvent = {});
+            
             this.scheduleMentoring.attrsSchedule = attrsSchedule;
             this.scheduleMentoring.calEvent = calEvent;
             this.eventMentoring.resetAttrs({silent:true});

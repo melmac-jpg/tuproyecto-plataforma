@@ -442,6 +442,7 @@
 	{{-- template edit event title --}}
 	<script type="text/template" id="participate-event-tpl">
 	@if (isset($event) && $event->registro_interes_evento)
+
 		@if (isset(Auth::user()->codigo_usuario))
 			<a href="" id="button-participate-event" target="_blank" class="button xsmall sky-blue radius btn-resetc btn-bold btn-clean-margin waves-effect waves-light right">{{ transtp('event.button.participate') }}</a>
 		@else
