@@ -13,9 +13,10 @@ app || (app = {});
 
         el: '#course-content',
         template: _.template( ($('#course-detail-tpl').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .register-course': 'onStore',
-            'click .on-unsubscribe-course': 'onUnsubscribe'
+            'click .on-unsubscribe-course': 'onUnsubscribe',
         },
 
         /**
@@ -43,6 +44,7 @@ app || (app = {});
             });
 
             // Init Attribute
+            this.likeList = new app.LikeList();
             this.courseThemeList = new app.CourseThemeList();
             this.courseThemeListView = new app.CourseThemeListView( {
                 collection: this.courseThemeList,
@@ -79,14 +81,16 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON();
 
+            var attributes = this.model.toJSON();
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-
-            this.$el.html( this.template(attributes) );
-
+            this.$el.html( this.template_navbar(attributes) );
+            this.$el.append( this.template(attributes) );
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
+            this.onLikeCourse();
             //Init Attributes
             this.$moreAboutCourse = this.$('.wrap-about-course.container-more');
             this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
@@ -115,7 +119,6 @@ app || (app = {});
             // Init Attributes
             this.$buttonRegistration = this.$('.register-course');
             this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true }, reset:true} );
-
             return this;
         },
 
@@ -189,15 +192,12 @@ app || (app = {});
         * response of the server model registrationCourse
         */
         responseServerRegistration: function ( model, resp, opts ) {
-
             // response success or error
             var type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
-
             if( _.isObject( resp.errors ) ){
-
                 var listError = '<ul>';
 
                 $.each(resp.errors, function(field, item) {
@@ -207,13 +207,11 @@ app || (app = {});
 
                 text = listError;
             }
-
             var config = {
                 'text': text,
                 'type': type
             };
             _.extend( this.configAlert, config );
-
             this.$buttonRegistration.removeClass('disabled');
             if( resp.success ){
                 if(resp.inscripcion){
@@ -225,14 +223,21 @@ app || (app = {});
                 window.Misc.showAlertBox( this.configAlert );
             }
         },
-
          /**
         * Event for register course
         */
         removeRegistration: function (model, opts) {
             this.model.set('inscripcion', false);
+        },
+        onLikeCourse: function() {
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
         }
-
    });
-
 })(jQuery, this, this.document);

@@ -62,7 +62,7 @@ app || (app = {});
             if( this.parameters.dataFilter.limit ) {
 	        	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
 					pageSize: this.parameters.dataFilter.limit
-				}));
+				}));2
             }else {
             	$( window ).on("scroll", this.onLoadMore);
             	this.collection.state = this.collection._checkState(_.extend({}, this.collection.state, {
@@ -106,7 +106,6 @@ app || (app = {});
         * @param replace Boolean
         */
         getFirstData: function  (dataFilter, replace) {
-
             dataFilter || (dataFilter = {});
             replace || (replace = false);
 
@@ -139,15 +138,14 @@ app || (app = {});
         */
         addOne: function (courseModel) {
 
-            var view = new app.CourseBrowseItemView({
-                model: courseModel,
-                parameters: {
-                    dataFilter: this.parameters.dataFilter,
-                    type: this.parameters['type']
-                }
-            });
-
-            this.$wrapperData.append( view.render().el );
+                var view = new app.CourseBrowseItemView({
+                    model: courseModel,
+                    parameters: {
+                        dataFilter: this.parameters.dataFilter,
+                        type: this.parameters['type']
+                    }
+                });
+                this.$wrapperData.append( view.render().el );
         },
 
         /**

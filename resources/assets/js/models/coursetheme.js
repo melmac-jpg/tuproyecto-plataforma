@@ -24,7 +24,6 @@ app || (app = {});
             'adjuntos': [],
             'codigo_estado': '',
         },
-
         /**
         * Constructor Method
         */

@@ -144,7 +144,7 @@ $editor-icon-color: $gray-base !default;
 .textarea-post-discussion {
 	@include editor-post(
 		$padding: rem-calc(15 0 0),
-		$separator: rem-calc(15),
+		$separator: rem-calc(30),
 		$bgcolor: $white
 	);
 	@include box-shadow(none);
@@ -152,6 +152,11 @@ $editor-icon-color: $gray-base !default;
 	textarea {
 		min-height: rem-calc(25);
 		height: rem-calc(25);
+	}
+
+	&.main-comment {
+		margin-top: rem-calc(25);
+		margin-bottom: rem-calc(25);
 	}
 }
 

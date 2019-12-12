@@ -88,7 +88,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
-
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -153,8 +152,8 @@ app || (app = {});
 
         renderProgress: function () {
             // console.log('model', this.model); // DEBUG
-            //console.log('surveyQuestions', this.surveyQuestions); // DEBUG
-            //console.log('params', this.parameters); // DEBUG
+            // console.log('surveyQuestions', this.surveyQuestions); // DEBUG
+            // console.log('params', this.parameters); // DEBUG
 
             switch (this.model.get('tipo_paginacion_encuesta')) {
                 case 1:
@@ -178,10 +177,10 @@ app || (app = {});
             }
 
             // DEBUG
-            /*console.log('full collection', this.model.get('total_preguntas_padre') );
-            console.log('total records', this.surveyQuestions.state.totalRecords);
-            console.log('total pages',this.surveyQuestions.state.totalPages);
-            console.log('last page', this.surveyQuestions.state.lastPage );*/
+            // console.log('full collection', this.model.get('total_preguntas_padre') );
+            // console.log('total records', this.surveyQuestions.state.totalRecords);
+            // console.log('total pages',this.surveyQuestions.state.totalPages);
+            // console.log('last page', this.surveyQuestions.state.lastPage );
 
             var pageState = _.extend({}, this.surveyQuestions.state);
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
@@ -208,7 +207,6 @@ app || (app = {});
          * response of the server
          */
         responseServer: function ( target, resp, opts ) {
-
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
@@ -681,7 +679,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-
+             
                     if( !resp.success )
                         return;
 
@@ -696,11 +694,15 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-
+                    
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
+
                         if( resp.message && resp.redirect === false ) {
-                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
+                        //console.log('nextModel', _this.model.toJSON());
+                        //    console.log('resp',    resp);
+                        //    console.log('el',_this.$el);
+                           _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                         } else if(resp.redirect) {

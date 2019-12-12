@@ -47,7 +47,7 @@ class Curso extends Model {
 	{
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis', 'seo.*',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -59,7 +59,8 @@ class Curso extends Model {
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores'))
         );
-        
+
+
     	$query->join('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
         $query->join('aprende.curso_institucion', function($join) {
@@ -98,7 +99,7 @@ class Curso extends Model {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
         });
-        
+
         $query->leftJoin('core.seo', function($join){
 			$join->on('curso.codigo_curso', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('learn'));
@@ -123,7 +124,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -150,20 +151,42 @@ class Curso extends Model {
 		$typeCourse = isset($filters['typeCourse']) && !empty($filters['typeCourse']) ? $filters['typeCourse'] : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
-			    case 'course':
+			    case 'coursesNoted':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 		 		break;
+				case 'course':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
+					break;
 		 		case 'webinar':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
 		 		break;
+				case 'webinarsNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
+					break;
 		 		case 'lecture':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
 		 		break;
+				case 'lecturesNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
+					break;
 			    case 'micontenido':
 			    	if(Auth::check()) {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
 		 			}
 		 		break;
+			}
+		}
+
+		if(isset($filters['payment'])){
+			$payment = $filters['payment'];
+			switch ($payment){
+				case 'pago' :
+					$query->where('curso.curso_gratis', '=', false);
+				break;
+				case 'gratis':
+					$query->where('curso.curso_gratis', '=', true);
+				break;
+
 			}
 		}
 
@@ -194,15 +217,17 @@ class Curso extends Model {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
 		});
-
  		// Order
-   		$query->orderBy('curso.codigo_curso','desc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		$query->orderBy('curso.codigo_curso', 'desc');
+		if($typeCourse == 'coursesNoted' || $typeCourse == 'webinarsNoted' || $typeCourse == 'lecturesNoted'){
+   			$query->orderBy('curso_institucion.contador_inscritos','desc');
+		}else{
+			$query->orderBy('curso.fecha_registro_curso', 'desc');
+		}
 		$data = $query->skip(isset($filters['offset']) && !empty($filters['offset']) ? $filters['offset'] : '')->take($filters['limit'])->get();
 
 		if(count($data) > 0) {
@@ -231,6 +256,7 @@ class Curso extends Model {
 		$object->nombre_curso = $course->nombre_curso;
 		$object->descripcion_curso =  $course->descripcion_curso;
 		$object->contador_inscritos =  $course->contador_inscritos;
+		$object->contador_likes =  $course->contador_like;
 		$object->url_curso = $course->url_curso;
 
 		$object->nombre_categoria_curso = $course->nombre_categoria_curso;
@@ -270,6 +296,7 @@ class Curso extends Model {
 
 		$object->inscripcion = $course->inscripcion;
 		$object->porcentaje_progreso = $course->porcentaje_progreso;
+		$object->srcparams = TuProyecto::encryptSrcParams([$course->codigo_curso, Recurso::getResource('aprende.gestion')]);
 		return $object;
    	}
 
