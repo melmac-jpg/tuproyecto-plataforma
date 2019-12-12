@@ -69,11 +69,24 @@ class InscripcionCursoController extends Controller {
 	        }
 			DB::beginTransaction();
         	try {
+        		// Curse
+				$curse = Curso::find($codigo_curso);
+
 				// Inscripcion Curso
         		$registrationCourse = InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
         		if($registrationCourse instanceof InscripcionCurso) {
         			$registrationCourse->codigo_estado = Estado::getState('active');
         			$registrationCourse->save();
+
+					activity()
+						->performedOn($registrationCourse)
+						->withProperties([
+							'attributes' => [
+								'title' => $curse->nombre_curso,
+								'user' => Auth::user()->nombre_usuario,
+								'user_id' => Auth::user()->codigo_usuario
+							] ])
+						->log('activitylog.curse.inscription');
         		}else{
 	    			$inscripcioncurso = new InscripcionCurso;
 					$inscripcioncurso->codigo_curso = $codigo_curso;
@@ -83,6 +96,16 @@ class InscripcionCursoController extends Controller {
 		   			$inscripcioncurso->fecha_inscripcion_curso = date('Y-m-d');
 		   			$inscripcioncurso->hora_inscripcion_curso = date('H:i:s');
 		   			$inscripcioncurso->save();
+
+					activity()
+						->performedOn($inscripcioncurso)
+						->withProperties([
+							'attributes' => [
+								'title' => $curse->nombre_curso,
+								'user' => Auth::user()->nombre_usuario,
+								'user_id' => Auth::user()->codigo_usuario
+							] ])
+						->log('activitylog.curse.inscription');
 	   			}
 
 				// Commit Transaction
@@ -193,6 +216,16 @@ class InscripcionCursoController extends Controller {
 					if($request->has('inscripcion') && $request->inscripcion == true) {
 						$registerCourse->codigo_estado = Estado::getState('inactive');
 						$registerCourse->save();
+
+						activity()
+							->performedOn($registerCourse)
+							->withProperties([
+								'attributes' => [
+									'title' => $course->nombre_curso,
+									'user' => Auth::user()->nombre_usuario,
+									'user_id' => Auth::user()->codigo_usuario
+								] ])
+							->log('activitylog.curse.unsuscribe');
 					}
 					DB::commit();
 					return response()->json(['success' => true, 'inscripcion' => false, 'contador_inscritos' => $course->contador_inscritos - 1]);
