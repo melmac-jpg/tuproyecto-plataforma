@@ -451,6 +451,16 @@ class Encuesta extends Model {
 			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
 				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
 			}
+
+			activity()
+				->performedOn(Auth::user())
+				->withProperties([
+					'attributes' => [
+						'title' => $call->nombre_convocatoria,
+						'user' => $user->nombre_usuario,
+						'user_id' => $user->codigo_usuario
+					] ])
+				->log('activitylog.call.inscription');
 		}
 
 	}

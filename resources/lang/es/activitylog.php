@@ -32,7 +32,7 @@ return [
 		],
     	'modifications' => 'Se editaron los siguiente campos <strong> :modification </strong>'
     ],
-    
+
     'mentor' => [
     	'sync' => 'Se ha sincronizado indice de algolia el usuario :user - :user_id al mentor <strong>:mentor</strong>'
 	],
@@ -61,5 +61,5 @@ return [
 
 	'reports' => 'Se ha generado el reporte <strong>:report</strong>',
 
-  'program' => 'Se ha modificado el resultado en la convocatoria <strong> :convocatoria </strong>',
+  	'program' => 'Se ha modificado el resultado en la convocatoria <strong> :convocatoria </strong>',
 ];
