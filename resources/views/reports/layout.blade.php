@@ -172,7 +172,7 @@
 			.page_break {
 				page-break-before: always;
 			}
-			
+
             .global td {
                 padding: 3px 5px;
             }
@@ -181,6 +181,10 @@
                 padding-bottom: 5px;
                 text-align: left;
             }
+
+			.img-log-extra {
+				width: 25%;
+			}
 		</style>
 	</head>
 	<body>

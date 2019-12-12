@@ -1,5 +1,13 @@
 @extends('reports.layout', ['title' => $title, 'type' => 'PDF'])
 @section('content')
+
+		<center>
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/cenisoft/Logo+SENA.png" style="width: 10%">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/cenisoft/logo_sennova_ok_571a3aec16831.png" class="img-log-extra">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/cenisoft/CPC.png" class="img-log-extra">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/cenisoft/Logo+Fedesoft+Alta.png" class="img-log-extra">
+		</center>
+
 	@if(isset($proyect->imagen_usuario) && !is_null($proyect->imagen_usuario) && !empty($proyect->imagen_usuario))
 		<center>
 			<img src="{{ $proyect->imagen_usuario }}" class="img-user">

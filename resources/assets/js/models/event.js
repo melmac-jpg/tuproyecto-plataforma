@@ -40,6 +40,7 @@ app || (app = {});
             'categorias' : [],
             'etapas': [],
             'register': false,
+            'view':false,
             'nombre_organizador_principal': ''
         },
 

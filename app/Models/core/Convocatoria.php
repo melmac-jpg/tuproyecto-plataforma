@@ -114,7 +114,7 @@ class Convocatoria extends Model {
 
 	public static function getCall($call)
 	{
-    
+
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria.codigo_convocatoria',
 			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'convocatoria.texto_alerta_convocaotoria',
@@ -126,7 +126,7 @@ class Convocatoria extends Model {
 		     LEFT JOIN core.convocatoria_categoria ON convocatoria_categoria.codigo_categoria_proceso = categoria_proceso.codigo_categoria_proceso
 		     WHERE categoria_proceso_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria)"),
 			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
-            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso
 				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
             	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
 			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
@@ -148,9 +148,9 @@ class Convocatoria extends Model {
 				$query->orWhere('convocatoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
         });
-        
+
         $query->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))");
-   
+
 		return $query->first();
 	}
 
@@ -161,7 +161,7 @@ class Convocatoria extends Model {
 		$query->select('convocatoria.*', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'organizador.nombre_usuario as nombre_organizador',
 			DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'),
 			DB::raw("(SELECT string_agg(cat.nombre_categoria_proceso, ',') FROM core.categoria_proceso as cat
-            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso 
+            	JOIN core.convocatoria_categoria ON  cat.codigo_categoria_proceso = convocatoria_categoria.codigo_categoria_proceso
 				WHERE  convocatoria_categoria.codigo_convocatoria = convocatoria.codigo_convocatoria
             	AND convocatoria_categoria.codigo_estado = 8) as categorias"),
 			DB::raw("( SELECT string_agg(etapa_proyecto.nombre_etapa_proyecto::text, ',') FROM core.etapa_proyecto
