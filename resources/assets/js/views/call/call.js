@@ -85,7 +85,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 
-		
+
             this.$el.html( this.templateTop() );
             this.$el.append( this.template(attributes) );
 			// Initialize attributes
@@ -341,7 +341,6 @@ app || (app = {});
 		* reference to views
 		*/
 		referenceViews: function () {
-
 			// instance of discussion view
 			this.discussionListView = new app.DiscussionListView({
 				el: this.$wrapperDiscussion,
@@ -371,9 +370,8 @@ app || (app = {});
 					collection: this.likeList,
 					attributes: {
 						'data-srcparams': this.model.get('srcparams')
-					}
+                    }
 				});
-
 				this.likeLinkView.$countLikes = this.$countLikes;
 			}
 		},

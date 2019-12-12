@@ -431,10 +431,63 @@ ul.list-circles-entrepreneurship {
 	* =============================
 	*/
 	#course-wrapper {
-
 		.header-section {
-			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-header-bg-grid-pattern.png');
+			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
+    ul.nav-interactive{
+      li.tab-title{
+        > a{
+          &:active,&:hover{
+            color: #{$secondary-color} !important;
+          }
+        }
+      }
+      li.active{
+        > a{
+          color: #{$secondary-color} !important;
+        }
+      }
+    }
+    #container-tab-main{
+      li.active{
+        a{
+          i{
+            color: #{$secondary-color} !important;
+          }
+        }
+      }
+      .tab-aprende{
+        color: grey !important;
+        line-height: 2;
+        &:hover{
+          color: #{$secondary-color} !important;
+        }
+      }
+    }
+    .attached-list-theme {
+      .active {
+        background: #{$secondary-bg-color} !important;
+      }
+    }
+    .controls-lecture {
+      > li {
+        vertical-align: top;
+        height: 100%;
+      }
+      a.btn-control-lecture {
+        color: $base !important;
+        font: {
+          size: rem-calc(14);
+        }
+        > i {
+          font-size: 1.8em;
+        }
+        &:hover{
+          color: #{$secondary-bg-color} !important;
+          text-decoration: none;
+        }
+      }
+    }
 	}
 
 	/**
@@ -785,7 +838,7 @@ ul.list-circles-entrepreneurship {
           &.open {
             background-color: #{$secondary-color};
           }
-          
+
           > li {
             background-color: #{$secondary-color};
           }
@@ -814,7 +867,7 @@ ul.list-circles-entrepreneurship {
 	* 16. Styles for lists
 	* ====================
 	*/
-	
+
 	.content-data-list {
 		.browse-list-mask {
 
@@ -832,5 +885,5 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
-	
+
 }

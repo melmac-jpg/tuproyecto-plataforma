@@ -52,7 +52,7 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
+            console.log("afasdas");
             // overwrite id attribute of model
             if( this.model.changed.success !== undefined ) {
                 this.model.idAttribute = 'codigo_like';
@@ -92,7 +92,7 @@ app || (app = {});
         */
         refreshCountLikes: function () {
 
-            if(this.$countLikes.length) {
+            if(typeof this.$countLikes !== 'undefined' && this.$countLikes.length) {
                 this.$countLikes.html( this.counterLikes || 0 );
             }
         },
@@ -102,7 +102,6 @@ app || (app = {});
         */
         onILike: function (e) {
             e.preventDefault();
-
             // check out if there is session to like that
             if( window.Misc.checkSession(false) ) {
                 var data = {},
@@ -112,17 +111,14 @@ app || (app = {});
                 data._token = this.$el.data('csrf-token');
                 data.auth_like = !this.model.get('auth_like');
 
+
                 if( !this.$el.hasClass('disabled') ) {
-
                     if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
-
                             this.model.destroy({
                                 processData: true,
                                 data: data,
                                 success: function (model, resp) {
-
                                     if(resp.success !== undefined) {
-
                                         if(resp.success) {
                                             _this.counterLikes = resp.contador_like;
                                             _this.refreshCountLikes();

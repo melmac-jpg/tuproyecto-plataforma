@@ -119,15 +119,17 @@ body {
   
 	/**
 	* =========================
-	* Styles for learns section
+	* Styles for learn section
 	* =========================
 	*/
 	#course-wrapper {
-    @include margin-top-module-menu;
-
+    background-color: $white;
 		@extend %learn-main !optional;
 
 		#course-content {
+			.wrapper-content-course {
+				@include margin-top-module-menu;
+			}
 			@extend %courses-list !optional;
 			@extend %course-detail !optional;
 			@extend %course-dashboard !optional;
