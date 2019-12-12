@@ -82,7 +82,7 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
- 
+       
         $survey = Encuesta::getSurveyUrl($id);
 
 		if(!$survey instanceof Encuesta) {
