@@ -676,12 +676,7 @@
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>
 			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-<<<<<<< HEAD
-            <% console.log(src) %>
-            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
-=======
             <iframe id="player-video-lecture" src="<%- src %>?iframe=1" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
->>>>>>> 4026d6532375e1f815e539d59e35b3d13050fd19
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="{{-- mejs-player --}}" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
