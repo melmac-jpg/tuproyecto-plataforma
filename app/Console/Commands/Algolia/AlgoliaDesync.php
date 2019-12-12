@@ -202,6 +202,10 @@ class AlgoliaDesync extends Command
         $query->whereNotIn('evento.sync_algolia', [2]);
     });
     $query->orWhere(function ($query) {
+        $query->whereNotIn('evento.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public')]);
+        $query->whereNotIn('evento.sync_algolia', [2]);
+    });
+    $query->orWhere(function ($query) {
         $query->whereIn('tipo_evento_calendario.codigo_estado', [ Estado::getState('inactive'), Estado::getState('removed') ]);
         $query->whereNotIn('evento.sync_algolia', [2]);
     });
