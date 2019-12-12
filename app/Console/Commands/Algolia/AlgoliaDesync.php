@@ -142,6 +142,10 @@ class AlgoliaDesync extends Command
         $query->whereNotIn('curso.sync_algolia', [2]);
     });
     $query->orWhere(function ($query) {
+        $query->whereNotIn('curso.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public')]);
+        $query->whereNotIn('curso.sync_algolia', [2]);
+      });
+    $query->orWhere(function ($query) {
         $query->whereIn('curso.sync_algolia', [3]);
     });
 
