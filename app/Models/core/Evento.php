@@ -346,6 +346,7 @@ class Evento extends Model {
                         
                         $object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
                         $object->registrado = $event->registrado ?? false;
+                        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento ?? ClaseTipoEvento::getClass('user');
      
                         if(  !$object->owner &&  !$object->registrado ){
                                 $object->color = 'gray';

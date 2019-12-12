@@ -96,6 +96,11 @@
                 'program': 13
             },
 
+             getClassTypeEvent: {
+                'user': 1,
+                'platform': 2
+            },
+
             thumbs: {
                 'avatar': function () {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
