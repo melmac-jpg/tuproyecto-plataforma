@@ -2,222 +2,141 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5a0c10d6-3093-4ee9-9c92-ce912d1ac8aa" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/plataforma.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/bootstrap/cache/packages.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/bootstrap/cache/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-0843e52c7c.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-190383ad26.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-3743cf2fde.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-3b15491184.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-a5b6408028.css~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-a5b6408028.css~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-a5b6408028.css~master_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/application-b62c6870c1.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-11a73d0d5e.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-47c751ecca.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-888db75eac.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-89c60dd92b.css~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-89c60dd92b.css~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-b6955e5d9a.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-ce587cf0e2.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/landing-e4ab2eb269.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/vendor-landing.min-bd6ad8e82e.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css~Updated upstream" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/css/vendor.min-e55d49b54a.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-1befdb30b7.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-26e6810f39.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-3b08cf6cb0.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-3deba0f81d.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-460cb8c227.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-4626620fa8.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-498f5210d7.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-828605eccb.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8562cfb4f9.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~HEAD_2" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~master_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~master_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-d556ee59ed.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-0b8b21b033.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-1cb5a1fb55.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-48ca9ead21.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-87f24d235a.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~Stashed changes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~Updated upstream" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_2" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~master_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~master_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-0bffded09b.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-1b7d5481b3.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD_0~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD_0~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD_1~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD_1~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~HEAD_2" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~master_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~master_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-8532b84260.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/component-fca3e4f6d2.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-2c0326d747.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-54610c8d3e.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-5ee527bb4e.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-ac3b07ac82.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/realtime.app-5d29ae71a0.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/realtime.app-a1d10ba9f2.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/realtime.app-c5eb2f7bc0.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/realtime.app-cf476d489a.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party-e01659e714.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-aa07b86116.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_1~Stashed changes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_1~Updated upstream" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~master_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-e64cb1d868.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/assets/js/views/course/courseNotedList.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursebrowseitemnoted.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursesurvey.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/core/survey/complete.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/core/survey/surveyiframe.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~HEAD" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~HEAD_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~HEAD_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~master" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~master_0" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/public/landing/institutions/redcoo/header.blade.php~master_1" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/048d55ba23fb8c4f428fa07e985d02e3246842b3.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/101b592c8543141228b198903823afab81d527e1.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/183051ff73118927783539c9f03361b50041be60.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/1bdcabf5f8636d34f0181e03679eee37246acdf8.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/1c346b234942fb3d9204f44f465bc1f4e1c6f4b5.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/22e06df66f77938c73ac60a6ed027ebf2773d6b8.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/25e064e3021ec2f8f2f3e5100553ef52ea57afee.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/2b9f4e3bf5e24978bb3597e5102e5282be6ca0a2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/38f6205fb5a908caef57945657c049d45e3dcace.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/3a03d9ae7f114d0df49af4354dcd4a0b6b0d2550.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/3f96fcc3438f74b3a72097eecffa88181b8a2216.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/414a1a6689469ba0edf00062e1e9daf4c1cdbbf1.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/48cd7099ba6c090ee92eacebd89fa8d0878aa5a0.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/6c0b707ac3229abcf58da2c48536e6a212e6bedb.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/6cd4f740069f57158a198f7238d460b971f4cf46.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/7a2abb9b6e4d439b1ac9e0c7ff7d6f4dd66b8822.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/8b405558a0dc119217ecee8f499d7e8aa6725ffd.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/935ed185f0e6a5912665c4cbb5228e059db222cc.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/a0f169a9d23c4eafad46852d91af4ae5003bcce0.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/bf4e1f79b21a161d2591869a6afb9526d97f3cc2.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/cf0ba96100365ea89dd58e55abb52d9a65379883.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/d005c5fdb343d71c77102f24a85aa39e6e963dab.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/de787fd4402f1d1fb9660f1badc861d1673743d6.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/e898134972501fd00e9dafd117a3c1c9d7f8ecce.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storage/framework/views/f3f810f62a7935c5f592224c551eed81e82f4842.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/AdjuntoTemaController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/AdjuntoTemaController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/AprendeController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/AprendeController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/AsesoriaController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/AsesoriaController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/Controller.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/CursoController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/CursoController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/EncuestaController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/TemaCursoController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/TemaCursoController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Models/aprende/Curso.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/aprende/Curso.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Models/aprende/EstadoAdjuntoUsuario.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/aprende/EstadoAdjuntoUsuario.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Models/aprende/TemaCurso.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/aprende/TemaCurso.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Models/core/Encuesta.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/core/Encuesta.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Models/param/Institucion.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/param/Institucion.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gulpfile.js" beforeDir="false" afterPath="$PROJECT_DIR$/gulpfile.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/application-a5b6408028.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application-a5b6408028.css~8ccdd0e5b715c988ba7c0f4081171e980febe184" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/application-f6d51e2f02.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application-5195712084.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/application.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/application.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/landing-a64f581c3a.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/landing-a64f581c3a.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/landing-f5b70e20a4.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/landing-f5b70e20a4.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/landing.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-915a8a4bf7.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-915a8a4bf7.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-c2e2abba63.css~Stashed changes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-3d2251d62d.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min-064602db8f.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min-8c1b45d2e6.js~8ccdd0e5b715c988ba7c0f4081171e980febe184" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/app.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-484880239b.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-484880239b.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-888413dfd9.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-888413dfd9.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~8ccdd0e5b715c988ba7c0f4081171e980febe184" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD_1" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle-b9393de1bf.js~HEAD" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/bundle.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/component-5c00407801.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component-5c00407801.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component-76d2ae781f.js~8ccdd0e5b715c988ba7c0f4081171e980febe184" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/component.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/landing.min-c52b45c75f.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/landing.min-c52b45c75f.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/landing.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD~Updated upstream" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD~Stashed changes" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/third-party-9cc94d1f26.js~HEAD~Stashed changes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-0254bae2d7.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-9743e0cc9c.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-9743e0cc9c.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~HEAD_0" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~master_0" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor-landing.min-b9d0e1efe9.js~master_0" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende~Stashed changes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~master" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~master" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-b39ceb3822.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/vendor.min-55dad5fd12.js~aprende~Updated upstream" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/app.min-7fa30fafb3.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/bundle-d4ee455e24.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/component-4afc80255e.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/build/js/landing.min-1546a86f7d.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/Jcrop.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/Jcrop.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/edit.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/edit.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/FontAwesome.otf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.eot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.ttf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/fontawesome-webfont.woff2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.eot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.ttf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/materialdesignicons-webfont.woff2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.eot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.ttf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/slick.woff" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.eot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.ttf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/fonts/summernote.woff" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/css/vendor.min-e55d49b54a.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/css/vendor.min-e55d49b54a.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/app.min-8562cfb4f9.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/bundle-0b8b21b033.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/component-0bffded09b.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/landing.min-2c0326d747.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-be.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-nl.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-ru.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone-uk.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/js/vendor/phone-codes/phone.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/build/rev-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/build/rev-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/application.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/application.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/application.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/application.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/landing.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/landing.css.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/landing.css.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/css/vendor-landing.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor-landing.min.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/css/vendor.min.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/vendor.min.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/ajax-loader.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/ajax-loader.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/chosen-sprite@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_0_aaaaaa_40x100.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_55_fbf9ee_1x400.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_65_ffffff_1x400.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_dadada_1x400.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_glass_95_fef1ec_1x400.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-bg_highlight-soft_75_cccccc_1x100.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_222222_256x240.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_2e83ff_256x240.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_454545_256x240.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_888888_256x240.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/jquery.ui/ui-icons_cd0a0a_256x240.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/background.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/background.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.fw.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/bigplay.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-ted.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp-bg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls-wmp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.fw.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/controls.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/controls.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/jumpforward.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/loading.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/mediaelement/skipback.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/not_available-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/not_available-generic.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/img/waiting-generic.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/img/waiting-generic.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/app.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/app.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/app.min.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/bundle.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/bundle.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/bundle.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/component.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/component.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/component.js.map" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/js/landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/landing.min.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/landing.min.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/realtime.app.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/realtime.app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/third-party.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/third-party.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor-landing.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/vendor.min.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/collections/course.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/collections/course.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/helpers/innpulsa-colombia-map.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/helpers/innpulsa-colombia-map.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/helpers/laroute.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/helpers/laroute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/helpers/states.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/helpers/states.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/models/course.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/models/course.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/models/coursetheme.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/models/coursetheme.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/routers/routes.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/routers/routes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/call/call.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/call/call.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/course.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/coursebase.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursebase.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/coursebrowseitem.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursebrowseitem.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/coursebrowselist.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursebrowselist.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/courseclass.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/courseclass.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/course/coursecontent.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/course/coursecontent.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/like.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/like.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/js/views/survey/survey.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/institution.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/institution.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/base/_colors.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/base/_colors.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/base/_mixins.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/base/_mixins.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/_main.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/_main.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/entities/_entities-detail.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/entities/_entities-detail.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-dashboard.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-dashboard.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-detail.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-detail.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-lecture.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_course-lecture.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_courses-list.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_courses-list.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_learn-main.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/layout/sections/learn/_learn-main.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/assets/sass/material/module/_editors.scss" beforeDir="false" afterPath="$PROJECT_DIR$/resources/assets/sass/material/module/_editors.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/lang/es/tuproyecto.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/lang/es/tuproyecto.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/core/call/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/core/call/main.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/core/learn/main.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/web.php" beforeDir="false" afterPath="$PROJECT_DIR$/routes/web.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/30c2c469ea6273ff37b5bab96317227704390a4e.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/57fd6b5fd45c5f49e45c7e02a99c91174cc7eb57.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/88031a190770980268de20a346718a58c4f1bb28.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/88031a190770980268de20a346718a58c4f1bb28.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/8b9f71346f5fc9b647dcb3788e94179cbdab080d.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/8b9f71346f5fc9b647dcb3788e94179cbdab080d.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storage/framework/views/9e6b655551cd71a3f956438c3183d150e1d1a218.php" beforeDir="false" afterPath="$PROJECT_DIR$/storage/framework/views/9e6b655551cd71a3f956438c3183d150e1d1a218.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/flashmediaelement.swf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/vendor/modernizr.min.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/048d55ba23fb8c4f428fa07e985d02e3246842b3.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/0753c1c085a1382d88466d917e0ae115c1206de5.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/0c9f744670049485d766ccd786e974c464b487d1.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/101b592c8543141228b198903823afab81d527e1.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/183051ff73118927783539c9f03361b50041be60.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/18eb991ea6149bd833f19b01ff1f31acb565b372.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1bdcabf5f8636d34f0181e03679eee37246acdf8.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1c346b234942fb3d9204f44f465bc1f4e1c6f4b5.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/1c641582ed2bc74790acac0d643a49ee49e8d0b7.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/20a7d8a8dae084bfdc2ef3bb79077194bb28d528.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/21ab0ee22c3e0715eb45e37542bf1254f441b227.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/22e06df66f77938c73ac60a6ed027ebf2773d6b8.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/25e064e3021ec2f8f2f3e5100553ef52ea57afee.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/2b9f4e3bf5e24978bb3597e5102e5282be6ca0a2.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/38f6205fb5a908caef57945657c049d45e3dcace.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/39d79cdd696d2c42efc2e310dd0aee8e2ca995b7.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3a03d9ae7f114d0df49af4354dcd4a0b6b0d2550.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3aaf23bbdbc8c01bde797b552fe325f665626097.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3ab87baa041d4ea8fa79ae9c1bf46385aa3a9a04.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/3f96fcc3438f74b3a72097eecffa88181b8a2216.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/414a1a6689469ba0edf00062e1e9daf4c1cdbbf1.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/41f626b5f244fdb16905de929338df1e3a88ed27.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/479d86668629e28fa5f0649bdb89022bc4540d12.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/48cd7099ba6c090ee92eacebd89fa8d0878aa5a0.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/49a0161d1a16ea4cbd830b1b39f22e605d81d6b5.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/516c69ac40c783a7b9d7b0ddd48162290d766691.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6c0b707ac3229abcf58da2c48536e6a212e6bedb.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/6cd4f740069f57158a198f7238d460b971f4cf46.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/704f36816b069d5bbbd706f285cb84ae9a5d8278.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/743433497105bb24349de29856a9caa7fa6859b3.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/750a0735c7d248758c98a54fb4d0ba0c35adf15f.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/7a2abb9b6e4d439b1ac9e0c7ff7d6f4dd66b8822.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/84968a40b35a5b5deeaf424b827cc75157d4392f.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8b405558a0dc119217ecee8f499d7e8aa6725ffd.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8e86379247402a634ce627f9c12526d1bae10ab7.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/8ec5b9997af755d3ff95ca63e5e34ccc24124319.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/90af9403d50f721afde646605c6685d6701bc472.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/935ed185f0e6a5912665c4cbb5228e059db222cc.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/93fb9120fecf8b9cc3648ece828738521497406b.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/9de8f368de0443559cd8c0e50cc02195a12ef40e.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/9df74dafae9f8ad7effd4375bc483b8ecc7940eb.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/a0f169a9d23c4eafad46852d91af4ae5003bcce0.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/a14b8ecb703b5708858f261cb81360fc5c57da36.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/b3c23e5e335162767a4e260d8a171fabdfa067e8.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/bd3e8baf32152c1b34684694129fb8f002d1ca36.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/bf4e1f79b21a161d2591869a6afb9526d97f3cc2.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/c8ccce2ef92b572e5a6cfa6a3d5891926b962287.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/ce6ccae847aca4a4846d672b15db78e140428bd1.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/cf0ba96100365ea89dd58e55abb52d9a65379883.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/cf4430b9d5f038e7ee4a5c930649a1cb4e576b34.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/d005c5fdb343d71c77102f24a85aa39e6e963dab.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/d4c0976675902522d78ee2c0c4a5887db0591e33.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/d78c76e7ae6028491948acc72970cfe1f73b9ee0.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/db86f5fa91d9dc9a9f32b3af8579393118a4fe02.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/dc59ddfd7111c73c1d4c51285e714f04c31226e7.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/de787fd4402f1d1fb9660f1badc861d1673743d6.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/e898134972501fd00e9dafd117a3c1c9d7f8ecce.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/edc7e759687cc8cf2893b28230fdc0053f6e8183.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/ede55ee8b697e3bcc4da586f6607652ad92ce956.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/f1d52aaea4ce600c0f273e7a0e3492a5bac6e396.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/f3f810f62a7935c5f592224c551eed81e82f4842.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/f476aa4509ea14bc364586e20b844a0456be9ee7.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/framework/views/f8d1e8109f053e66b3adab63c438552e219194dd.php" beforeDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -380,7 +299,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1575392153583</updated>
-      <workItem from="1575392155033" duration="43983000" />
+      <workItem from="1575392155033" duration="44433000" />
     </task>
     <servers />
   </component>
