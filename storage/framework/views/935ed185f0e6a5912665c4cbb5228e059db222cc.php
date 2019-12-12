@@ -964,6 +964,7 @@
 						</li>
 						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 							<li><span class="light-text text-sm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+
 						<% } %>
 					</ul>
 				</li>

@@ -469,6 +469,25 @@ ul.list-circles-entrepreneurship {
         background: #{$secondary-bg-color} !important;
       }
     }
+    .controls-lecture {
+      > li {
+        vertical-align: top;
+        height: 100%;
+      }
+      a.btn-control-lecture {
+        color: $base !important;
+        font: {
+          size: rem-calc(14);
+        }
+        > i {
+          font-size: 1.8em;
+        }
+        &:hover{
+          color: #{$secondary-bg-color} !important;
+          text-decoration: none;
+        }
+      }
+    }
 	}
 
 	/**
