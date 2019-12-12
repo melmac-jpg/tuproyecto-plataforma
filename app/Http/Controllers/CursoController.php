@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Estado;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, Auth;
+use App\Like;
+use App\RegistroSesion;
+use Request, Response, Auth, Input, DB, TuProyecto;
 
 use App\Curso, App\InscripcionCurso;
 
@@ -89,7 +92,63 @@ class CursoController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+		if (Request::ajax()) {
+			$data = Input::all();
+			DB::beginTransaction();
+			try {
+				// Decrypt src-params
+				list($codigo_curso, $id_recurso) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+				if(!$codigo_curso || !is_numeric($codigo_curso)) {
+					throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_curso']));
+				}
+				if(!$id_recurso || !is_numeric($id_recurso)) {
+					throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
+				}
+
+				$query = Like::query();
+				$query->where('like.codigo_recurso_modulo', $codigo_curso);
+				$query->where('like.id_recurso', $id_recurso);
+				$query->where('like.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('like.codigo_estado', Estado::getState('active'));
+				$query->where('like.codigo_institucion', RegistroSesion::getInstitution());
+				$like = $query->first();
+
+				if(!$like instanceof Like) {
+					// Like
+					$like = new Like;
+					$like->codigo_recurso_modulo = $codigo_curso;
+					$like->id_recurso = $id_recurso;
+					$like->codigo_estado = Estado::getState('active');
+					$like->codigo_usuario = Auth::user()->codigo_usuario;
+					$like->fecha_like = date('Y-m-d');
+					$like->hora_like = date('H:i:s');
+					$like->codigo_institucion = RegistroSesion::getInstitution();
+					$like->save();
+
+					// Gamification (Depending of resource)
+					// $object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
+					// if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
+					// 	PuntoUsuario::gamification($object->gamification_class, Estado::getState('active'), $object->resource->codigo_usuario, $like->codigo_like);
+					// }
+				}
+
+				// Prepare response
+				$response = Like::buildLike($like);
+				$response->success = true;
+
+				// Commit Transaction
+				DB::commit();
+
+				// Get count likes
+				$response->contador_like = Like::contador($like);
+				return Response::json($response);
+
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => $e->getMessage()]);
+			}
+		}
 	}
 
 
@@ -117,6 +176,7 @@ class CursoController extends Controller {
             abort(404);
 		}
 		if (Request::ajax()) {
+
 			return Response::json(Curso::buildCourse($course));
 		}
 		return view('core/learn/main');

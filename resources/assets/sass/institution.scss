@@ -435,16 +435,16 @@ ul.list-circles-entrepreneurship {
 			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), #{$banner-courses});
 		}
     ul.nav-interactive{
-      .tab-title{
+      li.tab-title{
         > a{
           &:active,&:hover{
-            color: #{$secondary-bg-color} !important;
+            color: #{$secondary-color} !important;
           }
         }
       }
-      .active{
+      li.active{
         > a{
-          color: #{$secondary-bg-color} !important;
+          color: #{$secondary-color} !important;
         }
       }
     }

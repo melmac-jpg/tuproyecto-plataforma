@@ -52,7 +52,7 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
+            console.log("afasdas");
             // overwrite id attribute of model
             if( this.model.changed.success !== undefined ) {
                 this.model.idAttribute = 'codigo_like';
@@ -102,7 +102,6 @@ app || (app = {});
         */
         onILike: function (e) {
             e.preventDefault();
-
             // check out if there is session to like that
             if( window.Misc.checkSession(false) ) {
                 var data = {},
@@ -111,6 +110,7 @@ app || (app = {});
                 data.srcparams = this.$el.data('srcparams');
                 data._token = this.$el.data('csrf-token');
                 data.auth_like = !this.model.get('auth_like');
+
 
                 if( !this.$el.hasClass('disabled') ) {
                     if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
