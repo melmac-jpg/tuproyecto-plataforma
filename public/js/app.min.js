@@ -333,6 +333,11 @@
                 'program': 13
             },
 
+             getClassTypeEvent: {
+                'user': 1,
+                'platform': 2
+            },
+
             thumbs: {
                 'avatar': function () {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
@@ -29495,7 +29500,7 @@ app || (app = {});
                     })
                 };
             console.log('calEvent',calEvent);
-            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == 1){
+            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
                 _.extend(attrsSchedule, {
                     start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')

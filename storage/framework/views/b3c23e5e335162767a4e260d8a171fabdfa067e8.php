@@ -806,7 +806,7 @@
                         <% } %>
 						</div>
 					</div>
-					<% if( owner ) { %>
+					<% if( owner && clase_tipo_evento != window._tp.getClassTypeEvent['plataform']) { %>
 					<div class="row">
 						<div class="small-12 columns">
 							<label for="">Lugar de la mentoría</label>
@@ -836,7 +836,7 @@
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available'){%>
+						<% }else if(stateEvent== 'available' && !owner){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
