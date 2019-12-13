@@ -23,7 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-        	
+
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -62,7 +62,7 @@ app || (app = {});
                 data: {
                     'inscripcion': this.parameters['inscripcion'],
                     'course': this.parameters['course'],
-                    '_token': $('meta[name="csrf-token"]').attr('content') 
+                    '_token': $('meta[name="csrf-token"]').attr('content')
                 }
             });
         }

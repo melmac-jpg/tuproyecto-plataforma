@@ -122,7 +122,7 @@ class UsuarioEventoController extends Controller
 	public function destroy($id)
 	{
         $userEvent = UsuarioEvento::findOrFail($id);
-        
+
 		$event = Evento::find($userEvent->codigo_evento);
 		if(!$event instanceof Evento) {
 			abort(404);
