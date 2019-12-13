@@ -12,6 +12,8 @@ class Bolivar
 {
 	public static $survey_emprende_2020 = 110;
 	public static $survey_diagnostic_emprende_2020 = 117;
+	public static $survey_diagnostic_emprende_santander_2020 = 118;
+	public static $survey_diagnostic_emprende_magdalena_2020 = 119;
 
 	public static function sendMailEndApplication($user) {
 
@@ -63,7 +65,7 @@ class Bolivar
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
 			// $query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 290);
-			$query->where('pregunta_encuesta.codigo_pregunta_encuesta', 3815);
+			$query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [3815,3899,3970]);
 			$areas = $query->get();
 
 			$ctrAreas = 0;
@@ -94,7 +96,7 @@ class Bolivar
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
 			// $query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 290);
-			$query->where('pregunta_encuesta.codigo_pregunta_encuesta', 3817);
+			$query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [3817,3897,3968]);
 			$debiles = $query->get();
 
 			$ctrDebiles = 0;
