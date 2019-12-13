@@ -346,6 +346,7 @@ class Evento extends Model {
                         
                         $object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
                         $object->registrado = $event->registrado ?? false;
+                        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento ?? ClaseTipoEvento::getClass('user');
      
                         if(  !$object->owner &&  !$object->registrado ){
                                 $object->color = 'gray';
@@ -375,6 +376,7 @@ class Evento extends Model {
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
 						$object->imagen_evento = $event->imagen_evento;
                         $object->resumen_evento = $event->resumen_evento;
+                        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
 						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 						$object->pago_evento = $event->pago_evento;
 						$object->nombre_organizador_principal = $event->nombre_organizador_principal;
@@ -433,7 +435,8 @@ class Evento extends Model {
 		$object->fecha_label_evento = TuProyecto::dateFormat($event->fecha_evento, 'short');
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
-		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+        $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
 		$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 
 		// SEO

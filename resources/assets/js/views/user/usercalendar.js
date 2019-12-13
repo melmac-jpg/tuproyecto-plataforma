@@ -164,8 +164,8 @@ app || (app = {});
                         return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
                     })
                 };
-         
-            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner){
+
+            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
                 _.extend(attrsSchedule, {
                     start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
