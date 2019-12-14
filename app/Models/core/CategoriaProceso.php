@@ -21,7 +21,7 @@ class CategoriaProceso extends Model
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
 		}
-
+        
 		return Cache::rememberForever($cache, function() {
 			$query = CategoriaProceso::query();
 			$query->select('categoria_proceso.codigo_categoria_proceso as key', 'categoria_proceso.nombre_categoria_proceso as value');
@@ -37,10 +37,12 @@ class CategoriaProceso extends Model
 	}
 
 	public static function getCategories() {
-		if (Cache::has('_categories_list')) {
-			return Cache::get('_categories_list');
-		}
-		return Cache::rememberForever('_categories_list', function() {
+        $cache = sprintf('_%s_%s', 'categories_list', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+        }
+                
+		return Cache::rememberForever($cache, function() {
 			$query = CategoriaProceso::query();
 			$query->select( 'categoria_proceso.nombre_categoria_proceso', 'categoria_proceso.codigo_categoria_proceso');
 			$query->join('core.categoria_proceso_insti', 'categoria_proceso_insti.codigo_categoria_proceso', '=', 'categoria_proceso.codigo_categoria_proceso');
