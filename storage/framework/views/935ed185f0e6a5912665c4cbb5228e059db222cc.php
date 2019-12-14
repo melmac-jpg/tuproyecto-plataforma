@@ -7,7 +7,7 @@
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
 						<li class="tab-title left">
-							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback">Volver</a>
+							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
@@ -19,9 +19,7 @@
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="<?php echo e(transtp('learn.type.conferences')); ?>" aria-controls="conferencias"><?php echo e(transtp('learn.type.conferences')); ?></a>
                         </li>
 						<?php if(Auth::check()): ?>
-                        <li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
-                            <a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="<?php echo e(transtp('learn.type.certificates')); ?>" aria-controls="certificados"><?php echo e(transtp('learn.type.certificates')); ?></a>
-                        </li>
+						
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
                             <a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="<?php echo e(transtp('learn.type.mycontent')); ?>" aria-controls="micontenido"><?php echo e(transtp('learn.type.mycontent')); ?></a>
                         </li>
@@ -130,7 +128,7 @@
 												<div id="contentnav-noted-list" class="content-data-list">
 													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+														<span class="bold-text black-text text-md vtop title-panel-list">Webinars destacados</span>
 													</h6>
 													<ul id='course-content-noted-webinars' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
@@ -164,7 +162,7 @@
 												<div id="contentnav-noted-list" class="content-data-list">
 													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-														<span class="bold-text black-text text-md vtop title-panel-list">Cursos destacados</span>
+														<span class="bold-text black-text text-md vtop title-panel-list">Conferencias destacadas</span>
 													</h6>
 													<ul id='course-content-noted-lectures' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
@@ -561,7 +559,7 @@
 			</ul>
 		</div>
 	</script>
-	
+	3
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p><?php echo e(Lang::get('learn.unsubscribe.confirm')); ?></p>
 	</script>
