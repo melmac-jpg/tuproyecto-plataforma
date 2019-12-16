@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Miércoles, 11 de diciembre de 2019</h5>
+                            <h5>Lunes, 13 de enero de 2020</h5>
                             <p class="talk-time">8:30 am a 10:00 am</p>
                             <p class="talk-place">Calle 68 N° 6 - 27</p>
                         </li>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Miércoles, 11 de diciembre de 2019</h5>
+                            <h5>Miércoles, 22 de enero de 2020</h5>
                             <p class="talk-time">2:00 pm a 03:30 pm</p>
                             <p class="talk-place">Calle 14 N° 6 - 76</p>
                         </li>
@@ -40,9 +40,9 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Jueves, 12 de diciembre de 2019</h5>
+                            <h5>Jueves, 23 de enero de 2020</h5>
                             <p class="talk-time">2:00 pm a 03:30 pm</p>
-                            <p class="talk-place">Av.1°de Mayo, trans 73D-38c 91sur</p>
+                            <p class="talk-place">Calle 146B Nº 91 - 60</p>
                         </li>
                     </ul>
                 </li>
@@ -52,9 +52,9 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>Lunes, 16 de diciembre de 2019</h5>
-							<p class="talk-time">8:30 am a 10:00 am</p>
-							<p class="talk-place">Calle 146B N° 91 - 60</p>
+							<h5>Viernes, 24 de enero de 2020</h5>
+							<p class="talk-time">2:00 pm a 03:30 pm</p>
+							<p class="talk-place">Av. 1º de mayo, Trans 73D-38c 91 Sur</p>
 						</li>
 					</ul>
 				</li>
