@@ -343,7 +343,11 @@
 							<h2 class="title-course-main bold-header"><%- nombre_curso %></h2>
 							<strong><%- nombre_categoria_curso%></strong>
 							<hr>
-							<% if(curso_gratis) { %><span class="course-price dark-text">Gratis</span><% } %>
+							<% if(curso_gratis) { %>
+								<span class="course-price dark-text">Gratis</span>
+							<% }else{ %>
+								<span class="course-price dark-text">$  <%- precio_curso%></span>
+							<% } %>
 
 							<?php if(Auth::check()): ?>
 								<div class="registered-user">
@@ -364,7 +368,7 @@
 								<a href="<%- Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button sky-blue radius xmedium">Ir al curso</a>
 							<% }else{ %>
 								<?php if(!in_array(App\Institucion::getInstitution('redcoo'), [App\RegistroSesion::getInstitution()])): ?>
-									<h3>$230.000</h3><br>
+
 									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 <?php echo e(Auth::check() ? 'register-course' : ''); ?>">Inscribirme a este curso</a>
 								<br><br>
 								<?php else: ?>
@@ -401,112 +405,7 @@
 	</script>
 
 	
-	<script type="text/template" id="course-contentcourse-tpl">
-		<div class="wrapper-content-course">
-			<div class="row">
-				<div class="medium-12 columns">
-					<h2 class="title-course-main"><%- nombre_curso %></h2>
-					<strong class="subtitle-course-main"><%- nombre_categoria_curso %></strong><br><br>
-					<p class="description-course-main">
-					<%- descripcion_curso %>
-					</p>
 
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="tablet-6 columns">
-					<div class="panel-info panel-progress-course">
-						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius" data-value-progress="<%- porcentaje_progreso %>">
-							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="true" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;append_to:#progress-course>.meter"></span>
-						</div>
-					</div>
-					<div class="content-themes-course">
-						<dl class="themes-course accordion-theme-alt ordering" data-accordion>
-							<!-- Render course themes list -->
-						</dl>
-					</div>
-					<div class="panel panel-unsubscribe">
-						<?php if(Auth::check()): ?>
-							<% if(inscripcion){ %>
-								<span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí &nbsp;<i class="mdi mdi-logout vcenter mdi-24 sky-blue"></i></a></span>
-							<% } %>
-						<?php endif; ?>
-					</div>
-				</div>
-				<div class="tablet-6 columns">
-					<div class="course-interactive-nav radius with-title">
-						<ul class="nav-interactive title-panel" data-tab>
-							<li class="tab-title active text-center">
-								<a href="#wrapper-course-discussion">CONVERSACIONES</a>
-							</li>
-							<li class="tab-title text-center">
-								<a href="#side-course-students">ESTUDIANTES</a>
-							</li>
-							<li class="tab-title text-center">
-								<a href="#side-course-developer">DESARROLLADORES</a>
-							</li>
-							<li class="tab-title spacing show-only-for-medium-up">
-							</li>
-						</ul>
-						<div class="tabs-content">
-							<div class="content active" id="wrapper-course-discussion">
-								<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ); ?>
-
-									<div class="textarea-post-discussion main-comment clearfix">
-										<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" class="wysiwyg-single materialize-textarea validate"></textarea>
-										<button class="button tiny sky-blue radius btn-lowerc" type="submit">Comentar</button>
-									</div>
-									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
-								<?php echo Form::close(); ?>
-
-								<?php echo $__env->make('public.noresults', ['message' => 'No hay discusiones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-								<section id="discussion-posts-wrap" class="">
-									
-								</section>
-							</div>
-							<div class="content" id="side-course-students">
-								<?php echo $__env->make('public.noresults', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-								<ul id="students-course-wrap" class="list-separator list-ordering no-bullet">
-									
-								</ul>
-							</div>
-							<div class="content" id="side-course-developer">
-								<% if(organizadores.length) { %>
-									<div class="sponsors-course">
-										<ul class="list-separator list-ordering list-sponsors-course">
-											<% _.each(organizadores, function(sponsor) { %>
-												<li>
-													<ul class="inline-list-grid align-center">
-														<li class="text-left">
-															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-																<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-																	<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-																</a>
-															<% }else{ %>
-																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-															<% } %>
-														</li>
-														<li class="text-right">
-															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-																<a href="<%- sponsor.url_patrocinador %>" target="_blank" class="text-md" ><%- sponsor.nombre_patrocinador %></a>
-															<% }else {%>
-																<span class="text-md"><%- sponsor.nombre_patrocinador %></span>
-															<% } %>
-														</li>
-													</ul>
-												</li>
-											<% }); %>
-										</ul>
-									</div>
-								<% } %>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</script>
 
 	
 	<script type="text/template" id="course-theme-item-list-tpl">

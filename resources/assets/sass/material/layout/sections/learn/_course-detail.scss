@@ -60,13 +60,11 @@
 
 		.course-price {
 			display: inline-block;
-			margin: {
-				top: rem-calc(40);
-			}
+			margin: 1rem 0rem;
 			text-transform: uppercase;
 			font: {
 				size: rem-calc(24);
-				weight: 300;
+				weight: bold;
 			}
 		}
 
