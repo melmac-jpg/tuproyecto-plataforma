@@ -351,7 +351,7 @@
 							<% if(curso_gratis) { %>
 								<span class="course-price dark-text">Gratis</span>
 							<% }else{ %>
-								<span class="course-price dark-text">$  <%- precio_curso%></span>
+								<span class="course-price dark-text">$ <%- precio_curso%></span>
 							<% } %>
 
 							@if(Auth::check())
@@ -567,7 +567,7 @@
 			</ul>
 		</div>
 	</script>
-	{{-- section Confirm Unsubscribe --}}3
+	{{-- section Confirm Unsubscribe --}}
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p>{{ Lang::get('learn.unsubscribe.confirm') }}</p>
 	</script>
