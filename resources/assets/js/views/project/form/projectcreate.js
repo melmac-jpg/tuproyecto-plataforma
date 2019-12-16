@@ -313,7 +313,7 @@ app || (app = {});
 		* on open modal create
 		*/
 		openModalCreate: function (e) {
-			e.preventDefault();
+			//e.preventDefault();
 
 			if( window.Misc.checkSession(false) ) {
 				this.$modalCreateProject.foundation('reveal', 'open');
@@ -327,7 +327,7 @@ app || (app = {});
         * Change type ID
         */
         onChangeTypeID: function (e) {
-            e.preventDefault();
+           // e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
             this.validateInputIdentity( typeIdentity );
         },

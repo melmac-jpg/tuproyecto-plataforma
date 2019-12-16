@@ -166,7 +166,7 @@ class Cenisoft
 //			$program_register->codigo_registro_convocatoria;
 
 			$data = [];
-			$data['title'] = 'Diagnostico dinamiza';
+			$data['title'] = 'INSTRUMENTO DE DIAGNÓSTICO DEL NIVEL DE INNOVACIÓN DE SU EMPRESA';
 			$data['proyect'] = $resultUser;
 			$data['nombre_encuesta'] = $survey->nombre_encuesta;
 			$data['survey'] = $survey;

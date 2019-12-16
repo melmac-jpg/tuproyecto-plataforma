@@ -15,7 +15,6 @@
 				&.menu-icon {
 					> a {
 						color: $innpulsa-bright-red-color;
-
 						span {
 							&:after {
 								box-shadow: 0 0 0 1px $innpulsa-bright-red-color, 0 7px 0 1px $innpulsa-bright-red-color, 0 14px 0 1px $innpulsa-bright-red-color
@@ -235,4 +234,27 @@
 			}
 		}
 	}
+  div#anounciement-container{
+    margin:0;
+    #anounciement-landing{
+      width: 100vw;
+      background: #FFDB70;
+      padding: 1rem 3rem;
+      margin: 4rem 0rem 0rem 0rem;
+      border-radius: 3px;
+      >h5{
+        font-family: 'FuturaStd-Bold';
+      }
+      > p {
+        font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !important;
+        font-size: 0.9rem;
+        line-height: 1.4rem;
+        margin-bottom: 0;
+      }
+      @media #{$mobile-only}, #{$small-only} {
+        margin: 4rem 0rem 0rem 0rem;
+        padding: 1.4rem;
+      }
+    }
+  }
 }

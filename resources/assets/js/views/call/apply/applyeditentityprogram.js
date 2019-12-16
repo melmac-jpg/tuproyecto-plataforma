@@ -201,9 +201,9 @@ app || (app = {});
 
 						if( re.success !== undefined ) {
 							if( re.success ){
-								// $formReset[0].reset();
-								// $formReset.find('.chosen-select')
-								// 		  .trigger("chosen:updated");
+								$formReset[0].reset();
+								$formReset.find('.chosen-select')
+										  .trigger("chosen:updated");
 
 							}else{
 								window.Misc.showAlertBox( conf );
@@ -224,11 +224,11 @@ app || (app = {});
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
 						this.$wrapEditEntity.html( this.templateFormCompany(this.model.toJSON()) );
-                        if( !_.isUndefined(this.model.get('codigo_tipo_identificacion')) && !_.isNull(this.model.get('codigo_tipo_identificacion')) && this.model.get('codigo_tipo_identificacion') != 0 ){
-                            this.validateInputIdentity( this.model.get('codigo_tipo_identificacion') );
-                        }else{
-                            this.validateInputIdentity();
-                        }
+                        // if( !_.isUndefined(this.model.get('codigo_tipo_identificacion')) && !_.isNull(this.model.get('codigo_tipo_identificacion')) && this.model.get('codigo_tipo_identificacion') != 0 ){
+                        //     this.validateInputIdentity( this.model.get('codigo_tipo_identificacion') );
+                        // }else{
+                        //     this.validateInputIdentity();
+                        // }
 					break;
 
 				case window._tp.getClassEntrepreneurship['entrepreneurship']:
@@ -476,13 +476,13 @@ app || (app = {});
         * Change type ID
         */
         onChangeTypeID: function (e) {
-            e.preventDefault();
+            //e.preventDefault();
             var typeIdentity = $(e.currentTarget).val();
             this.validateInputIdentity( typeIdentity );
         },
 
         validateInputIdentity: function (data) {
-
+            
             var attributes = this.model.toJSON(),
                 classInput = '',
                 limit = '';

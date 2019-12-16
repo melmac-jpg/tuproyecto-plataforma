@@ -119,7 +119,7 @@
 						</div>
                         @php
                             $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
-                        @endphp  
+                        @endphp 
                         @if($terms)
 						<div class="row">
 							<div class="small-12 columns save-section">
@@ -131,13 +131,13 @@
 									</label>
 								</div>
 							</div>
-						</div>
-                        @endif
+						</div>                      
 						<div class="row">
 							<div class="small-12 tablet-4 medium-2 tablet-centered columns save-section">
 								{!! Form::submit('Ser Mentor', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 							</div>
 						</div>
+                        @endif
 					</div>
 				</div>
 			{!! Form::close() !!}

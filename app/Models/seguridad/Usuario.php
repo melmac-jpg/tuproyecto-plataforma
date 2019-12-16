@@ -2,6 +2,9 @@
 
 namespace App;
 
+use App\Rol;
+use App\TerminosCondiciones;
+use http\Client\Curl\User;
 use Illuminate\Auth\UserTrait;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,16 +13,12 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
-
+use phpDocumentor\Reflection\Types\Null_;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Tymon\JWTAuth\Contracts\JWTSubject;
-
 use TuProyecto, SendEmail;
-
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
-
 use App\Models;
-use App\Rol, App\TerminosCondiciones;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -71,23 +70,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	{
 		$rules = [
 			'nombre_usuario' => 'max:250',
-			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario'
+			'correo_electronico' => 'email'
 		];
 
 		$validator = Validator::make($data, $rules);
-		if ($validator->passes()) {
-			if(isset($data['correo_electronico']) && !empty($data['correo_electronico']))
-			{
-	            // Valid lower mails
-	            $user = $this->getUserMail($data['correo_electronico']);
-	            if($user instanceof Usuario) {
-	                $this->errors = trans('validation.unique', ['attribute' => $data['correo_electronico']]);
-	                return false;
-	            }
-           	}
-            return true;
-		}
+		if ($validator->passes()) { return true; }
 		$this->errors = $validator->errors();
+
 		return false;
 	}
 
@@ -109,7 +98,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			'forma_ayuda_mentoria.required'	=> 'El campo "Forma de ayuda de la mentoría" es obligatorio',
 			'stage_mentoring.required'		=> 'Debe seleccionar un nivel de desarrollo ',
 		];
-		
+
 
 		$validator = Validator::make($data, $rules, $messages);
 		if ($validator->passes()) {
@@ -357,7 +346,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
                 JOIN param.terminos_condiciones ON version_terminos.codigo_terminos_condiciones = terminos_condiciones.codigo_terminos_condiciones
                 AND terminos_condiciones.codigo_estado = ".Estado::getState('active')."
   				JOIN core.usuario_institucion ON usuario_institucion.codigo_usuario = usuario.codigo_usuario
-  				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion." 
+  				AND usuario_institucion.codigo_institucion = ".RegistroSesion::institution()->codigo_institucion."
                 WHERE terminos_condiciones.tipo_terminos ='".TerminosCondiciones::getTypeTerms('mentoring')."'
   				AND usuario_institucion.codigo_usuario_institucion = aceptacion_terminos.codigo_usuario_institucion) AS terminos_aceptados")
 		);
@@ -477,39 +466,63 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	{
 		try
 		{
-			$user = new Usuario;
-			// Basic data validate
-			if (!$user->isValid($data)) {
-				throw new \Exception($user->errors);
+			// Valid lower mails
+			$userData = Usuario::getUserMail($data['correo_electronico']);
+			$userInstitution = null;
+			if ($userData instanceof Usuario) { $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $userData->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first(); }
+
+			if(!$userInstitution instanceof UsuarioInstitucion && $userData instanceof Usuario) {
+				$userInstitution = new UsuarioInstitucion();
+				$userInstitution->codigo_usuario = $userData->codigo_usuario;
+				$userInstitution->codigo_institucion = RegistroSesion::getInstitution();
+				$userInstitution->codigo_estado = RegistroSesion::getInitState();
+				$userInstitution->codigo_rol = Rol::getRole('user');
+				$userInstitution->fecha_registro_usuario = date('Y-m-d');
+				$userInstitution->hora_registro_usuario = date('H:i:s');
+				$userInstitution->save();
+
+				return $userInstitution;
+
+			} else if (!$userInstitution instanceof UsuarioInstitucion && !$userData instanceof Usuario) {
+				$user = new Usuario;
+				// Basic data validate
+				if (!$user->isValid($data)) {
+					throw new \Exception($user->errors);
+				}
+
+				// User
+				$user->fill($data);
+				$user->codigo_estado = Estado::getState('confirm');
+				$user->tipo_usuario = Usuario::typeUser('person');
+				// Validate unique nickname
+				if (isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
+					$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
+					$user->nickname_usuario = $nickname_usuario;
+				}
+
+				$user->save();
+
+				// Basic person validate
+				$person = new Persona;
+				if (!$person->isValid($data)) {
+					throw new \Exception($person->errors);
+				}
+				// Person
+				$person->fill($data);
+				$person->codigo_usuario = $user->codigo_usuario;
+				$person->save();
+
+				// User institution
+				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
+				// Return
+				return $user;
+			} else if ($userInstitution instanceof UsuarioInstitucion && $userData instanceof Usuario) {
+				$user = new \stdClass();
+				$user->exist = true;
+
+				return $user;
 			}
-
-			// User
-			$user->fill($data);
-			$user->codigo_estado = Estado::getState('confirm');
-			$user->tipo_usuario = Usuario::typeUser('person');
-			// Validate unique nickname
-			if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
-				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
-				$user->nickname_usuario = $nickname_usuario;
-			}
-
-			$user->save();
-
-			// Basic person validate
-			$person = new Persona;
-			if (!$person->isValid($data)) {
-				throw new \Exception($person->errors);
-			}
-			// Person
-			$person->fill($data);
-			$person->codigo_usuario = $user->codigo_usuario;
-			$person->save();
-
-			// User institution
-            UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-
-			// Return
-			return $user;
 		}catch(\Exception $e){
 			throw new \Exception($e->getMessage());
 		}
@@ -856,7 +869,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
     {
         $return = $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
                     ->where('codigo_institucion', '=', RegistroSesion::getInstitution());
-                      
+
         return $return;
    	}
 
@@ -1143,14 +1156,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function syncIndex(){
         // run algolia sync command
         \Artisan::queue('algolia:sync');
-        
+
 		$user = Usuario::find(\Auth::user()->codigo_usuario);
 		if(!$user instanceof Usuario) {
 		$errormsg = "App\Usuario@syncIndex: Error recuperando usuario ".\Auth::user()->codigo_usuario;
 		Log::error(['error'=> $errormsg]);
 		throw new \Exception($errormsg);
         }
-        
+
 		activity()
 		->performedOn($user)
 		->withProperties([
@@ -1161,5 +1174,5 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			]
 		])
 		->log('activitylog.mentor.sync');
-	} 
+	}
 }

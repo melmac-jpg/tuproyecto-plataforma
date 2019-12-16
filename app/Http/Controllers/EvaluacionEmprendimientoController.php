@@ -122,6 +122,11 @@ class EvaluacionEmprendimientoController extends Controller
 				abort(404);
 			}
 
+			$user_project = Usuario::find($register->codigo_usuario);
+			if (!$user_project instanceof Usuario) {
+				abort(404);
+			}
+
 
 			// Validate evaluator
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
@@ -190,6 +195,14 @@ class EvaluacionEmprendimientoController extends Controller
                     $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
                     $response->success = true;
                     $response->message = transtp('evaluations.success');
+
+					activity()
+						->performedOn($assignment)
+						->withProperties([
+							'attributes' => [
+								'project' => $user_project->nombre_usuario
+							] ])
+						->log('activitylog.assign.evaluated');
 
 					// Commit Transaction
 					DB::commit();

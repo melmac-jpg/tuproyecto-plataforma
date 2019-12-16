@@ -765,7 +765,7 @@
 			<div class="row can-readonly-field">
 				<div class="small-12 columns input-field">
 					<label>Descripción</label>
-					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required data-abide-validator="maxWords" data-maxlen="80" class="materialize-textarea validate"><%- descripcion_evento %></textarea>
+					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required  class="materialize-textarea validate"><%- descripcion_evento %></textarea>
 				</div>
 			</div>
 			<div class="row save-section">
@@ -789,7 +789,7 @@
 						<div class="small-12 columns">
 							<ul class="no-bullet">
 								<li><%- start +' - '+ end %></li>
-								<li><h6 class="inst-color-invert"><%- nombre_evento %></h6></li>
+								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
 					</div>
@@ -804,16 +804,18 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="small-12 columns">
-							<label for="">Objetivos</label>
-							<ul class="targets-schedule-mentoring list-data-aside">
-								<% _.each(objetivos_mentoria, function (target) { %>
-								<li><%- target.texto_tag %></li>
-								<% }); %>
-							</ul>
+						<div class="small-12 columns">  
+                        <% if(typeof(objetivos_mentoria) !== 'undefined' && !_.isEmpty(objetivos_mentoria)){ %>
+                        <label for="">Objetivos</label>
+                        <ul class="targets-schedule-mentoring list-data-aside">
+                            <% _.each(objetivos_mentoria, function (target) { %>
+                            <li><%- target.texto_tag %></li>
+                            <% }); %>
+                        </ul>
+                        <% } %>
 						</div>
 					</div>
-					<% if( owner ) { %>
+					<% if( owner && clase_tipo_evento != window._tp.getClassTypeEvent['plataform']) { %>
 					<div class="row">
 						<div class="small-12 columns">
 							<label for="">Lugar de la mentoría</label>
@@ -842,7 +844,7 @@
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available'){%>
+						<% }else if(stateEvent== 'available' && !owner){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
@@ -851,6 +853,17 @@
 									<i class="icon-alert"></i>
 								</div>
 							</div>
+                        <% }else if(stateEvent == 'unregistered'){%>
+							<div class="small-12 columns">
+                            <% if(typeof(view) !== 'undefined' && view){%>
+								<div data-alert class="notice-box-tp text-center primaryy">
+									<span>
+                                        <a id="button-participate-unregistered-event" href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>"  target="_blank" class="button xsmall sky-blue radius  btn-bold btn-clean-margin waves-effect waves-light right">{{ transtp('event.button.participate') }}</a>  
+									</span>
+									<i class="icon-alert"></i>
+								</div>
+                            <% } %>    
+							</div> 
 						<% }else if(stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
@@ -861,6 +874,7 @@
 								</div>
 							</div>
 						<% } %>
+
 					</div>
 			{!! Form::close() !!}
 		</div>

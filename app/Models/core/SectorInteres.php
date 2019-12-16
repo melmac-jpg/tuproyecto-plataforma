@@ -27,12 +27,12 @@ class SectorInteres extends Model {
 
     public static function getInterests()
     {
-        
-        if (Cache::has('_reasons_interests_ciiu')) {
-            return Cache::get('_reasons_interests_ciiu');
+        $cache = sprintf('_%s_%s', 'reasons_interests_ciiu', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
         }
 
-        return Cache::rememberForever('_reasons_interests_ciiu', function() {
+        return Cache::rememberForever($cache, function() {
             $query = SectorInteres::query();
             $query->select('sector_interes.codigo_sector_interes', 'sector_interes.nombre_sector_interes');
             $query->where('sector_interes.clase_sector_interes', self::getClass('children'));

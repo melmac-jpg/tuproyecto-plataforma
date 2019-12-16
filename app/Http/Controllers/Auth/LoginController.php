@@ -67,7 +67,7 @@ class LoginController extends Controller
         }
 
         // Validate state user
-        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
         if(!$userInstitution instanceof UsuarioInstitucion) {
             throw ValidationException::withMessages([
                 $this->username() => [transtp('auth.user')],
