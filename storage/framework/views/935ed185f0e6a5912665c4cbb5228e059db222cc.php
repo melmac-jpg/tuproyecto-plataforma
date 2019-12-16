@@ -162,7 +162,7 @@
 												<div id="contentnav-noted-list" class="content-data-list">
 													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-														<span class="bold-text black-text text-md vtop title-panel-list">Conferencias destacadas</span>
+														<span class="bold-text black-text text-md vtop title-panel-list">Conferencias destacadags</span>
 													</h6>
 													<ul id='course-content-noted-lectures' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
@@ -343,11 +343,7 @@
 							<h2 class="title-course-main bold-header"><%- nombre_curso %></h2>
 							<strong><%- nombre_categoria_curso%></strong>
 							<hr>
-							<% if(curso_gratis) { %>
-								<span class="course-price dark-text">Gratis</span>
-							<% }else{ %>
-								<span class="course-price dark-text">$ <%- precio_curso%></span>
-							<% } %>
+							<% if(curso_gratis) { %><span class="course-price dark-text">Gratis</span><% } %>
 
 							<?php if(Auth::check()): ?>
 								<div class="registered-user">
@@ -368,7 +364,7 @@
 								<a href="<%- Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button sky-blue radius xmedium">Ir al curso</a>
 							<% }else{ %>
 								<?php if(!in_array(App\Institucion::getInstitution('redcoo'), [App\RegistroSesion::getInstitution()])): ?>
-
+									<h3>$230.000</h3><br>
 									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 <?php echo e(Auth::check() ? 'register-course' : ''); ?>">Inscribirme a este curso</a>
 								<br><br>
 								<?php else: ?>
@@ -563,7 +559,7 @@
 			</ul>
 		</div>
 	</script>
-	
+	3
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p><?php echo e(Lang::get('learn.unsubscribe.confirm')); ?></p>
 	</script>
