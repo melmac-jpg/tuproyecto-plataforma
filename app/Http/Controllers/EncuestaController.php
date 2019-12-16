@@ -576,6 +576,7 @@ class EncuestaController extends Controller
 	 */
 	public function revision(Request $request, $url, $userSurvey)
 	{
+        
 		$survey = Encuesta::getSurveyUrl($url);
 		if(!$survey instanceof Encuesta) {
 			abort(404);

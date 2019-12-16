@@ -202,7 +202,7 @@ class AprendeController extends Controller {
             
 			abort(404,'Survey not found');
         }
-
+ 
         $codigo_usuario = Auth::user()->codigo_usuario;
         $resource = $surveyItem->getResource($request);
         $userSurvey = null;
@@ -255,7 +255,9 @@ class AprendeController extends Controller {
                     abort(404,'Resource not found');
                 }
             }
-           return view('core/survey/complete');
+            
+            return redirect()->route('encuesta.revision', ['encuesta' => $surveyItem->url_encuesta, 'usuario' => \TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]) ]);
+            
         }
 
         if($request->has('iframe') && $request->input('iframe'))
@@ -265,5 +267,7 @@ class AprendeController extends Controller {
 
         return view('core/survey/main');
 		
-	}
+    }
+    
+
 }
