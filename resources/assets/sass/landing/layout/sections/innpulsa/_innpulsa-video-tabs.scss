@@ -40,21 +40,6 @@
 				.banner-content {
 					display: table-cell;
     			vertical-align: middle;
-          #anounciement-landing{
-            background: #FFDB70;
-            padding: 1rem 3rem;
-            margin: 2.5rem 2.5rem 2rem 2.5rem;
-            border-radius: 3px;
-            > p {
-              font-size: 0.8rem;
-              line-height: 1rem;
-              margin-bottom: 0;
-            }
-            @media #{$mobile-only}, #{$small-only} {
-              margin: 4rem 1rem 1rem 1rem;
-              padding: 0.3rem 1rem;
-            }
-          }
 					.aldea-logo {
 						width: 280px;
 						margin-bottom: 23px;

@@ -51,7 +51,6 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
-
             this.confirmRemove = new app.ConfirmRemoveMentoringView({
                 model:this.mentoringModel,
                 parameters: {

@@ -39,6 +39,7 @@ class EtapaProyecto extends Model {
     */
     public static function getStagesList()
     {
+        
         $cache = sprintf('_%s_%s', 'stages_list', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
             return Cache::get($cache);

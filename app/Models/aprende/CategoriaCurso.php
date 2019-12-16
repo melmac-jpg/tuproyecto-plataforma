@@ -27,15 +27,15 @@ class CategoriaCurso extends Model {
 
     public static function getCategoriesCourse()
     {
-        $cache = sprintf('_%s', 'categories_course');
-        if (Cache::has($cache)) {
-            return Cache::get($cache);    
-        }
+        $cache = sprintf('_%s_%s', 'categories_course', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+		}
 
         return Cache::rememberForever($cache, function() {
             $query = CategoriaCurso::query();
             $query->orderby('url_categoria_curso','asc');
             return $query->get(); 
         });
-    }	
+    }
 }

@@ -12,7 +12,7 @@ let defaults = {
         ['insert', ['link']]
     ],
     cleaner: {
-        action: 'paste', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+        action: '', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
         newline: '<br>', // Summernote's default is to use '<p><br></p>'
         keepHtml: true, // Remove all Html formats
         keepOnlyTags: ['<p>', '<br>', '<ul>', '<ol>', '<li>', '<b>', '<strong>', '<i>', '<a>', '<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'], // If keepHtml is true, remove all tags except these

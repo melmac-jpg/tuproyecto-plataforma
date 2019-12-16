@@ -47,7 +47,10 @@
 		<div class="row">
 			<div class="small-12 columns">
 				{{-- content create mentor --}}
-				@if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false )
+                @php
+                    $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
+                @endphp
+				@if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false && $terms)
 					<div class="top-nav-mentoring">
 						<div id="content-create-mentor">
 							<p class="text-md clean-bottom text-center thin-text">

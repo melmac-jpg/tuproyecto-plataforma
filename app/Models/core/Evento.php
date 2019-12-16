@@ -53,7 +53,8 @@ class Evento extends Model {
     public static function getUrlEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'imagen_usuario', 'nickname_usuario', 'seo.*',
+        $query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento',
+        'imagen_usuario', 'nickname_usuario', 'seo.*',
             DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"),
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
             DB::raw(sprintf('%s %s', Seo::$raw_index, 'as indexar_motores')),
@@ -135,9 +136,10 @@ class Evento extends Model {
 
 	public static function getEvents(array $filters = [])
    	{
+
    		$events = [];
 		$query = Evento::query();
-        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
+        $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
 		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
@@ -145,12 +147,21 @@ class Evento extends Model {
 		 FROM core.etapa_contenido
 		LEFT JOIN param.etapa_conten_insti ON etapa_conten_insti.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
 		LEFT JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
-		WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),
+        WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),   
 		DB::raw("( SELECT string_agg(categoria_contenido.nombre_categoria_contenido::text, ',') as categorias
 		 FROM core.categoria_contenido
 		LEFT JOIN param.cat_conten_insti ON cat_conten_insti.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
 		LEFT JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
-		WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"));
+        WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"),
+        (Auth::check() ?    
+        DB::raw("(SELECT CASE WHEN usuario_evento.codigo_usuario_institucion IS NULL THEN FALSE ELSE TRUE END AS registrado FROM core.usuario_institucion 
+            JOIN core.evento_institucion ON usuario_institucion.codigo_institucion = evento_institucion.codigo_institucion 
+                AND usuario_institucion.codigo_usuario = ".Auth::user()->codigo_usuario."
+            JOIN core.usuario_evento ON usuario_institucion.codigo_usuario_institucion = usuario_evento.codigo_usuario_institucion AND 
+            usuario_evento.codigo_evento =  evento.codigo_evento LIMIT 1 )") : DB::raw('FALSE AS registrado'))
+       );
+
+      
         $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
@@ -184,6 +195,19 @@ class Evento extends Model {
 	        });
 		}
 
+           // Evaluate session user register in event
+        if(Auth::check()) {
+            $query->join('core.usuario_institucion', function($join) {
+                $join->on('usuario_institucion.codigo_institucion', '=', 'evento_institucion.codigo_institucion');
+                $join->where('usuario_institucion.codigo_usuario', Auth::user()->codigo_usuario);
+            });
+
+            $query->leftJoin('core.usuario_evento', function($join) {
+                $join->on('usuario_institucion.codigo_usuario_institucion', '=', 'usuario_evento.codigo_usuario_institucion');
+                $join->on('usuario_evento.codigo_evento', '=', 'evento.codigo_evento');
+            });
+        }
+
 		// Filters
 		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
 
@@ -199,6 +223,16 @@ class Evento extends Model {
 					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_evento']) != '' ) {
 					$date = $filters['fecha_evento'];
 					$query->where('fecha_evento','>=',$date);
+				} else {
+					$date = date("Y-m-d");
+					$query->where('fecha_evento','>=',$date);
+				}
+
+                
+                if(isset($filters['fecha_fin_evento']) && !empty($filters['fecha_fin_evento'])
+					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_fin_evento']) != '' ) {
+					$date = $filters['fecha_fin_evento'];
+					$query->where('fecha_fin_evento','<=',$date);
 				}else {
 					$date = date("Y-m-d");
 					$query->where('fecha_fin_evento','>=',$date);
@@ -223,7 +257,7 @@ class Evento extends Model {
 		        // Get posts
 		 		$total_entries = $query->count();
 
-		 		$query->where('evento.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
+		 		$query->where('evento.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 				$query->orderBy('evento.fecha_evento','desc');
 				$query->orderBy('evento.hora_inicio_evento','desc');
 		   		$query->skip($filters['offset'])->take($filters['limit']);
@@ -234,26 +268,42 @@ class Evento extends Model {
 		    case 'schedule':
 				// Filter Events
 		    	$query->where(function ($query) {
-					$query->where('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
+                    
+                    $query->whereRaw("usuario_evento.codigo_usuario_institucion  IN (
+                        SELECT usuario_institucion.codigo_usuario_institucion FROM core.usuario_institucion 
+                        JOIN core.evento_institucion ON usuario_institucion.codigo_institucion = evento_institucion.codigo_institucion 
+                            AND usuario_institucion.codigo_usuario = ".Auth::user()->codigo_usuario."
+                        JOIN core.usuario_evento ON usuario_institucion.codigo_usuario_institucion = usuario_evento.codigo_usuario_institucion AND 
+                        usuario_evento.codigo_evento =  evento.codigo_evento ) AND
+                        (CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)");
+        
+                    $query->orWhere('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
 				    // Decrypt src-params
-			    	if(!empty($filters['codigo_usuario'])){
+			    	if(!empty($filters['codigo_usuario'])){                                                                                                                                 
 						list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
 						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 							abort(403);
 						}
-				    	$query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);
+                        $query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);     
 					}else{
-				    	$query->orWhere('evento.codigo_usuario', '=', Auth::user()->codigo_usuario);
-					}
+                        $query->orWhere('evento.codigo_usuario', '=', Auth::user()->codigo_usuario);                            
+                                 
+                    }
+   
+                    $query->orWhere(function ($query) {
+                        $query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
+                        $query->where('evento.codigo_estado', Estado::getState('active'));
+                        $query->where('evento.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));                        
+                    });
+                    
 				});
 
 				if(!empty($filters['event']) && $filters['event'] == 'mentoring') {
 					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
 				}
 				$query->whereBetween('fecha_evento',[$filters['start'], $filters['end']]);
-				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));
-		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('user'));
-		  		$data = $query->get();
+				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));    
+                $data = $query->get();
 		   		break;
 
 	    	default:
@@ -283,7 +333,11 @@ class Evento extends Model {
 			    		$object->id = $event->codigo_evento;
 						$object->title = $event->nombre_evento;
 						$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
-						$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+                        $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+                        $object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+                        $object->url_evento = $event->url_evento;
+
+
 						switch ($event->codigo_estado) {
 							case Estado::getState('active'):
 								$object->className = 'available';
@@ -297,8 +351,20 @@ class Evento extends Model {
 							default:
 								$object->className = 'disabled';
 								break;
-						}
-						$object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
+                        }
+                        
+                        
+                        $object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
+                        $object->registrado = $event->registrado ?? false;
+                        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento ?? ClaseTipoEvento::getClass('user');
+     
+                        if(  !$object->owner &&  !$object->registrado ){
+                                $object->color = 'gray';
+                                $object->className = 'disabled';
+                                if(Estado::getState('active') && ($event->fecha_evento >= date("Y-m-d") ) ){
+                                    $object->className = 'unregistered';
+                                }    
+                        }
 		   			break;
 
 					default:
@@ -319,7 +385,8 @@ class Evento extends Model {
 						$object->imagen_organizador_principal = $event->imagen_organizador_principal;
 						$object->icono_tipo_evento = $event->icono_tipo_evento;
 						$object->imagen_evento = $event->imagen_evento;
-						$object->resumen_evento = $event->resumen_evento;
+                        $object->resumen_evento = $event->resumen_evento;
+                        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
 						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 						$object->pago_evento = $event->pago_evento;
 						$object->nombre_organizador_principal = $event->nombre_organizador_principal;
@@ -340,7 +407,7 @@ class Evento extends Model {
 				$response->items = $events;
 		   		return $response;
 
-		    default:
+            default:
 			  	return $events;
 		}
 
@@ -378,7 +445,8 @@ class Evento extends Model {
 		$object->fecha_label_evento = TuProyecto::dateFormat($event->fecha_evento, 'short');
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
-		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+        $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+        $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
 		$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
 
 		// SEO

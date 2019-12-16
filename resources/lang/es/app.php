@@ -18,6 +18,7 @@ return [
 
    	'exception' => 'Ha ocurrido un error inesperado por favor recarga tu navegador.',
    	'exception.srcparams' => 'Se ha producido un error inesperado validando src-params [:field].',
+	'exception.userexist' => 'Este usuario ya se encuentra registrado',
 
     'confirm.mail' => 'Confirma tu correo electrónico para tener acceso a las funciones de la plataforma <b>:institution</b>. <b>Un mensaje de confirmación fue enviado a :mail</b>.',
     'confirm.mail.empty' => 'Para que disfrutes al 100% la experiencia de la plataforma necesitamos que registres un e-mail válido. De esta manera podremos darte una mejor atención.<br/>Confirma tu dirección de correo electrónico para completar tu cuenta.',

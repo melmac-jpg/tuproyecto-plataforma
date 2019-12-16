@@ -69,7 +69,6 @@ class UsuarioController extends Controller {
 		// Basic data validate
 		$data = Input::all();
         $user = new Usuario;
-  
 		if ($user->isValid($data)) {
 			// Advanced data validation
 			$validator = Validator::make(Input::all(), [
@@ -83,12 +82,16 @@ class UsuarioController extends Controller {
 			DB::beginTransaction();
 			try{
 				$user = Usuario::store($data);
-				if( !$user instanceof Usuario ) {
+				if(gettype($user) != "object") {
 					throw new \Exception("Error creando usuario");
+				} elseif ($user->exist) {
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'UsuarioController store', 'Usuario ya existente'));
+					return redirect()->route('register')->withErrors(trans('app.exception.userexist'))->withInput();
 				}
 
 				// Send mail confirmation
-				$user->sendConfirmacionEmail();
+				$user->sendConfirmacionEmail($data);
 
 				// Commit Transaction
 				DB::commit();

@@ -10,10 +10,10 @@ use App\Models;
 
 use App\RegistroSesion, App\Rol, App\Estado, App\TerminosCondiciones, App\AceptacionTerminos;
 
-use Auth;
+use Auth, SendEmail, URL, TuProyecto;
 
 class UsuarioInstitucion extends Model {
-	
+
 	use Billable;
 
 	/**
@@ -44,7 +44,7 @@ class UsuarioInstitucion extends Model {
 			$userInstitution->fecha_registro_usuario = date('Y-m-d');
 			$userInstitution->hora_registro_usuario = date('H:i:s');
             $userInstitution->save();
-            
+
             if(RegistroSesion::institution()->aceptacion_terminos_auto){
                 // Terms
                 $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
@@ -76,6 +76,28 @@ class UsuarioInstitucion extends Model {
             }
 		}
 		return $userInstitution;
+	}
+
+	public function sendConfirmacionEmail($request)
+	{
+		// Mail notification
+		$data = [];
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('redcoo'):
+				$data['_template'] = 'emails.custom.redcoo.confirmmail';
+				break;
+
+			default:
+				$data['_template'] = 'emails.user.confirmmail';
+				$data['body'] = trans('app.confirm.mail.body');
+				break;
+		}
+
+		$data['_subject'] = trans('app.confirm.mail.subject');
+		$data['_to'] = $request['correo_electronico'];
+		$data['_url_action'] = URL::route('usuario.confirmacion.confirmar', ['email' => TuProyecto::encryptSrcParams([$request['correo_electronico']])], false);
+
+		SendEmail::notification($data);
 	}
 
 	/**
