@@ -223,6 +223,16 @@ class Evento extends Model {
 					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_evento']) != '' ) {
 					$date = $filters['fecha_evento'];
 					$query->where('fecha_evento','>=',$date);
+				} else {
+					$date = date("Y-m-d");
+					$query->where('fecha_evento','>=',$date);
+				}
+
+                
+                if(isset($filters['fecha_fin_evento']) && !empty($filters['fecha_fin_evento'])
+					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_fin_evento']) != '' ) {
+					$date = $filters['fecha_fin_evento'];
+					$query->where('fecha_fin_evento','<=',$date);
 				}else {
 					$date = date("Y-m-d");
 					$query->where('fecha_fin_evento','>=',$date);
