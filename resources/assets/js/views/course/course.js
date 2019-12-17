@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#course-content',
         template: _.template( ($('#course-detail-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
         events: {
             'click .register-course': 'onStore',
             'click .on-unsubscribe-course': 'onUnsubscribe',
