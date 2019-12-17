@@ -42,7 +42,7 @@
 												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
 											</a>
                                         </li>
-                                        
+
                                         <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
                                             <li>
                                                 <a href="<?php echo e(URL::route('evaluacion.index')); ?>" title="<?php echo e(transtp('menu.evaluations')); ?>">
@@ -50,7 +50,7 @@
                                                     <span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-clipboard-text"></i></span>
                                                 </a>
                                             </li>
-                                        <?php endif; ?> 
+                                        <?php endif; ?>
 
 										<li>
 											<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
@@ -155,7 +155,7 @@
 												</ul>
 											</a>
 										</li>
-                                        
+
                                         <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
                                             <li class="divider"><hr class="no-margin"></li>
                                             <li>
@@ -166,7 +166,7 @@
                                                     </ul>
                                                 </a>
                                             </li>
-                                        <?php endif; ?> 
+                                        <?php endif; ?>
 
                                         <li class="divider"><hr class="no-margin"></li>
 										<li>

@@ -77,7 +77,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -96,12 +96,11 @@ app || (app = {});
         * Store posts
         */
         onStore: function (e) {
-
             if( e.type == 'submit' ) e.preventDefault();
 
-            if( e.type == 'keypress' && e.which != 13 ){ 
+            if( e.type == 'keypress' && e.which != 13 ){
                 return;
-                
+
             }else if( e.type == 'keypress' && e.which == 13 ) {
                 this.$formCreate.submit();
                 return;
@@ -175,7 +174,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                	
+
                     this.collection.getNextPage({
                         data: this.dataFilter,
                         wait: true,
