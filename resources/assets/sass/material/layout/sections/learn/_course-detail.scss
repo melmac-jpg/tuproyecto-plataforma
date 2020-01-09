@@ -95,6 +95,20 @@
 			.title-wrap-themes {
 				padding: rem-calc(20 20 0);
 			}
+      dl{
+        dd{
+          ul{
+            margin:0;
+            li{
+              list-style-type:none;
+              display: flex;
+              justify-content: left;
+              padding:1rem 2rem;
+              border-bottom: 1px solid #c7c7c7;
+            }
+          }
+        }
+      }
 		}
 
 		#sponsors-course-detail {
@@ -103,54 +117,7 @@
 			max-height: rem-calc(475);
 		}
 		// course themes list
-		ul.themes-course-detail {
-			margin: 0px;
-			> li {
-        padding:1rem;
-				&.active {
-					// border-bottom: 1px solid $hr-border-color;
 
-					> a {
-						color: $black;
-						font-weight: bold;
-					}
-          > div.content-theme{
-            >p{
-              margin-bottom: 0 !important;
-            }
-          }
-				}
-        &:nth-of-type(odd) {
-         background-color: #F7F7F7 ;
-        }
-        &:last-child{
-          margin-bottom: rem-calc(80);
-        }
-
-
-				ul.attached-list-theme {
-					> li {
-						&:hover:not(.active) {
-							.link-to-theme-video, .link-attached-theme {
-								color: $monsoon;
-							}
-						}
-					}
-				}
-			}
-
-			&.ordering {
-				.accordion-navigation-theme {
-					&.active {
-						> a {
-							&:before {
-								color: scale-color($gray-base, $lightness: 30%);
-							}
-						}
-					}
-				}
-			}
-		}
 
 		// course sponsors list
 		ul.list-sponsors-course {
