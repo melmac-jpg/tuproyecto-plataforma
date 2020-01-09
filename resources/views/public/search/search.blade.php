@@ -178,7 +178,7 @@
                                                                     <span class="success-text">Abierta:</span> {!! $formattedDate !!}
                                                                     <span>( {{ $messageDate   }})</span>
                                                                 @else
-                                                                    <span class='alert-text'>{!!  transtp('programs.closed') !!}</span>
+                                                                    <span class='alert-text'>{!!  transtp('event.closed') !!}</span>
                                                                 @endif
                                                             </p>    
                                                         @endif
