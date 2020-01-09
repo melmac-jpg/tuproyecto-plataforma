@@ -43,14 +43,6 @@
       'Image' => 'Intervention\\Image\\Facades\\Image',
     ),
   ),
-  'jenssegers/mongodb' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Jenssegers\\Mongodb\\MongodbServiceProvider',
-      1 => 'Jenssegers\\Mongodb\\MongodbQueueServiceProvider',
-    ),
-  ),
   'laravel/cashier' => 
   array (
     'providers' => 

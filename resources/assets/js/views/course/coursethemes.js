@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseThemesView = Backbone.View.extend({
-        tagName: 'li',
+        tagName: 'dd',
         className: 'accordion-navigation-theme active',
         template: _.template( ($('#course-themes-list-tpl').html() || '') ),
         events: {
@@ -23,7 +23,7 @@ app || (app = {});
         initialize: function(){
 
             //Init Attributes
-
+            this.$validateSuscribe = $("#subscription-validate").val();
             // Events Listener
             this.listenTo( this.model, "change", this.render );
         },
@@ -37,8 +37,8 @@ app || (app = {});
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-
-            this.$el.html( this.template(attributes) );
+            attributes.subscrition = this.$validateSuscribe;
+            this.$el.append( this.template(attributes));
 
             return this;
         }

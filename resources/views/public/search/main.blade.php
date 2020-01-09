@@ -8,6 +8,7 @@
 
 				<li>
 					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
+                
 					<label for="type-all" class="text-sm">{{ Lang::choice('app.all', 0) }} <span class="gray-lighter">({{$answer['total_count'] ?? 0 }})</span></label>
 				</li>
 				{{-- <li>
@@ -23,11 +24,11 @@
 					<label for="type-forums" class="text-sm">{{ Lang::choice('forum.forum', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['forum'] ?? 0 }})</span></label>
 				</li> --}}
 				<li>
-					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : 'checked' %> onChange="this.form.submit()">
+					<input type="radio" name="type" id="type-programs" value="program" class="check-filter with-gap" <%- type == 'program' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-programs" class="text-sm">{{ transtp('programs.title') }} <span class="gray-lighter">({{ $answer['facets']['type']['program'] ?? 0 }})</span></label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-events" value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
+					<input type="radio" name="type" id="type-events"  value="event" class="check-filter with-gap" <%- type == 'event' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-events" class="text-sm">{{ Lang::choice('event.event', 0) }} <span class="gray-lighter">({{ $answer['facets']['type']['event'] ?? 0 }})</span></label>
 				</li>
 				<li>

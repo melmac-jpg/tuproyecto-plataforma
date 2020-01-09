@@ -15,7 +15,9 @@ class Kernel extends ConsoleKernel
     protected $commands = [       
         // Algolia
         Commands\Algolia\AlgoliaSync::class,
+        Commands\Algolia\AlgoliaSyncItem::class,
         Commands\Algolia\AlgoliaDesync::class,
+        Commands\Algolia\AlgoliaDesyncItem::class
     ];
 
     /**
@@ -27,5 +29,6 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('algolia:sync')->daily();
+        $schedule->command('algolia:desync')->daily();
     }
 }
