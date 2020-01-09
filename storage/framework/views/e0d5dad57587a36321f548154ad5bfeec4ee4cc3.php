@@ -127,7 +127,7 @@
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
 									
-									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
+									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -161,7 +161,7 @@
 										</div>
 									</section>
 									
-									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
+									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>">
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -195,7 +195,7 @@
 										</div>
 									</section>
 									
-									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
+									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>">
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -230,7 +230,7 @@
 									</section>
 									
 									<?php if(Auth::check()): ?>
-										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
+										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" >
 											<div class="row">
 												
 												<div class="large-2 mobile-12 columns filters"><br>
