@@ -275,7 +275,7 @@
 														</div>
 														<div class="text-left content-item-list">
 															<h5 class="list-item-title is-hovered ellipsis bold-text black-text">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h5>
-															@if(isset($hit['speciality_name']))
+															@if(isset($hit['speciality_name']) && !empty($hit['speciality_name']))
 																<p class="text-sm light-text ellipsis"><span class="dark-text">Especialidad: </span>{!! isset($hit['_highlightResult']['speciality_name']) ? $hit['_highlightResult']['speciality_name']['value'] : $hit['speciality_name'] !!}</p>
 															@endif
                                                             @php

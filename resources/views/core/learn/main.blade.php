@@ -7,9 +7,6 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
-						<li class="tab-title left">
-							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
-						</li>
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
                         </li>
@@ -33,6 +30,70 @@
                 </div>
             </div>
         </div>
+		{{--Navbar responsive--}}
+		<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+			<div class="row collapse">
+				<div class="small-12 columns">
+					<dl class="sub-nav">
+						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
+						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
+							</li>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'webinars' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="{{transtp('learn.type.webinars')}}" aria-controls="webinars">{{transtp('learn.type.webinars')}}</a>
+							</li>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'conferencias' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="{{transtp('learn.type.conferences')}}" aria-controls="conferencias">{{transtp('learn.type.conferences')}}</a>
+							</li>
+							@if(Auth::check())
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="{{transtp('learn.type.certificates')}}" aria-controls="certificados">{{transtp('learn.type.certificates')}}</a>
+								</li>
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
+									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="{{transtp('learn.type.mycontent')}}" aria-controls="micontenido">{{transtp('learn.type.mycontent')}}</a>
+								</li>
+							@endif
+						</ul>
+					</dl>
+				</div>
+			</div>
+		</div>
+	</script>
+
+
+	<script type="text/template" id="learn-navbar-button">
+		{{-- Navbar desktop--}}
+		<div id="learn-menu-nav" class="wrapper-module-menu-section inst-bgcolor-secondary show-for-large-up">
+			<div class="row">
+				<div class="small-12 columns">
+					<ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
+						<li class="tab-title left" id="button-hide" >
+							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
+						</li>
+						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
+							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
+						</li>
+						<li class="tab-title <%- typeof type !== 'undefined' && type == 'webinars' ? 'active' : '' %>">
+							<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="{{transtp('learn.type.webinars')}}" aria-controls="webinars">{{transtp('learn.type.webinars')}}</a>
+						</li>
+						<li class="tab-title <%- typeof type !== 'undefined' && type == 'conferencias' ? 'active' : '' %>">
+							<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="{{transtp('learn.type.conferences')}}" aria-controls="conferencias">{{transtp('learn.type.conferences')}}</a>
+						</li>
+						@if(Auth::check())
+							{{--
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="{{transtp('learn.type.certificates')}}" aria-controls="certificados">{{transtp('learn.type.certificates')}}</a>
+							</li>
+							--}}
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
+								<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="{{transtp('learn.type.mycontent')}}" aria-controls="micontenido">{{transtp('learn.type.mycontent')}}</a>
+							</li>
+						@endif
+					</ul>
+				</div>
+			</div>
+		</div>
 		{{--Navbar responsive--}}
 		<div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
 			<div class="row collapse">
@@ -75,7 +136,7 @@
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
 									{{-- courses --}}
-									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses" style="margin-top: 3rem;">
+									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
 										<div class="row">
 											{{-- course content main filters --}}
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -109,7 +170,7 @@
 										</div>
 									</section>
 									{{-- webinars --}}
-									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars" style="margin-top: 3rem;">
+									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
 										<div class="row">
 											{{-- webinars content main filters --}}
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -143,7 +204,7 @@
 										</div>
 									</section>
 									{{-- lectures --}}
-									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias" style="margin-top: 3rem;">
+									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
 										<div class="row">
 											{{-- lectures content main filters --}}
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -178,7 +239,7 @@
 									</section>
 									{{-- mycontent --}}
 									@if(Auth::check())
-										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido" style="margin-top: 3rem;">
+										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
 											<div class="row">
 												{{-- mycontent content main filters --}}
 												<div class="large-2 mobile-12 columns filters"><br>
@@ -351,7 +412,7 @@
 							<% if(curso_gratis) { %>
 								<span class="course-price dark-text">Gratis</span>
 							<% }else{ %>
-								<span class="course-price dark-text">$  <%- precio_curso%></span>
+								<span class="course-price dark-text">$ <%- precio_curso%></span>
 							<% } %>
 
 							@if(Auth::check())
@@ -389,9 +450,10 @@
 									{{--<button class="button sky-blue radius xmedium" href="#"><i class="mdi mdi-school"></i>&nbsp;Tomar evaluación de este curso</button>
 									<br><br>--}}
 									<h6 class="dark-text">Temas del curso</h6><br>
-									<ul class="themes-course themes-course-detail no-bullet ordering">
-										<!-- Render course themes list -->
-									</ul>
+									<dl class="themes-course accordion-theme-alt ordering" data-accordion>
+									<input id="subscription-validate" type="hidden" value="<%- inscripcion %>">
+										{{-- Render course themes list --}}
+									</dl>
 								</div>
 							</div>
 						</div>
@@ -400,14 +462,62 @@
 			</div>
 		</div>
 	</script>
-
 	{{-- Item detail course theme list --}}
 	<script type="text/template" id="course-themes-list-tpl">
-		<a><%- nombre_tema_curso %></a>
-		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
-			<p class="block-text-xmedium description-course-theme light-text"><%- objetivo_tema_curso %></p>
+		<% if(subscrition == "true"){%>
+			<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
+		<% }else{ %>
+		<br>
+			<strong style="margin:1.2rem;"><%- nombre_tema_curso %></strong>
+		<% } %>
+		<p class="block-text-xmedium description-course-theme light-tex"><%- objetivo_tema_curso %></p>
+		<% if(subscrition == "true"){%>
+			<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
+				<ul class="attached-list-themes">
+					<% _.each(adjuntos, function(adjunto) { %>
+					<li>
+						<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
+						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% if(adjunto.state_review){ %>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+						<% } %>
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
 
-		</div>
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-survey link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+
+						{{-- <% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['ext_survey']) { %>
+							<a href="<%= window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': type, 'category': url_categoria_curso, 'course': url_curso, 'survey': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) ) %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-survey" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+								<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop"></i></span>
+								<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+							</a>
+							<span class="right icon-circle tiny state-attached-survey state-attached-theme  change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span> --}}
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% }else { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% } %>
+					</li>
+					<% }); %>
+				</ul>
+			</div>
+		<% } %>
 	</script>
 
 	{{-- Content Course response --}}
@@ -567,7 +677,7 @@
 			</ul>
 		</div>
 	</script>
-	{{-- section Confirm Unsubscribe --}}3
+	{{-- section Confirm Unsubscribe --}}
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p>{{ Lang::get('learn.unsubscribe.confirm') }}</p>
 	</script>
@@ -648,7 +758,7 @@
 					<div class="content" id="side-course-notes">
 						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-note-course') ) !!}
 							<div class="wrap-field-comment clearfix">
-								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" pattern="max_char_textarea" class="validate">
+								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" class="validate">
 								</textarea>
 								<label data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 								{{-- <button class="right button tiny sky-blue radius btn-lowerc" type="submit">Guardar</button> --}}
