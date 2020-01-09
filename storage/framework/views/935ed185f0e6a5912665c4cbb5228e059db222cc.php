@@ -127,7 +127,7 @@
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
 									
-									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses" style="margin-top: 3rem;">
+									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -161,7 +161,7 @@
 										</div>
 									</section>
 									
-									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars" style="margin-top: 3rem;">
+									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -195,7 +195,7 @@
 										</div>
 									</section>
 									
-									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias" style="margin-top: 3rem;">
+									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
 										<div class="row">
 											
 											<div class="large-2 mobile-12 columns filters"><br>
@@ -230,7 +230,7 @@
 									</section>
 									
 									<?php if(Auth::check()): ?>
-										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido" style="margin-top: 3rem;">
+										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
 											<div class="row">
 												
 												<div class="large-2 mobile-12 columns filters"><br>
@@ -440,9 +440,10 @@
 								<div class="wrapper-themes-course">
 									
 									<h6 class="dark-text">Temas del curso</h6><br>
-									<ul class="themes-course themes-course-detail no-bullet ordering">
-										<!-- Render course themes list -->
-									</ul>
+									<dl class="themes-course accordion-theme-alt ordering" data-accordion>
+									<input id="subscription-validate" type="hidden" value="<%- inscripcion %>">
+										
+									</dl>
 								</div>
 							</div>
 						</div>
@@ -451,14 +452,57 @@
 			</div>
 		</div>
 	</script>
-
 	
 	<script type="text/template" id="course-themes-list-tpl">
-		<a><%- nombre_tema_curso %></a>
-		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
-			<p class="block-text-xmedium description-course-theme light-text"><%- objetivo_tema_curso %></p>
+		<% if(subscrition == "true"){%>
+			<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
+		<% }else{ %>
+		<br>
+			<strong style="margin:1.2rem;"><%- nombre_tema_curso %></strong>
+		<% } %>
+		<p class="block-text-xmedium description-course-theme light-tex"><%- objetivo_tema_curso %></p>
+		<% if(subscrition == "true"){%>
+			<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
+				<ul class="attached-list-themes">
+					<% _.each(adjuntos, function(adjunto) { %>
+					<li>
+						<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
+						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% if(adjunto.state_review){ %>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+						<% } %>
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['link']) { %>
+						<a href="<%=  adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" target="_blank" class="left link-attached-theme link-to-theme-article" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
 
-		</div>
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-survey link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[9]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+
+						
+						<% }else if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-article link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% }else { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[2]%> vtop""></i></span>
+							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+						</a>
+						<% } %>
+					</li>
+					<% }); %>
+				</ul>
+			</div>
+		<% } %>
 	</script>
 
 	
@@ -702,7 +746,7 @@
 						<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-note-course') ); ?>
 
 							<div class="wrap-field-comment clearfix">
-								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" pattern="max_char_textarea" class="validate">
+								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" class="validate">
 								</textarea>
 								<label data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 								
