@@ -6,11 +6,11 @@
   #learn-content-main {
 
     .section-content-learn {
+      margin-top: 3rem !important;
       #principal-curso, #content-section-courses, #content-section-webinars, #content-section-lectures, #content-section-mycourses{
         > div.row{
           > .filters{
             margin-bottom: rem-calc(32);
-            margin-top: 3rem;
             [type="checkbox"] + label:before, [type="checkbox"]:not(.filled-in) + label:after {
               border-radius: 4px !important;
               opacity: 0.8;
