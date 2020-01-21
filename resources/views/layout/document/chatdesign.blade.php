@@ -66,7 +66,7 @@
 						</a>
 					</li>
 					<li class="tab-title">
-						<a href="#panel31" style="padding: 0.2rem 1.3rem;text-align: left;">
+						<a href="#panel21" style="padding: 0.2rem 1.3rem;text-align: left;">
 							<div>
 								<label style="color:#232323;">Raúl Escobar</label><br>
 							</div>
@@ -76,7 +76,7 @@
 						</a>
 					</li>
 					<li class="tab-title">
-						<a href="#panel41" style="padding: 0.2rem 1.3rem;text-align: left;">
+						<a href="#panel21" style="padding: 0.2rem 1.3rem;text-align: left;">
 							<div>
 								<label style="color:#232323;">Patricia Fernandez</label><br>
 							</div>
@@ -124,12 +124,6 @@
 								</div>
 							</div>
 						</div>
-					</div>
-					<div class="content" id="panel31">
-						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
-					</div>
-					<div class="content" id="panel41">
-						<p>This is the fourth panel of the basic tab example. This is the fourth panel of the basic tab example.</p>
 					</div>
 				</div>
 			</div>
