@@ -40,5 +40,8 @@
   "js/vendor/third-party.js": "js/vendor/third-party-e01659e714.js",
   "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-7be8c42a35.js",
   "js/vendor/vendor.min.js": "js/vendor/vendor.min-ccd7b453a6.js"
+<<<<<<< HEAD
+>>>>>>> a7fcc074f1b03edb312c56ba04b93bb4c96a763a
+=======
 >>>>>>> a7fcc074f1b03edb312c56ba04b93bb4c96a763a
 }

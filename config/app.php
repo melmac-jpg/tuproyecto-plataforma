@@ -172,7 +172,11 @@ return [
 		App\Providers\ValidationServiceProvider::class,
         App\Providers\PdfServiceProvider::class,
 <<<<<<< HEAD
+<<<<<<< HEAD
 		// 	Jenssegers\Mongodb\MongodbServiceProvider::class,
+=======
+		Jenssegers\Mongodb\MongodbServiceProvider::class,
+>>>>>>> a7fcc074f1b03edb312c56ba04b93bb4c96a763a
 =======
 		Jenssegers\Mongodb\MongodbServiceProvider::class,
 >>>>>>> a7fcc074f1b03edb312c56ba04b93bb4c96a763a
