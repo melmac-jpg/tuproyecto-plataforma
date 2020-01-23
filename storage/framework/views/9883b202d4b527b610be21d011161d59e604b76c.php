@@ -45,16 +45,18 @@
 
 
 <div class="row" style="margin-top:3rem;">
-	<div class="large-8 large-offset-2"> 
+	<div class="large-8 large-offset-2">
 		<div class="row panel radius no-padding">
 			<div class="large-4 columns no-padding">
 				<div style="padding:0.8rem;border-bottom:1px solid #d7d7d7;">
-				<span class="mdi mdi-settings"></span>
-					<small style="font-size:0.7rem;color:#777;">&nbsp;Configuración</small>
+					<a href="">
+						<span class="mdi mdi-settings"></span>
+						<small style="font-size:0.7rem;color:#777;">&nbsp;Configuración</small>
+					</a>
 				</div>
 				<ul class="tabs vertical" data-tab style="min-width:100%;">
 					<li class="tab-title">
-						<a href="#panel21" style="padding: 0.2rem 1.3rem;text-align: left;"> 
+						<a href="#panel21" style="padding: 0.2rem 1.3rem;text-align: left;">
 							<div>
 								<label style="color:#232323;">Paola Andrea Garzón Fernandez</label><br>
 							</div>
@@ -108,18 +110,27 @@
 								</div>
 							</div>
 							<div>
-								<div class="panel radius right" style="background:#a0a0a0;width:60%;border:0;">
+								<div class="panel radius right" style="background:#a0a0a0;width:60%;border:0;margin-bottom: 3rem;">
 									<p style="color:#f9f9f9;font-size:0.75rem;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
 									<div style="margin-top: -1.2rem;">
 										<label style="font-size:0.6rem;color:#f9f9f9;font-weight:300;">22:38 Visto</label>
 									</div>
 									<a data-dropdown="drop1" aria-controls="drop1" aria-expanded="false"><span class="mdi mdi-chevron-down white right"></span></a>
-									<div style="width:15% !important;"> 
-										<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+									<div style="width:15% !important;">
+										<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1" style="">
 											<li><a href="#">Eliminar</a></li>
 										</ul>
 									</div>
 								</div>
+							</div>
+						</div>
+					
+						<div>
+							<div>
+								<input type="text" style="position:absolute; bottom: 0;margin-bottom: 0; border-top: 1px solid #c7c7c7;border-bottom:0;padding: 0.2rem 0.8rem;" placeholder="Escribe un mensaje...">
+								<a href="">
+									<span class="mdi mdi-send" style="position: absolute;bottom: 15px;right: 15px;"></span>
+								</a>
 							</div>
 						</div>
 					</div>
