@@ -524,7 +524,7 @@ class Encuesta extends Model {
 				$response->error = $valid->data;
 				return $response;
 			}
-		} else if (in_array($this->codigo_encuesta, [Bolivar::$survey_diagnostic_emprende_2020])) {
+		} else if (in_array($this->codigo_encuesta, [Bolivar::$survey_diagnostic_emprende_2020, Bolivar::$survey_diagnostic_emprende_santander_2020, Bolivar::$survey_diagnostic_emprende_magdalena_2020])) {
 			$valid = Bolivar::validApplyAutodiagnostic($userSurvey, $request);
 			if(!$valid->success) {
 				$response->error = $valid->data;

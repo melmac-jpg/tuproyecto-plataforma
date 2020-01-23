@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log, Cache;
+use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log, Cache, Cookie;
 
 use TuProyecto;
 
@@ -178,10 +178,13 @@ class Entidad extends BaseModel {
    	}
 
    	public static function getNameOfEntities() {
-		if (Cache::has('_entity_name_list')) {
-			return Cache::get('_entity_name_list');
-		}
-		return Cache::rememberForever('_entity_name_list', function() {
+
+        $cache = sprintf('_%s_%s', 'entity_name_list', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+        }
+  
+		return Cache::rememberForever($cache, function() {
 			$query = Convocatoria::query();
 			$query->select('usuario.codigo_usuario','usuario.nombre_usuario');
 			$query->join('core.convocatoria_institucion', 'convocatoria_institucion.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');

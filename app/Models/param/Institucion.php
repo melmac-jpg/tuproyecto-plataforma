@@ -66,6 +66,8 @@ class Institucion extends Model {
 			return 'compensar';
 		}elseif (strpos(Request::getHost(), 'cenisoft') !== false) {
 			return 'cenisoft';
+		}elseif (strpos(Request::getHost(), 'jucapp') !== false) {
+			return 'jucapp';
 		}
 		return 'tuproyecto';
 	}

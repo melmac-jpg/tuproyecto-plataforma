@@ -12,7 +12,7 @@ app || (app = {});
 	app.CourseContentView = Backbone.View.extend({
 		el: '#course-content',
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
 		events: {
 			'click .on-unsubscribe-course': 'onUnsubscribe'
 		},

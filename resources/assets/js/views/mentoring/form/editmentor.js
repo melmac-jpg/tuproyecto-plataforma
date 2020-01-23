@@ -129,8 +129,7 @@ app || (app = {});
             data = this.model.toJSON();
          
             if(checked)
-            {
-                console.log('model',data);        
+            {      
                 data['aceptacion_terminos'] = true;
                 data['codigo_especialidad_destacada'] = this.model.get('codigo_especialidad');
                 _this = this;

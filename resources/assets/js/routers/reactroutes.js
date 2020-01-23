@@ -3,7 +3,7 @@
 // Page components
 import Layout from '../pages/layout';
 import IndexPage from '../pages/indexpage';
-import Messaging from '../pages/messaging';
+import Chat from '../pages/chat';
 import Payment from '../pages/payment';
 import Wall from '../pages/wall';
 
@@ -23,8 +23,8 @@ const routes = [
             //  component: IndexPage
             // },
             {
-                path: '/messaging',
-                component: Messaging
+                path: '/chat',
+                component: Chat 
             },
             {
                 path: '/comprar',

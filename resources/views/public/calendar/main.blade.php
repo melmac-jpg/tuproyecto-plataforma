@@ -16,8 +16,12 @@
 							</h6>
 							<div class="section-events-filter">
 								<div class="tablet-6 columns input-field">
-									<label for="fecha_nacimiento_usuario">Fecha del evento</label>
+									<label for="fecha_evento">Fecha de Inicio del evento</label>
 									<input type="text" name="fecha_evento" id="fecha_evento" value="<% (typeof(fecha_evento) !=='undefined') ? fecha_evento :''  %>"class="dateafterpk validate" required>
+								</div>
+                                <div class="tablet-6 columns input-field">
+									<label for="fecha_fin_usuario">Fecha de Fin del evento</label>
+									<input type="text" name="fecha_fin_evento" id="fecha_fin_evento" value="<% (typeof(fecha_fin_evento) !=='undefined') ? fecha_fin_evento :''  %>"class="datepk validate" required>
 								</div>
 								<div class="">
 									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}

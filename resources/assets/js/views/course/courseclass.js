@@ -14,7 +14,7 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
         events: {
             'click .prev-video': 'onPrevVideo',
             'click .next-video': 'onNextVideo'
@@ -33,7 +33,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
             }
-            
+
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
             this.discussionList = new app.DiscussionList();
@@ -196,7 +196,7 @@ app || (app = {});
 
                 this.surveyCompleted(lecture);
             }
-           
+
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 
@@ -206,7 +206,7 @@ app || (app = {});
 
             // reference to video player
             this.$playerVideo = this.$('#player-video-lecture');
-            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ]; 
+            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ];
 
             // video player object
            if( _.contains( typeAttachedVideo  ,  attributes['codigo_tipo_adjunto'] ) ){
@@ -279,7 +279,7 @@ app || (app = {});
             if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
                 this.surveyCompleted(this.currentLecture);
             }
-            this.swapVideo('next'); 
+            this.swapVideo('next');
             return true;
         },
 
@@ -316,18 +316,18 @@ app || (app = {});
                 this.modelApplySurvey = new app.SurveyModel();
                 this.modelApplySurvey.idAttribute = 'url_encuesta';
                 this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
-            
+
                 var sendParams = {
                         'codigo_usuario': this.model.get('codigo_usuario'),
                         'completed':true
                     };
 
-                    _this = this;    
+                    _this = this;
                     this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
                         if(typeof response['completed'] !== 'undefined' && response['completed']){
                             $courseAttachment = new app.CourseThemeAttachedModel();
                             $courseAttachment.idAttribute = 'url_adjunto';
-       
+
                             if(_this.currentLecture.state_review !== true)
                             {
                                 _this.currentLecture.state_review = true;
