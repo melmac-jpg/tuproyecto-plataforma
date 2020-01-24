@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Lunes, 13 de enero de 2020</h5>
-                            <p class="talk-time">8:30 am a 10:00 am</p>
+                            <h5>martes, 28 de enero de 2020</h5>
+                            <p class="talk-time">8:00 am a 10:00 am</p>
                             <p class="talk-place">Calle 68 N° 6 - 27</p>
                         </li>
                     </ul>
@@ -28,8 +28,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Miércoles, 22 de enero de 2020</h5>
-                            <p class="talk-time">2:00 pm a 03:30 pm</p>
+                            <h5>martes, 11 de febrero de 2020</h5>
+                            <p class="talk-time">8:30 am a 10:00 am</p>
                             <p class="talk-place">Calle 14 N° 6 - 76</p>
                         </li>
                     </ul>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>Jueves, 23 de enero de 2020</h5>
-                            <p class="talk-time">2:00 pm a 03:30 pm</p>
+                            <h5>jueves, 13 de febrero de 2020</h5>
+                            <p class="talk-time">8:30 am a 10:00 am</p>
                             <p class="talk-place">Calle 146B Nº 91 - 60</p>
                         </li>
                     </ul>
@@ -52,9 +52,21 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>Viernes, 24 de enero de 2020</h5>
+							<h5>jueves, 13 de febrero de 2020</h5>
 							<p class="talk-time">2:00 pm a 03:30 pm</p>
 							<p class="talk-place">Av. 1º de mayo, Trans 73D-38c 91 Sur</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>martes, 18 de febrero de 2020</h5>
+							<p class="talk-time">2:00 pm a 03:30 pm</p>
+							<p class="talk-place">CALLE 68 N° 6 - 27</p>
 						</li>
 					</ul>
 				</li>
