@@ -42,18 +42,16 @@
 </header>
 
 
-
-
-<div class="row" style="margin-top:3rem;">
-	<div class="large-8 large-offset-2">
+<div class="row hide-for-mobile-only" style="margin-top:3rem;">
+	<div class="large-8 tablet-12 large-offset-2">
 		<div class="row panel radius no-padding">
-			<div class="large-4 columns no-padding">
-				<div style="padding:0.8rem;border-bottom:1px solid #d7d7d7;">
-					<a href="">
+			<div class="large-4  tablet-4 columns no-padding" style="border-right:1px solid #d7d7d7; ">
+				<a href="">
+					<div style="padding:0.8rem;border-bottom:1px solid #d7d7d7;">
 						<span class="mdi mdi-settings"></span>
 						<small style="font-size:0.7rem;color:#777;">&nbsp;Configuración</small>
-					</a>
-				</div>
+					</div>
+				</a>
 				<ul class="tabs vertical" data-tab style="min-width:100%;">
 					<li class="tab-title">
 						<a href="#panel21" style="padding: 0.2rem 1.3rem;text-align: left;">
@@ -87,7 +85,7 @@
 					</li>
 				</ul>
 			</div>
-			<div class="large-8 columns no-padding" style="border-left:1px solid #d7d7d7;">
+			<div class="large-8 tablet-8 columns no-padding" style="border-left:1px solid #d7d7d7;">
 				<div class="tabs-content">
 					<div class="content" id="panel21">
 					
@@ -127,13 +125,35 @@
 					
 						<div>
 							<div>
-								<input type="text" style="position:absolute; bottom: 0;margin-bottom: 0; border-top: 1px solid #c7c7c7;border-bottom:0;padding: 0.2rem 0.8rem;" placeholder="Escribe un mensaje...">
+								<input type="text" style="position:absolute; bottom: 0;margin-bottom: 0; border-top: 1px solid #c7c7c7;border-bottom:0;padding: 0.2rem 0.8rem;width: -webkit-fill-available; margin: 0;" placeholder="Escribe un mensaje...">
 								<a href="">
 									<span class="mdi mdi-send" style="position: absolute;bottom: 15px;right: 15px;"></span>
 								</a>
 							</div>
 						</div>
 					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div>
+	<div>
+		<div>
+			<div class="panel radius">
+				<ul class="tabs" data-tab role="tablist">
+					<li class="tab-title active" role="presentation"><a href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-1">Tab 1</a></li>
+					<li class="tab-title" role="presentation"><a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2">Tab 2</a></li>
+				</ul>
+				<div class="tabs-content">
+					<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
+						<h2>First panel content goes here...</h2>
+					</section>
+					<section role="tabpanel" aria-hidden="true" class="content" id="panel2-2">
+						<h2>Second panel content goes here...</h2>
+					</section>
 				</div>
 			</div>
 		</div>
