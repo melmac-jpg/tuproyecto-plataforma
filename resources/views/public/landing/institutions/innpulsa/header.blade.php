@@ -72,7 +72,20 @@
 <div class="row" id="anounciement-container">
 	<div id="anounciement-landing">
 		<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
-		<p class="text-justify ">Aldea cumplió tres (3) años de operación interrumpida en los que se han capitalizado conocimientos, logros y lecciones aprendidas. En este periodo de tiempo, se han logrado entregar más $17.220 millones de pesos para beneficiar un total de 570 emprendimientos de todas las regiones del país, los cuales han podido potenciar sus iniciativas con más de 1201 servicios prestados por una base de asesores especializados. Teniendo en cuenta lo anterior, INNPULSA COLOMBIA SUSPENDE EL RETO 1 del Programa ALDEA, por lo cual se hará una pausa en el proceso de inscripción de emprendedores al programa, con el propósito de renovar los procesos inherentes al desarrollo del Primer Reto ¡Conozcámonos!, buscando sofisticar y/o actualizar los modelos de identificación de emprendimientos y ofrecer una experiencia de mayor valor para los postulantes
-			Por lo anterior, la convocatoria de Aldea solo se encuentra dirigida a emprendimientos de la economía naranja cuya ciudad de operación está fuera de Bogotá y se enmarcan en la clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE para este sector. Para conocerlas haz clic <strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong></p>
+		<p class="text-justify ">Aldea cumplió tres (3) años y tres (3) meses de operación interrumpida en los que se han
+			capitalizado conocimientos, logros y lecciones aprendidas. En este periodo de tiempo, se han logrado entregar
+			más $17.800 millones de pesos para beneficiar un total de 590 emprendimientos de todas las regiones del país,
+			los cuales han podido potenciar sus iniciativas con más de 1600 servicios prestados por una base de asesores
+			especializados. Teniendo en cuenta lo anterior, INNPULSA COLOMBIA SUSPENDE EL RETO 1 del Programa ALDEA, por
+			lo cual se hará una pausa en el proceso de inscripción de emprendedores al programa, con el propósito de
+			renovar los procesos inherentes al desarrollo del Primer Reto ¡Conozcámonos!, buscando sofisticar y/o
+			actualizar los modelos de identificación de emprendimientos y ofrecer una experiencia de mayor valor para los
+			postulantes Por lo anterior, la convocatoria de Aldea se encuentra dirigida a emprendimientos de todo el país
+			de la economía naranja que se enmarcan en la clasificación de las actividades económicas (Código CIIU)
+			autorizadas por el DANE para este sector. Para conocerlas haz clic
+			<strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong>
+			Adicionalmente, si tu emprendimiento se encuentren domiciliado en la ciudad de Bogotá bajo cualquier
+			actividad económica, también podrás participar del proceso de inscripción.
+		</p>
 	</div>
 </div>
