@@ -153,6 +153,7 @@ return [
 			'terms2' => 'de <span>mentoría de la plataforma.</span>'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
+        'btn-close-mentoring-question'=>'Finalizar Mentoría',
         'closed' => 'Ha finalizado el proceso de acompañamiento',
 		'emails' => [
 			'evaluation' => [

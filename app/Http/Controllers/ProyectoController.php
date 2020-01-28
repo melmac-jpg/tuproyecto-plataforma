@@ -404,6 +404,7 @@ ProyectoController extends Controller {
 	*/
 	public function showUrl($id, $tab = null)
 	{
+    
 		// Type encrypt params
 		switch (Input::get('type')) {
 		    case 'encrypt':
