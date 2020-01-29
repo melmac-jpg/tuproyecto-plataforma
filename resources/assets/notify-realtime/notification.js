@@ -5,7 +5,7 @@ export default async function () {
 	
 	const User = await (await import('./models/user')).default();
     (await import('./models/notification')).default();
-	// require('./controllers/notifications');
+	 require('./controllers/notifications');
 
 	// Return attributes
 	return { User };
