@@ -26,4 +26,7 @@ return [
 			'link' => 'Acepto <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos y Condiciones</a> de evaluador'
 		]
 	],
+	'mentoring' => [
+		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 10 días hábiles.'
+	]
 ];

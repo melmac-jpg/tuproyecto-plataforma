@@ -81,5 +81,9 @@ return [
 			'provider' => 'Nombre del asesor',
 			'product' => 'Nombre del servicio'
 		]
-	]
+		],
+
+		'mentoring' => [
+			'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
+		]
 ];
