@@ -43,12 +43,12 @@ export default async function (app) {
         sessConfig.cookie.secure = true;
     }
     const sessionStore = session(sessConfig);
-
+    
     // app.use( cookieParser(config.cookie.secret) );
     app.use( sessionStore );
     app.use( passport.initialize() );
     app.use( passport.session() );
-
+    
     // import notification entry
     const { User } = await (await import(getAssetsPath('notify-realtime/notification'))).default();
 
