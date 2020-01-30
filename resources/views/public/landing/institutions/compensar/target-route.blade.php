@@ -40,7 +40,7 @@
                         </div>
                         <div class="mobile-12 tablet-6 columns">
                             <div class="text-left steps-text-box">
-                                <p>Debes estar registrado en la Agencia de Empleo y Emprendimiento y haber recibido la orientación. Puedes inscribirte de forma <a href="https://form.jotformz.com/compensar_info/registro-virtual-agencia-empleo">virtual</a> o acercándote a nuestras <a href="https://corporativo.compensar.com/paginas/puntos-de-atencion.aspx?negocio=agencias+de+empleo">sedes</a>.</p>
+                                <p>Debes estar registrado en la Agencia de Empleo y Emprendimiento y haber recibido la orientación. Puedes inscribirte acercándote a nuestras <a href="https://corporativo.compensar.com/paginas/puntos-de-atencion.aspx?negocio=agencias+de+empleo">sedes</a>.</p>
                             </div>
                         </div>
                     </div>
