@@ -84,7 +84,7 @@
 			de la economía naranja que se enmarcan en la clasificación de las actividades económicas (Código CIIU)
 			autorizadas por el DANE para este sector. Para conocerlas haz clic
 			<strong><a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx">AQUÍ.</a></strong>
-			Adicionalmente, si tu emprendimiento se encuentren domiciliado en la ciudad de Bogotá bajo cualquier
+			Adicionalmente, si tu emprendimiento se encuentra domiciliado en la ciudad de Bogotá bajo cualquier
 			actividad económica, también podrás participar del proceso de inscripción.
 		</p>
 	</div>
