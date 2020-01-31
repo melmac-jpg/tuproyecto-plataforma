@@ -25,7 +25,7 @@ class EvaluacionAsesoria extends Model
     {
         $rules = array(
             'codigo_asesoria' => 'required',
-            'comentario_evaluacion_asesoria' => 'required|string|words:1,200',
+            'comentario_evaluacion_asesoria' => 'required|string',
             'tipo_comentario_evaluacion' => 'integer|min:1|max:3'
         );
 
