@@ -147,11 +147,11 @@
 												</li>
 											<% } %>
 										</ul>
-										<% if( etapas ){ %>
+										<% if( typeof(etapas) !== 'undefined' && etapas ){ %>
 										<label class="label single dark-text text-ms bold-text"> Fase(s): <span class="lighter-text gray-dark-text text-md"><%- etapas %></span></label>
 										<br>
 										<% } %>
-										<% if( categorias ){ %>
+										<% if( typeof(categorias) !== 'undefined' && categorias ){ %>
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
 										<br>
 										<% } %>
