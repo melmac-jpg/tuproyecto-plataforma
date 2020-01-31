@@ -36440,7 +36440,6 @@ app || (app = {});
         * Store posts
         */
         onStore: function (e) {
-            
             if( e.type == 'submit' ) e.preventDefault();
 
             if( e.type == 'keypress' && e.which != 13 ){

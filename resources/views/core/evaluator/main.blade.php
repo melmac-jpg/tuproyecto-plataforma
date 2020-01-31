@@ -326,8 +326,7 @@
 												</div>
 											</div>
 										</div>
-
-										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
+										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment(window.moment().format('Y') + '-' + window.moment().format('M') + '-' + window.moment().format('D')).diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
 
 											<% if(aceptacion_termnos_evaluacion) { %>
 												<div class="panel-content radius inner-section-evaluation">

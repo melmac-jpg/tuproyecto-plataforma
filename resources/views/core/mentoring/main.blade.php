@@ -556,9 +556,9 @@
                                             <% } else { %>
                                                  <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
                                                     <li>
-                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
+                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="{!! transtp('mentoring.btn-close-mentoring-question') !!}">
                                                             <i class="mdi mdi-export icon-btn vtop"></i>
-                                                            Finalizar Conversación
+                                                            {!! transtp('mentoring.btn-close-mentoring-question') !!}
                                                         </a>
                                                     </li>
                                                 <% } %>

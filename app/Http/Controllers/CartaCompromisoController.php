@@ -111,13 +111,13 @@ class CartaCompromisoController extends Controller
 	public function show($id)
 	{
 		// Decrypt src-params
-		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);		
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
-		}		
-		$dataCommitment = CartaCompromisoCompra::getDataCommitment($codigo_carta_compromiso);		
+		}
+		$dataCommitment = CartaCompromisoCompra::getDataCommitment($codigo_carta_compromiso);
 		if($dataCommitment instanceof RegistroFaseUsuario)
-		{			
+		{
 			// Allowed users
 			if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement', ['module'  => '/marketplace']) )
 			{
@@ -129,8 +129,8 @@ class CartaCompromisoController extends Controller
 				list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
 
 				// Get Register phase two for the categories
-				$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();				
-				$data['categories'] = CategoriaProducto::getCategoriesListPdf($oldRegister->codigo_registro_fase_usuario);				
+				$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
+				$data['categories'] = CategoriaProducto::getCategoriesListPdf($oldRegister->codigo_registro_fase_usuario);
 				$data['valor_llave_acceso'] = $dataCommitment->valor_asignacion_rfu;
 				$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($dataCommitment->valor_asignacion_rfu, 'PESOS M/CTE');
 

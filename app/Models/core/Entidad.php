@@ -8,6 +8,8 @@ use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log, Cache, Cookie;
 
 use TuProyecto;
 
+use App\Rol;
+
 class Entidad extends BaseModel {
 
     /**
@@ -366,16 +368,41 @@ class Entidad extends BaseModel {
 		$query->leftjoin('core.categoria_proyecto as scategoria', 'dato_entidad.cor_codigo_categoria_proyecto', '=', 'scategoria.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 		$query->leftjoin('core.etapa_proyecto', 'dato_entidad.codigo_etapa_proyecto', '=', 'etapa_proyecto.codigo_etapa_proyecto');
+        if(Auth::check()) {
+            $query->leftJoin('core.asesoria', function($join) {
+                $join->on('asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
+                $join->where('asesoria.codigo_estado', '=', Estado::getState('active'));
+            });
+            $query->leftJoin('aprende.asesoria_institucion', function($join) {
+                $join->on('asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
+                $join->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+            });
+            $query->leftJoin('seguridad.usuario as mentor', function($join) {
+                $join->on('mentor.codigo_usuario', '=', 'asesoria.seg_codigo_usuario');
+                $join->where('mentor.codigo_estado', '=', Estado::getState('active'));
+            });
 
+            $query->leftJoin('core.usuario_institucion as imentor', function($join) {
+                $join->on('imentor.codigo_usuario', '=', 'mentor.codigo_usuario');
+                $join->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+            });
+            
+        }    
 		$query->where(function ($query) {
 			$query->whereIn('dato_entidad.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
-			if(Auth::check()) {
-				$query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+			if(Auth::check()) {  
+                $query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+                $query->orWhere(function ($query) {
+                    $query->where('mentor.codigo_usuario',  Auth::user()->codigo_usuario);
+                    $query->whereIn('asesoria_institucion.codigo_estado', [Estado::getState('active')]);
+                    $query->where('imentor.codigo_estado', Estado::getState('active') );
+                });
 			}
 		});
 
-		$query->whereRaw("trim(lower(usuario.nickname_usuario)) = trim(lower('$nickname'))");
-		return $query->first();
+        $query->whereRaw("trim(lower(usuario.nickname_usuario)) = trim(lower('$nickname'))");
+          
+        return $query->first();
 	}
 
 	public function getAllowedUsers()
