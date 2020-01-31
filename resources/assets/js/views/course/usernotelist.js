@@ -96,10 +96,7 @@ app || (app = {});
         * Store posts
         */
         onStore: function (e) {
-<<<<<<< HEAD
-            console.log($(e.currentTarget.val()));
-=======
->>>>>>> ae56d8f6b331b2c84d4f118be5785729da1dff82
+            
             if( e.type == 'submit' ) e.preventDefault();
 
             if( e.type == 'keypress' && e.which != 13 ){
