@@ -341,7 +341,7 @@ app || (app = {});
         * @param String queryString
         */
         getMentoringQuestion: function (question, queryString) {
-
+        
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
