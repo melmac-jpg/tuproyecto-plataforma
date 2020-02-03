@@ -140,12 +140,12 @@
 
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
 
-                        <% if(etapas) { %>
+                        <% if(typeof etapas !== 'undefined' && etapas) { %>
 						<label class="label single dark-text bold-text text-xsm"> Fase(s): <span class="lighter-text gray-dark-text"><%- etapas %></span></label>
 						<br>
                         <% } %>
 
-                        <% if(etapas) { %>
+                        <% if(typeof categorias !== 'undefined' && categorias) { %>
 						<label class="label single dark-text bold-text text-xsm"> Categoria(s):  <span class="lighter-text gray-dark-text"><%- categorias %></span></label>
                         <% } %>
 
@@ -252,10 +252,15 @@
 								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 							</div>
 						</div>
+						
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
-						<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
+						<% if(typeof etapas !== 'undefined' && etapas){ %>					
+							<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
+						<% } %>
 						<br>
-						<label class="label single dark-text text-ms bold-text"> Categorias(s): <span class="lighter-text gray-dark-text text-md"> <%- categorias ? categorias : '' %> </span></label>
+						<% if(typeof categorias !== 'undefined' && categorias){ %>
+							<label class="label single dark-text text-ms bold-text"> Categorias(s): <span class="lighter-text gray-dark-text text-md"> <%- categorias ? categorias : '' %> </span></label>
+						<% } %>
 						<br><br>
 						<div class="row">
 							<div class="mobile-12 tablet-9 columns">
