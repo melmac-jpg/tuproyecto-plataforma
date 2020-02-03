@@ -51414,7 +51414,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51424,7 +51424,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51434,7 +51434,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51444,7 +51444,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56155,7 +56155,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -76807,6 +76807,112 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-cenisoft #cenisoft-partners .container-footer div.row > hr {
     border-style: dotted; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-header.scss */
+#wrapper-land.wrapper-jucapp #header-land {
+  background-color: #444444; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+#wrapper-land.wrapper-jucapp #bolivar-banner {
+  height: 100%;
+  position: relative;
+  background-color: white; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+  #wrapper-land.wrapper-jucapp #bolivar-banner .slider-img {
+    height: 100%;
+    width: 100%;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slider-img {
+        background: url(https://s3-us-west-2.amazonaws.com/static.jucapp.com/landing/banner/mobile.png);
+        background-size: 100%;
+        background-repeat: no-repeat; } }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slider-img {
+        background: url(https://s3-us-west-2.amazonaws.com/static.jucapp.com/landing/banner/tablet.png);
+        background-size: 100%;
+        background-repeat: no-repeat; } }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em), only screen and (min-width: 90.0625em) and (max-width: 99999999em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slider-img {
+        background: url(https://s3-us-west-2.amazonaws.com/static.jucapp.com/landing/banner/banner.png);
+        background-size: 100%;
+        background-repeat: no-repeat; } }
+  /* line 33, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+  #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default {
+    height: 100%;
+    margin: 0; }
+    /* line 37, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+    #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-list {
+      height: 100%; }
+      /* line 40, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-list .slick-track {
+        height: 100%; }
+    /* line 45, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+    #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .wrap-img-slider {
+      height: 100%; }
+    /* line 49, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+    #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content {
+      position: absolute;
+      top: 60px;
+      width: 100%;
+      height: 100%; }
+      /* line 55, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content > .rows {
+        height: 100%;
+        width: 100%; }
+      /* line 60, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+      #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content {
+        margin-top: 15.25rem; }
+        @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+          /* line 60, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+          #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content {
+            margin-top: 2.25rem; } }
+        /* line 67, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+        #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 {
+          line-height: 1.8;
+          font-family: 'Istok Web', sans-serif;
+          font-size: 1.3rem;
+          font-weight: 700;
+          letter-spacing: 1.1px;
+          color: #E3531F; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+            /* line 67, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+            #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 {
+              display: none; } }
+          /* line 77, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+          #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-text-1 > strong {
+            font-family: 'Sansation bold';
+            color: #515151; }
+        /* line 83, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+        #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-title-1 {
+          color: #69696B;
+          position: relative;
+          font-family: 'Istok Web', sans-serif;
+          font-weight: 700;
+          font-size: 2.5125rem;
+          line-height: 1.2; }
+          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+            /* line 83, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+            #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .slick-title-1 {
+              display: none; } }
+        /* line 95, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+        #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .panel {
+          border-radius: 25px;
+          box-shadow: 2px 3px 14px -4px rgba(0, 0, 0, 0.23); }
+          /* line 99, ../../resources/assets/sass/landing/layout/sections/jucapp/_jucapp-banner.scss */
+          #wrapper-land.wrapper-jucapp #bolivar-banner .slick-slider-default .slick-slider-content .slider-content .panel .row div > button {
+            border-radius: 12px;
+            text-transform: capitalize;
+            background: #E3531F; }
+
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -86506,6 +86612,19 @@ ul.drop-opt-create, ul.drop-opt-md {
 
 /* line 1, ../../resources/assets/sass/landing/themes/cenisoft/_cenisoft-main.scss */
 #wrapper-land.wrapper-cenisoft {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */ }
+
+/* line 1, ../../resources/assets/sass/landing/themes/jucapp/_jucapp-main.scss */
+#wrapper-land.wrapper-jucapp {
   /**
   * =========================
   * General styles
