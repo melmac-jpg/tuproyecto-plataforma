@@ -172,7 +172,8 @@ return [
 		],
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
-		]
+		],
+		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
 	],
 
 	// Marketplace
