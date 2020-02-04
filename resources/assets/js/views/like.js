@@ -52,7 +52,7 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-            console.log("afasdas");
+         
             // overwrite id attribute of model
             if( this.model.changed.success !== undefined ) {
                 this.model.idAttribute = 'codigo_like';

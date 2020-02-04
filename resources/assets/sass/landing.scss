@@ -423,6 +423,10 @@
   @import "landing/layout/sections/cenisoft/cenisoft-news";
   @import "landing/layout/sections/cenisoft/cenisoft-partners";
 
+//jucapp
+
+@import "landing/layout/sections/jucapp/jucapp-header";
+@import "landing/layout/sections/jucapp/jucapp-banner";
 
 // states
 // -----------------------------
@@ -510,3 +514,5 @@
 
 // cenisoft
   @import "landing/themes/cenisoft/cenisoft-main";
+// jucapp
+  @import "landing/themes/jucapp/jucapp-main";

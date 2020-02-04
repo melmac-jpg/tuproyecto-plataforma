@@ -556,9 +556,9 @@
                                             <% } else { %>
                                                  <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
                                                     <li>
-                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Finalizar conversación!">
+                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="{!! transtp('mentoring.btn-close-mentoring-question') !!}">
                                                             <i class="mdi mdi-export icon-btn vtop"></i>
-                                                            Finalizar Conversación
+                                                            {!! transtp('mentoring.btn-close-mentoring-question') !!}
                                                         </a>
                                                     </li>
                                                 <% } %>
@@ -1442,7 +1442,7 @@
 
 								<div class="row">
 									<div class="small-12 columns input-field">
-										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate"></textarea>
 										<label for="comentario_evaluacion_asesoria">Descripción</label>
 									</div>
 								</div>

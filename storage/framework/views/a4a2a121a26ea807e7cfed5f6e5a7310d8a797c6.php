@@ -69,10 +69,10 @@
 	<script src="<?php echo e(elixir('js/vendor/third-party.js')); ?>"></script>
 	<script src="<?php echo e(elixir('js/bundle.js')); ?>"></script>
 
-	 <?php if(Auth::check() && $app->environment('production')): ?>
+	 <?php if(Auth::check() && $app->environment('production')): ?> 
 		
 		<script src="<?php echo e(elixir('js/realtime.app.js')); ?>"></script>
-	 <?php endif; ?>
+	 <?php endif; ?> 
 
 	<?php if($app->environment('production')): ?>
 		

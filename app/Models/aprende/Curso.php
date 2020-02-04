@@ -46,7 +46,7 @@ class Curso extends Model {
 	public static function getCourseUrl($course, $category = null, $theme = null, $class = null )
 	{
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
+		$query->select('curso.precio_curso','curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
 			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*',
 			// Validations course registration
 			// Inscripcion
@@ -253,6 +253,7 @@ class Curso extends Model {
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
 		$object->imagen_curso = $course->imagen_curso;
 		$object->curso_gratis = $course->curso_gratis;
+		$object->precio_curso = $course->precio_curso;
 		$object->nombre_curso = $course->nombre_curso;
 		$object->descripcion_curso =  $course->descripcion_curso;
 		$object->contador_inscritos =  $course->contador_inscritos;

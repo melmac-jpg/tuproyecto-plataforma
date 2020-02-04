@@ -153,6 +153,7 @@ return [
 			'terms2' => 'de <span>mentoría de la plataforma.</span>'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
+        'btn-close-mentoring-question'=>'Finalizar Mentoría',
         'closed' => 'Ha finalizado el proceso de acompañamiento',
 		'emails' => [
 			'evaluation' => [
@@ -163,14 +164,16 @@ return [
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
-			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:'
+			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:',
+			'discution' => 'El usuario :owner_mail creó :title',
 		],
 		'comment' => [
 			'notification' => 'Se ha registrado un nuevo comentario en el siguiente proceso: '
 		],
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
-		]
+		],
+		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
 	],
 
 	// Marketplace
