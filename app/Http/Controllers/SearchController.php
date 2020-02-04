@@ -42,6 +42,10 @@ class SearchController extends Controller
 			array_push($numericFilters, "_categoriesid=$request->category_program");
 		}
 
+		if( $request->has('category_process') && !empty($request->category_process) ){
+			array_push($numericFilters, "_categoriesid=$request->category_process");
+		}
+
 		if( $request->has('entity') && !empty($request->entity) ){
 			array_push($numericFilters, "entity=$request->entity");
 		}
