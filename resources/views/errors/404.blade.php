@@ -8,7 +8,7 @@
 				<div class="panel-content radius text-center">
 					<h4 class="app-errors-title inst-color-secondary">ERROR 404</h4>
 					<p class="app-errors-text">Lo sentimos, el lugar al que intentas acceder no existe.</p>
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-welcome-signals.svg" alt="" class="app-errors-img">
+					<i class="mdi mdi-sign-direction sky-blue" id="icon-error"></i>
 					<ul class="wrapper-item-options mobile-block-grid-2 tablet-block-grid-2 medium-block-grid-4 app-errors-menu">
 						<li class="app-errors-boxes">
 							<ul class="app-errors-menu-list">

@@ -24,17 +24,15 @@
 
 		.app-errors-text {
 			font-size: rem-calc(22);
-			margin-bottom: rem-calc(30);
+			margin-bottom: rem-calc(8);
 
 			.app-errors-goback {
 				text-decoration: none;
 			}
 		}
 
-		.app-errors-img {
-			width: 58px;
-			height: auto;
-			margin-bottom: rem-calc(45);
+		#icon-error {
+      font-size:100px !important;
 		}
 
 		.app-errors-menu {
