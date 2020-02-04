@@ -21,11 +21,12 @@
 									</div>
 									<div class="large-4 columns">
 										<select name="category_process" id="">
-											<option value="--">Cargo area</option>
-											<option value="1">asd</option>
-											<option value="2">asd</option>
-											<option value="3">asdasd</option>
-											<option value="4">asdasd</option>
+											
+												<option value="--">Cargo area</option>
+										
+												<?php $__currentLoopData = App\CategoriaProceso::getCategoriesProcess(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+													<option value="<?php echo e($category->key); ?>"   ><?php echo e($category->value); ?></option>
+												<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 										</select>
 									</div>
 									<div class="large-4 columns">
