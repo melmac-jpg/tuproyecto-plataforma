@@ -75343,49 +75343,47 @@ div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-pos
 /* line 25, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors .app-errors-text {
   font-size: 1.375rem;
-  margin-bottom: 1.875rem; }
+  margin-bottom: 0.5rem; }
   /* line 29, ../../resources/assets/sass/material/layout/_errors.scss */
   #main-wrap .app-errors .app-errors-text .app-errors-goback {
     text-decoration: none; }
 /* line 34, ../../resources/assets/sass/material/layout/_errors.scss */
-#main-wrap .app-errors .app-errors-img {
-  width: 58px;
-  height: auto;
-  margin-bottom: 2.8125rem; }
-/* line 40, ../../resources/assets/sass/material/layout/_errors.scss */
+#main-wrap .app-errors #icon-error {
+  font-size: 100px !important; }
+/* line 38, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors .app-errors-menu {
   margin-bottom: 3.75rem; }
-  /* line 43, ../../resources/assets/sass/material/layout/_errors.scss */
+  /* line 41, ../../resources/assets/sass/material/layout/_errors.scss */
   #main-wrap .app-errors .app-errors-menu .app-errors-boxes {
     list-style: none;
     display: inline-block; }
-    /* line 47, ../../resources/assets/sass/material/layout/_errors.scss */
+    /* line 45, ../../resources/assets/sass/material/layout/_errors.scss */
     #main-wrap .app-errors .app-errors-menu .app-errors-boxes .app-errors-menu-list {
       padding-left: 1.25rem;
       border-left: 1px solid #CCCCCC; }
-      /* line 51, ../../resources/assets/sass/material/layout/_errors.scss */
+      /* line 49, ../../resources/assets/sass/material/layout/_errors.scss */
       #main-wrap .app-errors .app-errors-menu .app-errors-boxes .app-errors-menu-list .app-errors-menu-item {
         list-style: none;
         text-align: left; }
-        /* line 55, ../../resources/assets/sass/material/layout/_errors.scss */
+        /* line 53, ../../resources/assets/sass/material/layout/_errors.scss */
         #main-wrap .app-errors .app-errors-menu .app-errors-boxes .app-errors-menu-list .app-errors-menu-item .app-errors-menu-anchor {
           color: #777777;
           text-decoration: none; }
     @media only screen and (max-width: 40em) {
-      /* line 63, ../../resources/assets/sass/material/layout/_errors.scss */
+      /* line 61, ../../resources/assets/sass/material/layout/_errors.scss */
       #main-wrap .app-errors .app-errors-menu .app-errors-boxes .app-errors-menu-list {
         border-left: none;
         margin: 0;
         padding: 0; }
-        /* line 68, ../../resources/assets/sass/material/layout/_errors.scss */
+        /* line 66, ../../resources/assets/sass/material/layout/_errors.scss */
         #main-wrap .app-errors .app-errors-menu .app-errors-boxes .app-errors-menu-list .app-errors-menu-item {
           text-align: center; } }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 77, ../../resources/assets/sass/material/layout/_errors.scss */
+  /* line 75, ../../resources/assets/sass/material/layout/_errors.scss */
   #main-wrap .app-errors .panel-content {
     box-shadow: none;
     background-color: transparent; }
-  /* line 82, ../../resources/assets/sass/material/layout/_errors.scss */
+  /* line 80, ../../resources/assets/sass/material/layout/_errors.scss */
   #main-wrap .app-errors .app-errors-img {
     display: none; } }
 

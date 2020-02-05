@@ -5,7 +5,7 @@
 			<div class="top-menu-opts">
 				<ul class="inline-list-grid valign-bottom">
 					<li class="has-image">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-welcome-signals.svg" alt="" class="welcome-image-menu">
+						<i class="mdi mdi-sign-direction mdi-36 sky-blue"></i>
 					</li>
 					<li>
 						<span class="text-md lighter-text gray-base-text">
