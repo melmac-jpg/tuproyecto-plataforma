@@ -97,7 +97,7 @@ class Messaging extends Component {
                   currentUser={currentUser}
                   sendDM={this.sendDM}
                   roomUsers={roomUsers}
-                />           
+                />
               ) : null}
             </aside>
         </div>
