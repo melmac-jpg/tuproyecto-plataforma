@@ -87,7 +87,7 @@
 					</li>
 				</ul>
 			</div>
-			<div class="large-8 tablet-8 columns no-padding" style="border-left:1px solid #d7d7d7;">
+			<div class=" style="border-left:1px solid #d7d7d7;">
 				<div class="tabs-content">
 					<div class="content" id="panel21">
 					{{-- header chat--}}

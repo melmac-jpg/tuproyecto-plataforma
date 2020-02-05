@@ -12,7 +12,7 @@ class ChatController extends Controller
      */
     public function __construct()
     {
-
+		$this->middleware('react');
     }
 
 	/**
@@ -22,6 +22,6 @@ class ChatController extends Controller
 	 */
 	public function index(Request $request)
 	{
-		return view('layout.document.chatdesign');
+		return view('layout.document.layout');
 	}
 }

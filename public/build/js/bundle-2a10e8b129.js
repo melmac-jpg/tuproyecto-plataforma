@@ -129220,7 +129220,7 @@ exports.default = ChatSession;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+    value: true
 });
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
@@ -129255,141 +129255,159 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 
 var Messaging = function (_Component) {
-  _inherits(Messaging, _Component);
+    _inherits(Messaging, _Component);
 
-  function Messaging() {
-    _classCallCheck(this, Messaging);
+    function Messaging() {
+        _classCallCheck(this, Messaging);
 
-    var _this = _possibleConstructorReturn(this, (Messaging.__proto__ || Object.getPrototypeOf(Messaging)).call(this));
+        var _this = _possibleConstructorReturn(this, (Messaging.__proto__ || Object.getPrototypeOf(Messaging)).call(this));
 
-    _this.state = {
-      isLoading: false,
-      currentUser: null,
-      currentRoom: null,
-      rooms: [],
-      roomUsers: [],
-      roomName: null,
-      messages: [],
-      newMessage: ''
-    };
+        _this.state = {
+            isLoading: false,
+            currentUser: null,
+            currentRoom: null,
+            rooms: [],
+            roomUsers: [],
+            roomName: null,
+            messages: [],
+            newMessage: ''
+        };
 
-    // Bind functions
-    _this.handleInput = _chat.handleInput.bind(_this);
-    _this.connectToChatkit = _chat.connectToChatkit.bind(_this);
-    _this.connectToRoom = _chat.connectToRoom.bind(_this);
-    _this.sendMessage = _chat.sendMessage.bind(_this);
-    _this.sendDM = _chat.sendDM.bind(_this);
-    return _this;
-  }
-
-  _createClass(Messaging, [{
-    key: 'componentDidMount',
-    value: function componentDidMount() {
-      // Call connectToChatkit
-      this.connectToChatkit();
+        // Bind functions
+        _this.handleInput = _chat.handleInput.bind(_this);
+        _this.connectToChatkit = _chat.connectToChatkit.bind(_this);
+        _this.connectToRoom = _chat.connectToRoom.bind(_this);
+        _this.sendMessage = _chat.sendMessage.bind(_this);
+        _this.sendDM = _chat.sendDM.bind(_this);
+        return _this;
     }
-  }, {
-    key: 'render',
-    value: function render() {
-      var _state = this.state,
-          rooms = _state.rooms,
-          currentRoom = _state.currentRoom,
-          currentUser = _state.currentUser,
-          messages = _state.messages,
-          newMessage = _state.newMessage,
-          roomUsers = _state.roomUsers,
-          roomName = _state.roomName;
+
+    _createClass(Messaging, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            // Call connectToChatkit
+            this.connectToChatkit();
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _state = this.state,
+                rooms = _state.rooms,
+                currentRoom = _state.currentRoom,
+                currentUser = _state.currentUser,
+                messages = _state.messages,
+                newMessage = _state.newMessage,
+                roomUsers = _state.roomUsers,
+                roomName = _state.roomName;
 
 
-      return _react2.default.createElement(
-        'div',
-        { className: 'App' },
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
-          _react2.default.createElement(
-            'aside',
-            { className: 'sidebar left-sidebar' },
-            currentUser ? _react2.default.createElement(
-              'div',
-              { className: 'user-profile' },
-              _react2.default.createElement(
-                'span',
-                { className: 'username' },
-                currentUser.name
-              ),
-              _react2.default.createElement(
-                'span',
-                { className: 'user-id' },
-                '@' + currentUser.id
-              )
-            ) : null,
-            currentRoom ? _react2.default.createElement(_roomlist2.default, {
-              rooms: rooms,
-              currentRoom: currentRoom,
-              connectToRoom: this.connectToRoom,
-              currentUser: currentUser
-            }) : null
-          )
-        ),
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns' },
-          _react2.default.createElement(
-            'section',
-            { className: 'chat-screen' },
-            _react2.default.createElement(
-              'header',
-              { className: 'chat-header' },
-              currentRoom ? _react2.default.createElement(
-                'h3',
-                null,
-                roomName
-              ) : null
-            ),
-            _react2.default.createElement(_chatsession2.default, { messages: messages }),
-            _react2.default.createElement(
-              'footer',
-              { className: 'chat-footer' },
-              _react2.default.createElement(
-                'form',
-                { onSubmit: this.sendMessage, className: 'message-form' },
-                _react2.default.createElement('input', {
-                  type: 'text',
-                  value: newMessage,
-                  name: 'newMessage',
-                  className: 'message-input',
-                  placeholder: 'Type your message and hit ENTER to send',
-                  onChange: this.handleInput
-                })
-              )
-            )
-          )
-        ),
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
-          _react2.default.createElement(
-            'aside',
-            { className: 'sidebar right-sidebar' },
-            currentRoom ? _react2.default.createElement(_roomusers2.default, {
-              currentUser: currentUser,
-              sendDM: this.sendDM,
-              roomUsers: roomUsers
-            }) : null
-          )
-        )
-      );
-    }
-  }]);
+            return _react2.default.createElement(
+                'div',
+                { className: 'App' },
+                _react2.default.createElement(
+                    'div',
+                    { className: 'row panel radius no-padding' },
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'large-3 tablet-3 columns no-padding' },
+                        _react2.default.createElement(
+                            'aside',
+                            { className: 'sidebar left-sidebar' },
+                            _react2.default.createElement(
+                                'a',
+                                { href: '' },
+                                _react2.default.createElement(
+                                    'div',
+                                    { style: { padding: "0.8 rem", borderBottom: "1px solid #d7d7d7" } },
+                                    _react2.default.createElement('span', { className: 'mdi mdi-settings' }),
+                                    _react2.default.createElement(
+                                        'small',
+                                        { style: { fontSize: "0.7 rem", color: "#777" } },
+                                        '\xA0Configuraci\xF3n'
+                                    )
+                                )
+                            ),
+                            currentUser ? _react2.default.createElement(
+                                'div',
+                                { className: 'user-profile' },
+                                _react2.default.createElement(
+                                    'span',
+                                    { className: 'username' },
+                                    currentUser.name
+                                ),
+                                _react2.default.createElement(
+                                    'span',
+                                    { className: 'user-id' },
+                                    '@' + currentUser.id
+                                )
+                            ) : null,
+                            currentRoom ? _react2.default.createElement(_roomlist2.default, {
+                                rooms: rooms,
+                                currentRoom: currentRoom,
+                                connectToRoom: this.connectToRoom,
+                                currentUser: currentUser
+                            }) : null
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'large-6 tablet-6 columns no-padding' },
+                        _react2.default.createElement(
+                            'section',
+                            { className: 'chat-screen' },
+                            _react2.default.createElement(
+                                'header',
+                                { className: 'chat-header' },
+                                currentRoom ? _react2.default.createElement(
+                                    'h3',
+                                    null,
+                                    roomName
+                                ) : null
+                            ),
+                            _react2.default.createElement(_chatsession2.default, { messages: messages }),
+                            _react2.default.createElement(
+                                'footer',
+                                { className: 'chat-footer' },
+                                _react2.default.createElement(
+                                    'form',
+                                    { onSubmit: this.sendMessage, className: 'message-form' },
+                                    _react2.default.createElement('input', {
+                                        type: 'text',
+                                        value: newMessage,
+                                        name: 'newMessage',
+                                        className: 'message-input',
+                                        placeholder: 'Type your message and hit ENTER to send',
+                                        onChange: this.handleInput
+                                    })
+                                )
+                            )
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'tablet-3 large-3 columns' },
+                        _react2.default.createElement(
+                            'aside',
+                            { className: 'sidebar right-sidebar' },
+                            currentRoom ? _react2.default.createElement(_roomusers2.default, {
+                                currentUser: currentUser,
+                                sendDM: this.sendDM,
+                                roomUsers: roomUsers
+                            }) : null
+                        )
+                    )
+                )
+            );
+        }
+    }]);
 
-  return Messaging;
+    return Messaging;
 }(_react.Component);
 
 var mapStateToProps = function mapStateToProps(state) {
-  return {
-    user: state.session.user
-  };
+    return {
+        user: state.session.user
+    };
 };
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Messaging);
@@ -146041,7 +146059,7 @@ var Layout = function Layout(_ref) {
         errorMessage = _ref.errorMessage;
     return _react2.default.createElement(
         'div',
-        { className: 'layout-components' },
+        { className: 'layout-components', style: { backgroundColor: "lightgrey" } },
         errorMessage && errorMessage.showAlert && _react2.default.createElement(_alertbox2.default, {
             className: 'alert-box-tp radius',
             type: errorMessage.type,

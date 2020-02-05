@@ -8,7 +8,7 @@ import qs from 'qs';
 import AlertBox from '../components/alertbox.js';
 
 const Layout = ({ route, location, errorMessage }) => (
-    <div className="layout-components">
+    <div className="layout-components" style={{backgroundColor: "lightgrey"}}>
         {(errorMessage && errorMessage.showAlert) &&
             <AlertBox
                 className="alert-box-tp radius"

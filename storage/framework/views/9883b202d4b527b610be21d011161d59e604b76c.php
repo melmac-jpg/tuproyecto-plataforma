@@ -154,6 +154,12 @@
 					<section role="tabpanel" aria-hidden="true" class="content" id="panel2-2">
 						<h2>Second panel content goes here...</h2>
 					</section>
+					<section role="tabpanel" aria-hidden="true" class="content" id="panel2-3">
+						<h2>Third panel content goes here...</h2>
+					</section>
+					<section role="tabpanel" aria-hidden="true" class="content" id="panel2-4">
+						<h2>Fourth panel content goes here...</h2>
+					</section>
 				</div>
 			</div>
 		</div>

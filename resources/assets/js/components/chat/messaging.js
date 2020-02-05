@@ -49,58 +49,72 @@ class Messaging extends Component {
 
     return (
       <div className="App">
-        <div className="mobile-12 tablet-3 large-3 xlarge-3 columns">
-          <aside className="sidebar left-sidebar">
-            {currentUser ? (
-              <div className="user-profile">
-                <span className="username">{currentUser.name}</span>
-                <span className="user-id">{`@${currentUser.id}`}</span>
+          <div className="row panel radius no-padding">
+              <div className="large-3 tablet-3 columns no-padding">
+                  <aside className="sidebar left-sidebar">
+                      <a href="">
+                          <div style={{padding: "0.8 rem", borderBottom: "1px solid #d7d7d7"}}>
+                              <span className="mdi mdi-settings"></span>
+                              <small style={{fontSize: "0.7 rem", color: "#777" }}>&nbsp;Configuración</small>
+                          </div>
+                      </a>
+
+                      {currentUser ? (
+                          <div className="user-profile">
+                              <span className="username">{currentUser.name}</span>
+                              <span className="user-id">{`@${currentUser.id}`}</span>
+                          </div>
+                      ) : null}
+
+                      {currentRoom ? (
+                          <RoomList
+                              rooms={rooms}
+                              currentRoom={currentRoom}
+                              connectToRoom={this.connectToRoom}
+                              currentUser={currentUser}
+                          />
+                      ) : null}
+                  </aside>
               </div>
-            ) : null}
+              <div className="large-6 tablet-6 columns no-padding">
 
-            {currentRoom ? (
-              <RoomList
-                rooms={rooms}
-                currentRoom={currentRoom}
-                connectToRoom={this.connectToRoom}
-                currentUser={currentUser}
-              />
-            ) : null}
-          </aside>
-        </div>
-        <div className="mobile-12 tablet-6 large-6 xlarge-6 columns">
-          <section className="chat-screen">
-            <header className="chat-header">
-              {currentRoom ? <h3>{roomName}</h3> : null}
-            </header>
+                  
 
-            <ChatSession messages={messages} />
 
-            <footer className="chat-footer">
-              <form onSubmit={this.sendMessage} className="message-form">
-                <input
-                  type="text"
-                  value={newMessage}
-                  name="newMessage"
-                  className="message-input"
-                  placeholder="Type your message and hit ENTER to send"
-                  onChange={this.handleInput}
-                />
-              </form>
-            </footer>
-          </section>
-        </div>
-        <div className="mobile-12 tablet-3 large-3 xlarge-3 columns">
-          <aside className="sidebar right-sidebar">
-              {currentRoom ? (
-                <RoomUsers
-                  currentUser={currentUser}
-                  sendDM={this.sendDM}
-                  roomUsers={roomUsers}
-                />           
-              ) : null}
-            </aside>
-        </div>
+
+                  <section className="chat-screen">
+                      <header className="chat-header">
+                          {currentRoom ? <h3>{roomName}</h3> : null}
+                      </header>
+
+                      <ChatSession messages={messages} />
+
+                      <footer className="chat-footer">
+                          <form onSubmit={this.sendMessage} className="message-form">
+                              <input
+                                  type="text"
+                                  value={newMessage}
+                                  name="newMessage"
+                                  className="message-input"
+                                  placeholder="Type your message and hit ENTER to send"
+                                  onChange={this.handleInput}
+                              />
+                          </form>
+                      </footer>
+                  </section>
+              </div>
+              <div className="tablet-3 large-3 columns">
+                  <aside className="sidebar right-sidebar">
+                      {currentRoom ? (
+                          <RoomUsers
+                              currentUser={currentUser}
+                              sendDM={this.sendDM}
+                              roomUsers={roomUsers}
+                          />
+                      ) : null}
+                  </aside>
+              </div>
+          </div>
       </div>
     );
   }
