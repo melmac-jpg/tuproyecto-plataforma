@@ -19,12 +19,13 @@
 										<input type="text" placeholder="ej. Operador" id="" name="search" >
 									</div>
 									<div class="large-4 columns">
-										<select name="category_process" id="">
-											<option value="--">Cargo area</option>
-											<option value="1">asd</option>
-											<option value="2">asd</option>
-											<option value="3">asdasd</option>
-											<option value="4">asdasd</option>
+										<select name="category_program" id="category_program">
+											
+												<option value="--">Cargo area</option>
+										
+												@foreach( App\CategoriaProceso::getCategoriesProcess() as $category)
+													<option value="{{ $category->key }}"   >{{ $category->value}}</option>
+												@endforeach
 										</select>
 									</div>
 									<div class="large-4 columns">
