@@ -103,6 +103,7 @@ class Institucion extends Model {
 			case 'dinamiza': return 69;
 			case 'compensar': return 30;
 			case 'cenisoft': return 46;
+			case 'jucapp' : return 56;
 			default: return 'Not institution identified';
 		endswitch;
     }
