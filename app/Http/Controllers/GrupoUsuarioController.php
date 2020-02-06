@@ -245,7 +245,7 @@ class GrupoUsuarioController extends Controller {
             	$userJoin = Usuario::store($data);
 
 	        	// Notification
-            	Usuario::newGuestUser($userJoin);
+            	// Usuario::newGuestUser($userJoin);
 
             }
 
