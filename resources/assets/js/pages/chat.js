@@ -5,7 +5,7 @@ import NoSSR from 'react-no-ssr';
 
 const Chat = () => (
   <div id="chat-browse-wrap">
-    <div className="row">
+    <div className="row panel radius no-padding">
       <NoSSR>
         <Messaging />
       </NoSSR>

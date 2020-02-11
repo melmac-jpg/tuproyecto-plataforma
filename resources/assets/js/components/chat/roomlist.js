@@ -14,6 +14,7 @@ const RoomList = props => {
         className={isRoomActive}
         key={room.id}
         onClick={() => connectToRoom(room.id)}
+        style={{padding: "10px 15px", listStyle: "none"}}
       >
         <span className="room-icon">{roomIcon}</span>
         {room.customData && room.customData.isDirectMessage ? (
@@ -29,7 +30,7 @@ const RoomList = props => {
 
   return (
     <div className="rooms">
-      <ul className="chat-rooms">{roomList}</ul>
+      <ul className="chat-rooms" style={{margin: "0"}}>{roomList}</ul>
     </div>
   );
 }

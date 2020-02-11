@@ -45,7 +45,7 @@
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Main Content Site --}}
-			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
+			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;background-color: #c7c7c7 !important;">
 
 				@if(isset($preloadedState))
 					<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
