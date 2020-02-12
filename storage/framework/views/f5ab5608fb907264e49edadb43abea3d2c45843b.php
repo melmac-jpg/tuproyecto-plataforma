@@ -46,7 +46,7 @@
 			<div class="small-12 columns">
 				
                 <?php
-                    $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
+                    $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
                 ?>
 				<?php if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false && $terms): ?>
 					<div class="top-nav-mentoring">
@@ -334,8 +334,8 @@
 		<% if( codigo_estado == window._tp.getState['active'] ){ %>
 	    <td class="text-right">
 	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
-				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question1" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
+				<ul id="drop-opts-mentoring-question1" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
 						<a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
 					</li>
@@ -348,13 +348,13 @@
         <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
 	    <td class="text-right">
 	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
-				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
+				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question2" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
+				<ul id="drop-opts-mentoring-question2" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
 						<a id="opt-evaluate-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Evaluar</a>
 					</li>
 				</ul>
-			<% }else{ %> 
+			<% }else{ %>
                 <%- nombre_estado %>
             <% } %>
 	    </td>
@@ -369,7 +369,7 @@
 						<%- nombre_estado %> por aprobación
 					<% } %>
 				<% } %>
-             
+
 				<% if( codigo_estado == window._tp.getState['rejected'] ){ %>
 					<%- nombre_estado %>
 				<% } %>
@@ -436,7 +436,7 @@
                                 <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
                                     <li>
                                         <a id="opt-close-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
-                                      
+
                                     </li>
                                 </ul>
                             <% } %>
@@ -445,14 +445,14 @@
                                 <a href="#" class="button tiny sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:top">Opciones</a>
                                 <ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
                                     <li>
-                                        <a id="opt-evaluate-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Evaluar</a>         
+                                        <a id="opt-evaluate-mentoring-question" href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Evaluar</a>
                                     </li>
                                 </ul>
                             <% } else { %>
                                 <%- nombre_estado %>
-                            <% } %>  
+                            <% } %>
                          <% } else { %>
-                           
+
                             <% if( codigo_estado == window._tp.getState['pending'] ){ %>
                                 <% if( mentor && !evaluation_mentor ){ %>
                                     <%- nombre_estado %> por aprobar
@@ -462,7 +462,7 @@
                                     <%- nombre_estado %> por aprobación
                                 <% } %>
                             <% } %>
-                        
+
                             <% if( codigo_estado == window._tp.getState['rejected'] ){ %>
                                 <%- nombre_estado %>
                             <% } %>
@@ -565,7 +565,7 @@
                                                 <% } %>
 										</ul>
 									<% } %>
-                                <% } %>    
+                                <% } %>
 								<?php endif; ?>
 							</div>
 						</div>
@@ -595,7 +595,7 @@
 
 							<div class="attachments-mentoring-feedback">
                             <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
-								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>			     
+								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>
                                     <section id="wrap-documents" class="">
                                         
                                     </section>
