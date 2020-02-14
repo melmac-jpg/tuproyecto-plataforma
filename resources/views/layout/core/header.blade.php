@@ -84,7 +84,7 @@
 											</ul>
 										</a>
                                     </li>
-                                    
+
                                     {{-- Other roles --}}
                                     @if(Auth::user()->hasRole(['jurado', 'super-admin']))
                                         <li class=""><hr class="no-margin"></li>
@@ -178,7 +178,7 @@
 								</ul>
 							</a>
                         </li>
-                        
+
                         @if(Auth::user()->hasRole(['jurado', 'super-admin']))
                             <li class="divider"><hr class="no-margin"></li>
                             <li>
@@ -189,7 +189,7 @@
                                     </ul>
                                 </a>
                             </li>
-                        @endif 
+                        @endif
 
 						<li class="divider"><hr class="no-margin"></li>
 						<li>

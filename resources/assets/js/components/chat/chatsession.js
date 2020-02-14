@@ -6,12 +6,12 @@ import { format } from 'date-fns';
 const ChatSession = props => {
   const { messages , currentUser } = props;
   return (
-    <ul className="chat-messages" style={{margin: "0", padding: "1.3rem" , height: "62.8vh", overflow: "auto"}}>
+    <ul className="chat-messages">
       {messages.map((message) => {
         const time = format(new Date(`${message.updatedAt}`), 'HH:mm');
         if ( currentUser === message.senderId ){
             return (
-                <li className="message panel radius" key={message.id} style={{listStyle: "none", width: "60%", marginLeft: "auto", backgroundColor: "#9B9B9B", color: "#f1ecec"}}>
+                <li className="message panel radius message-own" key={message.id}>
                     <div>
                         <span className="user-id">{message.senderId} </span>
                         <span>{message.text}</span>
@@ -21,7 +21,7 @@ const ChatSession = props => {
             )
         }else{
             return (
-                <li className="message panel radius" key={message.id} style={{listStyle: "none", width: "60%"}}>
+                <li className="message panel radius message-other" key={message.id}>
                     <div>
                         <span className="user-id">{message.senderId} </span>
                         <span>{message.text}</span>

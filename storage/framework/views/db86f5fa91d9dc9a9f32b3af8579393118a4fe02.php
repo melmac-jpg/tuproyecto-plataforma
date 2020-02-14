@@ -87,7 +87,7 @@
 											</ul>
 										</a>
                                     </li>
-                                    
+
                                     
                                     <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
                                         <li class=""><hr class="no-margin"></li>
@@ -182,7 +182,7 @@
 								</ul>
 							</a>
                         </li>
-                        
+
                         <?php if(Auth::user()->hasRole(['jurado', 'super-admin'])): ?>
                             <li class="divider"><hr class="no-margin"></li>
                             <li>
@@ -193,7 +193,7 @@
                                     </ul>
                                 </a>
                             </li>
-                        <?php endif; ?> 
+                        <?php endif; ?>
 
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
