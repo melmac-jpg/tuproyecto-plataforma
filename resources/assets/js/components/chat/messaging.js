@@ -49,7 +49,6 @@ class Messaging extends Component {
 
 
     return (
-        <section id="wrapper-chat">
               <div className="App">
                     <div className="mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat">
                         <a href="">
@@ -114,7 +113,6 @@ class Messaging extends Component {
                         </aside>
                   </div>
               </div>
-        </section>
     );
   }
 }

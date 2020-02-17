@@ -26,7 +26,6 @@ const RoomList = props => {
       </li>
     )
   });
-
   return (
     <div className="rooms">
       <ul className="chat-rooms">{roomList}</ul>
