@@ -128313,80 +128313,79 @@ var FormatOptions = [
 
 },{}],662:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": false,
-	"port": 3001,
-	"host": "http://localhost",
-	"db": {
-		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
-	},
-	"redis": {
-		"port": 6379,
-		"host": "localhost"
-	},
-	"session": {
-		"secret": "TuProyecto",
-		"key": "tp"
-	},
-	"cookie": {
-		"secret": "TuProyecto"
-	},
-	"secure": false,
-	"loginsecure": false,
-	"sentry": "dsn",
-	"assetsPath": "/resources/assets",
-	"publicPath": "/public",
-	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public",
-	"certs": [
-		{
-			"domain": "redcoomeva.com",
-			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-		},
-		{
-			"domain": "aldeainnpulsa.com",
-			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-		},
-		{
-			"domain": "disenaelcambio.fundacionterpel.org",
-			"key": "/usr/local/apache/ssl/terpel/terpel.key",
-			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-		},
-		{
-			"domain": "coposoftware.com",
-			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-		},
-		{
-			"domain": "dinamiza.cali.gov.co",
-			"key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
-			"cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
-			"ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
-		},
-		{
-			"domain": "emprendimiento.compensar.com",
-			"key": "/usr/local/apache/ssl/compensar/compensar.key",
-			"cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
-			"ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
-		},
-		{
-			"domain": "cenisoft.org",
-			"key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
-			"cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
-			"ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
-		}
-	]
+    "NODE_ENV": "production",
+    "TEST": false,
+    "port": 7443,
+    "host": "https://coposoftware.com",
+    "db": {
+        "name": "tuproyecto",
+        "host": "172.31.44.90",
+        "username": "tuproyecto",
+        "password": "mongoTupr0y3ct0"
+    },
+    "redis": {
+        "port": 6379,
+        "host": "172.31.44.90"
+    },
+    "session": {
+        "secret": "TuProyecto",
+        "key": "tp"
+    },
+    "cookie": {
+        "secret": "TuProyecto"
+    },
+    "secure": false,
+    "loginsecure": false,
+    "sentry": "dsn",
+    "assetsPath": "/resources/assets",
+    "publicPath": "/public",
+    "relativePath": "../",
+    "BASE_PATHNAME": "/plataforma/public",
+    "certs": [
+        {
+            "domain": "redcoomeva.com",
+            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+        },
+        {
+            "domain": "aldeainnpulsa.com",
+            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+        },
+        {
+            "domain": "disenaelcambio.fundacionterpel.org",
+            "key": "/usr/local/apache/ssl/terpel/terpel.key",
+            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+        },
+        {
+            "domain": "coposoftware.com",
+            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+        },
+        {
+            "domain": "dinamiza.cali.gov.co",
+            "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
+            "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
+            "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
+        },
+        {
+            "domain": "emprendimiento.compensar.com",
+            "key": "/usr/local/apache/ssl/compensar/compensar.key",
+            "cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
+            "ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
+        },
+        {
+            "domain": "cenisoft.org",
+            "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
+            "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
+            "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
+        }
+    ]
 }
-
 },{}],663:[function(require,module,exports){
 (function (process){
 'use strict';
@@ -129157,7 +129156,7 @@ exports.default = AlertBox;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-    value: true
+  value: true
 });
 
 var _react = require('react');
@@ -129173,72 +129172,45 @@ var _dateFns = require('date-fns');
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 var ChatSession = function ChatSession(props) {
-    var messages = props.messages,
-        currentUser = props.currentUser;
+  var messages = props.messages;
 
-    return _react2.default.createElement(
-        'ul',
-        { className: 'chat-messages' },
-        messages.map(function (message) {
-            var time = (0, _dateFns.format)(new Date('' + message.updatedAt), 'HH:mm');
-            if (currentUser === message.senderId) {
-                return _react2.default.createElement(
-                    'li',
-                    { className: 'message panel radius message-own', key: message.id },
-                    _react2.default.createElement(
-                        'div',
-                        null,
-                        _react2.default.createElement(
-                            'span',
-                            { className: 'user-id' },
-                            message.senderId,
-                            ' '
-                        ),
-                        _react2.default.createElement(
-                            'span',
-                            null,
-                            message.text
-                        )
-                    ),
-                    _react2.default.createElement(
-                        'span',
-                        { className: 'message-time' },
-                        time
-                    )
-                );
-            } else {
-                return _react2.default.createElement(
-                    'li',
-                    { className: 'message panel radius message-other', key: message.id },
-                    _react2.default.createElement(
-                        'div',
-                        null,
-                        _react2.default.createElement(
-                            'span',
-                            { className: 'user-id' },
-                            message.senderId,
-                            ' '
-                        ),
-                        _react2.default.createElement(
-                            'span',
-                            null,
-                            message.text
-                        )
-                    ),
-                    _react2.default.createElement(
-                        'span',
-                        { className: 'message-time' },
-                        time
-                    )
-                );
-            }
-        })
-    );
+
+  return _react2.default.createElement(
+    'ul',
+    { className: 'chat-messages' },
+    messages.map(function (message) {
+      var time = (0, _dateFns.format)(new Date('' + message.updatedAt), 'HH:mm');
+      return _react2.default.createElement(
+        'li',
+        { className: 'message', key: message.id },
+        _react2.default.createElement(
+          'div',
+          null,
+          _react2.default.createElement(
+            'span',
+            { className: 'user-id' },
+            message.senderId,
+            ' '
+          ),
+          _react2.default.createElement(
+            'span',
+            null,
+            message.text
+          )
+        ),
+        _react2.default.createElement(
+          'span',
+          { className: 'message-time' },
+          time
+        )
+      );
+    })
+  );
 }; // resources/assets/js/components/chat/chatsession.js
 
 
 ChatSession.propTypes = {
-    messages: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
+  messages: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
 };
 
 exports.default = ChatSession;
@@ -129333,34 +129305,35 @@ var Messaging = function (_Component) {
         { className: 'App' },
         _react2.default.createElement(
           'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat' },
-          _react2.default.createElement(
-            'a',
-            { href: '' },
-            _react2.default.createElement(
-              'div',
-              { className: 'setup-chat' },
-              _react2.default.createElement('span', { className: 'mdi mdi-settings' }),
-              _react2.default.createElement(
-                'small',
-                { className: 'setup-text-chat' },
-                '\xA0Configuraci\xF3n'
-              )
-            )
-          ),
+          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
           _react2.default.createElement(
             'aside',
             { className: 'sidebar left-sidebar' },
-            currentRoom ? _react2.default.createElement(_roomusers2.default, {
-              currentUser: currentUser,
-              sendDM: this.sendDM,
-              roomUsers: roomUsers
+            currentUser ? _react2.default.createElement(
+              'div',
+              { className: 'user-profile' },
+              _react2.default.createElement(
+                'span',
+                { className: 'username' },
+                currentUser.name
+              ),
+              _react2.default.createElement(
+                'span',
+                { className: 'user-id' },
+                '@' + currentUser.id
+              )
+            ) : null,
+            currentRoom ? _react2.default.createElement(_roomlist2.default, {
+              rooms: rooms,
+              currentRoom: currentRoom,
+              connectToRoom: this.connectToRoom,
+              currentUser: currentUser
             }) : null
           )
         ),
         _react2.default.createElement(
           'div',
-          { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns no-padding content-chat' },
+          { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns' },
           _react2.default.createElement(
             'section',
             { className: 'chat-screen' },
@@ -129370,48 +129343,38 @@ var Messaging = function (_Component) {
               currentRoom ? _react2.default.createElement(
                 'h3',
                 null,
-                roomName,
-                ' \xA0 '
+                roomName
               ) : null
             ),
-            currentUser ? _react2.default.createElement(_chatsession2.default, { messages: messages, currentUser: currentUser.id }) : null,
+            _react2.default.createElement(_chatsession2.default, { messages: messages }),
             _react2.default.createElement(
               'footer',
               { className: 'chat-footer' },
               _react2.default.createElement(
                 'form',
                 { onSubmit: this.sendMessage, className: 'message-form' },
-                _react2.default.createElement(
-                  'div',
-                  null,
-                  _react2.default.createElement('input', { type: 'text',
-                    placeholder: 'Escribe un mensaje...',
-                    value: newMessage,
-                    name: 'newMessage',
-                    className: 'message-input',
-                    onChange: this.handleInput
-                  }),
-                  _react2.default.createElement(
-                    'button',
-                    { type: 'submit' },
-                    _react2.default.createElement('span', { className: 'mdi mdi-send sky-blue' })
-                  )
-                )
+                _react2.default.createElement('input', {
+                  type: 'text',
+                  value: newMessage,
+                  name: 'newMessage',
+                  className: 'message-input',
+                  placeholder: 'Type your message and hit ENTER to send',
+                  onChange: this.handleInput
+                })
               )
             )
           )
         ),
         _react2.default.createElement(
           'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns sidebar-2-chat' },
+          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
           _react2.default.createElement(
             'aside',
             { className: 'sidebar right-sidebar' },
-            currentRoom ? _react2.default.createElement(_roomlist2.default, {
-              rooms: rooms,
-              currentRoom: currentRoom,
-              connectToRoom: this.connectToRoom,
-              currentUser: currentUser
+            currentRoom ? _react2.default.createElement(_roomusers2.default, {
+              currentUser: currentUser,
+              sendDM: this.sendDM,
+              roomUsers: roomUsers
             }) : null
           )
         )
@@ -129486,6 +129449,7 @@ var RoomList = function RoomList(props) {
       )
     );
   });
+
   return _react2.default.createElement(
     'div',
     { className: 'rooms' },
@@ -129546,13 +129510,17 @@ var RoomUsers = function RoomUsers(props) {
       ),
       currentUser.id !== user.id ?
       // add onClick to button
-      _react2.default.createElement('button', {
-        onClick: function onClick() {
-          return sendDM(user.id);
+      _react2.default.createElement(
+        'button',
+        {
+          onClick: function onClick() {
+            return sendDM(user.id);
+          },
+          title: 'Send ' + user.name + ' a direct message',
+          className: 'send-dm'
         },
-        title: 'Send ' + user.name + ' a direct message',
-        className: 'send-dm'
-      }) : null
+        '+'
+      ) : null
     );
   });
 
@@ -145754,7 +145722,7 @@ var Chat = function Chat() {
     { id: 'chat-browse-wrap' },
     _react2.default.createElement(
       'div',
-      { className: 'row panel radius no-padding', id: 'container-chat' },
+      { className: 'row' },
       _react2.default.createElement(
         _reactNoSsr2.default,
         null,

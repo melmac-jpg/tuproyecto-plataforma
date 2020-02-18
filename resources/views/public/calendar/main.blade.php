@@ -217,7 +217,13 @@
 								<span class="date">
 									<%- window.moment(fecha_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
 										<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
-										 	- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
+										 	- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %> 
+											 <span class="vertical-separator show-for-tablet-up">·</span>
+											<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
+											 <span class="time"> 
+											 	<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
+												<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>  
+											</span>
 									<% } %>
 								</span>
 							</div>

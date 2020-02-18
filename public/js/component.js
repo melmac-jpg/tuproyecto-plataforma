@@ -63935,80 +63935,79 @@ $$1.summernote = $$1.extend($$1.summernote, {
 
 },{}],213:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": false,
-	"port": 3001,
-	"host": "http://localhost",
-	"db": {
-		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
-	},
-	"redis": {
-		"port": 6379,
-		"host": "localhost"
-	},
-	"session": {
-		"secret": "TuProyecto",
-		"key": "tp"
-	},
-	"cookie": {
-		"secret": "TuProyecto"
-	},
-	"secure": false,
-	"loginsecure": false,
-	"sentry": "dsn",
-	"assetsPath": "/resources/assets",
-	"publicPath": "/public",
-	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public",
-	"certs": [
-		{
-			"domain": "redcoomeva.com",
-			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-		},
-		{
-			"domain": "aldeainnpulsa.com",
-			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-		},
-		{
-			"domain": "disenaelcambio.fundacionterpel.org",
-			"key": "/usr/local/apache/ssl/terpel/terpel.key",
-			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-		},
-		{
-			"domain": "coposoftware.com",
-			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-		},
-		{
-			"domain": "dinamiza.cali.gov.co",
-			"key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
-			"cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
-			"ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
-		},
-		{
-			"domain": "emprendimiento.compensar.com",
-			"key": "/usr/local/apache/ssl/compensar/compensar.key",
-			"cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
-			"ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
-		},
-		{
-			"domain": "cenisoft.org",
-			"key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
-			"cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
-			"ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
-		}
-	]
+    "NODE_ENV": "production",
+    "TEST": false,
+    "port": 7443,
+    "host": "https://coposoftware.com",
+    "db": {
+        "name": "tuproyecto",
+        "host": "172.31.44.90",
+        "username": "tuproyecto",
+        "password": "mongoTupr0y3ct0"
+    },
+    "redis": {
+        "port": 6379,
+        "host": "172.31.44.90"
+    },
+    "session": {
+        "secret": "TuProyecto",
+        "key": "tp"
+    },
+    "cookie": {
+        "secret": "TuProyecto"
+    },
+    "secure": false,
+    "loginsecure": false,
+    "sentry": "dsn",
+    "assetsPath": "/resources/assets",
+    "publicPath": "/public",
+    "relativePath": "../",
+    "BASE_PATHNAME": "/plataforma/public",
+    "certs": [
+        {
+            "domain": "redcoomeva.com",
+            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+        },
+        {
+            "domain": "aldeainnpulsa.com",
+            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+        },
+        {
+            "domain": "disenaelcambio.fundacionterpel.org",
+            "key": "/usr/local/apache/ssl/terpel/terpel.key",
+            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+        },
+        {
+            "domain": "coposoftware.com",
+            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+        },
+        {
+            "domain": "dinamiza.cali.gov.co",
+            "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
+            "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
+            "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
+        },
+        {
+            "domain": "emprendimiento.compensar.com",
+            "key": "/usr/local/apache/ssl/compensar/compensar.key",
+            "cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
+            "ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
+        },
+        {
+            "domain": "cenisoft.org",
+            "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
+            "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
+            "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
+        }
+    ]
 }
-
 },{}],214:[function(require,module,exports){
 (function (process){
 'use strict';
