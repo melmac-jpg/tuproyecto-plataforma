@@ -7,25 +7,20 @@
     .sidebar-chat {
       height: 80vh;
       overflow: auto;
-
       .setup-chat {
         padding: 0.8rem;
         border-bottom: 1px solid #d7d7d7;
-
         .setup-text-chat {
           font-size: 0.9rem;
           color: #777;
-
           &:hover {
             text-decoration: none;
           }
         }
       }
-
       .room-users {
         ul {
           margin: 0;
-
           li.room-member {
             padding: 10px 15px;
             listStyle: none;
@@ -33,7 +28,6 @@
         }
       }
     }
-
     .content-chat {
       border-left: 1px solid #d7d7d7;
       .chat-screen{
@@ -42,7 +36,6 @@
           padding: 1.5rem;
           border-bottom: 1px solid #c7c7c7;
         }
-
         .chat-footer {
           position: absolute;
           width: -webkit-fill-available;
@@ -57,13 +50,11 @@
               padding: 0.2rem 0.8rem;
               width: -webkit-fill-available;
             }
-
             button {
               background: none;
               border: none;
               padding: 0;
               margin: 0;
-
               span {
                 position: absolute;
                 bottom: 15px;
@@ -72,12 +63,22 @@
             }
           }
         }
-
         .chat-messages {
           margin: 0;
           padding: 1.3rem;
           overflow: auto;
-
+          @media #{$tablet-only}, #{$medium-only} {
+            margin-top: 0;
+          }
+          @media #{$tablet-only}, #{$medium-only} {
+            margin-top: 0;
+          }
+          @media #{$tablet-only}, #{$medium-only} {
+            margin-top: 0;
+          }
+          @media #{$tablet-only}, #{$medium-only} {
+            margin-top: 0;
+          }
           li.message-own {
             list-style: none;
             width: 60%;
@@ -85,7 +86,6 @@
             background-color: #9B9B9B;
             color: #f1ecec;
           }
-
           li.message-other {
             list-style: none;
             width: 60%;
@@ -93,15 +93,12 @@
         }
       }
     }
-
     .sidebar-2-chat {
       border-left: 1px solid #d7d7d7;
       height: 80vh;
       overflow: auto;
-
       ul.chat-rooms {
         margin: 0;
-
         li {
           padding: 10px 15px;
           list-style: none;
