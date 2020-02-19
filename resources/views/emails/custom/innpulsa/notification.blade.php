@@ -2,6 +2,6 @@
 
 @section('content')
 	<p align="justify">
-		<span>{!! Lang::get('innpulsa.mail.body') !!}</span>
+		<span>{!! transtp('mail.body', ['nombre_convocatoria' => $_nombre_convocatoria]) !!}</span>
 	</p>
 @stop

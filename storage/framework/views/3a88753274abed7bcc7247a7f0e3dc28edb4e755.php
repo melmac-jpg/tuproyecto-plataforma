@@ -1,6 +1,6 @@
 <?php $__env->startSection('content'); ?>
 	<p align="justify">
-		<span><?php echo Lang::get('innpulsa.mail.body'); ?></span>
+		<span><?php echo transtp('mail.body', ['nombre_convocatoria' => $_nombre_convocatoria]); ?></span>
 	</p>
 <?php $__env->stopSection(); ?>
 
