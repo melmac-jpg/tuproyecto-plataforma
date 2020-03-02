@@ -70,6 +70,7 @@ class Innpulsa
 			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
+			$data['_nombre_convocatoria'] = $parameters['nombre_convocatoria'];
 
 			SendEmail::notification($data);
 
