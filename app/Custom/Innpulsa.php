@@ -1760,7 +1760,7 @@ class Innpulsa
 		$query = GrupoItemEval::query();
 		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado', 'sigla_grupo_item_eval');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
-		$query->where('codigo_evaluacion_emprendimiento', self::$evaluation_challenge_2);
+		$query->where('item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', self::$evaluation_challenge_2);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
 		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
@@ -1788,7 +1788,7 @@ class Innpulsa
 		$query = GrupoItemEval::query();
 		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval', 'nombre_grupo_item_eval', 'promedio_conmutado');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
-		$query->where('codigo_evaluacion_emprendimiento', self::$evaluation_challenge_2);
+		$query->where('item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', self::$evaluation_challenge_2);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
 		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
