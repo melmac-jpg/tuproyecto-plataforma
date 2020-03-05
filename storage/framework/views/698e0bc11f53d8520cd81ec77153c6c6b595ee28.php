@@ -222,7 +222,7 @@
 				<div class="mobile-12 tablet-12 large-6 columns small-only-text-center mobile-only-text-center" style="padding: 0rem 1rem;">
 					<div class="flex-video widescreen vimeo dfc-successful-projects-video">
 						<img src="" alt="">
-						<iframe width="560" height="315" src="https://www.youtube.com/embed/S7G22TOdcxg"  allow="accelerometer; autoplay; encrypted-media" allowfullscreen></iframe>
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/S7G22TOdcxg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
 					<h4 class="white-text dfc-successful-projects-text-title">Energía solar eólica como fuentes renovables alternativas</h4>
 					<p class="darkgrey-text paragraph-video">Institucion Educativa la Herradura. <br>
