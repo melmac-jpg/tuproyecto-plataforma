@@ -12,7 +12,7 @@ class Terpel
 {
 	public static $register = 31;
 
-	public static $challenge = 99;
+	public static $challenge = 120;
 
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
@@ -60,7 +60,7 @@ class Terpel
 			$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
-			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 236);
+			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 313);
 			$thematics = $query->get();
 
 			$ctrThematics = 0;
@@ -94,7 +94,7 @@ class Terpel
 			$query_spheres->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query_spheres->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query_spheres->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
-			$query_spheres->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 240);
+			$query_spheres->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 318);
 			$spheres = $query_spheres->get();
 
 			$ctrSpheres = 0;
@@ -121,12 +121,12 @@ class Terpel
 		$query = RespuestaEncuesta::query();
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [3269, 3310,3311,3312,3314,3318, 3361]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4005,4050,4051,4052,4054,4058,4094]);
 		$query->orderBy('respuesta_encuesta.codigo_respuesta_encuesta', 'asc');
 		$answers = $query->get();
 
 		// Institucion
-		$institution = $answers->where('codigo_pregunta_encuesta', 3269)->first();
+		$institution = $answers->where('codigo_pregunta_encuesta', 4005)->first();
 		if(!is_null($institution) && $institution instanceof RespuestaEncuesta) {
 			$user->cargo_entidad = $institution->texto_respuesta_encuesta;
 		}
