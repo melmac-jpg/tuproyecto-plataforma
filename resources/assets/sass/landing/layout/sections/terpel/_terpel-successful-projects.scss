@@ -10,7 +10,7 @@
 
 		&:before {
 			content: '';
-			background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/designforchange-successfulprojects-arrowup.png') repeat-x;
+			background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/designforchange-successfulprojects-arrowup.png') repeat-x;
 			position: absolute;
 			bottom: 100%;
 			left: 0;
@@ -19,11 +19,21 @@
 		}
 
 		&.section-land {
+      #galery-video{
+        @media #{$medium-up} {
+          border-left: 10px solid white;
+          float:right;
+        }
+
+        @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+          float:none;
+          border-left: none;
+        }
+      }
 			.title-section-land {
 				color: $terpel-dark-green-color;
 
 				@media #{$medium-up} {
-					background: transparent url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/terpel-designforchange-inspiration-cloudtitle.png') center no-repeat;
 					display: inline-block;
 					width: 342px;
 					height: 148px;
@@ -47,7 +57,12 @@
 					padding: rem-calc(0 0 10 0);
 			}
 		}
-
+    .subtitle-inspirate{
+      color: $terpel-dark-green-color;
+      font-family: 'ACMESecretAgentBB';
+      font-weight: 300;
+      font-size: 1.5rem;
+    }
 		.flex-video {
 			overflow: visible;
 
@@ -63,12 +78,12 @@
 				iframe {
 					@media #{$medium-up} {
 						@include border-radius(20px);
-						border: 15px solid $white;
+						border: 8px solid $white;
 					}
 
 					@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 						@include border-radius(10px);
-						border: 8px solid $white;
+						border: 4px solid $white;
 					}
 				}
 			}
@@ -77,14 +92,14 @@
 		.dfc-successful-projects-text-title {
 			font-family: 'ACMESecretAgentBB';
 			font-weight: 300;
+      text-shadow: 2px 2px black;
 
 			@media #{$medium-up} {
-				font-size: rem-calc(52);
+				font-size: rem-calc(32);
 			}
 
 			@media #{$tablet-only} {
-				font-size: rem-calc(40);
-				margin-bottom: 20px;
+				font-size: rem-calc(30);
 				line-height: 32px;
 			}
 
@@ -97,6 +112,32 @@
 				color: $charcoal;
 			}
 		}
+    .dfc-successful-projects-text-title-mini {
+      font-family: 'ACMESecretAgentBB';
+      font-weight: 300;
+      text-shadow: 2px 2px black;
+
+      @media #{$medium-up} {
+        font-size: rem-calc(24);
+      }
+
+      @media #{$tablet-only} {
+        font-size: rem-calc(25);
+        line-height: 32px;
+      }
+
+      @media #{$mobile-only}, #{$small-only} {
+        font-size: rem-calc(25);
+        line-height: 27px;
+      }
+
+      > span {
+        color: $charcoal;
+      }
+    }
+    .paragraph-video{
+      font-family: 'MuseoSans-300';
+    }
 
 		.dfc-successful-projects-text-subtitle {
 			font-family: 'ACMESecretAgentBB';

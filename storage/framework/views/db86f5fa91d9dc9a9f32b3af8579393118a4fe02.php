@@ -49,11 +49,9 @@
 								</ul>
 							</li>
 						<?php endif; ?>
-
 						<?php if(Auth::check()): ?>
 							
 							<?php echo $__env->make('layout.notifydrops', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 					    			<img src="<?php echo e(Auth::user()->imagen_usuario); ?>" alt="<?php echo e(Auth::user()->nombre_usuario); ?>" onerror="imageDefault(this, '<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -100,7 +98,6 @@
                                             </a>
                                         </li>
                                     <?php endif; ?>
-
 									<li class=""><hr class="no-margin"></li>
 									<li>
 										<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
@@ -113,13 +110,11 @@
 								</ul>
 					    	</li>
 				    	<?php endif; ?>
-
 						<li>
 				    		<a href="<?php echo e(App\RegistroSesion::getHelpDesk()); ?>" target="_blank" title="Ayuda rápida" class="has-icon-notify">
 								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 							</a>
 				    	</li>
-
 				    	<li>
 				    		<a href="#" class="menu-icon-custom" >
 				    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
@@ -134,7 +129,6 @@
 		</div>
 	</section>
 </nav>
-
 <!-- Mobile offCanvas -->
 <nav id="nav-header-side" class="tab-bar hide-for-tablet-up">
 	
@@ -164,7 +158,6 @@
 					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
 		    			<img src="<?php echo e(Auth::user()->imagen_usuario); ?>" alt="<?php echo e(Auth::user()->nombre_usuario); ?>" onerror="imageDefault(this, '<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</a>
-
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 						<li>
 							<a href="<?php echo e(url(Auth::user()->getProfileUrl())); ?>">
@@ -194,7 +187,6 @@
                                 </a>
                             </li>
                         <?php endif; ?>
-
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
@@ -221,6 +213,7 @@
 		<?php endif; ?>
 	</div>
 </nav>
+
 <aside id="bottom-offcanvas-menu" class="bottom-off-canvas-menu scroll-general-v">
 	<ul class="off-canvas-list">
 		<?php $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); ?>
@@ -241,13 +234,11 @@
 				<li><a href="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion); ?>" target="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''); ?>" data-section="<?php echo e($son->seccion_menu_institucion); ?>" class="<?php echo e($son->clase_item_menu ? $son->clase_item_menu : ''); ?>"><?php echo e($son->nombre_item_menu); ?></a></li>
 			<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-
 		<?php if(Auth::guest()): ?>
 			<li><?php echo link_to_route('login', Lang::get('app.login')); ?></li>
 		<?php endif; ?>
 	</ul>
 </aside>
-
 
 <nav id="nav-bottom-bar" class="tab-bar bottom-bar hide-for-tablet-up fixed">
 	<div class="left tab-bar-section">
@@ -271,7 +262,7 @@
 	</div>
 	
 	<div class="right-small md-hamburger">
-		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" >
+		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" data-btnbutton="button" >
 			<span class="md-hamburger__layer"></span>
 		</a>
 	</div>

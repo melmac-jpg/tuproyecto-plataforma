@@ -1,7 +1,6 @@
 %terpel-slider {
 	#terpel-slider {
 		height: 650px;
-
 		.slider-img {
 			height: 100%;
 	    min-height: 650px;
@@ -33,7 +32,7 @@
 			&.img-1920x650-large {
 				display: none;
 				min-width: 1920px;
-				
+
 				@media #{$large-up} {
 					display: inline-block;
 				}
@@ -122,7 +121,7 @@
 						font-size: rem-calc(32);
 						margin-bottom: rem-calc(10);
 
-						@media #{$xlarge-up} {	
+						@media #{$xlarge-up} {
 						  padding-left: 120px;
 
 						  &:before {

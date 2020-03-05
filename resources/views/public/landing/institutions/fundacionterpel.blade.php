@@ -14,11 +14,16 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/desktop.png" alt="">
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/tablet.jpg" alt="">
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/mobile.png" alt="">
+				</div>
+				<div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-7-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-7-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-7-480x650.jpg" alt="">
 				</div>
-				<!-- <div class="wrap-img-slider">
+				 <div class="wrap-img-slider">
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
@@ -43,7 +48,7 @@
 					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
-				</div> -->
+				</div>
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}
@@ -80,7 +85,7 @@
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-program-head-box text-center">
 						<h1 class="title-section-land">RETO DISEÑA EL CAMBIO 2019</h1>
-						<p class="designforchange-program-dates">Fecha de inicio: <span>4 de febrero</span> - Fecha de cierre: <span>9 de agosto</span></p>
+						<p class="designforchange-program-dates">Fecha de inicio: <span>06 de marzo</span> - Fecha de cierre: <span>18 de septiembre</span></p>
 						<p class="designforchange-program-text">Invitamos a estudiantes y profesores a compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad. <span>Participa siguiendo estos 3 pasos:</span></p>
 					</div>
 				</div>
@@ -216,48 +221,57 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="mobile-12 tablet-6 tablet-push-6 columns small-only-text-center mobile-only-text-center">
-					<h4 class="white-text dfc-successful-projects-text-title">Si yo puedo, <span>TÚ PUEDES.</span></h4>
-					<p class="white-text dfc-successful-projects-text-subtitle">Sé el héroe de tu comunidad y cambiemos juntos la historia de Colombia.</p>
-				</div>
-				<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
+				<div class="mobile-12 tablet-12 large-6 columns small-only-text-center mobile-only-text-center" style="padding: 0rem 1rem;">
 					<div class="flex-video widescreen vimeo dfc-successful-projects-video">
+						<img src="" alt="">
 						<iframe width="560" height="315" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
+					<h4 class="white-text dfc-successful-projects-text-title">Energía solar eólica como fuentes renovables alternativas</h4>
+					<p class="darkgrey-text">Institucion Educativa la Herradura. <br>
+																				Almaguer, Cauca.</p>
 				</div>
-			</div>
-			<div class="row">
-				<div class="mobile-6 small-3 columns">
-					<div>
-						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyectos-finalistas-2018">
-							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/922738617.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyectos finalistas 2018</h5>
-						</a>
+				<div id="galery-video" class="mobile-8 mobile-offset-2 tablet-8 tablet-offset-2 large-6 large-offset-0 columns small-only-text-center mobile-only-text-center">
+					<div class="">
+						<h5 class="subtitle-inspirate" style="margin-bottom: 2rem;">proyectos destacados en la convocatoria 2019</h5>
 					</div>
-				</div>
-				<div class="mobile-6 small-3 columns">
-					<div>
-						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/disena-el-cambio-en-otros-paises-2018">
-							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-otros-paises.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Diseña el cambio en otros países</h5>
-						</a>
+					<div class="row">
+						<div class="large-6 columns no-padding">
+							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+							</div>
+						</div>
+						<div class="large-6 columns no-padding">
+							<h4 class="white-text dfc-successful-projects-text-title-mini">Energía solar eólica como fuentes renovables alternativas</h4>
+							<p class="darkgrey-text paragraph-video">Institucion Educativa la Herradura. <br>
+								Almaguer, Cauca.</p>
+						</div>
 					</div>
-				</div>
-				<div class="mobile-6 small-3 columns">
-					<div>
-						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/premiacion-disena-el-cambio-2018">
-							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/1806253725.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación Diseña el Cambio 2018</h5>
-						</a>
+					<div class="row">
+						<div class="large-6 columns  no-padding">
+							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+							</div>
+						</div>
+						<div class="large-6 columns no-padding">
+							<h4 class="white-text dfc-successful-projects-text-title-mini">Energía solar eólica como fuentes renovables alternativas</h4>
+							<p class="darkgrey-text">Institucion Educativa la Herradura. <br>
+								Almaguer, Cauca.</p>
+						</div>
 					</div>
-				</div>
-				<div class="mobile-6 small-3 columns">
-					<div>
-						<a class="dfc-successful-projects-img-box radius" href="https://disenaelcambio.fundacionterpel.org/blog/noticias/proyecto-ganador-2018">
-							<img class="dfc-successful-projects-img" src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/2019/1/87021431.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Proyecto Ganador 2018</h5>
-						</a>
+					<div class="row">
+						<div class="large-6 columns  no-padding">
+							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+							</div>
+						</div>
+						<div class="large-6 columns no-padding">
+							<h4 class="white-text dfc-successful-projects-text-title-mini">Energía solar eólica como fuentes renovables alternativas</h4>
+							<p class="darkgrey-text">Institucion Educativa la Herradura. <br>
+								Almaguer, Cauca.</p>
+						</div>
 					</div>
+
+
 				</div>
 			</div>
 		</section>
@@ -267,7 +281,7 @@
 				<div class="medium-6 columns">
 					<div class="terpel-dfc-faq-box">
 						<h2 class="title-section-land text-left">PREGUNTAS FRECUENTES</h2>
-						<p class="dfc-faq-text title-small">¿Tienes dudas con el reto <span>Diseña el Cambio 2019</span> y el uso de nuestra plataforma?</p>
+						<p class="dfc-faq-text title-small">¿Tienes dudas con el reto <span>Diseña el Cambio 2020</span> y el uso de nuestra plataforma?</p>
 						<p class="dfc-faq-text title-small">Aquí podrás resolver cada una de ellas.</p>
 						<p class="dfc-faq-text title-small">Si tienes una duda o inquietud adicional, escríbenos por el <span><a target="_blank" href="http://ayudadisenaelcambio.coposoftware.com/">botón de ayuda.</a></span></p>
 					</div>
@@ -317,19 +331,19 @@
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-projectsboard">
-								<h6 class="dfc-colombia-stats-number white-text">651</h6>
+								<h6 class="dfc-colombia-stats-number white-text">723</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">PROYECTOS<br> IMPLEMENTADOS</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-teaching">
-								<h6 class="dfc-colombia-stats-number white-text">10.332</h6>
+								<h6 class="dfc-colombia-stats-number white-text">10.547</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">DOCENTES</span>
 							</div>
 						</li>
 						<li>
 							<div class="dfc-colombia-stats-boxes icon-study">
-								<h6 class="dfc-colombia-stats-number white-text">308.572</h6>
+								<h6 class="dfc-colombia-stats-number white-text">334.241</h6>
 								<span class="dfc-colombia-stats-item white-text text-center">ESTUDIANTES</span>
 							</div>
 						</li>

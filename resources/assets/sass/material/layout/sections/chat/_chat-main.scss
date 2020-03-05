@@ -67,17 +67,17 @@
           margin: 0;
           padding: 1.3rem;
           overflow: auto;
-          @media #{$tablet-only}, #{$medium-only} {
-            margin-top: 0;
+          @media #{$small-only}, #{$mobile-only} {
+            height: 64vh;
           }
-          @media #{$tablet-only}, #{$medium-only} {
-            margin-top: 0;
+          @media #{$tablet-only} {
+            height: 67.5vh;
           }
-          @media #{$tablet-only}, #{$medium-only} {
-            margin-top: 0;
+          @media #{$medium-only} {
+            height: 70vh;
           }
-          @media #{$tablet-only}, #{$medium-only} {
-            margin-top: 0;
+          @media #{$xlarge-up} {
+            height: 62.5vh;
           }
           li.message-own {
             list-style: none;

@@ -62568,17 +62568,14 @@ var app = app || {};
 		* configuring show and hide of offCanvas menu
 		*/
 		configOffCanvas: function  () {
-			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', function (event) {
+			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', '[data-pepe]', function (event) {
 
 				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
-
+				console.log($(".bottom-off-canvas-toggle").get());
 				if( $(event.target).data('offcanvas') !== undefined ){
 					$('.left-off-canvas-menu').addClass('show-right-off-canvas');
-					$('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
-
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
-
                     document.body.style.overflow = 'hidden';
 				}
 			});

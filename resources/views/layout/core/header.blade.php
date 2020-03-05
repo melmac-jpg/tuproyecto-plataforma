@@ -46,11 +46,9 @@
 								</ul>
 							</li>
 						@endif
-
 						@if (Auth::check())
 							{{-- Notification dropdowns --}}
 							@include('layout.notifydrops')
-
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 					    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
@@ -97,7 +95,6 @@
                                             </a>
                                         </li>
                                     @endif
-
 									<li class=""><hr class="no-margin"></li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -110,13 +107,11 @@
 								</ul>
 					    	</li>
 				    	@endif
-
 						<li>
 				    		<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
 								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 							</a>
 				    	</li>
-
 				    	<li>
 				    		<a href="#" class="menu-icon-custom" >
 				    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
@@ -131,7 +126,6 @@
 		</div>
 	</section>
 </nav>
-
 <!-- Mobile offCanvas -->
 <nav id="nav-header-side" class="tab-bar hide-for-tablet-up">
 	{{-- Middle Tittle --}}
@@ -160,7 +154,6 @@
 					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
 		    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 					</a>
-
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 						<li>
 							<a href="{{ url(Auth::user()->getProfileUrl()) }}">
@@ -190,7 +183,6 @@
                                 </a>
                             </li>
                         @endif
-
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -217,6 +209,7 @@
 		@endif
 	</div>
 </nav>
+
 <aside id="bottom-offcanvas-menu" class="bottom-off-canvas-menu scroll-general-v">
 	<ul class="off-canvas-list">
 		@php $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); @endphp
@@ -237,13 +230,11 @@
 				<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}" class="{{ $son->clase_item_menu ? $son->clase_item_menu : '' }}">{{ $son->nombre_item_menu }}</a></li>
 			@endforeach
 		@endforeach
-
 		@if (Auth::guest())
 			<li>{!! link_to_route('login', Lang::get('app.login')) !!}</li>
 		@endif
 	</ul>
 </aside>
-
 {{-- bottom bar --}}
 <nav id="nav-bottom-bar" class="tab-bar bottom-bar hide-for-tablet-up fixed">
 	<div class="left tab-bar-section">
@@ -265,7 +256,7 @@
 	</div>
 	{{-- Slider bottom right Menu --}}
 	<div class="right-small md-hamburger">
-		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" >
+		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" data-btnbutton="button" >
 			<span class="md-hamburger__layer"></span>
 		</a>
 	</div>

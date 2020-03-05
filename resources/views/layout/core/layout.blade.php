@@ -48,8 +48,9 @@
 	{{-- Main menu options --}}
 	@include('layout.mainmenu')
 
-	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
+	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas data-pepe>
 		<div id="wrapper-inner-all" class="inner-wrap">
+
 			{{-- Strip for login and register buttons --}}
 			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
 				@include('auth.stripsignup')

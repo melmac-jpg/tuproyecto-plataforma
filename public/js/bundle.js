@@ -128313,79 +128313,80 @@ var FormatOptions = [
 
 },{}],662:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
-    "TEST": false,
-    "port": 7443,
-    "host": "https://coposoftware.com",
-    "db": {
-        "name": "tuproyecto",
-        "host": "172.31.44.90",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
-    },
-    "redis": {
-        "port": 6379,
-        "host": "172.31.44.90"
-    },
-    "session": {
-        "secret": "TuProyecto",
-        "key": "tp"
-    },
-    "cookie": {
-        "secret": "TuProyecto"
-    },
-    "secure": false,
-    "loginsecure": false,
-    "sentry": "dsn",
-    "assetsPath": "/resources/assets",
-    "publicPath": "/public",
-    "relativePath": "../",
-    "BASE_PATHNAME": "/plataforma/public",
-    "certs": [
-        {
-            "domain": "redcoomeva.com",
-            "key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
-            "cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
-            "ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
-        },
-        {
-            "domain": "aldeainnpulsa.com",
-            "key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
-            "cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
-            "ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
-        },
-        {
-            "domain": "disenaelcambio.fundacionterpel.org",
-            "key": "/usr/local/apache/ssl/terpel/terpel.key",
-            "cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
-            "ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
-        },
-        {
-            "domain": "coposoftware.com",
-            "key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
-            "cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
-            "ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
-        },
-        {
-            "domain": "dinamiza.cali.gov.co",
-            "key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
-            "cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
-            "ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
-        },
-        {
-            "domain": "emprendimiento.compensar.com",
-            "key": "/usr/local/apache/ssl/compensar/compensar.key",
-            "cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
-            "ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
-        },
-        {
-            "domain": "cenisoft.org",
-            "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
-            "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
-            "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
-        }
-    ]
+	"NODE_ENV": "development",
+	"TEST": false,
+	"port": 3001,
+	"host": "http://localhost",
+	"db": {
+		"name": "tuproyecto",
+		"host": "localhost",
+		"username": "",
+		"password": ""
+	},
+	"redis": {
+		"port": 6379,
+		"host": "localhost"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../",
+	"BASE_PATHNAME": "/plataforma/public",
+	"certs": [
+		{
+			"domain": "redcoomeva.com",
+			"key": "/usr/local/apache/ssl/redcoomeva/redcoomeva.key",
+			"cert": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt",
+			"ca": "/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.ca-bundle"
+		},
+		{
+			"domain": "aldeainnpulsa.com",
+			"key": "/usr/local/apache/ssl/aldeainnpulsa/aldeainnpulsa.key",
+			"cert": "/usr/local/apache/ssl/aldeainnpulsa/STAR_aldeainnpulsa_com.crt",
+			"ca": "/usr/local/apache/ssl/aldeainnpulsa/intermediate.crt"
+		},
+		{
+			"domain": "disenaelcambio.fundacionterpel.org",
+			"key": "/usr/local/apache/ssl/terpel/terpel.key",
+			"cert": "/usr/local/apache/ssl/terpel/STAR_fundacionterpel_org.crt",
+			"ca": "/usr/local/apache/ssl/terpel/intermediate.crt"
+		},
+		{
+			"domain": "coposoftware.com",
+			"key": "/usr/local/apache/ssl/coposoftware/coposoftware.key",
+			"cert": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt",
+			"ca": "/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.ca-bundle"
+		},
+		{
+			"domain": "dinamiza.cali.gov.co",
+			"key": "/usr/local/apache/ssl/dinamiza/dinamiza.key",
+			"cert": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.crt",
+			"ca": "/usr/local/apache/ssl/dinamiza/STAR_cali_gov_co.ca-bundle"
+		},
+		{
+			"domain": "emprendimiento.compensar.com",
+			"key": "/usr/local/apache/ssl/compensar/compensar.key",
+			"cert": "/usr/local/apache/ssl/compensar/STAR_compensar_com.crt",
+			"ca": "/usr/local/apache/ssl/compensar/STAR_compensar_com.ca-bundle"
+		},
+		{
+			"domain": "cenisoft.org",
+			"key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
+			"cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
+			"ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
+		}
+	]
 }
+
 },{}],663:[function(require,module,exports){
 (function (process){
 'use strict';
@@ -128568,17 +128569,14 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
   * configuring show and hide of offCanvas menu
   */
 		configOffCanvas: function configOffCanvas() {
-			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', function (event) {
+			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', '[data-pepe]', function (event) {
 
 				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
-
+				console.log($(".bottom-off-canvas-toggle").get());
 				if ($(event.target).data('offcanvas') !== undefined) {
 					$('.left-off-canvas-menu').addClass('show-right-off-canvas');
-					$('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
-
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
-
 					document.body.style.overflow = 'hidden';
 				}
 			});
@@ -129156,7 +129154,7 @@ exports.default = AlertBox;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+    value: true
 });
 
 var _react = require('react');
@@ -129172,45 +129170,72 @@ var _dateFns = require('date-fns');
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 var ChatSession = function ChatSession(props) {
-  var messages = props.messages;
+    var messages = props.messages,
+        currentUser = props.currentUser;
 
-
-  return _react2.default.createElement(
-    'ul',
-    { className: 'chat-messages' },
-    messages.map(function (message) {
-      var time = (0, _dateFns.format)(new Date('' + message.updatedAt), 'HH:mm');
-      return _react2.default.createElement(
-        'li',
-        { className: 'message', key: message.id },
-        _react2.default.createElement(
-          'div',
-          null,
-          _react2.default.createElement(
-            'span',
-            { className: 'user-id' },
-            message.senderId,
-            ' '
-          ),
-          _react2.default.createElement(
-            'span',
-            null,
-            message.text
-          )
-        ),
-        _react2.default.createElement(
-          'span',
-          { className: 'message-time' },
-          time
-        )
-      );
-    })
-  );
+    return _react2.default.createElement(
+        'ul',
+        { className: 'chat-messages' },
+        messages.map(function (message) {
+            var time = (0, _dateFns.format)(new Date('' + message.updatedAt), 'HH:mm');
+            if (currentUser === message.senderId) {
+                return _react2.default.createElement(
+                    'li',
+                    { className: 'message panel radius message-own', key: message.id },
+                    _react2.default.createElement(
+                        'div',
+                        null,
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'user-id' },
+                            message.senderId,
+                            ' '
+                        ),
+                        _react2.default.createElement(
+                            'span',
+                            null,
+                            message.text
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'message-time' },
+                        time
+                    )
+                );
+            } else {
+                return _react2.default.createElement(
+                    'li',
+                    { className: 'message panel radius message-other', key: message.id },
+                    _react2.default.createElement(
+                        'div',
+                        null,
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'user-id' },
+                            message.senderId,
+                            ' '
+                        ),
+                        _react2.default.createElement(
+                            'span',
+                            null,
+                            message.text
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'message-time' },
+                        time
+                    )
+                );
+            }
+        })
+    );
 }; // resources/assets/js/components/chat/chatsession.js
 
 
 ChatSession.propTypes = {
-  messages: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
+    messages: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
 };
 
 exports.default = ChatSession;
@@ -129219,7 +129244,7 @@ exports.default = ChatSession;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+    value: true
 });
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
@@ -129254,141 +129279,298 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 
 var Messaging = function (_Component) {
-  _inherits(Messaging, _Component);
+    _inherits(Messaging, _Component);
 
-  function Messaging() {
-    _classCallCheck(this, Messaging);
+    function Messaging() {
+        _classCallCheck(this, Messaging);
 
-    var _this = _possibleConstructorReturn(this, (Messaging.__proto__ || Object.getPrototypeOf(Messaging)).call(this));
+        var _this = _possibleConstructorReturn(this, (Messaging.__proto__ || Object.getPrototypeOf(Messaging)).call(this));
 
-    _this.state = {
-      isLoading: false,
-      currentUser: null,
-      currentRoom: null,
-      rooms: [],
-      roomUsers: [],
-      roomName: null,
-      messages: [],
-      newMessage: ''
-    };
+        _this.state = {
+            isLoading: false,
+            currentUser: null,
+            currentRoom: null,
+            rooms: [],
+            roomUsers: [],
+            roomName: null,
+            messages: [],
+            newMessage: ''
+        };
 
-    // Bind functions
-    _this.handleInput = _chat.handleInput.bind(_this);
-    _this.connectToChatkit = _chat.connectToChatkit.bind(_this);
-    _this.connectToRoom = _chat.connectToRoom.bind(_this);
-    _this.sendMessage = _chat.sendMessage.bind(_this);
-    _this.sendDM = _chat.sendDM.bind(_this);
-    return _this;
-  }
-
-  _createClass(Messaging, [{
-    key: 'componentDidMount',
-    value: function componentDidMount() {
-      // Call connectToChatkit
-      this.connectToChatkit();
+        // Bind functions
+        _this.handleInput = _chat.handleInput.bind(_this);
+        _this.connectToChatkit = _chat.connectToChatkit.bind(_this);
+        _this.connectToRoom = _chat.connectToRoom.bind(_this);
+        _this.sendMessage = _chat.sendMessage.bind(_this);
+        _this.sendDM = _chat.sendDM.bind(_this);
+        return _this;
     }
-  }, {
-    key: 'render',
-    value: function render() {
-      var _state = this.state,
-          rooms = _state.rooms,
-          currentRoom = _state.currentRoom,
-          currentUser = _state.currentUser,
-          messages = _state.messages,
-          newMessage = _state.newMessage,
-          roomUsers = _state.roomUsers,
-          roomName = _state.roomName;
+
+    _createClass(Messaging, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            // Call connectToChatkit
+            this.connectToChatkit();
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _state = this.state,
+                rooms = _state.rooms,
+                currentRoom = _state.currentRoom,
+                currentUser = _state.currentUser,
+                messages = _state.messages,
+                newMessage = _state.newMessage,
+                roomUsers = _state.roomUsers,
+                roomName = _state.roomName;
 
 
-      return _react2.default.createElement(
-        'div',
-        { className: 'App' },
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
-          _react2.default.createElement(
-            'aside',
-            { className: 'sidebar left-sidebar' },
-            currentUser ? _react2.default.createElement(
-              'div',
-              { className: 'user-profile' },
-              _react2.default.createElement(
-                'span',
-                { className: 'username' },
-                currentUser.name
-              ),
-              _react2.default.createElement(
-                'span',
-                { className: 'user-id' },
-                '@' + currentUser.id
-              )
-            ) : null,
-            currentRoom ? _react2.default.createElement(_roomlist2.default, {
-              rooms: rooms,
-              currentRoom: currentRoom,
-              connectToRoom: this.connectToRoom,
-              currentUser: currentUser
-            }) : null
-          )
-        ),
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns' },
-          _react2.default.createElement(
-            'section',
-            { className: 'chat-screen' },
-            _react2.default.createElement(
-              'header',
-              { className: 'chat-header' },
-              currentRoom ? _react2.default.createElement(
-                'h3',
-                null,
-                roomName
-              ) : null
-            ),
-            _react2.default.createElement(_chatsession2.default, { messages: messages }),
-            _react2.default.createElement(
-              'footer',
-              { className: 'chat-footer' },
-              _react2.default.createElement(
-                'form',
-                { onSubmit: this.sendMessage, className: 'message-form' },
-                _react2.default.createElement('input', {
-                  type: 'text',
-                  value: newMessage,
-                  name: 'newMessage',
-                  className: 'message-input',
-                  placeholder: 'Type your message and hit ENTER to send',
-                  onChange: this.handleInput
-                })
-              )
-            )
-          )
-        ),
-        _react2.default.createElement(
-          'div',
-          { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns' },
-          _react2.default.createElement(
-            'aside',
-            { className: 'sidebar right-sidebar' },
-            currentRoom ? _react2.default.createElement(_roomusers2.default, {
-              currentUser: currentUser,
-              sendDM: this.sendDM,
-              roomUsers: roomUsers
-            }) : null
-          )
-        )
-      );
-    }
-  }]);
+            if (screen.width > 640) {
+                return _react2.default.createElement(
+                    'div',
+                    { className: 'App' },
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat' },
+                        _react2.default.createElement(
+                            'a',
+                            { href: '' },
+                            _react2.default.createElement(
+                                'div',
+                                { className: 'setup-chat' },
+                                _react2.default.createElement('span', { className: 'mdi mdi-settings' }),
+                                _react2.default.createElement(
+                                    'small',
+                                    { className: 'setup-text-chat' },
+                                    '\xA0Configuraci\xF3n'
+                                )
+                            )
+                        ),
+                        _react2.default.createElement(
+                            'aside',
+                            { className: 'sidebar left-sidebar' },
+                            currentRoom ? _react2.default.createElement(_roomusers2.default, {
+                                currentUser: currentUser,
+                                sendDM: this.sendDM,
+                                roomUsers: roomUsers
+                            }) : null
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns no-padding content-chat' },
+                        _react2.default.createElement(
+                            'section',
+                            { className: 'chat-screen' },
+                            _react2.default.createElement(
+                                'header',
+                                { className: 'chat-header' },
+                                currentRoom ? _react2.default.createElement(
+                                    'h3',
+                                    null,
+                                    roomName,
+                                    ' \xA0 '
+                                ) : null
+                            ),
+                            currentUser ? _react2.default.createElement(_chatsession2.default, { messages: messages, currentUser: currentUser.id }) : null,
+                            _react2.default.createElement(
+                                'footer',
+                                { className: 'chat-footer' },
+                                _react2.default.createElement(
+                                    'form',
+                                    { onSubmit: this.sendMessage, className: 'message-form' },
+                                    _react2.default.createElement(
+                                        'div',
+                                        null,
+                                        _react2.default.createElement('input', { type: 'text',
+                                            placeholder: 'Escribe un mensaje...',
+                                            value: newMessage,
+                                            name: 'newMessage',
+                                            className: 'message-input',
+                                            onChange: this.handleInput
+                                        }),
+                                        _react2.default.createElement(
+                                            'button',
+                                            { type: 'submit' },
+                                            _react2.default.createElement('span', { className: 'mdi mdi-send sky-blue' })
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns sidebar-2-chat' },
+                        _react2.default.createElement(
+                            'aside',
+                            { className: 'sidebar right-sidebar' },
+                            currentRoom ? _react2.default.createElement(_roomlist2.default, {
+                                rooms: rooms,
+                                currentRoom: currentRoom,
+                                connectToRoom: this.connectToRoom,
+                                currentUser: currentUser
+                            }) : null
+                        )
+                    )
+                );
+            } else {
+                return _react2.default.createElement(
+                    'div',
+                    { className: 'mobile-12 App' },
+                    _react2.default.createElement(
+                        'div',
+                        { className: 'off-canvas-wrap', 'data-offcanvas': true },
+                        _react2.default.createElement(
+                            'div',
+                            { className: 'inner-wrap' },
+                            _react2.default.createElement(
+                                'nav',
+                                { className: 'tab-bar sky-blue-bg' },
+                                _react2.default.createElement(
+                                    'section',
+                                    { className: 'left-small' },
+                                    _react2.default.createElement(
+                                        'a',
+                                        { className: 'left-off-canvas-toggle menu-icon', href: '#' },
+                                        _react2.default.createElement('span', null)
+                                    )
+                                ),
+                                _react2.default.createElement(
+                                    'section',
+                                    { className: 'middle tab-bar-section' },
+                                    _react2.default.createElement(
+                                        'div',
+                                        null,
+                                        _react2.default.createElement(
+                                            'strong',
+                                            null,
+                                            'Patricia Fernandez'
+                                        ),
+                                        _react2.default.createElement('br', null)
+                                    )
+                                ),
+                                _react2.default.createElement(
+                                    'section',
+                                    { className: 'right-small' },
+                                    _react2.default.createElement(
+                                        'a',
+                                        { className: 'right-off-canvas-toggle menu-icon', href: '#' },
+                                        _react2.default.createElement('span', null)
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement(
+                                'aside',
+                                { className: 'left-off-canvas-menu' },
+                                _react2.default.createElement(
+                                    'div',
+                                    { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat' },
+                                    _react2.default.createElement(
+                                        'a',
+                                        { href: '' },
+                                        _react2.default.createElement(
+                                            'div',
+                                            { className: 'setup-chat' },
+                                            _react2.default.createElement('span', { className: 'mdi mdi-settings' }),
+                                            _react2.default.createElement(
+                                                'small',
+                                                { className: 'setup-text-chat' },
+                                                '\xA0Configuraci\xF3n'
+                                            )
+                                        )
+                                    ),
+                                    _react2.default.createElement(
+                                        'aside',
+                                        { className: 'sidebar left-sidebar' },
+                                        currentRoom ? _react2.default.createElement(_roomusers2.default, {
+                                            currentUser: currentUser,
+                                            sendDM: this.sendDM,
+                                            roomUsers: roomUsers
+                                        }) : null
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement(
+                                'aside',
+                                { className: 'right-off-canvas-menu' },
+                                _react2.default.createElement(
+                                    'div',
+                                    { className: 'mobile-12 tablet-3 large-3 xlarge-3 columns sidebar-2-chat' },
+                                    _react2.default.createElement(
+                                        'aside',
+                                        { className: 'sidebar right-sidebar' },
+                                        currentRoom ? _react2.default.createElement(_roomlist2.default, {
+                                            rooms: rooms,
+                                            currentRoom: currentRoom,
+                                            connectToRoom: this.connectToRoom,
+                                            currentUser: currentUser
+                                        }) : null
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement(
+                                'section',
+                                { className: 'main-section' },
+                                _react2.default.createElement(
+                                    'div',
+                                    { className: 'mobile-12 tablet-6 large-6 xlarge-6 columns no-padding content-chat' },
+                                    _react2.default.createElement(
+                                        'section',
+                                        { className: 'chat-screen' },
+                                        _react2.default.createElement(
+                                            'header',
+                                            { className: 'chat-header' },
+                                            currentRoom ? _react2.default.createElement(
+                                                'h3',
+                                                null,
+                                                roomName,
+                                                ' \xA0 '
+                                            ) : null
+                                        ),
+                                        currentUser ? _react2.default.createElement(_chatsession2.default, { messages: messages, currentUser: currentUser.id }) : null,
+                                        _react2.default.createElement(
+                                            'footer',
+                                            { className: 'chat-footer' },
+                                            _react2.default.createElement(
+                                                'form',
+                                                { onSubmit: this.sendMessage, className: 'message-form' },
+                                                _react2.default.createElement(
+                                                    'div',
+                                                    null,
+                                                    _react2.default.createElement('input', { type: 'text',
+                                                        placeholder: 'Escribe un mensaje...',
+                                                        value: newMessage,
+                                                        name: 'newMessage',
+                                                        className: 'message-input',
+                                                        onChange: this.handleInput
+                                                    }),
+                                                    _react2.default.createElement(
+                                                        'button',
+                                                        { type: 'submit' },
+                                                        _react2.default.createElement('span', { className: 'mdi mdi-send sky-blue' })
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement('a', { className: 'exit-off-canvas' })
+                        )
+                    )
+                );
+            }
+        }
+    }]);
 
-  return Messaging;
+    return Messaging;
 }(_react.Component);
 
 var mapStateToProps = function mapStateToProps(state) {
-  return {
-    user: state.session.user
-  };
+    return {
+        user: state.session.user
+    };
 };
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Messaging);
@@ -129449,7 +129631,6 @@ var RoomList = function RoomList(props) {
       )
     );
   });
-
   return _react2.default.createElement(
     'div',
     { className: 'rooms' },
@@ -129510,17 +129691,13 @@ var RoomUsers = function RoomUsers(props) {
       ),
       currentUser.id !== user.id ?
       // add onClick to button
-      _react2.default.createElement(
-        'button',
-        {
-          onClick: function onClick() {
-            return sendDM(user.id);
-          },
-          title: 'Send ' + user.name + ' a direct message',
-          className: 'send-dm'
+      _react2.default.createElement('button', {
+        onClick: function onClick() {
+          return sendDM(user.id);
         },
-        '+'
-      ) : null
+        title: 'Send ' + user.name + ' a direct message',
+        className: 'send-dm'
+      }) : null
     );
   });
 
@@ -145722,7 +145899,7 @@ var Chat = function Chat() {
     { id: 'chat-browse-wrap' },
     _react2.default.createElement(
       'div',
-      { className: 'row' },
+      { className: 'row panel radius no-padding', id: 'container-chat' },
       _react2.default.createElement(
         _reactNoSsr2.default,
         null,
