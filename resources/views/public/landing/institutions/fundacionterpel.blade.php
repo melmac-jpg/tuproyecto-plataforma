@@ -14,7 +14,9 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/desktop.png" alt="">
+					<div class="slider-img img-1920x650-large" id="banner-lanzamiento">
+						<a class="button" href="convocatoria/disena-el-cambio-2020">Regístrate</a>
+					</div>
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/tablet.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/mobile.png" alt="">
 				</div>

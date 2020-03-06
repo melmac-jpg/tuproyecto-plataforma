@@ -12,7 +12,9 @@
 		<section id="terpel-slider">
 			<figure class="slick-slider-terpel">
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/desktop.png" alt="">
+					<div class="slider-img img-1920x650-large" id="banner-lanzamiento">
+						<a class="button" href="convocatoria/disena-el-cambio-2020">Regístrate</a>
+					</div>
 					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/tablet.jpg" alt="">
 					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/mobile.png" alt="">
 				</div>
@@ -222,7 +224,7 @@
 				<div class="mobile-12 tablet-12 large-6 columns small-only-text-center mobile-only-text-center" style="padding: 0rem 1rem;">
 					<div class="flex-video widescreen vimeo dfc-successful-projects-video">
 						<img src="" alt="">
-						<iframe width="560" height="315" src="https://www.youtube.com/watch?v=m332v_IuTP8&feature=youtu.be" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/S7G22TOdcxg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
 					<h4 class="white-text dfc-successful-projects-text-title">Energía solar eólica como fuentes renovables alternativas</h4>
 					<p class="darkgrey-text paragraph-video">Institucion Educativa la Herradura. <br>
@@ -235,7 +237,7 @@
 					<div class="row">
 						<div class="large-6 columns ">
 							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
-								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/m332v_IuTP8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 							</div>
 						</div>
 						<div class="large-6 columns ">
@@ -248,7 +250,7 @@
 					<div class="row">
 						<div class="large-6 columns  ">
 							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
-								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/GH4fDs2F34o" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 							</div>
 						</div>
 						<div class="large-6 columns ">
@@ -261,7 +263,7 @@
 					<div class="row">
 						<div class="large-6 columns  ">
 							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
-								<iframe width="200" height="150" src="https://www.youtube.com/embed/ARuoi4Wde6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+								<iframe width="200" height="150" src="https://www.youtube.com/embed/IPhoVKM2RBo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 							</div>
 						</div>
 						<div class="large-6 columns ">
