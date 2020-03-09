@@ -155,33 +155,48 @@ app || (app = {});
                 var data = {};
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
-                this.model.save(data, {patch: true, wait: true,
-                    success: function (model, resp) {
-                        // response success or error
-                        var text = resp.success ? resp.message : resp.errors,
-                            type = resp.success ? 'success' : 'alert';
 
-                        if( _.isObject(resp.errors) ){
+                console.log(this.model);
 
-                            var listError = '<ul>';
+                this.acceptSendConfirm = new app.ConfirmWindow({
+                    model: _this.model,
+                    parameters: {
+                        template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
+                        titleConfirm: "¿ Esta seguro de finalizar la mentoría ?",
+                        onConfirm: function () {
+                            _this.model.save(data, {patch: true, wait: true,
+                                success: function (model, resp) {
+                                    // response success or error
+                                    var text = resp.success ? resp.message : resp.errors,
+                                        type = resp.success ? 'success' : 'alert';
+            
+                                    if( _.isObject(resp.errors) ){
+            
+                                        var listError = '<ul>';
+            
+                                        $.each(resp.errors, function(field, item) {
+                                            listError += '<li>'+ item[0] +'</li>';
+                                        });
+                                        listError += '</ul>';
+            
+                                        text = listError;
+                                    }
+            
+                                    var config = {
+                                        'text': text,
+                                        'type': type
+                                    };
+                                    _.extend( _this.configAlert, config );
 
-                            $.each(resp.errors, function(field, item) {
-                                listError += '<li>'+ item[0] +'</li>';
+                                    Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });   
+                                }
                             });
-                            listError += '</ul>';
-
-                            text = listError;
                         }
-
-                        var config = {
-                            'text': text,
-                            'type': type
-                        };
-                        _.extend( _this.configAlert, config );
-
                     }
                 });
 
+                this.acceptSendConfirm.render();
         }
    });
 
