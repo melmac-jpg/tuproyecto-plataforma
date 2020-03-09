@@ -303,10 +303,9 @@
 	    </td>
 	    <td>
 	    	<ul class="inline-list-grid">
-	    		<li class="has-image">
 	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
 	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-	    			</a>
+	    				
 	    		</li>
 	    		<li>
 	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"> <span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>: </span><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
@@ -424,6 +423,8 @@
 									</li>
 								</ul>
 							</label>
+							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %> 
+							</span>
 							<p class="block-text-small ellipsis"><%- descripcion_asesoria %></p>
 						</div>
 					</dd>
