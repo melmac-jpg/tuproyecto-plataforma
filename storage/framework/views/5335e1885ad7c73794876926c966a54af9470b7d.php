@@ -123,6 +123,12 @@
 
 	
 	<?php echo $__env->make('core.mentoring.form.templates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+
+	<script type="text/template" id="mentoring-end-confirm-tpl">
+		<?php echo e(transtp('mentoring.confirmation.end')); ?>
+
+	</script>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
