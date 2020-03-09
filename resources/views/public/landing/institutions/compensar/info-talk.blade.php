@@ -1,4 +1,4 @@
-<section id="compensar-info-talk">
+<!-- <section id="compensar-info-talk">
     <div class="row">
         <div class="mobile-12 tablet-8 tablet-centered columns">
             <div class="text-center">
@@ -64,4 +64,4 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
