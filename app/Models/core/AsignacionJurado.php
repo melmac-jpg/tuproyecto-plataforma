@@ -232,7 +232,7 @@ class AsignacionJurado extends Model
 		$query = GrupoItemEval::query();
 		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado', 'sigla_grupo_item_eval');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
-		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
+		$query->where('item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
 		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
@@ -248,7 +248,7 @@ class AsignacionJurado extends Model
 				$query = ResultadoEvaluacionEmprendimiento::query();
 				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('codigo_evaluacion_emprendimiento', 9);
+				$query->where('item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 9);
 				$query->where('registro_fase_usuario.codigo_usuario', $evaluation->seg_codigo_usuario);
 				$query->orderBy('resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', 'desc');
 				$evaluacion_anterior = $query->first();
