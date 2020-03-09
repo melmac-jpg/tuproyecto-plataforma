@@ -309,7 +309,7 @@
 	    			</a>
 	    		</li>
 	    		<li>
-	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
+	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"> <span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>: </span><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
 			        <span class="thin-text text-sm gray-dark-text linear-span">Creado por
 			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>" class="inst-color-secondary"><%= window.Misc.strToNickname(nickname_usuario_emprendedor) %></a>
 			        	<%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %>
