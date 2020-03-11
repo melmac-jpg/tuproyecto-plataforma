@@ -142,8 +142,8 @@
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>Precio</label><br><br>
-													<input id="payment-courses" type="checkbox"><label for="payment-courses">De pago</label><br><br>
-													<input id="free-courses" type="checkbox"><label for="free-courses">Gratis</label>
+													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
+													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
 											</div>
 											{{-- course content main items --}}
