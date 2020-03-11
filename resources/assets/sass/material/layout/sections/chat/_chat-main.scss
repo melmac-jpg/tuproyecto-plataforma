@@ -1,7 +1,8 @@
 %chat-main{
   #container-chat{
     margin-top: 3rem;
-    @media #{$tablet-only}, #{$medium-only} {
+    @media #{$tablet-only}, #{$medium-only}, #{$small-only}, #{$mobile-only}{
+      position:absolute;
       margin-top: 0;
     }
     .sidebar-chat {

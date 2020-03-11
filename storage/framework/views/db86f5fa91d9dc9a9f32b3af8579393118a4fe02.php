@@ -262,7 +262,7 @@
 	</div>
 	
 	<div class="right-small md-hamburger">
-		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" data-btnbutton="button" >
+		<a href="#" id="boton-buttom-menu" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom">
 			<span class="md-hamburger__layer"></span>
 		</a>
 	</div>

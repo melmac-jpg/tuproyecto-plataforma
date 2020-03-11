@@ -52,7 +52,7 @@ class Messaging extends Component {
       if (screen.width > 640) {
         return (
             <div className="App">
-                <div className="mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat">                    
+                <div className="mobile-12 tablet-3 large-3 xlarge-3 columns no-padding sidebar-chat">
                     <a href="">
                         <div className="setup-chat">
                             <span className="mdi mdi-settings"></span>
@@ -128,7 +128,7 @@ class Messaging extends Component {
 
                             <section className="middle tab-bar-section">
                                 <div>
-                                    <strong>Patricia Fernandez</strong><br></br>
+                                    {currentRoom ? <h3>{roomName} &nbsp; </h3> : null}
                                 </div>
                             </section>
 
@@ -162,7 +162,6 @@ class Messaging extends Component {
                                 </aside>
                             </div>
                         </aside>
-
                         <aside className="right-off-canvas-menu">
                             <div className="mobile-12 tablet-3 large-3 xlarge-3 columns sidebar-2-chat">
                                 <aside className="sidebar right-sidebar">
@@ -177,13 +176,9 @@ class Messaging extends Component {
                                 </aside>
                             </div>
                         </aside>
-
                         <section className="main-section">
                             <div className="mobile-12 tablet-6 large-6 xlarge-6 columns no-padding content-chat">
                                 <section className="chat-screen">
-                                    <header className="chat-header">
-                                        {currentRoom ? <h3>{roomName} &nbsp; </h3> : null}
-                                    </header>
                                     {currentUser ? (
                                         <ChatSession messages={messages} currentUser={currentUser.id} />
                                     ) : null }
@@ -207,9 +202,7 @@ class Messaging extends Component {
                                 </section>
                             </div>
                         </section>
-
-                        <a className="exit-off-canvas"></a>
-
+                        <a className="exit-off-canvas" style={{boxShadow: 'none'}}></a>
                     </div>
                 </div>
             </div>
