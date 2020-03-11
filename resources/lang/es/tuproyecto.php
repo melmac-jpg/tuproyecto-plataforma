@@ -342,6 +342,8 @@ return [
             'conferences'=>'Conferencias',
             'certificates'=>'Certificados',
             'mycontent'=>'Mi contenido'
-        ]
+		],
+		'payment' => 'De pago',
+		'free' => 'Gratis'
     ]
 ];

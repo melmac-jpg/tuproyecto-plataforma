@@ -162,7 +162,7 @@ app || (app = {});
                     model: _this.model,
                     parameters: {
                         template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
-                        titleConfirm: "¿ Esta seguro de finalizar la mentoría ?",
+                        titleConfirm: "¿ Está seguro de finalizar la mentoría ?",
                         onConfirm: function () {
                             _this.model.save(data, {patch: true, wait: true,
                                 success: function (model, resp) {

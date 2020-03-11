@@ -43,6 +43,7 @@ return [
 		'mycontent' => 'Mis proyectos',
 		'main' => 'Banco de proyectos',
 		'remove' => 'Eliminar proyecto',
+		'createentity' => 'Crear proyecto',
 
 		'project' => [
 			'stage' => 'Tiempo',
@@ -57,4 +58,10 @@ return [
 			'creator' => 'Docente líder'
 		]
 	],
+
+	// Aprende
+    'learn' => [
+		'payment' => 'Abiertos',
+		'free' => 'Cerrados'
+	]
 ];
