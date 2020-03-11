@@ -62,6 +62,7 @@ return [
 	// Aprende
     'learn' => [
 		'payment' => 'Abiertos',
-		'free' => 'Cerrados'
+		'free' => 'Cerrados',
+		'inscription' => 'Haz click aquí'
 	]
 ];

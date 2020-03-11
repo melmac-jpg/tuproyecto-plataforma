@@ -426,11 +426,11 @@
 							<% }else{ %>
 								<?php if(!in_array(App\Institucion::getInstitution('redcoo'), [App\RegistroSesion::getInstitution()])): ?>
 
-									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 <?php echo e(Auth::check() ? 'register-course' : ''); ?>">Inscribirme a este curso</a>
+									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 <?php echo e(Auth::check() ? 'register-course' : ''); ?>"><?php echo e(transtp('learn.inscription')); ?></a>
 								<br><br>
 								<?php else: ?>
 									<% if(curso_gratis) { %>
-										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course">Inscribirme a este curso</a>
+										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course"><?php echo e(transtp('learn.inscription')); ?></a>
 									<% }else{ %>
 										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium <?php echo e(Auth::check() && Auth::user()->hasRole('asociado') ? 'register-course' : ''); ?>">Inscribirme a este curso</a>
 									<% } %>
