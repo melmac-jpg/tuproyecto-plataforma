@@ -87,7 +87,7 @@ class Terpel
 
 
 		if(isset($request['current_page']) && $request['current_page'] == 5) {
-			// Validar maximo 9 y minimo 1 ambito de cambio
+			// Validar maximo 3 y minimo 1 ambito de cambio
 
 			$query_spheres = OpcionPreguntaEncuesta::query();
 			$query_spheres->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
@@ -105,9 +105,9 @@ class Terpel
 				}
 			}			
 
-			if($ctrSpheres != 9) {
+			if($ctrSpheres != 3) {
 				$response->success = false;
-				$response->data = "Debe seleccionar 3 opciones en cada ámbito.";
+				$response->data = "Debe seleccionar 1 opción en cada ámbito.";
 				return $response;
 			}
 
