@@ -3,7 +3,7 @@
 return [
     'mail.subject' => 'Confirmación Inscripción Primer Reto',
     'mail.program' => 'Confirmación Inscripción en el programa',
-	'mail.body' => 'Bienvenido/a a ALDEA, el programa de iNNpulsa Colombia para emprendedores de Alto Impacto.<br/>Te confirmamos que hemos recibido la inscripción de tu emprendimiento, el cual será evaluado en un plazo aproximado de 30 días. Nos estaremos comunicando contigo para darte a conocer los resultados de la postulación realizada
+	'mail.body' => 'Bienvenido/a a :nombre_convocatoria, el programa de iNNpulsa Colombia para emprendedores de Alto Impacto.<br/>Te confirmamos que hemos recibido la inscripción de tu emprendimiento, el cual será evaluado en un plazo aproximado de 30 días. Nos estaremos comunicando contigo para darte a conocer los resultados de la postulación realizada
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
 
