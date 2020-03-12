@@ -300,13 +300,12 @@
 	    </td>
 	    <td>
 	    	<ul class="inline-list-grid">
-	    		<li class="has-image">
 	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
 	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-	    			</a>
+	    				
 	    		</li>
 	    		<li>
-	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
+	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"> <span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>: </span><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
 			        <span class="thin-text text-sm gray-dark-text linear-span">Creado por
 			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>" class="inst-color-secondary"><%= window.Misc.strToNickname(nickname_usuario_emprendedor) %></a>
 			        	<%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %>
@@ -421,6 +420,8 @@
 									</li>
 								</ul>
 							</label>
+							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %> 
+							</span>
 							<p class="block-text-small ellipsis"><%- descripcion_asesoria %></p>
 						</div>
 					</dd>
@@ -556,7 +557,7 @@
                                             <% } else { %>
                                                  <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
                                                     <li>
-                                                        <a id="opt-close-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="{!! transtp('mentoring.btn-close-mentoring-question') !!}">
+                                                        <a id="opt-close-mentoring-question"  href="" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="{!! transtp('mentoring.btn-close-mentoring-question') !!}">
                                                             <i class="mdi mdi-export icon-btn vtop"></i>
                                                             {!! transtp('mentoring.btn-close-mentoring-question') !!}
                                                         </a>

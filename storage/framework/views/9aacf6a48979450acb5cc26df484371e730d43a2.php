@@ -3,6 +3,7 @@
         <div class="row">
             <div class="small-12 columns">
                 <div class="about-content-box text-center">
+
                     <h2 class="section-title text-center white-text">¿QUÉ ES ALDEA?</h2>
                     <p class="text-center text-about-aldea paragraph-vpadding-bottom"><b>ALDEA</b> es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
                     <h6 class="about-subtitle">Etapas del programa</h6>
@@ -17,7 +18,7 @@
                 <ul class="tabs text-center innpulsa-about-slick-tabs" data-tab>
 
                     <li class="tab-title active" style="width: <?php echo e(100 / 4); ?>%">
-                        <a class="about-tabs" href="#reto-1" aria-controls="reto-1">
+                        <a class="about-tabs" href="#reto-1" aria-controls3="reto-1">
                             Primer reto
                         </a>
                     </li>

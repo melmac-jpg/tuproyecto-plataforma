@@ -32,15 +32,23 @@
     .content-chat {
       border-left: 1px solid #d7d7d7;
       .chat-screen{
+          max-height: 73.8vh;
+          height: auto;
           height: 80vh;
         .chat-header {
+          height: 12%;
           padding: 1.5rem;
           border-bottom: 1px solid #c7c7c7;
+
         }
         .chat-footer {
+          height: 7%;
           position: absolute;
           width: -webkit-fill-available;
           bottom: 0;
+          @media #{$small-only}, #{$mobile-only}{
+            height: 8%;
+          }
           form {
             input {
               position: inherit;
@@ -65,20 +73,13 @@
           }
         }
         .chat-messages {
+          height: 81%;
           margin: 0;
           padding: 1.3rem;
-          overflow: auto;
-          @media #{$small-only}, #{$mobile-only} {
-            height: 64vh;
-          }
-          @media #{$tablet-only} {
-            height: 67.5vh;
-          }
-          @media #{$medium-only} {
-            height: 70vh;
-          }
-          @media #{$xlarge-up} {
-            height: 62.5vh;
+          overflow-y: visible;
+          overflow-x: hidden;
+          @media #{$small-only}, #{$mobile-only}{
+           height: 92%;
           }
           li.message-own {
             list-style: none;

@@ -120,4 +120,9 @@
 
 	{{-- Templates edit forms --}}
 	@include('core.mentoring.form.templates')
+
+
+	<script type="text/template" id="mentoring-end-confirm-tpl">
+		{{ transtp('mentoring.confirmation.end') }}
+	</script>
 @stop

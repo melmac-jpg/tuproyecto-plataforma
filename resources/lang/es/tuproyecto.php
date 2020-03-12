@@ -152,6 +152,9 @@ return [
 			'terms1' => 'Acepto los',
 			'terms2' => 'de <span>mentoría de la plataforma.</span>'
 		],
+		'confirmation' => [
+			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'	
+		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
         'btn-close-mentoring-question'=>'Finalizar Mentoría',
         'closed' => 'Ha finalizado el proceso de acompañamiento',
