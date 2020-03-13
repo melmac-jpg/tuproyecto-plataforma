@@ -8,13 +8,16 @@
             <div class="row">
                 <div class="small-12 columns">
                     <div class="tabs-container">
-                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
+                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
+                            </li>
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
-                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
-                            </li>
+							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+								<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Procesos de mentorias</a>
+							</li>
                         </ul>
                     </div>
                 </div>
@@ -27,7 +30,7 @@
                 <div class="small-12 columns">
                     <dl class="sub-nav">
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Mentoría<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+x                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
@@ -305,7 +308,7 @@
 	    	<ul class="inline-list-grid">
 	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
 	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-	    				
+
 	    		</li>
 	    		<li>
 	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"> <span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>: </span><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
@@ -423,7 +426,7 @@
 									</li>
 								</ul>
 							</label>
-							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %> 
+							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>
 							</span>
 							<p class="block-text-small ellipsis"><%- descripcion_asesoria %></p>
 						</div>
