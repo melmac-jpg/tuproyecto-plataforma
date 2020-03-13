@@ -69,7 +69,7 @@
 				<div class="row">
 					<div class="mobile-12 tablet-6 tablet-push-6 columns small-only-text-center mobile-only-text-center">
 						<p class="title-small about-text">Es el movimiento mundial más grande de estudiantes y  profesores que está transformando el mundo con ideas innovadoras para ayudar a los demás. Surgió en la India en el año <span>2006</span> y hoy está presente en más de <span>65 países</span>.</p>
-						<p class="title-small about-text">Gracias a la Fundación Terpel, niños y jóvenes de instituciones educativas oficiales, convencidos del poder que les otorga las palabras <span>¡YO PUEDO!</span> han hecho el cambio en sus comunidades para mejorar el bienestar y ayudar a que Colombia sea un mejor país para todos.</p>
+						<p class="title-small about-text">Gracias a la Fundación Terpel, niños y jóvenes de Instituciones Educativas oficiales, convencidos del poder que les otorga las palabras <span>¡YO PUEDO!</span> han hecho el cambio en sus comunidades para mejorar el bienestar y ayudar a que Colombia sea un mejor país para todos.</p>
 						<p class="text-sm about-text">Para mayor información descarga la cartilla docente:</p>
 						<a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/plegable+fundacion+terpel2019+final.pdf" target="_blank" class="button small sky-blue radius terpel-download-button"><i class="mdi mdi-download gutter-right v-center"></i>CARTILLA DOCENTE</a>
 					</div>

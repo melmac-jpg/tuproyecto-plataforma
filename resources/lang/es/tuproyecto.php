@@ -341,7 +341,10 @@ return [
             'webinars'=> 'Webinars',
             'conferences'=>'Conferencias',
             'certificates'=>'Certificados',
-            'mycontent'=>'Mi contenido'
-        ]
+			'mycontent'=>'Mi contenido'
+		],
+		'payment' => 'De pago',
+		'free' => 'Gratis',
+		'inscription' => 'Inscribirme a este curso'
     ]
 ];

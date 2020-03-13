@@ -142,8 +142,8 @@
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>Precio</label><br><br>
-													<input id="payment-courses" type="checkbox"><label for="payment-courses">De pago</label><br><br>
-													<input id="free-courses" type="checkbox"><label for="free-courses">Gratis</label>
+													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
+													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
 											</div>
 											{{-- course content main items --}}
@@ -435,11 +435,11 @@
 							<% }else{ %>
 								@if(!in_array(App\Institucion::getInstitution('redcoo'), [App\RegistroSesion::getInstitution()]))
 
-									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 {{ Auth::check() ? 'register-course' : '' }}">Inscribirme a este curso</a>
+									<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius large-12 {{ Auth::check() ? 'register-course' : '' }}">{{ transtp('learn.inscription') }}</a>
 								<br><br>
 								@else
 									<% if(curso_gratis) { %>
-										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course">Inscribirme a este curso</a>
+										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course">{{ transtp('learn.inscription') }}</a>
 									<% }else{ %>
 										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium {{ Auth::check() && Auth::user()->hasRole('asociado') ? 'register-course' : '' }}">Inscribirme a este curso</a>
 									<% } %>
