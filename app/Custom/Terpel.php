@@ -4,9 +4,9 @@ namespace Custom;
 
 use TuProyecto;
 
-use Auth, Log, DB, URL;
+use Auth, Log, DB, URL, SendEmail;
 
-use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
+use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroConvocatoria, App\OrientacionConvocatoria, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
 
 class Terpel
 {
@@ -114,6 +114,64 @@ class Terpel
 			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [3327,3337,3348])->delete();
 		}
 		return $response;
+	}
+
+	/**
+	 * notification
+	 * 
+	 * Send notification email after complete the form to aply to challenge
+	 * @var $job 
+	 * @var string $parameters
+	 */
+	public function notification($job, $parameters)
+	{
+
+        $program_aplication_number = "";
+        $program_aplication_date = "";
+   		try {
+            // Data User
+            $query = Usuario::query();
+            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){
+                $query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+                $query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+                $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+                $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+                $query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }else{
+                $query->select('usuario.nombre_usuario as nombre_usuario', 'usuario.correo_electronico as correo_electronico');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }
+            $user = $query->first();
+
+            $program_register = RegistroConvocatoria::getUsersPrograms($parameters['codigo_convocatoria'], $parameters['codigo_usuario']);
+
+            if($program_register instanceof RegistroConvocatoria){
+                $program_aplication_number = $program_register->numero_registro_convocatoria;
+                $program_aplication_date = $program_register->fecha_registro_convocatoria;
+             	$nombre_aplicante = $program_register->nombre_usuario.' '.$program_register->primer_apellido_persona;
+            }
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('fundacionterpel.mail.program');
+			$data['_template'] = 'emails.custom.fundacionterpel.program.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+            $data['program_name'] = $parameters['nombre_convocatoria'];
+            $data['program_aplication_number'] = $program_aplication_number;
+            $data['program_aplication_date'] = $program_aplication_date;
+			$data['nombre_aplicante'] = $nombre_aplicante;
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Notification general', $e->getMessage()));
+		}
 	}
 
 	public static function challenge(Usuario $user, UsuarioEncuesta $userSurvey)
