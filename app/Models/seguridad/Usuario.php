@@ -419,10 +419,26 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	}
 
    	public static function getUserMail($email)
-   	{
-		return Usuario::whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
+   	{	
+		
+		$institucion = Institucion::find(RegistroSesion::getInstitution());
+		
+		if (!$institucion instanceof Institucion) {
+			abort(404);
+		}
+
+		if ($institucion->vincular_contactos_externos) {
+			return Usuario::whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
 			->whereRaw("trim(lower(correo_electronico)) != ''")
 			->whereNotNull('correo_electronico')->first();
+		} else {
+			return Usuario::join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
+				->whereRaw("trim(lower(correo_electronico)) != ''")
+				->whereNotNull('correo_electronico')
+				->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion)->first();
+		}
+
    	}
 
    	public static function validateUserNickName($nickname)
