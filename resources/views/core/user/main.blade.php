@@ -27,10 +27,16 @@
 									<div class="mobile-12 columns">
 										<div class="profile-info-container mobile-only-text-center small-only-text-center tablet-only-text-center">
 											<div id="user-name-container" class="editable-item">
-												<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
-													<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
-													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-												</h4>
+												@if (App\Institucion::find(App\RegistroSesion::getInstitution())->edicion_nombres)
+													<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+														<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
+														<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+													</h4>
+												@else
+													<h4 class="black-text bold-text">
+														<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
+													</h4>
+												@endif
 											</div>
 
 											<div id="user-location-container" class="editable-item clearfix">
