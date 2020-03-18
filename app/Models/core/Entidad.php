@@ -200,7 +200,7 @@ class Entidad extends BaseModel {
    	{
 		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'entidad.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
+		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.nickname_usuario', 'usuario_institucion.contador_comentario', 'entidad.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','usuario.identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
 			DB::raw("trim(initcap(etapa_proyecto.nombre_etapa_proyecto)) as stage"),
 			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad")
@@ -229,6 +229,8 @@ class Entidad extends BaseModel {
 			->where('pais_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 			->where('pais_institucion.codigo_estado', '=', Estado::getState('active'));
 		});
+
+		$query->leftJoin('seguridad.usuario as entity_user', 'entity_user.codigo_usuario', '=', 'entidad.seg_codigo_usuario');
 
 		switch (Input::get('type')) {
 		    case 'micontenido':
@@ -296,6 +298,10 @@ class Entidad extends BaseModel {
 
 		if(Input::has('name')) {
 			$query->whereRaw("usuario.nombre_usuario ilike '%".Input::get('name')."%' ");
+		}
+
+		if(Input::has('identification')) {
+			$query->whereRaw("entity_user.codigo_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
 		// Get total posts
