@@ -1,11 +1,11 @@
 <?php $__env->startSection('content'); ?>
 
-	<section id="error-404" class="app-errors has-bgimage">
+	<section id="error-500" class="app-errors has-bgimage">
 		<div class="row">
 			<div class="mobile-12 medium-11 medium-centered columns">
 				<div class="panel-content radius text-center">
-					<h4 class="app-errors-title inst-color-secondary">ERROR 404</h4>
-					<p class="app-errors-text">Lo sentimos, el lugar al que intentas acceder no existe.</p>
+					<h4 class="app-errors-title inst-color-secondary">ERROR 500</h4>
+					<p class="app-errors-text">Disculpa, hubo un error inesperado. Puedes hacer <a href="#" class="app-errors-goback">clic aquí para regresar</a> o elegir una de las opciones en el siguiente menú.</p>
 					<i class="mdi mdi-sign-direction sky-blue" id="icon-error"></i>
 					<ul class="wrapper-item-options mobile-block-grid-2 tablet-block-grid-2 medium-block-grid-4 app-errors-menu">
 						<li class="app-errors-boxes">
