@@ -19224,7 +19224,31 @@ app || (app = {});
 			e.preventDefault();
 
 			this.$modalUserVote.foundation('reveal','open');
-		}
+			var elementModal = this.$modalUserVote.find('.content-modal').children('.vote-section').find('.widget-login-recaptcha').length;
+
+			console.log(elementModal);
+
+			// Google recaptcha
+            // if( elementModal.find('#vote-section').children('.widget-login-recaptcha').length ) 
+            // {
+            //     var widgetGRecaptcha = this.$('.widget-login-recaptcha')[0];
+            //     setTimeout(function() {
+            //         grecaptcha.render(widgetGRecaptcha, {
+            //             'sitekey' : $(widgetGRecaptcha).data('key-recaptcha'),
+            //             'size': 'invisible',
+            //             'callback' : this.onLogin
+            //         })
+            //     }.bind(this), 100)
+            // }
+		},
+
+		 /*  
+        * Event onLogin
+        */
+	   onLogin: function(token) { 
+		// Google recaptcha
+		this.$('#form-login-email').submit();
+	}
    });
 
 })(jQuery, this, this.document);
