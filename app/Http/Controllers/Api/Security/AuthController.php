@@ -24,13 +24,14 @@ class AuthController extends Controller
         $password = $request_password['password'];
 
         $correo_electronico = $this->my_decrypt($correo_electronico, $key);
-        $password = $this->my_decrypt($password, $key);        
+        $password = $this->my_decrypt($password, $key); 
         
         // $credentials = $request->only('correo_electronico', 'password');
         $credentials = array(
             "correo_electronico" => $correo_electronico,
             "password" => $password
         );
+
         try {
             if (! $token = JWTAuth::attempt($credentials)) {
                 return response()->json(['error' => 'invalid_credentials'], 400);

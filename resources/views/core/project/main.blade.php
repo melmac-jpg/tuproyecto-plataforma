@@ -525,6 +525,11 @@
 										</div>
 									<% } %>
 									</li>
+									<li>
+										<div class="text-left">
+											<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" type="button">Votar</button>
+										</div>
+									</li>
 									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
