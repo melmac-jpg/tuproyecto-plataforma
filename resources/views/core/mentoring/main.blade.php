@@ -7,15 +7,21 @@
 	<script type="text/template" id="rol-switch-mentoring-tpl">
         <!-- module navigation -->
 		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
-            <div class="row">
+            
+			<div class="row">
                 <div class="small-12 columns">
+				
                     <div class="tabs-container">
-                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+					
+                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Principal</a>
+                            </li>
+							<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
                             <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-cont 	rols="mentoring-questions">Procesos de mentoria</a>
                             </li>
                         </ul>
                     </div>
@@ -65,7 +71,7 @@
 		{{-- main content mentoring --}}
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="container-sections-mentoring" class="panel-content radius">
+				<div id="container-sections-mentoring" class="">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 
 						<div class="row">
@@ -96,7 +102,7 @@
 	{{--  mentor list view --}}
 	<script type="text/template" id="mentor-list-tpl">
 		<div class="row">
-			<div class="small-3 columns">
+			<div class="small-3 columns panel-content radius">
 				<div class="block-filters-choice">
 					{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor'))  !!}
 						<label class="label single text-left">Filtra tu búsqueda</label>
@@ -134,11 +140,161 @@
 				</div>
 			</div>
 
-			<div class="small-9 columns">
-				<div class="content-data-list">
-					<ul id="list-mentoring-mentor" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser">
-						{{-- Render mentors--}}
-					</ul>
+			<div class="small-8 small-offset-1 columns">
+				<div class="row">
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
+						<div class="small-4 columns panel-content radius no-padding">
+							<div class="card-divider">	
+							<div class="row">
+								<div class="small-2 columns">
+										<div style="border-radius:50%;width:20px;background:red;display:inline-block;">&nbsp;</div>
+									</div>
+									<div class="small-10 columns">
+										<strong>Nombre usuario</strong><br>
+										<small>Nombre usuario</small><br>
+										<p>Nombre usuario</p>
+									</div>
+								</div> 
+							</div>
+							<div class="card-section" style="border:1px solid #3a3a3a;">
+								<label>This card makes use of the card-divider element.</label>
+							</div>
+						</div>
 				</div>
 			</div>
 		</div>
