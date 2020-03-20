@@ -525,11 +525,13 @@
 										</div>
 									<% } %>
 									</li>
-									<li>
-										<div class="text-left">
-											<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" type="button">Votar</button>
-										</div>
-									</li>
+									<?php if(App\RegistroSesion::getVotation()): ?>	
+										<li>
+											<div class="text-left">
+												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar</button>
+											</div>
+										</li>
+									<?php endif; ?>
 									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											
