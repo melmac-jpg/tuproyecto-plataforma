@@ -25632,7 +25632,6 @@ app || (app = {});
         * reference to instance views
         */
 		referenceToViews: function () {
-
 			// terms apply program view
 			this.applyTermsView = new app.ApplyTermsProgramView({
 				el: this.$('#apply-terms-program'),
@@ -58183,8 +58182,16 @@ app || (app = {});
             var _this = this;
             data = window.Misc.formToJson(event.target);
             data.entity = this.parameters.entity;
+
+            window.Misc.setSpinner( this.$el );
             
             $.post(document.url + Route.route('api.voto.store'), data, function(resp) {
+                
+                window.Misc.removeSpinner({
+                    'wrap': _this.$el,
+                    'direct': true
+                });
+
                 if (resp.success !== undefined) {
                     if (resp.success) {
                         if (resp.vote) {

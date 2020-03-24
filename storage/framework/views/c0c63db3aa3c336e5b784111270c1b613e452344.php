@@ -35,9 +35,9 @@
                     <div class="row">
 						<div class="small-12 columns input-field">
 							<i class="mdi mdi-phone prefix"></i>
-							<?php echo Form::number('phone', Input::old('phone'),[
+							<?php echo Form::text('phone', Input::old('phone'),[
                                 'id' => 'phone_user_vote',
-								'class' => 'validate',
+								'class' => 'validate phone-mask-co',
 								'required' => 'required'
 							]); ?>
 
