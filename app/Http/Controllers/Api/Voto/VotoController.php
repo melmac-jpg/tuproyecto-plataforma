@@ -71,17 +71,17 @@ class VotoController extends Controller
 
         try {
             if (! $token = JWTAuth::attempt($credentials)) {
-                return response()->json(['error' => 'invalid_credentials'], 400);
+                return response()->json(['success' => false, 'message' => 'invalid_credentials', 'error' => trans('app.exception')], 400);
             }
         } catch (JWTException $e) {
-            return response()->json(['error' => 'could_not_create_token'], 500);
+            return response()->json(['success' => false, 'message' => 'could_not_create_token', 'error' => trans('app.exception')], 500);
         }
 
         // Verify if user vote
 
         $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail);
         if ($user_vote == 1) {
-            return  response()->json(['error' => 'Usuario ya voto']);
+            return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
         $vote = new Voto();
@@ -106,13 +106,13 @@ class VotoController extends Controller
                         "PhoneNumber" => "+57 {$user_phone}"
                     ];
                     $sns->publish($args);
-
-                    dd('Bien');
                 }
             }
         } else {
-            return  response()->json(['error' => 'Error durante la insercion']); 
+            return  response()->json(['success' => false, 'error' => trans('app.exception')]); 
         }
+
+        return response()->json(['success' => true, 'message' => 'Voto registrado correctamente', 'vote' => $vote->codigo_voto]);
     }
 
     /**
@@ -158,6 +158,31 @@ class VotoController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function verifycode(Request $request) {
+        $code_vote = $request->has('vote') ? $request->vote : null;
+        $code = $request->has('code_verification') ? $request->code_verification : null;
+        
+        if (!is_numeric($code) || !is_numeric($code_vote)) {
+            abort(404);
+        }
+
+        // Get vote for number of code
+
+        $vote = Voto::verifyCode($code_vote);
+        if (!$vote instanceof Voto) {
+            return response()->json(['success' => false, 'message' => 'No existe el voto o no esta pendiente']);
+        }
+
+        if ($code == $vote->numero_voto) {
+            $vote->codigo_estado = Estado::getState('active');
+            $vote->save();
+
+            return response()->json(['success' => true, 'message' => 'Tu voto fue registrado correctamente']);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Los codigos no coinciden']);
+        }        
     }
 
     public function my_encrypt($data, $key) {

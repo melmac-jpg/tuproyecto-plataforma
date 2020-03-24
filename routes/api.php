@@ -25,6 +25,10 @@ Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function() {
 	Route::resource('informe', 'Convocatoria\InformeController', ['only' => ['show']]);
 });
 
+Route::group(['prefix' => 'voto', 'as' => 'voto.'], function() {
+	Route::post('verifycode', ['as' => 'verifycode', 'uses' => 'Voto\VotoController@verifycode']);
+});
+
 Route::resource('comunidad', 'ComunidadController', ['only' => ['index']]);
 Route::resource('curso', 'CursoController', ['only' => ['index']]);
 Route::resource('blog', 'BlogController', ['only' => ['index']]);

@@ -73,7 +73,8 @@ app || (app = {});
             'step/perfil': 'getStepProfile',
             'step/entidad': 'getStepEntity',
             'step/canales': 'getStepChannels',
-            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
+            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware',
+            'voto/verify/:vote': 'verifyVote',
         },
 
         /**
@@ -1610,6 +1611,16 @@ app || (app = {});
                 });
                 this.confirmCommitment.render();
             });
+        },
+
+        verifyVote: function(vote) {
+            var view = new app.VoteVerifyView({
+                parameters: {
+                    vote: vote
+                }
+            });
+
+            view.render();
         }
 
     }) );

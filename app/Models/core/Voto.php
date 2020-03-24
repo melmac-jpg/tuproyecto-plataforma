@@ -44,4 +44,12 @@ class Voto extends BaseModel
         }
         
     }
+
+    public static function verifyCode($vote) {
+        $query = Voto::query();
+        $query->where('codigo_voto', '=', $vote);
+        $query->where('codigo_estado', '=', Estado::getState('pending'));
+
+        return $query->first();
+    }
 }

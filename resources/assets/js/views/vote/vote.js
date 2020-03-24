@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '.content-form-login',
         events: {
-            'submit #form-user-vote': 'onSendUserVote'
+            'submit #form-user-vote': 'onSendUserVote',
         },
         parameters: {
 
@@ -41,6 +41,13 @@ app || (app = {});
 
                 return _this;
             });
+
+            this.configAlert = {
+				'wrapper': '#main-wrap',
+				'closeTime': 6000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
             // Init Attribute
             this.$modalUserVote = $('#modal-user-vote');
@@ -74,11 +81,26 @@ app || (app = {});
 
         onSendUserVote: function(e) {
             e.preventDefault();
+            var _this = this;
             data = window.Misc.formToJson(event.target);
             data.entity = this.parameters.entity;
             
-            $.post(document.url + Route.route('api.voto.store'), data, function() {
-                console.log('Enviado');
+            $.post(document.url + Route.route('api.voto.store'), data, function(resp) {
+                if (resp.success !== undefined) {
+                    if (resp.success) {
+                        if (resp.vote) {
+                            window.Misc.redirect( app.AppRouter.navigate( Route.route('voto.verify', { vote: resp.vote }) ) )
+                        }
+                    } else {
+                        conf = {
+                            text: resp.error,
+                            type: 'alert'
+                        }
+
+                        confAlert = $.extend({}, _this.configAlert, conf);
+                        window.Misc.showAlertBox( confAlert );
+                    }
+                }
             });
         }
    });
