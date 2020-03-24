@@ -36,7 +36,8 @@ app || (app = {});
 			'click #change-image-project': 'onChangeImage',
 			'click .on-remove-project': 'onRemove',
 			'change .editable .edit-gallery-images': 'onEditGallery',
-            'click .onBack':'onBack'
+			'click .onBack':'onBack',
+			'click .user-vote': 'onUserVote'
 		},
 		parameters: {
 			tab: 'basico'
@@ -57,6 +58,7 @@ app || (app = {});
 
 			//Init Attribute
 			this.$modalBase = $('#modal-base-tp');
+			this.$modalUserVote = $('#modal-user-vote');
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
@@ -120,7 +122,6 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
-
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -878,7 +879,18 @@ app || (app = {});
 		},
 		onBack: function(e){
 		    e.preventDefault();
-        }
+		},
+		
+		onUserVote: function(e) {
+			e.preventDefault();
+
+			var view = new app.VoteUserView({
+				parameters: {
+					entity: $(e.currentTarget).data('entity')
+				}
+			});
+			view.render();
+		}
    });
 
 })(jQuery, this, this.document);

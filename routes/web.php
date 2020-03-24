@@ -453,6 +453,7 @@ Route::group(['prefix' => 'voto', 'as' => 'voto.'], function()
 {
 	Route::get('confirmar/{srcparams}/{user}', ['as' => 'confirmar', 'uses' => 'VotoController@confirmVote']);
 	Route::resource('voto', 'VotoController', ['only' => ['store']]);
+	Route::get('verify/{vote}', ['as' => 'verify', 'uses' => 'VotoController@verify']);
 });
 
 /*

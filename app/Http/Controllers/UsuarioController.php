@@ -434,7 +434,7 @@ class UsuarioController extends Controller {
 	 * @return Response
 	 */
 	public function verifyaccount()
-	{
+	{		
 		// Institution
 		$userinstitution = Auth::user()->institucion;
 		if($userinstitution->usuario_verificado) {

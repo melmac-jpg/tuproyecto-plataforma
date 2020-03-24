@@ -153,7 +153,6 @@ app || (app = {});
         * reference to instance views
         */
 		referenceToViews: function () {
-
 			// terms apply program view
 			this.applyTermsView = new app.ApplyTermsProgramView({
 				el: this.$('#apply-terms-program'),
