@@ -130050,6 +130050,8 @@ var Messaging = function (_Component) {
                 roomName = _state.roomName;
 
 
+            $("#chat-messages").animate({ scrollTop: $('#chat-messages').prop("scrollHeight") }, 1000);
+
             if (screen.width > 640) {
                 return _react2.default.createElement(
                     'div',
@@ -130116,7 +130118,7 @@ var Messaging = function (_Component) {
                                         }),
                                         _react2.default.createElement(
                                             'button',
-                                            { type: 'submit' },
+                                            { type: 'submit', className: 'button-send' },
                                             _react2.default.createElement('span', { className: 'mdi mdi-send sky-blue' })
                                         )
                                     )

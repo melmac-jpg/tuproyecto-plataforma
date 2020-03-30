@@ -53252,7 +53252,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -53262,7 +53262,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -53272,7 +53272,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -53282,7 +53282,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56464,10 +56464,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #000000; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 238, ../../resources/assets/sass/material/module/_editors.scss */
@@ -74650,48 +74650,47 @@ div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-pos
         listStyle: none; }
   /* line 32, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
   #chat-browse-wrap #container-chat .content-chat {
-    border-left: 1px solid #d7d7d7; }
-    /* line 34, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    border-left: 1px solid #d7d7d7;
+    border-right: 1px solid #d7d7d7; }
+    /* line 35, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
     #chat-browse-wrap #container-chat .content-chat .chat-screen {
-      max-height: 73.8vh;
-      height: auto;
       height: 80vh; }
-      /* line 38, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+        /* line 35, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .content-chat .chat-screen {
+          height: 69vh; } }
+      /* line 40, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
       #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-header {
         height: 12%;
         padding: 1.5rem;
         border-bottom: 1px solid #c7c7c7; }
-      /* line 44, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      /* line 46, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
       #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-footer {
         height: 7%;
         position: absolute;
-        width: -webkit-fill-available;
+        width: 100%;
         bottom: 0; }
         @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-          /* line 44, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          /* line 46, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
           #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-footer {
             height: 8%; } }
-        /* line 53, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        /* line 55, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
         #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-footer form input {
-          position: inherit;
-          bottom: 0;
-          margin: 0;
-          border-top: 1px solid #c7c7c7;
+          border-top: 1px solid #d7d7d7;
           border-bottom: 0;
-          padding: 0.2rem 0.8rem;
-          width: -webkit-fill-available; }
-        /* line 62, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          text-indent: 10px; }
+        /* line 60, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
         #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-footer form button {
           background: none;
           border: none;
           padding: 0;
           margin: 0; }
-          /* line 67, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          /* line 65, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
           #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-footer form button span {
             position: absolute;
             bottom: 15px;
             right: 15px; }
-      /* line 75, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      /* line 73, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
       #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages {
         height: 81%;
         margin: 0;
@@ -74699,29 +74698,35 @@ div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-pos
         overflow-y: visible;
         overflow-x: hidden; }
         @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
-          /* line 75, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          /* line 73, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
           #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages {
             height: 92%; } }
-        /* line 84, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        /* line 82, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
         #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages li.message-own {
           list-style: none;
           width: 60%;
           margin-left: auto;
           background-color: #9B9B9B;
           color: #f1ecec; }
-        /* line 91, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          /* line 88, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages li.message-own span.message-time {
+            font-size: 12px; }
+        /* line 92, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
         #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages li.message-other {
           list-style: none;
           width: 60%; }
-  /* line 98, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          /* line 95, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          #chat-browse-wrap #container-chat .content-chat .chat-screen .chat-messages li.message-other span.message-time {
+            font-size: 12px; }
+  /* line 102, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
   #chat-browse-wrap #container-chat .sidebar-2-chat {
-    border-left: 1px solid #d7d7d7;
     height: 80vh;
-    overflow: auto; }
-    /* line 102, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    overflow: auto;
+    padding: 0; }
+    /* line 106, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
     #chat-browse-wrap #container-chat .sidebar-2-chat ul.chat-rooms {
       margin: 0; }
-      /* line 104, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      /* line 108, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
       #chat-browse-wrap #container-chat .sidebar-2-chat ul.chat-rooms li {
         padding: 10px 15px;
         list-style: none; }
