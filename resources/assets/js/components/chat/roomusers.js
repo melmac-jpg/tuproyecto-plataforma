@@ -12,14 +12,13 @@ const RoomUsers = props => {
           <span className={`presence ${user.presence.state}`} />
           <span>{user.name}</span>
         </div>
-        {currentUser.id !== user.id ? (
+          {currentUser.id !== user.id ? (
           // add onClick to button
           <button
             onClick={() => sendDM(user.id)}
             title={`Send ${user.name} a direct message`}
             className="send-dm"
           >
-            +
           </button>
         ) : null}
       </li>
