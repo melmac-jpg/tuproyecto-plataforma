@@ -165,6 +165,14 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
+									<input type="number" name="identification" id="identification" value="<%- identification %>" class="keyup-search">
+									<label for="identification">Documento de identificación</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
 									<select name="department" id="department" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-department="true" data-initial-value="<%- typeof(department) !== 'undefined' ? department : '' %>" data-placeholder="Seleccione un departamento" placeholder="Seleccione un departamento">
 									</select>
 									<label>Departamento:</label>

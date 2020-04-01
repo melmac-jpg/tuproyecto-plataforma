@@ -206,14 +206,18 @@ app || (app = {});
                 if( respState ){
                     _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
                     _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
+                    _this.$formEdit.find(':submit').removeClass('disabled');
 
                     // reload function
                     if( typeof window.initComponent.initConfigForm == 'function' )
                         window.initComponent.initConfigForm();
 
                 }else{
-
+                    respAlert.text = "El usuario no se encuentra registrado";
                     _this.$formEdit.find('.view-input').val('');
+                    _this.$formEdit.find(':submit').addClass('disabled');
+
+                    window.Misc.showAlertBox( _this.configAlert );
                 }
 
             });
@@ -269,9 +273,9 @@ app || (app = {});
                         _.extend(configAlert, conf);
 
                         if (!resp.success) {
-
-                            respReturn = false;
-
+                            !resp.vincular_contactos ?
+                                respReturn = false :
+                                respReturn = true
                         }
                     }
 
