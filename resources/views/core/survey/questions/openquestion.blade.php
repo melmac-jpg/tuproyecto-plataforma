@@ -201,7 +201,6 @@
 					</div>
 
 				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['phone']) { %>
-
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end input-field">
 							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- !_.isEmpty(respuesta) || _.isNumber(respuesta) ? respuesta : '' %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="phone-mask-co" >

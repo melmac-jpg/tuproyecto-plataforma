@@ -136,6 +136,18 @@
 	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
+{{-- Modal user vote --}}
+<div id="modal-user-vote" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
+	{{-- Content modal --}}
+	<div class="content-modal {{-- scroll-general-v --}}">
+		<div id="vote-section" class="wrapper-signin">
+			@include ('core.project.vote.voteform')
+		</div>
+	</div>
+	<a class="close close-reveal-modal">&#215;</a>
+</div>
+
+
 {{-- terms policy templates  --}}
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">

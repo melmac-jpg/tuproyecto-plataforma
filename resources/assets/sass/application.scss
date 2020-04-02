@@ -239,6 +239,8 @@
   @import "material/layout/sections/payments/pricing-main";
   // muro
   @import "material/layout/sections/wall/wall-main";
+  //chat
+  @import "material/layout/sections/chat/chat-main";
   // registrationuser
   @import "material/layout/sections/registrationuser/registration-process-main";
   @import "material/layout/sections/registrationuser/registration-mail-confirmation";
@@ -249,7 +251,6 @@
   @import "material/layout/sections/forum/forum-browse";
   // help
   @import "material/layout/sections/help/help-main";
-
 
   @import "material/layout/errors";
   @import "material/layout/header";

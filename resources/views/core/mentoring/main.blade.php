@@ -341,7 +341,7 @@
 				</ul>
 			<% } %>
 	    </td>
-        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
+        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
 	    <td class="text-right">
 	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question2" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>

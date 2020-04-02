@@ -74618,6 +74618,121 @@ div.hide-for-mobile-only div a img, div.hide-for-mobile-only div .discussion-pos
   #main-wrap #wall-wrapper .forums-summary-section .panel-action {
     margin-top: 0.9375rem; }
 
+/* line 2, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+#chat-browse-wrap #container-chat {
+  margin-top: 3rem; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 2, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    #chat-browse-wrap #container-chat {
+      position: absolute;
+      margin-top: 0; } }
+  /* line 8, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+  #chat-browse-wrap #container-chat .sidebar-chat {
+    overflow: auto; }
+    /* line 10, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    #chat-browse-wrap #container-chat .sidebar-chat .setup-chat {
+      padding: 0.8rem;
+      border-bottom: 1px solid #d7d7d7; }
+      /* line 13, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .sidebar-chat .setup-chat .setup-text-chat {
+        font-size: 0.9rem;
+        color: #777; }
+        /* line 16, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .sidebar-chat .setup-chat .setup-text-chat:hover {
+          text-decoration: none; }
+    /* line 22, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    #chat-browse-wrap #container-chat .sidebar-chat .room-users ul {
+      margin: 0; }
+      /* line 24, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .sidebar-chat .room-users ul li.room-member {
+        padding: 10px 15px;
+        listStyle: none; }
+  /* line 31, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+  #chat-browse-wrap #container-chat .content-chat {
+    border-left: 1px solid #d7d7d7;
+    border-right: 1px solid #d7d7d7; }
+    /* line 33, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    #chat-browse-wrap #container-chat .content-chat sss
+    .chat-screen {
+      height: 81vh; }
+      /* line 36, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .content-chat sss
+      .chat-screen .chat-header {
+        height: 12%;
+        padding: 1.5rem;
+        border-bottom: 1px solid #c7c7c7; }
+      /* line 42, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .content-chat sss
+      .chat-screen .chat-footer {
+        height: 7%;
+        position: absolute;
+        width: -webkit-fill-available;
+        bottom: 0; }
+        @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+          /* line 42, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          #chat-browse-wrap #container-chat .content-chat sss
+          .chat-screen .chat-footer {
+            height: 8%; } }
+        /* line 51, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .content-chat sss
+        .chat-screen .chat-footer form input {
+          position: inherit;
+          bottom: 0;
+          margin: 0;
+          border-top: 1px solid #c7c7c7;
+          border-bottom: 0;
+          padding: 0.2rem 0.8rem;
+          width: 100%; }
+        /* line 60, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .content-chat sss
+        .chat-screen .chat-footer form button {
+          background: none;
+          border: none;
+          padding: 0;
+          margin: 0; }
+          /* line 65, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          #chat-browse-wrap #container-chat .content-chat sss
+          .chat-screen .chat-footer form button span {
+            position: absolute;
+            bottom: 15px;
+            right: 15px; }
+      /* line 73, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .content-chat sss
+      .chat-screen .chat-messages {
+        height: 81%;
+        margin: 0;
+        padding: 1.3rem;
+        overflow-y: visible;
+        overflow-x: hidden; }
+        @media only screen and (max-width: 40em), only screen and (min-width: 0em) and (max-width: 30em) {
+          /* line 73, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+          #chat-browse-wrap #container-chat .content-chat sss
+          .chat-screen .chat-messages {
+            height: 92%; } }
+        /* line 82, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .content-chat sss
+        .chat-screen .chat-messages li.message-own {
+          list-style: none;
+          width: 60%;
+          margin-left: auto;
+          background-color: #9B9B9B;
+          color: #f1ecec; }
+        /* line 89, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+        #chat-browse-wrap #container-chat .content-chat sss
+        .chat-screen .chat-messages li.message-other {
+          list-style: none;
+          width: 60%; }
+  /* line 96, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+  #chat-browse-wrap #container-chat .sidebar-2-chat {
+    overflow: auto; }
+    /* line 98, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+    #chat-browse-wrap #container-chat .sidebar-2-chat ul.chat-rooms {
+      margin: 0; }
+      /* line 100, ../../resources/assets/sass/material/layout/sections/chat/_chat-main.scss */
+      #chat-browse-wrap #container-chat .sidebar-2-chat ul.chat-rooms li {
+        padding: 10px 15px;
+        list-style: none; }
+
 /* line 3, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .registration-user-header {
   -webkit-top-left-radius: 4px;
@@ -76852,6 +76967,11 @@ body {
 /**
 * ===================================
 *	Styles for login and register forms
+* ===================================
+*/
+/**
+* ===================================
+*	Styles for chat
 * ===================================
 */
 /*

@@ -333,11 +333,6 @@
                 'program': 13
             },
 
-             getClassTypeEvent: {
-                'user': 1,
-                'platform': 2
-            },
-
             thumbs: {
                 'avatar': function () {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
@@ -9929,7 +9924,6 @@ app || (app = {});
 						category: '',
 						grade: '',
 						name: '',
-						identification: '',
 						dataFilter: ''
 					};
 
@@ -11675,51 +11669,37 @@ app || (app = {});
          */
         onCloseMentoringQuestion: function (e) {
             e.preventDefault();
+                console.log(this.model.toJSON());
                 var data = {};
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
+                this.model.save(data, {patch: true, wait: true,
+                    success: function (model, resp) {
+                        // response success or error
+                        var text = resp.success ? resp.message : resp.errors,
+                            type = resp.success ? 'success' : 'alert';
 
-                console.log(this.model);
+                        if( _.isObject(resp.errors) ){
 
-                this.acceptSendConfirm = new app.ConfirmWindow({
-                    model: _this.model,
-                    parameters: {
-                        template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
-                        titleConfirm: "¿ Está seguro de finalizar la mentoría ?",
-                        onConfirm: function () {
-                            _this.model.save(data, {patch: true, wait: true,
-                                success: function (model, resp) {
-                                    // response success or error
-                                    var text = resp.success ? resp.message : resp.errors,
-                                        type = resp.success ? 'success' : 'alert';
-            
-                                    if( _.isObject(resp.errors) ){
-            
-                                        var listError = '<ul>';
-            
-                                        $.each(resp.errors, function(field, item) {
-                                            listError += '<li>'+ item[0] +'</li>';
-                                        });
-                                        listError += '</ul>';
-            
-                                        text = listError;
-                                    }
-            
-                                    var config = {
-                                        'text': text,
-                                        'type': type
-                                    };
-                                    _.extend( _this.configAlert, config );
+                            var listError = '<ul>';
 
-                                    Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });   
-                                }
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
                             });
+                            listError += '</ul>';
+
+                            text = listError;
                         }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
                     }
                 });
 
-                this.acceptSendConfirm.render();
         }
    });
 
@@ -13625,7 +13605,8 @@ app || (app = {});
             data = this.model.toJSON();
          
             if(checked)
-            {      
+            {
+                console.log('model',data);        
                 data['aceptacion_terminos'] = true;
                 data['codigo_especialidad_destacada'] = this.model.get('codigo_especialidad');
                 _this = this;
@@ -17511,7 +17492,7 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-         
+            console.log("afasdas");
             // overwrite id attribute of model
             if( this.model.changed.success !== undefined ) {
                 this.model.idAttribute = 'codigo_like';
@@ -23309,18 +23290,14 @@ app || (app = {});
                 if( respState ){
                     _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
                     _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
-                    _this.$formEdit.find(':submit').removeClass('disabled');
 
                     // reload function
                     if( typeof window.initComponent.initConfigForm == 'function' )
                         window.initComponent.initConfigForm();
 
                 }else{
-                    respAlert.text = "El usuario no se encuentra registrado";
-                    _this.$formEdit.find('.view-input').val('');
-                    _this.$formEdit.find(':submit').addClass('disabled');
 
-                    window.Misc.showAlertBox( _this.configAlert );
+                    _this.$formEdit.find('.view-input').val('');
                 }
 
             });
@@ -23376,9 +23353,9 @@ app || (app = {});
                         _.extend(configAlert, conf);
 
                         if (!resp.success) {
-                            !resp.vincular_contactos ?
-                                respReturn = false :
-                                respReturn = true
+
+                            respReturn = false;
+
                         }
                     }
 
@@ -29503,8 +29480,8 @@ app || (app = {});
                         return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
                     })
                 };
-
-            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
+         
+            if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1 && typeof(calEvent.owner) !== 'undefined' && calEvent.owner){
                 _.extend(attrsSchedule, {
                     start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
@@ -29642,6 +29619,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
+            console.log('confirmMentoringModel', attributes);
             this.confirmRemove = new app.ConfirmRemoveMentoringView({
                 model:this.mentoringModel,
                 parameters: {
@@ -34660,7 +34638,7 @@ app || (app = {});
 
         el: '#course-content',
         template: _.template( ($('#course-detail-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .register-course': 'onStore',
             'click .on-unsubscribe-course': 'onUnsubscribe',
@@ -34992,7 +34970,7 @@ app || (app = {});
 	app.CourseContentView = Backbone.View.extend({
 		el: '#course-content',
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
 		events: {
 			'click .on-unsubscribe-course': 'onUnsubscribe'
 		},
@@ -35287,7 +35265,7 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
-        template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
+        template_navbar: _.template( ($('#learn-navbar').html() || '') ),
         events: {
             'click .prev-video': 'onPrevVideo',
             'click .next-video': 'onNextVideo'
@@ -35306,7 +35284,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
             }
-
+            
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
             this.discussionList = new app.DiscussionList();
@@ -35469,7 +35447,7 @@ app || (app = {});
 
                 this.surveyCompleted(lecture);
             }
-
+           
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
 
@@ -35479,7 +35457,7 @@ app || (app = {});
 
             // reference to video player
             this.$playerVideo = this.$('#player-video-lecture');
-            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ];
+            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ]; 
 
             // video player object
            if( _.contains( typeAttachedVideo  ,  attributes['codigo_tipo_adjunto'] ) ){
@@ -35552,7 +35530,7 @@ app || (app = {});
             if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
                 this.surveyCompleted(this.currentLecture);
             }
-            this.swapVideo('next');
+            this.swapVideo('next'); 
             return true;
         },
 
@@ -35589,18 +35567,18 @@ app || (app = {});
                 this.modelApplySurvey = new app.SurveyModel();
                 this.modelApplySurvey.idAttribute = 'url_encuesta';
                 this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
-
+            
                 var sendParams = {
                         'codigo_usuario': this.model.get('codigo_usuario'),
                         'completed':true
                     };
 
-                    _this = this;
+                    _this = this;    
                     this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
                         if(typeof response['completed'] !== 'undefined' && response['completed']){
                             $courseAttachment = new app.CourseThemeAttachedModel();
                             $courseAttachment.idAttribute = 'url_adjunto';
-
+       
                             if(_this.currentLecture.state_review !== true)
                             {
                                 _this.currentLecture.state_review = true;
@@ -35990,7 +35968,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseThemesView = Backbone.View.extend({
-        tagName: 'dd',
+        tagName: 'li',
         className: 'accordion-navigation-theme active',
         template: _.template( ($('#course-themes-list-tpl').html() || '') ),
         events: {
@@ -36003,7 +35981,7 @@ app || (app = {});
         initialize: function(){
 
             //Init Attributes
-            this.$validateSuscribe = $("#subscription-validate").val();
+
             // Events Listener
             this.listenTo( this.model, "change", this.render );
         },
@@ -36017,8 +35995,8 @@ app || (app = {});
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-            attributes.subscrition = this.$validateSuscribe;
-            this.$el.append( this.template(attributes));
+
+            this.$el.html( this.template(attributes) );
 
             return this;
         }
@@ -36116,7 +36094,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-
+        	
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -36155,7 +36133,7 @@ app || (app = {});
                 data: {
                     'inscripcion': this.parameters['inscripcion'],
                     'course': this.parameters['course'],
-                    '_token': $('meta[name="csrf-token"]').attr('content')
+                    '_token': $('meta[name="csrf-token"]').attr('content') 
                 }
             });
         }
@@ -58428,7 +58406,7 @@ app || (app = {});
         * @param String queryString
         */
         getMentoringQuestion: function (question, queryString) {
-        
+
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 

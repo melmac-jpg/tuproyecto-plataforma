@@ -39,8 +39,27 @@
                             </div>
                         </div>
                         <div class="mobile-12 tablet-6 columns">
-                            <div class="text-left steps-text-box">
-                                <p>Debes estar registrado en la Agencia de Empleo y Emprendimiento y haber recibido la orientación. Puedes inscribirte de forma <a href="https://form.jotformz.com/compensar_info/registro-virtual-agencia-empleo">virtual</a> o acercándote a nuestras <a href="https://corporativo.compensar.com/paginas/puntos-de-atencion.aspx?negocio=agencias+de+empleo">sedes</a>.</p>
+                            <div class="text-left steps-text-box">Debes estar registrado en la Agencia de Empleo y Emprendimiento y cumplir con los siguientes requisitos: 
+                            <br><br>
+                                <ul>
+                                    <li>
+                                        Estar en situación de desempleo
+                                    </li>
+                                    <li>
+                                        No estar afiliado como COTIZANTE a una EPS o Caja de Compensación Familiar
+                                    </li>
+                                    <li>
+                                        Haber realizado aportes continuos o discontinuos a cualquier Caja de Compensación Familiar durante los últimos tres (3) años así:
+                                    </li>
+                                    <li>
+                                        Trabajadores Dependientes: 12 meses continuos o discontinuos.
+                                    </li>
+                                    <li>
+                                        Trabajadores Independientes: 24 meses continuos o discontinuos.
+                                    </li>
+                                </ul>
+                                <br>
+                                Puedes inscribirte de forma <a href="https://form.jotformz.com/compensar_info/registro-virtual-agencia-empleo">virtual</a> o acercándote a nuestras <a href="https://corporativo.compensar.com/paginas/puntos-de-atencion.aspx?negocio=agencias+de+empleo">sedes</a>.</p>
                             </div>
                         </div>
                     </div>
@@ -52,7 +71,7 @@
                         </div>
                         <div class="mobile-12 tablet-6 tablet-pull-6 columns">
                             <div class="tablet-text-right steps-text-box margin-right">
-                                <p>Si te encuentras en la ruta de empleabilidad y quieres iniciar tu proceso emprendedor, puedes pasarte a la Ruta de Emprendimiento 3 meses después de haber recibido la orientación y asistir a la charla informativa.</p>
+                                <p>Si te encuentras en la ruta de empleabilidad y quieres iniciar tu proceso emprendedor, puedes acercarte a nuestras <a href="https://corporativo.compensar.com/paginas/puntos-de-atencion.aspx?negocio=agencias+de+empleo">sedes</a> y manifestar tu interés en el programa de emprendimiento. Una vez, validado el cumplimiento de los requisitos mencionados en el numeral anterior, te darán las indicaciones correspondientes para iniciar la ruta de emprendimiento</p>
                             </div>
                         </div>
                     </div>

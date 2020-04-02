@@ -4,11 +4,11 @@ import Proptypes from 'prop-types';
 
 const RoomList = props => {
   const { rooms, currentRoom, connectToRoom, currentUser } = props;
-  
+
   const roomList = rooms.map(room => {
     const roomIcon = !room.isPrivate ? '🌐' : '🔒';
     const isRoomActive = room.id === currentRoom.id ? 'active' : '';
-   
+
     return (
       <li
         className={isRoomActive}
@@ -26,7 +26,6 @@ const RoomList = props => {
       </li>
     )
   });
-
   return (
     <div className="rooms">
       <ul className="chat-rooms">{roomList}</ul>

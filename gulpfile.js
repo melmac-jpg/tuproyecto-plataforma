@@ -634,6 +634,8 @@ var PATHS = {
 			'views/favorite.js',
 			'views/gallery/galleryedititem.js',
 			'views/gallery/gallerylist.js',
+			'views/vote/vote.js',
+			'views/vote/voteverify.js',
 
 			// Route application
 			'routers/routes.js',

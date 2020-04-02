@@ -47,7 +47,7 @@
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
 			
-			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
+			<section id="main-wrap" class="main-section login-alert-display">
 
 				<?php if(isset($preloadedState)): ?>
 					<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify(<?php echo $preloadedState; ?>));</script>
@@ -78,7 +78,7 @@
 		
 		<?php echo $__env->make('public.googleanalytics', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
-		<?php if( in_array(Request::segment(1), ['comunidad']) ): ?>
+		<?php if( in_array(Request::segment(1), ['chat']) ): ?>
 			
 			<?php echo $__env->make('public.userguiding', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 		<?php endif; ?>

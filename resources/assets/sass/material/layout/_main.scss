@@ -116,7 +116,7 @@ body {
 		  background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/banner-convocatorias-bg.jpg');
 		}
 	}
-  
+
 	/**
 	* =========================
 	* Styles for learn section
@@ -395,4 +395,12 @@ body {
 	@extend %deactivation-account-form !optional;
 	@extend %general-middleware !optional;
 	@extend %verify-account !optional;
+}
+/**
+* ===================================
+*	Styles for chat
+* ===================================
+*/
+#chat-browse-wrap{
+  @extend  %chat-main !optional;
 }

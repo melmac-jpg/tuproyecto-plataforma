@@ -301,7 +301,7 @@ class Entidad extends BaseModel {
 		}
 
 		if(Input::has('identification')) {
-			$query->whereRaw("entity_user.codigo_usuario::text ilike '%".Input::get('identification')."%' ");
+			$query->whereRaw("entity_user.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
 		// Get total posts
