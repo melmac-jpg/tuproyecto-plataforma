@@ -130085,6 +130085,20 @@ var Messaging = function (_Component) {
                         _react2.default.createElement(
                             'aside',
                             { className: 'sidebar left-sidebar' },
+                            currentUser ? _react2.default.createElement(
+                                'div',
+                                { className: 'user-profile' },
+                                _react2.default.createElement(
+                                    'span',
+                                    { className: 'username' },
+                                    currentUser.name
+                                ),
+                                _react2.default.createElement(
+                                    'span',
+                                    { className: 'user-id' },
+                                    '@' + currentUser.id
+                                )
+                            ) : null,
                             currentRoom ? _react2.default.createElement(_roomusers2.default, {
                                 currentUser: currentUser,
                                 sendDM: this.sendDM,
@@ -142635,6 +142649,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 var instanceLocator = "v1:us1:f9176672-7457-4fa1-a155-0771a0343f2b";
 var url = "https://us1.pusherplatform.io/services/chatkit_token_provider/v1/f9176672-7457-4fa1-a155-0771a0343f2b/token";
 var generalRoom = "8951f007-01b9-4991-a80d-8f929e8ec029";
+var key = "2bdfe82f-38c7-42cb-878c-69c985434cfa:TUudOpF2yuw16mmmLm9bYW3b/+gm3IyyWeKLMlUiN+Q=";
 
 function handleInput(event) {
   var _event$target = event.target,
@@ -142645,13 +142660,22 @@ function handleInput(event) {
   this.setState(_defineProperty({}, name, value));
 }
 
-// function validUser(user) {
-//   Chatkit.getUser({
-//     id: `${user.codigoUsuario}`,
-//   })
-//   .then(user => console.log('got a user', user))
-//   .catch(err => console.error(err))
-// }
+function validUser(user) {
+  console.log("validUSer", user);
+  // const chatkit = new Chatkit.default({
+  //   instanceLocator: instanceLocator,
+  //   key: key
+  // })
+
+
+  //  // console.log('chatkit', chatkit);
+
+  //   //  chatkit.getUser({
+  //   //   id: `${user.codigoUsuario}`,
+  //   // })
+  //   // .then(user => console.log('got a user', user))
+  //   // .catch(err => console.error(err)) 
+}
 
 function connectToChatkit() {
   var _this = this;
@@ -142659,9 +142683,6 @@ function connectToChatkit() {
   var user = this.props.user;
 
   console.log('connectToChatkit', user);
-
-  // ValidUser
-  // validUser(user);
 
   var userId = "" + user.codigoUsuario;
   var tokenProvider = new _chatkitClient2.default.TokenProvider({ url: url });

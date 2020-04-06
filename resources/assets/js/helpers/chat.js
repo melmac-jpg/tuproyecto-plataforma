@@ -1,9 +1,11 @@
 // resources/assets/js/helpers/methods.js
 import Chatkit from '@pusher/chatkit-client';
 
+
 const instanceLocator = "v1:us1:f9176672-7457-4fa1-a155-0771a0343f2b";
 const url = "https://us1.pusherplatform.io/services/chatkit_token_provider/v1/f9176672-7457-4fa1-a155-0771a0343f2b/token";
 const generalRoom = "8951f007-01b9-4991-a80d-8f929e8ec029";
+const key = "2bdfe82f-38c7-42cb-878c-69c985434cfa:TUudOpF2yuw16mmmLm9bYW3b/+gm3IyyWeKLMlUiN+Q=";
 
 function handleInput(event) {
   const { value, name } = event.target;
@@ -13,20 +15,26 @@ function handleInput(event) {
   });
 }
 
-// function validUser(user) {
-//   Chatkit.getUser({
-//     id: `${user.codigoUsuario}`,
-//   })
-//   .then(user => console.log('got a user', user))
-//   .catch(err => console.error(err))
-// }
+function validUser(user) {
+  console.log("validUSer", user);
+  // const chatkit = new Chatkit.default({
+  //   instanceLocator: instanceLocator,
+  //   key: key
+  // })
+  
+
+//  // console.log('chatkit', chatkit);
+
+//   //  chatkit.getUser({
+//   //   id: `${user.codigoUsuario}`,
+//   // })
+//   // .then(user => console.log('got a user', user))
+//   // .catch(err => console.error(err)) 
+ }
 
 function connectToChatkit() {
   const { user } = this.props;
   console.log('connectToChatkit', user);
-
-  // ValidUser
-  // validUser(user);
 
   const userId = `${user.codigoUsuario}`;
   const tokenProvider = new Chatkit.TokenProvider({ url });

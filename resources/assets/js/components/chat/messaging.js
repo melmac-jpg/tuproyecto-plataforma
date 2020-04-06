@@ -59,12 +59,12 @@ class Messaging extends Component {
                         </div>
                     </a>
                   <aside className="sidebar left-sidebar">
-                    { /* currentUser ? (
+                    {  currentUser ? (
                       <div className="user-profile">
                         <span className="username">{currentUser.name}</span>
                         <span className="user-id">{`@${currentUser.id}`}</span>
                       </div>
-                    ) : null  */ }
+                    ) : null  }
                       {currentRoom ? (
                           <RoomUsers
                               currentUser={currentUser}
