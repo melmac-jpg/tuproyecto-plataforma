@@ -303,10 +303,10 @@ class Evento extends Model {
 					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
 				}
 				if(!empty($filters['start']) && $filters['start'] ) {
-					$query->where('evento.fecha_evento', '>= ', $filters['start']);  
+					//$query->where('evento.fecha_evento', '>=', $filters['start']);  
 				}
 				if(!empty($filters['end']) && $filters['end'] == 'mentoring') {
-					$query->where('evento.fecha_fin_evento', '<= ', $filters['end']);  
+					$query->where('evento.fecha_fin_evento', '<=', $filters['end']);  
 				}
 				  
 				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));    
@@ -315,7 +315,7 @@ class Evento extends Model {
 
 	    	default:
 
-	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
+	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_fin_evento >= CURRENT_DATE)');
 
     			$query->where('evento.privacidad_evento', false);
 				$query->where('evento.codigo_estado', Estado::getState('active'));
@@ -341,7 +341,7 @@ class Evento extends Model {
 						$object->title = $event->nombre_evento;
 						$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
                         $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
-                        $object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+                        $object->view = $event->fecha_fin_evento < date("Y-m-d") ? false : true;
                         $object->url_evento = $event->url_evento;
 
 
