@@ -1048,7 +1048,7 @@
 {{-- Item attached course list --}}
 <script type="text/template" id="course-attached-list-tpl">
 	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-attached-theme">
-		<%= nombre_adjunto %
+		<%= nombre_adjunto %>
 	</a>
 </script>
 
