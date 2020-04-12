@@ -32,8 +32,8 @@ export default async function (app) {
             }
         },
         // fallback / default domain
-		key: fs.readFileSync('/usr/local/apache/ssl/redcoomeva/redcoomeva.key'),
-		cert: fs.readFileSync('/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt')
+		key: fs.readFileSync('/usr/local/apache/ssl/coposoftware/coposoftware.key'),
+		cert: fs.readFileSync('/usr/local/apache/ssl/coposoftware/STAR_coposoftware_com.crt')
 	};
 
 	// include dependencies
