@@ -2,7 +2,7 @@
 	@if(isset($events) && count($events) > 0)
 		<div class="container-events"> <!-- Contenido banner-->
 			<div class="image-events show-for-large-up"> <!-- Contenedor de la imagen-->
-				<h3>Eventos</h3>
+				<h3>Mapeo iniciativas de mitigación Covid 19</h3>
 				@if(count($events) > 0 && count($events) < 4)
 					@switch(count($events))
 						@case(1)
@@ -78,7 +78,7 @@
 				@endif
 			</div>
 			<div class="hide-for-large-up image-events">
-				<h3>Eventos</h3>
+				<h3>Mapeo iniciativas de mitigación Covid 19</h3>
 				<div class="large-8 large-offset-2">
 					<figure class="slick-slider-cenisoft-events">
 						@foreach ($events as $event)
