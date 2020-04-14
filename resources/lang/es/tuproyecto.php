@@ -317,6 +317,9 @@ return [
         'button' => [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
+		],
+		'organizers' => [
+            'title' => 'Organizdores'
         ],
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
