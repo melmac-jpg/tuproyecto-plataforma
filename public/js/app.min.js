@@ -18219,7 +18219,6 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		afterRender: function() {
-
 			// get section
 			this.stuffType( this.parameters.type, this.parameters.action );
 		},
@@ -18461,6 +18460,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -18936,7 +18936,6 @@ app || (app = {});
 		},
 
 		onGetBasic: function (e) {
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false, replace: true} );
@@ -20192,7 +20191,7 @@ app || (app = {});
 			}else{
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
-
+			
 			this.collection.getFirstPage({ reset:true, data:_.clone(this.parameters.dataFilter) });
 		},
 
@@ -20201,7 +20200,7 @@ app || (app = {});
 		* @param Object callModel Model instance
 		*/
 		addOne: function (callModel) {
-
+			
 		   	var view = new app.ProjectProgramItemView({
 				model: callModel,
 				parameters: {
@@ -27310,6 +27309,7 @@ app || (app = {});
             'click .get-contacts-user': 'onGetContacts',
             'click .get-messages-user': 'onGetMessages',
             'click .get-product-user': 'onGetProducts',
+            'click .get-program-user': 'onGetPrograms',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeImage',
             'click .request-permission-notify': 'onPermissionNotify'
@@ -27345,6 +27345,10 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
+            this.callList = new app.CallList();
+            this.callList.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+			};
 
             this.userNetworkModel = new app.UserNetworkModel();
             this.userNetworkList = new app.UserNetworkList();
@@ -27408,8 +27412,10 @@ app || (app = {});
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
             this.$wrapperUserMessage = this.$('#user-messages');
             this.$wrapperProduct = this.$('#user-product');
+            this.$wrapperProgram = this.$('#user-program');
             this.$wrapperPermissionNotify = this.$('#stage-permission-notification');
             this.$tabProductUser = this.$('.get-product-user');
+            this.$tabProgramUser = this.$('.get-program-user');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -27535,6 +27541,24 @@ app || (app = {});
                         });
                     }
 
+                     if(this.$tabProgramUser.length){
+                        if ( this.userProgramListView instanceof Backbone.View ){
+                            this.userProgramListView.stopListening();
+                            this.userProgramListView.undelegateEvents();
+                        }
+
+                        this.userProgramListView = new app.UserProgramListView( {
+                            el: this.$wrapperProgram,
+                            collection: this.callList,
+                            parameters: {
+                                dataFilter: {
+                                    type: 'user',
+                                    'srcparams-user': this.model.get('codigo_usuario')
+                                }
+                            }
+                        });
+                    }
+
 
                     // teams list
                     // this.teamListView = new app.UserTeamListView({
@@ -27651,6 +27675,9 @@ app || (app = {});
                     },
                     'productos': function(){
                         _this.onGetProducts();
+                    },
+                    'convocatorias': function() {
+                        _this.onGetPrograms();
                     },
                     'default': function () {
                         _this.onGetDataBasic();
@@ -27873,6 +27900,23 @@ app || (app = {});
                 }
 
                 this.parameters.tab = 'productos';
+            }
+        },
+
+        onGetPrograms: function(e) {
+            if(this.$tabProgramUser.length){
+                // Render product list view
+                this.userProgramListView.render();
+                this.userProgramListView.trigger('getdata', {
+					'codigo_usuario': this.model.get('codigo_usuario')
+				});
+
+                // set route
+                if(!this.isDefault){
+                    app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'convocatorias'}), {trigger: false, replace: true} );
+                }
+
+                this.parameters.tab = 'convocatorias';
             }
         },
 
@@ -32490,6 +32534,176 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
+* Class UserProductListView of Backbone View
+* @author TuProyecto || Desarrollador : @backend01
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.UserProgramListView = Backbone.View.extend({
+
+        el: '#user-product',
+        events: {
+            //
+        },
+        parameters: {
+            dataFilter: {}
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts){
+            _.bindAll(this, 'onLoadMore');
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
+            //Init Attributes
+            this.pageOld = this.collection.state.currentPage;
+            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
+
+            // Events Listeners
+            this.listenTo( this.collection, 'add', this.addOne );
+            this.listenTo( this.collection, 'reset', this.addAll );
+            this.listenTo( this.collection, 'request', this.loadSpinner);
+            this.listenTo( this.collection, 'sync', this.responseServer);
+            this.on('getdata', this.getFirstData);
+
+            $( window ).off("scroll");
+            $( window ).on("scroll", this.onLoadMore);
+
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            // initialize reference
+            this.$postsWrap = this.$('#user-program-list');
+            this.$noResults = this.$('.no-results-filter');
+        },
+
+        /**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+        },
+
+        /**
+        * Render view comment by model
+        * @param Object marketPlaceModel Model instance
+        */
+        addOne: function (programUser) {
+
+           var view = new app.UserProgramItemView({
+                model: programUser,
+                attributes: this.dataFilter
+            });
+
+            this.$postsWrap.append( view.render().el );
+
+            // show the first program review
+			if( this.collection.indexOf(programUser) === 0 ) {
+				view.$('.to-open-review').trigger('click');
+			}
+        },
+
+        /**
+        * Render all view Marketplace of the collection
+        */
+        addAll: function () {
+
+            this.$postsWrap.html('');
+            this.collection.forEach( this.addOne, this );
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function ( target, xhr, opts ) {
+
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerPosts.appendTo( this.$el );
+                window.Misc.setSpinner( this.$spinnerPosts );
+            }
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( target, resp, opts ) {
+
+            if( target instanceof Backbone.Collection && !target.length ){
+                this.$noResults.fadeIn('fast');
+            }else {
+                this.$noResults.css('display', 'none');
+            }
+
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function ($elSpinner) {
+                    return function () {
+                        $elSpinner.remove();
+                    };
+                })(this.$spinnerPosts)
+            });
+
+            window.Misc.removeSpinner({'wrap': this.$postsWrap})
+        },
+
+
+        /**
+        * load more posts
+        */
+        onLoadMore: function (e) {
+
+            e.preventDefault();
+            var _this = this;
+
+            var scrollHeight = $(document).height();
+            var scrollPosition = $(window).height() + $(window).scrollTop();
+
+            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+                    this.collection.getNextPage({
+                        data: _.clone(this.parameters.dataFilter),
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
+        }
+   });
+
+})(jQuery, this, this.document);
+
+/**
 * Class UserProductItemView extends of Backbone View
 * @author TuProyecto || Desarrolladora : @xindykatalina
 * @link http://TuProyecto.com
@@ -32504,6 +32718,61 @@ app || (app = {});
 
         tagName: 'li',
         template: _.template( ($('#user-product-item-list-tpl').html() || '') ),
+        events: {
+        },
+        dataFilter: {},
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(){
+            //Init Attributes
+            this.favoriteModel = new app.FavoriteModel();
+
+            // Events Listener
+            this.listenTo( this.model, "change", this.render ); 
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = this.model.toJSON();
+            this.$el.html( this.template(attributes) );
+
+            // instance favorite
+            this.favoriteView = new app.FavoriteView({
+                el: this.$('.post-favorite-icon.TPfavoritelink'),
+                model: this.favoriteModel,
+                parameters: {
+                    codFavorite: this.model.get('codigo_favorito'),
+                    favoriteState: this.model.get('favorito_auth'),
+                    srcparams: this.model.get('srcparams')
+                }
+            });
+            
+            return this;
+        }
+    });
+
+})(jQuery, this, this.document);
+
+/**
+* Class UserProductItemView extends of Backbone View
+* @author TuProyecto || Desarrolladora : @backend01
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.UserProgramItemView = Backbone.View.extend({
+
+        tagName: 'li',
+        template: _.template( ($('#user-program-item-list-tpl').html() || '') ),
         events: {
         },
         dataFilter: {},
@@ -58814,7 +59083,7 @@ app || (app = {});
                 type: 'detail',
                 dataFilter: {},
                 project: this.projectModel
-            };
+            };            
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;

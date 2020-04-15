@@ -491,7 +491,7 @@ app || (app = {});
                 type: 'detail',
                 dataFilter: {},
                 project: this.projectModel
-            };
+            };            
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;

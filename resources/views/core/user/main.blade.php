@@ -168,6 +168,9 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
+							<li class="tab-title <%- tab=='convocatoria' ? 'active' : '' %>">
+								<a href="#user-program" title="Convocatorias" class="get-program-user" aria-controls="user-program">Convocatorias</a>
+							</li>
 							@if( Auth::user()->ability('super-admin', 'view', ['module'  => '/marketplace']) )
 								<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
 									<a href="#user-product" title="Productos" class="get-product-user" aria-controls="user-product">Productos</a>
@@ -517,6 +520,17 @@
 										<!-- Render products list -->
 									</ul>
 								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content user program --}}
+					<div class="content <%- tab=='convocatorias' ? 'active' : '' %> " id="user-program">
+						<div class="row">
+							<div class="tablet-3 medium-2 columns">						
+								<ul id='user-program-list' class="section table-of-contents no-bullet vertical" data-tab>
+									<!-- Render program list -->
+								</ul>
 							</div>
 						</div>
 					</div>
@@ -1257,6 +1271,17 @@
 			</div>
 		</div>
 	</div>
+</script>
+
+{{-- item Program list --}}
+<script type="text/template" id="user-program-item-list-tpl">
+	<a href="#content-review-program-project" class="to-open-review">
+			<span class="gray-dark-text text-md"><%- nombre_convocatoria %></span>
+	</a>
+	<ul>
+		<li class="gray-dark-text text-sm"><%- nombre_fase %></li>
+		<li class="gray-dark-text text-sm"><%- fecha_registro_convocatoria %></li>
+	</ul>
 </script>
 
 {{-- post Discussion Message template --}}

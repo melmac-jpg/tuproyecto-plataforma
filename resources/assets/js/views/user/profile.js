@@ -24,6 +24,7 @@ app || (app = {});
             'click .get-contacts-user': 'onGetContacts',
             'click .get-messages-user': 'onGetMessages',
             'click .get-product-user': 'onGetProducts',
+            'click .get-program-user': 'onGetPrograms',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeImage',
             'click .request-permission-notify': 'onPermissionNotify'
@@ -59,6 +60,10 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
+            this.callList = new app.CallList();
+            this.callList.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+			};
 
             this.userNetworkModel = new app.UserNetworkModel();
             this.userNetworkList = new app.UserNetworkList();
@@ -122,8 +127,10 @@ app || (app = {});
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
             this.$wrapperUserMessage = this.$('#user-messages');
             this.$wrapperProduct = this.$('#user-product');
+            this.$wrapperProgram = this.$('#user-program');
             this.$wrapperPermissionNotify = this.$('#stage-permission-notification');
             this.$tabProductUser = this.$('.get-product-user');
+            this.$tabProgramUser = this.$('.get-program-user');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -249,6 +256,24 @@ app || (app = {});
                         });
                     }
 
+                     if(this.$tabProgramUser.length){
+                        if ( this.userProgramListView instanceof Backbone.View ){
+                            this.userProgramListView.stopListening();
+                            this.userProgramListView.undelegateEvents();
+                        }
+
+                        this.userProgramListView = new app.UserProgramListView( {
+                            el: this.$wrapperProgram,
+                            collection: this.callList,
+                            parameters: {
+                                dataFilter: {
+                                    type: 'user',
+                                    'srcparams-user': this.model.get('codigo_usuario')
+                                }
+                            }
+                        });
+                    }
+
 
                     // teams list
                     // this.teamListView = new app.UserTeamListView({
@@ -365,6 +390,9 @@ app || (app = {});
                     },
                     'productos': function(){
                         _this.onGetProducts();
+                    },
+                    'convocatorias': function() {
+                        _this.onGetPrograms();
                     },
                     'default': function () {
                         _this.onGetDataBasic();
@@ -587,6 +615,23 @@ app || (app = {});
                 }
 
                 this.parameters.tab = 'productos';
+            }
+        },
+
+        onGetPrograms: function(e) {
+            if(this.$tabProgramUser.length){
+                // Render product list view
+                this.userProgramListView.render();
+                this.userProgramListView.trigger('getdata', {
+					'codigo_usuario': this.model.get('codigo_usuario')
+				});
+
+                // set route
+                if(!this.isDefault){
+                    app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'convocatorias'}), {trigger: false, replace: true} );
+                }
+
+                this.parameters.tab = 'convocatorias';
             }
         },
 
