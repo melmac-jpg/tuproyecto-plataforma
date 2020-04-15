@@ -208,7 +208,6 @@ class EncuestaController extends Controller
 					}
 
 
-
 					// User manual
 					if($request->has('codigo_usuario')) {
 						// Decrypt src-params
@@ -511,7 +510,6 @@ class EncuestaController extends Controller
 					}
 
 					// DB::rollback();
-					// Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
 					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
                   
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
@@ -529,7 +527,10 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
-                    }
+					}
+					
+					// DB::rollback();
+					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
                     
 					return response()->json($response);
 				}catch(\Exception $e){
