@@ -64409,34 +64409,34 @@ module.exports = require('./lib/React');
 
 },{}],213:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
-    "TEST": false,
-    "port": 8443,
-    "host": "https://coposoftware.com",
-    "db": {
-        "name": "tuproyecto",
-        "host": "172.31.44.90",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
-    },
-    "redis": {
-        "port": 6379,
-        "host": "172.31.44.90"
-    },
-    "session": {
-        "secret": "TuProyecto",
-        "key": "tp"
-    },
-    "cookie": {
-        "secret": "TuProyecto"
-    },
-    "secure": false,
-    "loginsecure": false,
-    "sentry": "dsn",
-    "assetsPath": "/resources/assets",
-    "publicPath": "/public",
-    "relativePath": "../",
-    "BASE_PATHNAME": "/plataforma/public",
+	"NODE_ENV": "development",
+	"TEST": false,
+	"port": 3001,
+	"host": "http://localhost",
+	"db": {
+		"name": "tuproyecto",
+		"host": "localhost",
+		"username": "",
+		"password": ""
+	},
+	"redis": {
+		"port": 6379,
+		"host": "localhost"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../",
+	"BASE_PATHNAME": "/plataforma/public",
     "certs": [
         {
             "domain": "redcoomeva.com",
@@ -64479,14 +64479,7 @@ module.exports={
             "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
             "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
             "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
-        },
-        {
-            "domain": "comunidademprendepais.com",
-            "key": "/usr/local/apache/ssl/comunidademprendepais/comunidademprendepais.key",
-            "cert": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.crt",
-            "ca": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.ca-bundle"
         }
-
     ]
 }
 },{}],214:[function(require,module,exports){
