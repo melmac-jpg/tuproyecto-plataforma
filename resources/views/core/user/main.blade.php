@@ -168,7 +168,7 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
-							<li class="tab-title <%- tab=='convocatoria' ? 'active' : '' %>">
+							<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 								<a href="#user-program" title="Convocatorias" class="get-program-user" aria-controls="user-program">Convocatorias</a>
 							</li>
 							@if( Auth::user()->ability('super-admin', 'view', ['module'  => '/marketplace']) )
@@ -531,6 +531,14 @@
 								<ul id='user-program-list' class="section table-of-contents no-bullet vertical" data-tab>
 									<!-- Render program list -->
 								</ul>
+							</div>
+							<div class="tablet-9 medium-10 columns">
+								<div class="tabs-content">
+									@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
+									<div id="content-review-program-user" class="content active section scrollspy">
+										{{-- Render review program --}}
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -1275,7 +1283,7 @@
 
 {{-- item Program list --}}
 <script type="text/template" id="user-program-item-list-tpl">
-	<a href="#content-review-program-project" class="to-open-review">
+	<a href="#content-review-program-user" class="to-open-review">
 			<span class="gray-dark-text text-md"><%- nombre_convocatoria %></span>
 	</a>
 	<ul>

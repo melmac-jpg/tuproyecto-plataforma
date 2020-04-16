@@ -106,7 +106,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
             var attributes = this.model.toJSON(),
                 socialAttrs = this.socialModel instanceof Backbone.Model ? this.socialModel.toJSON() : {},
                 _this = this;
@@ -256,23 +255,21 @@ app || (app = {});
                         });
                     }
 
-                     if(this.$tabProgramUser.length){
-                        if ( this.userProgramListView instanceof Backbone.View ){
-                            this.userProgramListView.stopListening();
-                            this.userProgramListView.undelegateEvents();
-                        }
-
-                        this.userProgramListView = new app.UserProgramListView( {
-                            el: this.$wrapperProgram,
-                            collection: this.callList,
-                            parameters: {
-                                dataFilter: {
-                                    type: 'user',
-                                    'srcparams-user': this.model.get('codigo_usuario')
-                                }
-                            }
-                        });
+                    if ( this.userProgramListView instanceof Backbone.View ){
+                        this.userProgramListView.stopListening();
+                        this.userProgramListView.undelegateEvents();
                     }
+
+                    this.userProgramListView = new app.UserProgramListView( {
+                        el: this.$wrapperProgram,
+                        collection: this.callList,
+                        parameters: {
+                            dataFilter: {
+                                type: 'user',
+                                'srcparams-user': this.model.get('codigo_usuario')
+                            }
+                        }
+                    });
 
 
                     // teams list
@@ -359,6 +356,7 @@ app || (app = {});
         },
 
         stuffTab: function ( tab ) {
+
             var _this = this,
                 stuffTab = {
                     // 'comunidad' : function() {
@@ -619,20 +617,19 @@ app || (app = {});
         },
 
         onGetPrograms: function(e) {
-            if(this.$tabProgramUser.length){
-                // Render product list view
-                this.userProgramListView.render();
-                this.userProgramListView.trigger('getdata', {
-					'codigo_usuario': this.model.get('codigo_usuario')
-				});
+            var data = {'codigo_usuario': this.model.get('codigo_usuario')};
+            data.type = 'user';
 
-                // set route
-                if(!this.isDefault){
-                    app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'convocatorias'}), {trigger: false, replace: true} );
-                }
+            // Render product list view
+            this.userProgramListView.render();
+            this.userProgramListView.trigger('getdata', data);
 
-                this.parameters.tab = 'convocatorias';
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'convocatorias'}), {trigger: false, replace: true} );
             }
+
+            this.parameters.tab = 'convocatorias';
         },
 
         /**

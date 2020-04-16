@@ -464,7 +464,8 @@
                 'ecopetrol': 53,
                 'innpulsa':51,
                 'dinamiza':69,
-                'cenisoft': 46
+                'cenisoft': 46,
+                'compensar': 30
             },
 
             typeNotify: {

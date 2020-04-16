@@ -9524,7 +9524,7 @@ module.exports={
       },
       "pa": {
         "pluralRule-count-one": "n = 0..1 @integer 0, 1 @decimal 0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000",
-        "pluralRule-count-other": " @integer 2~17, 100, 1000, 10000, 100000, 1000000, … @decimal 0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, ��"
+        "pluralRule-count-other": " @integer 2~17, 100, 1000, 10000, 100000, 1000000, … @decimal 0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
       },
       "pap": {
         "pluralRule-count-one": "n = 1 @integer 1 @decimal 1.0, 1.00, 1.000, 1.0000",
@@ -144320,7 +144320,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'ecopetrol': 53,
                 'innpulsa': 51,
                 'dinamiza': 69,
-                'cenisoft': 46
+                'cenisoft': 46,
+                'compensar': 30
             },
 
             typeNotify: {

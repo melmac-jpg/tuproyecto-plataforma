@@ -645,7 +645,7 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-
+			
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'convocatorias'}), {trigger: false, replace: true} );

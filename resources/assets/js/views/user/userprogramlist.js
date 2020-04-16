@@ -82,7 +82,10 @@ app || (app = {});
 
            var view = new app.UserProgramItemView({
                 model: programUser,
-                attributes: this.dataFilter
+                attributes: this.dataFilter,
+                parameters: {
+                    'content-review': this.$('#content-review-program-user'),
+                }
             });
 
             this.$postsWrap.append( view.render().el );
