@@ -1,0 +1,26 @@
+#{$wrapper-land}.wrapper-propace {
+
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+
+
+
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */
+
+  @extend %propace-header !optional;
+  @extend %propace-banner !optional;
+  @extend %propace-comunity !optional;
+  //@extend %propace-us !optional;
+  //@extend %propace-events !optional;
+  //@extend %propace-news !optional;
+  //@extend %propace-partners !optional;
+
+}
+
