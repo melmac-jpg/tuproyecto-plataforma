@@ -79,7 +79,6 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		afterRender: function() {
-
 			// get section
 			this.stuffType( this.parameters.type, this.parameters.action );
 		},

@@ -697,7 +697,6 @@ app || (app = {});
                     
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
-
                         if( resp.message && resp.redirect === false ) {
                         //console.log('nextModel', _this.model.toJSON());
                         //    console.log('resp',    resp);
