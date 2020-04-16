@@ -238,6 +238,17 @@
 										</div>
 									</div>
 								</li>
+								@if( Auth::user())
+									<li>
+										<div class="row">
+											<div class="small-12 columns input-field">
+												<label for="identification">Documento de identificación</label>
+												<input type="number" name="identification" id="identification" value="" class="keyup-search">
+		
+											</div>
+										</div>
+									</li>
+								@endif
 								@if( Auth::user()->hasRole(['mentor']))
 									<li>
 										<div class="row">

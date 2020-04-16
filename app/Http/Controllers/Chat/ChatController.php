@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 class ChatController extends Controller
 {
     /**
-     * Instantiate a new ForoController instance.
+     * Instantiate a new ChatController instance.
      */
     public function __construct()
     {
