@@ -122,6 +122,7 @@ app || (app = {});
 		render: function() {
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -597,7 +598,6 @@ app || (app = {});
 		},
 
 		onGetBasic: function (e) {
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false, replace: true} );
@@ -645,7 +645,7 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-
+			
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'convocatorias'}), {trigger: false, replace: true} );
