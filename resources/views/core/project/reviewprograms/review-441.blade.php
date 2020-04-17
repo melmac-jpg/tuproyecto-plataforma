@@ -7,7 +7,7 @@
 				<p>A continuación encontraras los resultados del diagnóstico de tu empresa/emprendimiento. Estos resultados se componen de una gráfica de radar con el puntaje de las tres áreas evaluadas, una recomendación general para cada área y recomendaciones de recursos con los que puedes fortalecer tu empresa/emprendimieno.</p>
 			</div>
 			<div class="inner-panel-program-review">
-				<canvas id="chart-area-result-program"></canvas>
+				<canvas id="chart-area-result-program" style="margin: 0;"></canvas>
 			</div>
 		</div>
 	</div>
