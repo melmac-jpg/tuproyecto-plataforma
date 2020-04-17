@@ -238,5 +238,15 @@ class RedUsuario extends Model
 			WHERE ( (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR
 				  (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.") )
 			AND codigo_institucion = ".RegistroSesion::getInstitution());
-   	}
+	   }
+	
+	public static function createUserChatRoom($user){
+		$chatkit = new Chatkit\Chatkit([
+			'instance_locator' => 'v1:us1:d1919572-61d4-4c8d-b5ff-dae39be99939',
+			'key' => '2bdfe82f-38c7-42cb-878c-69c985434cfa:TUudOpF2yuw16mmmLm9bYW3b/+gm3IyyWeKLMlUiN+Q='
+		  ]);
+
+		  return $chatkit;
+	}	
+	
 }

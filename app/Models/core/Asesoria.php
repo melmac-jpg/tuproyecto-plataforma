@@ -191,7 +191,7 @@ class Asesoria extends Model {
 	{
 		$mentorings = [];
 		$query = Asesoria::query();
-		$query->select('mentor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento',
+		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
@@ -268,7 +268,7 @@ class Asesoria extends Model {
 		}
 
 		if(Input::has('identification')) {	
-			$query->whereRaw("mentor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
+			$query->whereRaw("emprendedor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
 		$query->orderBy('fecha_asesoria', 'desc');
@@ -314,6 +314,7 @@ class Asesoria extends Model {
 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $advice->nombre_usuario_emprendedor;
+		$object->identificacion_usuario = $advice->identificacion_usuario;
 		$object->imagen_usuario_emprendedor = $advice->imagen_usuario_emprendedor;
 		$object->nickname_usuario_emprendedor = $advice->nickname_usuario_emprendedor;
         $object->short_name_emprendedor = $advice->short_name_emprendedor;
