@@ -238,7 +238,7 @@
 										</div>
 									</div>
 								</li>
-								@if( Auth::user())
+								@if( Auth::check() && Auth::user()->hasRole(['mentor']))
 									<li>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -248,8 +248,6 @@
 											</div>
 										</div>
 									</li>
-								@endif
-								@if( Auth::user()->hasRole(['mentor']))
 									<li>
 										<div class="row">
 											<div class="small-12 columns input-field">

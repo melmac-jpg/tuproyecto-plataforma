@@ -240,7 +240,7 @@
 										</div>
 									</div>
 								</li>
-								<?php if( Auth::user()): ?>
+								<?php if( Auth::check() && Auth::user()->hasRole(['mentor'])): ?>
 									<li>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -250,8 +250,6 @@
 											</div>
 										</div>
 									</li>
-								<?php endif; ?>
-								<?php if( Auth::user()->hasRole(['mentor'])): ?>
 									<li>
 										<div class="row">
 											<div class="small-12 columns input-field">
