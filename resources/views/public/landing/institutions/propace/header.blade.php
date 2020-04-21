@@ -1,6 +1,6 @@
 <header id="header-land" class="fixed header">
 	<div class="contain-top-bar sticky-top-menu">
-		<nav id="nav-header" class="top-bar" data-topbar role="navigation"{{-- data-options="sticky_on: small" --}}>
+		<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
 			{{-- tablet navigation top menu --}}
 			<ul class="title-area tablet-navigation-menu">

@@ -1,73 +1,52 @@
 <!-- SECCION QUE ES LA COMUNIDAD PROFACE-->
-<section id="" class="">
-	<div class="row">
-		<div class="small-8 small-offset-2 columns">
+<section id="comunidad1">
+	<div class="rows">
+		<div class="xlarge-8 xlarge-offset-2 columns" id="contenedor-comunidad1">
 			<h3 class="text-center">¿Qué es la Comunidad PROPACE?</h3>
-			<p>Es una comunidad especializada, líder de apoyo para los cuidadores formales o no formales. Un espacio para compartir experiencias, intereses propios e informarse a través de noticias, foros, capacitaciones y programas de formación para fortalecer herramientas de autocuidado. Disponible desde su computador o teléfono celular. Ser cuidador es un acto de amor. Propace reconoce, valora y visibiliza la labor de los cuidadores vinculando a las Fundaciones que comparten esta responsabilidad.</p>
-
+			<br><p class="text-center">Es una comunidad especializada, líder de apoyo para los cuidadores formales o no formales. Un espacio para compartir experiencias, intereses propios e informarse a través de noticias, foros, capacitaciones y programas de formación para fortalecer herramientas de autocuidado. Disponible desde su computador o teléfono celular.
+				<br><br> Ser cuidador es un acto de amor.
+				<br><br> Propace reconoce, valora y visibiliza la labor de los cuidadores vinculando a las Fundaciones que comparten esta responsabilidad.
+			</p>
 		</div>
 	</div>
 </section>
 <!-- SECCION POR QUE UNIRSE A NUESTRA COMUNIDAD-->
-<section>
-	<div class="row">
-		<div class="large-10 large-offset-1 columns">
+<section id="comunidad2">
+	<div class="rows">
+		<div class="xlarge-8 xlarge-offset-2 columns" id="contenedor-comunidad2">
 			<h5 class="text-center">¿Por qué unirse a nuestra comunidad virtual?</h5>
 			<div class="row">
 				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/comunity/imagen1-comunidad2.png" />
 				</div>
 				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/comunity/imagen2-comunidad2.png" />
 				</div>
 				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/comunity/imagen3-comunidad2.png" />
+					<p>Porque en nuestra comunidad valoramos, resaltamos y visibilizamos la labor de los cuidadores.</p>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
 <!-- SECCION UNASE A NUESTRA COMUNIDAD VIRTUAL-->
-<section>
-	<div class="row">
-		<div class="large-10 large-offset-1">
+<section id="comunidad3">
+	<div class="rows">
+		<div class="xlarge-10 xlarge-offset-1" id="contenedor-comunidad3">
 			<div class="row">
-				<div class="large-3 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
+				<div class="xlarge-3 columns" id="imagen-comunidad3">
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/comunity/logo_propace_dark.png" />
 				</div>
-				<div class="large-6 columns">
+				<div class="xlarge-6 columns" id="texto-comunidad3">
 					<h1>Únase a nuestra comunidad virtual</h1>
 				</div>
-				<div class="large-3 columns">
-					<button disabled>Registrese</button>
+				<div class="xlarge-3 columns" id="boton-comunidad3">
+					<button>Registrese</button>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
 
-<!-- SECCION VENTAJAS-->
-<section>
-	<div class="row">
-		<div class="large-10 large-offset-1 columns">
-			<h5 class="text-center">¿Por qué unirse a nuestra comunidad virtual?</h5>
-			<div class="row">
-				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
-				</div>
-				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
-				</div>
-				<div class="large-4 columns">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/profile-id.jpg" />
-					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquam, aperiam at corporis delectus dolorum ea eius hic impedit, itaque magnam magni molestias repellendus rerum similique unde ut veniam voluptas?</p>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
+

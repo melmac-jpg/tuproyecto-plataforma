@@ -1,0 +1,46 @@
+%propace-footer{
+  footer{
+    .rows{
+      #footer1{
+        background-color: #2B337A;
+        padding-top: 3rem;
+        padding-bottom: 1rem;
+        .rows{
+          div{
+            h3{
+              font-family: 'FiraSans Bold';
+              color: #fff;
+              font-size: 1.2rem;
+            }
+            p{
+              font-family: 'FiraSans Regular';
+              font-size: .9rem;
+              color: #fff;
+              a{
+                color: #EB1C5F;
+              }
+            }
+          }
+          #contenedor-redes{
+            margin-top: 1.8rem;
+            a{
+              i{
+                color:white;
+              }
+            }
+          }
+        }
+      }
+      #footer2{
+        background: #00B7F0;
+        .rows{
+          p{
+            margin-bottom: 0;
+            font-family: 'FiraSans Regular';
+            color: #2B337A;
+          }
+        }
+      }
+    }
+  }
+}
