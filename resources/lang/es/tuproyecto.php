@@ -348,6 +348,9 @@ return [
 		],
 		'payment' => 'De pago',
 		'free' => 'Gratis',
-		'inscription' => 'Inscribirme a este curso'
+		'inscription' => 'Inscribirme a este curso',
+		'filter'=> [
+			'title' => 'Cursos'
+		]
     ]
 ];
