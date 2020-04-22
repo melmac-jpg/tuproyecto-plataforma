@@ -473,6 +473,7 @@ class Convocatoria extends Model {
 
     public function notification($job, $parameters)
 	{
+
         $program_aplication_number = "";
         $program_aplication_date = "";
    		try {

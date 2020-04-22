@@ -50,9 +50,8 @@
 	
 	<?php echo $__env->make('layout.mainmenu', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
-	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas data-pepe>
+	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
-
 			
 			<?php if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() ): ?>
 				<?php echo $__env->make('auth.stripsignup', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

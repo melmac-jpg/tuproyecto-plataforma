@@ -64,5 +64,10 @@ return [
 		'payment' => 'Abiertos',
 		'free' => 'Cerrados',
 		'inscription' => 'Haz click aquí'
+	],
+
+	// Mail
+	'mail' => [
+		'program'=> 'Confirmación Inscripción en el programa'
 	]
 ];
