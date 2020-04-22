@@ -263,12 +263,12 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="large-6 columns  ">
+						<div class="large-6 columns">
 							<div class="flex-video widescreen vimeo dfc-successful-projects-video">
 								<iframe width="200" height="150" src="https://www.youtube.com/embed/IPhoVKM2RBo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 							</div>
 						</div>
-						<div class="large-6 columns ">
+						<div class="large-6 columns">
 							<h4 class="white-text dfc-successful-projects-text-title-mini">empledesepan</h4>
 							<p class="darkgrey-text paragraph-video">Institución Educativa San Rafael <br>
 								Buenaventura <br>

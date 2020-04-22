@@ -1,6 +1,12 @@
 %propace-comunity{
   #comunidad1{
-    height: 50vh;
+    height: 60vh;
+     @media #{$medium-only}{
+       height: 65vh;
+     }
+      @media #{$mobile-only}{
+        height: 90vh;
+      }
       .rows{
         #contenedor-comunidad1{
           padding: 2rem;
@@ -10,22 +16,38 @@
             font-size: 40px;
             font-weight: 500;
             color: #2B337A;
+            @media #{$mobile-only} {
+              font-size: 30px;
+              margin-top: 0;
+            }
           }
           p{
             margin-top: 1rem;
             color: #2B337A;
             font-family: 'FiraSans Regular';
             font-size: 18px;
+            @media #{$tablet-only}{
+              font-size: 23px;
+            }
+            @media #{$mobile-only}{
+              font-size: 17px;
+            }
           }
         }
       }
   }
   #comunidad2{
     background-color: #008CCE;
-    height: 82vh;
+    height: 70vh;
+    @media #{$mobile-only}{
+      height: 75vh;
+    }
     .rows{
       #contenedor-comunidad2{
         padding: 2rem;
+        @media #{$mobile-only}{
+          padding: 0;
+        }
         h5{
           margin-top: 2rem;
           margin-bottom: 4rem;
@@ -33,12 +55,18 @@
           font-size: 40px;
           font-weight: 500;
           color: #fff;
+          @media #{$mobile-only}{
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 1rem;
+          }
         }
         p{
-          margin-top: 1.6rem;
-          color: #feffffb8;
-          font-weight: 600;
-          font-size: 1.2rem;
+          text-align: center;
+          line-height: 1.3rem;
+          font-size: .92rem;
+          margin-top: 1rem;
+          color: #feffffe6;
           font-family: 'FiraSans Regular';
 
         }
@@ -49,6 +77,9 @@
   #comunidad3{
     background: #2B337A !important;
     height: 30vh;
+    @media #{$tablet-only} {
+      height: 25vh;
+    }
     .rows{
       #contenedor-comunidad3{
         .row{
@@ -61,6 +92,17 @@
               font-size: 40px;
               color: #fff;
               transform: translateY(6rem);
+              @media #{$medium-only}{
+                transform: translateY(4.5rem);
+              }
+              @media #{$tablet-only}{
+                font-size: 30px;
+                transform: translateY(1.5rem);
+              }
+              @media #{$mobile-only}{
+                font-size: 25px;
+                transform: translateY(1rem);
+              }
             }
           }
           #boton-comunidad3{
@@ -75,6 +117,9 @@
               border-radius: 15px;
               opacity: 1;
               margin-top:5.5rem;
+              @media #{$tablet-only}, #{$mobile-only}{
+                margin-top: 2.5rem;
+              }
             }
           }
         }

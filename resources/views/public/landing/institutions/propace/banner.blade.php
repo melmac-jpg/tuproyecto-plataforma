@@ -1,7 +1,8 @@
+<!-- BANNER PERSONALIZADO -->
 <section id="propace-banner">
 	<div class="propace-background">
 			<div class="rows">
-				<div class="xlarge-8 large-8 xlarge-offset-2 xlarge-offset-2" id="propace-banner-content">
+				<div class="xlarge-8 medium-12 xlarge-offset-2 medium-offset-0" id="propace-banner-content">
 					<h1>
 						COMUNIDAD DE CUIDADORES PROPACE
 					</h1>

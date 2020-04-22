@@ -2,10 +2,23 @@
   #propace-form{
     height: 80vh;
     padding: 5rem 0rem;
+    @media #{$tablet-only}{
+      height: 60vh;
+    }
+    @media #{$mobile-only}{
+      padding: 3rem 0rem;
+    }
     .row{
       #contenedor-form{
         .rows{
-          #contenedor-imagen{
+          p#terminos{
+            font-family: 'FiraSans Regular';
+            font-size: .9rem;
+            line-height: 1.2rem;
+            color: #2B337A;
+            a{
+              color: #C81C5F;
+            }
 
           }
           #contenedor-formulario{
