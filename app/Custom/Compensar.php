@@ -172,6 +172,7 @@ class Compensar
 			$data['groupings'] = $groupings;
 
 			$titles = $report->report->data_general->titulos_grupo;
+			dd($titles);
 			$totalGroups = $report->report->data_general->total_grupos;
 			$score = [];
 			foreach ($totalGroups as $totalScore) {
@@ -227,13 +228,12 @@ class Compensar
 
 			// Mail notification
 			$dataMail = [];
-			$dataMail['_subject'] = 'Resultados diagnostico Dinamiza';
-			$dataMail['_template'] = 'emails.custom.dinamiza.notification';
+			$dataMail['_subject'] = 'Resultados diagnostico Compensar';
+			$dataMail['_template'] = 'emails.custom.compensar.notification';
 			$dataMail['_to'] = $user->correo_electronico;
 			$dataMail['_to_name'] = $user->nombre_usuario;
 			$dataMail['_inst'] = $inst;
-			$data['_attach'] = [ $result['ObjectURL'] => $filename ];
-			$data['url_action'] = $result['ObjectURL'];
+			$dataMail['_url_action'] = $result['ObjectURL'];
 
 			SendEmail::notification($dataMail);
 
@@ -245,7 +245,7 @@ class Compensar
 	public static function diagnosticReport(Collection $answers, UsuarioEncuesta $userSurvey) {
 		$query = RespuestaEncuesta::query();
 		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"),
-			DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta)/COUNT(pregunta_encuesta.codigo_pregunta_encuesta), 2) as result'));
+			DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta), 0) as result'));
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
 		$query->join('core.grupo_pregunta_encuesta', 'grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_grupo_pregunta_encuesta');
