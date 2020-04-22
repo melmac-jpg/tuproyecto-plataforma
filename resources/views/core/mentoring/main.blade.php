@@ -241,7 +241,16 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										</div>
 									</div>
 								</li>
-								@if( Auth::user()->hasRole(['mentor']))
+								@if( Auth::check() && Auth::user()->hasRole(['mentor']))
+									<li>
+										<div class="row">
+											<div class="small-12 columns input-field">
+												<label for="identification">Documento de identificación</label>
+												<input type="number" name="identification" id="identification" value="" class="keyup-search">
+		
+											</div>
+										</div>
+									</li>
 									<li>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -344,7 +353,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</ul>
 			<% } %>
 	    </td>
-        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
+        <% } else if( codigo_estado == window._tp.getState['closed'] ){ %>
 	    <td class="text-right">
 	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question2" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>

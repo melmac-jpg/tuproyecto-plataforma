@@ -404,7 +404,7 @@ ProyectoController extends Controller {
 	*/
 	public function showUrl($id, $tab = null)
 	{
-    
+
 		// Type encrypt params
 		switch (Input::get('type')) {
 		    case 'encrypt':
@@ -418,7 +418,7 @@ ProyectoController extends Controller {
 		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
 		        break;
-		    default:
+			default:
 				$user = Entidad::getEntityUrl($id);
 				break;
 		}

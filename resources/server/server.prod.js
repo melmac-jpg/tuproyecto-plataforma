@@ -32,16 +32,17 @@ export default async function (app) {
             }
         },
         // fallback / default domain
-		key: fs.readFileSync('/usr/local/apache/ssl/redcoomeva/redcoomeva.key'),
-		cert: fs.readFileSync('/usr/local/apache/ssl/redcoomeva/STAR_redcoomeva_com.crt')
+		key: fs.readFileSync('/usr/local/apache/ssl/comunidademprendepais/comunidademprendepais.key'),
+		cert: fs.readFileSync('/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.crt')
 	};
-
+    console.log("Variable secureOpts :"+secureOpts)
 	// include dependencies
-	const serverssl = https.Server(secureOpts, app);
+    const serverssl = https.Server(secureOpts, app);
+    console.log("Variable serverssl: "+serverssl);
 
 	// call to connection to app and resources
     const connect = await (await import('./connect')).default(app);
-
+    console.log("Variable connect: "+connect);
 	// use websokect with socket.io
     (await import('./io')).default(serverssl, connect.sessionStore);
 

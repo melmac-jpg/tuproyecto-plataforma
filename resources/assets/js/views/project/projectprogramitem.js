@@ -83,7 +83,6 @@ app || (app = {});
 				$elToRender = this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project');
 
 			$(document).foundation('tab', 'toggle_active_tab', $elProgram.parent());
-
 			if( $('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').length ) {
 
 				window.Misc.setSpinner( $elToRender );
@@ -114,7 +113,7 @@ app || (app = {});
 
 			var templateReview = _.template( ($('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
 
-			console.log(resp);
+			console.log('respuesta', resp);
 
 			$elToRender.html( templateReview(resp) );
 

@@ -137,7 +137,8 @@ class Evento extends Model {
 	public static function getEvents(array $filters = [])
    	{
 
-   		$events = [];
+		   $events = [];
+	
 		$query = Evento::query();
         $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
@@ -225,7 +226,7 @@ class Evento extends Model {
 					$query->where('fecha_evento','>=',$date);
 				} else {
 					$date = date("Y-m-d");
-					$query->where('fecha_evento','>=',$date);
+					$query->where('fecha_fin_evento','>=',$date);
 				}
 
                 
@@ -275,7 +276,7 @@ class Evento extends Model {
                             AND usuario_institucion.codigo_usuario = ".Auth::user()->codigo_usuario."
                         JOIN core.usuario_evento ON usuario_institucion.codigo_usuario_institucion = usuario_evento.codigo_usuario_institucion AND 
                         usuario_evento.codigo_evento =  evento.codigo_evento ) AND
-                        (CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)");
+                        (CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_fin_evento >= CURRENT_DATE)");
         
                     $query->orWhere('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
 				    // Decrypt src-params
@@ -301,14 +302,20 @@ class Evento extends Model {
 				if(!empty($filters['event']) && $filters['event'] == 'mentoring') {
 					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
 				}
-				$query->whereBetween('fecha_evento',[$filters['start'], $filters['end']]);
+				if(!empty($filters['start']) && $filters['start'] ) {
+					//$query->where('evento.fecha_evento', '>=', $filters['start']);  
+				}
+				if(!empty($filters['end']) && $filters['end'] == 'mentoring') {
+					$query->where('evento.fecha_fin_evento', '<=', $filters['end']);  
+				}
+				  
 				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));    
                 $data = $query->get();
 		   		break;
 
 	    	default:
 
-	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
+	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_fin_evento >= CURRENT_DATE)');
 
     			$query->where('evento.privacidad_evento', false);
 				$query->where('evento.codigo_estado', Estado::getState('active'));
@@ -334,7 +341,7 @@ class Evento extends Model {
 						$object->title = $event->nombre_evento;
 						$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
                         $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
-                        $object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+                        $object->view = $event->fecha_fin_evento < date("Y-m-d") ? false : true;
                         $object->url_evento = $event->url_evento;
 
 
@@ -387,7 +394,7 @@ class Evento extends Model {
 						$object->imagen_evento = $event->imagen_evento;
                         $object->resumen_evento = $event->resumen_evento;
                         $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
-						$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+						$object->view = $event->fecha_fin_evento < date("Y-m-d") ? false : true;
 						$object->pago_evento = $event->pago_evento;
 						$object->nombre_organizador_principal = $event->nombre_organizador_principal;
 						$object->etapas = $event->etapas ? $event->etapas : null;
@@ -447,7 +454,7 @@ class Evento extends Model {
 		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
         $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
         $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
-		$object->view = $event->fecha_evento < date("Y-m-d") ? false : true;
+		$object->view = $event->fecha_fin_evento < date("Y-m-d") ? false : true;
 
 		// SEO
 		$object->nombre_facebook = $event->nombre_facebook;

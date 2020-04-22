@@ -4,6 +4,7 @@ return [
     'spanish' => 'Español',
     'english' => 'Ingles',
     'login' => 'Iniciar sesión',
+    'vote' => 'Registra tu voto',
     'login.join' => 'Unirse a esta comunidad',
     'logout' => 'Cerrar sesión',
     'profile' => 'Mi cuenta',

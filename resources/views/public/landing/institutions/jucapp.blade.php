@@ -7,7 +7,7 @@
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
 			<span></span>
-			<a href="#" class="close">&times;</a>
+			<a href="#" class="">&times;</a>
 		</div>
 
 		{{-- Header --}}

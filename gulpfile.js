@@ -496,7 +496,9 @@ var PATHS = {
 			'views/user/usermessagelist.js',
 			'views/user/usermessageitem.js',
 			'views/user/userproductlist.js',
+			'views/user/userprogramlist.js',
 			'views/user/userproductitem.js',
+			'views/user/userprogramitem.js',
 			'views/user/form/editprofile.js',
 			'views/user/form/usereditname.js',
 			'views/user/form/usereditlocation.js',
@@ -634,6 +636,8 @@ var PATHS = {
 			'views/favorite.js',
 			'views/gallery/galleryedititem.js',
 			'views/gallery/gallerylist.js',
+			'views/vote/vote.js',
+			'views/vote/voteverify.js',
 
 			// Route application
 			'routers/routes.js',

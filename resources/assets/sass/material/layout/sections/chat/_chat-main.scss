@@ -31,10 +31,12 @@
     }
     .content-chat {
       border-left: 1px solid #d7d7d7;
+      border-right: 1px solid #d7d7d7;
       .chat-screen{
-          max-height: 73.8vh;
-          height: auto;
           height: 80vh;
+          @media #{$small-only}, #{$mobile-only}{
+            height: 69vh;
+          }
         .chat-header {
           height: 12%;
           padding: 1.5rem;
@@ -44,20 +46,16 @@
         .chat-footer {
           height: 7%;
           position: absolute;
-          width: -webkit-fill-available;
+          width: 100%;
           bottom: 0;
           @media #{$small-only}, #{$mobile-only}{
             height: 8%;
           }
           form {
             input {
-              position: inherit;
-              bottom: 0;
-              margin: 0;
-              border-top: 1px solid #c7c7c7;
+              border-top: 1px solid #d7d7d7;
               border-bottom: 0;
-              padding: 0.2rem 0.8rem;
-              width: -webkit-fill-available;
+              text-indent: 10px;
             }
             button {
               background: none;
@@ -87,18 +85,24 @@
             margin-left: auto;
             background-color: #9B9B9B;
             color: #f1ecec;
+            span.message-time{
+              font-size: 12px;
+            }
           }
           li.message-other {
             list-style: none;
             width: 60%;
+            span.message-time{
+              font-size: 12px;
+            }
           }
         }
       }
     }
     .sidebar-2-chat {
-      border-left: 1px solid #d7d7d7;
       height: 80vh;
       overflow: auto;
+      padding: 0;
       ul.chat-rooms {
         margin: 0;
         li {

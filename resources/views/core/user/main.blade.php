@@ -27,10 +27,16 @@
 									<div class="mobile-12 columns">
 										<div class="profile-info-container mobile-only-text-center small-only-text-center tablet-only-text-center">
 											<div id="user-name-container" class="editable-item">
-												<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
-													<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
-													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-												</h4>
+												@if (App\Institucion::find(App\RegistroSesion::getInstitution())->edicion_nombres)
+													<h4 class="name-user-profile black-text edit-field bold-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+														<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
+														<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+													</h4>
+												@else
+													<h4 class="black-text bold-text">
+														<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
+													</h4>
+												@endif
 											</div>
 
 											<div id="user-location-container" class="editable-item clearfix">
@@ -161,6 +167,9 @@
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
+							</li>
+							<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+								<a href="#user-program" title="Convocatorias" class="get-program-user" aria-controls="user-program">Convocatorias</a>
 							</li>
 							@if( Auth::user()->ability('super-admin', 'view', ['module'  => '/marketplace']) )
 								<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
@@ -510,6 +519,25 @@
 									<ul id='user-product-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-products responsive-browse">
 										<!-- Render products list -->
 									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content user program --}}
+					<div class="content <%- tab=='convocatorias' ? 'active' : '' %> " id="user-program">
+						<div class="row">
+							<div class="tablet-3 medium-2 columns">						
+								<ul id='user-program-list' class="section table-of-contents no-bullet vertical" data-tab>
+									<!-- Render program list -->
+								</ul>
+							</div>
+							<div class="tablet-9 medium-10 columns">
+								<div class="tabs-content">
+									@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
+									<div id="content-review-program-user" class="content active section scrollspy">
+										{{-- Render review program --}}
+									</div>
 								</div>
 							</div>
 						</div>
@@ -1251,6 +1279,17 @@
 			</div>
 		</div>
 	</div>
+</script>
+
+{{-- item Program list --}}
+<script type="text/template" id="user-program-item-list-tpl">
+	<a href="#content-review-program-user" class="to-open-review">
+			<span class="gray-dark-text text-md"><%- nombre_convocatoria %></span>
+	</a>
+	<ul>
+		<li class="gray-dark-text text-sm"><%- nombre_fase %></li>
+		<li class="gray-dark-text text-sm"><%- fecha_registro_convocatoria %></li>
+	</ul>
 </script>
 
 {{-- post Discussion Message template --}}

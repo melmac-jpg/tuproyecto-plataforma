@@ -73,7 +73,8 @@ app || (app = {});
             'step/perfil': 'getStepProfile',
             'step/entidad': 'getStepEntity',
             'step/canales': 'getStepChannels',
-            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
+            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware',
+            'voto/verify/:vote': 'verifyVote',
         },
 
         /**
@@ -490,7 +491,7 @@ app || (app = {});
                 type: 'detail',
                 dataFilter: {},
                 project: this.projectModel
-            };
+            };            
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
@@ -546,7 +547,7 @@ app || (app = {});
         * @param String nickname
         */
         getUser: function (nickname, tab, queryString) {
-
+            
             var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {
@@ -1610,6 +1611,16 @@ app || (app = {});
                 });
                 this.confirmCommitment.render();
             });
+        },
+
+        verifyVote: function(vote) {
+            var view = new app.VoteVerifyView({
+                parameters: {
+                    vote: vote
+                }
+            });
+
+            view.render();
         }
 
     }) );

@@ -60,7 +60,8 @@ class RegistroSesion extends Model {
 		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
 
         Session::put('_google_analytics', $institution->google_analytics);
-        Session::put('_login_social', $institution->login_social);
+		Session::put('_login_social', $institution->login_social);
+		Session::put('_votacion_entidad', $institution->votacion_entidades);
 	}
 
 	public static function entrySteps()
@@ -101,6 +102,10 @@ class RegistroSesion extends Model {
 
 	public static function getInstitution() {
 		return Session::get( '_inst_key', Cookie::get('_inst_key') );
+	}
+
+	public static function getVotation() {
+		return Session::get( '_votacion_entidad', Cookie::get('_votacion_entidad') );
 	}
 
 	public static function getValidateIdentification() {

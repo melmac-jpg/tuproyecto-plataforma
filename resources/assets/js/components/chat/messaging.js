@@ -48,7 +48,6 @@ class Messaging extends Component {
       roomUsers,
       roomName,
     } = this.state;
-
       if (screen.width > 640) {
         return (
             <div className="App">
@@ -93,7 +92,7 @@ class Messaging extends Component {
                                  className="message-input"
                                  onChange={this.handleInput}
                           />
-                          <button type="submit">
+                          <button type="submit" className="button-send">
                               <span className="mdi mdi-send sky-blue">
                               </span>
                           </button>
