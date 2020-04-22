@@ -425,8 +425,17 @@
 
 //jucapp
 
-@import "landing/layout/sections/jucapp/jucapp-header";
-@import "landing/layout/sections/jucapp/jucapp-banner";
+  @import "landing/layout/sections/jucapp/jucapp-header";
+  @import "landing/layout/sections/jucapp/jucapp-banner";
+
+//propace
+
+  @import "landing/layout/sections/propace/propace-header";
+  @import "landing/layout/sections/propace/propace-banner";
+  @import "landing/layout/sections/propace/propace-comunity";
+  @import "landing/layout/sections/propace/propace-advantage";
+  @import "landing/layout/sections/propace/propace-form";
+  @import "landing/layout/sections/propace/propace-footer";
 
 // states
 // -----------------------------
@@ -516,3 +525,6 @@
   @import "landing/themes/cenisoft/cenisoft-main";
 // jucapp
   @import "landing/themes/jucapp/jucapp-main";
+
+// propace
+@import "landing/themes/propace/propace-main";
