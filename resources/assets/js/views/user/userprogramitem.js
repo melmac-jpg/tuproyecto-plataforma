@@ -44,7 +44,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
 
-            // reference to elements
+            // reference to elementss
 
 
             // fire when all already is loaded
