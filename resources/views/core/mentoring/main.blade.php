@@ -68,7 +68,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		{{-- main content mentoring --}}
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="container-sections-mentoring" class="panel-content radius">
+				<div id="container-sections-mentoring" class="">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 
 						<div class="row">
@@ -99,7 +99,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	{{--  mentor list view --}}
 	<script type="text/template" id="mentor-list-tpl">
 		<div class="row">
-			<div class="small-3 columns">
+			<div class="small-3 columns panel radius">
 				<div class="block-filters-choice">
 					{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor'))  !!}
 						<label class="label single text-left">Filtra tu búsqueda</label>
@@ -139,7 +139,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 			<div class="small-9 columns">
 				<div class="content-data-list">
-					<ul id="list-mentoring-mentor" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser">
+					<ul id="list-mentoring-mentor" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser no-padding">
 						{{-- Render mentors--}}
 					</ul>
 				</div>
@@ -149,7 +149,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 	{{-- view mentor item --}}
 	<script type="text/template" id="mentor-item-tpl">
-		<div class="item-carduser-list item-wrap-list radius">
+		<div class="item-carduser-list item-wrap-list panel radius no-padding">
 			<div class="top-item-carduser">
 				<ul class="inline-list-grid">
 					<li class="has-image">
@@ -247,7 +247,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 											<div class="small-12 columns input-field">
 												<label for="identification">Documento de identificación</label>
 												<input type="number" name="identification" id="identification" value="" class="keyup-search">
-		
+
 											</div>
 										</div>
 									</li>
