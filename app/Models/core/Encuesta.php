@@ -476,7 +476,7 @@ class Encuesta extends Model {
 			}
 			
 			if (in_array($this->codigo_encuesta, [Compensar::$diagnostic])) {
-				Compensar::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria);
+				Compensar::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria, RegistroSesion::getInstitutionUrl());
 			}
 
 			activity()
