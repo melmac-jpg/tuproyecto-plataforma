@@ -43,7 +43,7 @@ class Compensar
 		 return $response;
 	}
 
-	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call) {
+	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call, $url_inst) {
 		try {
 			// Init Graph
 			$graph = new JpGraph();
@@ -52,7 +52,7 @@ class Compensar
 
 			// call api report
 			$user_survey = TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]);
-			$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : session('institution')->url_institucion), $user_survey);
+			$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : $url_inst), $user_survey);
 
 			$client = new Client;
 			$report = $client->request('GET', $api_url)->getBody()->getContents();
