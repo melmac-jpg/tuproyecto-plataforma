@@ -1,24 +1,27 @@
 %propace-comunity{
   #comunidad1{
-    height: 60vh;
-     @media #{$medium-only}{
-       height: 65vh;
+    height: 450px;
+     @media #{$tablet-only}{
+       height: 630px;
      }
+      @media #{$medium-only}{
+        height: 530px;
+      }
       @media #{$mobile-only}{
-        height: 90vh;
+        height: 510px;
       }
       .rows{
         #contenedor-comunidad1{
-          padding: 2rem;
+          padding: 1.7rem 2rem;
           h3{
-            margin-top: 2rem;
+            margin-top: 1.7rem;
             font-family: 'FiraSans Bold';
-            font-size: 40px;
+            font-size: 45px;
             font-weight: 500;
             color: #2B337A;
             @media #{$mobile-only} {
-              font-size: 30px;
               margin-top: 0;
+              font-size: 22px;
             }
           }
           p{
@@ -30,7 +33,14 @@
               font-size: 23px;
             }
             @media #{$mobile-only}{
-              font-size: 17px;
+              font-size: 14px;
+              margin-top: 0rem;
+            }
+            @media #{$medium-only}{
+              font-size: 23px;
+            }
+            @media #{$xlarge-only}, #{$large-only}{
+              font-size: 20px;
             }
           }
         }
@@ -38,9 +48,13 @@
   }
   #comunidad2{
     background-color: #008CCE;
-    height: 70vh;
+    height: 590px;
     @media #{$mobile-only}{
-      height: 75vh;
+      height: 480px;
+      padding-top: 1rem;
+    }
+    @media #{$tablet-only}{
+      height: 450px
     }
     .rows{
       #contenedor-comunidad2{
@@ -60,6 +74,11 @@
             margin-top: 0;
             margin-bottom: 1rem;
           }
+          @media #{$tablet-only}{
+            font-size: 30px;
+            margin-top: 0;
+            margin-bottom: 2rem;
+          }
         }
         p{
           text-align: center;
@@ -76,9 +95,12 @@
   }
   #comunidad3{
     background: #2B337A !important;
-    height: 30vh;
+    height: 250px;
     @media #{$tablet-only} {
-      height: 25vh;
+      height: 260px;
+    }
+    @media #{$mobile-only} {
+      height: 180px;
     }
     .rows{
       #contenedor-comunidad3{
@@ -97,7 +119,7 @@
               }
               @media #{$tablet-only}{
                 font-size: 30px;
-                transform: translateY(1.5rem);
+                transform: translateY(1rem);
               }
               @media #{$mobile-only}{
                 font-size: 25px;
