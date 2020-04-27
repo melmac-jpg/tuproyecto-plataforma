@@ -76988,24 +76988,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             text-transform: capitalize;
             background: #E3531F; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-header.scss */
-#wrapper-land.wrapper-propace #header-land {
-  background: #2B337A !important; }
-
-/* line 3, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
-#wrapper-land.wrapper-propace #propace-banner .propace-background {
-  width: 100%;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-  background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/backgrounds/hero_image_comunidad.jpg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat; }
-  /* line 13, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
-  #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content {
-    padding-top: 40vh; }
-    /* line 15, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+/* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+#wrapper-land.wrapper-propace #propace-banner {
+  height: 700px; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+    #wrapper-land.wrapper-propace #propace-banner {
+      height: 590px; } }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+  #wrapper-land.wrapper-propace #propace-banner .propace-background {
+    padding-top: 250px;
+    height: 700px;
+    background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/backgrounds/hero_image_comunidad.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top; }
+    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+      #wrapper-land.wrapper-propace #propace-banner .propace-background {
+        padding-top: 200px; } }
+    @media only screen and (min-width: 0em) and (max-width: 30em) {
+      /* line 7, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+      #wrapper-land.wrapper-propace #propace-banner .propace-background {
+        padding-top: 215px;
+        height: 590px; } }
+    /* line 23, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
     #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content h1 {
       text-align: center;
       font-family: 'FiraSans Bold';
@@ -77015,21 +77022,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       color: #EB1C5F;
       opacity: 1; }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 15, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 23, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content h1 {
           font-size: 60px;
           line-height: 4rem; } }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 15, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 23, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content h1 {
           font-size: 60px;
           line-height: 4rem; } }
       @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 15, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 23, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content h1 {
           font-size: 40px;
           line-height: 3rem; } }
-    /* line 38, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+    /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
     #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content p {
       text-align: center;
       font-family: 'FiraSans Regular';
@@ -77039,24 +77046,24 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       opacity: 1;
       margin-top: 3rem; }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 38, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content p {
           width: 70%;
           margin-left: 15%; } }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 38, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content p {
           width: 70%;
           margin-left: 15%;
           font-size: 30px; } }
       @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 38, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
         #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content p {
           width: 80%;
           margin-left: 10%;
           font-size: 17px;
           margin-top: 0rem; } }
-    /* line 63, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+    /* line 71, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
     #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content button {
       display: block;
       margin: auto;
@@ -77068,63 +77075,85 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       border-radius: 15px;
       opacity: 1;
       margin-top: 3rem; }
+      @media only screen and (min-width: 0em) and (max-width: 30em) {
+        /* line 71, ../../resources/assets/sass/landing/layout/sections/propace/_propace-banner.scss */
+        #wrapper-land.wrapper-propace #propace-banner .propace-background .rows #propace-banner-content button {
+          margin-top: 0rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
 #wrapper-land.wrapper-propace #comunidad1 {
-  height: 60vh; }
+  height: 450px; }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    #wrapper-land.wrapper-propace #comunidad1 {
+      height: 630px; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad1 {
-      height: 65vh; } }
+      height: 530px; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad1 {
-      height: 90vh; } }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      height: 510px; } }
+  /* line 14, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
   #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 {
-    padding: 2rem; }
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    padding: 1.7rem 2rem; }
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 h3 {
-      margin-top: 2rem;
+      margin-top: 1.7rem;
       font-family: 'FiraSans Bold';
-      font-size: 40px;
+      font-size: 45px;
       font-weight: 500;
       color: #2B337A; }
       @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 13, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        /* line 16, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
         #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 h3 {
-          font-size: 30px;
-          margin-top: 0; } }
-    /* line 24, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+          margin-top: 0;
+          font-size: 22px; } }
+    /* line 27, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 p {
       margin-top: 1rem;
       color: #2B337A;
       font-family: 'FiraSans Regular';
       font-size: 18px; }
       @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-        /* line 24, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        /* line 27, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
         #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 p {
           font-size: 23px; } }
       @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 24, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        /* line 27, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
         #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 p {
-          font-size: 17px; } }
-/* line 39, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+          font-size: 14px;
+          margin-top: 0rem; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 27, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 p {
+          font-size: 23px; } }
+      @media only screen and (min-width: 75.0625em) and (max-width: 90em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 27, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        #wrapper-land.wrapper-propace #comunidad1 .rows #contenedor-comunidad1 p {
+          font-size: 20px; } }
+/* line 49, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
 #wrapper-land.wrapper-propace #comunidad2 {
   background-color: #008CCE;
-  height: 70vh; }
+  height: 590px; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 39, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    /* line 49, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad2 {
-      height: 75vh; } }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      height: 480px;
+      padding-top: 1rem; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 49, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    #wrapper-land.wrapper-propace #comunidad2 {
+      height: 450px; } }
+  /* line 60, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
   #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 {
     padding: 2rem; }
     @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      /* line 60, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
       #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 {
         padding: 0; } }
-    /* line 51, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    /* line 65, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 h5 {
       margin-top: 2rem;
       margin-bottom: 4rem;
@@ -77133,12 +77162,18 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-weight: 500;
       color: #fff; }
       @media only screen and (min-width: 0em) and (max-width: 30em) {
-        /* line 51, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        /* line 65, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
         #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 h5 {
           font-size: 25px;
           margin-top: 0;
           margin-bottom: 1rem; } }
-    /* line 64, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+        /* line 65, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+        #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 h5 {
+          font-size: 30px;
+          margin-top: 0;
+          margin-bottom: 2rem; } }
+    /* line 83, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad2 .rows #contenedor-comunidad2 p {
       text-align: center;
       line-height: 1.3rem;
@@ -77146,38 +77181,42 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       margin-top: 1rem;
       color: #feffffe6;
       font-family: 'FiraSans Regular'; }
-/* line 77, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+/* line 96, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
 #wrapper-land.wrapper-propace #comunidad3 {
   background: #2B337A !important;
-  height: 30vh; }
+  height: 250px; }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 77, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    /* line 96, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
     #wrapper-land.wrapper-propace #comunidad3 {
-      height: 25vh; } }
-  /* line 86, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      height: 260px; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 96, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+    #wrapper-land.wrapper-propace #comunidad3 {
+      height: 180px; } }
+  /* line 108, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
   #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #imagen-comunidad3 {
     margin-top: 1.5rem; }
-  /* line 90, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+  /* line 112, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
   #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #texto-comunidad3 h1 {
     font-family: 'FiraSans Bold';
     font-size: 40px;
     color: #fff;
     transform: translateY(6rem); }
     @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 90, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      /* line 112, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
       #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #texto-comunidad3 h1 {
         transform: translateY(4.5rem); } }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 90, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      /* line 112, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
       #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #texto-comunidad3 h1 {
         font-size: 30px;
-        transform: translateY(1.5rem); } }
+        transform: translateY(1rem); } }
     @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 90, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      /* line 112, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
       #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #texto-comunidad3 h1 {
         font-size: 25px;
         transform: translateY(1rem); } }
-  /* line 109, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+  /* line 131, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
   #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #boton-comunidad3 button {
     display: block;
     margin: auto;
@@ -77190,7 +77229,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     opacity: 1;
     margin-top: 5.5rem; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 109, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
+      /* line 131, ../../resources/assets/sass/landing/layout/sections/propace/_propace-comunity.scss */
       #wrapper-land.wrapper-propace #comunidad3 .rows #contenedor-comunidad3 .row #boton-comunidad3 button {
         margin-top: 2.5rem; } }
 
@@ -77227,11 +77266,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-titulo2 h1 {
         width: 100%;
         margin-left: 0;
-        font-size: 30px; } }
+        font-size: 26px; } }
 /* line 37, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
 #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items div > .text-middle {
   margin-top: 6rem; }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 0em) and (max-width: 30em) {
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 0em) and (max-width: 30em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
     /* line 37, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
     #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items div > .text-middle {
       margin-top: 1rem; } }
@@ -77261,113 +77300,88 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items div > .text-middle p {
         font-size: 1.35rem;
         line-height: 1.9rem; } }
-@media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-  /* line 67, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-  #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items div > .img-middle {
-    margin-top: 6rem; } }
 @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
   /* line 67, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
   #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items div > .img-middle {
     margin-top: 3rem; } }
-/* line 75, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+/* line 72, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
 #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor1 {
-  height: 65vh;
+  height: 500px;
   background: #00b7f0;
   background: linear-gradient(0deg, #00b7f0 0%, #00baf0 25%, #00c4f0 50%, #00d5f0 75%, #00e7f0 100%); }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 75, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor1 {
-      height: 75vh; } }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 75, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor1 {
-      height: 50vh; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 75, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+    /* line 72, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
     #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor1 {
-      height: 93vh; } }
-/* line 89, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+      height: 730px; } }
+/* line 80, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
 #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor2 {
-  height: 65vh;
+  height: 500px;
   background: #00b7f0;
   background: linear-gradient(180deg, #00b7f0 0%, #00baf0 25%, #00c4f0 50%, #00d5f0 75%, #00e7f0 100%); }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 89, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor2 {
-      height: 75vh; } }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 89, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor2 {
-      height: 50vh; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 89, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+    /* line 80, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
     #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor2 {
-      height: 93vh; } }
-/* line 103, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+      height: 650px; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 80, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor2 {
+      height: 450px; } }
+/* line 91, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
 #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor3 {
-  height: 65vh;
+  height: 500px;
   background: white;
   background: linear-gradient(0deg, #ffffff 0%, #fafefe 15%, #ecfbfc 30%, #d5f6f9 43%, #b5eff5 58%, #77e8f2 72%, #63e6f2 86%, #00e7f0 100%); }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 103, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor3 {
-      height: 75vh; } }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 103, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
-    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor3 {
-      height: 50vh; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 103, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+    /* line 91, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
     #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor3 {
-      height: 93vh; } }
+      height: 575px; } }
+  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 91, ../../resources/assets/sass/landing/layout/sections/propace/_propace-advantage.scss */
+    #wrapper-land.wrapper-propace #propace-advantage .rows #contenedor-items #contenedor3 {
+      height: 450px; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
 #wrapper-land.wrapper-propace #propace-form {
-  height: 80vh;
   padding: 5rem 0rem; }
-  @media only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
-    #wrapper-land.wrapper-propace #propace-form {
-      height: 60vh; } }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
     #wrapper-land.wrapper-propace #propace-form {
       padding: 3rem 0rem; } }
-  /* line 14, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows p#terminos {
     font-family: 'FiraSans Regular';
     font-size: .9rem;
     line-height: 1.2rem;
     color: #2B337A; }
-    /* line 19, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
     #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows p#terminos a {
       color: #C81C5F; }
-  /* line 25, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 21, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario h4 {
     font-family: 'FiraSans Regular';
     font-size: 1.2rem;
     color: #2B337A; }
-    /* line 29, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+    /* line 25, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
     #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario h4 a {
       color: #C81C5F; }
-  /* line 33, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario #terminos {
     font-family: 'FiraSans Regular';
     font-size: .9rem;
     line-height: 1.2rem;
     color: #2B337A; }
-    /* line 39, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
     #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario #terminos a {
       color: #C81C5F; }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 42, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario .row div i {
     color: #2B337A; }
-  /* line 49, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 45, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario .row div input {
     border: 1px solid #2B337A;
     margin-left: 2.4rem !important;
     text-indent: .5rem; }
-  /* line 54, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
+  /* line 50, ../../resources/assets/sass/landing/layout/sections/propace/_propace-form.scss */
   #wrapper-land.wrapper-propace #propace-form .row #contenedor-form .rows #contenedor-formulario .row div button {
     font-family: "FiraSans Bold";
     background: #2B337A;

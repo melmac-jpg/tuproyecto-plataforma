@@ -1,7 +1,7 @@
 <!-- SECCION QUE ES LA COMUNIDAD PROFACE-->
 <section id="comunidad1">
-	<div class="rows">
-		<div class="xlarge-8 medium-8 xlarge-offset-2 medium-offset-2 columns" id="contenedor-comunidad1">
+	<div class="rows columns">
+		<div class="xlarge-10 medium-12 xlarge-offset-1 medium-offset-0 columns" id="contenedor-comunidad1">
 			<h3 class="text-center">¿Qué es la Comunidad PROPACE?</h3>
 			<br><p class="text-center">Es una comunidad especializada, líder de apoyo para los cuidadores formales o no formales. Un espacio para compartir experiencias, intereses propios e informarse a través de noticias, foros, capacitaciones y programas de formación para fortalecer herramientas de autocuidado. Disponible desde su computador o teléfono celular.
 				<br><br> Ser cuidador es un acto de amor.
@@ -12,8 +12,8 @@
 </section>
 <!-- SECCION POR QUE UNIRSE A NUESTRA COMUNIDAD-->
 <section id="comunidad2">
-	<div class="rows">
-		<div class="xlarge-8 xlarge-offset-2 columns" id="contenedor-comunidad2">
+	<div class="rows columns">
+		<div class="xlarge-10 medium-12 xlarge-offset-1 medium-offset-0 columns" id="contenedor-comunidad2">
 			<h5 class="text-center">¿Por qué unirse a nuestra comunidad virtual?</h5>
 			<div class="row">
 				<div class="large-4 medium-4 tablet-6 columns">
@@ -35,7 +35,7 @@
 </section>
 <!-- SECCION UNASE A NUESTRA COMUNIDAD VIRTUAL PORTATIL/DESKTOP -->
 <section id="comunidad3">
-	<div class="rows hide-for-tablet-down show-for-medium-up">
+	<div class="rows columns hide-for-tablet-down show-for-medium-up">
 		<div class="xlarge-10 medium-10 xlarge-offset-1 medium-offset-1" id="contenedor-comunidad3">
 			<div class="row">
 				<div class="xlarge-2 medium-3 columns" id="imagen-comunidad3">
