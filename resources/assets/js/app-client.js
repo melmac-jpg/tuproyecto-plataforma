@@ -12,6 +12,7 @@ import { Provider } from 'react-redux';
 import factoryStore from './stores/store';
 
 let preloadedState = window.__PRELOADED_STATE__;
+
 // rewrite pagination recipe reducers to set like immutable values
 preloadedState = recipesToImmutable(preloadedState);
 
