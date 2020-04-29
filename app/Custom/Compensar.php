@@ -43,7 +43,7 @@ class Compensar
 		 return $response;
 	}
 
-	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call) {
+	public static function diagnostic(Usuario $user, UsuarioEncuesta $userSurvey, $inst, $call, $url_inst) {
 		try {
 			// Init Graph
 			$graph = new JpGraph();
@@ -52,7 +52,7 @@ class Compensar
 
 			// call api report
 			$user_survey = TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]);
-			$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : session('institution')->url_institucion), $user_survey);
+			$api_url = sprintf('%s/api/convocatoria/informe/%s', (App::environment('local') ? 'http://localhost/plataforma/public' : $url_inst), $user_survey);
 
 			$client = new Client;
 			$report = $client->request('GET', $api_url)->getBody()->getContents();
@@ -159,7 +159,7 @@ class Compensar
 			$groupings = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta', 'pagina_grupo_pregunta')->orderBy('pagina_grupo_pregunta', 'asc')->orderBy('codigo_grupo_pregunta_encuesta', 'asc')->get();
 
 			$data = [];
-			$data['title'] = 'Diagnostico compensar';
+			$data['title'] = 'Mis competencias emprendedoras';
 			$data['proyect'] = $user;
 			$data['nombre_encuesta'] = $survey->nombre_encuesta;
 			$data['survey'] = $survey;
@@ -172,6 +172,7 @@ class Compensar
 			$data['groupings'] = $groupings;
 
 			$titles = $report->report->data_general->titulos_grupo;
+			$titles_trans = $report->report->data_general->titulos_grupo_trans;
 			$totalGroups = $report->report->data_general->total_grupos;
 			$score = [];
 			foreach ($totalGroups as $totalScore) {
@@ -182,7 +183,7 @@ class Compensar
 			$graph->img->SetImgFormat('jpeg');
 			$graph->title->Set(utf8_decode("Resultado por área de la empresa"));
 
-			$graph->SetTitles($titles);
+			$graph->SetTitles($titles_trans);
 			$graph->SetCenter(0.5,0.55);
 			$graph->HideTickMarks();
 			$graph->axis->SetColor('darkgray@0.7');
@@ -227,13 +228,12 @@ class Compensar
 
 			// Mail notification
 			$dataMail = [];
-			$dataMail['_subject'] = 'Resultados diagnostico Dinamiza';
-			$dataMail['_template'] = 'emails.custom.dinamiza.notification';
+			$dataMail['_subject'] = 'Resultados diagnostico Compensar';
+			$dataMail['_template'] = 'emails.custom.compensar.notification';
 			$dataMail['_to'] = $user->correo_electronico;
 			$dataMail['_to_name'] = $user->nombre_usuario;
 			$dataMail['_inst'] = $inst;
-			$data['_attach'] = [ $result['ObjectURL'] => $filename ];
-			$data['url_action'] = $result['ObjectURL'];
+			$dataMail['_url_action'] = $result['ObjectURL'];
 
 			SendEmail::notification($dataMail);
 
@@ -244,8 +244,7 @@ class Compensar
 
 	public static function diagnosticReport(Collection $answers, UsuarioEncuesta $userSurvey) {
 		$query = RespuestaEncuesta::query();
-		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"),
-			DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta)/COUNT(pregunta_encuesta.codigo_pregunta_encuesta), 2) as result'));
+		$query->select('grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta as codigo_grupo', DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo"), DB::raw('round(SUM(opcion_encuesta.puntaje_opcion_encuesta), 0) as result'), DB::raw( "trim( upper( regexp_replace(grupo_pregunta_encuesta.nombre_grupo_pregunta_encuesta, E'<.*?>', '', 'g' )) ) as nombre_grupo_trans"));
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
 		$query->join('core.grupo_pregunta_encuesta', 'grupo_pregunta_encuesta.codigo_grupo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_grupo_pregunta_encuesta');
@@ -264,12 +263,15 @@ class Compensar
 	public static function getResultGeneral($totalGroups) {
 		$result = new \stdClass();
 		$titulos_grupo = [];
+		$titulos_grupo_trans = [];
 
 		foreach ($totalGroups as $groups) {
 			array_push($titulos_grupo, $groups->nombre_grupo);
+			array_push($titulos_grupo_trans, TuProyecto::accents($groups->nombre_grupo_trans));
 		}
 
 		$result->titulos_grupo = $titulos_grupo;
+		$result->titulos_grupo_trans = $titulos_grupo_trans;
 		$result->total_grupos = $totalGroups;
 	 	return $result;
 	}
