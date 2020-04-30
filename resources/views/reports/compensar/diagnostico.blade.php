@@ -8,6 +8,10 @@
 		</p>
 		<br>
 		<p>
+			El presente resultado, te servirá de referencia para identificar aquellas competencias en las que puedes tener una oportunidad de mejora (en la gráfica se encuentran hacia el centro), para lo cual te invitamos a que desarrolles tu plan de acción de una manera ordenada y con actividades concretas.
+		</p>
+		<br>
+		<p>
 			Encontrarás también, aquellas fortalezas que debes seguir cultivando (en la gráfica se encuentran hacia el centro) y enriqueciendo.
 		</p>
 		<br>
