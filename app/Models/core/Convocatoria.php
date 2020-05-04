@@ -318,7 +318,10 @@ class Convocatoria extends Model {
 			}
 
 			// Phases
-			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->orderBy('fecha_fin_fase','asc')->get();
+			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))
+			->orderBy('fecha_fin_fase','asc')
+			->orderBy('orden_fase','asc')->get();
+
 			$phases = [];
 			if(count($data) > 0) {
 				foreach ($data as $phase) {
