@@ -89,7 +89,7 @@ app || (app = {});
 			}else{
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
-
+			
 			this.collection.getFirstPage({ reset:true, data:_.clone(this.parameters.dataFilter) });
 		},
 
@@ -98,7 +98,7 @@ app || (app = {});
 		* @param Object callModel Model instance
 		*/
 		addOne: function (callModel) {
-
+			
 		   	var view = new app.ProjectProgramItemView({
 				model: callModel,
 				parameters: {

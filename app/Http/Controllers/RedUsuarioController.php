@@ -41,7 +41,11 @@ class RedUsuarioController extends Controller {
                 $user = Usuario::find($codigo_usuario);
                 if(!$user instanceof Usuario) {
                     abort(404);
-                }
+				}
+				
+				$chat = RedUsuario::createUserChatRoom($user);
+
+				dd($chat);
                 return response()->json(RedUsuario::getNetworkUsers( $request->all(), $user ));
             }
         }

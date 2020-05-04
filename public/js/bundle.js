@@ -129057,34 +129057,34 @@ module.exports = warning;
 
 },{}],666:[function(require,module,exports){
 module.exports={
-	"NODE_ENV": "development",
-	"TEST": false,
-	"port": 3001,
-	"host": "http://localhost",
-	"db": {
-		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
-	},
-	"redis": {
-		"port": 6379,
-		"host": "localhost"
-	},
-	"session": {
-		"secret": "TuProyecto",
-		"key": "tp"
-	},
-	"cookie": {
-		"secret": "TuProyecto"
-	},
-	"secure": false,
-	"loginsecure": false,
-	"sentry": "dsn",
-	"assetsPath": "/resources/assets",
-	"publicPath": "/public",
-	"relativePath": "../",
-	"BASE_PATHNAME": "/plataforma/public",
+    "NODE_ENV": "development",
+    "TEST": false,
+    "port": 3001,
+    "host": "http://localhost",
+    "db": {
+        "name": "tuproyecto",
+        "host": "localhost",
+        "username": "",
+        "password": ""
+    },
+    "redis": {
+        "port": 6379,
+        "host": "localhost"
+    },
+    "session": {
+        "secret": "TuProyecto",
+        "key": "tp"
+    },
+    "cookie": {
+        "secret": "TuProyecto"
+    },
+    "secure": false,
+    "loginsecure": false,
+    "sentry": "dsn",
+    "assetsPath": "/resources/assets",
+    "publicPath": "/public",
+    "relativePath": "../",
+    "BASE_PATHNAME": "/plataforma/public",
     "certs": [
         {
             "domain": "redcoomeva.com",
@@ -129447,6 +129447,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
 // resources/assets/js/app-client.js
 var preloadedState = window.__PRELOADED_STATE__;
+
 // rewrite pagination recipe reducers to set like immutable values
 preloadedState = (0, _reduxUtils.recipesToImmutable)(preloadedState);
 
@@ -145031,7 +145032,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'ecopetrol': 53,
                 'innpulsa': 51,
                 'dinamiza': 69,
-                'cenisoft': 46
+                'cenisoft': 46,
+                'compensar': 30
             },
 
             typeNotify: {

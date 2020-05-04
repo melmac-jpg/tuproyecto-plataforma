@@ -21,11 +21,11 @@
                     </div>
                     <div class="row">
 						<div class="small-12 columns input-field">
-							<i class="mdi mdi-textbox prefix"></i>
+							<i class="mdi mdi-account prefix"></i>
 							{!! Form::text('name', Input::old('name'), [
 								'id' => 'name_user_vote',
 								'class' => 'validate',
-								'required' => 'required',								
+								'required' => 'required',
 							])
 							!!}
 							<label for="name_user_vote" data-error="Campo obligatorio.">Nombre</label>
@@ -47,7 +47,7 @@
                         <div id="terms-content" class="terms-content text-left">
                             <input type="checkbox" name="manejo_datos" id="manejo_datos" value="yes" required="" class="validate">
                             <label for="manejo_datos" class="label-terms dark-text" data-error="Debes aceptar los los terminos de datos para continuar">
-                                Acepto los terminos de manejos de datos 
+                                Acepto los terminos de manejos de datos
                             </label>
                         </div>
                     </div>

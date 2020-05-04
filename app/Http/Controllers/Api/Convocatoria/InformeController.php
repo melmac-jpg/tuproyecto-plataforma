@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use App\UsuarioEncuesta, App\Usuario, App\RespuestaEncuesta, Custom\Innpulsa, Custom\Dinamiza;
+use App\UsuarioEncuesta, App\Usuario, App\RespuestaEncuesta, Custom\Innpulsa, Custom\Dinamiza, App\Custom\Compensar;
 
 class InformeController extends Controller
 {
@@ -86,11 +86,15 @@ class InformeController extends Controller
 			case Dinamiza::$diagnostic:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Dinamiza::diagnosticReport($answers, $userSurvey);
-				break;
+            break;
 			case Cenisoft::$diagnostic:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
-				break;
+            break;
+            case Compensar::$diagnostic:
+                $response->identificacion_usuario = $user->identificacion_usuario;
+                $response->report = Compensar::diagnosticReport($answers, $userSurvey);
+            break;
 		}
 
     	return response()->json($response);

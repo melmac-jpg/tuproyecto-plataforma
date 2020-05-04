@@ -88,6 +88,17 @@
       0 => 'Carbon\\Laravel\\ServiceProvider',
     ),
   ),
+  'pulkitjalan/google-apiclient' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'PulkitJalan\\Google\\GoogleServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'Google' => 'PulkitJalan\\Google\\Facades\\Google',
+    ),
+  ),
   'spatie/laravel-activitylog' => 
   array (
     'providers' => 

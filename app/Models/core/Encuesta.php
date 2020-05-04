@@ -454,7 +454,6 @@ class Encuesta extends Model {
 	 */
 
 	public function afterApplyDiagnostic(Usuario $user, Request $request, UsuarioEncuesta $userSurvey) {
-
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria')) {
 
@@ -474,6 +473,10 @@ class Encuesta extends Model {
 
 			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
 				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
+			}
+			
+			if (in_array($this->codigo_encuesta, [Compensar::$diagnostic])) {
+				Compensar::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria, RegistroSesion::getInstitutionUrl());
 			}
 
 			activity()

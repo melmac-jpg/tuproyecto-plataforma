@@ -2,7 +2,7 @@
 
 return [
 	'register' => [		
-		'invitation' => '<p class="text-center lighter-text gray-base-text">Para ser parte del programa de Emprendimiento <span class="sky-blue-text bold-text">:institution</span>, debes completar un registro y recibir confirmación.</p>'
+		'invitation' => '<p class="text-center lighter-text gray-base-text">Te invitamos a diligenciar el Formulario Unico del Programa de <span class="sky-blue-text bold-text">:institution</span></p>'
 	],
 	'event' => [
 		'button' => [
