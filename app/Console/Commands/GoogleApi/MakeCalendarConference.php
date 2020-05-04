@@ -45,7 +45,7 @@ use URL, DB, Log, Google;
     
 
         // Print the next 10 events on the user's calendar.
-        $calendarId =  env('GOOGLE_CALENDAR_ID','backend02tuproyecto@gmail.com');
+        $calendarId = 'laravel-calendar@quickstart-1587999455219.iam.gserviceaccount.com';
         $optParams = array(
         'maxResults' => 10,
         'orderBy' => 'startTime',
@@ -96,8 +96,8 @@ use URL, DB, Log, Google;
      
         try {
             $event = $service->events->insert($calendarId, $event);
-            $this->info('Event created: %s\n', $event->htmlLink);
             $response = $event->htmlLink;
+            $this->info('Conference Link: '.$event->htmlLink);
         } catch (Exception $e) {
             dd($e->getMessage());
         }
