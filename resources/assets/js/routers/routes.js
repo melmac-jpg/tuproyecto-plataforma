@@ -342,7 +342,7 @@ app || (app = {});
         * @param String queryString
         */
         getMentoringQuestion: function (question, queryString) {
-        
+
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
@@ -491,7 +491,7 @@ app || (app = {});
                 type: 'detail',
                 dataFilter: {},
                 project: this.projectModel
-            };            
+            };
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
@@ -547,7 +547,7 @@ app || (app = {});
         * @param String nickname
         */
         getUser: function (nickname, tab, queryString) {
-            
+
             var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {
@@ -1449,7 +1449,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-
+            console.log("llego");
             var queries = this.parseQueryString(queryString);
 
             var parameters = {

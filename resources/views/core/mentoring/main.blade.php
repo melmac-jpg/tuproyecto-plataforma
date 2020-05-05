@@ -10,13 +10,16 @@
             <div class="row">
                 <div class="small-12 columns">
                     <div class="tabs-container">
-                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-right" data-tab data-tab-init="is_hover:false">
+                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
+                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
+                            </li>
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
-                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
-                            </li>
+							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+								<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Procesos de mentorias</a>
+							</li>
                         </ul>
                     </div>
                 </div>
@@ -29,7 +32,7 @@
                 <div class="small-12 columns">
                     <dl class="sub-nav">
                         <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Mentoría<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+x                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
@@ -65,7 +68,7 @@
 		{{-- main content mentoring --}}
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="container-sections-mentoring" class="panel-content radius">
+				<div id="container-sections-mentoring" class="">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 
 						<div class="row">
@@ -96,7 +99,7 @@
 	{{--  mentor list view --}}
 	<script type="text/template" id="mentor-list-tpl">
 		<div class="row">
-			<div class="small-3 columns">
+			<div class="small-3 columns panel radius">
 				<div class="block-filters-choice">
 					{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor'))  !!}
 						<label class="label single text-left">Filtra tu búsqueda</label>
@@ -136,7 +139,7 @@
 
 			<div class="small-9 columns">
 				<div class="content-data-list">
-					<ul id="list-mentoring-mentor" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser">
+					<ul id="list-mentoring-mentor" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser no-padding">
 						{{-- Render mentors--}}
 					</ul>
 				</div>
@@ -146,7 +149,7 @@
 
 	{{-- view mentor item --}}
 	<script type="text/template" id="mentor-item-tpl">
-		<div class="item-carduser-list item-wrap-list radius">
+		<div class="item-carduser-list item-wrap-list panel radius no-padding">
 			<div class="top-item-carduser">
 				<ul class="inline-list-grid">
 					<li class="has-image">
@@ -244,7 +247,7 @@
 											<div class="small-12 columns input-field">
 												<label for="identification">Documento de identificación</label>
 												<input type="number" name="identification" id="identification" value="" class="keyup-search">
-		
+
 											</div>
 										</div>
 									</li>
@@ -311,7 +314,7 @@
 	    	<ul class="inline-list-grid">
 	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
 	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-	    				
+
 	    		</li>
 	    		<li>
 	    			<a href="#" title="<%- descripcion_asesoria %>" class="link-title tp_link-title"> <span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>: </span><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
@@ -429,7 +432,7 @@
 									</li>
 								</ul>
 							</label>
-							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %> 
+							<span class="inst-color-secondary"> <%- window.Misc.maxLen(nombre_emprendimiento, 20) %>
 							</span>
 							<p class="block-text-small ellipsis"><%- descripcion_asesoria %></p>
 						</div>
