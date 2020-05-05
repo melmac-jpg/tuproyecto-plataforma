@@ -795,7 +795,7 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="small-12 columns">  
+						<div class="small-12 columns">
                         <% if(typeof(objetivos_mentoria) !== 'undefined' && !_.isEmpty(objetivos_mentoria)){ %>
                         <label for="">Objetivos</label>
                         <ul class="targets-schedule-mentoring list-data-aside">
@@ -850,12 +850,12 @@
                             <% if(typeof(view) !== 'undefined' && view){%>
 								<div data-alert class="notice-box-tp text-center primaryy">
 									<span>
-                                        <a id="button-participate-unregistered-event" href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>"  target="_blank" class="button xsmall sky-blue radius  btn-bold btn-clean-margin waves-effect waves-light right"><?php echo e(transtp('event.button.participate')); ?></a>  
+                                        <a id="button-participate-unregistered-event" href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>"  target="_blank" class="button xsmall sky-blue radius  btn-bold btn-clean-margin waves-effect waves-light right"><?php echo e(transtp('event.button.participate')); ?></a>
 									</span>
 									<i class="icon-alert"></i>
 								</div>
-                            <% } %>    
-							</div> 
+                            <% } %>
+							</div>
 						<% }else if(stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
@@ -1651,19 +1651,19 @@
 			</div>
 		</div>
 
-		<div class="row col-equal-height align-bottom">
-			<div class="small-6 columns input-field">
+		<div class="row">
+			<div class="tablet-12 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
 				<label><?php echo e(transtp('entities.project.city_entrepreneurship')); ?> (*)</label>
 			</div>
+		</div>
 			<div class="tablet-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?> (*)</label>
 				<small class="error">¡La descripción es obligatoria!</small>
 			</div>
 
-		</div>
 			<small class="alert-text">(*) Campo obligatorio</small>
 	</script>
 

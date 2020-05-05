@@ -75,10 +75,11 @@ app || (app = {});
 			var attributes = this.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
-            console.log(attributes);    
+            console.log(attributes);
 			// Initialize attributes
 
 			this.$el.html( this.template(attributes) );
+
 
 			// reference to views
 			this.referenceToViews();

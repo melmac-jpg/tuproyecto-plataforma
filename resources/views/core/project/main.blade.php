@@ -525,7 +525,7 @@
 										</div>
 									<% } %>
 									</li>
-									@if (App\RegistroSesion::getVotation())	
+									@if (App\RegistroSesion::getVotation())
 										<li>
 											<div class="text-left">
 												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar</button>

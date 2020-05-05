@@ -74,7 +74,7 @@
 					<h1 class="text-center">Únase a nuestra comunidad virtual</h1>
 				</div>
 				<div class="mobile-12" id="boton-comunidad3">
-					<a href="<?php echo e(URL::route('register')); ?>">Registrese</a>
+					<button>Registrese</button>
 				</div>
 			</div>
 		</div>

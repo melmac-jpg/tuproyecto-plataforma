@@ -437,6 +437,14 @@
   @import "landing/layout/sections/propace/propace-form";
   @import "landing/layout/sections/propace/propace-footer";
 
+//San juan de avila
+
+  @import "landing/layout/sections/sja/sja-header";
+  @import "landing/layout/sections/sja/sja-banner";
+  @import "landing/layout/sections/sja/sja-campus";
+  @import "landing/layout/sections/sja/sja-teachers";
+  @import "landing/layout/sections/sja/sja-footer";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -528,3 +536,7 @@
 
 // propace
 @import "landing/themes/propace/propace-main";
+
+// San juan de avila
+
+@import "landing/themes/sja/sja-main";
