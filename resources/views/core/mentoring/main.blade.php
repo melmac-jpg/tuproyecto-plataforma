@@ -12,14 +12,11 @@
                     <div class="tabs-container">
                         <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
                             <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
                             </li>
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
-							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-								<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Procesos de mentorias</a>
-							</li>
                         </ul>
                     </div>
                 </div>
