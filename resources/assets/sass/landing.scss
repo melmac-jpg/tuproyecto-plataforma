@@ -445,6 +445,10 @@
   @import "landing/layout/sections/sja/sja-teachers";
   @import "landing/layout/sections/sja/sja-footer";
 
+//serviu
+
+  @import "landing/layout/sections/serviu/serviu-home";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -540,3 +544,7 @@
 // San juan de avila
 
 @import "landing/themes/sja/sja-main";
+
+// serviu
+
+@import "landing/themes/serviu/serviu-main";
