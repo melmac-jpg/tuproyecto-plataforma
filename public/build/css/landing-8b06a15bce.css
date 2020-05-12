@@ -77709,6 +77709,82 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-radius: 6px;
     text-indent: 18px; }
 
+/* line 3, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+#wrapper-land.wrapper-serviu .rows #image-background {
+  background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/serviu/Recursos_Mesa+de+trabajo+1+copia+3.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 720px; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+  #wrapper-land.wrapper-serviu .rows #image-background .rows div#logo {
+    margin-top: 150px;
+    background: rgba(250, 250, 250, 0.7);
+    padding: 2rem; }
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+    #wrapper-land.wrapper-serviu .rows #image-background .rows div#logo img {
+      width: 40%;
+      display: block;
+      margin: auto; }
+  /* line 19, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+  #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario {
+    height: 720px;
+    padding-top: 75px;
+    background: rgba(250, 250, 250, 0.7); }
+    /* line 23, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+    #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div {
+      display: block;
+      margin: auto;
+      padding: 0; }
+      /* line 27, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div #tittle-1 {
+        font-family: "FiraSans Regular";
+        font-size: 15px;
+        color: #000000; }
+      /* line 32, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div #tittle-2 {
+        font-family: "FiraSans Regular";
+        color: #000000;
+        margin-top: 50px; }
+        /* line 36, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+        #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div #tittle-2 a {
+          color: #AE1026; }
+      /* line 40, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div input {
+        padding: 5px;
+        background: #ffffff;
+        opacity: .6;
+        text-indent: 12px;
+        width: 80%;
+        display: block;
+        margin: auto;
+        border: none; }
+        /* line 49, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+        #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div input::placeholder {
+          color: #606060;
+          font-size: 10px;
+          font-family: "FiraSans Regular"; }
+      /* line 55, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div button {
+        width: 80%;
+        font-weight: bold;
+        background: #AE1026;
+        display: block;
+        margin: auto; }
+      /* line 62, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div img {
+        display: block;
+        margin: auto; }
+      /* line 66, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div small {
+        font-size: 10px;
+        font-family: "FiraSans Regular";
+        display: block;
+        color: #000000;
+        margin-top: 30px; }
+        /* line 72, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
+        #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div small a {
+          color: #AE1026; }
+
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -87447,6 +87523,19 @@ ul.drop-opt-create, ul.drop-opt-md {
 
 /* line 1, ../../resources/assets/sass/landing/themes/sja/_sja-main.scss */
 #wrapper-land.wrapper-sja {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */ }
+
+/* line 1, ../../resources/assets/sass/landing/themes/serviu/_serviu-main.scss */
+#wrapper-land.wrapper-serviu {
   /**
   * =========================
   * General styles
