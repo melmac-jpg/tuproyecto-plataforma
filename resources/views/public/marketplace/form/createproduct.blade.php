@@ -73,22 +73,22 @@
 		</div>
 		<br>
 		<div class="row">
-			<div class="tablet-3 columns">
+			<div class="tablet-6 columns">
 				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
 				<label for="domicilio_producto" class="thin-text">Envío Domicilio</label>
 			</div>
-			<div class="tablet-3 columns">
+			<div class="tablet-6 columns">
 				<input name="producto_oferta" id="producto_oferta" type="checkbox" value="true" class="filled-in">
 				<label for="producto_oferta" class="thin-text">Recibir Oferta</label>
 			</div>
-			<div class="tablet-3 columns">
+			{{-- <div class="tablet-3 columns">
 				<input name="acuerdo_producto" id="acuerdo_producto" type="checkbox" value="true" class="filled-in">
 				<label for="acuerdo_producto" class="thin-text">Acuerdo de servicio</label>
-			</div>
-            <div class="tablet-3 columns">
+			</div> --}}
+            {{-- <div class="tablet-3 columns">
 				<input name="producto_sin_precio" id="producto_sin_precio" type="checkbox" value="true" class="filled-in">
 				<label for="producto_sin_precio" class="thin-text">Producto sin precio</label>
-			</div>
+			</div> --}}
 		</div>
 		<br>
 		<div class="row">
