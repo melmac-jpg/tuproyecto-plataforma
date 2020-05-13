@@ -108,7 +108,7 @@ class Producto extends BaseModel {
 
 
    	public static function getProducts()
-   	{		
+   	{
    		$products = [];
 		$query = Producto::query();
 		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto',
@@ -120,7 +120,8 @@ class Producto extends BaseModel {
 			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito')),
             DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion / 100 * precio_producto ELSE null END) AS descuento"),
             DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion ELSE null END) AS porcentaje_descuento"),
-            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.codigo_promocion ELSE null END) AS promotion_code")
+			DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.codigo_promocion ELSE null END) AS promotion_code"),
+			DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN (SELECT CURRENT_DATE <= promocion.fecha_fin_promocion FROM core.promocion WHERE detalle_promocion.codigo_promocion = promocion.codigo_promocion) ELSE null END) AS activation_promotion")
 		);
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
@@ -151,7 +152,7 @@ class Producto extends BaseModel {
         $query->leftJoin('core.detalle_promocion', function($join){
             $join->on('producto.codigo_producto', '=', 'detalle_promocion.codigo_producto')
                 ->where('detalle_promocion.codigo_estado', Estado::getState('active'));
-        });
+		});
 
         if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
@@ -365,7 +366,8 @@ class Producto extends BaseModel {
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
             (Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito')),
             DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion / 100 * precio_producto ELSE null END) AS descuento"),
-            DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion ELSE null END) AS porcentaje_descuento")
+			DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN detalle_promocion.porcentaje_descuento_promocion ELSE null END) AS porcentaje_descuento"),
+			DB::raw("(CASE WHEN detalle_promocion.codigo_promocion IS NOT NULL THEN (SELECT CURRENT_DATE <= promocion.fecha_fin_promocion FROM core.promocion WHERE detalle_promocion.codigo_promocion = promocion.codigo_promocion) ELSE null END) AS activation_promotion")
 		);
 
 		// Enterprise
@@ -468,6 +470,7 @@ class Producto extends BaseModel {
 		$object->descuento = ($descuento > 0) ? $descuento : null;
 		$object->porcentaje_descuento = $product->porcentaje_descuento;
 		$object->promotion_code = $product->promotion_code;
+		$object->activacion_promocion = $product->activation_promotion;
 
 		// Data user seller
 		$object->nombre_usuario = $product->nombre_usuario;
