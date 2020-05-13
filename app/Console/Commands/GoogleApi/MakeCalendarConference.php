@@ -40,7 +40,7 @@ use URL, DB, Log, Google;
     {
   
         $client = Google::getClient();
-        $service =  Google::make('calendar');
+        $service =  Google::make('Calendar');
 
     
 
@@ -57,13 +57,13 @@ use URL, DB, Log, Google;
         // start event datetime
         // $start = '2020-05-05T17:00:00-07:00';
         $start =  Carbon::now()->toIso8601String();
-        $eventDateTimeStart =  Google::make('calendar_eventdatetime');
+        $eventDateTimeStart =  Google::make('Calendar_EventDateTime');
         $eventDateTimeStart->setDateTime($start);
         
         // end event datetime
         // $end = '2020-05-05T17:01:00-07:00';
         $end =  Carbon::now()->addHour()->toIso8601String();
-        $eventDateTimeEnd =  Google::make('calendar_eventdatetime');
+        $eventDateTimeEnd =  Google::make('Calendar_EventDateTime');
         $eventDateTimeEnd->setDateTime($end);;
         
         $events = [];
@@ -79,7 +79,7 @@ use URL, DB, Log, Google;
         $count =  !empty($events) ? count($events) : 0 ; 
 
         // $event 
-        $event =  Google::make('calendar_event');
+        $event =  Google::make('Calendar_Event');
         $event->setSummary('VideoConference start at ' . $start);
         $event->setLocation('VideoConference');
         $event->setDescription("VideoConference");
@@ -96,11 +96,32 @@ use URL, DB, Log, Google;
      
         try {
             $event = $service->events->insert($calendarId, $event);
-            $response = $event->htmlLink;
-            $this->info('Conference Link: '.$event->htmlLink);
+            $this->info('Event Link: '.$event->htmlLink);
         } catch (Exception $e) {
             dd($e->getMessage());
         }
+
+        try {
+
+          $conferenceSolutionKey =  Google::make('Calendar_ConferenceSolutionKey');
+          $conferenceSolutionKey->setType('eventHangout');
+          //$conferenceSolution =  Google::make('Calendar_ConferenceSolution');
+          //$conferenceSolution->setKey($conferenceSolutionKey);
+          $conference =  Google::make('Calendar_ConferenceData');
+          $conferenceRequest =  Google::make('Calendar_CreateConferenceRequest');
+          $conferenceRequest->setRequestId('randomString12345');
+          $conferenceRequest->setConferenceSolutionKey($conferenceSolutionKey);
+          $conference->setCreateRequest($conferenceRequest);
+          $event->setConferenceData($conference);
+          $event = $service->events->patch($calendarId, $event->id, $event, ['conferenceDataVersion' => 1]);
+
+          $this->info(sprintf('<br>Conference created: %s', $event->hangoutLink));
+      
+
+      } catch (Exception $e) {
+          dd($e->getMessage());
+      }
+
 
         return $response;
     }
