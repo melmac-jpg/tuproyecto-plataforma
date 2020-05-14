@@ -77487,53 +77487,54 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 /* line 16, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div button {
   margin: 100px 0px;
-  font-size: 20px;
-  font-weight: bold; }
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: none; }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
     /* line 16, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div button {
       font-size: 17px; } }
-/* line 24, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 25, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div .btn-1 {
   background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/san+juan+de+avila/btnimg2.png);
   background-size: cover;
   padding: 1.5rem;
   border-radius: 8px; }
-/* line 30, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 31, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div .btn-2 {
   background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/san+juan+de+avila/btnimg2.png);
   background-size: cover;
   padding: 1.5rem;
   border-radius: 8px; }
-/* line 36, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 37, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div .btn-3 {
   background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/san+juan+de+avila/btnimg3.png);
   background-size: cover;
   padding: 1.5rem;
   border-radius: 8px; }
-/* line 45, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 46, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs li {
   width: 12.5%;
   text-align: center;
   padding: 1rem 1rem !important; }
-  /* line 49, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 50, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs li a {
     background: white;
     color: #272859;
     padding: 0 !important; }
-    /* line 53, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+    /* line 54, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs li a:focus {
       color: white;
       background: #C7012E;
       border-radius: 12px; }
-/* line 65, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 66, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel {
   box-shadow: 0px 3px 4px #00000033;
   border-radius: 20px; }
-  /* line 68, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 69, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel:hover {
     box-shadow: 0px 0px 15px #00000033; }
-  /* line 71, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 72, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-header {
     height: 30px;
     border-radius: 20px 20px 0px 0px;
@@ -77541,90 +77542,90 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     font-size: 12px;
     font-weight: bold;
     line-height: 30px; }
-  /* line 79, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 80, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-body {
     height: 270px; }
-    /* line 81, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+    /* line 82, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-body h4 {
       letter-spacing: 2px;
       padding: 1rem;
       margin: 0; }
-    /* line 86, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+    /* line 87, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-body p {
       font-size: 13px;
       color: #828282; }
-  /* line 91, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 92, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel hr {
     width: 80%;
     display: block;
     margin: auto; }
-  /* line 96, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 97, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-footer {
     padding: 10px;
     height: 45px; }
-    /* line 101, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+    /* line 102, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-footer div div p {
       font-size: 12px; }
-    /* line 106, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+    /* line 107, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .panel .panel-footer hr {
       transform: rotate(90deg);
       width: 18px;
       display: block;
       margin: auto; }
-/* line 115, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 116, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card1 .panel-header {
   background: #1EC0FF; }
-/* line 119, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 120, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card1 .panel-body h4 {
   color: #1EC0FF; }
-/* line 125, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 126, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card2 .panel-header {
   background: #7ED321; }
-/* line 129, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 130, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card2 .panel-body h4 {
   color: #7ED321; }
-/* line 135, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 136, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card3 .panel-header {
   background: #C7012E; }
-/* line 139, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 140, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card3 .panel-body h4 {
   color: #C7012E; }
-/* line 145, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 146, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card4 .panel-header {
   background: #8B572A; }
-/* line 150, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 151, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .contenedor div div.sja-tabs .tabs-content .content .rows div .card4 .panel-body h4 {
   font-size: 18px;
   color: #8B572A; }
-/* line 164, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 165, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .rows #contenedor-info {
   height: 90px;
   background: #C7012E;
   padding: 1.5rem 0rem; }
-  /* line 168, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 169, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .rows #contenedor-info p {
     font-weight: bold;
     line-height: 40px;
     color: white; }
     @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 168, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+      /* line 169, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
       #wrapper-land.wrapper-sja #sja-campus .rows #contenedor-info p {
         font-size: .8rem; } }
-  /* line 176, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 177, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .rows #contenedor-info button {
     background: #272859;
     font-weight: bold;
     border-radius: 8px; }
-/* line 185, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+/* line 186, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
 #wrapper-land.wrapper-sja #sja-campus .row #contenedor-vale-la-pena .row {
   margin-top: 50px; }
-  /* line 187, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 188, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .row #contenedor-vale-la-pena .row h3 {
     color: #272859; }
-  /* line 190, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 191, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .row #contenedor-vale-la-pena .row p {
     font-size: .9rem; }
-  /* line 193, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
+  /* line 194, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
   #wrapper-land.wrapper-sja #sja-campus .row #contenedor-vale-la-pena .row button {
     background: #C7012E;
     color: white;

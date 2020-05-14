@@ -5,44 +5,38 @@
 	<div class="innpulsa-slick-stats">
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">3.413</h3>
+                <h3 class="title-medium stat-number">6.300</h3>
                 <p class="stats-numbers-text white-text">Postulaciones</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">$12.280</h3>
-                <p class="stats-numbers-text white-text">Millones en llaves destinadas a 399 emprendimientos</p>
+                <h3 class="title-medium stat-number" style="font-size: 17px !important;">$18.100.000.000</h3>
+                <p class="stats-numbers-text white-text">Millones en llaves destinadas a 600 emprendimientos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">827</h3>
+                <h3 class="title-medium stat-number">1335</h3>
                 <p class="stats-numbers-text white-text">Acuerdos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">95</h3>
-                <p class="stats-numbers-text white-text">Empresas</p>
+                <h3 class="title-medium stat-number">600</h3>
+                <p class="stats-numbers-text white-text">Emprendimientos</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">60%</h3>
+                <h3 class="title-medium stat-number">33%</h3>
                 <p class="stats-numbers-text white-text">Crecimiento en ventas</p>
             </div>
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">42</h3>
+                <h3 class="title-medium stat-number">39</h3>
                 <p class="stats-numbers-text white-text">Crecimiento en empleados</p>
-            </div>
-        </div>
-        <div class="wrap-img-slider">
-            <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">47%</h3>
-                <p class="stats-numbers-text white-text">Crecimiento en clientes</p>
             </div>
         </div>
     </div>
