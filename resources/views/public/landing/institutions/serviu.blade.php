@@ -9,6 +9,7 @@
 			<span></span>
 			<a href="#" class="close">&times;</a>
 		</div>
+		@include('public.landing.institutions.serviu.header')
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 			{{-- requisitos --}}
 			@include('public.landing.institutions.serviu.home')
