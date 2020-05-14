@@ -15,8 +15,9 @@
           div{
             button{
               margin: 100px 0px;
-              font-size: 20px;
+              font-size: 22px;
               font-weight: bold;
+              text-transform: none;
               @media #{$medium-only, $tablet-only}{
                 font-size: 17px;
               }

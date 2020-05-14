@@ -403,6 +403,7 @@ app || (app = {});
         * render info classification
         */
         renderInfoClassification: function (model, value, opts) {
+            
             this.$('#product-infoclasification-container').html( this.templateClassification(this.model.toJSON()) );
             this.ready();
         },

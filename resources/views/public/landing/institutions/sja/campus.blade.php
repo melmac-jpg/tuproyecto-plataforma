@@ -77,7 +77,7 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 7</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
@@ -108,7 +108,7 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 7-8-9</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
@@ -139,7 +139,7 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 10-11</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
