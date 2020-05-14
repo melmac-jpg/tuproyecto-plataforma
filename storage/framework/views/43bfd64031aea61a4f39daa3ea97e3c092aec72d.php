@@ -53,8 +53,11 @@
 		<div class="save-section">
 			<div class="row">
 				<% if(typeof codigo_estado != 'undefined' && codigo_estado != window._tp.getState['pending']){ %>
-					<div class="tablet-4 tablet-offset-4 columns">
+					<div class="tablet-2 tablet-offset-4 columns">
 						<a href="<%- Route.route('marketplace.ventas.promocion.index') %>" class="button white btn-shadow xmedium expand radius">Cancelar</a>
+					</div>
+					<div class="tablet-2 columns text-right end">
+						<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow expand radius">
 					</div>
 				<% }else{ %>
 					<div class="tablet-2 tablet-offset-4 columns">
@@ -64,6 +67,7 @@
 						<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow expand radius">
 					</div>
 				<% } %>
+					
 			</div>
 		</div>
 	<?php echo Form::close(); ?>
