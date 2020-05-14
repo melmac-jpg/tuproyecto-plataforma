@@ -68,7 +68,7 @@ app || (app = {} );
             var attributes = this.model.toJSON();
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
             attributes.oferta = this.purchaseModel.get('valor_total_compra') || 0;
-
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             // Initilize attributes

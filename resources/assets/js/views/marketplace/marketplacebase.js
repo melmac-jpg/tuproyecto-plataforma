@@ -65,7 +65,7 @@ app || (app = {});
 			var attributes = {};
 			attributes.tab = this.parameters.tab;
 			attributes.action = this.parameters.action;
-
+			
 			this.$el.html( this.template(attributes) );
 
 			$( window ).off("scroll");
