@@ -64409,19 +64409,19 @@ module.exports = require('./lib/React');
 
 },{}],213:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "development",
+    "NODE_ENV": "production",
     "TEST": false,
-    "port": 3001,
-    "host": "http://localhost",
+    "port": 8443,
+    "host": "https://coposoftware.com",
     "db": {
         "name": "tuproyecto",
-        "host": "localhost",
-        "username": "",
-        "password": ""
+        "host": "172.31.44.90",
+        "username": "tuproyecto",
+        "password": "mongoTupr0y3ct0"
     },
     "redis": {
         "port": 6379,
-        "host": "localhost"
+        "host": "172.31.44.90"
     },
     "session": {
         "secret": "TuProyecto",
@@ -64479,7 +64479,14 @@ module.exports={
             "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
             "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
             "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
+        },
+        {
+            "domain": "comunidademprendepais.com",
+            "key": "/usr/local/apache/ssl/comunidademprendepais/comunidademprendepais.key",
+            "cert": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.crt",
+            "ca": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.ca-bundle"
         }
+
     ]
 }
 },{}],214:[function(require,module,exports){
