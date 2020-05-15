@@ -35,13 +35,14 @@ class ProductoController extends Controller {
 	 */
 	public function index()
 	{
-		if(Request::ajax()){			
+		if(Request::ajax()){	
 			if(Request::has('user')){				
 				return Response::json(Producto::productsByUser());
 			}
-			if(Request::has('list') || Request::has('dataId')){				
+			if(Request::has('list') || Request::has('dataId')){			
 				return Response::json(Producto::productsList());
 			}
+
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
