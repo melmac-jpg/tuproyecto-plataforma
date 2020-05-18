@@ -45,7 +45,8 @@ class RegistroSesion extends Model {
 
 		// Type Payment
 		$type_payment = TipoPagoInstitucion::getTypePaymentInstitution($institution->codigo_institucion);
-		if ($type_payment != null) {
+		
+		if ($type_payment instanceof TipoPagoInstitucion) {
 			Cookie::queue(Cookie::forever('_inst_coin', $type_payment->coin));
 		}
 
@@ -64,11 +65,14 @@ class RegistroSesion extends Model {
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 		Session::put('_inst_voucher_encuesta_general', self::voucherGeneralEvaluation($institution->codigo_institucion) ?: NULL );
 		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
-		Session::put('_inst_coin', $type_payment->coin);
 
         Session::put('_google_analytics', $institution->google_analytics);
 		Session::put('_login_social', $institution->login_social);
 		Session::put('_votacion_entidad', $institution->votacion_entidades);
+
+		if ($type_payment instanceof TipoPagoInstitucion) {
+			Session::put('_inst_coin', $type_payment->coin);
+		}
 	}
 
 	public static function entrySteps()
