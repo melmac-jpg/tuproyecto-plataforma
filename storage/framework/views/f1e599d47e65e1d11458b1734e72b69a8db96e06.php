@@ -294,39 +294,41 @@
 
 												
 												<div class="row">
-													<div class="small-3 columns">
-														<div class="wallet-section">
-															<div class="panel-content with-title radius">
-																<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
-																	<span class="left">Monedero</span><i class="mdi mdi-wallet mdi-18 gray-light vcenter"></i>
-																</h6>
-																<div class="user-wallet">
-																	<ul class="list-separator no-bullet">
-																		<li>
-																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
-																				<li class="text-left">
-																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
-																				</li>
-																				<li class="text-right">
-																					<span class="black-text text-sm"><?php echo e(App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0'); ?></span>
-																				</li>
-																			</ul>
-																		</li>
-																		<li>
-																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
-																				<li class="text-left">
-																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
-																				</li>
-																				<li class="text-right">
-																					<span class="ballance-number bold-text"><?php echo e(App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0'); ?></span>
-																				</li>
-																			</ul>
-																		</li>
-																	</ul>
+													<?php if(App\RegistroSesion::getIntitutionTypeCoin()): ?>
+														<div class="small-3 columns">
+															<div class="wallet-section">
+																<div class="panel-content with-title radius">
+																	<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+																		<span class="left">Monedero</span><i class="mdi mdi-wallet mdi-18 gray-light vcenter"></i>
+																	</h6>
+																	<div class="user-wallet">
+																		<ul class="list-separator no-bullet">
+																			<li>
+																				<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																					<li class="text-left">
+																						<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
+																					</li>
+																					<li class="text-right">
+																						<span class="black-text text-sm"><?php echo e(App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0'); ?></span>
+																					</li>
+																				</ul>
+																			</li>
+																			<li>
+																				<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																					<li class="text-left">
+																						<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
+																					</li>
+																					<li class="text-right">
+																						<span class="ballance-number bold-text"><?php echo e(App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0'); ?></span>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</div>
 																</div>
 															</div>
 														</div>
-													</div>
+													<?php endif; ?>
 
 													
 													<div class="small-9 columns">
