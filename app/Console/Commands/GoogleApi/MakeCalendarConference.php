@@ -69,12 +69,12 @@ use URL, DB, Log, Google, SendEmail;
 
         $eventAtendeesList = [];
          // event attendee 
-         $eventAtendee =  Google::make('calendar_eventattendee');
-         $eventAtendee->setEmail('refo44@gmail.com');
+         $eventAtendee =  Google::make('Calendar_EventAttendee');
+         $eventAtendee->setEmail('diego.gomez@tuproyecto.com');
          $eventAtendeesList[] = $eventAtendee;
 
-         $eventAtendee =  Google::make('calendar_eventattendee');
-         $eventAtendee->setEmail('backend02tuproyecto@gmail.com');
+         $eventAtendee =  Google::make('Calendar_EventAttendee');
+         $eventAtendee->setEmail('sebastians@me.com');
          $eventAtendeesList[] = $eventAtendee;
         
         
@@ -143,9 +143,17 @@ use URL, DB, Log, Google, SendEmail;
           $data = [];
           $data['_template'] = 'emails.meet';
           $data['_subject'] = "Agenda de meet";
-          $data['_to'] = "refo44@gmail.com";
-          $data['to_copy'] = 'backend02tuproyecto@gmail.com';
+          $data['_to'] = "diego.gomez@tuproyecto.com";
           $data['_to_name'] = "Diego Gomez";
+          $data['_inst'] = 51;
+          $data['_url'] = $event->hangoutLink;
+          SendEmail::notification($data);
+
+          $data = [];
+          $data['_template'] = 'emails.meet';
+          $data['_subject'] = "Agenda de meet";
+          $data['_to'] = "sebastians@me.com";          
+          $data['_to_name'] = "Sebastian";
           $data['_inst'] = 51;
           $data['_url'] = $event->hangoutLink;
           SendEmail::notification($data);
