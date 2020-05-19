@@ -72,7 +72,7 @@
                         </div>
                         <div class="mobile-12 tablet-6 tablet-pull-6 columns">
                             <div class="tablet-text-right steps-text-box margin-right">
-                                <p>Si cumples con los requisitos,  realizar el registro en la Agencia de Empleo y Emprendimiento. Te invitamos que realices el registro de manera virtual diligenciando el siguiente formulario <a href="https://form.jotformz.com/compensar_info/registro-virtual-agencia-empleo#xd_co_f=MjRjN2UzYTdkZTA4YzdhZDYyMTE1ODQ2NDExNTUxOTg=~">Click aqui</a></p>
+                                <p>Si cumples con los requisitos,  realizar el registro en la Agencia de Empleo y Emprendimiento. Te invitamos que realices el registro de manera virtual diligenciando el siguiente formulario <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=cxKyCDfC-EWCfY-MBd9B3Ql_JflTqQpBtIZZ9oZmd5BUQktUUFdJMDBFR0U4TUkzU0hMUk9ONkRKUC4u">Click aqui</a></p>
                             </div>
                         </div>
                     </div>
