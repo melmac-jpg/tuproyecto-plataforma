@@ -111,7 +111,7 @@ class UsuarioInstitucion extends Model {
 
     public function canales()
     {
-		return $this->hasMany('App\CanalUsuario','codigo_usuario_institucion', 'codigo_usuario_institucion')->where('codigo_estado', Estado::getState('active'));
+		return $this->hasMany('App\CanalUsuario','codigo_usuario_institucion', 'codigo_usuario_institucion')->whereIn('codigo_estado', [ Estado::getState('active'), Estado::getState('inactive') ]);
     }
 }
 
