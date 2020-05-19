@@ -57,7 +57,7 @@ class CanalUsuarioController extends Controller
 							$channeluser->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
 						}
 
-						$channeluser->codigo_estado = Estado::getState('active');
+						$channeluser->codigo_estado = Estado::getState('inactive');
 						$channeluser->save();
 
 						$returnChannel = $channel->codigo_canal;
@@ -66,7 +66,7 @@ class CanalUsuarioController extends Controller
 
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true, 'codigo_canal' => $returnChannel, 'redirect' => url(RegistroSesion::getInstitutionHome())]);
+				return response()->json(['success' => true, 'codigo_canal' => $returnChannel, 'codigo_estado' => $channeluser->codigo_estado,  'redirect' => url(RegistroSesion::getInstitutionHome())]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'CanalUsuarioController store', $e->getMessage()));

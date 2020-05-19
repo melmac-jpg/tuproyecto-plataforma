@@ -128360,19 +128360,19 @@ var FormatOptions = [
 
 },{}],662:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
+    "NODE_ENV": "development",
     "TEST": false,
-    "port": 8443,
-    "host": "https://coposoftware.com",
+    "port": 3001,
+    "host": "http://localhost",
     "db": {
         "name": "tuproyecto",
-        "host": "172.31.44.90",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
+        "host": "localhost",
+        "username": "",
+        "password": ""
     },
     "redis": {
         "port": 6379,
-        "host": "172.31.44.90"
+        "host": "localhost"
     },
     "session": {
         "secret": "TuProyecto",
@@ -128430,14 +128430,7 @@ module.exports={
             "key": "/usr/local/apache/ssl/cenisoft/cenisoft.key",
             "cert": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.crt",
             "ca": "/usr/local/apache/ssl/cenisoft/STAR_cenisoft_org.ca-bundle"
-        },
-        {
-            "domain": "comunidademprendepais.com",
-            "key": "/usr/local/apache/ssl/comunidademprendepais/comunidademprendepais.key",
-            "cert": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.crt",
-            "ca": "/usr/local/apache/ssl/comunidademprendepais/STAR_comunidademprendepais_com.ca-bundle"
         }
-
     ]
 }
 },{}],663:[function(require,module,exports){
@@ -141172,46 +141165,120 @@ var FormSubscribeChannel = function (_Component) {
 
             var _props2 = this.props,
                 channels = _props2.channels,
-                location = _props2.location;
+                location = _props2.location,
+                ownerData = _props2.ownerData;
 
             var currentChannel = channels.find(function (ch) {
                 return ch.urlCanal === (location.state && location.state.channel);
             });
+            var owner_channel = ownerData.channels.find(function (channel) {
+                return channel.codigoCanal === currentChannel.codigoCanal;
+            });
 
-            return _react2.default.createElement(
-                _form2.default,
-                { id: 'form_subscribe_channel', onSubmit: this.handleSubmit, formRef: function formRef(node) {
-                        _this2.nodeForm = node;
-                    } },
-                _react2.default.createElement(
-                    'div',
-                    { className: 'panel-content radius', style: { marginTop: 0 } },
+            if (typeof owner_channel === 'undefined') {
+                return _react2.default.createElement(
+                    _form2.default,
+                    { id: 'form_subscribe_channel', onSubmit: this.handleSubmit, formRef: function formRef(node) {
+                            _this2.nodeForm = node;
+                        } },
                     _react2.default.createElement(
-                        'ul',
-                        { className: 'inline-list-grid align-top no-spacing' },
+                        'div',
+                        { className: 'panel-content radius', style: { marginTop: 0 } },
                         _react2.default.createElement(
-                            'li',
-                            { className: 'has-image' },
-                            _react2.default.createElement('i', { className: 'mdi mdi-lock mdi-30 gray-light left' })
-                        ),
-                        _react2.default.createElement(
-                            'li',
-                            null,
+                            'ul',
+                            { className: 'inline-list-grid align-top no-spacing' },
                             _react2.default.createElement(
-                                'p',
-                                { className: 'text-md gray-dark-text' },
-                                'Suscr\xEDbete al contenido del canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
+                                'li',
+                                { className: 'has-image' },
+                                _react2.default.createElement('i', { className: 'mdi mdi-lock mdi-30 gray-light left' })
                             ),
                             _react2.default.createElement(
-                                'button',
-                                { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc' },
-                                'Suscribirme'
+                                'li',
+                                null,
+                                _react2.default.createElement(
+                                    'p',
+                                    { className: 'text-md gray-dark-text' },
+                                    'Suscr\xEDbete al contenido del canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
+                                ),
+                                _react2.default.createElement(
+                                    'button',
+                                    { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc' },
+                                    'Suscribirme'
+                                )
                             )
+                        ),
+                        _react2.default.createElement('p', null)
+                    )
+                );
+            } else {
+
+                if (owner_channel.codigoEstado === 8) {
+                    return _react2.default.createElement(
+                        _form2.default,
+                        { id: 'form_subscribe_channel', onSubmit: this.handleSubmit, formRef: function formRef(node) {
+                                _this2.nodeForm = node;
+                            } },
+                        _react2.default.createElement(
+                            'div',
+                            { className: 'panel-content radius', style: { marginTop: 0 } },
+                            _react2.default.createElement(
+                                'ul',
+                                { className: 'inline-list-grid align-top no-spacing' },
+                                _react2.default.createElement(
+                                    'li',
+                                    { className: 'has-image' },
+                                    _react2.default.createElement('i', { className: 'mdi mdi-lock mdi-30 gray-light left' })
+                                ),
+                                _react2.default.createElement(
+                                    'li',
+                                    null,
+                                    _react2.default.createElement(
+                                        'p',
+                                        { className: 'text-md gray-dark-text' },
+                                        'Suscr\xEDbete al contenido del canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
+                                    ),
+                                    _react2.default.createElement(
+                                        'button',
+                                        { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc' },
+                                        'Suscribirme'
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement('p', null)
                         )
-                    ),
-                    _react2.default.createElement('p', null)
-                )
-            );
+                    );
+                } else if (owner_channel.codigoEstado === 9) {
+                    return _react2.default.createElement(
+                        _form2.default,
+                        { id: 'form_subscribe_channel', onSubmit: this.handleSubmit, formRef: function formRef(node) {
+                                _this2.nodeForm = node;
+                            } },
+                        _react2.default.createElement(
+                            'div',
+                            { className: 'panel-content radius', style: { marginTop: 0 } },
+                            _react2.default.createElement(
+                                'ul',
+                                { className: 'inline-list-grid align-top no-spacing' },
+                                _react2.default.createElement(
+                                    'li',
+                                    { className: 'has-image' },
+                                    _react2.default.createElement('i', { className: 'mdi mdi-lock mdi-30 gray-light left' })
+                                ),
+                                _react2.default.createElement(
+                                    'li',
+                                    null,
+                                    _react2.default.createElement(
+                                        'p',
+                                        { className: 'text-md gray-dark-text' },
+                                        'Esperando que seas activado para acceder al contenido del canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
+                                    )
+                                )
+                            ),
+                            _react2.default.createElement('p', null)
+                        )
+                    );
+                }
+            }
         }
     }]);
 
@@ -141230,7 +141297,8 @@ FormSubscribeChannel.defaultProps = {
 
 var mapStateToProps = function mapStateToProps(state) {
     return {
-        channels: state.channel.channels
+        channels: state.channel.channels,
+        ownerData: state.session.user
     };
 };
 
@@ -141859,8 +141927,11 @@ var WallEntries = function (_Component) {
             var evalChannelPrivacity = function evalChannelPrivacity(ch) {
                 return ch.urlCanal === stateChannel && ch.canalAbierto;
             };
+            var owner_channels = ownerData.channels.find(function (channel) {
+                return channel.codigoCanal === stateCodChannel && channel.codigoEstado === 8;
+            });
 
-            return !!(channels.findIndex(evalChannelPrivacity) !== -1 || ownerData.channels.indexOf(stateCodChannel) !== -1 || stateChannel === '' || stateChannel === 'general' || typeof channelLocation.state === 'undefined');
+            return !!(channels.findIndex(evalChannelPrivacity) !== -1 || typeof owner_channels != 'undefined' || stateChannel === '' || stateChannel === 'general' || typeof channelLocation.state === 'undefined');
         }
     }, {
         key: 'render',
@@ -149227,7 +149298,7 @@ var initialState = {
 
     if (type === _wall.actionTypes.SUBSCRIBE_CHANNEL_SUCCESS) {
         return _extends({}, state, {
-            channels: [].concat(_toConsumableArray(state.channels), [data.codigoCanal])
+            channels: [].concat(_toConsumableArray(state.channels), [data])
         });
     }
 

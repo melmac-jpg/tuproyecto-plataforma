@@ -28,25 +28,64 @@ class FormSubscribeChannel extends Component {
     }
 
     render() {
-        const { channels, location } = this.props;
+        const { channels, location, ownerData } = this.props;
         const currentChannel = channels.find(ch => ch.urlCanal === (location.state && location.state.channel));
+        const owner_channel = ownerData.channels.find(channel => (channel.codigoCanal === currentChannel.codigoCanal));
 
-        return(
-            <Form id="form_subscribe_channel" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
-                <div className="panel-content radius" style={{ marginTop: 0 }}>
-                    <ul className="inline-list-grid align-top no-spacing">
-                        <li className="has-image">
-                            <i className="mdi mdi-lock mdi-30 gray-light left"></i>
-                        </li>
-                        <li>
-                            <p className="text-md gray-dark-text">{`Suscríbete al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
-                            <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc">Suscribirme</button>
-                        </li>
-                    </ul>
-                    <p></p>
-                </div>
-            </Form>
-        );
+        if ( typeof owner_channel === 'undefined' ) {
+            return(
+                <Form id="form_subscribe_channel" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
+                    <div className="panel-content radius" style={{ marginTop: 0 }}>
+                        <ul className="inline-list-grid align-top no-spacing">
+                            <li className="has-image">
+                                <i className="mdi mdi-lock mdi-30 gray-light left"></i>
+                            </li>
+                            <li>
+                                <p className="text-md gray-dark-text">{`Suscríbete al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
+                                <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc">Suscribirme</button> 
+                            </li>
+                        </ul>
+                        <p></p>
+                    </div>
+                </Form>
+            );
+        } else {
+
+            if (owner_channel.codigoEstado === 8){
+                return(
+                    <Form id="form_subscribe_channel" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
+                        <div className="panel-content radius" style={{ marginTop: 0 }}>
+                            <ul className="inline-list-grid align-top no-spacing">
+                                <li className="has-image">
+                                    <i className="mdi mdi-lock mdi-30 gray-light left"></i>
+                                </li>
+                                <li>
+                                    <p className="text-md gray-dark-text">{`Suscríbete al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
+                                    <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc">Suscribirme</button> 
+                                </li>
+                            </ul>
+                            <p></p>
+                        </div>
+                    </Form>
+                );
+            } else if (owner_channel.codigoEstado === 9) {    
+                return(
+                    <Form id="form_subscribe_channel" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
+                        <div className="panel-content radius" style={{ marginTop: 0 }}>
+                            <ul className="inline-list-grid align-top no-spacing">
+                                <li className="has-image">
+                                    <i className="mdi mdi-lock mdi-30 gray-light left"></i>
+                                </li>
+                                <li>
+                                    <p className="text-md gray-dark-text">{`Esperando que seas activado para acceder al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
+                                </li>
+                            </ul>
+                            <p></p>
+                        </div>
+                    </Form>
+                );
+            }
+        }
     }
 }
 
@@ -61,11 +100,12 @@ FormSubscribeChannel.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-    channels: state.channel.channels
+    channels: state.channel.channels,
+    ownerData: state.session.user,
 });
 
 const mapDispatchToProps = dispatch => bindActionCreators({
-    subscribeChannel: actionCreators.subscribeChannel
+    subscribeChannel: actionCreators.subscribeChannel,
 }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel)
