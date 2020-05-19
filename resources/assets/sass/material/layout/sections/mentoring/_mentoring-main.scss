@@ -1,7 +1,6 @@
 // Styles for mentoring main
 //--------------------------
 %mentoring-main {
-
 	.panel-content {
 		height: 100%;
 	}
@@ -26,7 +25,6 @@
 		height: 100%;
 		background-color: $white;
 		padding: rem-calc(5 25 25);
-		@include margin-item-top;
 	}
 
 	.section-content-mentoring {
@@ -37,8 +35,26 @@
 		}
 	}
 
+  #notification-add{
+    p{
+      button{
+        text-transform: none;
+        padding: 5px 15px;
+      }
+    }
+  }
 	// block filter
 	.block-filters-choice {
+    .row{
+      .columns{
+        margin-top:0;
+      }
+    }
+    #mentoring-name-search-icon{
+      position: absolute;
+      right: 20px;
+      top: 10px;
+    }
 		> label {
 			margin: {
 				bottom: rem-calc(10);
@@ -55,6 +71,9 @@
 			}
 		}
 	}
+  .content-data-list{
+    padding-left: 40px;
+  }
 
 	.list-ordering {
 		margin:{

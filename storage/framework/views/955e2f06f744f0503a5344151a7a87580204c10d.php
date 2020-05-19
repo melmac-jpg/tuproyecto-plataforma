@@ -86,12 +86,12 @@
 
 	<script type="text/template" id="edit-mentor-terms-form-tpl">
     <?php
-        $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring')); 
-    ?>   
+        $terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
+    ?>
     <?php if($terms): ?>
 		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-terms') ); ?>
 
-       
+
 			<div class="row">
 				<div class="small-12 columns save-section">
 					<div id="terms-content" class="terms-content text-center">
@@ -159,7 +159,7 @@
 	
 	<script type="text/template" id="info-level-development-mentor-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="level-development">
-			<h4 class="thin-header inst-color-secondary">
+			<h4 class="thin-header">
 				<span class="field-text">Nivel de desarrollo</span>
 				<button class="edit-field-button right edit-field"><i class="mdi mdi-pencil"></i></button>
 			</h4>
@@ -335,7 +335,7 @@
     
 	<script type="text/template" id="info-socials-mentor-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="socials">
-			<h4 class="thin-header inst-color-secondary">
+			<h4 class="thin-header">
 				<span class="field-text">Linkedin</span>
 				<button class="edit-field-button right edit-field"><i class="mdi mdi-pencil"></i></button>
 			</h4>

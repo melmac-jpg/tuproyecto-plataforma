@@ -7,8 +7,10 @@
 		#header-becoming-a-mentor {
 			background-color: $gray-light-alt;
 			border-bottom: none;
+      height: 90px;
 
 			.becoming-mentor-image {
+        margin-left: 10px;
 				position: absolute;
 				img {
 					border: 2px solid $white;
@@ -17,7 +19,7 @@
 			}
 
 			.hpanel-title {
-				padding-left: rem-calc(160);
+				padding-left: 110px;
 			}
 		}
 
@@ -29,6 +31,7 @@
 					left: 0;
 					right: 0;
 				}
+        border-bottom: 1px solid gray;
 			}
 		}
 	}
