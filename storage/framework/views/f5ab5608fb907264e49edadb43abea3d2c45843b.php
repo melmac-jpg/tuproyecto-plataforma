@@ -42,7 +42,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		
 		<div class="row">
 			<div class="small-12 columns">
-			<div id="container-sections-mentoring" class="">
+				<div id="container-sections-mentoring" class="">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 
 						<div class="row">
@@ -55,164 +55,175 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 									<section class="content <%- tab == 'preguntas' ? 'active' : '' %>" id="mentoring-questions">
 										
-                                    </section>
+									</section>
 
 								</div>
 							</div>
 						</div>
-                    <% }else{ %>
-                        <section class="content" id="mentoring-create">
-                            
-                        </section>
-                    <% } %>
+					<% }else{ %>
+						<section class="content" id="mentoring-create">
+							
+						</section>
+					<% } %>
 				</div>
-			<div id="container-sections-mentoring" class="">
-				<div class="row" style="margin-top: 30px;">
-					<div class="large-12 columns" id="notification-add">
-						<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-						<hr>
-					</div>
-					<div class="large-12 columns">
-					<h4 class="text-lg gray-base-text">Mentorías activas</h4>
-						<div class="rows panel rounded z-depth-1 columns">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-								<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
-							</div>
-							<div class="large-3 columns">
-								<h5 class="text-sm gray-base-text">
-									<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-										<i class="mdi mdi-lightbulb white-text"></i>
-									</span>
-									&nbsp;Tu rol es emprendedor
-								</h5>
-							</div>
-							<div class="large-4 columns">
-								<p class="text-sm gray-base-text">Ultima actividad</p>
-								<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-							</div>
 
+					<!-- vista principal mentores-->
+
+				<div id="container-sections-mentoring" class="">
+					<div class="row" style="margin-top: 30px;">
+						<div class="large-12 columns" id="notification-add">
+							<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+							<hr>
 						</div>
-						<div class="rows panel rounded z-depth-1 columns">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-							</div>
-							<div class="large-3 columns">
-								<h5 class="text-sm gray-base-text">
-									<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-										<i class="mdi mdi-tie white-text"></i>
-									</span>
-									&nbsp;Tu rol es mentor
-								</h5>
-							</div>
-							<div class="large-4 columns">
-								<p class="text-sm gray-base-text">Ultima actividad</p>
-								<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
-							</div>
 
+						<!-- mentorias activas -->
+
+						<div class="large-12 columns">
+						<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-4 columns">
+									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+									<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
+								</div>
+								<div class="large-3 columns">
+									<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+										&nbsp;Tu rol es emprendedor
+									</h5>
+								</div>
+								<div class="large-4 columns">
+									<p class="text-sm gray-base-text">Ultima actividad</p>
+									<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+								</div>
+
+							</div>
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-4 columns">
+									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+								</div>
+								<div class="large-3 columns">
+									<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+										&nbsp;Tu rol es mentor
+									</h5>
+								</div>
+								<div class="large-4 columns">
+									<p class="text-sm gray-base-text">Ultima actividad</p>
+									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
+								</div>
+
+							</div>
 						</div>
-					</div>
 
-					<div class="large-12 columns">
-						<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+						<!-- soluciones de sesion -->
 
-						<div class="rows panel rounded z-depth-1 columns">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-							</div>
-							<div class="large-3 columns">
-								<h5 class="text-sm gray-base-text">
-									<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-										<i class="mdi mdi-tie white-text"></i>
+						<div class="large-12 columns">
+							<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-4 columns">
+									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+								</div>
+								<div class="large-3 columns">
+									<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+										&nbsp;Tu rol es mentor
+									</h5>
+								</div>
+								<div class="large-3 columns">
+									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+								</div>
+								<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
 									</span>
-									&nbsp;Tu rol es mentor
-								</h5>
-							</div>
-							<div class="large-3 columns">
-								<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-								<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-							</div>
-							<div class="large-1 columns">
-								<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-									<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-								</span>
+
+								</div>
 
 							</div>
-
 						</div>
-					</div>
 
-					<div class="large-12 columns">
-						<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
+						<!-- solicitud de mentoria -->
 
-						<div class="rows panel rounded z-depth-1 columns">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-							</div>
-							<div class="large-3 columns">
-								<h5 class="text-sm gray-base-text">
-									<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-										<i class="mdi mdi-tie white-text"></i>
+						<div class="large-12 columns">
+							<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-4 columns">
+									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+								</div>
+								<div class="large-3 columns">
+									<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+										&nbsp;Tu rol es mentor
+									</h5>
+								</div>
+								<div class="large-3 columns">
+									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+								</div>
+								<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
 									</span>
-									&nbsp;Tu rol es mentor
-								</h5>
-							</div>
-							<div class="large-3 columns">
-								<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-								<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-							</div>
-							<div class="large-1 columns">
-								<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-									<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-								</span>
+
+								</div>
 
 							</div>
-
-						</div>
-						<div class="rows panel rounded z-depth-1 columns">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-							</div>
-							<div class="large-3 columns">
-								<h5 class="text-sm gray-base-text">
-									<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
-										<i class="mdi mdi-lightbulb white-text"></i>
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-4 columns">
+									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+								</div>
+								<div class="large-3 columns">
+									<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+										&nbsp;Tu rol es emprendedor
+									</h5>
+								</div>
+								<div class="large-3 columns">
+									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+								</div>
+								<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
 									</span>
-									&nbsp;Tu rol es emprendedor
-								</h5>
-							</div>
-							<div class="large-3 columns">
-								<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-								<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-							</div>
-							<div class="large-1 columns">
-								<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-									<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
-								</span>
+
+								</div>
 
 							</div>
-
 						</div>
-					</div>
+
+						<!-- mentores destacados -->
 						<h4 class="text-lg gray-base-text">Mentores destacados</h4>
 						<div class="large-3 columns">
 							<div class="rows panel rounded z-depth-1 columns">
@@ -278,27 +289,29 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							</div>
 						</div>
 
-
-
-
-
-
+						</div>
 
 
 					</div>
 
+					<!-- vista principal emprendedores -->
 
-				</div>
-			<div id="container-sections-mentoring" class="">
+				<div id="container-sections-mentoring" class="">
 					<div class="row" style="margin-top: 30px;">
+
+						<!-- conviertete en mentor -->
+
 						<div class="large-12 columns" id="notification-add">
 							<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
 							<hr>
 						</div>
 
+						<!-- soluciones de sesion -->
+
 						<div class="large-12 columns">
 							<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
 
+
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-1 columns">
 									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -320,18 +333,18 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
 								</div>
 								<div class="large-1 columns">
-										<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-											<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-										</span>
-
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+									</span>
 								</div>
-
 							</div>
+
 						</div>
+
+						<!-- soluciones de mentoria -->
 
 						<div class="large-12 columns">
 							<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
-
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-1 columns">
 									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -353,12 +366,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
 								</div>
 								<div class="large-1 columns">
-										<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-											<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-										</span>
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+									</span>
 
 								</div>
-
 							</div>
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-1 columns">
@@ -389,6 +401,8 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 							</div>
 						</div>
+
+						<!-- mentorias -->
 
 						<div class="large-12 columns">
 							<h4 class="text-lg gray-base-text">Mentorías</h4>
@@ -425,56 +439,96 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</div>
 
 				</div>
+
+					<!-- creacion de componentes para vista de proceso-->
+
+				<div>
+					<div class="row">
+						<div class="large-10 large-offset-10">
+							<div class="large-1 columns">
+								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+							</div>
+							<div class="large-4 columns">
+								<h4 class="text-md gray-base-text">Pepito perez</h4>
+								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
 		</div>
 	</script>
 
 	
 	<script type="text/template" id="mentor-list-tpl">
 		<div class="row">
+
+			<!-- seccion de conviertete en mentor -->
+
 			<div class="large-12 columns" id="notification-add">
 				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
 				<hr>
 			</div>
+
+			<!-- filtro -->
+
 			<div class="small-3 columns panel radius z-depth-1">
-			  <!--	<div class="block-filters-choice">
-					<?php echo Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor')); ?>
+			  <!--
 
-						<label class="label single text-left">Filtra tu búsqueda</label>
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="specialty" id="specialty" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
-									<option></option>
-									<?php $__currentLoopData = App\Especialidad::getSpecialties(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-										<option value="<?php echo e($key); ?>" <%- dataFilter.specialty == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
-									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								</select>
-							</div>
-						</div>
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione sector interés" placeholder="Seleccione sector interés">
-									<option></option>
-									<?php $__currentLoopData = App\SectorEconomico::getEconomicSectorsList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-										<option value="<?php echo e($key); ?>" <%- dataFilter.sectors == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
-									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								</select>
-							</div>
-						</div>
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="level" id="level" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione nivel de desarrollo" placeholder="Seleccione nivel de desarrollo">
-									<option></option>
-									<?php $__currentLoopData = App\EtapaProyecto::getStagesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-										<option value="<?php echo e($key); ?>" <%- dataFilter.level == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
-									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								</select>
-							</div>
-						</div>
-					<?php echo Form::close(); ?>
 
-				</div> -->
-				  <div class="block-filters-choice">
+			  CODIGO ANTERIOR
+
+
+			  <div class="block-filters-choice">
+				<?php echo Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor')); ?>
+
+					<label class="label single text-left">Filtra tu búsqueda</label>
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<select name="specialty" id="specialty" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
+								<option></option>
+								<?php $__currentLoopData = App\Especialidad::getSpecialties(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+									<option value="<?php echo e($key); ?>" <%- dataFilter.specialty == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							</select>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione sector interés" placeholder="Seleccione sector interés">
+								<option></option>
+								<?php $__currentLoopData = App\SectorEconomico::getEconomicSectorsList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+									<option value="<?php echo e($key); ?>" <%- dataFilter.sectors == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							</select>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<select name="level" id="level" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione nivel de desarrollo" placeholder="Seleccione nivel de desarrollo">
+								<option></option>
+								<?php $__currentLoopData = App\EtapaProyecto::getStagesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+									<option value="<?php echo e($key); ?>" <%- dataFilter.level == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							</select>
+						</div>
+					</div>
+				<?php echo Form::close(); ?>
+
+
+
+
+			</div>-->
+
+			<!-- nuevo filtro -->
+
+		  	<div class="block-filters-choice">
+
 					  <?php echo Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor')); ?>
+
+
+					  <!-- input para busqueda de mentores por nombre-->
 
 					  <div class="row">
 						  <div class="small-12 columns input-field">
@@ -482,6 +536,9 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							  <span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
 						  </div>
 					  </div>
+
+					  <!-- select para busqueda de mentores por tema-->
+
 					  <div class="row">
 						  <div class="small-12 columns input-field">
 							  <select name="topic" id="topic" class="browser-default choice-select-deselect change-choice" required data-placeholder="Tema" placeholder="Tema">
@@ -489,24 +546,36 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							  </select>
 						  </div>
 					  </div>
+
+					  <!-- select para busqueda de mentores por sector-->
+
 					  <div class="row">
 						  <div class="small-12 columns input-field">
 							  <select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Sector" placeholder="Sector">
 							  </select>
 						  </div>
 					  </div>
+
+					  <!-- select para busqueda de mentores por Etapa-->
+
 					  <div class="row">
 						  <div class="small-12 columns input-field">
 							  <select name="level" id="level" class="browser-default choice-select-deselect change-choice" required data-placeholder="Etapa" placeholder="Etapa">
 							  </select>
 						  </div>
 					  </div>
+
+					  <!-- select para busqueda de mentores por ciudad-->
+
 					  <div class="row">
 						  <div class="small-12 columns input-field">
 							  <select name="cities" id="cities" class="browser-default choice-select-deselect change-choice" required data-placeholder="Ciudad" placeholder="Ciudad">
 							  </select>
 						  </div>
 					  </div>
+
+					  <!-- select para busqueda de mentores por programa-->
+
 					  <div class="row">
 						  <div class="small-12 columns input-field">
 							  <select name="programs" id="programs" class="browser-default choice-select-deselect change-choice" required data-placeholder="Programa" placeholder="Programa">
@@ -517,6 +586,8 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 				  </div>
 			</div>
+
+			<!-- renderizacion de mentores -->
 
 			<div class="small-9 columns">
 				<div class="content-data-list">
