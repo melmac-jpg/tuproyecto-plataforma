@@ -69,7 +69,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					<% } %>
 				</div>
 
-					<!-- vista principal mentores-->
+				<!-- vista principal mentores-->
 
 				<div id="container-sections-mentoring" class="">
 					<div class="row" style="margin-top: 30px;">
@@ -226,6 +226,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 						</div>
 
 						<!-- mentores destacados -->
+
 						<h4 class="text-lg gray-base-text">Mentores destacados</h4>
 						<div class="large-3 columns">
 							<div class="rows panel rounded z-depth-1 columns">
@@ -242,7 +243,6 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
-
 						<div class="large-3 columns">
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-4 columns">
@@ -258,7 +258,6 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
-
 						<div class="large-3 columns">
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-4 columns">
@@ -274,29 +273,28 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
-
 						<div class="large-3 columns">
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-4 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-8 columns">
-									<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
-									<a class="">@andrestobon</a><br>
-									<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
-									</span>
+								<div class="rows panel rounded z-depth-1 columns">
+									<div class="large-4 columns">
+										<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+									</div>
+									<div class="large-8 columns">
+										<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+										<a class="">@andrestobon</a><br>
+										<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+										<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+											<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+										</span>
+									</div>
 								</div>
 							</div>
-						</div>
-
-						</div>
-
 
 					</div>
 
-					<!-- vista principal emprendedores -->
+
+				</div>
+
+				<!-- vista principal emprendedores -->
 
 				<div id="container-sections-mentoring" class="">
 					<div class="row" style="margin-top: 30px;">
@@ -343,7 +341,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						</div>
 
-						<!-- soluciones de mentoria -->
+						<!-- solicitudes de mentoria -->
 
 						<div class="large-12 columns">
 							<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
@@ -442,19 +440,24 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 				</div>
 
-					<!-- creacion de componentes para vista de proceso-->
+				<!-- componentes para vista de proceso-->
+
+				<!-- finalizar proceso de mentoria-->
 
 				<div>
 
 					<div class="row">
+
+						<!-- banner de vista de procesos -->
+
 						<div class="large-12 columns">
 							<div class="rows panel rounded z-depth-1 columns">
 								<div class="large-1 columns">
 									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 								</div>
 								<div class="large-7 columns">
-									<small class="text-sm gray-base-text">Proceso de mentoria con:</small>
-									<h4 class="text-lg dark-text">Raul A. Rodriguéz</h4>
+									<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+									<strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
 									<small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
 								</div>
 								<div class="large-4 columns">
@@ -473,74 +476,146 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							</div>
 						</div>
 
+						<!-- componente formulario de sesion -->
+
 						<div class="large-6 columns">
 							<div class="panel z-depth-1 no-padding">
-								<div class="card-divider gray-light-alt-bg" style="padding:15px;
+								<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
 									<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
 								</div>
-								<div class="card-section">
-									<div class="row">
-										<div class="input-field col s6">
-											<textarea placeholder="Placeholder" id="first_name" type="text" class="validate"></textarea>
-											<label for="first_name">First Name</label>
+								<div class="panel-body" style="padding: 15px;">
+									<div class="rows">
+										<strong>Descripcion de sesion</strong>
+										<div class="input-field">
+											<textarea id="textarea1" class="materialize-textarea"></textarea>
+											<label for="textarea1" style="left:0px">Descripcion</label>
 										</div>
-										<div class="input-field col s6">
-											<input id="last_name" type="text" class="validate">
-											<label for="last_name">Last Name</label>
+										<strong>Objetivos</strong><br><br>
+										<p class="gray-dark-text text-md">1. Objetivos 1</p>
+										<hr class="gray-dark">
+										<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
+										<strong>Acuerdos</strong><br><br>
+										<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+										<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+										<div class="large-12">
+											<p class="gray-dark-text text-md">1. Acuerdo 1</p>
+											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
 										</div>
-									</div>
-									<div class="row">
-										<div class="input-field col s12">
-											<input disabled value="I am not editable" id="disabled" type="text" class="validate">
-											<label for="disabled">Disabled</label>
-										</div>
-									</div>
-									<div class="row">
-										<div class="input-field col s12">
-											<input id="password" type="password" class="validate">
-											<label for="password">Password</label>
-										</div>
-									</div>
-									<div class="row">
-										<div class="input-field col s12">
-											<input id="email" type="email" class="validate">
-											<label for="email">Email</label>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col s12">
-											This is an inline input field:
-											<div class="input-field inline">
-												<input id="email_inline" type="email" class="validate">
-												<label for="email_inline">Email</label>
-												<span class="helper-text" data-error="wrong" data-success="right">Helper text</span>
-											</div>
+										<hr class="gray-dark">
+										<div class="large-12">
+											<p class="gray-dark-text text-md">2. Acuerdo 2</p>
+											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
+
+						<!-- componente de chat -->
+
 						<div class="large-6 columns">
 							<div class="panel z-depth-1 no-padding">
-								<div class="card-divider gray-light-alt-bg" style="padding:15px;
+
+								<!-- header chat -->
+
+								<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-									<h4 class="dark-text thin-text">Sesiones</h4>
+									<div class="row">
+										<div class="large-6 columns">
+											<h4 class="dark-text thin-text">chat</h4>
+										</div>
+										<div class="large-6 columns">
+											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+										</div>
+									</div>
 								</div>
-								<div class="card-section">
-									<h4>This is a card.</h4>
-									<p>It has an easy to override visual style, and is appropriately subdued.</p>
+
+								<!-- body chat -->
+
+								<div class="panel-body">
+									<div class="row" style="padding:30px;">
+										<div class="large-1 columns">
+											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+										</div>
+										<div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+											<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+										</div>
+										<div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+											<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+										</div>
+										<div class="large-1 columns">
+											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+										</div>
+									</div>
+								</div>
+
+								<!-- footer chat -->
+
+								<div class="panel-footer">
+									<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+										<div class="large-11 columns">
+											<input type="text" style="background: lightgray;
+																	border-radius: 5px;
+																	border: none;
+																	margin: 0;
+																	text-indent:8px;">
+										</div>
+										<div class="large-1 columns">
+											<a>
+												<i class="mdi mdi-send gray-light mdi-24px center"></i>
+											</a>
+										</div>
+
+									</div>
 								</div>
 							</div>
 						</div>
+
+						<!-- componente adjuntos -->
+
+						<div class="large-6 columns">
+							<div class="panel z-depth-1 no-padding">
+								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+																					margin:0;
+																					border-bottom: 1px solid gray;
+																					padding: 11px 20px 6px 20px;
+																					margin: 0;">
+									<h4 class="dark-text thin-text">Documentos adjuntos</h4>
+								</div>
+								<div class="panel-body" style="padding: 15px;">
+									<div class="rows">
+										<button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+										<input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+										<ul class="" style="list-style: none;">
+											<li>
+												<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
+												<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+											</li>
+											<hr class="gray-dark">
+											<li>
+												<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
+												<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
 					</div>
 				</div>
+
+				<!-- @lang()-->
 			</div>
 		</div>
 	</script>
