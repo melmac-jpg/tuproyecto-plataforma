@@ -443,19 +443,102 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					<!-- creacion de componentes para vista de proceso-->
 
 				<div>
+
 					<div class="row">
-						<div class="large-10 large-offset-10">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+						<div class="large-12 columns">
+							<div class="rows panel rounded z-depth-1 columns">
+								<div class="large-1 columns">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</div>
+								<div class="large-7 columns">
+									<small class="text-sm gray-base-text">Proceso de mentoria con:</small>
+									<h4 class="text-lg dark-text">Raul A. Rodriguéz</h4>
+									<small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
+								</div>
+								<div class="large-4 columns">
+									<button class="full-width"
+									style="background: white;
+											border: 1.5px solid gray;
+											color: gray;
+											border-radius: 4px;
+											font-size: 13px;
+											text-transform: none;
+											padding: 8px 0px;
+											bottom: -40px;">
+										<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+									</button>
+								</div>
 							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Pepito perez</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+						</div>
+
+						<div class="large-6 columns">
+							<div class="panel z-depth-1 no-padding">
+								<div class="card-divider gray-light-alt-bg" style="padding:15px;
+																					margin:0;
+																					border-bottom: 1px solid gray;
+																					padding: 11px 20px 6px 20px;
+																					margin: 0;">
+									<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+								</div>
+								<div class="card-section">
+									<div class="row">
+										<div class="input-field col s6">
+											<textarea placeholder="Placeholder" id="first_name" type="text" class="validate"></textarea>
+											<label for="first_name">First Name</label>
+										</div>
+										<div class="input-field col s6">
+											<input id="last_name" type="text" class="validate">
+											<label for="last_name">Last Name</label>
+										</div>
+									</div>
+									<div class="row">
+										<div class="input-field col s12">
+											<input disabled value="I am not editable" id="disabled" type="text" class="validate">
+											<label for="disabled">Disabled</label>
+										</div>
+									</div>
+									<div class="row">
+										<div class="input-field col s12">
+											<input id="password" type="password" class="validate">
+											<label for="password">Password</label>
+										</div>
+									</div>
+									<div class="row">
+										<div class="input-field col s12">
+											<input id="email" type="email" class="validate">
+											<label for="email">Email</label>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col s12">
+											This is an inline input field:
+											<div class="input-field inline">
+												<input id="email_inline" type="email" class="validate">
+												<label for="email_inline">Email</label>
+												<span class="helper-text" data-error="wrong" data-success="right">Helper text</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="large-6 columns">
+							<div class="panel z-depth-1 no-padding">
+								<div class="card-divider gray-light-alt-bg" style="padding:15px;
+																					margin:0;
+																					border-bottom: 1px solid gray;
+																					padding: 11px 20px 6px 20px;
+																					margin: 0;">
+									<h4 class="dark-text thin-text">Sesiones</h4>
+								</div>
+								<div class="card-section">
+									<h4>This is a card.</h4>
+									<p>It has an easy to override visual style, and is appropriately subdued.</p>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-
 			</div>
 		</div>
 	</script>
