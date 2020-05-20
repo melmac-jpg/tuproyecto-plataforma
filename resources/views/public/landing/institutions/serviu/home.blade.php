@@ -10,8 +10,8 @@
 					<input type="text" placeholder="Email"><br>
 					<input type="text" placeholder="Contraseña"><br>
 					<input type="text" placeholder="Confirmar contraseña"><br>
-					<button> Registrarse </button>
-					<p class="text-center" id="tittle-2">O ingresa a tu cuenta <a href="">aquí</a></p>
+					<a class="button" href="{{ URL::route('register') }}"> Registrarse </a>
+					<p class="text-center" id="tittle-2">O ingresa a tu cuenta <a href="{{ URL::route('login') }}">aquí</a></p>
 					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/serviu/LogoServinformacion-200.png" alt="">
 					<small class="text-center">Al registrarse en esta plataforma, acepta nuestros <br> <a href="">terminos de uso</a> y <a href="">nuetra politica de datos</a></small>
 				</div>
