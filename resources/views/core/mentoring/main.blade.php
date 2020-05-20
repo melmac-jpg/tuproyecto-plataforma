@@ -502,8 +502,10 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					  </div>
 					  <div class="row">
 						  <div class="small-12 columns input-field">
-							  <select name="cities" id="cities" class="browser-default choice-select-deselect change-choice" required data-placeholder="Ciudad" placeholder="Ciudad">
-							  </select>
+								<!-- <select  class="browser-default choice-select-deselect change-choice" >
+								</select> -->
+								<select name="city" id="city" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-val="#department" data-initial-value="<%- typeof(city) !== 'undefined' ? city : '' %>" required data-placeholder="Ciudad" placeholder="Ciudad">
+								</select>
 						  </div>
 					  </div>
 					  <div class="row">
