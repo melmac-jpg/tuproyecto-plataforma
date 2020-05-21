@@ -113,11 +113,12 @@
 								</div>
 							<% }%>
 							<div class="row collapse col-equal-height">
-                            <% if( this.model.get('texto_alerta_convocaotoria') ) { %>
+                           		 <% if( this.model.get('texto_alerta_convocaotoria') ) { %>
 								<div class="tablet-12 mobile-12 columns" id="anounciement-calls">
 									<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
 									<%= this.model.get('texto_alerta_convocaotoria')  %>
 								</div>
+								<% }%>
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
