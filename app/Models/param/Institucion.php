@@ -26,7 +26,7 @@ class Institucion extends Model {
 			return 'redemprendedoresbavaria';
   		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
 			return 'andifuturo';
-  		}elseif (strpos(Request::getHost(), 'emprendedoreslafayette') !== false) {
+  		}elseif (strpos(Request::getHost(), 'hilandoempresa') !== false) {
 			return 'hilandoempresa';
   		}elseif (strpos(Request::getHost(), 'rnai') !== false) {
 			return 'rnai';
