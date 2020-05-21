@@ -32,8 +32,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
                             <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
                             </li>
+							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+								<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Procesos de mentoria</a>
+							</li>
                         </ul>
                     </dl>
                 </div>
@@ -440,6 +443,8 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 				<!-- componentes para vista de proceso-->
 
+				<!-- finalizar proceso de mentoria-->
+
 				<div>
 
 					<div class="row">
@@ -510,6 +515,59 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
+
+						<!-- componente de sesiones
+
+						<div class="large-6 columns">
+							<div class="panel z-depth-1 no-padding">
+								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+																					margin:0;
+																					border-bottom: 1px solid gray;
+																					padding: 11px 20px 6px 20px;
+																					margin: 0;">
+									<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+								</div>
+								<div class="panel-body no-padding">
+										<ul class="collection" style="margin:0;">
+											<li class="collection-item avatar">
+												<img src="images/yuna.jpg" alt="" class="circle">
+												<span class="title">Title</span>
+												<p>First Line <br>
+													Second Line
+												</p>
+												<a href="#!" class="secondary-content"><i class="material-icons">grade</i></a>
+											</li>
+											<li class="collection-item avatar">
+												<i class="material-icons circle">folder</i>
+												<span class="title">Title</span>
+												<p>First Line <br>
+													Second Line
+												</p>
+												<a href="#!" class="secondary-content"><i class="material-icons">grade</i></a>
+											</li>
+											<li class="collection-item avatar">
+												<i class="material-icons circle green">insert_chart</i>
+												<span class="title">Title</span>
+												<p>First Line <br>
+													Second Line
+												</p>
+												<a href="#!" class="secondary-content"><i class="material-icons">grade</i></a>
+											</li>
+											<li class="collection-item avatar">
+												<i class="material-icons circle red">play_arrow</i>
+												<span class="title">Title</span>
+												<p>First Line <br>
+													Second Line
+												</p>
+												<a href="#!" class="secondary-content"><i class="material-icons">grade</i></a>
+											</li>
+										</ul>
+
+								</div>
+							</div>
+						</div>
+
+						-->
 
 						<!-- componente de chat -->
 
@@ -607,7 +665,6 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
-
 					</div>
 				</div>
 			</div>
@@ -1823,7 +1880,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 			<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ); ?>
 
-			
+
 			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
 				<div class="row col-equal-height">
 					<div class="mobile-5 tablet-4 medium-3 columns end">
@@ -1854,7 +1911,14 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</div>
 			</div>
 			<div class="row">
+
+				<!-- PERFIL DEL MENTOR -->
+
+
 				<div id="content-profile-mentor" class="large-12 panel z-depth-1" style="padding: 0rem 0.6rem;">
+
+						<!-- HEADER-->
+
 					<div class="row gray-light-alt-bg" style="border-bottom: 1px solid gray;">
 						<div class="tablet-10 columns" style="padding: 1rem;">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1880,10 +1944,10 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								<li>
 									<div class="row">
 										<div class="large-3 columns">
-											<button class="full-width btn-sm"> Solicitar sesion </button>
+											<button class="full-width btn-sm radius z-depth-1"> Solicitar sesion </button>
 										</div>
 										<div class="large-4 columns left">
-											<button class="full-width btn-sm"> Recomendar un colega </button>
+											<button class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
 										</div>
 									</div>
 								</li>
@@ -1908,7 +1972,13 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							</ul>
 						</div>
 					</div>
+
+						<!-- CONTENIDO DE LOS TABS-->
+
 					<div class="tabs-content">
+
+						<!-- INFORMACION MENTOR -->
+
 						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
 							<div class="row" style="padding: .6rem;">
 								<div class="tablet-6 columns">
@@ -2002,8 +2072,100 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</section>
-						<section role="tabpanel" aria-hidden="true" class="content" id="panel2-2">
 
+						<!-- SESIONES Y CALENDARIO-->
+
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="large-12 columns">
+
+							<!-- SESIONES-->
+
+								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
+								<table>
+									<tbody>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+								<hr>
+
+								<!-- ESPACIO PARA EL CALENDARIO -->
+
+								<div>
+
+								</div>
+
+							</div>
 						</section>
 					</div>
 				</div>
