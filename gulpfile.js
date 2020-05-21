@@ -414,6 +414,8 @@ var PATHS = {
 			'views/mentoring/confirmremovementoring.js',
 			'views/mentoring/mentorevaluation.js',
 			'views/mentoring/mentoringquestiondocument.js',
+			'views/mentoring/process/processmentoring.js',
+			'views/mentoring/process/processmentor.js',
 			'views/like.js',
 			'views/vote.js',
 			'views/userlikes.js',
