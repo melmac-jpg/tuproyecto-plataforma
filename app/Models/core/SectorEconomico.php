@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache, DB;
+use Cache, DB, Input, Log;
 
 class SectorEconomico extends Model
 {
@@ -43,4 +43,31 @@ class SectorEconomico extends Model
             return $query->pluck('nombre_sector_economico', 'codigo_sector_economico')->toArray();  
         });
     }
+
+    /**
+	 * @return array list of stages for selector list
+	 */
+	public static function getSectorSelectorList(array $filters = []){
+		$query = SectorEconomico::query();
+		$query->select('sector_economico.codigo_sector_economico as id', 'nombre_sector_economico as text');
+        
+		if(Input::has('id') ){
+			$query->where("sector_economico.codigo_sector_economico", "=", Input::get('id'));
+		}
+
+		if(Input::has('q')) {
+			$query->whereRaw("nombre_sector_economico ilike '%".Input::get('q')."%'");
+		}
+
+		if(Input::has('dataId')) {
+			$query->where("sector_economico.codigo_sector_economico", "=",Input::get('dataId'));
+		}
+
+
+		$query->orderby('nombre_sector_economico','asc');
+		$data = $query->limit( 50 )->get();
+		$data = $query->get();
+
+		return $data;
+	}
 }

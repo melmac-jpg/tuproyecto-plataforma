@@ -11,7 +11,7 @@
                         <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
                     @endif    
 				</select>
-				<label>Propetario:</label>
+				<label>Propietario:</label>
 			</div>
 			<div class="tablet-3 columns input-field">
 				<select id="seg_codigo_usuario" name="seg_codigo_usuario" class="choice-entities-product" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">

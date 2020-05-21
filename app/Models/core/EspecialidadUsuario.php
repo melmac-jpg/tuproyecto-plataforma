@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, App, DB;
+use Input, Auth,  DB, Cache, Log;
 
 class EspecialidadUsuario extends Model {
 	/**

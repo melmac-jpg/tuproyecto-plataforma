@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Response, Auth, App, Input, DB, Lang, Log;
+use Response, Auth, App, Input, DB, Lang, Log;
 
 use App\EspecialidadUsuario, App\Especialidad, App\Estado;
 
@@ -27,9 +28,9 @@ class EspecialidadUsuarioController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if(Request::ajax()){
+		if($request->ajax()){
 			return Response::json(EspecialidadUsuario::getSpecialties());
 		}
 		App::abort(404);
@@ -88,9 +89,9 @@ class EspecialidadUsuarioController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
+	public function update(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			$specialty = Especialidad::find($id);
 			if(!$specialty instanceof Especialidad) {
 				App::abort(404);
@@ -133,6 +134,25 @@ class EspecialidadUsuarioController extends Controller {
 		App::abort(404);
 	}
 
+	 /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    public function selectorlist(Request $request)
+    {	
+        
+        if($request->ajax()){
+            $data = $request->all();
+                
+                $return = Especialidad::getSpecialtiesSelectorList($data);
+                
+                return response()->json($return);
+            }
+            
+            abort('404');
+                
+    }
 
 	/**
 	 * Remove the specified resource from storage.
@@ -140,9 +160,9 @@ class EspecialidadUsuarioController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			DB::beginTransaction();
 			try {
 				// Set removed state

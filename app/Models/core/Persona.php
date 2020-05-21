@@ -131,6 +131,10 @@ class Persona extends BaseModel
 		        $join->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
 		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', Input::get('level'));
 		    });
+		}
+		
+    	if(Input::has('city')) {
+    		$query->where('ciudad.codigo_ciudad', '=', Input::get('city'));    
     	}
 
 		// Get total posts
