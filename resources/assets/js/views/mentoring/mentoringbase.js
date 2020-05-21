@@ -183,6 +183,11 @@ app || (app = {});
 
                         _this.stuffAction(action);
                     },
+                    'process' : function() {
+                        action || (action = 'process');
+
+                        _this.stuffAction(action);
+                    },
                     'default': function () {
                         action || (action = 'mentor');
 
@@ -211,6 +216,9 @@ app || (app = {});
                     },
                     'sesiones' : function() {
                         _this.getSessions();
+                    },
+                    'process' : function() {
+                        _this.getProcess();
                     },
                     'disponibilidad' : function() {
                         _this.getAvailability();
@@ -279,7 +287,7 @@ app || (app = {});
         * get form create question
         */
         getCreateQuestions: function () {
-        
+
             this.mentorProfileModel = new app.UserModel();
             this.mentorProfileModel.idAttribute = 'nickname_usuario';
             this.mentorProfileModel.set({'nickname_usuario': this.parameters.dataFilter['nickname']});
@@ -321,6 +329,14 @@ app || (app = {});
 
             this.mentorListView.render();
             this.mentorListView.trigger('getData');
+        },
+
+        getProcess: function(){
+            if ( this.ProcessMentoringList instanceof Backbone.View ){
+                this.ProcessMentoringList.stopListening();
+                this.ProcessMentoringList.undelegateEvents();
+            }
         }
+
     });
 })(jQuery, this, this.document);

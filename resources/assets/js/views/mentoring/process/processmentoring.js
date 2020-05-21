@@ -20,7 +20,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {	
+        initialize : function(opts) {
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
