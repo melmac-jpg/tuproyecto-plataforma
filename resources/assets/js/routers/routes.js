@@ -16,6 +16,8 @@ app || (app = {});
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
             'mentoria/mentores/create': 'getMentoringCreateMentor',
+            'mentoria/mentores/procesos': 'getMentoringProccess',
+            'mentoria/mentores/procesos/:mentor': 'getMentorProcess',
             'mentoria/mentores/:mentor': 'getMentorProfile',
             'mentoria/mentores(?*queryString)': 'getMentorsMain',
             'mentoria(?*queryString)': 'getMentorsMain',
@@ -1486,6 +1488,20 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             this.baseMetoring.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
             this.baseMetoring.render();
+        },
+
+        getMentoringProccess: function() {
+            this.processMentoringList = new app.ProcessMentoringList({});
+            this.processMentoringList.render();
+        },
+
+        getMentorProcess: function(mentor) {
+            this.proccesMentor = new app.ProcessMentor({
+                parameters: {
+                    nickname: mentor
+                }
+            });
+            this.proccesMentor.render();
         },
 
         /**

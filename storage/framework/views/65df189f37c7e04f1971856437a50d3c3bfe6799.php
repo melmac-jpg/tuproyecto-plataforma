@@ -1,5 +1,9 @@
 <?php $__env->startSection('mentoring.content'); ?>
 
+	<div id="prueba">
+		
+	</div>
+
 	
 	
 	<script type="text/template" id="rol-switch-mentoring-tpl">
