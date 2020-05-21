@@ -439,22 +439,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</div>
 
 				</div>
-
-					<!-- creacion de componentes para vista de proceso-->
-
-				<div>
-					<div class="row">
-						<div class="large-10 large-offset-10">
-							<div class="large-1 columns">
-								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							</div>
-							<div class="large-4 columns">
-								<h4 class="text-md gray-base-text">Pepito perez</h4>
-								<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-							</div>
-						</div>
-					</div>
-				</div>
+				
 
 			</div>
 		</div>
