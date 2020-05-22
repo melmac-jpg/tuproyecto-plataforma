@@ -1312,7 +1312,6 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 	<script type="text/template" id="mentoring-process">
 
-		<!-- vista principal mentores-->
 
 		<div id="container-sections-mentoring" class="">
 			<div class="row" style="margin-top: 30px;">
@@ -2847,7 +2846,32 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								<li>
 									<div class="row">
 										<div class="large-3 columns">
-											<button class="full-width btn-sm radius z-depth-1"> Solicitar sesion </button>
+											<button class="full-width btn-sm radius z-depth-1" data-reveal-id="myModal"> Solicitar sesion </button>
+											<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+												<div class="row gray-dark-bg" style="padding:15px 0px;">
+													<div class="large-2 columns no-padding">
+														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+													</div>
+													<div class="large-10 columns">
+														<small class="text-md white-text">Solicitud de mentoria con</small><br>
+														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+													</div>
+												</div>
+												<div class="row" style="padding:25px;">
+													<div class="large-12">
+														<p class="text-lg">Emprendimiento</p>
+														<select name="" id="">
+															<option value="">Elije tu emprendimiento</option>
+														</select><br>
+														<p class="text-lg">Inicia la conversacion con Adriana</p>
+														<input type="text" placeholder="mensaje"><br><br>
+														<button class="btn-sm radius z-depth-1 right">Solicitar</button>
+														<button class="btn-sm radius white-bg sky-blue-text right" style="border:0;">Cancelar</button>
+													</div>
+												</div>
+
+												<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+											</div>
 										</div>
 										<div class="large-4 columns left">
 											<button class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
