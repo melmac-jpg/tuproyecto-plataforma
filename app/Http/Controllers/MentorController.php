@@ -45,7 +45,7 @@ class MentorController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function create()
-    {
+    {   return view('core/mentoring/main');
 		if( Auth::user()->hasRole(['mentor']) === false ) {
         	return view('core/mentoring/main');
         }
