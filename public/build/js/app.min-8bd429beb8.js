@@ -5273,6 +5273,51 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
+    app.MentoringProcess = Backbone.Model.extend({
+
+        urlRoot: function () {
+            return window.Misc.urlFull( Route.route('mentoria.mentores.procesos.index') );
+        },
+        idAttribute: 'codigo_usuario',
+        defaults: {
+            //
+        },
+
+        /**
+        * Constructor Method
+        * @param Object attrs, model attributes
+        * @param Object opts, model Options
+        */
+        initialize: function(attrs, opts){
+            //Init attributes
+        },
+
+        /**
+        * validate attributes model in the change
+        * @param Object. modified attributes model
+        */
+        validate: function (attrs) {
+            var err = new Error();
+            if( ! attrs.nombre_item_general_mentoria.length ){
+                err.message = "No hay items.";
+                return err;
+            }
+        }
+    });
+
+})(this, this.document);
+
+/**
+* Class MentoringItemModel extends of Backbone Model
+* @author TuProyecto || Desarrolladora : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function (window, document, undefined) {
+
     app.MentoringItemModel = Backbone.Model.extend({
 
         urlRoot: function () {
@@ -7927,6 +7972,33 @@ app || (app = {});
             return window.Misc.urlFull( Route.route('mentoria.sesiones.calificacion.tarea.index') );
         },
         model: app.MentoringCalificationTaskModel,
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(){
+        }
+   });
+
+})(this, this.document);
+
+/**
+* Class MentoringItemList extends of Backbone Collection
+* @author TuProyecto || Desarrolladora : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function (window, document, undefined) {
+
+    app.MentorignProcessList = Backbone.Collection.extend({
+
+        url: function() {
+            return window.Misc.urlFull( Route.route('mentoria.mentores.procesos.index') );
+        },
+        model: app.MentoringProcess,
 
         /**
         * Constructor Method
@@ -10692,11 +10764,6 @@ app || (app = {});
 
                         _this.stuffAction(action);
                     },
-                    'process' : function() {
-                        action || (action = 'process');
-
-                        _this.stuffAction(action);
-                    },
                     'default': function () {
                         action || (action = 'mentor');
 
@@ -10725,9 +10792,6 @@ app || (app = {});
                     },
                     'sesiones' : function() {
                         _this.getSessions();
-                    },
-                    'process' : function() {
-                        _this.getProcess();
                     },
                     'disponibilidad' : function() {
                         _this.getAvailability();
@@ -10796,7 +10860,7 @@ app || (app = {});
         * get form create question
         */
         getCreateQuestions: function () {
-
+        
             this.mentorProfileModel = new app.UserModel();
             this.mentorProfileModel.idAttribute = 'nickname_usuario';
             this.mentorProfileModel.set({'nickname_usuario': this.parameters.dataFilter['nickname']});
@@ -10838,16 +10902,7 @@ app || (app = {});
 
             this.mentorListView.render();
             this.mentorListView.trigger('getData');
-        },
-
-        getProcess: function(){
-            
-            if ( this.mentorProfileView instanceof Backbone.View ){
-                this.mentorProfileView.stopListening();
-                this.mentorProfileView.undelegateEvents();
-            }
         }
-
     });
 })(jQuery, this, this.document);
 
@@ -17498,19 +17553,103 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {
+        initialize : function(opts) {	
         	// extends attributtes
-        	_.extend( this.parameters, opts.parameters );
+        	// _.extend( this.parameters, opts.parameters );
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+			 // Extend options parameters
+			if( _.isObject(opts.parameters) ){
+				_.extend(this.parameters, opts.parameters);
+			}
+
+            var _this = this;
+			this.render = _.wrap(this.render, function(render) {
+
+				_this.trigger('beforeRender');
+
+				render();
+
+				_this.trigger('afterRender');
+
+				return _this;
+			});
 
         	// Init Attributes
+
+            this.listenTo( this.collection, 'reset', this.onReset );
+            this.listenTo( this.collection, 'request', this.loadSpinner );
+            this.listenTo( this.collection, 'sync', this.responseServer );
         },
 
         /*
         * Render View Element
         */
         render: function() {
-        	this.$el.html('Prueba de render');
-        }
+           //
+        },
+
+        /**
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			//
+		},
+
+		/**
+		* Fires before of run render function
+		*/
+		afterRender: function () {
+
+			this.ready();
+		},
+
+        ready: function () {
+			var _this = this;
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+				this.$el.foundation('abide');
+			}
+
+			// reload plugins
+			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+				window.initComponent.select2Trigger();
+
+			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+				window.initComponent.chosenTrigger();
+
+			if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
+		},
+
+        onReset: function(collection) {
+            var attributes = collection.toJSON();
+
+            if (attributes[0].nombre_usuario) {
+                console.log('Es un mentor');
+            } else {
+                console.log('No eres un mentor');
+            }
+        },
+
+             /**
+        * Load spinner on the request
+        */
+        loadSpinner: function () {
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': true
+            });
+        },
    });
 
 })(jQuery, this, this.document);
@@ -17542,6 +17681,8 @@ app || (app = {});
         	_.extend( this.parameters, opts.parameters );
 
         	// Init Attributes
+
+            this.listenTo( this.model, "change:codigo_usuario", this.render );
         },
 
         /*
@@ -60481,8 +60622,17 @@ app || (app = {});
         },
 
         getMentoringProccess: function() {
-            this.processMentoringList = new app.ProcessMentoringList({});
-            this.processMentoringList.render();
+            this.mentoringProcessModel = new app.MentoringProcess();
+            this.mentoringProcessList = new app.MentorignProcessList();
+
+            this.processMentoringList = new app.ProcessMentoringList({
+                model: this.mentoringProcessModel,
+                collection: this.mentoringProcessList
+            });
+
+            
+            this.mentoringProcessList.fetch({ reset: true });
+            console.log(this.mentoringProcessModel.toJSON());
         },
 
         getMentorProcess: function(mentor) {
@@ -60491,6 +60641,7 @@ app || (app = {});
                     nickname: mentor
                 }
             });
+            
             this.proccesMentor.render();
         },
 

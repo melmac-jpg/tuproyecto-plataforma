@@ -10,9 +10,8 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.ProcessMentoringList = Backbone.View.extend({
-
-        el: '#prueba',
-        template: _.template( ($('#rol-switch-mentoring-tpl').html() || '') ),
+        el: '#mentoring_init',
+        template: _.template( ($('#be-mentor-tpl').html() || '') ),
         parameters: {
         	'titleConfirm': ''
         },
@@ -22,17 +21,103 @@ app || (app = {});
         */
         initialize : function(opts) {
         	// extends attributtes
-        	_.extend( this.parameters, opts.parameters );
+        	// _.extend( this.parameters, opts.parameters );
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+			 // Extend options parameters
+			if( _.isObject(opts.parameters) ){
+				_.extend(this.parameters, opts.parameters);
+			}
+
+            var _this = this;
+			this.render = _.wrap(this.render, function(render) {
+
+				_this.trigger('beforeRender');
+
+				render();
+
+				_this.trigger('afterRender');
+
+				return _this;
+			});
 
         	// Init Attributes
+
+            this.listenTo( this.collection, 'reset', this.onReset );
+            this.listenTo( this.collection, 'request', this.loadSpinner );
+            this.listenTo( this.collection, 'sync', this.responseServer );
         },
 
         /*
         * Render View Element
         */
         render: function() {
-        	this.$el.html('Prueba de render');
-        }
+           //
+        },
+
+        /**
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			//
+		},
+
+		/**
+		* Fires before of run render function
+		*/
+		afterRender: function () {
+
+			this.ready();
+		},
+
+        ready: function () {
+			var _this = this;
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+				this.$el.foundation('abide');
+			}
+
+			// reload plugins
+			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+				window.initComponent.select2Trigger();
+
+			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+				window.initComponent.chosenTrigger();
+
+			if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
+		},
+
+        onReset: function(collection) {
+            var attributes = collection.toJSON();
+
+            if (attributes[0].nombre_usuario) {
+                this.proccessMentorList = new app.ProccessMentorList({});
+
+                this.proccessMentorList.render();
+            } else {
+                this.$el.html(this.template());
+            }
+        },
+
+             /**
+        * Load spinner on the request
+        */
+        loadSpinner: function () {
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': true
+            });
+        },
    });
 
 })(jQuery, this, this.document);
