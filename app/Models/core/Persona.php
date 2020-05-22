@@ -112,12 +112,12 @@ class Persona extends BaseModel
 		}
        
  		if(Input::has('specialty')) {
-
- 			$specialty = Input::get('specialty');
+ 			$specialty = (int) Input::get('specialty');
 
  			$query->where(function($query) use ($specialty) {
 	         	$query->where('persona.codigo_especialidad', '=', $specialty);
 	            $query->orWhere(function($query) use($specialty){
+
                 	$query->whereIn('usuario.codigo_usuario', function($query) use($specialty){
 					    $query->select('especialidad_usuario.codigo_usuario')
 						    ->from('core.especialidad_usuario')
@@ -130,16 +130,18 @@ class Persona extends BaseModel
     	}
 
     	if(Input::has('sectors')) {
- 			$query->join('core.sector_economico_persona', function($join) {
-		        $join->on('persona.codigo_persona', '=', 'sector_economico_persona.codigo_persona')
-		            ->where('sector_economico_persona.codigo_sector_economico', '=', Input::get('sectors'));
+			$sectors = (int) Input::get('sectors');
+ 			$query->join('core.sector_economico_persona', function($query)  use ($sectors) {
+		        $query->on('persona.codigo_persona', '=', 'sector_economico_persona.codigo_persona')
+		            ->where('sector_economico_persona.codigo_sector_economico', '=', $sectors);
 		    });
     	}
 
     	if(Input::has('level')) {
-    		$query->join('core.etapa_mentoria', function($join) {
-		        $join->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
-		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', Input::get('level'));
+			$level = (int) Input::get('level');
+    		$query->join('core.etapa_mentoria', function($query)  use ($level) {
+		        $query->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
+		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', $level);
 		    });
 		}
 		

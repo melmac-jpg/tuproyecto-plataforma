@@ -1,4 +1,4 @@
-<?php
+ <?php
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -86,6 +86,11 @@ Route::group(['middleware' => 'auth'], function()
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index', 'store']]);
 			});
 		});
+
+		Route::group(['prefix' => 'mentores', 'as' => 'mentores.'], function() {
+			Route::resource('procesos', 'ProcesoMentoriaController', ['only' => ['index', 'show']]);
+		});
+
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store','update']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});

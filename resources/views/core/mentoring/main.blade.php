@@ -2,21 +2,970 @@
 
 @section('mentoring.content')
 
+	<div id="mentoring-session">
+
+	</div>
+
 	{{-- ------------------ Mentoring Templates JS -------------------- --}}
+
+	<script type="text/template" id="mentoring-sessions-tpl">
+
+
+		<!-- proceso de mentoria formulario-->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-7 columns">
+					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+					   <strong class="text-lg dark-text"><%- nickname  %></strong><br>
+					   <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
+					</div>
+					<div class="large-4 columns">
+					   <button class="full-width"
+							 style="background: white;
+							 border: 1.5px solid gray;
+							 color: gray;
+							 border-radius: 4px;
+							 font-size: 13px;
+							 text-transform: none;
+							 padding: 8px 0px;
+							 bottom: -40px;">
+						  <i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+					   </button>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="rows">
+						  <strong>Descripcion de sesion</strong>
+						  <div class="input-field">
+							 <textarea id="textarea1" class="materialize-textarea"></textarea>
+							 <label for="textarea1" style="left:0px">Descripcion</label>
+						  </div>
+						  <strong>Objetivos</strong><br><br>
+						  <p class="gray-dark-text text-md">1. Objetivos 1</p>
+						  <hr class="gray-dark">
+						  <p class="gray-dark-text text-md">2. Objetivos 2</p><br>
+						  <strong>Acuerdos</strong><br><br>
+						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+						  <button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+						  <div class="large-12">
+							 <p class="gray-dark-text text-md">1. Acuerdo 1</p>
+							 <a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+						  </div>
+						  <hr class="gray-dark">
+						  <div class="large-12">
+							 <p class="gray-dark-text text-md">2. Acuerdo 2</p>
+							 <a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+						  </div>
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:30px;">
+						  <div class="large-1 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+						  <div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+						  </div>
+						  <div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+						  </div>
+						  <div class="large-1 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="rows">
+						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+						  <ul class="" style="list-style: none;">
+							 <li>
+								<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
+								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+							 </li>
+							 <hr class="gray-dark">
+							 <li>
+								<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
+								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+							 </li>
+						  </ul>
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+		<!-- proceso de mentoria componente de sesiones -->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-7 columns">
+					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+					   <strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
+					   <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
+					</div>
+					<div class="large-4 columns">
+					   <button class="full-width"
+							 style="background: white;
+							 border: 1.5px solid gray;
+							 color: gray;
+							 border-radius: 4px;
+							 font-size: 13px;
+							 text-transform: none;
+							 padding: 8px 0px;
+							 bottom: -40px;">
+						  <i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+					   </button>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+						  </div>
+					   </div>
+					   <br>
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-check sky-blue mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+						  </div>
+					   </div>
+					   <br>
+						<div class="row">
+							 <div class="large-1 columns">
+								 <span>
+									<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+								 </span>
+							 </div>
+						  <div class="large-11 columns">
+							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+						  </div>
+					   </div>
+					   <br>
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+						  </div>
+					   </div>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:30px;">
+						  <div class="large-1 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+						  <div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+						  </div>
+						  <div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
+							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+						  </div>
+						  <div class="large-1 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="rows">
+						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+						  <ul class="" style="list-style: none;">
+							 <li>
+								<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
+								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+							 </li>
+							 <hr class="gray-dark">
+							 <li>
+								<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
+								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+							 </li>
+						  </ul>
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+		<!-- solicitud aceptada emprendedor -->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-11 columns">
+					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+					   <strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
+					   <small class="text-sm gray-base-text">Solicitud aceptada</small>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-check sky-blue mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-base-text" style="margin:0;">Adriana ha aceptado tu solicitud de mentoria</p>
+							 <a class="text-sm sky-blue-text" style="margin:0;">Has click aquí y revisa la disponibilidad de adriana en el calendario</a>
+						  </div>
+					   </div>
+					   <br>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:1rem 0rem;">
+						  <div class="large-12 columns">
+							 <p class="text-md gray-light-text" style=""> &nbsp; <i class="mdi mdi-check sky-blue mdi-24px center"></i> Ahora puedes comenzar a chatear con adriana por aqui</p>
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="rows">
+						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+		<!-- solicitud aceptada mentor -->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-11 columns">
+					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+					   <strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
+					   <small class="text-sm gray-base-text">Solicitud aceptada</small>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-check sky-blue mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-base-text" style="margin:0;">Has aceptado la solicitud de Claudio</p>
+							 <a class="text-sm sky-blue-text" style="margin:0;">Has click aquí para ir al calendario y gestionar tus tiempos como mentor</a>
+						  </div>
+					   </div>
+					   <br>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:1rem 0rem;">
+						  <div class="large-12 columns">
+							 <p class="text-md gray-light-text" style=""> &nbsp; <i class="mdi mdi-check sky-blue mdi-24px center"></i> Ahora puedes comenzar a chatear con adriana por aqui</p>
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="rows">
+						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+		<!-- solicitud sin aceptar mentor -->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-6 columns">
+					   <small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+					   <small class="text-md white-text">@Raulrodrigues - <small class="text-mb gray-light-text">Bogotá - Colombia</small></small><br>
+					   <small class="text-md white-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</small>
+					</div>
+					<div class="large-5 columns">
+					   <small class="text-md white-text right"><i class="mdi mdi-human-greeting"></i> &nbsp; <strong class="text-mb gray-light-text">Claudio Lorenzo</strong> te ha solicitado este proceso de mentoria </small><br>
+					   <div class="row" style="margin-top:20px;">
+						  <div class="large-6 columns">
+							 <button class="full-width btn-sm radius z-depth-1" style="padding: 5px 10px;"> Aceptar solicitud </button>
+						  </div>
+						  <div class="large-6 columns left">
+							 <button class="full-width btn-sm radius z-depth-1 white-skyblue" style="padding: 5px 10px;"> <i class="mdi mdi-human-greeting"></i> Rechazar solicitud </button>
+						  </div>
+					   </div>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
+						  </div>
+					   </div>
+					   <br>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:20px;">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para subir adjuntos</p>
+						  </div>
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+		<!-- solicitud sin aceptar emprendedor-->
+
+		<div>
+
+		   <div class="row">
+
+			  <!-- banner de vista de procesos -->
+
+			  <div class="large-12 columns">
+				 <div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 columns">
+					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-6 columns">
+					   <small class="text-sm white-text">Proceso de mentoria con:</small><br>
+					   <small class="text-lg white-text">Raul A. Rodriguéz</small><br>
+					   <small class="text-sm gray-light-text">Solicitud enviada</small>
+					</div>
+
+
+					<div class="large-5 columns">
+					   <small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text">Claudio Lorenzo</strong></small><br>
+
+						  <button class="full-width"
+								 style="background: gray;
+							 border: 1.5px solid white;
+							 color: white;
+							 border-radius: 4px;
+							 font-size: 13px;
+							 text-transform: none;
+							 padding: 8px 0px;
+							 bottom: -20px;">
+							 <i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+						  </button>
+
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente formulario de sesion -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Sesiones</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
+						  </div>
+					   </div>
+					   <br>
+
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:20px;">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
+
+			  <!-- componente adjuntos -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
+					</div>
+					<div class="panel-body" style="padding: 15px;">
+					   <div class="row">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para subir adjuntos</p>
+						  </div>
+					   </div>
+					</div>
+				 </div>
+			  </div>
+		   </div>
+		</div>
+
+
+	</script>
+
+
 	{{-- layout mentoring views --}}
 	<script type="text/template" id="rol-switch-mentoring-tpl">
         <!-- module navigation -->
-		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-bgcolor-secondary show-for-large-up">
-            <div class="row">
-                <div class="small-12 columns">
+		<div id="" class="wrapper-submenu-section  inst-bgcolor-secondary show-for-large-up">
+            <div class="rows">
+                <div class="small-12">
                     <div class="tabs-container">
                         <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
-                            <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+							<li class="left tab-title">
+								<a class="text-xlg">&nbsp; Mentorías  <i class="mdi mdi-presentation"></i></a>
+							</li>
+							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %> small-offset-1">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Principal" aria-controls="mentoring-questions">Principal</a>
                             </li>
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
+							<li class="tab-title <%- tab == 'process' ? 'active' : '' %>">
+								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+							</li>
                         </ul>
                     </div>
                 </div>
@@ -34,8 +983,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
                             <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
                             </li>
+							<li class="tab-title <%- tab == 'process' ? 'active' : '' %>">
+								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+							</li>
                         </ul>
                     </dl>
                 </div>
@@ -45,7 +997,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="container-sections-mentoring" class="">
-					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
+					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores', 'process']) !== -1 ) { %>
 
 						<div class="row">
 							<div class="small-12 columns">
@@ -59,6 +1011,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										{{-- render mentoring questions template id="mentoring-viewquestions-tpl" --}}
 									</section>
 
+									<section class="content <%- tab == 'process' ? 'active' : '' %>" id="mentoring-process-main">
+										{{-- render mentoring questions template id="mentoring-process" --}}
+										Gordo mk
+									</section>
+
 								</div>
 							</div>
 						</div>
@@ -69,399 +1026,32 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					<% } %>
 				</div>
 
-				<!-- vista principal mentores-->
+			</div>
+		</div>
+	</script>
 
-				<div id="container-sections-mentoring" class="">
-					<div class="row" style="margin-top: 30px;">
-						<div class="large-12 columns" id="notification-add">
-							<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-							<hr>
+	<script type="text/template">
+
+		<!-- finalizar proceso de mentoria-->
+
+		<div>
+
+			<div class="row">
+
+				<!-- banner de vista de procesos -->
+
+				<div class="large-12 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
-
-						<!-- mentorias activas -->
-
-						<div class="large-12 columns">
-						<h4 class="text-lg gray-base-text">Mentorías activas</h4>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-											<i class="mdi mdi-lightbulb white-text"></i>
-										</span>
-										&nbsp;Tu rol es emprendedor
-									</h5>
-								</div>
-								<div class="large-4 columns">
-									<p class="text-sm gray-base-text">Ultima actividad</p>
-									<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-								</div>
-
-							</div>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-											<i class="mdi mdi-tie white-text"></i>
-										</span>
-										&nbsp;Tu rol es mentor
-									</h5>
-								</div>
-								<div class="large-4 columns">
-									<p class="text-sm gray-base-text">Ultima actividad</p>
-									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
-								</div>
-
-							</div>
+						<div class="large-7 columns">
+							<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+							<strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
+							<small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
 						</div>
-
-						<!-- soluciones de sesion -->
-
-						<div class="large-12 columns">
-							<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
-
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-											<i class="mdi mdi-tie white-text"></i>
-										</span>
-										&nbsp;Tu rol es mentor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-									</span>
-
-								</div>
-
-							</div>
-						</div>
-
-						<!-- solicitud de mentoria -->
-
-						<div class="large-12 columns">
-							<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-											<i class="mdi mdi-tie white-text"></i>
-										</span>
-										&nbsp;Tu rol es mentor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-									</span>
-
-								</div>
-
-							</div>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
-											<i class="mdi mdi-lightbulb white-text"></i>
-										</span>
-										&nbsp;Tu rol es emprendedor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
-									</span>
-
-								</div>
-
-							</div>
-						</div>
-
-						<!-- mentores destacados -->
-
-						<h4 class="text-lg gray-base-text">Mentores destacados</h4>
-						<div class="large-3 columns">
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-4 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-8 columns">
-									<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
-									<a class="">@andrestobon</a><br>
-									<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
-									</span>
-								</div>
-							</div>
-						</div>
-						<div class="large-3 columns">
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-4 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-8 columns">
-									<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
-									<a class="">@andrestobon</a><br>
-									<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
-									</span>
-								</div>
-							</div>
-						</div>
-						<div class="large-3 columns">
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-4 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-8 columns">
-									<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
-									<a class="">@andrestobon</a><br>
-									<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
-									</span>
-								</div>
-							</div>
-						</div>
-						<div class="large-3 columns">
-								<div class="rows panel rounded z-depth-1 columns">
-									<div class="large-4 columns">
-										<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-									</div>
-									<div class="large-8 columns">
-										<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
-										<a class="">@andrestobon</a><br>
-										<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
-										<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-											<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
-										</span>
-									</div>
-								</div>
-							</div>
-
-					</div>
-
-
-				</div>
-
-				<!-- vista principal emprendedores -->
-
-				<div id="container-sections-mentoring" class="">
-					<div class="row" style="margin-top: 30px;">
-
-						<!-- conviertete en mentor -->
-
-						<div class="large-12 columns" id="notification-add">
-							<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-							<hr>
-						</div>
-
-						<!-- soluciones de sesion -->
-
-						<div class="large-12 columns">
-							<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
-
-
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-											<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-												<i class="mdi mdi-tie white-text"></i>
-											</span>
-										&nbsp;Tu rol es mentor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-									</span>
-								</div>
-							</div>
-
-						</div>
-
-						<!-- solicitudes de mentoria -->
-
-						<div class="large-12 columns">
-							<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-											<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-												<i class="mdi mdi-tie white-text"></i>
-											</span>
-										&nbsp;Tu rol es mentor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-									</span>
-
-								</div>
-							</div>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-											<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
-												<i class="mdi mdi-lightbulb white-text"></i>
-											</span>
-										&nbsp;Tu rol es emprendedor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-								</div>
-								<div class="large-1 columns">
-										<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-											<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
-										</span>
-
-								</div>
-
-							</div>
-						</div>
-
-						<!-- mentorias -->
-
-						<div class="large-12 columns">
-							<h4 class="text-lg gray-base-text">Mentorías</h4>
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-4 columns">
-									<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-									<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
-								</div>
-								<div class="large-3 columns">
-									<h5 class="text-sm gray-base-text">
-											<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-												<i class="mdi mdi-lightbulb white-text"></i>
-											</span>
-										&nbsp;Tu rol es emprendedor
-									</h5>
-								</div>
-								<div class="large-3 columns">
-									<p class="text-sm gray-base-text">Ultima actividad</p>
-									<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
-								</div>
-								<div class="large-1 columns">
-									<span  data-tooltip aria-haspopup="true" title="Solicitud de mentoría pendiente">
-										<i class="mdi mdi-24px mdi-check gray-base-text"></i>
-									</span>
-								</div>
-
-
-							</div>
-						</div>
-
-					</div>
-
-				</div>
-
-				<!-- componentes para vista de proceso-->
-
-				<!-- finalizar proceso de mentoria-->
-
-				<div>
-
-					<div class="row">
-
-						<!-- banner de vista de procesos -->
-
-						<div class="large-12 columns">
-							<div class="rows panel rounded z-depth-1 columns">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="large-7 columns">
-									<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-									<strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
-									<small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
-								</div>
-								<div class="large-4 columns">
-									<button class="full-width"
+						<div class="large-4 columns">
+							<button class="full-width"
 									style="background: white;
 											border: 1.5px solid gray;
 											color: gray;
@@ -470,155 +1060,302 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 											text-transform: none;
 											padding: 8px 0px;
 											bottom: -40px;">
-										<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
-									</button>
-								</div>
-							</div>
+								<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+							</button>
 						</div>
+					</div>
+				</div>
 
-						<!-- componente formulario de sesion -->
+				<!-- componente formulario de sesion -->
 
-						<div class="large-6 columns">
-							<div class="panel z-depth-1 no-padding">
-								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+				<div class="large-6 columns">
+					<div class="panel z-depth-1 no-padding">
+						<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-									<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+							<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+						</div>
+						<div class="panel-body" style="padding: 15px;">
+							<div class="rows">
+								<strong>Descripcion de sesion</strong>
+								<div class="input-field">
+									<textarea id="textarea1" class="materialize-textarea"></textarea>
+									<label for="textarea1" style="left:0px">Descripcion</label>
 								</div>
-								<div class="panel-body" style="padding: 15px;">
-									<div class="rows">
-										<strong>Descripcion de sesion</strong>
-										<div class="input-field">
-											<textarea id="textarea1" class="materialize-textarea"></textarea>
-											<label for="textarea1" style="left:0px">Descripcion</label>
-										</div>
-										<strong>Objetivos</strong><br><br>
-										<p class="gray-dark-text text-md">1. Objetivos 1</p>
-										<hr class="gray-dark">
-										<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
-										<strong>Acuerdos</strong><br><br>
-										<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-										<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
-										<div class="large-12">
-											<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-										</div>
-										<hr class="gray-dark">
-										<div class="large-12">
-											<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-										</div>
-									</div>
+								<strong>Objetivos</strong><br><br>
+								<p class="gray-dark-text text-md">1. Objetivos 1</p>
+								<hr class="gray-dark">
+								<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
+								<strong>Acuerdos</strong><br><br>
+								<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+								<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+								<div class="large-12">
+									<p class="gray-dark-text text-md">1. Acuerdo 1</p>
+									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+								</div>
+								<hr class="gray-dark">
+								<div class="large-12">
+									<p class="gray-dark-text text-md">2. Acuerdo 2</p>
+									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
 								</div>
 							</div>
 						</div>
+					</div>
+				</div>
 
-						<!-- componente de chat -->
 
-						<div class="large-6 columns">
-							<div class="panel z-depth-1 no-padding">
+				<!-- componente de chat -->
 
-								<!-- header chat -->
+				<div class="large-6 columns">
+					<div class="panel z-depth-1 no-padding">
 
-								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+						<!-- header chat -->
+
+						<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-									<div class="row">
-										<div class="large-6 columns">
-											<h4 class="dark-text thin-text">chat</h4>
-										</div>
-										<div class="large-6 columns">
-											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-										</div>
-									</div>
+							<div class="row">
+								<div class="large-6 columns">
+									<h4 class="dark-text thin-text">chat</h4>
 								</div>
-
-								<!-- body chat -->
-
-								<div class="panel-body">
-									<div class="row" style="padding:30px;">
-										<div class="large-1 columns">
-											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-										</div>
-										<div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
-											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-											<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-										</div>
-										<div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
-											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-											<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-										</div>
-										<div class="large-1 columns">
-											<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-										</div>
-									</div>
+								<div class="large-6 columns">
+									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 								</div>
+							</div>
+						</div>
 
-								<!-- footer chat -->
+						<!-- body chat -->
 
-								<div class="panel-footer">
-									<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
-										<div class="large-11 columns">
-											<input type="text" style="background: lightgray;
+						<div class="panel-body">
+							<div class="row" style="padding:30px;">
+								<div class="large-1 columns">
+									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+								</div>
+								<div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
+									<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+									<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+								</div>
+								<div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
+									<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+									<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
+								</div>
+								<div class="large-1 columns">
+									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+								</div>
+							</div>
+						</div>
+
+						<!-- footer chat -->
+
+						<div class="panel-footer">
+							<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+								<div class="large-11 columns">
+									<input type="text" style="background: lightgray;
 																	border-radius: 5px;
 																	border: none;
 																	margin: 0;
 																	text-indent:8px;">
-										</div>
-										<div class="large-1 columns">
-											<a>
-												<i class="mdi mdi-send gray-light mdi-24px center"></i>
-											</a>
-										</div>
-
-									</div>
 								</div>
+								<div class="large-1 columns">
+									<a>
+										<i class="mdi mdi-send gray-light mdi-24px center"></i>
+									</a>
+								</div>
+
 							</div>
 						</div>
+					</div>
+				</div>
 
-						<!-- componente adjuntos -->
+				<!-- componente adjuntos -->
 
-						<div class="large-6 columns">
-							<div class="panel z-depth-1 no-padding">
-								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+				<div class="large-6 columns">
+					<div class="panel z-depth-1 no-padding">
+						<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-									<h4 class="dark-text thin-text">Documentos adjuntos</h4>
-								</div>
-								<div class="panel-body" style="padding: 15px;">
-									<div class="rows">
-										<button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
-										<input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
-										<ul class="" style="list-style: none;">
-											<li>
-												<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
-												<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-											</li>
-											<hr class="gray-dark">
-											<li>
-												<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
-												<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-											</li>
-										</ul>
-									</div>
-								</div>
+							<h4 class="dark-text thin-text">Documentos adjuntos</h4>
+						</div>
+						<div class="panel-body" style="padding: 15px;">
+							<div class="rows">
+								<button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+								<input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+								<ul class="" style="list-style: none;">
+									<li>
+										<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
+										<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+									</li>
+									<hr class="gray-dark">
+									<li>
+										<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
+										<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+									</li>
+								</ul>
 							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
+	</script>
+
+
+	<script type="text/template" id="mentoring-process">
+
+
+<div id="container-sections-mentoring" class="">
+
+			<div class="row" style="margin-top: 30px;">
+
+
+			<!-- conviertete en mentor -->
+
+			<div class="large-12 columns" id="notification-add">
+				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+				<hr>
+			</div>
+
+			<!-- soluciones de sesion -->
+
+			<div class="large-12 columns">
+				<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+
+
+				<div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-4 columns">
+						<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+					</div>
+					<div class="large-3 columns">
+						<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+							&nbsp;Tu rol es mentor
+						</h5>
+					</div>
+					<div class="large-3 columns">
+						<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+						<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+					</div>
+					<div class="large-1 columns">
+								<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+									<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+								</span>
 					</div>
 				</div>
 
-				{{--  @lang() --}}
+			</div>
+
+			<!-- solicitudes de mentoria -->
+
+			<div class="large-12 columns">
+				<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
+				<div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-4 columns">
+						<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+					</div>
+					<div class="large-3 columns">
+						<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+							&nbsp;Tu rol es mentor
+						</h5>
+					</div>
+					<div class="large-3 columns">
+						<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+						<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+					</div>
+					<div class="large-1 columns">
+								<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+									<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+								</span>
+
+					</div>
+				</div>
+				<div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-4 columns">
+						<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+					</div>
+					<div class="large-3 columns">
+						<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+							&nbsp;Tu rol es emprendedor
+						</h5>
+					</div>
+					<div class="large-3 columns">
+						<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+						<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+					</div>
+					<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
+									</span>
+
+					</div>
+
+				</div>
+			</div>
+
+			<!-- mentorias -->
+
+			<div class="large-12 columns">
+				<h4 class="text-lg gray-base-text">Mentorías</h4>
+				<div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-4 columns">
+						<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+						<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
+					</div>
+					<div class="large-3 columns">
+						<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+							&nbsp;Tu rol es emprendedor
+						</h5>
+					</div>
+					<div class="large-3 columns">
+						<p class="text-sm gray-base-text">Ultima actividad</p>
+						<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
+					</div>
+					<div class="large-1 columns">
+								<span  data-tooltip aria-haspopup="true" title="Solicitud de mentoría pendiente">
+									<i class="mdi mdi-24px mdi-check gray-base-text"></i>
+								</span>
+					</div>
+
+
+				</div>
 			</div>
 		</div>
+
 	</script>
+
 
 	{{--  mentor list view --}}
 	<script type="text/template" id="mentor-list-tpl">
@@ -627,7 +1364,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			<!-- seccion de conviertete en mentor -->
 
 			<div class="large-12 columns" id="notification-add">
-				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"  ><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
 				<hr>
 			</div>
 
@@ -808,104 +1545,231 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 	{{--  mentoring questions view --}}
 	<script type="text/template" id="mentoring-viewquestions-tpl">
-		<div class="row">
-			<div class="small-3 columns">
-				<div class="block-filters-choice">
-					<label class="label single text-left">Filtra tu búsqueda</label>
-					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) !!}
+		<div id="container-sections-mentoring" class="">
+			<div class="row" style="margin-top: 30px;">
+				<div class="large-12 columns" id="notification-add">
+					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+					<hr>
+				</div>
 
-						<ul class="views-sub-nav">
-							<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-								<a href="<%- Route.route( 'mentoria.preguntas.index', jQuery.extend({}, dataFilter, {'rol': dataFilter.role, 'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
-									<i class="mdi mdi-view-list"></i>
-									Lista
-								</a>
-							</li>
-							<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-								<a href="<%- Route.route( 'mentoria.preguntas.index', jQuery.extend({}, dataFilter, {'rol': dataFilter.role, 'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
-									<i class="mdi mdi-view-grid"></i>
-									Grilla
-								</a>
-							</li>
-						</ul>
+				<!-- mentorias activas -->
 
-						<div class="list-filters-container">
-							<ul class="v-list-filters no-bullet">
-								<li>
-									<div class="row">
-										<div class="small-12 columns input-field">
-											<select name="theme" class="browser-default choice-select-deselect change-choice" data-placeholder="Tema">
-												<option value=""></option>
-												@foreach( App\TemaMentoria::getThemesList() as $theme)
-													<option value="{{ $theme->url_tipo_asesoria }}" <%- dataFilter.theme == '{{ $theme->url_tipo_asesoria }}' ? 'selected': ''%>>{{ $theme->nombre_tipo_asesoria }}</option>
-												@endforeach
-											</select>
-											<label>Selecciona un tema:</label>
-										</div>
-									</div>
-								</li>
-								@if( Auth::check() && Auth::user()->hasRole(['mentor']))
-									<li>
-										<div class="row">
-											<div class="small-12 columns input-field">
-												<label for="identification">Documento de identificación</label>
-												<input type="number" name="identification" id="identification" value="" class="keyup-search">
-
-											</div>
-										</div>
-									</li>
-									<li>
-										<div class="row">
-											<div class="small-12 columns input-field">
-												<select name="role" class="browser-default choice-select-deselect change-choice" data-placeholder="Rol">
-													<option value=""></option>
-													<option value="mentor" <%- dataFilter.role == 'mentor' ? 'selected': ''%>>Mentor</option>
-													<option value="emprendedor" <%- dataFilter.role == 'emprendedor' ? 'selected': ''%>>Emprendedor</option>
-												</select>
-												<label>Selecciona un rol:</label>
-											</div>
-										</div>
-									</li>
-								@endif
-							</ul>
+				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-4 columns">
+							<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							<p class="text-sm gray-base-text">Creado por ti hace 11 horas</p>
+						</div>
+						<div class="large-3 columns">
+							<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+								&nbsp;Tu rol es emprendedor
+							</h5>
+						</div>
+						<div class="large-4 columns">
+							<p class="text-sm gray-base-text">Ultima actividad</p>
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
 						</div>
 
-					{!! Form::close() !!}
-				</div>
-			</div>
-
-			<div class="small-9 columns">
-				<div class="wrap-pagination clearfix">
-					{{-- Render Pagination--}}
-				</div>
-
-				<% if(dataFilter.v !== undefined && dataFilter.v == 'grid') { %>
-					<div class="content-data-list">
-						<ul id="list-mentoring-questions" class="mobile-block-grid-1 tablet-block-grid-3 browse-list-carduser">
-							{{-- Render view id:mentoring-question-list-tpl --}}
-						</ul>
 					</div>
-				<% } else { %>
-					<table role="grid" class="bordered table-content align-center" id="mentoring-questions-data">
-						<thead>
-							<tr>
-								<th width="60%" colspan="2">Necesito ayuda en</th>
-								<th width="10%" class="text-center">Rol</th>
-								<th width="15%" class="text-left">Tema</th>
-								<th width="25%" class="text-right">Evaluación</th>
-							</tr>
-						</thead>
-						<tbody>
-							<!-- Render view id:mentoring-question-tpl -->
-						</tbody>
-					</table>
-				<% }%>
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-4 columns">
+							<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+						</div>
+						<div class="large-3 columns">
+							<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+								&nbsp;Tu rol es mentor
+							</h5>
+						</div>
+						<div class="large-4 columns">
+							<p class="text-sm gray-base-text">Ultima actividad</p>
+							<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4>
+						</div>
 
-				<div class="wrap-pagination clearfix">
-					{{-- Render Pagination--}}
+					</div>
 				</div>
+
+				<!-- soluciones de sesion -->
+
+				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-4 columns">
+							<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+						</div>
+						<div class="large-3 columns">
+							<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+								&nbsp;Tu rol es mentor
+							</h5>
+						</div>
+						<div class="large-3 columns">
+							<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+							<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+						</div>
+						<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+									</span>
+
+						</div>
+
+					</div>
+				</div>
+
+				<!-- solicitud de mentoria -->
+
+				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-4 columns">
+							<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+						</div>
+						<div class="large-3 columns">
+							<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-tie white-text"></i>
+										</span>
+								&nbsp;Tu rol es mentor
+							</h5>
+						</div>
+						<div class="large-3 columns">
+							<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+							<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
+						</div>
+						<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+									</span>
+
+						</div>
+
+					</div>
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-1 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-4 columns">
+							<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+							<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@andrestobon</a> ahora</p>
+						</div>
+						<div class="large-3 columns">
+							<h5 class="text-sm gray-base-text">
+										<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
+											<i class="mdi mdi-lightbulb white-text"></i>
+										</span>
+								&nbsp;Tu rol es emprendedor
+							</h5>
+						</div>
+						<div class="large-3 columns">
+							<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+							<h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+						</div>
+						<div class="large-1 columns">
+									<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
+									</span>
+
+						</div>
+
+					</div>
+				</div>
+
+				<!-- mentores destacados -->
+
+				<h4 class="text-lg gray-base-text">Mentores destacados</h4>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+											<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+										</span>
+						</div>
+					</div>
+				</div>
+
 			</div>
+
+
 		</div>
+
+
+
 	</script>
 
 	{{-- view mentoring questions on grid --}}
@@ -1813,7 +2677,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		<section id="profile-mentor-section" class="">
 
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
-			{{-- header mentor --}}
+
 			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
 				<div class="row col-equal-height">
 					<div class="mobile-5 tablet-4 medium-3 columns end">
@@ -1844,7 +2708,14 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</div>
 			</div>
 			<div class="row">
+
+				<!-- PERFIL DEL MENTOR -->
+
+
 				<div id="content-profile-mentor" class="large-12 panel z-depth-1" style="padding: 0rem 0.6rem;">
+
+						<!-- HEADER-->
+
 					<div class="row gray-light-alt-bg" style="border-bottom: 1px solid gray;">
 						<div class="tablet-10 columns" style="padding: 1rem;">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
@@ -1870,10 +2741,35 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								<li>
 									<div class="row">
 										<div class="large-3 columns">
-											<button class="full-width btn-sm"> Solicitar sesion </button>
+											<button class="full-width btn-sm radius z-depth-1" data-reveal-id="myModal"> Solicitar sesion </button>
+											<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+												<div class="row gray-dark-bg" style="padding:15px 0px;">
+													<div class="large-2 columns no-padding">
+														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+													</div>
+													<div class="large-10 columns">
+														<small class="text-md white-text">Solicitud de mentoria con</small><br>
+														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+													</div>
+												</div>
+												<div class="row" style="padding:25px;">
+													<div class="large-12">
+														<p class="text-lg">Emprendimiento</p>
+														<select name="" id="">
+															<option value="">Elije tu emprendimiento</option>
+														</select><br>
+														<p class="text-lg">Inicia la conversacion con Adriana</p>
+														<input type="text" placeholder="mensaje"><br><br>
+														<button class="btn-sm radius z-depth-1 right">Solicitar</button>
+														<button class="btn-sm radius white-bg sky-blue-text right" style="border:0;">Cancelar</button>
+													</div>
+												</div>
+
+												<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+											</div>
 										</div>
 										<div class="large-4 columns left">
-											<button class="full-width btn-sm"> Recomendar un colega </button>
+											<button class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
 										</div>
 									</div>
 								</li>
@@ -1898,7 +2794,13 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							</ul>
 						</div>
 					</div>
+
+						<!-- CONTENIDO DE LOS TABS-->
+
 					<div class="tabs-content">
+
+						<!-- INFORMACION MENTOR -->
+
 						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
 							<div class="row" style="padding: .6rem;">
 								<div class="tablet-6 columns">
@@ -1992,8 +2894,101 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</section>
-						<section role="tabpanel" aria-hidden="true" class="content" id="panel2-2">
-						<div id="calendar-mentoring" class="calendar-mentoring"></div>					
+
+						<!-- SESIONES Y CALENDARIO-->
+
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="large-12 columns">
+
+							<!-- SESIONES-->
+
+								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
+								<table>
+									<tbody>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+								<hr>
+
+								<!-- ESPACIO PARA EL CALENDARIO -->
+								<div id="calendar-mentoring" class="calendar-mentoring"></div>	
+
+								<div>
+
+								</div>
+
+							</div>
 						</section>
 					</div>
 				</div>

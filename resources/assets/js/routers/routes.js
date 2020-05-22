@@ -16,6 +16,8 @@ app || (app = {});
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
             'mentoria/mentores/create': 'getMentoringCreateMentor',
+            'mentoria/mentores/procesos(?*queryString)': 'getMentoringProccess',
+            'mentoria/mentores/procesos/:mentor': 'getMentorProcess',
             'mentoria/mentores/:mentor': 'getMentorProfile',
             'mentoria/mentores(?*queryString)': 'getMentorsMain',
             'mentoria(?*queryString)': 'getMentorsMain',
@@ -325,7 +327,6 @@ app || (app = {});
         * @param String queryString
         */
         getQuestionsMain: function (queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             queries.v || (queries.v = 'list');
@@ -1485,6 +1486,20 @@ app || (app = {});
 
             var queries = this.parseQueryString(queryString);
             this.baseMetoring.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
+            this.baseMetoring.render();
+        },
+
+        getMentoringProccess: function(queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            this.baseMetoring.parameters = {'tab': 'process', 'action': 'process', 'dataFilter': queries};
+            this.baseMetoring.render();
+        },
+
+        getMentorProcess: function(mentor) {
+            
+            var mentor = mentor;
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', 'nickname': mentor};
             this.baseMetoring.render();
         },
 
