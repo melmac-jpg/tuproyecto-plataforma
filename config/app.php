@@ -170,7 +170,7 @@ return [
 		App\Providers\RouteServiceProvider::class,
 		App\Providers\PasswordResetServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
-        App\Providers\PdfServiceProvider::class,
+		App\Providers\PdfServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
