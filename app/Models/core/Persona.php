@@ -99,7 +99,17 @@ class Persona extends BaseModel
 
 		$query->where('rol_usuario.role_id', Rol::getRole('mentor'));
 		$query->where('rol_usuario.codigo_institucion', RegistroSesion::getInstitution());
-        $query->where('rol_usuario.codigo_estado', Estado::getState('active'));
+		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
+		
+		if(Input::has('q') &&  Input::get('q') !== '') {
+			$q = Input::get('q');
+			$query->where( function($query) use ($q) {
+				$query->whereRaw("nombre_usuario ilike '%".$q."%'");
+				$query->orWhereRaw("nickname_usuario ilike '%".$q."%'");
+				$query->orWhereRaw("persona.primer_apellido_persona ilike '%".$q."%'");
+				$query->orWhereRaw("persona.segundo_apellido_persona ilike '%".$q."%'");
+			});
+		}
        
  		if(Input::has('specialty')) {
 

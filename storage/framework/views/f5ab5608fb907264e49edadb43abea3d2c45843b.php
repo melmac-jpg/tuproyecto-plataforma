@@ -690,7 +690,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 					  <div class="row">
 						  <div class="small-12 columns input-field">
-							  <input type="text" placeholder="Buscar un mentor" >
+							  <input type="text" id="mentoring-name" name="q" placeholder="Buscar un mentor" >
 							  <span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
 						  </div>
 					  </div>
@@ -1255,9 +1255,9 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	<script type="text/template" id="calendar-mentoring-tpl">
 		<div class="row">
 			<div class="small-11 small-centered columns">
-				<select name="codigo_asesor" class="chosen-select" id="chosen-advisers" data-placeholder="Seleccione un Mentor" data-chosenopts="{'url':'<?php echo e(URL::route('proyecto.mentoremprendimiento.index')); ?>','type':'setitems','setvalue': '','data':{'codigo_proyecto':'<%- codigo_proyecto %>'}}">
+				<!-- <select name="codigo_asesor" class="chosen-select" id="chosen-advisers" data-placeholder="Seleccione un Mentor" data-chosenopts="{'url':'<?php echo e(URL::route('proyecto.mentoremprendimiento.index')); ?>','type':'setitems','setvalue': '','data':{'codigo_proyecto':'<%- codigo_proyecto %>'}}">
 					<option value=""></option>
-				</select>
+				</select> -->
 			</div>
 		</div>
 		<div id="calendar-mentoring" class="calendar-mentoring"></div>
@@ -2006,7 +2006,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 							</div>
 						</section>
 						<section role="tabpanel" aria-hidden="true" class="content" id="panel2-2">
-
+						<div id="calendar-mentoring" class="calendar-mentoring"></div>					
 						</section>
 					</div>
 				</div>
