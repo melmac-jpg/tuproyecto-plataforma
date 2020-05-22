@@ -43290,7 +43290,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
-
+            console.log('Attributes', attributes);
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') ) {
@@ -43409,7 +43409,7 @@ app || (app = {});
 
         onEdit: function(e){
             e.preventDefault();
-
+            
             app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
         },
 
@@ -44854,6 +44854,8 @@ app || (app = {});
             // if(this.parameters.update){
                 attributes = this.model.toJSON();
             // }
+
+			console.log(attributes);
 
 			this.$el.html( this.template(attributes) );
 

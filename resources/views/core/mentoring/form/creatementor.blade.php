@@ -133,9 +133,13 @@
 							</div>
 						</div>                      
 						<div class="row">
+						<p class="text-center" style="margin-top: 30px;">
+							Acepto los <a href="" class="sky-blue-text">terminos</a> y <a href="" class="sky-blue-text">politicas</a> de mentoria de la plataforma
+						</p>
 							<div class="small-12 tablet-4 medium-2 tablet-centered columns save-section">
-								{!! Form::submit('Ser Mentor', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+								{!! Form::submit('Ser Mentor', ['class' => 'btn-sm z-depth-1 radius', 'style'=>"display: block;margin:auto;"]) !!}
 							</div>
+							<button class="" style="display: block;margin:auto;">ser mentor</button>
 						</div>
                         @endif
 					</div>
