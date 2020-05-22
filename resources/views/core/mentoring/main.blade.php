@@ -2,11 +2,17 @@
 
 @section('mentoring.content')
 
-	<div id="prueba">
+	<div id="mentoring_init">
 
 	</div>
 
 	{{-- ------------------ Mentoring Templates JS -------------------- --}}
+
+	<script type="text/template" id="be-mentor-tpl">
+		<p> No eres un mentor, conviertete en uno ! </p>
+	</script>
+
+
 	{{-- layout mentoring views --}}
 	<script type="text/template" id="rol-switch-mentoring-tpl">
         <!-- module navigation -->

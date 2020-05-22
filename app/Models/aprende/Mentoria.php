@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models;
+use App\Models, App\Role;
 
 use TuProyecto;
 
@@ -335,7 +335,21 @@ class Mentoria extends Model {
 
 	    // Delete Job
 	    $job->delete();
-  	}
+	  }
+
+	  public static function getMentors($user) {
+		$query = Usuario::query();
+		$query->select('usuario.codigo_usuario', 'usuario.nombre_usuario', 'rol.id as rol');
+		$query->join('seguridad.rol_usuario', 'rol_usuario.user_id', '=', 'usuario.codigo_usuario');
+		$query->join('seguridad.rol', 'rol.id', '=', 'rol_usuario.role_id');
+		$query->join('seguridad.rol_institucion', 'rol_institucion.role_id', '=', 'rol.id');
+		$query->where('rol_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		$query->where('rol.id', '=', Rol::getRole('mentor'));
+		$query->where('usuario.codigo_usuario', '=', $user);
+		$data = $query->distinct()->first();
+
+		return $data;
+	  }
 
     /**
 	 * Defining Relations

@@ -1491,8 +1491,17 @@ app || (app = {});
         },
 
         getMentoringProccess: function() {
-            this.processMentoringList = new app.ProcessMentoringList({});
-            this.processMentoringList.render();
+            this.mentoringProcessModel = new app.MentoringProcess();
+            this.mentoringProcessList = new app.MentorignProcessList();
+
+            this.processMentoringList = new app.ProcessMentoringList({
+                model: this.mentoringProcessModel,
+                collection: this.mentoringProcessList
+            });
+
+            
+            this.mentoringProcessList.fetch({ reset: true });
+            console.log(this.mentoringProcessModel.toJSON());
         },
 
         getMentorProcess: function(mentor) {
@@ -1501,6 +1510,7 @@ app || (app = {});
                     nickname: mentor
                 }
             });
+            
             this.proccesMentor.render();
         },
 

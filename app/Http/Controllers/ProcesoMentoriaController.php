@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\Http\Request, App\Mentoria;
+use Auth;
 
 class ProcesoMentoriaController extends Controller
 {
@@ -11,8 +12,12 @@ class ProcesoMentoriaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->ajax()) {           
+            return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));            
+        }
+
         return view('core/mentoring/main');
     }
 

@@ -25,6 +25,8 @@ app || (app = {});
         	_.extend( this.parameters, opts.parameters );
 
         	// Init Attributes
+
+            this.listenTo( this.model, "change:codigo_usuario", this.render );
         },
 
         /*
