@@ -11,7 +11,7 @@ app || (app = {});
 
     app.MentoringSessionListView = Backbone.View.extend({
 
-        el: '#mentoring-sessions',
+        el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-list-tpl').html() || '') ),
         parameters: {
             rol: '',
@@ -43,7 +43,7 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
+            console.log('SessionList', this.parameters);
             var _this = this,
                 attributes = {};
 

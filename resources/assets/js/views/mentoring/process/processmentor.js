@@ -11,8 +11,8 @@ app || (app = {});
 
     app.ProcessMentor = Backbone.View.extend({
 
-        el: '#prueba',
-        template: _.template( ($('#rol-switch-mentoring-tpl').html() || '') ),
+        el: '#mentoring-content',
+        template: _.template( ($('#mentoring-sessions-tpl').html() || '') ),
         parameters: {
         	'nickname': ''
         },
@@ -26,14 +26,14 @@ app || (app = {});
 
         	// Init Attributes
 
-            this.listenTo( this.model, "change:codigo_usuario", this.render );
         },
 
         /*
         * Render View Element
         */
         render: function() {
-        	this.$el.html(`Prueba de render ${this.parameters.nickname}`);
+            
+        	this.$el.append(this.template({ nickname: this.parameters.nickname }));
         }
    });
 

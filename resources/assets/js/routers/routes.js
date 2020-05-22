@@ -16,7 +16,7 @@ app || (app = {});
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
             'mentoria/mentores/create': 'getMentoringCreateMentor',
-            'mentoria/mentores/procesos': 'getMentoringProccess',
+            'mentoria/mentores/procesos(?*queryString)': 'getMentoringProccess',
             'mentoria/mentores/procesos/:mentor': 'getMentorProcess',
             'mentoria/mentores/:mentor': 'getMentorProfile',
             'mentoria/mentores(?*queryString)': 'getMentorsMain',
@@ -327,7 +327,6 @@ app || (app = {});
         * @param String queryString
         */
         getQuestionsMain: function (queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             queries.v || (queries.v = 'list');
@@ -1490,28 +1489,18 @@ app || (app = {});
             this.baseMetoring.render();
         },
 
-        getMentoringProccess: function() {
-            this.mentoringProcessModel = new app.MentoringProcess();
-            this.mentoringProcessList = new app.MentorignProcessList();
+        getMentoringProccess: function(queryString) {
 
-            this.processMentoringList = new app.ProcessMentoringList({
-                model: this.mentoringProcessModel,
-                collection: this.mentoringProcessList
-            });
-
-            
-            this.mentoringProcessList.fetch({ reset: true });
-            console.log(this.mentoringProcessModel.toJSON());
+            var queries = this.parseQueryString(queryString);
+            this.baseMetoring.parameters = {'tab': 'process', 'action': 'process', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         getMentorProcess: function(mentor) {
-            this.proccesMentor = new app.ProcessMentor({
-                parameters: {
-                    nickname: mentor
-                }
-            });
             
-            this.proccesMentor.render();
+            var mentor = mentor;
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', 'nickname': mentor};
+            this.baseMetoring.render();
         },
 
         /**

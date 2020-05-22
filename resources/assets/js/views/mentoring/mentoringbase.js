@@ -16,6 +16,7 @@ app || (app = {});
         parameters: {
             tab: '',
             action: '',
+            nickname: '',
             dataFilter: { }
         },
 
@@ -46,6 +47,9 @@ app || (app = {});
             this.mentoringSessionList = new app.MentoringSessionList();
             this.mentorList = new app.MentorList();
 
+            this.mentoringProcessModel = new app.MentoringProcess();
+            this.mentoringProcessList = new app.MentorignProcessList();
+
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
@@ -55,10 +59,10 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
+            
             var attributes = {};
             attributes['tab'] = this.parameters['tab'];
-
+            
             this.$el.html( this.template(attributes) );
 
             this.referenceToSections();
@@ -97,7 +101,7 @@ app || (app = {});
         * reference to sections views mentoring
         */
         referenceToSections: function () {
-
+            
             // Reference to view mentoring questions
             if ( this.mentoringQuestions instanceof Backbone.View ){
                 this.mentoringQuestions.stopListening();
@@ -113,7 +117,7 @@ app || (app = {});
                 }
             });
 
-            // Reference to view mentoring sessions
+            // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
             //     this.mentoringSessions.undelegateEvents();
@@ -150,7 +154,6 @@ app || (app = {});
         * switch tabs mentoring
         */
         stuffTab: function ( tab, action ) {
-
             var _this = this,
                 stuffTab = {
                     'mentores' : function() {
@@ -185,7 +188,7 @@ app || (app = {});
                     },
                     'process' : function() {
                         action || (action = 'process');
-
+                        
                         _this.stuffAction(action);
                     },
                     'default': function () {
@@ -253,8 +256,20 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-            // this.mentoringSessions.render();
-            // this.mentoringSessions.trigger('getData');
+            if ( this.proccesMentor instanceof Backbone.View ){
+                this.proccesMentor.stopListening();
+                this.proccesMentor.undelegateEvents();
+                this.proccesMentor.remove();
+            }
+
+            this.proccesMentor = new app.ProcessMentor({
+                parameters: {
+                    nickname: this.parameters.nickname,
+                    tab: this.parameters.tab
+                }
+            });
+            
+            this.proccesMentor.render();
         },
 
         /**
@@ -312,6 +327,7 @@ app || (app = {});
         * get list Mentors
         */
         getMentors: function () {
+            
              // Reference to view list mentors
             if ( this.mentorListView instanceof Backbone.View ){
                 this.mentorListView.stopListening();
@@ -332,10 +348,24 @@ app || (app = {});
         },
 
         getProcess: function(){
-            if ( this.ProcessMentoringList instanceof Backbone.View ){
-                this.ProcessMentoringList.stopListening();
-                this.ProcessMentoringList.undelegateEvents();
+           // Reference to view list mentors
+            if ( this.mentorListView instanceof Backbone.View ){
+                this.mentorListView.stopListening();
+                this.mentorListView.undelegateEvents();
+                this.mentorListView.remove();
             }
+
+            this.mentorListView = new app.ProcessMentoringList({});
+            this.mentorListView.render();
+
+              // this.processMentoringList = new app.ProcessMentoringList({
+            //     model: this.mentoringProcessModel,
+            //     collection: this.mentoringProcessList
+            // });
+
+            
+            // this.mentoringProcessList.fetch({ reset: true });
+            // console.log(this.mentoringProcessModel.toJSON());
         }
 
     });

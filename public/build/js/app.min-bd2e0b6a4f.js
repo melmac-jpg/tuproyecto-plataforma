@@ -10597,6 +10597,7 @@ app || (app = {});
         parameters: {
             tab: '',
             action: '',
+            nickname: '',
             dataFilter: { }
         },
 
@@ -10627,6 +10628,9 @@ app || (app = {});
             this.mentoringSessionList = new app.MentoringSessionList();
             this.mentorList = new app.MentorList();
 
+            this.mentoringProcessModel = new app.MentoringProcess();
+            this.mentoringProcessList = new app.MentorignProcessList();
+
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
@@ -10636,10 +10640,10 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
+            
             var attributes = {};
             attributes['tab'] = this.parameters['tab'];
-
+            
             this.$el.html( this.template(attributes) );
 
             this.referenceToSections();
@@ -10678,7 +10682,7 @@ app || (app = {});
         * reference to sections views mentoring
         */
         referenceToSections: function () {
-
+            
             // Reference to view mentoring questions
             if ( this.mentoringQuestions instanceof Backbone.View ){
                 this.mentoringQuestions.stopListening();
@@ -10694,7 +10698,7 @@ app || (app = {});
                 }
             });
 
-            // Reference to view mentoring sessions
+            // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
             //     this.mentoringSessions.undelegateEvents();
@@ -10731,7 +10735,6 @@ app || (app = {});
         * switch tabs mentoring
         */
         stuffTab: function ( tab, action ) {
-
             var _this = this,
                 stuffTab = {
                     'mentores' : function() {
@@ -10766,7 +10769,7 @@ app || (app = {});
                     },
                     'process' : function() {
                         action || (action = 'process');
-
+                        
                         _this.stuffAction(action);
                     },
                     'default': function () {
@@ -10834,8 +10837,20 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-            // this.mentoringSessions.render();
-            // this.mentoringSessions.trigger('getData');
+            if ( this.proccesMentor instanceof Backbone.View ){
+                this.proccesMentor.stopListening();
+                this.proccesMentor.undelegateEvents();
+                this.proccesMentor.remove();
+            }
+
+            this.proccesMentor = new app.ProcessMentor({
+                parameters: {
+                    nickname: this.parameters.nickname,
+                    tab: this.parameters.tab
+                }
+            });
+            
+            this.proccesMentor.render();
         },
 
         /**
@@ -10893,6 +10908,7 @@ app || (app = {});
         * get list Mentors
         */
         getMentors: function () {
+            
              // Reference to view list mentors
             if ( this.mentorListView instanceof Backbone.View ){
                 this.mentorListView.stopListening();
@@ -10913,10 +10929,24 @@ app || (app = {});
         },
 
         getProcess: function(){
-            if ( this.ProcessMentoringList instanceof Backbone.View ){
-                this.ProcessMentoringList.stopListening();
-                this.ProcessMentoringList.undelegateEvents();
+           // Reference to view list mentors
+            if ( this.mentorListView instanceof Backbone.View ){
+                this.mentorListView.stopListening();
+                this.mentorListView.undelegateEvents();
+                this.mentorListView.remove();
             }
+
+            this.mentorListView = new app.ProcessMentoringList({});
+            this.mentorListView.render();
+
+              // this.processMentoringList = new app.ProcessMentoringList({
+            //     model: this.mentoringProcessModel,
+            //     collection: this.mentoringProcessList
+            // });
+
+            
+            // this.mentoringProcessList.fetch({ reset: true });
+            // console.log(this.mentoringProcessModel.toJSON());
         }
 
     });
@@ -11462,7 +11492,7 @@ app || (app = {});
 
     app.MentoringSessionListView = Backbone.View.extend({
 
-        el: '#mentoring-sessions',
+        el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-list-tpl').html() || '') ),
         parameters: {
             rol: '',
@@ -11494,7 +11524,7 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
+            console.log('SessionList', this.parameters);
             var _this = this,
                 attributes = {};
 
@@ -17559,8 +17589,8 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.ProcessMentoringList = Backbone.View.extend({
-        el: '#mentoring_init',
-        template: _.template( ($('#be-mentor-tpl').html() || '') ),
+        el: '#mentoring-process-main',
+        template: _.template( ($('#mentoring-process').html() || '') ),
         parameters: {
         	'titleConfirm': ''
         },
@@ -17602,7 +17632,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           //
+           this.$el.html(this.template());
         },
 
         /**
@@ -17684,8 +17714,8 @@ app || (app = {});
 
     app.ProcessMentor = Backbone.View.extend({
 
-        el: '#prueba',
-        template: _.template( ($('#rol-switch-mentoring-tpl').html() || '') ),
+        el: '#mentoring-content',
+        template: _.template( ($('#mentoring-sessions-tpl').html() || '') ),
         parameters: {
         	'nickname': ''
         },
@@ -17699,14 +17729,14 @@ app || (app = {});
 
         	// Init Attributes
 
-            this.listenTo( this.model, "change:codigo_usuario", this.render );
         },
 
         /*
         * Render View Element
         */
         render: function() {
-        	this.$el.html(`Prueba de render ${this.parameters.nickname}`);
+            
+        	this.$el.append(this.template({ nickname: this.parameters.nickname }));
         }
    });
 
@@ -59286,7 +59316,7 @@ app || (app = {});
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
             'mentoria/mentores/create': 'getMentoringCreateMentor',
-            'mentoria/mentores/procesos': 'getMentoringProccess',
+            'mentoria/mentores/procesos(?*queryString)': 'getMentoringProccess',
             'mentoria/mentores/procesos/:mentor': 'getMentorProcess',
             'mentoria/mentores/:mentor': 'getMentorProfile',
             'mentoria/mentores(?*queryString)': 'getMentorsMain',
@@ -59597,7 +59627,6 @@ app || (app = {});
         * @param String queryString
         */
         getQuestionsMain: function (queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             queries.v || (queries.v = 'list');
@@ -60760,28 +60789,18 @@ app || (app = {});
             this.baseMetoring.render();
         },
 
-        getMentoringProccess: function() {
-            this.mentoringProcessModel = new app.MentoringProcess();
-            this.mentoringProcessList = new app.MentorignProcessList();
+        getMentoringProccess: function(queryString) {
 
-            this.processMentoringList = new app.ProcessMentoringList({
-                model: this.mentoringProcessModel,
-                collection: this.mentoringProcessList
-            });
-
-            
-            this.mentoringProcessList.fetch({ reset: true });
-            console.log(this.mentoringProcessModel.toJSON());
+            var queries = this.parseQueryString(queryString);
+            this.baseMetoring.parameters = {'tab': 'process', 'action': 'process', 'dataFilter': queries};
+            this.baseMetoring.render();
         },
 
         getMentorProcess: function(mentor) {
-            this.proccesMentor = new app.ProcessMentor({
-                parameters: {
-                    nickname: mentor
-                }
-            });
             
-            this.proccesMentor.render();
+            var mentor = mentor;
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', 'nickname': mentor};
+            this.baseMetoring.render();
         },
 
         /**

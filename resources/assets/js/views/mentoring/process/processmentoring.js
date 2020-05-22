@@ -10,8 +10,8 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.ProcessMentoringList = Backbone.View.extend({
-        el: '#mentoring_init',
-        template: _.template( ($('#be-mentor-tpl').html() || '') ),
+        el: '#mentoring-process-main',
+        template: _.template( ($('#mentoring-process').html() || '') ),
         parameters: {
         	'titleConfirm': ''
         },
@@ -53,7 +53,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           //
+           this.$el.html(this.template());
         },
 
         /**
