@@ -3084,9 +3084,9 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	</script>
 
 	<script type="text/template" id="specialities-item-mentor-tpl">
-		<em><%- nombre_especialidad %></em>
+		<small class="gray-dark-text text-md"><%- nombre_especialidad %></small>	
 		<% if(owner){ %>
-			<a href="#" title="Borrar" class="close remove-specialities">&#215;</a>
+			<a href="#" title="Borrar" class="close remove-specialities"><i class="mdi mdi-close right"></i></a>
 		<% } %>
 	</script>
 

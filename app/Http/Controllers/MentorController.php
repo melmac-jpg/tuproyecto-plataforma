@@ -22,7 +22,7 @@ class MentorController extends Controller
     {
         $this->middleware('auth', ['except' => ['show']]);
 
-		$this->middleware('ability:super-admin,assign-mentor,mentoria', ['only' => ['create', 'store']]);
+		//$this->middleware('ability:super-admin,assign-mentor,mentoria', ['only' => ['create', 'store']]);
     }
 
     /**
@@ -49,7 +49,7 @@ class MentorController extends Controller
 		if( Auth::user()->hasRole(['mentor']) === false ) {
         	return view('core/mentoring/main');
         }
-
+     
 		return redirect()->route('mentoria.mentores.show', [ 'mentores' => Auth::user()->nickname_usuario ]);
     }
 
