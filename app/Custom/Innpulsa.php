@@ -42,7 +42,9 @@ class Innpulsa
 
     public static $stage_challenge_empodera_2 = 213;
 
-    public static $evaluation_challenge_empodera_1_2 = 18;
+	public static $evaluation_challenge_empodera_1_2 = 18;
+	
+	public static $challenge_empodera_2020 = 124;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -2068,6 +2070,71 @@ class Innpulsa
 				return $response;
 			}
 		}
+
+		// Fecha inicio operacion
+		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_2804']) && ($request['pregunta_2804'] == '' || $request['pregunta_2804'] > date('Y-m-d'))) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_2804']);
+			return $response;
+		}
+
+		// Numero contacto
+		if(isset($request['pregunta_2797']) && ($request['pregunta_2797'] == '' || strlen(trim($request['pregunta_2797'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número de teléfono de contacto válido, (Indicativo del país + Indicativo de la ciudad) + Número de teléfono.";
+			return $response;
+		}
+
+		// Numero celular contacto
+		if(isset($request['pregunta_2798']) && ($request['pregunta_2798'] == '' || strlen(trim($request['pregunta_2798'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
+			return $response;
+		}
+		return $response;
+	}
+	
+	public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+
+		$response->success = false;
+		$response->data = "Llego a validar!";
+		return $response;
+
+
+		// // Empresas Aldea
+		// if($user->codigo_clase_empre_insti == 2) {
+		// 	// Numero contacto
+		// 	if(isset($request['pregunta_2870']) && (trim($request['pregunta_2870']) == '' || trim($request['pregunta_2870']) == '____-__-__')) {
+		// 		$response->success = false;
+		// 		$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
+		// 		return $response;
+		// 	}
+
+		// 	// Fecha registro empresa
+		// 	$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+		// 	if(isset($request['pregunta_2870']) && ($request['pregunta_2870'] == '' || $request['pregunta_2870'] > date('Y-m-d'))) {
+		// 		$response->success = false;
+		// 		$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_2870']);
+		// 		return $response;
+		// 	}
+		// }
 
 		// Fecha inicio operacion
 		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
