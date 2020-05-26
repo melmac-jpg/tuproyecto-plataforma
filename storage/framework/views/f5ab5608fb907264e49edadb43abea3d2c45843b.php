@@ -1369,7 +1369,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			<!-- filtro -->
 
 			<div class="small-3 columns panel radius z-depth-1">
-			  <!--
+			  
 
 
 			  CODIGO ANTERIOR
@@ -1414,7 +1414,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 
 
-			</div>-->
+			</div>
 
 			<!-- nuevo filtro -->
 
