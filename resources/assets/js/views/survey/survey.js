@@ -85,6 +85,7 @@ app || (app = {});
          * Render View Element
          */
         render: function () {
+            
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
@@ -253,7 +254,7 @@ app || (app = {});
          * @param Object question Model instance
          */
         addOne: function (questionModel, collection, opts) {
-
+            
             if( opts.onRemove )
                 return
 
@@ -493,6 +494,7 @@ app || (app = {});
          * @param Mixin value
          */
         renderQuestions: function (model, value) {
+            
             if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
             var _this = this,
