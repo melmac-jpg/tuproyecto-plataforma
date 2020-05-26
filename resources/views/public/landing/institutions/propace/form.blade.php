@@ -27,7 +27,7 @@
 							<button class="uppercase full-width">Registrarme</button>
 						</div>
 					</div>
-					<br><h4 class="text-center">Si ya tiene creada una cuenta, inicie sesión <a href="">aquí</a></h4>
+					<br><h4 class="text-center">Si ya tiene creada una cuenta, inicie sesión <a href="/login">aquí</a></h4>
 					<br><p class="text-center show-for-medium-up" id="terminos">Al registrarse en esta plataforma, acepta nuestros <a href=""> términos de uso y política de datos. </a></p>
 				</div>
 				<!-- TERMINOS Y CONDICIONES-->

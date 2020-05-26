@@ -80,7 +80,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										{{-- render mentoring questions template id="mentoring-viewquestions-tpl" --}}
                                     </section>
 
-								</div>
+								</div>c
 							</div>
 						</div>
                     <% }else{ %>
