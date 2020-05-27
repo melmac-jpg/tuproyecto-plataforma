@@ -1,4 +1,4 @@
-<div>
+				<div>
 
 					<div class="row">
 
@@ -17,56 +17,62 @@
 						</div>
 
 						<!-- componente formulario de creacion de mentor -->
+						<?php echo Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile']); ?>
 
 						<div class="large-12 columns">
 							<div class="panel z-depth-1 no-padding">
 								<div class="panel-body" style="padding: 15px;">
 									<div class="row">
-										<div class="large-6 columns">
-											<h3>Especialidades (áreas de experiencia)</h3>
+										<div id="mentor-specialities-container" class="input-field large-6 columns">
+											<h3><?php echo transtp('mentoring.create.specialties'); ?></h3>
 											<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
-											<option value="" selected disabled>Seleccione una especialidad</option>
+												<option value="" selected disabled>Seleccione una especialidad</option>
 												<?php $__currentLoopData = App\Especialidad::getSpecialties(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 													<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
 												<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 											</select>
 											<div class="content-data-list content-specialities-list">
-											<ul class="list-info-editing list-specialities-mentor" style="list-style: none;">
+											<ul class="list-specialities-mentor" style="list-style:none;">
 												
+												<!-- <li>
+													<small class="gray-dark-text text-md">Especialidad 1</small>
+													<a href=""><i class="mdi mdi-close right"></i></a>
+												</li>
+												<hr class="gray-dark">
+												 -->
 											</ul>
 												<div id="other-specialty">
 													
 												</div>
 											</div>
-											
-											<!-- <ul class="" style="list-style: none;">
-												<li>
-													<small class="gray-dark-text text-md">Especialidad 1</small>
-													<a href=""><i class="mdi mdi-close right"></i></a>
-												</li>
-												<hr class="gray-dark">
-												<li>
-													<small class="gray-dark-text text-md">Especialidad 2</small>
-													<a href=""><i class="mdi mdi-close right"></i></a>
-												</li>
-											</ul> -->
 										</div>
-										<div class="large-6 columns">
-											<h3>Sector de interés (industrias)</h3>
-											<select name="" id="">
+										<div id="mentor-specialities-container" class="small-6 columns input-field">
+											<h3>Especialidad Destacada</h3>
+											<select name="codigo_especialidad_destacada" id="codigo_especialidad_destacada" class="choice-filter-specialities" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
+												<option value="" selected disabled>Seleccione una especialidad</option>
+												<?php $__currentLoopData = App\Especialidad::getSpecialties( App\Especialidad::getSpecialty('other') ); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+													<option value="<?php echo e($key); ?>" <%- typeof codigo_especialidad_destacada !=='undefined' && codigo_especialidad_destacada == '<?php echo e($key); ?>' ? 'selected': ''%> ><?php echo e($value); ?></option>
+												<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+											</select>	
+										</div>
+										<div id="mentor-economic-sector-container" class="large-6 columns input-field ">
+											<h3><?php echo transtp('mentoring.create.sectors'); ?></h3>
+											<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
 												<option value="">Elije tus sectores de interes</option>
+												<?php $__currentLoopData = App\SectorEconomico::getSectors(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sector): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+													<option value="<?php echo e($sector->codigo_sector_economico); ?>"><?php echo e($sector->nombre_sector_economico); ?></option>
+												<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 											</select>
-											<ul class="" style="list-style: none;">
-												<li>
-													<small class="gray-dark-text text-md">Industria 1</small>
-													<a href=""><i class="mdi mdi-close right"></i></a>
-												</li>
-												<hr class="gray-dark">
-												<li>
-													<small class="gray-dark-text text-md">Industria 2</small>
-													<a href=""><i class="mdi mdi-close right"></i></a>
-												</li>
-											</ul>
+											<div class="content-data-list content-economic-sector-list">
+												<ul class="list-economic-sector-mentor list-highlighted text-md" style="list-style:none;">
+													
+													<!-- <li>
+														<small class="gray-dark-text text-md">Industria 1</small>
+														<a href=""><i class="mdi mdi-close right"></i></a>
+													</li>
+													<hr class="gray-dark"> -->
+												</ul>
+											</div>
 										</div>
 										<div class="large-12 columns" style="margin-top:30px;">
 											<h3>Experiencia profesional</h3>
@@ -74,8 +80,8 @@
 											¿Que roles ha desempeñado durante su carrera profesional? ¿Que experiencia le gustaria compartir en una relacion de mentoria? ¿De que logros se siente mas orgulloso?
 											</p>
 											<div class="input-field">
-												<textarea id="textarea1" class="materialize-textarea"></textarea>
-												<label for="textarea1" style="left:0px">Descripcion</label>
+												<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" ><%- experiencia_usuario %></textarea>
+												<label for="experiencia_usuario" style="left:0px">Descripcion</label>
 											</div>
 										</div>
 										<div class="large-12 columns" style="margin-top:30px;">
@@ -84,8 +90,8 @@
 												¿Que clase de retos de negocios le interesan mas? ¿Que actividades prefiere cuando brinda consejos a otros? ¿De que manera cree que su ayuda puede generar mas valor?
 											</p>
 											<div class="input-field">
-												<textarea id="textarea1" class="materialize-textarea"></textarea>
-												<label for="textarea1" style="left:0px">Descripcion</label>
+												<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- forma_ayuda_mentoria %></textarea>
+												<label for="forma_ayuda_mentoria" style="left:0px">Descripcion</label>
 											</div>
 										</div>
 										<div class="large-6 columns">
@@ -93,27 +99,52 @@
 											<p class="gray-base-text">
 												Describe tu producto en un breve resumen para que sea visto rapidamente junto a otros productos
 											</p>
-											<select name="" id="">
-												<option value="">Mayor</option>
-											</select>
+											<div class="input-field">
+												<textarea required name="descripcion_adicional_usuario" id="descripcion_adicional_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- typeof descripcion_adicional_usuario !== 'undefined' ? descripcion_adicional_usuario : ''%></textarea>
+												<label for="descripcion_adicional_usuario" style="left:0px">Descripcion</label>
+											</div>
 										</div>
 										<div class="large-6 columns">
 											<h3>Nivel de desarrollo</h3>
 											<p class="gray-base-text">
 												¿En qué nivel de desarrollo le gustaría apoyar más?
 											</p>
-											<input id="checkbox1" type="checkbox"><label for="checkbox1">Nivel 1</label><br>
-											<input id="checkbox2" type="checkbox"><label for="checkbox2">Nivel 2</label><br>
-											<input id="checkbox2" type="checkbox"><label for="checkbox2">Nivel 3</label><br>
+											<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+												<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-group" name="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" class="etapa_proyecto" id="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>" value="<?php echo e($value->codigo_etapa_proyecto); ?>"  <%- (_.contains(stage_mentoring, <?php echo e($value->codigo_etapa_proyecto); ?>) ? 'checked' : '')%> >
+												<label for="codigo_etapa_proyecto_<?php echo e($value->codigo_etapa_proyecto); ?>">
+													<?php echo e($value->nombre_etapa_proyecto); ?>
+
+												</label><br>
+											<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+
 										</div>
 									</div>
-										<p class="text-center" style="margin-top: 30px;">
-											Acepto los <a href="" class="sky-blue-text">terminos</a> y <a href="" class="sky-blue-text">politicas</a> de mentoria de la plataforma
+									<?php
+     									$terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
+									?>
+									<?php if($terms): ?>
+										<p id="terms-content" class="terms-content text-center input-field"  style="margin-top: 30px;">
+											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de <?php echo e(ucwords( App\RegistroSesion::getInstitutionName() )); ?>.</small>
+											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-aceptacion_terminos" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in validate" required> 	
+											<label for="aceptacion_terminos" class="label-terms dark-text">
+												<?php echo transtp('mentoring.create.terms1'); ?>
+
+												<?php echo link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']); ?> 
+												<?php echo transtp('mentoring.create.terms2'); ?>
+
+											</label>	
 										</p>
-									<button class="btn-sm z-depth-1 radius" style="display: block;margin:auto;">ser mentor</button>
+    									<?php endif; ?>	
+										<div class="small-12 tablet-4 medium-2 tablet-centered columns save-section">
+											<?php echo Form::submit('Ser Mentor', ['class' => 'button small btn-sm z-depth-1 radius', 'style'=>'display:block; margin:auto;']); ?>
+
+										</div>
+
+										
 								</div>
 							</div>
 						</div>
+						<?php echo Form::close(); ?>
 
 					</div>
 				</div>

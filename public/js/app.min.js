@@ -3872,6 +3872,7 @@ app || (app = {});
             'codigo_usuario_institucion': 0,
             'codigo_nivel_educacion': '',
             'codigo_especialidad': 0,
+            'codigo_especialidad_destacada': 0,
             'rol_usuario_institucion': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
@@ -3901,8 +3902,9 @@ app || (app = {});
             'codigo_concepto_institucion': 0,
             'tipo_usuario': 0,
             'forma_ayuda_mentoria': '',
+            'descripcion_adicional_usuario': '',
             'stage_mentoring': 0,
-            'codigo_especialidad': 0,
+            'aceptacion_terminos':false
         },
 
         /**
@@ -5138,8 +5140,10 @@ app || (app = {});
             'codigo_persona': 0,
             'experiencia_usuario': '',
             'forma_ayuda_mentoria': '',
+            'descripcion_adicional_usuario': '',
             'nombre_especialidad': '',
             'codigo_especialidad': 0,
+            'codigo_especialidad_destacada': 0,
             'imagen_usuario': '',
             'nickname_usuario': '',
             'url_profile': '',
@@ -14654,7 +14658,10 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            var terms =  $("#aceptacion_terminos").is(":checked"); 
             data['stage_mentoring'] = this.parameters['stage_mentoring'];
+            data['aceptacion_terminos'] = terms;
+            console.log('onStoreData',data);
             this.mentorModel.save( data, {patch: true, wait: true} );
         }
    });
@@ -15442,6 +15449,7 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
+            this.$el.append("<hr class='gray-dark'>");
             return this;
         },
 
@@ -15737,6 +15745,7 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
+            this.$el.append("<hr class='gray-dark'>");
 
             return this;
         },

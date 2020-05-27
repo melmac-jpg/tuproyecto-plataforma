@@ -29,6 +29,7 @@ app || (app = {});
             'codigo_usuario_institucion': 0,
             'codigo_nivel_educacion': '',
             'codigo_especialidad': 0,
+            'codigo_especialidad_destacada': 0,
             'rol_usuario_institucion': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
@@ -58,8 +59,9 @@ app || (app = {});
             'codigo_concepto_institucion': 0,
             'tipo_usuario': 0,
             'forma_ayuda_mentoria': '',
+            'descripcion_adicional_usuario': '',
             'stage_mentoring': 0,
-            'codigo_especialidad': 0,
+            'aceptacion_terminos':false
         },
 
         /**

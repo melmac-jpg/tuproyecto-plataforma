@@ -73,6 +73,7 @@ class MentorController extends Controller
                 try {
 
                     $user->experiencia_usuario = $request->input("experiencia_usuario");
+                    $user->descripcion_adicional_usuario =  $request->input("descripcion_adicional_usuario");
                     $user->imagen_usuario = $request->input("imagen_usuario");
                     $user->linkedin_usuario = $request->input("linkedin_usuario");
                     $user->save();
@@ -108,7 +109,7 @@ class MentorController extends Controller
 
                     // Terms and sales policies
                     $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
-                    if($terms instanceof TerminosCondiciones) {
+                    if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) && $data['aceptacion_terminos']) {
                         $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
                         if(!$acceptanceTerms instanceof AceptacionTerminos) {
                             $acceptanceTerms = new AceptacionTerminos();
@@ -122,6 +123,11 @@ class MentorController extends Controller
                         
                         $user->sync_algolia = 1;
                         $user->save();
+                    } else if($terms instanceof TerminosCondiciones && isset($data['aceptacion_terminos']) ){
+                        DB::rollback();
+                        $errmsg =  sprintf('%s %s', 'Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de',  ucwords( App\RegistroSesion::getInstitutionName() )) ;
+                        Log::error(sprintf('%s:%s', 'MentorController::store', $errmsg));
+                        return response()->json(['success' => false, 'errors' => $errmsg]);
                     }
 
                     // Role User
@@ -133,10 +139,14 @@ class MentorController extends Controller
                     return response()->json(['success' => true, 'message' => 'Hemos recibido tu solicitud para registrarte como Mentor, te estaremos notificando la respuesta posterior a nuestro proceso de valoración. Gracias']);
                 }catch(\Exception $e){
                     DB::rollback();
-                    Log::error($e->getMessage());
+                    $errmsg = $e->getMessage();
+                    Log::error(sprintf('%s:%s', 'MentorController::store', $errmsg));
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                 }
             }
+
+            $errmsg = $user->errors;
+            Log::error(sprintf('%s:%s', 'MentorController::store', $errmsg));
             return response()->json(['success' => false, 'errors' => $user->errors]);
         }
         abort(404);
@@ -199,7 +209,7 @@ class MentorController extends Controller
         
         if($request->ajax()) {
             $data = $request->all();
-            
+           
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
