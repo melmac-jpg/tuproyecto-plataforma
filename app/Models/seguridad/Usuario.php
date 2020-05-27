@@ -338,7 +338,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
+		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'forma_ayuda_mentoria','nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario')),
 			DB::raw("(SELECT CASE WHEN aceptacion_terminos.fecha_aceptacion_terminos IS NULL THEN FALSE ELSE TRUE END  FROM seguridad.aceptacion_terminos
@@ -402,7 +402,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getUserId($id)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma', 'estado_civil_persona'
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'forma_ayuda_mentoria','codigo_sector_trabajo', 'persona.codigo_especialidad as codigo_especialidad_destacada','cor_codigo_ciudad', 'codigo_nivel_idioma', 'estado_civil_persona'
 		);
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->whereRaw("usuario.codigo_usuario = $id");
@@ -600,6 +600,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->descripcion_adicional_usuario = $user->descripcion_adicional_usuario;
 		$object->fecha_nacimiento_usuario = $user->fecha_nacimiento_usuario;
 		$object->forma_ayuda_mentoria = $user->forma_ayuda_mentoria;
+		$object->codigo_especialidad_destacada = $user->codigo_especialidad_destacada;
 		$object->pagina_web_usuario = $user->pagina_web_usuario;
 		$object->profesion_usuario = $user->profesion_usuario;
 		$object->codigo_ciudad = $user->codigo_ciudad;
@@ -641,6 +642,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			}
 		}
 
+		
 		$object->stage_mentoring = [];
 
 		if($user->mentor) {
@@ -656,7 +658,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 			// attachment
 			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
-        }
+		}
+		
+		// $person = $user->persona()->first();
+	
+		// if($person instanceof Persona) {
+		// 	$object->forma_ayuda_mentoria = $user->forma_ayuda_mentoria ?: $person->forma_ayuda_mentoria;
+		// }
+
 
         if(RegistroSesion::institution()->datos_socio_economicos){
             $object->jefe_hogar = $user->jefe_hogar;
