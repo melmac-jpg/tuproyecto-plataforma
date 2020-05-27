@@ -22,7 +22,7 @@ class MentorController extends Controller
     {
         $this->middleware('auth', ['except' => ['show']]);
 
-		$this->middleware('ability:super-admin,assign-mentor,mentoria', ['only' => ['create', 'store']]);
+		$this->middleware('ability:super-admin,assign-mentor,mentoria', ['only' => ['create']]);
     }
 
     /**
