@@ -250,6 +250,8 @@ app || (app = {});
         getQuestions: function () {
             this.mentoringQuestions.render();
             this.mentoringQuestions.trigger('getData');
+            this.mentoringQuestions.trigger('getDataSessions');
+            this.mentoringQuestions.trigger('getDataMentoringActive');
         },
 
         /**
