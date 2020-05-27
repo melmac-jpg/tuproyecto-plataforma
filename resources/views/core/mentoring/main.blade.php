@@ -1348,6 +1348,9 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 									<i class="mdi mdi-24px mdi-check gray-base-text"></i>
 								</span>
 					</div>
+				</div>
+
+			</div>
 
 
 				</div>
@@ -2998,16 +3001,16 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	</script>
 
 	<script type="text/template" id="economic-sector-item-tpl">
-		<em><%- nombre_sector_economico %></em>
+		<small class="gray-dark-text text-md"><%- nombre_sector_economico %></small>
 		<% if(owner){ %>
-			<a href="#" title="Borrar" class="close remove-economic-sector">&#215;</a>
+			<a href="#" title="Borrar" class="close remove-economic-sector"><i class="mdi mdi-close right"></i></a>
 		<% } %>
 	</script>
 
 	<script type="text/template" id="specialities-item-mentor-tpl">
-		<em><%- nombre_especialidad %></em>
+		<small class="gray-dark-text text-md"><%- nombre_especialidad %></small>	
 		<% if(owner){ %>
-			<a href="#" title="Borrar" class="close remove-specialities">&#215;</a>
+			<a href="#" title="Borrar" class="close remove-specialities"><i class="mdi mdi-close right"></i></a>
 		<% } %>
 	</script>
 

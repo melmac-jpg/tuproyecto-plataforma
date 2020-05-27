@@ -468,7 +468,10 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            var terms =  $("#aceptacion_terminos").is(":checked"); 
             data['stage_mentoring'] = this.parameters['stage_mentoring'];
+            data['aceptacion_terminos'] = terms;
+            console.log('onStoreData',data);
             this.mentorModel.save( data, {patch: true, wait: true} );
         }
    });
