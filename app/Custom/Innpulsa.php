@@ -2113,89 +2113,91 @@ class Innpulsa
 			return $response;
 		}
 
-		if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
-			return $response;		
-		}
+		if(isset($request['current_page']) && $request['current_page'] == 1) {
 
-		if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
-			return $response;		
-		}
-		
-		$fecha_constitucion = new DateTime($request['pregunta_4211']);
-		$hoy = new DateTime();
-		$annos = $hoy->diff($fecha_constitucion);
-		
-		if($annos->y >= 7) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
-			return $response;		
-		}
+			if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
+				return $response;		
+			}
 
-		if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
-			return $response;		
-		}
+			if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
+				return $response;		
+			}
+			
+			$fecha_constitucion = new DateTime($request['pregunta_4211']);
+			$hoy = new DateTime();
+			$annos = $hoy->diff($fecha_constitucion);
+			
+			if($annos->y >= 7) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
+				return $response;		
+			}
 
-		if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-			return $response;		
-		}
+			if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
+				return $response;		
+			}
 
-		if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
-			return $response;		
-		}
+			if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+				return $response;		
+			}
 
-		if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
-			return $response;
-		}
+			if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
+				return $response;		
+			}
 
-		$numero_mujer = 0;
-		$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
-		$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
-		$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
-		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+			if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+				return $response;
+			}
 
-		if($lider==32){
-			$numero_mujer++;
-		}		
-		if($integrante_1==32){
-			$numero_mujer++;
-		}
-		if($integrante_2==32){
-			$numero_mujer++;
-		}
-		if($integrante_3==32){
-			$numero_mujer++;
-		}
+			$numero_mujer = 0;
+			$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
+			$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
+			$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
+			$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
 
-		if($numero_mujer == 0){
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
-			return $response;
-		}
+			if($lider==32){
+				$numero_mujer++;
+			}		
+			if($integrante_1==32){
+				$numero_mujer++;
+			}
+			if($integrante_2==32){
+				$numero_mujer++;
+			}
+			if($integrante_3==32){
+				$numero_mujer++;
+			}
 
-		$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
-		$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
-		$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
+			if($numero_mujer == 0){
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+				return $response;
+			}
 
-		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+			$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
+			$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
+			$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
 
-		if($ventas_totales <= 0){
-			$response->success = false;
-			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-			return $response;
-		}
-		
+			$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+
+			if($ventas_totales <= 0){
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+				return $response;
+			}
+		}	
 		return $response;
     }
 
