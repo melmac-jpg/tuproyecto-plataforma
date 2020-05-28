@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request, App\Mentoria;
+use Illuminate\Http\Request, App\Mentoria, App\Usuario;
 use Auth;
 
 class ProcesoMentoriaController extends Controller
@@ -18,7 +18,10 @@ class ProcesoMentoriaController extends Controller
             return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));            
         }
 
-        return view('core/mentoring/main');
+        $user = Usuario::find(Auth::user()->codigo_usuario);
+        $mentor = $user->hasRole('mentor');
+
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**

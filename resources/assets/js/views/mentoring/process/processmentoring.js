@@ -40,20 +40,36 @@ app || (app = {});
 				_this.trigger('afterRender');
 
 				return _this;
-			});
+            });
+            
+            // Initialize
+
+            this.mentoringQuestionList = new app.MentoringQuestionList();
 
         	// Init Attributes
 
             this.listenTo( this.collection, 'reset', this.onReset );
+            this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+
+            this.listenTo( this.mentoringQuestionList, 'reset', this.onResetMentoring );
+
+            this.on('getData', this.getFirstData);
+            this.on('getDataMentoringPending', this.getFirstDataMentoringPending);
+            this.on('getDataMentoringFinish', this.getFirstDataMentoringFinish);
         },
 
         /*
         * Render View Element
         */
         render: function() {
-           this.$el.html(this.template());
+            this.$el.html(this.template()); 
+
+            this.$wrapperData = this.$('#mentoring-process-main');
+            this.$wrapperSessions = this.$('#container-sessions-proccess');
+            this.$wrapperMentoringPending = this.$('#container-mentoring-pending-proccess');
+            this.$wrapperMentoringFinish = this.$('#container-mentoring-finish-proccess');
         },
 
         /**
@@ -88,18 +104,107 @@ app || (app = {});
 
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
-		},
+        },
+        
+        getFirstData: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
+        },
+
+        getFirstDataMentoringPending: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
+
+            this.mentoringQuestionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.mentoringQuestionList.state.currentPage;
+        },
+
+        getFirstDataMentoringFinish: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.parameters.dataFilter.state = window._tp.getState['finalized'];
+
+            this.mentoringQuestionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.mentoringQuestionList.state.currentPage;
+        },
+
+
+        addOne: function(model) {
+
+            var view = new app.MentoringItemSessionList({
+                model: model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.$wrapperSessions.append( view.render().el );
+
+            // refresh plugins
+            this.ready();
+        },
 
         onReset: function(collection) {
-            var attributes = collection.toJSON();
+            this.$wrapperData.html('');
+            this.collection.forEach( this.addOne, this );
+        },
 
-            if (attributes[0].nombre_usuario) {
-                this.proccessMentorList = new app.ProccessMentorList({});
+        addOneMentoring: function(model) {
+            var attributes = model.toJSON();
 
-                this.proccessMentorList.render();
-            } else {
-                this.$el.html(this.template());
+            if (attributes.codigo_estado === window._tp.getState['pending']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: 'templateMentoringPending'
+                    }
+                });
+
+                this.$wrapperMentoringPending.append( view.render().el );
             }
+
+            if (attributes.codigo_estado === window._tp.getState['finalized']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: 'templateMentoringFinish'
+                    }
+                });
+
+                this.$wrapperMentoringFinish.append( view.render().el );
+            }
+
+            // refresh plugins
+            this.ready();
+        },
+
+        onResetMentoring: function(collection) {
+            this.$wrapperData.html('');
+            this.mentoringQuestionList.forEach( this.addOneMentoring, this );
         },
 
              /**

@@ -78,11 +78,12 @@ app || (app = {});
                 attributes = {};
 
             attributes.dataFilter = this.parameters['dataFilter'];
-            
+
             this.$el.html( this.template(attributes) );
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');
             this.$wrapSessionMentoring = this.$('#container-session-mentoring');
             this.$wrapMentoringPending = this.$('#container-mentoring-pending');
+            this.$wrapMentoringFinish = this.$('#container-mentoring-finish-proccess');
             
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
@@ -218,7 +219,7 @@ app || (app = {});
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
-            this.parameters.dataFilter.state = 'active';
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
@@ -229,24 +230,30 @@ app || (app = {});
         * @param Object themeModel Model instance
         */
         addOne: function (questionModel) {
+            var attributes = questionModel.toJSON();
             
-            var nameViewClass = 'MentoringQuestionItemView';
+            if (attributes.codigo_estado === window._tp.getState['pending']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                      template: 'templateMentoringPending'
+                    }
+                });
 
-            if( this.parameters.dataFilter.v !== undefined ){
-
-                if( this.parameters.dataFilter.v == 'grid'){
-                    nameViewClass = 'MentoringQuestionItemGridView';
-                }
+                this.$wrapMentoringPending.append( view.render().el );
             }
-            
-            var view = new app[nameViewClass]({
-                model: questionModel,
-                parameters: {
-                    wrapper: this.$wrapMentoringPending
-                }
-            });
 
-            this.$wrapActiveMentoring.append( view.render().el );
+            if (attributes.codigo_estado === window._tp.getState['active']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                        template: ''
+                    }
+                });
+
+                this.$wrapActiveMentoring.append( view.render().el );
+            }
+
 
             // refresh plugins
             this.ready();

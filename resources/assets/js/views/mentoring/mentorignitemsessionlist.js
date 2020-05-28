@@ -1,5 +1,5 @@
 /**
-* Class MentoringQuestionItemView extend of Backbone View
+* Class MentoringItemSessionList extend of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -45,7 +45,7 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-
+            
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') ){

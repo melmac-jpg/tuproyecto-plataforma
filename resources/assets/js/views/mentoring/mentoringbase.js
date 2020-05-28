@@ -117,6 +117,22 @@ app || (app = {});
                 }
             });
 
+            // Reference to view proccess
+
+            if ( this.mentoringProccessView instanceof Backbone.View ){
+                this.mentoringProccessView.stopListening();
+                this.mentoringProccessView.undelegateEvents();
+                this.mentoringProccessView.remove();
+            }
+
+            this.mentoringProccessView = new app.ProcessMentoringList({
+                collection: this.mentoringSessionList,
+                parameters: {
+                    dataFilter: _.extend({
+                    }, this.parameters['dataFilter'])
+                }
+            });
+
             // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
@@ -350,24 +366,10 @@ app || (app = {});
         },
 
         getProcess: function(){
-           // Reference to view list mentors
-            if ( this.mentorListView instanceof Backbone.View ){
-                this.mentorListView.stopListening();
-                this.mentorListView.undelegateEvents();
-                this.mentorListView.remove();
-            }
-
-            this.mentorListView = new app.ProcessMentoringList({});
-            this.mentorListView.render();
-
-              // this.processMentoringList = new app.ProcessMentoringList({
-            //     model: this.mentoringProcessModel,
-            //     collection: this.mentoringProcessList
-            // });
-
-            
-            // this.mentoringProcessList.fetch({ reset: true });
-            // console.log(this.mentoringProcessModel.toJSON());
+            this.mentoringProccessView.render();
+            this.mentoringProccessView.trigger('getData');
+            this.mentoringProccessView.trigger('getDataMentoringPending');
+            this.mentoringProccessView.trigger('getDataMentoringFinish');
         }
 
     });

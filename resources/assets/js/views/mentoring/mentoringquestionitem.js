@@ -12,6 +12,7 @@ app || (app = {});
     app.MentoringQuestionItemView = Backbone.View.extend({
         template: _.template( ($('#active-mentoring-tpl').html() || '') ),
         templateMentoringPending: _.template( ($('#mentoring-pending-tpl').html() || '') ),
+        templateMentoringFinish: _.template( ($('#mentoring-finished-tpl').html() || '') ),
         events: {
             'click .tp_link-title': 'onValidateTitle',
             'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
@@ -46,13 +47,9 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-            console.log(attributes);
-            if (attributes.codigo_estado === window._tp.getState['active']) {
-                this.$el.html( this.template(attributes) );
-            } else {
-                this.parameters.wrapper.html(this.templateMentoringPending(attributes))
-            }
 
+            this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
+           
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
