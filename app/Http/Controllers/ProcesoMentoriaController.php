@@ -53,7 +53,10 @@ class ProcesoMentoriaController extends Controller
      */
     public function show($id)
     {
-        return view('core/mentoring/main');
+        $user = Usuario::find(Auth::user()->codigo_usuario);
+        $mentor = $user->hasRole('mentor');
+
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**

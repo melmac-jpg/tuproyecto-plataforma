@@ -149,8 +149,8 @@ return [
 			'specialties' => 'Especialidades (áreas de experiencia)',
 			'sectors' => 'Sectores Económicos (industrias)',
 			'attached' => 'Adjunto Hoja de vida',
-			'terms1' => 'Acepto los',
-			'terms2' => 'de <span>mentoría de la plataforma.</span>'
+			'terms1' => '<span>Acepto los</span>',
+			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
 			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'	
