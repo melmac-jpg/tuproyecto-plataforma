@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 
 use TuProyecto;
 
-use Auth, Log, DB, URL, SendEmail, Lang;
+use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
 use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
@@ -2113,50 +2113,89 @@ class Innpulsa
 			return $response;
 		}
 
-		$response->success = false;
-		$response->data = "Llego a validar!";
-		return $response;
-
-
-		// // Empresas Aldea
-		// if($user->codigo_clase_empre_insti == 2) {
-		// 	// Numero contacto
-		// 	if(isset($request['pregunta_2870']) && (trim($request['pregunta_2870']) == '' || trim($request['pregunta_2870']) == '____-__-__')) {
-		// 		$response->success = false;
-		// 		$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
-		// 		return $response;
-		// 	}
-
-		// 	// Fecha registro empresa
-		// 	$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
-		// 	if(isset($request['pregunta_2870']) && ($request['pregunta_2870'] == '' || $request['pregunta_2870'] > date('Y-m-d'))) {
-		// 		$response->success = false;
-		// 		$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_2870']);
-		// 		return $response;
-		// 	}
-		// }
-
-		// Fecha inicio operacion
-		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_2804']) && ($request['pregunta_2804'] == '' || $request['pregunta_2804'] > date('Y-m-d'))) {
+		if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
 			$response->success = false;
-			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_2804']);
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
+			return $response;		
+		}
+
+		if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
+			return $response;		
+		}
+		
+		$fecha_constitucion = new DateTime($request['pregunta_4211']);
+		$hoy = new DateTime();
+		$annos = $hoy->diff($fecha_constitucion);
+		
+		if($annos->y >= 7) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
+			return $response;		
+		}
+
+		if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
+			return $response;		
+		}
+
+		if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+			return $response;		
+		}
+
+		if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
+			return $response;		
+		}
+
+		if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
+			$response->success = false;
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
 			return $response;
 		}
 
-		// Numero contacto
-		if(isset($request['pregunta_2797']) && ($request['pregunta_2797'] == '' || strlen(trim($request['pregunta_2797'])) != 10)) {
+		$numero_mujer = 0;
+		$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
+		$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
+		$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
+		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+
+		if($lider==32){
+			$numero_mujer++;
+		}		
+		if($integrante_1==32){
+			$numero_mujer++;
+		}
+		if($integrante_2==32){
+			$numero_mujer++;
+		}
+		if($integrante_3==32){
+			$numero_mujer++;
+		}
+
+		if($numero_mujer == 0){
 			$response->success = false;
-			$response->data = "Por favor ingrese un número de teléfono de contacto válido, (Indicativo del país + Indicativo de la ciudad) + Número de teléfono.";
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
 			return $response;
 		}
 
-		// Numero celular contacto
-		if(isset($request['pregunta_2798']) && ($request['pregunta_2798'] == '' || strlen(trim($request['pregunta_2798'])) != 10)) {
+		$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
+		$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
+		$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
+
+		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+
+		if($ventas_totales <= 0){
 			$response->success = false;
-			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
+			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
 			return $response;
 		}
+		
 		return $response;
     }
 
