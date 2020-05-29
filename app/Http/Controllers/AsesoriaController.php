@@ -31,7 +31,11 @@ class AsesoriaController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Asesoria::getPostsMentoring());
 		}
-		return View::make('core/mentoring/main');
+
+		$user = Usuario::find(Auth::user()->codigo_usuario);
+		$mentor = $user->hasRole('mentor');
+
+		return View::make('core/mentoring/main', compact('mentor'));
    	}
 
 	/**
