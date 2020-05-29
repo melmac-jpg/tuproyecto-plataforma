@@ -49,7 +49,6 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
-            this.$el.append("<hr class='gray-dark'>");
 
             return this;
         },

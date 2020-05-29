@@ -1030,182 +1030,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		</div>
 	</script>
 
-	<script type="text/template">
 
-		<!-- finalizar proceso de mentoria-->
-
-		<div>
-
-			<div class="row">
-
-				<!-- banner de vista de procesos -->
-
-				<div class="large-12 columns">
-					<div class="rows panel rounded z-depth-1 columns">
-						<div class="large-1 columns">
-							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-						</div>
-						<div class="large-7 columns">
-							<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-							<strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
-							<small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
-						</div>
-						<div class="large-4 columns">
-							<button class="full-width"
-									style="background: white;
-											border: 1.5px solid gray;
-											color: gray;
-											border-radius: 4px;
-											font-size: 13px;
-											text-transform: none;
-											padding: 8px 0px;
-											bottom: -40px;">
-								<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
-							</button>
-						</div>
-					</div>
-				</div>
-
-				<!-- componente formulario de sesion -->
-
-				<div class="large-6 columns">
-					<div class="panel z-depth-1 no-padding">
-						<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-							<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
-						</div>
-						<div class="panel-body" style="padding: 15px;">
-							<div class="rows">
-								<strong>Descripcion de sesion</strong>
-								<div class="input-field">
-									<textarea id="textarea1" class="materialize-textarea"></textarea>
-									<label for="textarea1" style="left:0px">Descripcion</label>
-								</div>
-								<strong>Objetivos</strong><br><br>
-								<p class="gray-dark-text text-md">1. Objetivos 1</p>
-								<hr class="gray-dark">
-								<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
-								<strong>Acuerdos</strong><br><br>
-								<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-								<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
-								<div class="large-12">
-									<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-								<hr class="gray-dark">
-								<div class="large-12">
-									<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-
-				<!-- componente de chat -->
-
-				<div class="large-6 columns">
-					<div class="panel z-depth-1 no-padding">
-
-						<!-- header chat -->
-
-						<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-							<div class="row">
-								<div class="large-6 columns">
-									<h4 class="dark-text thin-text">chat</h4>
-								</div>
-								<div class="large-6 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-							</div>
-						</div>
-
-						<!-- body chat -->
-
-						<div class="panel-body">
-							<div class="row" style="padding:30px;">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-								<div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
-									<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-								</div>
-								<div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
-									<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-								</div>
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-								</div>
-							</div>
-						</div>
-
-						<!-- footer chat -->
-
-						<div class="panel-footer">
-							<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
-								<div class="large-11 columns">
-									<input type="text" style="background: lightgray;
-																	border-radius: 5px;
-																	border: none;
-																	margin: 0;
-																	text-indent:8px;">
-								</div>
-								<div class="large-1 columns">
-									<a>
-										<i class="mdi mdi-send gray-light mdi-24px center"></i>
-									</a>
-								</div>
-
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- componente adjuntos -->
-
-				<div class="large-6 columns">
-					<div class="panel z-depth-1 no-padding">
-						<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-							<h4 class="dark-text thin-text">Documentos adjuntos</h4>
-						</div>
-						<div class="panel-body" style="padding: 15px;">
-							<div class="rows">
-								<button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
-								<input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
-								<ul class="" style="list-style: none;">
-									<li>
-										<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
-										<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-									</li>
-									<hr class="gray-dark">
-									<li>
-										<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
-										<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-	</script>
 
 
 	<script type="text/template" id="mentoring-process">
@@ -2985,7 +2810,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								<hr>
 
 								<!-- ESPACIO PARA EL CALENDARIO -->
-								<div id="calendar-mentoring" class="calendar-mentoring"></div>	
+								<div id="calendar-mentoring" class="calendar-mentoring"></div>
 
 								<div>
 
@@ -3001,17 +2826,29 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	</script>
 
 	<script type="text/template" id="economic-sector-item-tpl">
-		<small class="gray-dark-text text-md"><%- nombre_sector_economico %></small>
-		<% if(owner){ %>
-			<a href="#" title="Borrar" class="close remove-economic-sector"><i class="mdi mdi-close right"></i></a>
-		<% } %>
+		<div class="row">
+			<div class="large-11 column">
+				<small class="gray-dark-text text-md"><%- nombre_sector_economico %></small>
+			</div>
+			<% if(owner){ %>
+			<div class="large-1 column">
+				<a href="#" title="Borrar" class="close remove-economic-sector"><i class="mdi mdi-close right"></i></a>
+			</div>
+			<% } %>
+		</div>
 	</script>
 
 	<script type="text/template" id="specialities-item-mentor-tpl">
-		<small class="gray-dark-text text-md"><%- nombre_especialidad %></small>	
-		<% if(owner){ %>
-			<a href="#" title="Borrar" class="close remove-specialities"><i class="mdi mdi-close right"></i></a>
-		<% } %>
+		<div class="row">
+			<div class="large-11 column">
+				<small class="gray-dark-text text-md"><%- nombre_especialidad %></small>
+			</div>
+			<% if(owner){ %>
+			<div class="large-1 column">
+				<a href="#" title="Borrar" class="close remove-specialities"><i class="mdi mdi-close right"></i></a>
+			</div>
+			<% } %>
+		</div>
 	</script>
 
 	<script type="text/template" id="other-specialty-tpl">

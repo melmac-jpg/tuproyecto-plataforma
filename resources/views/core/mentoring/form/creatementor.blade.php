@@ -31,7 +31,7 @@
 												@endforeach
 											</select>
 											<div class="content-data-list content-specialities-list">
-											<ul class="list-specialities-mentor" style="list-style:none;">
+											<ul class="list-specialities-mentor list-highlighted text-md" style="list-style:none;">
 												{{-- Render views item of specialities id="specialities-item-mentor-tpl" --}}
 												<!-- <li>
 													<small class="gray-dark-text text-md">Especialidad 1</small>
@@ -52,7 +52,7 @@
 												@foreach( App\Especialidad::getSpecialties( App\Especialidad::getSpecialty('other') ) as $key => $value )
 													<option value="{{ $key }}" <%- typeof codigo_especialidad_destacada !=='undefined' && codigo_especialidad_destacada == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 												@endforeach
-											</select>	
+											</select>
 										</div>
 										<div id="mentor-economic-sector-container" class="large-6 columns input-field ">
 											<h3>{!! transtp('mentoring.create.sectors') !!}</h3>
@@ -123,19 +123,19 @@
 									@if($terms)
 										<p id="terms-content" class="terms-content text-center input-field"  style="margin-top: 30px;">
 											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
-											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-aceptacion_terminos" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in validate" required> 	
+											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-aceptacion_terminos" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in validate" required>
 											<label for="aceptacion_terminos" class="label-terms dark-text">
 												{!! transtp('mentoring.create.terms1') !!}
-												{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} 
+												{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!}
 												{!! transtp('mentoring.create.terms2') !!}
-											</label>	
+											</label>
 										</p>
-    									@endif	
+    									@endif
 										<div class="small-12 tablet-4 medium-2 tablet-centered columns save-section">
 											{!! Form::submit('Ser Mentor', ['class' => 'button small btn-sm z-depth-1 radius', 'style'=>'display:block; margin:auto;']) !!}
 										</div>
 
-										
+
 								</div>
 							</div>
 						</div>
