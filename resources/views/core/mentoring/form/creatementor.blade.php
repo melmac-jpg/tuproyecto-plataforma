@@ -6,13 +6,13 @@
 
 						<div class="large-12 columns">
 							<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
-								<div class="large-1 columns">
-									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+								<div class="large-1 mobile-12 columns">
+									<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right mobile-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 								</div>
 								<div class="hpanel-title">
-								<h5 class="thin-header white-text">Hola <span class="bold-text"><%- nombre_usuario %></span>, conviértete en mentor. <i class="mdi mdi-tie"></i></h5>
-								<p class="clean-bottom text-xmd thin-text white-text">Comparte tus conocimientos, experiencia e intereses con empresarios/emprendedores para conectarte en torno a procesos de acompañamiento. Siempre tendrás la opción de aceptar o rechazar tu participación en dichos procesos.</p>
-							</div>
+									<h5 class="thin-header white-text">Hola <span class="bold-text"><%- nombre_usuario %></span>, conviértete en mentor. <i class="mdi mdi-tie"></i></h5>
+									<p class="clean-bottom text-xmd thin-text white-text">Comparte tus conocimientos, experiencia e intereses con empresarios/emprendedores para conectarte en torno a procesos de acompañamiento. Siempre tendrás la opción de aceptar o rechazar tu participación en dichos procesos.</p>
+								</div>
 							</div>
 						</div>
 

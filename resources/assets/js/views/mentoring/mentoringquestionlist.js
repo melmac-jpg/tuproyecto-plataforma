@@ -42,13 +42,21 @@ app || (app = {});
                 return _this;
             });
 
+            // Initialize
+            this.mentoringSessionList = new app.MentoringSessionList();
+
             // Events Listener
             this.listenTo( this.collection, 'change', this.render );
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+
             this.on('getData', this.getFirstData);
+            this.on('getDataSessions', this.getFirstDataSessions);
+            this.on('getDataMentoringActive', this.getFirstDataMentoringActive)
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -65,60 +73,66 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-
+            
             var _this = this,
                 attributes = {};
 
             attributes.dataFilter = this.parameters['dataFilter'];
 
             this.$el.html( this.template(attributes) );
-
-            //Init Attributes
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$blockFilters = this.$('.block-filters-choice');
-
+            this.$wrapActiveMentoring = this.$('#container-active-mentoring');
+            this.$wrapSessionMentoring = this.$('#container-session-mentoring');
+            this.$wrapMentoringPending = this.$('#container-mentoring-pending');
+            this.$wrapMentoringFinish = this.$('#container-mentoring-finish-proccess');
+            
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
                                 this.$('#mentoring-questions-data > tbody');
 
+            /* Old pagination */
 
-            this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
-                                $('<div>').attr('id','spinner-load-questions') :
-                                this.$wrapperData;
+            //Init Attributes
+            // this.$wrapPagination = this.$('.wrap-pagination');
+            // this.$blockFilters = this.$('.block-filters-choice');
 
-            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {
-                // set paginations
-                this.$wrapPagination.each(function(index, el) {
 
-                    var pagination = new app.Paginator({
-                        className: 'right pagination inner-title-section',
-                        collection: _this.collection,
-                        parameters: {
-                            'nameForm': '#form-filter-questions',
-                            data: _this.parameters.dataFilter
-                        }
-                    });
+            // this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
+            //                     $('<div>').attr('id','spinner-load-questions') :
+            //                     this.$wrapperData;
 
-                    $(el).html( pagination.render().el );
-                });
-            }
+            // if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {
+            //     // set paginations
+            //     this.$wrapPagination.each(function(index, el) {
 
-            // set block filter
-            this.$blockFilters.each(function(index, el) {
-                var blockFilter = new app.FilterData({
-                    el: el,
-                    collection: _this.collection,
-                    parameters: {
-                        'nameForm': '#form-filter-questions',
-                        'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
-                            _this.trigger('getData', newDataFilter, true);
-                        },
-                        'dataFilter': _.extend({
-                        }, _this.parameters.dataFilter)
-                    }
-                });
-            });
+            //         var pagination = new app.Paginator({
+            //             className: 'right pagination inner-title-section',
+            //             collection: _this.collection,
+            //             parameters: {
+            //                 'nameForm': '#form-filter-questions',
+            //                 data: _this.parameters.dataFilter
+            //             }
+            //         });
+
+            //         $(el).html( pagination.render().el );
+            //     });
+            // }
+
+            // // set block filter
+            // this.$blockFilters.each(function(index, el) {
+            //     var blockFilter = new app.FilterData({
+            //         el: el,
+            //         collection: _this.collection,
+            //         parameters: {
+            //             'nameForm': '#form-filter-questions',
+            //             'callBackFilter': function (newDataFilter) {
+            //                 app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
+            //                 _this.trigger('getData', newDataFilter, true);
+            //             },
+            //             'dataFilter': _.extend({
+            //             }, _this.parameters.dataFilter)
+            //         }
+            //     });
+            // });
 
             return this;
         },
@@ -182,28 +196,64 @@ app || (app = {});
             this.pageOld = this.collection.state.currentPage;
         },
 
+        getFirstDataSessions: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.mentoringSessionList.state.currentPage;
+        },
+
+        getFirstDataMentoringActive: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
+        },
+
         /**
         * Render view theme by model
         * @param Object themeModel Model instance
         */
         addOne: function (questionModel) {
+            var attributes = questionModel.toJSON();
+            
+            if (attributes.codigo_estado === window._tp.getState['pending']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                      template: 'templateMentoringPending'
+                    }
+                });
 
-            var nameViewClass = 'MentoringQuestionItemView';
-
-            if( this.parameters.dataFilter.v !== undefined ){
-
-                if( this.parameters.dataFilter.v == 'grid'){
-                    nameViewClass = 'MentoringQuestionItemGridView';
-                }
+                this.$wrapMentoringPending.append( view.render().el );
             }
 
-            var view = new app[nameViewClass]({
-                model: questionModel,
-                parameters: {
-                    //
-                }
-            });
-            this.$wrapperData.append( view.render().el );
+            if (attributes.codigo_estado === window._tp.getState['active']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                        template: ''
+                    }
+                });
+
+                this.$wrapActiveMentoring.append( view.render().el );
+            }
+
 
             // refresh plugins
             this.ready();
@@ -213,24 +263,48 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
-
+           
             this.$wrapperData.html('');
             this.collection.forEach( this.addOne, this );
+        },
+
+        addOneSession: function (mentoringModel) {
+            
+            var view = new app.MentoringItemSessionList({
+                model: mentoringModel,
+                parameters: {
+                    //
+                }
+            });
+
+            this.$wrapSessionMentoring.append( view.render().el );
+
+            // refresh plugins
+            this.ready();
+        },
+
+        /**
+         * Render all view of Sessions
+         */
+
+        addAllSession: function() {
+            this.$wrapperData.html('');
+            this.mentoringSessionList.forEach( this.addOneSession, this );
         },
 
         /**
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
+            // if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
+            //     if( target instanceof Backbone.Collection ) {
+            //         this.$spinnerEvents.appendTo( this.$('.content-data-list') );
+            //     }else{
+            //         this.$spinnerEvents.prependTo( this.$('.content-data-list') );
+            //     }
+            // }
 
-            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
-                if( target instanceof Backbone.Collection ) {
-                    this.$spinnerEvents.appendTo( this.$('.content-data-list') );
-                }else{
-                    this.$spinnerEvents.prependTo( this.$('.content-data-list') );
-                }
-            }
-            window.Misc.setSpinner( this.$spinnerEvents );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**

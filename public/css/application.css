@@ -66499,15 +66499,18 @@ ul.format-countdown > li {
   /* line 69, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .block-filters-choice .list-filters-container ul.v-list-filters {
     list-style: outside none none; }
-/* line 77, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 74, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+#main-wrap #mentoring-wrapper .content-data-list {
+  padding: 0; }
+/* line 78, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .list-ordering {
   margin-top: 0.625rem;
   margin-bottom: 2.5rem; }
-/* line 84, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 85, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .wrap-avatar-circle-mentoring {
   position: relative;
   display: inline-block; }
-  /* line 88, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 89, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .wrap-avatar-circle-mentoring .circle-entrepreneurship {
     position: absolute;
     left: auto;
@@ -67298,20 +67301,20 @@ ul.format-countdown > li {
     /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
     #main-wrap #mentoring-wrapper ul#list-mentoring-mentor.large-block-grid-12 > li:nth-of-type(12n+1) {
       padding-left: 0.9375rem; } }
-/* line 103, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 104, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-carduser-list, #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-wrap-list {
   background-color: #FBFBFB; }
-  /* line 106, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 107, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-carduser-list:hover, #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-wrap-list:hover {
     background-color: #FFFFFF; }
-/* line 114, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 115, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .content-header-panel {
   padding-top: 1.5625rem;
   padding-bottom: 1.5625rem; }
-  /* line 120, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 121, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .content-header-panel .hpanel-title {
     padding-left: 0.9375rem; }
-  /* line 124, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 125, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle {
     position: relative;
     left: 0px;
@@ -67319,16 +67322,16 @@ ul.format-countdown > li {
     width: 5.625rem;
     height: 5.625rem;
     border: none; }
-    /* line 132, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    /* line 133, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor {
       width: auto;
       height: auto;
       position: static;
       display: inline-table; }
-      /* line 138, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+      /* line 139, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
       #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor .circle-entrepreneurship {
         bottom: -34px; }
-/* line 146, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 147, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper #container-form-expertise {
   width: 21.875rem; }
 
