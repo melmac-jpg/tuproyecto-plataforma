@@ -32,7 +32,9 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 
+			'onEventSelect', 'onEventClick','renderEventEdit','renderEventShedule');
+
 
 			this.setElement( this.el );
 
@@ -48,6 +50,11 @@ app || (app = {});
 
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
+
+			this.eventMentoring = new app.EventModel();
+            this.requestMentoringView = new app.RequestMentoringView({ model:this.eventMentoring });
+            this.eventCalendarModel = new app.EventModel();
+            this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });
 
 			this.configAlert = {
 				'wrapper': '#main-wrap',
@@ -139,10 +146,11 @@ app || (app = {});
 
 				$(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
 
+				this.scheduleMentoring;
 				// set calendar
 				this.setCalendar();
-				 // set calendar
-				// this.setCalendar();
+
+			
 			}
 
 			this.ready();
@@ -222,16 +230,8 @@ app || (app = {});
 			this.mentorAttachments.render();
 			var attributes = {};
 			attributes.codigo_proyecto = this.codigo_proyecto;
-			
-			  //mentoring calendar
-			  this.calendarMentor = new  app.MentoringCalendar();
-			 // this.$wrapperMentorCalendar = this.$el.find('#mentor-calendar-wrap');
-			
-			  //this.$wrapperMentorCalendar.html(this.templateCalendar(attributes) );
+				
 			  this.$calendarMentoring = this.$('#calendar-mentoring');
-			 // this.$wrapperMentorCalendar.html("AGENDA");
-
-
 			if( this.editMentor )
 				this.editMentor.render();
 
@@ -242,7 +242,7 @@ app || (app = {});
 		// ==============================================
 		setCalendar: function () {
             var _this = this;
-
+	
             this.$calendarMentoring.fullCalendar({
                 header: {
                   left: 'prevYear, prev,next, nextYear today',
@@ -252,39 +252,94 @@ app || (app = {});
                 lang: 'es',
                 defaultDate: moment(),
                 defaultView: 'month',
-                selectable: false,
+                selectable: true,
                 editable: true,
                 dragOpacity: .75,
                 weekNumbers: false,
-                aspectRatio: 650/300,
+				aspectRatio: 650/300,
+				contentHeight: 'auto',
+				eventSources: [
+                    {
+                        url: window.Misc.urlFull( Route.route('calendario.evento.index') ),
+                        type: 'GET',
+                        data: {
+							'type': 'schedule',
+							'event':'mentoring',
+                            'codigo_usuario': _this.model.get('codigo_usuario')
+                        },
+                        error: function (jqXHR, status, error) {
+                            console.log('error::', status, error);
+                        },
+                        success: this.successRequetsEvents,
+                        editable: true
+                    }
+                ],
+                select: this.onEventSelect,
                 eventClick: this.onEventClick
-            });
-        },
+			});
+			
+			if( this.$calendarMentoring.data('fullCalendar') !== undefined )
+				this.$calendarMentoring.fullCalendar('render');
+		},
+		
+	
+
+	 /**
+        * response of events
+        * @param Object resp
+        */
+	   successRequetsEvents: function () {
+		// body...
+		},
 
 		/**
-		*
-		*/
-	   onEventClick: function  (calEvent, jsEvent, view) {
-		// console.log('click to event:', calEvent, jsEvent, view);
+        * handler zone selected on calendar
+        */
+	   onEventSelect: function  ( start, end, jsEvent, view ) {
+		var calendar = this.$calendarMentoring.fullCalendar('getCalendar'),
+			attrsEvent = {
+				start: calendar.moment(start).format('YYYY-MM-DD HH:mm'),
+				end: calendar.moment(end).format('YYYY-MM-DD HH:mm'),
+				now: calendar.moment().format('YYYY-MM-DD HH:mm')
+			};
+			
+	//    if( attrsEvent['now'] < attrsEvent['end'])
+	//    {
+	// 	this.renderEventEdit(attrsEvent);
+	//    }
+	   
+	},
+
+	/**
+	* handler event click on calendar
+	* @param Object calEvent
+	* @param Object jsEvent
+	* @param Object view
+	*/
+	onEventClick: function  (calEvent, jsEvent, view) {
 		var calendar = this.$calendarMentoring.fullCalendar('getCalendar'),
 			attrsSchedule = {
-				title: calEvent.title,
 				start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),
 				end: calendar.moment( calEvent.end ).format('MMMM Do YYYY, h:mm:ss a'),
 				stateEvent: _.find(calEvent.className, function (eventClasses) {
-					return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed';
+					return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
 				})
 			};
-
-		if( calEvent.codigo_evento !== undefined && calEvent.className.indexOf('disabled') === -1 ){
-			var type = 'encrypt';
-			this.scheduleAdviser.attrsSchedule = attrsSchedule;
-			this.scheduleAdviser.calEvent = calEvent;
-			this.eventMentoring.resetAttrs({silent:true});
-			this.eventMentoring.set('codigo_evento', calEvent.codigo_evento );
-			this.eventMentoring.fetch({data: {type:type , processData: true}});
 			
-			this.scheduleAdviser.$el.dialog('open');
+			console.log("onEventClick", calEvent);
+					_.extend(attrsSchedule, {
+				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
+				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
+			});
+			this.renderEventEdit(attrsSchedule, calEvent);
+
+		if( calEvent.className.indexOf('disabled') === -1  && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
+			_.extend(attrsSchedule, {
+				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
+				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
+			});
+			this.renderEventEdit(attrsSchedule, calEvent);
+
 		}
 	},
 
@@ -296,6 +351,37 @@ app || (app = {});
 		if( this.$calendarMentoring.data('fullCalendar') !== undefined ){
 			this.$calendarMentoring.fullCalendar('render');
 		}
+	},
+
+	renderEventEdit: function (attrsEvent, calEvent) {  
+		attrsEvent || (attrsEvent = {});
+		calEvent || (calEvent = {});
+		console.log("attrsEven",attrsEvent);
+		this.requestMentoringView.attrsEvent = attrsEvent;
+		this.requestMentoringView.calEvent = calEvent;
+		this.eventCalendarModel.resetAttrs({silent:true});
+
+		if( !_.isEmpty(calEvent) && calEvent.codigo_evento ){
+			this.eventCalendarModel.set('codigo_evento', calEvent.codigo_evento);
+			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
+		}else{
+			this.requestMentoringView.render();
+		}
+
+		this.requestMentoringView.$el.dialog('open');
+	},
+
+	renderEventShedule: function (attrsSchedule, calEvent) {
+		attrsSchedule || (attrsSchedule = {});
+		calEvent || (calEvent = {});
+		console.log("renderEventShedule");
+		// this.scheduleMentoring.attrsSchedule = attrsSchedule;
+		// this.scheduleMentoring.calEvent = calEvent;
+		// this.eventMentoring.resetAttrs({silent:true});
+		// this.eventMentoring.set('codigo_evento', calEvent.codigo_evento);
+		// this.eventMentoring.fetch({data: {type:this.$type , processData: true}});
+
+		// this.scheduleMentoring.$el.dialog('open');
 	},
 
 

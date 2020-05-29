@@ -2800,11 +2800,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 																						border-right: 1px solid gray;
 																						padding: 0px 23px;
 																						border-radius: 5px 5px 0px 0px;">
-									<a href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-1" style="border:none;">perfil</a></li>
+									<a href="#panel-perfil" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-perfil" style="border:none;">perfil</a></li>
 									<li class="tab-title" role="presentation" style="border: none;
 																					padding: 0px 23px;
 																					border-bottom: 1px solid gray;">
-										<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2" style="border:none;">agenda</a></li>
+										<a href="#panel-agenda" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-agenda" style="border:none;">agenda</a></li>
 							</ul>
 						</div>
 					</div>
@@ -2815,7 +2815,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- INFORMACION MENTOR -->
 
-						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
+						<section role="tabpanel" aria-hidden="false" class="content active" id="panel-perfil">
 							<div class="row" style="padding: .6rem;">
 								<div class="tablet-6 columns">
 									<div class="<%- owner ? 'editable' : '' %>">
@@ -2911,7 +2911,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- SESIONES Y CALENDARIO-->
 
-						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel-agenda">
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
