@@ -1,11 +1,6 @@
 @extends('core.mentoring.mentoring')
 
 @section('mentoring.content')
-
-	<div id="mentoring-session">
-
-	</div>
-
 	{{-- ------------------ Mentoring Templates JS -------------------- --}}
 
 	<script type="text/template" id="mentoring-sessions-tpl">
@@ -20,29 +15,81 @@
 			  <!-- banner de vista de procesos -->
 
 			  <div class="large-12 columns">
+			  <% if (estado === window._tp.getState['active']) { %>
 				 <div class="rows panel rounded z-depth-1 columns">
 					<div class="large-1 columns">
-					   <img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					   <img src="<% emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 					</div>
 					<div class="large-7 columns">
-					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-					   <strong class="text-lg dark-text"><%- nickname  %></strong><br>
-					   <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
+						<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+						<strong class="text-lg dark-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
+						<small class="text-sm gray-base-text">Solicitud aceptada</small>
+						<p> No se encontro actividad reciente </p>
+						{{-- <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small> --}}
 					</div>
 					<div class="large-4 columns">
-					   <button class="full-width"
-							 style="background: white;
-							 border: 1.5px solid gray;
-							 color: gray;
-							 border-radius: 4px;
-							 font-size: 13px;
-							 text-transform: none;
-							 padding: 8px 0px;
-							 bottom: -40px;">
-						  <i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
-					   </button>
+						<button class="full-width"
+								style="background: white;
+								border: 1.5px solid gray;
+								color: gray;
+								border-radius: 4px;
+								font-size: 13px;
+								text-transform: none;
+								padding: 8px 0px;
+								bottom: -40px;">
+							<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+						</button>
 					</div>
 				 </div>
+				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 columns">
+						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-6 columns">
+						<small class="text-xlg white-text"><%- nombre_usuario_emprendedor %></small><br>
+						<small class="text-md white-text">@<%- nickname_usuario_emprendedor %> - <small class="text-mb gray-light-text">Bogotá - Colombia</small></small><br>
+						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
+					</div>
+					<div class="large-5 columns">
+					   <small class="text-md white-text right"><i class="mdi mdi-human-greeting"></i> &nbsp; <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong> te ha solicitado este proceso de mentoria </small><br>
+					   <div class="row" style="margin-top:20px;">
+						  <div class="large-6 columns">
+							 <button class="full-width accept__Mentoring btn-sm radius z-depth-1" style="padding: 5px 10px;"> Aceptar solicitud </button>
+						  </div>
+						  <div class="large-6 columns left">
+							 <button class="full-width refuse__Mentoring btn-sm radius z-depth-1 white-skyblue" style="padding: 5px 10px;"> <i class="mdi mdi-human-greeting"></i> Rechazar solicitud </button>
+						  </div>
+					   </div>
+					</div>
+				 </div>
+				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) {%>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+						<div class="large-1 columns">
+							<img src="<%- imagen_usuario_mentor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-6 columns">
+							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-lg white-text"><%- nombre_usuario_mentor %></small><br>
+							<small class="text-sm gray-light-text">Solicitud enviada</small>
+						</div>
+
+						<div class="large-5 columns">
+						<small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
+							<button class="full-width conclude__Mentoring"
+									style="background: gray;
+								border: 1.5px solid white;
+								color: white;
+								border-radius: 4px;
+								font-size: 13px;
+								text-transform: none;
+								padding: 8px 0px;
+								bottom: -20px;">
+								<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+							</button>
+						</div>
+				 	</div>
+				 <% } %>
 			  </div>
 
 			  <!-- componente formulario de sesion -->
@@ -57,33 +104,112 @@
 					   <h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
 					</div>
 					<div class="panel-body" style="padding: 15px;">
-					   <div class="rows">
-						  <strong>Descripcion de sesion</strong>
-						  <div class="input-field">
-							 <textarea id="textarea1" class="materialize-textarea"></textarea>
-							 <label for="textarea1" style="left:0px">Descripcion</label>
+					   <div class="row">
+					   <% if(estado === window._tp.getState['pending']) { %>
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
 						  </div>
-						  <strong>Objetivos</strong><br><br>
-						  <p class="gray-dark-text text-md">1. Objetivos 1</p>
-						  <hr class="gray-dark">
-						  <p class="gray-dark-text text-md">2. Objetivos 2</p><br>
-						  <strong>Acuerdos</strong><br><br>
-						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-						  <button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
-						  <div class="large-12">
-							 <p class="gray-dark-text text-md">1. Acuerdo 1</p>
-							 <a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+						  <div class="large-11 columns">
+						  	<p class="text-md gray-light-text" style="margin:0;">Esperando que se acepte la solicitud de mentoria</p>
 						  </div>
-						  <hr class="gray-dark">
-						  <div class="large-12">
-							 <p class="gray-dark-text text-md">2. Acuerdo 2</p>
-							 <a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-						  </div>
+						  <% } else if (estado === window._tp.getState['active'])  { %>
+ 							<div class="large-1 columns">
+								<span>
+									<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+								</span>
+						  	</div>
+							<div class="large-11 columns">
+								<h4 class="text-md gray-base-text"><%- description %></h4>
+								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %> - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							</div>
+						  <% } else if(estado === window._tp.getState['confirmed']) { %>
+							<div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-check sky-blue mdi-24px"></i>
+							 </span>
+						  	</div>
+							<div class="large-11 columns">
+								<h4 class="text-md gray-base-text"><%- description %></h4>
+								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %>  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							</div>
+						  <% } else if(estado === window._tp.getState['confirm']) { %>
+								<div class="large-1 columns">
+									<span>
+										<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+									</span>
+								</div>
+								<div class="large-11 columns">
+									<h4 class="text-md gray-base-text"><%- description %></h4>
+									<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %>  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+								</div>
+						  <% } %>
 					   </div>
+					   <br>
 					</div>
 				 </div>
 			  </div>
 
+			  <!-- componente de chat -->
+
+			  <div class="large-6 columns">
+				 <div class="panel z-depth-1 no-padding">
+
+					<!-- header chat -->
+
+					<div class="panel-header gray-light-alt-bg" style="padding:15px;
+														   margin:0;
+														   border-bottom: 1px solid gray;
+														   padding: 11px 20px 6px 20px;
+														   margin: 0;">
+					   <div class="row">
+						  <div class="large-6 columns">
+							 <h4 class="dark-text thin-text">chat</h4>
+						  </div>
+						  <div class="large-6 columns">
+							 <img src="<%- imagen_usuario_emprendedor %>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							 <img src="<%- imagen_usuario_mentor %>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						  </div>
+					   </div>
+					</div>
+
+					<!-- body chat -->
+
+					<div class="panel-body">
+					   <div class="row" style="padding:30px;">
+						  <div class="large-1 columns">
+							 <span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							 </span>
+						  </div>
+						  <div class="large-11 columns">
+							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
+						  </div>
+					   </div>
+					</div>
+
+					<!-- footer chat -->
+
+					<div class="panel-footer">
+					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
+						  <div class="large-11 columns">
+							 <input type="text" style="background: lightgray;
+											   border-radius: 5px;
+											   border: none;
+											   margin: 0;
+											   text-indent:8px;">
+						  </div>
+						  <div class="large-1 columns">
+							 <a>
+								<i class="mdi mdi-send gray-light mdi-24px center"></i>
+							 </a>
+						  </div>
+
+					   </div>
+					</div>
+				 </div>
+			  </div>
 
 			  <!-- componente de chat -->
 
@@ -203,7 +329,7 @@
 					   <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
 					</div>
 					<div class="large-4 columns">
-					   <button class="full-width"
+					   <button class="full-width conclude__Mentoring"
 							 style="background: white;
 							 border: 1.5px solid gray;
 							 color: gray;
@@ -659,10 +785,10 @@
 					   <small class="text-md white-text right"><i class="mdi mdi-human-greeting"></i> &nbsp; <strong class="text-mb gray-light-text">Claudio Lorenzo</strong> te ha solicitado este proceso de mentoria </small><br>
 					   <div class="row" style="margin-top:20px;">
 						  <div class="large-6 columns">
-							 <button class="full-width btn-sm radius z-depth-1" style="padding: 5px 10px;"> Aceptar solicitud </button>
+							 <button class="full-width accept__Mentoring btn-sm radius z-depth-1" style="padding: 5px 10px;"> Aceptar solicitud </button>
 						  </div>
 						  <div class="large-6 columns left">
-							 <button class="full-width btn-sm radius z-depth-1 white-skyblue" style="padding: 5px 10px;"> <i class="mdi mdi-human-greeting"></i> Rechazar solicitud </button>
+							 <button class="full-width refuse__Mentoring btn-sm radius z-depth-1 white-skyblue" style="padding: 5px 10px;"> <i class="mdi mdi-human-greeting"></i> Rechazar solicitud </button>
 						  </div>
 					   </div>
 
@@ -681,20 +807,7 @@
 														   margin: 0;">
 					   <h4 class="dark-text thin-text">Sesiones</h4>
 					</div>
-					<div class="panel-body" style="padding: 15px;">
-					   <div class="row">
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
-						  </div>
-					   </div>
-					   <br>
-
-					</div>
+					|
 				 </div>
 			  </div>
 
@@ -809,7 +922,7 @@
 					<div class="large-5 columns">
 					   <small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text">Claudio Lorenzo</strong></small><br>
 
-						  <button class="full-width"
+						  <button class="full-width conclude__Mentoring"
 								 style="background: gray;
 							 border: 1.5px solid white;
 							 color: white;
@@ -963,7 +1076,7 @@
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
-							<li class="tab-title <%- tab == 'process' ? 'active' : '' %>">
+							<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
 								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
 							</li>
                         </ul>
@@ -985,7 +1098,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
                             <li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
                             </li>
-							<li class="tab-title <%- tab == 'process' ? 'active' : '' %>">
+							<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
 								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
 							</li>
                         </ul>
@@ -1011,8 +1124,12 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										{{-- render mentoring questions template id="mentoring-viewquestions-tpl" --}}
 									</section>
 
-									<section class="content <%- tab == 'process' ? 'active' : '' %>" id="mentoring-process-main">
+									<section class="content <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>" id="mentoring-process-main">
 										{{-- render mentoring questions template id="mentoring-process" --}}
+									</section>
+
+									<section id="mentoring-session">
+										{{-- render sessions template --}}
 									</section>
 
 								</div>
@@ -1475,7 +1592,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				<img src="<%- emprendedor ? imagen_usuario_emprendedor : imagen_usuario_mentor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
 			<div class="large-4 columns">
-				<h4 class="text-md gray-base-text"><%- description %></h4>
+				<a href="#" class="goSession" data-session="<%- codigo_mentoria %>"><h4 class="text-md gray-base-text"><%- description %></h4></a>
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_mentor %></a></p>
 			</div>
 			<div class="large-3 columns">

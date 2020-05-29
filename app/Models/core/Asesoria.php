@@ -321,7 +321,7 @@ class Asesoria extends Model {
    	public static function buildAdvice($advice)
    	{
 		$object = new \stdClass();
-		$object->codigo_asesoria = $advice->codigo_asesoria;
+		$object->codigo_asesoria = TuProyecto::encryptSrcParams([$advice->codigo_asesoria]);
 		$object->url_asesoria = sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria);
 		$object->fecha_asesoria = $advice->fecha_asesoria;
 		$object->hora_asesoria = $advice->hora_asesoria;

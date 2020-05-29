@@ -1498,8 +1498,8 @@ app || (app = {});
 
         getMentorProcess: function(mentor) {
             
-            var mentor = mentor;
-            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', 'nickname': mentor};
+            var code_mentor = mentor;
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', code_mentoring: code_mentor};
             this.baseMetoring.render();
         },
 

@@ -16,7 +16,7 @@ app || (app = {});
         parameters: {
             tab: '',
             action: '',
-            nickname: '',
+            code_mentor: '',
             dataFilter: { }
         },
 
@@ -46,6 +46,7 @@ app || (app = {});
             this.mentoringQuestionList = new app.MentoringQuestionList();
             this.mentoringSessionList = new app.MentoringSessionList();
             this.mentorList = new app.MentorList();
+            this.mentorSessionModel = new app.MentoringSessionModel();
 
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
@@ -274,20 +275,18 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-            if ( this.proccesMentor instanceof Backbone.View ){
-                this.proccesMentor.stopListening();
-                this.proccesMentor.undelegateEvents();
-                this.proccesMentor.remove();
-            }
+
+            var code_mentoring = this.parameters.code_mentoring;
+            this.mentorSessionModel.set({'codigo_mentoria': code_mentoring}, {'silent':true});
 
             this.proccesMentor = new app.ProcessMentor({
+                model: this.mentorSessionModel,
                 parameters: {
-                    nickname: this.parameters.nickname,
                     tab: this.parameters.tab
                 }
             });
             
-            this.proccesMentor.render();
+            this.mentorSessionModel.fetch({data: { code_mentoring: code_mentoring }});
         },
 
         /**
