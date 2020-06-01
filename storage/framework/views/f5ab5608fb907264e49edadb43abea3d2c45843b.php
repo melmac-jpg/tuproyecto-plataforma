@@ -3126,6 +3126,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 		</div>
 	</script>
+	<?php echo $__env->make('layout.core.templates', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('core.mentoring.mentoring', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

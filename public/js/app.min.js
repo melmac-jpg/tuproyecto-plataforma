@@ -16261,10 +16261,10 @@ app || (app = {});
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
 
-			this.eventMentoring = new app.EventModel();
-            this.requestMentoringView = new app.RequestMentoringView({ model:this.eventMentoring });
+			//this.eventMentoring = new app.EventModel();
             this.eventCalendarModel = new app.EventModel();
-            this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });
+            this.requestMentoringView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });({ model:this.eventCalendarModel });
+           // this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });({ model:this.eventCalendarModel });
 
 			this.configAlert = {
 				'wrapper': '#main-wrap',
@@ -16288,6 +16288,8 @@ app || (app = {});
 
 				return _this;
 			});
+
+			this.$type = 'encrypt';
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id', this.render );
@@ -16527,8 +16529,9 @@ app || (app = {});
 	* @param Object view
 	*/
 	onEventClick: function  (calEvent, jsEvent, view) {
+		console.log("onEventClick", calEvent);
 		var calendar = this.$calendarMentoring.fullCalendar('getCalendar'),
-			attrsSchedule = {
+			attrsEvent = {
 				start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),
 				end: calendar.moment( calEvent.end ).format('MMMM Do YYYY, h:mm:ss a'),
 				stateEvent: _.find(calEvent.className, function (eventClasses) {
@@ -16536,19 +16539,19 @@ app || (app = {});
 				})
 			};
 			
-			console.log("onEventClick", calEvent);
-					_.extend(attrsSchedule, {
+			
+					_.extend(attrsEvent, {
 				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
 				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
 			});
-			this.renderEventEdit(attrsSchedule, calEvent);
+			this.renderEventEdit(attrsEvent, calEvent);
 
 		if( calEvent.className.indexOf('disabled') === -1  && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
-			_.extend(attrsSchedule, {
+			_.extend(attrsEvent, {
 				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
 				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
 			});
-			this.renderEventEdit(attrsSchedule, calEvent);
+			this.renderEventEdit(attrsEvent, calEvent);
 
 		}
 	},
@@ -16566,15 +16569,17 @@ app || (app = {});
 	renderEventEdit: function (attrsEvent, calEvent) {  
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
-		console.log("attrsEven",attrsEvent);
+		console.log("attrsEven",calEvent);
 		this.requestMentoringView.attrsEvent = attrsEvent;
 		this.requestMentoringView.calEvent = calEvent;
 		this.eventCalendarModel.resetAttrs({silent:true});
 
-		if( !_.isEmpty(calEvent) && calEvent.codigo_evento ){
+		if(  !_.isUndefined(calEvent) && !_.isEmpty(calEvent) &&  !_.isUndefined(calEvent.codigo_evento) ){
 			this.eventCalendarModel.set('codigo_evento', calEvent.codigo_evento);
 			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
+			this.requestMentoringView.render();
 		}else{
+			console.log("FALSE");
 			this.requestMentoringView.render();
 		}
 
@@ -30430,7 +30435,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -30470,7 +30475,238 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
+                
+            this.$el.find('.content-modal').html( this.template(attributes) );
 
+            //Initialize Reference to elements
+            this.$formSchedule = this.$('#form-create-calendar-event');
+
+            //initialize form settings for schedule advisor
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
+
+            if( typeof window.initComponent.datepickerTrigger == 'function' )
+                window.initComponent.datepickerTrigger();
+
+            if( typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            // body...
+        },
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function () {
+
+            var _this = this;
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
+        },
+
+        /**
+        * send new event
+        */
+        onCreate: function (e) {
+            e.preventDefault();
+
+            var data = window.Misc.formToJson( e.target );
+            // data.codigo_calendario = 3;
+
+            this.model.save(data);
+        },
+
+        /**
+        * listens when it send request to the server
+        */
+        setRequest: function (target, xhr, opts) {
+
+            this.$formSchedule.find(':submit').addClass('disabled');
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function (target, resp, opts) {
+
+            this.$formSchedule.find(':submit').removeClass('disabled');
+            // response success or error
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ?
+                    (resp.message !== undefined ? resp.message : '...')
+                    : resp.errors;
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+            var confAlert = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, confAlert );
+
+            if( resp.success !== undefined ){
+                if( resp.success ){
+                    // window.Misc.showAlertBox( this.configAlert );
+                    this.$el.dialog('close');
+
+                    // new event or update event
+                    if( _.isEmpty(this.calEvent) ){
+                        this.trigger('addevent', this.buildEvent());
+                    }else{
+                        this.trigger('editevent', this.buildEvent());
+                    }
+
+                }else {
+                    window.Misc.showAlertBox( this.configAlert );
+                }
+            }
+        },
+
+        /**
+        * build calendar event
+        */
+        buildEvent: function () {
+
+            var newEvent = {
+                'id': this.model.get('id'),
+                'codigo_evento': this.model.get('codigo_evento'),
+                'title': this.model.get('nombre_evento'),
+                'start': this.model.get('start'),
+                'end': this.model.get('end'),
+                'className': this.model.get('className'),//'available'
+                'editable': false
+            };
+            _.extend(this.calEvent, newEvent);
+
+            return this.calEvent;
+        },
+
+        /**
+        * destroy event
+        */
+        onRemove: function (e) {
+            e.preventDefault();
+
+            var confirmRemove = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    template: _.template( ($('#event-confirm-remove-tpl').html() || '') ),
+                    titleConfirm: '¿Estás seguro que quieres eliminar este evento?'
+                }
+            });
+            confirmRemove.render();
+        },
+
+        removeEvent: function (model, opts) {
+
+            this.trigger('removeevent', this.calEvent.id );
+            this.$('.on-remove-event').removeClass('disabled');
+        },
+
+        onDate: function (e) {
+            e.preventDefault();
+
+            var initDate = $(e.target).val();
+
+            $('#end-event').datetimepicker({
+                startDate: initDate,
+                minDate: initDate,
+                singleDatePicker: true
+            });
+        }
+    });
+
+})(jQuery, this, this.document);
+
+/**
+* Class UserRequestMentoringView extends of Backbone View
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.UserRequestMentoringView = Backbone.View.extend({
+        el: '#modal-create-request-mentoring',
+        template: _.template( ($('#create-request-mentoring-tpl').html() || '') ),
+        events: {
+            'submit #form-create-calendar-event': 'onCreate',
+            'click .on-remove-event': 'onRemove',
+            'change #start-event': 'onDate'
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function () {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest');
+
+            //Init Attributes
+            this.$modalConfirm = $('#modal-base-confirm-tp');
+
+            // Init Attributes
+            this.configAlert = {
+                'wrapper': this.$el,
+                'closeTime': 10000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+            // Events Listener
+            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'request', this.setRequest );
+            this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, 'destroy', this.removeEvent );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function () {
+            var attributes = this.model.toJSON();
+            _.extend( attributes, this.attrsEvent );
+                
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -62628,6 +62864,18 @@ var app = app || {};
                 },
                 '.modal-event-calendar': {
                     title: 'Crear evento',
+                    modal: true,
+                    dialogClass: 'modal-basic-jq',
+                    autoOpen: false,
+                    width: 570,
+                    height: 'auto',
+                    draggable: false,
+                    resizable: false,
+                    closeOnEscape: true,
+                    position: { my: "center center", at: "center center", of: window }
+                },
+                '.modal-request-mentoring': {
+                    title: 'Solicitud de sesión de mentoría',
                     modal: true,
                     dialogClass: 'modal-basic-jq',
                     autoOpen: false,

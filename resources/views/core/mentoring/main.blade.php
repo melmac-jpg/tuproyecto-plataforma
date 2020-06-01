@@ -3110,4 +3110,5 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 		</div>
 	</script>
+	@include('layout.core.templates')
 @stop

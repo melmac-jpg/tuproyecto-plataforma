@@ -170,7 +170,8 @@ class EventoController extends Controller {
 	{
         // Filters
 		switch ($request->has('type')) {
-		    case 'encrypt':
+			case 'encrypt':
+				
 				// Decrypt src-params
 				list($codigo_evento) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_evento || !is_numeric($codigo_evento)) {
@@ -184,7 +185,7 @@ class EventoController extends Controller {
 		}
 
 		if(!$event instanceof Evento) {
-            abort(404);
+           // abort(404);
 		}
 
 		$eventDetail = Evento::buildEvent($event);

@@ -51,10 +51,10 @@ app || (app = {});
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
 
-			this.eventMentoring = new app.EventModel();
-            this.requestMentoringView = new app.RequestMentoringView({ model:this.eventMentoring });
+			//this.eventMentoring = new app.EventModel();
             this.eventCalendarModel = new app.EventModel();
-            this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });
+            this.requestMentoringView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });({ model:this.eventCalendarModel });
+           // this.createEventView = new app.UserCreateEventView({ model:this.eventCalendarModel });({ model:this.eventCalendarModel });
 
 			this.configAlert = {
 				'wrapper': '#main-wrap',
@@ -78,6 +78,8 @@ app || (app = {});
 
 				return _this;
 			});
+
+			this.$type = 'encrypt';
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id', this.render );
@@ -317,8 +319,9 @@ app || (app = {});
 	* @param Object view
 	*/
 	onEventClick: function  (calEvent, jsEvent, view) {
+		console.log("onEventClick", calEvent);
 		var calendar = this.$calendarMentoring.fullCalendar('getCalendar'),
-			attrsSchedule = {
+			attrsEvent = {
 				start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),
 				end: calendar.moment( calEvent.end ).format('MMMM Do YYYY, h:mm:ss a'),
 				stateEvent: _.find(calEvent.className, function (eventClasses) {
@@ -326,19 +329,19 @@ app || (app = {});
 				})
 			};
 			
-			console.log("onEventClick", calEvent);
-					_.extend(attrsSchedule, {
+			
+					_.extend(attrsEvent, {
 				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
 				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
 			});
-			this.renderEventEdit(attrsSchedule, calEvent);
+			this.renderEventEdit(attrsEvent, calEvent);
 
 		if( calEvent.className.indexOf('disabled') === -1  && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
-			_.extend(attrsSchedule, {
+			_.extend(attrsEvent, {
 				start: calendar.moment( calEvent.start ).format('YYYY-MM-DD HH:mm'),
 				end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
 			});
-			this.renderEventEdit(attrsSchedule, calEvent);
+			this.renderEventEdit(attrsEvent, calEvent);
 
 		}
 	},
@@ -356,15 +359,17 @@ app || (app = {});
 	renderEventEdit: function (attrsEvent, calEvent) {  
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
-		console.log("attrsEven",attrsEvent);
+		console.log("attrsEven",calEvent);
 		this.requestMentoringView.attrsEvent = attrsEvent;
 		this.requestMentoringView.calEvent = calEvent;
 		this.eventCalendarModel.resetAttrs({silent:true});
 
-		if( !_.isEmpty(calEvent) && calEvent.codigo_evento ){
+		if(  !_.isUndefined(calEvent) && !_.isEmpty(calEvent) &&  !_.isUndefined(calEvent.codigo_evento) ){
 			this.eventCalendarModel.set('codigo_evento', calEvent.codigo_evento);
 			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
+			this.requestMentoringView.render();
 		}else{
+			console.log("FALSE");
 			this.requestMentoringView.render();
 		}
 

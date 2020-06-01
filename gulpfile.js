@@ -483,6 +483,7 @@ var PATHS = {
 			'views/user/usercalendar.js',
 			'views/user/confirmmentoring.js',
 			'views/user/usercreateevent.js',
+			'views/user/userrequestmentoring.js',
 			'views/user/requestmentoring.js',
 			'views/user/userreasonitem.js',
 			'views/user/usereducationitem.js',

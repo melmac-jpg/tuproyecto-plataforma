@@ -23,7 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -63,7 +63,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
-
+                
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
