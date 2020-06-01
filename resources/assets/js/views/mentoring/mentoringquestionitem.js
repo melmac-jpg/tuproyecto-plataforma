@@ -49,7 +49,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             // console.log(attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
-           
+            
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }

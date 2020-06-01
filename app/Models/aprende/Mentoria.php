@@ -453,7 +453,6 @@ class Mentoria extends Model {
 
 	  public static function buildMentorngSession($mentoring) {
 		$object = new \stdClass();
-
 		// Dates of session
 		$object->description = $mentoring->descripcion;
 		$object->date = $mentoring->fecha;

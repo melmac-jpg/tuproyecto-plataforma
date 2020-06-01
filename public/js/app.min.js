@@ -11059,7 +11059,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             // console.log(attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
-           
+            
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -11338,7 +11338,7 @@ app || (app = {});
             var _this = this,
                 attributes = {};
 
-            attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.dataFilter = this.parameters['dataFilter'];            
 
             this.$el.html( this.template(attributes) );
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');
@@ -18147,6 +18147,8 @@ app || (app = {});
 
                 return _this;
             });
+
+            this.discussionList = new app.DiscussionList();
             
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
@@ -18159,8 +18161,6 @@ app || (app = {});
         render: function() {
             var attributes = {};
             attributes['tab'] = 'process';
-
-            console.log(attributes);
 
             this.$wrapperRenderSession = this.$('#mentoring-session');
 
@@ -18186,6 +18186,17 @@ app || (app = {});
             var attributes = this.model.toJSON();
             console.log(attributes);
             this.$wrapperRenderSession.html( this.template(attributes) );
+           
+            this.discussionListView = new app.DiscussionListView({
+                collection: this.discussionList,
+                parameters: {
+                    'formDiscussion': '#form-discussion-advice',
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_mentoria'),
+                        'codigo_modulo': window._tp.getModule('mentoring')
+                    }
+                }
+            });
         },
 
         onConclude: function(e) {
@@ -56916,7 +56927,7 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
+            
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 

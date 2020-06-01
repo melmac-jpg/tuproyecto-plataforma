@@ -60,7 +60,7 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
+            
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
